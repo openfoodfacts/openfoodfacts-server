@@ -5960,7 +5960,8 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 	if (   ($ingredients_lc eq "en")
 		or ($ingredients_lc eq "hr")
 		or ($ingredients_lc eq "lt")
-		or ($ingredients_lc eq "lv"))
+		or ($ingredients_lc eq "lv")
+		or ($ingredients_lc eq "sl"))
 	{
 		# start by "with" (example: "mlijeko (s 1.0% mliječne masti)"), in which case it $b should be added after $a
 		# start by "with etc." should be added at the end of the previous ingredient
@@ -5998,7 +5999,6 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 		or ($ingredients_lc eq "pl")
 		or ($ingredients_lc eq "rs")
 		or ($ingredients_lc eq "sk")
-		or ($ingredients_lc eq "sl")
 		or ($ingredients_lc eq "sv"))
 	{
 		$a_of_b = $a . " " . $b;
@@ -7962,6 +7962,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "lv")
 				or ($ingredients_lc eq "ru")
 				or ($ingredients_lc eq "sk")
+				or ($ingredients_lc eq "sl")
 				or ($ingredients_lc eq "sv")
 				or ($ingredients_lc eq "pl"))
 			{
