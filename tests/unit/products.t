@@ -461,4 +461,71 @@ foreach my $test_ref (@uploaded_images_misc_tags_tests) {
 		[], 'uploaded image count tags are not exposed as product states');
 }
 
+# Test that NOVA and fruit/vegetables estimates are ignored when determining if nutrition facts are completed (issue #15560)
+{
+	my $product_nova_only = {
+		nutrition => {
+			input_sets => [
+				{
+					source => "packaging",
+					preparation => "as_sold",
+					per => "100g",
+					nutrients => {
+						"nova-group" => {value => 4, unit => ""},
+						"fruits-vegetables-nuts-estimate-from-ingredients" => {value => 0, unit => "%"},
+					},
+				},
+			],
+		},
+	};
+	compute_completeness_and_missing_tags($product_nova_only, $product_nova_only, {});
+	ok(
+		grep({$_ eq "en:nutrition-facts-to-be-completed"} @{$product_nova_only->{states_tags}}),
+		"product with only nova-group and fruit/vegetable estimates has en:nutrition-facts-to-be-completed"
+	);
+	ok(
+		!grep({$_ eq "en:nutrition-facts-completed"} @{$product_nova_only->{states_tags}}),
+		"product with only nova-group and fruit/vegetable estimates does not have en:nutrition-facts-completed"
+	);
+
+	my $product_with_nutrients = {
+		nutrition => {
+			input_sets => [
+				{
+					source => "packaging",
+					preparation => "as_sold",
+					per => "100g",
+					nutrients => {
+						"nova-group" => {value => 4, unit => ""},
+						"fat" => {value => 10, unit => "g"},
+					},
+				},
+			],
+		},
+	};
+	compute_completeness_and_missing_tags($product_with_nutrients, $product_with_nutrients, {});
+	ok(
+		grep({$_ eq "en:nutrition-facts-completed"} @{$product_with_nutrients->{states_tags}}),
+		"product with nova-group and real nutrients has en:nutrition-facts-completed"
+	);
+
+	# Test legacy schema with nutriments hash
+	my $legacy_product_nova_only = {
+		nutriments => {
+			"fruits-vegetables-nuts-estimate-from-ingredients_100g" => 0,
+			"nova-group" => 4,
+			"nova-group_100g" => 4,
+		},
+	};
+	compute_completeness_and_missing_tags($legacy_product_nova_only, $legacy_product_nova_only, {});
+	ok(
+		grep({$_ eq "en:nutrition-facts-to-be-completed"} @{$legacy_product_nova_only->{states_tags}}),
+		"legacy product with only nova-group has en:nutrition-facts-to-be-completed"
+	);
+	ok(
+		!grep({$_ eq "en:nutrition-facts-completed"} @{$legacy_product_nova_only->{states_tags}}),
+		"legacy product with only nova-group does not have en:nutrition-facts-completed"
+	);
+}
+
 done_testing();

@@ -2699,7 +2699,8 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 
 =head2 has_non_estimated_nutrition_data ( $product_ref )
 
-Checks if the product has at least one nutrient with a non-estimated value
+Checks if the product has at least one nutrient with a non-estimated value.
+NOVA and fruit/vegetables estimates alone do not count as nutrition facts.
 
 =head3 Arguments
 
@@ -2712,17 +2713,28 @@ Reference to the product hash
 sub has_non_estimated_nutrition_data ($product_ref) {
 
 	# Go through each input set, check if source is different than "estimate"
-	# Empty input sets should have been removed before calling this function
+	# and has at least one nutrient not starting with nova or fruits-vegetables
+	# (NOVA and fruit/vegetables estimates alone do not count as nutrition facts)
 
 	my $inputs_sets_array_ref = deep_get($product_ref, "nutrition", "input_sets");
 
-	if (defined $inputs_sets_array_ref) {
+	if (defined $inputs_sets_array_ref and ref $inputs_sets_array_ref eq 'ARRAY') {
 		foreach my $input_set_ref (@{$inputs_sets_array_ref}) {
 			my $source = $input_set_ref->{source};
 			if (defined $source and ($source ne "estimate")) {
-				# We have at least one input set with a non-estimated source
-				return 1;
+				if (defined $input_set_ref->{nutrients} and ref $input_set_ref->{nutrients} eq 'HASH') {
+					if (grep {$_ !~ /^(nova|fruits-vegetables)/} keys %{$input_set_ref->{nutrients}}) {
+						return 1;
+					}
+				}
 			}
+		}
+	}
+
+	# Fallback for products with old nutrition schema (nutriments hash)
+	if (defined $product_ref->{nutriments} and ref $product_ref->{nutriments} eq 'HASH') {
+		if (grep {$_ !~ /^(nova|fruits-vegetables)/} keys %{$product_ref->{nutriments}}) {
+			return 1;
 		}
 	}
 
