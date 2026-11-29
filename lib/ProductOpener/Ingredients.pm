@@ -7788,9 +7788,36 @@ my %ingredients_categories_and_types = (
 	sl => [
 		# oils
 		{
-			categories => ['rastlinska maščoba', 'rastlinska olja'],
-			types => ["palmina", "repična", "repično", "sončnično",],
-			alternate_names => ["<type>", "<type> olje"],
+			categories => ['rastlinska olja', 'rastlinski olji', 'rastlinsko olje'],
+			types => [
+				"karitejeva", "kokosov oreh", "kokosova", "kokosovo",
+				"koruzno", "laneno", "oljna ogrščica", "oljna palma",
+				"palma", "palmina koščica", "palmine koščice", "palmina",
+				"palmino", "palmova", "palmovo", "repična",
+				"repično", "shea", "sojina", "sojino",
+				"sončnica", "sončnično",
+			],
+			alternate_names => ["<type> olje", "<type>"],
+		},
+		# fats
+		{
+			categories => [
+				'rastlinska maščoba',
+				'rastlinska mast',
+				'rastlinska olja in maščobe',
+				'rastlinske maščobe',
+				'rastlinske maščobe in olja',
+				'rastlinski maščobi',
+			],
+			types => [
+				"karitejeva", "kokosov oreh", "kokosova", "kokosovo",
+				"koruzno", "laneno", "oljna ogrščica", "oljna palma",
+				"palma", "palmina koščica", "palmine koščice", "palmina",
+				"palmino", "palmova", "palmovo", "repična",
+				"repično", "shea", "sojina", "sojino",
+				"sončnica", "sončnično",
+			],
+			alternate_names => ["<type> maščoba", "<type> olje", "<type>"],
 		},
 		# starch
 		{
