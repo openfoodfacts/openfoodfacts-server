@@ -1695,4 +1695,14 @@ foreach my $test (
 	is(protect_compound_unit_slashes($test->[0]), $test->[1], "compound unit slashes: $test->[0]");
 }
 
+# a footnote legend naming the organic label is removed, its symbol becomes the label
+foreach my $test (
+	["cs", "cukr*, sůl. *z ekologického zemědělství", "cukr Bio, sůl."],
+	["cs", "mléko*, kultury. * produkt kontrolovaného ekologického zemědělství", "mléko Bio, kultury."],
+	["cs", "mléko*, kultury. *viz obal", "mléko*, kultury. *viz obal"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "organic legend: $test->[0] / $test->[1]");
+}
+
 done_testing();
