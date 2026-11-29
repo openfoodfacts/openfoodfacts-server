@@ -242,4 +242,52 @@ use ProductOpener::Tags qw/%writable_tags_fields @writable_tags_fields_list/;
 	is($blame_ref->{fields}{brands}{value}, 'Brand A', 'brands preserves scalar string in blame value');
 }
 
+# Test 6: fallback for legacy revisions without tags_sources
+{
+	my $changes_ref = [
+		{
+			rev => 1,
+			t => 1000,
+			userid => 'user1',
+		},
+		{
+			rev => 2,
+			t => 2000,
+			userid => 'user2',
+		},
+	];
+
+	# Mock products without tags_sources key (e.g. legacy schema or simple mocks)
+	my $rev1_product = {
+		code => '1234567890',
+		rev => 1,
+		last_modified_t => 1000,
+		categories_tags => [],
+	};
+	my $rev2_product = {
+		code => '1234567890',
+		rev => 2,
+		last_modified_t => 2000,
+		categories_tags => ['en:walnut-cakes'],
+	};
+
+	my $mock = mock 'ProductOpener::Products' => (
+		override => [
+			retrieve_product => sub ($product_id, $include_deleted = 0, $rev = undef) {
+				return $rev == 1 ? $rev1_product : $rev2_product;
+			},
+			compute_completeness_and_missing_tags => sub {return;},
+		],
+	);
+
+	my $blame_ref = {};
+	compute_product_history_and_completeness($rev2_product, $changes_ref, $blame_ref);
+
+	my $rev2_diffs = $changes_ref->[1]{diffs};
+	ok(defined $rev2_diffs, 'rev 2 has diffs defined for legacy product');
+	ok(defined $rev2_diffs->{fields}, 'rev 2 has fields diffs defined for legacy product');
+	ok(defined $rev2_diffs->{fields}{add}, 'rev 2 has fields add diffs for categories');
+	is($rev2_diffs->{fields}{add}, ['categories'], 'categories addition detected in fallback without tags_sources');
+}
+
 done_testing();

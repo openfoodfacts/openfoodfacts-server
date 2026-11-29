@@ -2665,16 +2665,18 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				next if defined $current{fields}{$tag_field} and $current{fields}{$tag_field} ne '';
 
 				my @user_tags;
-				if (defined $product_ref->{tags_sources}{$tag_field}) {
-					foreach my $source (sort keys %{$product_ref->{tags_sources}{$tag_field}}) {
-						next if $source eq 'ingredients';
-						my $source_tags = $product_ref->{tags_sources}{$tag_field}{$source}{tags};
-						if (defined $source_tags and ref($source_tags) eq 'ARRAY') {
-							push @user_tags, @$source_tags;
+				if (exists $product_ref->{tags_sources}) {
+					if (defined $product_ref->{tags_sources} and defined $product_ref->{tags_sources}{$tag_field}) {
+						foreach my $source (sort keys %{$product_ref->{tags_sources}{$tag_field}}) {
+							next if $source eq 'ingredients';
+							my $source_tags = $product_ref->{tags_sources}{$tag_field}{$source}{tags};
+							if (defined $source_tags and ref($source_tags) eq 'ARRAY') {
+								push @user_tags, @$source_tags;
+							}
 						}
 					}
 				}
-				elsif (not exists $product_ref->{tags_sources}) {
+				else {
 					# Fallback for old schema revisions or test mocks without tags_sources
 					my $tags_key = $tag_field . '_tags';
 					if (    defined $product_ref->{$tags_key}
