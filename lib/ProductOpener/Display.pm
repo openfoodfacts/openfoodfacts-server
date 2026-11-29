@@ -4234,7 +4234,7 @@ sub get_all_request_params ($request_ref) {
 	my %params = map {$_ => decode("utf8", single_param($_))} multi_param();
 
 	# Add params from the JSON body if any (JSON body overwrites CGI params if there is a conflict)
-	if (defined $request_ref->{body_json}) {
+	if (defined $request_ref->{body_json} && ref($request_ref->{body_json}) eq 'HASH') {
 		@params{keys %{$request_ref->{body_json}}} = values %{$request_ref->{body_json}};
 	}
 
