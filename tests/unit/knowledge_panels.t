@@ -358,7 +358,11 @@ foreach my $ingredients_nutrition_first (0, 1) {
 		ok(!$panels_ref->{health_card}{expanded}, "health card collapsed");
 		ok(!$panels_ref->{environment_card}{expanded}, "environment card collapsed");
 		ok(!$panels_ref->{report_problem_card}{expanded}, "report a problem card collapsed");
-		like($panels_ref->{health_card}{title_element}{subtitle}, qr/Nutri-Score/, "health card summary");
+		like(
+			$panels_ref->{health_card}{title_element}{subtitle},
+			qr/^Nutri-Score [^\n]+\n\S/,
+			"health card summary, one item per line"
+		);
 		is($health_lists_ingredients, 0, "ingredients only in the ingredients card");
 	}
 	else {

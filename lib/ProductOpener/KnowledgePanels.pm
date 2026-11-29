@@ -1464,12 +1464,12 @@ sub create_manufacturing_place_panel ($product_ref, $target_lc, $target_cc, $opt
 
 =head2 panel_titles_summary ($panels_ref, @panel_ids)
 
-Join the titles of the existing panels among @panel_ids, to summarize a collapsed card in its subtitle.
+Join the titles of the existing panels among @panel_ids, one per line, to summarize a collapsed card in its subtitle.
 
 =cut
 
 sub panel_titles_summary ($panels_ref, @panel_ids) {
-	return join(' - ', grep {$_} map {deep_get($panels_ref, $_, qw(title_element title))} @panel_ids);
+	return join("\n", grep {$_} map {deep_get($panels_ref, $_, qw(title_element title))} @panel_ids);
 }
 
 =head2 create_health_card_panel ( $product_ref, $target_lc, $target_cc, $options_ref, $request_ref)

@@ -14,7 +14,7 @@
         [% END %]
         "title": "[% edq(lang('environment_card_title')) %]",
         [% IF panel.summary %]
-        "subtitle": "[% edq(panel.summary) %]",
+        "subtitle": `[% panel.summary %]`,
         [% END %]
     },    
     "elements": [
