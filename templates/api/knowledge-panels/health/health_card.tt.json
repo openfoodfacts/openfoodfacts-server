@@ -9,6 +9,9 @@
         "health"
     ],
     "title_element": {
+        [% IF panels.nutriscore_2023.title_element.icon_url.defined %]
+        "icon_url": "[% panels.nutriscore_2023.title_element.icon_url %]",
+        [% END %]
         "title": "[% edq(lang('health')) %]",
         [% IF panel.summary %]
         "subtitle": "[% edq(panel.summary) %]",
