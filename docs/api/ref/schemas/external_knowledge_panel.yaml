@@ -58,6 +58,10 @@ properties:
     type: string
     description: Machine id of the section this panel belongs to (e.g. `animal_welfare`).
     example: "animal_welfare"
+  section_title:
+    type: string
+    description: Localized title of the section this panel belongs to.
+    example: "Animal welfare"
   scope:
     type: string
     description: Visibility scope of the panel.
@@ -106,6 +110,7 @@ examples:
       provider_name: "Empreinte Souffrance"
       provider_website: "https://empreinte-souffrance.org/"
       section: "animal_welfare"
+      section_title: "Animal welfare"
       filters:
         categories: ["en:chicken-eggs"]
         countries: ["fr", "world"]
