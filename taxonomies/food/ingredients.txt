@@ -1190,7 +1190,7 @@ cs: bakterie mléčného kvašení, mléčné ferminty, mlékařská kultura, ml
 da: yoghurtkultur, starterkultur, mælkesyrekultur, mælkesyrekulturer, ostekulturer
 de: Milchfermenten, Milchsäurekulturen, Milchsäurebakterienkultur, Milchsäurebakterien, Käsekultur, Milchsäurebakterienkulturen, Joghurtkulturen, lebende Joghurtkulturen, Säuerungskulturen, milchsauer vergoren, Milchsäuerungskulturen, Milchsäurekultur, Käsereikulturen, Starterkultur, Starterkulturen, Biogarde-Markenkulturen, Milchfermente
 el: γαλακτικά ένζυμα, οξυγαλακτική καλλιέργεια, οξυγαλακτικές καλλιέργειες
-es: fermentos lácticos, fermentos lácteos, cultivos lácticos, ferments del yogur, cultivos de bacterias lácticas especificas, cultivos lácticos específicos
+es: fermentos lácticos, fermentos lácteos, cultivos lácticos, cultivos lácteos, ferments del yogur, fermentos de yogurt, fermento de yogurt, cepas de yogurt, cultivos de bacterias lácticas específicas, cultivos lácticos específicos
 et: juuretis
 fi: maitohappokäyte, maitohappokannat, maitohappoviljelmä, elävä jogurttiviljelmä, elävä jogurttibakteeriviljelmä, elävät jogurttibakteeriviljelmät, maitohappobakteeriviljelmä, maitohappobakteeriviljelmät, maitohappobakteerit, maitohappobakteerikanta, maitohappobakteerikannat, juustoviljelmä, juustoviljelmät, hapankulttuuri, jogurttihapate, maitohappobakteeri, käynnistin kulttuuri
 fr: ferment lactique, ferments lactique, ferments lactiques, ferment lactiques, culture de bactéries lactiques, cultures lactiques, ferment lactique du yaourt, ferments lactiques du yaourt, ferments vivants du yaourt, bactéries lactiques, ferments lactiques naturels, levain lactique
@@ -1218,7 +1218,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Lactic_acid_bacteria
 < en: microbial culture
 en: probiotic cultures
 de: probiotische Kulturen
-es: cultivos probióticos
+es: cultivos probióticos, cepas probióticas, bacterias probióticas
 fr: ferments probiotiques, cultures probiotiques
 hr: probiotičke kulture
 hu: probiotikus kultúrák, probiotikus kultúra, probiotikum kultúrák, probiotikum kultúra
@@ -1317,7 +1317,7 @@ en: bifidus, bifidus culture
 bg: бифидус
 ca: Bifidus, Bifidobacteri
 de: Bifidus
-es: bifidus, Bifidobacterium, bifidobacterias, cultivos bifidus
+es: bifidus, cultivos bifidus, bifidobacterium, bifidobacterias
 et: Bifidobakter
 fa: بیفیدوباکتر
 fi: bifidus, bifidus-viljelmä
@@ -1366,7 +1366,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Bifidobacterium_bifidum
 < en: bifidus
 en: Bifidobacterium lactis, Bifidobacterium animalis, B. lactis, B. animalis
 xx: Bifidobacterium lactis, B. lactis
-es: Bifidobacterium lactis, Bifidobacterium animalis sp lactis
+es: Bifidobacterium lactis, Bifidobacterium animalis sp lactis, Bifidobacterium animalis ssp. lactis
 hr: bifidobacterium animalis BB-12
 sv: Bifidobacterium lactis
 description:en: BIFIDOBACTERIUM ANIMALIS is a gram-positive, anaerobic, rod-shaped bacterium of the Bifidobacterium genus which can be found in the large intestines of humans. Both old names B. animalis and B. lactis are still used on product labels, as this species is frequently used as a probiotic. In most cases, which subspecies is used in the product is not clear. Several companies have attempted to trademark particular strains, and as a marketing technique, have invented scientific-sounding names for the strains.
@@ -1605,14 +1605,15 @@ wikipedia:en: https://en.wikipedia.org/wiki/Lactococcus_lactis
 < en: lactic ferments
 en: Lactococcus cremoris, Lactococcus lactis subsp. cremoris, Lactococcus lactis ssp. cremoris
 xx: Lactococcus cremoris, Lactococcus lactis subsp. cremoris, Lactococcus lactis ssp. cremoris
+es: Lactococcus cremoris
 
 < en: lactic ferments
 en: Leuconostoc mesenteroides
 xx: Leuconostoc mesenteroides
 
 < en: lactic ferments
-en: Streptococcus thermophilus, s.thermophilus
-xx: Streptococcus thermophilus, s.thermophilus
+en: Streptococcus thermophilus, S. thermophilus, Streptococcus salivarius subsp. thermophilus
+xx: Streptococcus thermophilus, S. thermophilus, Streptococcus salivarius subsp. thermophilus
 bg: streptococcus thermophilus, Streptococcus salivarius subsp. thermophilus
 de: Streptococcus thermophilus, Str. thermophilus
 es: Streptococcus thermophilus, thermophilus
@@ -4098,7 +4099,7 @@ cs: Jogurt
 da: Yoghurt
 de: Joghurt, Jogurt
 el: γιαούρτι
-es: Yogur
+es: yogur, yogurt
 fi: jogurtti, jukurtti, jugurtti
 fr: yaourt, yogourt, yahout, yoghourt
 hr: jogurt
@@ -16515,6 +16516,7 @@ it: olio di anacardi
 
 < en: cocoa
 < en: vegetable fat
+< en: cocoa paste
 en: cocoa butter, cacao butter, cocoa fat
 ar: زبدة الكاكاو
 bg: какаово масло
@@ -16574,7 +16576,7 @@ description:en: COCOA BUTTER is a pale-yellow, edible vegetable fat extracted fr
 ecobalyse_alias:en: cocoa-butter-fr-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: FRUITS A COQUES
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 0ea5f5a0-51d9-41da-9ac4-cb60f3ddb86c
 ecobalyse_name:fr: Beurre de cacao par défaut (2025)
 ecobalyse_origins_en_europe_and_maghreb_alias:en: cocoa-butter-eu-2025
@@ -37387,11 +37389,13 @@ vegetarian:en: yes
 wikidata:en: Q45912917
 
 < en: cocoa
+< en: cocoa paste
 en: raw cocoa
 fr: cacao cru
 # 20@2019-06-09
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa processed with alkali, alkalized cocoa
 de: Kakao mit Alkalisalzen versetzt
 es: Cacao procesado con álcali
@@ -37401,6 +37405,7 @@ it: Cacao trattato con agenti alcalinizzanti
 pl: kakao alkalizowane
 
 < en: cocoa
+< en: cocoa paste
 en: fat reduced cocoa, reduced fat cocoa, low fat cocoa, lean cocoa
 bg: какао с намалено съдържание на мазнини, какао с намалено маслено съдържание
 ca: cacau desgreixat
@@ -37431,6 +37436,7 @@ fr: cacao fortement dégraissé
 hr: kakao sa smanjenim udjelom masti
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa paste, cocoa mass, chocolate liquor
 bg: какаова маса, какао маса
 bs: kakao masa
@@ -37439,7 +37445,7 @@ cs: kakaová hmota
 da: kakaomasse
 de: Kakaomasse
 el: κακαόμαζα, μάζα κακάο, μάζα κακάου
-es: Pasta de cacao, masa del cacao, masa de cacao
+es: pasta de cacao, masa de cacao, masa del cacao, licor de cacao, licor de cocoa
 et: kakaomass, kakaopasta
 fi: kaakaomassa, kaakaomassaa
 fr: pâte de cacao, cacao en pâte, masse de cacao
@@ -37473,14 +37479,13 @@ ciqual_proxy_food_name:fr: Beurre de cacao
 ecobalyse_proxy_alias:en: cocoa-bean-non-eu
 ecobalyse_proxy_category:en: fruits_and_vegetables
 ecobalyse_proxy_crop_group:en: ARBORICULTURE
-ecobalyse_proxy_default_origin:en:
+ecobalyse_proxy_default_origin:en: 
 ecobalyse_proxy_id:en: 35d0ffc8-3043-5012-86f3-4401ab37c5cf
 ecobalyse_proxy_name:fr: Fève de cacao HORS UE
 ecobalyse_proxy_scenario:en: import
 ecobalyse_proxy_transport_cooling:en: always
 wikidata:en: Q1721876
 
-< en: cocoa paste
 en: cocoa paste processed with alkali, alkalized cocoa paste
 de: Kakaopaste mit Alkalisalzen versetzt
 es: Pasta de cacao procesada con álcali.
@@ -37489,6 +37494,7 @@ hr: kakao pasta obrađena alkalijom
 it: pasta di cacao lavorata con alcali
 
 < en: cocoa
+< en: cocoa paste
 #en:processing:en:powder
 en: cocoa powder
 ar: مسحوق الكاكاو
@@ -37536,7 +37542,7 @@ ciqual_food_name:fr: Cacao, non sucré, poudre soluble
 ecobalyse_alias:en: cocoa-powder-non-ue-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: FRUITS A COQUES
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 3d7f808b-77c5-4207-968d-feea6dfd9496
 ecobalyse_name:fr: Poudre de cacao par défaut (2025)
 ecobalyse_origins_en_europe_and_maghreb_alias:en: cocoa-powder-ue-2025
@@ -37614,6 +37620,7 @@ sr: kakao prah sa redukovanim sadržajem kakao maslaca
 sv: kakaopulver med reducerad kakaosmörhalt
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa solids
 el: στερεά κακάο, στερεά συστατικά κακάο
 fr: cacao sec
@@ -37622,7 +37629,6 @@ it: cacao solido
 wikipedia:en: https://en.wikipedia.org/wiki/Cocoa_solids
 
 < en: cocoa butter
-< en: cocoa paste
 en: cocoa mass and cocoa butter
 de: Kakaomasse und Kakaobutter
 es: pasta de cacao y manteca de cacao
@@ -37639,6 +37645,7 @@ hr: organska kakao masa i organski kakao maslac
 it: massa di cacao biologica e burro di cacao biologico
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa extract
 bg: екстракт от какао
 de: Kakao-Extrakt
@@ -37648,6 +37655,7 @@ it: estratto di cacao
 nl: cacao-extract
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa bean, cocoa beans, cacao bean
 af: Kakaoboon
 bg: какаови зърна
@@ -37676,7 +37684,7 @@ zh: 可可豆
 ecobalyse_alias:en: cocoa-bean-non-eu
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: ARBORICULTURE
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 35d0ffc8-3043-5012-86f3-4401ab37c5cf
 ecobalyse_name:fr: Fève de cacao HORS UE
 ecobalyse_scenario:en: import
@@ -37718,6 +37726,7 @@ nl: gekaramelliseerde schilfers van cacaobonen
 # usage:es:pepitas de cacao caramelizadas (cacao, azúcar)
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa fiber
 af: Kakaovezel
 bg: какаови фибри
@@ -37741,6 +37750,7 @@ uk: какао-волокна
 zh: 可可纤维
 
 < en: cocoa
+< en: cocoa paste
 en: cocoa shell nibs
 sv: kakaoskalsbitar
 
@@ -98693,7 +98703,7 @@ da: fiber
 de: Faser, Nahrungsfasern
 el: ίνα, εδώδιμες ίνες
 eo: fibro
-es: fibra, fibra alimentaria, fibras vegetales
+es: fibra, fibra dietaria, fibras dietarias, fibra alimentaria, fibras alimentarias
 et: Kiud
 eu: zuntz
 fa: الیاف
@@ -101728,6 +101738,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Speculaas
 
 < en: biscuit
 < en: cocoa
+< en: cocoa paste
 en: cocoa biscuit
 hr: keks od kakaa, kakov keksa, kakao keksi
 it: biscotto al cacao
