@@ -212,6 +212,7 @@ $symbols_regexp = join('|', @symbols);
 	hr => "sadrže",
 	it => "contengono",
 	lt => "yra",
+	nb => "inneholder",
 	nl => "bevat",
 	pl => "zawiera|zawierają",
 	ro => "con[țţt]ine|con[țţt]in",

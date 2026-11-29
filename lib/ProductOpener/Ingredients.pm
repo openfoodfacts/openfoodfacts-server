@@ -9432,12 +9432,13 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 	my $before_allergen = "";
 	my $after_allergen = "";
 
-	my $contains_regexp = $contains_regexps{$language} || "";
 	my $may_contain_regexp = $may_contain_regexps{$language} || "";
+	my $contains_or_may_contain_regexp
+		= join('|', grep {defined} ($contains_regexps{$language}, $may_contain_regexps{$language}));
 
 	# allergen or trace?
 
-	if ($allergen =~ /\b($contains_regexp|$may_contain_regexp)\b/i) {
+	if (($contains_or_may_contain_regexp ne "") and ($allergen =~ /\b($contains_or_may_contain_regexp)\b/i)) {
 		$before_allergen .= $` . $1;
 		$allergen = $';
 	}
@@ -9454,7 +9455,7 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 		}
 	}
 
-	if (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i) {
+	if (($may_contain_regexp ne "") and (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i)) {
 		$field = "traces";
 		#print STDERR "traces (before_allergen: $before_allergen - before: $before)\n";
 	}
