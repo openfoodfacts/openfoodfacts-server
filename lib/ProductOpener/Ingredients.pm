@@ -7202,6 +7202,26 @@ Returns $original unchanged if the abbreviated form is itself a known ingredient
 
 =cut
 
+=head2 join_expanded_compound_words ( $ingredients_lc, $complete_word, @expanded_words )
+
+Returns the expanded words separated by commas ("roggebloem, tarwebloem"),
+or only $complete_word if all the expanded words are synonyms of the same ingredient:
+Finnish "aromi- ja makuaineet" -> "makuaineet", as "aromiaineet" and "makuaineet" are both flavourings,
+and listing them separately would count 1 ingredient twice.
+
+=cut
+
+sub join_expanded_compound_words ($ingredients_lc, $complete_word, @expanded_words) {
+	my %ingredient_ids = ();
+	foreach my $expanded_word (@expanded_words) {
+		$ingredient_ids{canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $expanded_word)} = 1;
+	}
+	if (scalar(keys %ingredient_ids) == 1) {
+		return $complete_word;
+	}
+	return join(", ", @expanded_words);
+}
+
 sub expand_shared_end_compound_words ($ingredients_lc, $first_words, $and_word, $complete_word, $original) {
 	if (exists_taxonomy_entry($ingredients_lc, "ingredients", "$first_words- $and_word $complete_word")) {
 		return $original;
@@ -7216,7 +7236,23 @@ sub expand_shared_end_compound_words ($ingredients_lc, $first_words, $and_word, 
 		push @expanded_words, $expanded_word;
 	}
 	push @expanded_words, $complete_word;
-	return join(", ", @expanded_words);
+	return join_expanded_compound_words($ingredients_lc, $complete_word, @expanded_words);
+}
+
+=head2 expand_shared_start_compound_words ( $ingredients_lc, $complete_word, $last_word, $original )
+
+Callback for develop_dash_abbreviated_compound_words(): "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
+
+Returns $original unchanged if $last_word cannot be completed with the start of $complete_word to make a known ingredient.
+
+=cut
+
+sub expand_shared_start_compound_words ($ingredients_lc, $complete_word, $last_word, $original) {
+	my $expanded_word = complete_word_with_shared_start($ingredients_lc, $complete_word, $last_word);
+	if (not defined $expanded_word) {
+		return $original;
+	}
+	return join_expanded_compound_words($ingredients_lc, $complete_word, $complete_word, $expanded_word);
 }
 
 =head2 develop_dash_abbreviated_compound_words ( $ingredients_lc, $text, $and_without_spaces )
@@ -7254,7 +7290,7 @@ sub develop_dash_abbreviated_compound_words ($ingredients_lc, $text, $and_withou
 	$text =~ s/
 		(?<![\p{L}-])
 		(\p{L}{3,})\s+(?:$and_without_spaces)\s*-\s*(\p{L}{3,})\b
-		/my $expanded = complete_word_with_shared_start($ingredients_lc, $1, $2); defined $expanded ? "$1, $expanded" : $&/igex;
+		/expand_shared_start_compound_words($ingredients_lc, $1, $2, $&)/igex;
 
 	return $text;
 }

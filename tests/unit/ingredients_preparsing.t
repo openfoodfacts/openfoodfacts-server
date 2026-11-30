@@ -1523,8 +1523,9 @@ foreach my $test (
 	['et', "suhkur - sool", "suhkur - sool"],
 	['et', "suhkur - jahu", "suhkur - jahu"],
 	# other languages are unchanged
-	# Finnish: the dash is kept as a separator by this rule, but the compound words are then developed
-	['fi', "aromi - ja makuaineet", "aromiaineet, makuaineet"],
+	# Finnish: the dash is kept as a separator by this rule, but the compound words are then developed,
+	# and as "aromiaineet" and "makuaineet" are both flavourings, we keep only 1 ingredient
+	['fi', "aromi - ja makuaineet", "makuaineet"],
 	['fr', "sel - et poivre", "sel - poivre"],
 	)
 {
@@ -1544,13 +1545,14 @@ foreach my $test (
 	['de', "Weizenkeime und -kleie, Salz", "Weizenkeime, Weizenkleie, Salz"],
 	# examples from products in each language
 	['de', "Kuh-, Ziegen- und Schafsmilch", "Kuhmilch, Ziegenmilch, Schafsmilch"],
-	['de', "Farbstoff: Eisenoxide und -hydroxide", "Farbstoff: Eisenoxide, Eisenhydroxide"],
+	# "Eisenoxide" and "Eisenhydroxide" are the same additive (E172): kept as 1 ingredient
+	['de', "Farbstoff: Eisenoxide und -hydroxide", "Farbstoff: Eisenoxide"],
+	['fi', "kalsiumkarbonaatti ja -fosfaatti", "kalsiumkarbonaatti, kalsiumfosfaatti"],
 	['de', "Weizen- und Roggenvollkornmehl", "Weizenvollkornmehl, Roggenvollkornmehl"],
 	['nl', "citroensap en -pulp", "citroensap, citroenpulp"],
 	['nl', "zonnebloem- en katoenzaadolie", "zonnebloemolie, katoenzaadolie"],
 	['sv', "gris- och nötkött", "griskött, nötkött"],
 	['fi', "rapsi- ja oliiviöljy", "rapsiöljy, oliiviöljy"],
-	['fi', "kalsiumkarbonaatti ja -fosfaatti", "kalsiumkarbonaatti, kalsiumfosfaatti"],
 	['nb', "syrer (melke- og sitronsyre)", "syrer (melkesyre, sitronsyre)"],
 	['da', "syre (mælke- og citronsyre)", "syre (mælkesyre, citronsyre)"],
 	['et', "hakkliha (sea- ja veiseliha)", "hakkliha (sealiha, veiseliha)"],
@@ -1558,6 +1560,9 @@ foreach my $test (
 	['de', "MALZ- und Maisextraktpulver", "MALZEXTRAKTPULVER, Maisextraktpulver"],
 	['da', "emulgator (solsikke- og SOJALECITHIN)", "emulgator (solsikkelecithin, SOJALECITHIN)"],
 	# unchanged: no known compound word, mono- and di- prefixes, language without compound words
+	# all the expanded words are the same ingredient: keep only 1 ingredient
+	['fi', "luontaiset aromi- ja makuaineet", "luontaiset makuaineet"],
+	['fi', "sokeri, aromi- ja makuaineet, suola", "sokeri, makuaineet, suola"],
 	['nl', "suiker - en zout", "suiker - en zout"],
 	# the first word is the start of the complete word: we must not rebuild the complete word
 	# ("palm" + "pitolie"), but we can find the shared end ("palm" + "olie")
