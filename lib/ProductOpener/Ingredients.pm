@@ -7155,6 +7155,129 @@ sub is_compound_word_with_dash ($word_lc, $compound_word) {
 	}
 }
 
+# Languages where compound words that share a part can be abbreviated with a dash:
+# "rogge- en tarwebloem" (shared end), "tarwekiemen en -zemelen" (shared start)
+my %languages_with_dash_abbreviated_compound_words = map {$_ => 1} qw(da de et fi is nb nl no sv);
+
+=head2 is_known_ingredient ( $ingredients_lc, $name )
+
+Returns 1 if $name (in language $ingredients_lc) is an existing entry or synonym of the ingredients taxonomy, 0 otherwise.
+
+=cut
+
+sub is_known_ingredient ($ingredients_lc, $name) {
+	my $tagid = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $name);
+	return exists_taxonomy_tag("ingredients", $tagid) ? 1 : 0;
+}
+
+=head2 complete_word_with_shared_end ( $ingredients_lc, $first_word, $complete_word )
+
+In "rogge- en tarwebloem", "rogge" ($first_word) shares its end with "tarwebloem" ($complete_word).
+
+Returns $first_word completed with the longest end of $complete_word that makes a known ingredient
+(e.g. "roggebloem"), or undef if there is none.
+
+=cut
+
+sub complete_word_with_shared_end ($ingredients_lc, $first_word, $complete_word) {
+	# try the longest ends first: "Weizen- und Roggenvollkornmehl" -> "Weizenvollkornmehl" rather than "Weizenmehl"
+	# the end must leave at least 1 letter of $complete_word, and be at least 3 letters long
+	for (my $start = 1; $start <= length($complete_word) - 3; $start++) {
+		my $candidate = $first_word . substr($complete_word, $start);
+		if (is_known_ingredient($ingredients_lc, $candidate)) {
+			return $candidate;
+		}
+	}
+	return;
+}
+
+=head2 complete_word_with_shared_start ( $ingredients_lc, $complete_word, $last_word )
+
+In "tarwekiemen en -zemelen", "zemelen" ($last_word) shares its start with "tarwekiemen" ($complete_word).
+
+Returns $last_word preceded by the longest start of $complete_word that makes a known ingredient
+(e.g. "tarwezemelen"), or undef if there is none.
+
+=cut
+
+sub complete_word_with_shared_start ($ingredients_lc, $complete_word, $last_word) {
+	# try the longest starts first, they must leave at least 1 letter of $complete_word, and be at least 2 letters long
+	for (my $length = length($complete_word) - 1; $length >= 2; $length--) {
+		my $candidate = substr($complete_word, 0, $length) . $last_word;
+		if (is_known_ingredient($ingredients_lc, $candidate)) {
+			return $candidate;
+		}
+	}
+	return;
+}
+
+=head2 expand_shared_end_compound_words ( $ingredients_lc, $first_words, $and_word, $complete_word, $original )
+
+Callback for develop_dash_abbreviated_compound_words(): "rogge- , spelt- en tarwebloem" -> "roggebloem, speltbloem, tarwebloem"
+
+$first_words contains the words with a dash before $and_word, $complete_word the full word after it.
+Returns $original unchanged if the abbreviated form is itself a known ingredient
+(e.g. Estonian "lõhna- ja maitseained" for flavouring), or if one of the completed words is not a known ingredient.
+
+=cut
+
+sub expand_shared_end_compound_words ($ingredients_lc, $first_words, $and_word, $complete_word, $original) {
+	if (is_known_ingredient($ingredients_lc, "$first_words- $and_word $complete_word")) {
+		return $original;
+	}
+	my @expanded_words = ();
+	foreach my $first_word (split(/[\s,-]+/, $first_words)) {
+		next if $first_word eq '';
+		my $expanded_word = complete_word_with_shared_end($ingredients_lc, $first_word, $complete_word);
+		if (not defined $expanded_word) {
+			return $original;
+		}
+		push @expanded_words, $expanded_word;
+	}
+	push @expanded_words, $complete_word;
+	return join(", ", @expanded_words);
+}
+
+=head2 develop_dash_abbreviated_compound_words ( $ingredients_lc, $text, $and_without_spaces )
+
+In languages with compound words, two words that share a part can be abbreviated with a dash:
+
+- shared end: "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "Weizen- und Roggenmehl" -> "Weizenmehl, Roggenmehl"
+- shared start: "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen", "Weizenkeime und -kleie" -> "Weizenkeime, Weizenkleie"
+
+The split point is not known, so we try all of them and keep the first one that gives a known ingredient
+in the taxonomy. If there is none, the text is left unchanged.
+
+This is called after the dashes have been normalized (so "rogge- en" may have become "rogge - en"),
+and after develop_ingredients_categories_and_types() which handles some of those cases with the category
+(e.g. Danish "solsikke- og rapsolie" -> "olie (solsikkeolie, rapsolie)").
+
+Returns the modified $text.
+
+=cut
+
+sub develop_dash_abbreviated_compound_words ($ingredients_lc, $text, $and_without_spaces) {
+
+	return $text if not $languages_with_dash_abbreviated_compound_words{$ingredients_lc};
+
+	# mono-, di-, tri- prefixes are handled separately: "mono- en diglyceriden" must stay 1 ingredient (E471)
+	my $multi_prefix = '(?:mono|di|tri|tetra|poly)';
+
+	# shared end: "rogge- en tarwebloem", "rogge-, spelt- en tarwebloem"
+	$text =~ s/
+		(?<![\p{L}-])
+		((?:(?!$multi_prefix\b)\p{L}{2,}\s*-\s*,\s*)*(?!$multi_prefix\b)\p{L}{2,})\s*-\s*($and_without_spaces)\s+(\p{L}{3,})\b
+		/expand_shared_end_compound_words($ingredients_lc, $1, $2, $3, $&)/igex;
+
+	# shared start: "tarwekiemen en -zemelen"
+	$text =~ s/
+		(?<![\p{L}-])
+		(\p{L}{3,})\s+(?:$and_without_spaces)\s*-\s*(\p{L}{3,})\b
+		/my $expanded = complete_word_with_shared_start($ingredients_lc, $1, $2); defined $expanded ? "$1, $expanded" : $&/igex;
+
+	return $text;
+}
+
 # additive class + additive (e.g. "colour caramel" -> "colour : caramel"
 # warning: the additive class may also be the start of the name of an additive.
 # e.g. "regulatory kwasowości: kwas cytrynowy i cytryniany sodu." -> "kwas" means acid / acidifier.
@@ -8533,16 +8656,16 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "mono - et diglycérides", "mono-et diglycérides", "di - et triphosphates", "tri - and dicalcium phosphate"
 	# -> "mono- et diglycérides", "di- et triphosphates", "tri- and dicalcium phosphate"
 	my $multi_prefix = '(?:mono|di|tri|tetra|poly)';
-	$text =~ s/\b($multi_prefix)\s?-\s?($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
+	$text =~ s/\b($multi_prefix)\s*-\s*($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
 	# same with another short word (typo, or "and" in another language), so that the dash is not a separator
 	# and we keep 1 ingredient: "mono - ti digliceride" -> "mono- ti digliceride"
-	$text =~ s/\b($multi_prefix)\s?-\s?(\p{L}{1,3})\s+(?=$multi_prefix)/$1- $2 /ig;
+	$text =~ s/\b($multi_prefix)\s*-\s*(\p{L}{1,3})\s+(?=$multi_prefix)/$1- $2 /ig;
 	# "mono et diglycérides" -> "mono- et diglycérides"
 	$text =~ s/\b($multi_prefix)\s+($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
 	# "mono-diglycérides", "mono - di-glycérides" -> "mono- et diglycérides"
 	my ($first_and) = split(/\|/, $and);
 	$first_and =~ s/^\s+|\s+$//g;
-	$text =~ s/\b(mono)\s?-\s?(?=di\s?-?\s?gl[iy]c)/$1- $first_and /ig;
+	$text =~ s/\b(mono)\s*-\s*(?=di\s?-?\s?gl[iy]c)/$1- $first_and /ig;
 	# mono-glycéride -> monoglycérides, di-potassium -> dipotassium
 	# only before words of 4+ letters, so that we do not join "and" words of other languages ("mono - und")
 	# or "di-t-butyl"
@@ -8661,6 +8784,9 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	}
 
 	$text = develop_ingredients_categories_and_types($ingredients_lc, $text);
+
+	# "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
+	$text = develop_dash_abbreviated_compound_words($ingredients_lc, $text, $and_without_spaces);
 
 	#$log->debug("vitamins regexp", { regex => "s/($vitaminsprefixregexp)(:|\(|\[| )?(($vitaminssuffixregexp)(\/| \/ | - |,|, | et | and | y ))+/" }) if $log->is_debug();
 	#$log->debug("vitamins text", { vitaminssuffixregexp => $vitaminssuffixregexp }) if $log->is_debug();

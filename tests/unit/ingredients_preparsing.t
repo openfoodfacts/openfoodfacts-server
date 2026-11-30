@@ -1523,11 +1523,36 @@ foreach my $test (
 	['et', "suhkur - sool", "suhkur - sool"],
 	['et', "suhkur - jahu", "suhkur - jahu"],
 	# other languages are unchanged
-	['fi', "aromi - ja makuaineet", "aromi - ja makuaineet"],
+	# Finnish: the dash is kept as a separator by this rule, but the compound words are then developed
+	['fi', "aromi - ja makuaineet", "aromiaineet, makuaineet"],
 	['fr', "sel - et poivre", "sel - poivre"],
 	)
 {
 	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "dash before and: $test->[0] / $test->[1]");
+}
+
+# compound words abbreviated with a dash, sharing their end or their start
+foreach my $test (
+	# shared end
+	['nl', "rogge- en tarwebloem, zout", "roggebloem, tarwebloem, zout"],
+	['nl', "rogge - en tarwebloem", "roggebloem, tarwebloem"],
+	['nl', "rogge-, spelt- en tarwebloem", "roggebloem, speltbloem, tarwebloem"],
+	['de', "Weizen- und Roggenmehl, Salz", "Weizenmehl, Roggenmehl, Salz"],
+	# shared start
+	['nl', "tarwebloem, tarwekiemen en -zemelen, zout", "tarwebloem, tarwekiemen, tarwezemelen, zout"],
+	['nl', "tarwekiemen en - zemelen", "tarwekiemen, tarwezemelen"],
+	['de', "Weizenkeime und -kleie, Salz", "Weizenkeime, Weizenkleie, Salz"],
+	# unchanged: no known compound word, mono- and di- prefixes, language without compound words
+	['nl', "suiker - en zout", "suiker - en zout"],
+	# the abbreviated form is itself a known ingredient (flavouring)
+	['et', "looduslikud lõhna- ja maitseained", "looduslikud lõhna- ja maitseained"],
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['de', "Mono- und Diglyceride von Speisefettsäuren", "Mono- und Diglyceride von Speisefettsäuren"],
+	['en', "wheat germ and -bran", "wheat germ and - bran"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "dash abbreviated compound words: $test->[0] / $test->[1]");
 }
 
 # mono-, di-, tri- prefixes (examples from products)
@@ -1544,6 +1569,9 @@ foreach my $test (
 	['en', "tri- and dicalcium phosphate", "tri- and dicalcium phosphate"],
 	['fr', "mono - et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono-et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
+	# several spaces after the dash
+	['nl', "mono-  en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "mono -  et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['en', "mono - and diglycerides", "mono- and diglycerides"],
 	['en', "mono-and diglycerides", "mono- and diglycerides"],
