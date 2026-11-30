@@ -1,0 +1,45 @@
+{
+    "level" :"info",
+    "topics": [
+        "orgs"
+    ],
+    "title_element": {
+        "title": `[% panel.name %]`,
+    },
+    "expanded": true,
+    "elements": [
+        [% IF panel.link %]
+        {
+            "element_type": "text",
+            "text_element": {
+                "html": `<p>&rarr; <a href="[% panel.link %]">[% lang('official_site') %]</a></p>`
+            }
+        },
+        [% END %]
+        [% FOREACH contact IN panel.contacts %]
+        {
+            "element_type": "text",
+            "text_element": {
+                "html": `<p><strong>[% lang("org_${contact.id}") %]</strong></p>
+[%- IF contact.name %]
+<p>[% contact.name %]</p>
+[%- END %]
+[%- IF contact.address %]
+<p>[% contact.address %]</p>
+[%- END %]
+[%- IF contact.email %]
+<p><a href="mailto:[% contact.email %]">[% contact.email %]</a></p>
+[%- ELSIF contact.link %]
+<p><a href="[% contact.link %]">[% lang('contact_form') %]</a></p>
+[%- END %]
+[%- IF contact.phone %]
+<p><a href="tel:[% contact.phone %]">[% contact.phone %]</a></p>
+[%- END %]
+[%- IF contact.info %]
+<p>[% contact.info %]</p>
+[%- END %]`
+            }
+        },
+        [% END %]
+    ]
+}
