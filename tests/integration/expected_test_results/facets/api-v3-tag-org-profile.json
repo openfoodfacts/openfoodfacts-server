@@ -1,0 +1,64 @@
+{
+   "errors" : [],
+   "result" : {
+      "id" : "tag_found",
+      "lc_name" : "",
+      "name" : ""
+   },
+   "status" : "success",
+   "tag" : {
+      "knowledge_panels" : {
+         "org_profile" : {
+            "elements" : [
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p>&rarr; <a href=\"https://acme.example.com\">Official site</a></p>"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p><strong>Customer service</strong></p>\n<p>ACME consumer service</p>\n<p>1 rue de la Paix\n75000 Paris</p>\n<p><a href=\"mailto:consumers@acme.example.com\">consumers@acme.example.com</a></p>\n<p><a href=\"tel:+33 1 23 45 67 89\">+33 1 23 45 67 89</a></p>"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p><strong>Commercial service</strong></p>\n<p>ACME sales</p>\n<p>Open Monday to Friday</p>"
+                  }
+               }
+            ],
+            "expanded" : true,
+            "level" : "info",
+            "title_element" : {
+               "title" : "ACME 'Foods'"
+            },
+            "topics" : [
+               "orgs"
+            ]
+         },
+         "root" : {
+            "elements" : [
+               {
+                  "element_type" : "panel",
+                  "panel_element" : {
+                     "panel_id" : "org_profile"
+                  }
+               }
+            ],
+            "expanded" : true,
+            "topics" : [
+               "tags",
+               ""
+            ],
+            "type" : "card"
+         }
+      },
+      "tagid" : "org-acme",
+      "tagtype" : "editors"
+   },
+   "tagid" : "org-acme",
+   "tagtype" : "editors",
+   "warnings" : []
+}
