@@ -3523,6 +3523,14 @@ Text to analyze
 								'^convient aux',
 							],
 
+							'et' => [
+								'^(?:Kakao )?vähemalt(?: \d{1,3}\s*% piimašokolaadis)?$',
+								'^Šokolaadis kakaod vähemalt',
+								'^(?:(?:Tume |piima)?šokolaad\s?-?\s?)?Kakao ?sisaldus(?: šokolaadis)? vähemalt',
+								'^(?:Piimašokolaad )?sisaldab lisaks kakaovõile (?:ka )?(?:teisi|muid) taimseid rasvu',
+								'^Sisaldab fenüülalaniini allikat$',
+							],
+
 							'fi' => [
 								'^(?:Täysjyvää|Kauraa) \d{1,3}\s*% leivän viljasta ja \d{1,3}\s*% leivän painosta$',
 								'^jyviä ja siemeniä \d{1,3}\s*% leivontaan käytettyjen jauhojen määrästä$',
@@ -5928,6 +5936,7 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 	my $a_of_b;
 
 	if (   ($ingredients_lc eq "en")
+		or ($ingredients_lc eq "et")
 		or ($ingredients_lc eq "hr")
 		or ($ingredients_lc eq "lt")
 		or ($ingredients_lc eq "lv"))
@@ -7606,6 +7615,27 @@ my %ingredients_categories_and_types = (
 		},
 	],
 
+	et => [
+		# oils
+		{
+			categories => ["taimne õli", "taimsed õlid",],
+			types => [
+				"võiseemniku", "palmituuma", "võiseemiku", "päevalille", "kookose", "kookos",
+				"palmi", "rapsi", "shea",
+			],
+			alternate_names => ["<type>õli", "<type>rasv", "<type>"],
+		},
+		# fats
+		{
+			categories => ["taimne rasv", "taimsed rasvad",],
+			types => [
+				"võiseemniku", "palmituuma", "võiseemiku", "päevalille", "kookose", "kookos",
+				"palmi", "rapsi", "shea",
+			],
+			alternate_names => ["<type>rasv", "<type>õli", "<type>"],
+		},
+	],
+
 	fr => [
 		# huiles
 		{
@@ -8096,6 +8126,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "cs")
 				or ($ingredients_lc eq "da")
 				or ($ingredients_lc eq "de")
+				or ($ingredients_lc eq "et")
 				or ($ingredients_lc eq "hr")
 				or ($ingredients_lc eq "lt")
 				or ($ingredients_lc eq "lv")
@@ -8711,6 +8742,16 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "lõhna - ja maitseaine" -> "lõhna- ja maitseaine"
 	if ($ingredients_lc eq "et") {
 		$text =~ s/(\p{L}) - ((?:$and_without_spaces)\s)/$1- $2/ig;
+		# "taimsed rasvad (rapsi-, palmi-, kookos-)" -> "taimsed rasvad (rapsi, palmi, kookos)"
+		$text =~ s/(\p{L})-(?=\s*[,)])/$1/g;
+		# "in variable proportions": "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
+		$text =~ s/\s*\b(?:muutuvas|varieeruvas) suhtes\b\s*/ /ig;
+		# "sh" (including) introduces sub-ingredients:
+		# "vürtsid (sh sinep)" -> "vürtsid (sinep)", "letsitiin sh soja, E475" -> "letsitiin (soja), E475"
+		$text =~ s/\(\s*sh\b\.?\s*/(/ig;
+		$text =~ s/(?<=[\p{L}_])\s+sh\b\.?\s+([^,;:()\[\]]+?)(?=\s*(?:[,;:)\]]|\.\s|\.?$))/ ($1)/ig;
+		# "Kakao: vähemalt 30% piimašokolaadis" is a cocoa content claim, not cocoa with a sub-ingredient
+		$text =~ s/\b(kakao):\s*(?=vähemalt\b)/$1 /ig;
 	}
 
 	# mono-, di-, tri-, tetra- and poly- prefixes followed by "and" and another prefix:

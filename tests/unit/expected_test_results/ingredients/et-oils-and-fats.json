@@ -1,0 +1,385 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 55.5555555555556,
+         "percent_max" : 100,
+         "percent_min" : 11.1111111111111,
+         "text" : "suhkur",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-fat",
+         "ingredients" : [
+            {
+               "ciqual_proxy_food_code" : "16129",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 11.1111111111111,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "palmirasv",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "16040",
+               "ecobalyse_id" : "927231a5-c0c4-560f-8e89-ca4b01795fe6",
+               "ecobalyse_name" : "Noix de coco décortiquée HORS UE",
+               "from_palm_oil" : "no",
+               "id" : "en:coconut-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 11.1111111111111,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "kookosrasv",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 22.2222222222222,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "taimne rasv",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "17130",
+               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:rapeseed-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 11.1111111111111,
+               "percent_max" : 33.3333333333333,
+               "percent_min" : 0,
+               "text" : "rapsiõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 11.1111111111111,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "taimne õli",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "16129",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 2.77777777777778,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "palmiõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17001",
+               "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:shea-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 1.38888888888889,
+               "percent_max" : 12.5,
+               "percent_min" : 0,
+               "text" : "sheaõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-kernel-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 1.38888888888889,
+               "percent_max" : 8.33333333333333,
+               "percent_min" : 0,
+               "text" : "palmituuma",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.55555555555556,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "taimsed õlid",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-fat",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "17130",
+               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:rapeseed-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 1.38888888888889,
+               "percent_max" : 20,
+               "percent_min" : 0,
+               "text" : "rapsiõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_proxy_food_code" : "16129",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.694444444444445,
+               "percent_max" : 10,
+               "percent_min" : 0,
+               "text" : "palmirasv",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "16040",
+               "ecobalyse_id" : "927231a5-c0c4-560f-8e89-ca4b01795fe6",
+               "ecobalyse_name" : "Noix de coco décortiquée HORS UE",
+               "from_palm_oil" : "no",
+               "id" : "en:coconut-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.694444444444445,
+               "percent_max" : 6.66666666666667,
+               "percent_min" : 0,
+               "text" : "kookosrasv",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.77777777777778,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "taimsed rasvad",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "et:täielikult hüdrogeenitud taimne rasv",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "16040",
+               "ecobalyse_id" : "927231a5-c0c4-560f-8e89-ca4b01795fe6",
+               "ecobalyse_name" : "Noix de coco décortiquée HORS UE",
+               "from_palm_oil" : "no",
+               "id" : "en:coconut-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 1.38888888888889,
+               "percent_max" : 16.6666666666667,
+               "percent_min" : 0,
+               "text" : "kookosrasv",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 1.38888888888889,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "täielikult hüdrogeenitud taimne rasv"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "17130",
+               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:rapeseed-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.347222222222221,
+               "percent_max" : 14.2857142857143,
+               "percent_min" : 0,
+               "text" : "rapsiõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "16129",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.347222222222221,
+               "percent_max" : 7.14285714285714,
+               "percent_min" : 0,
+               "text" : "palmiõli",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.694444444444443,
+         "percent_max" : 14.2857142857143,
+         "percent_min" : 0,
+         "text" : "taimsed õlid",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.347222222222221,
+         "percent_max" : 12.5,
+         "percent_min" : 0,
+         "text" : "sool",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "et:kookos",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 0.347222222222229,
+         "percent_max" : 11.1111111111111,
+         "percent_min" : 0,
+         "text" : "kookos"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil" : [
+         "en:palm-fat",
+         "en:palm-oil",
+         "en:palm-kernel-oil",
+         "en:palm-fat",
+         "en:palm-oil"
+      ],
+      "en:vegan-status-unknown" : [
+         "et:kookos"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "et:kookos"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "et",
+   "ingredients_n" : 21,
+   "ingredients_n_tags" : [
+      "21",
+      "21-30"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:vegetable-fat",
+      "en:vegetable-oil",
+      "en:vegetable-oil",
+      "en:vegetable-fat",
+      "et:täielikult hüdrogeenitud taimne rasv",
+      "en:vegetable-oil",
+      "en:salt",
+      "et:kookos",
+      "en:palm-fat",
+      "en:coconut-fat",
+      "en:rapeseed-oil",
+      "en:palm-oil",
+      "en:shea-oil",
+      "en:palm-kernel-oil",
+      "en:rapeseed-oil",
+      "en:palm-fat",
+      "en:coconut-fat",
+      "en:coconut-fat",
+      "en:rapeseed-oil",
+      "en:palm-oil"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:vegetable-fat",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:vegetable-oil",
+      "et:täielikult hüdrogeenitud taimne rasv",
+      "en:salt",
+      "et:kookos",
+      "en:palm-fat",
+      "en:palm-oil-and-fat",
+      "en:coconut-fat",
+      "en:coconut",
+      "en:fruit",
+      "en:rapeseed-oil",
+      "en:palm-oil",
+      "en:shea-oil",
+      "en:palm-kernel-oil",
+      "en:palm-kernel-oil-and-fat"
+   ],
+   "ingredients_text" : "suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 15,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:palm-kernel-oil",
+      "en:vegetable-fat",
+      "et:kookos",
+      "et:täielikult hüdrogeenitud taimne rasv"
+   ],
+   "ingredients_without_ciqual_codes_n" : 4,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:palm-kernel-oil",
+      "en:vegetable-fat",
+      "et:kookos",
+      "et:täielikult hüdrogeenitud taimne rasv"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 4,
+   "known_ingredients_n" : 19,
+   "lc" : "et",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 2
+}
