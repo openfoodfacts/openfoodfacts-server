@@ -1542,8 +1542,27 @@ foreach my $test (
 	['nl', "tarwebloem, tarwekiemen en -zemelen, zout", "tarwebloem, tarwekiemen, tarwezemelen, zout"],
 	['nl', "tarwekiemen en - zemelen", "tarwekiemen, tarwezemelen"],
 	['de', "Weizenkeime und -kleie, Salz", "Weizenkeime, Weizenkleie, Salz"],
+	# examples from products in each language
+	['de', "Kuh-, Ziegen- und Schafsmilch", "Kuhmilch, Ziegenmilch, Schafsmilch"],
+	['de', "Farbstoff: Eisenoxide und -hydroxide", "Farbstoff: Eisenoxide, Eisenhydroxide"],
+	['de', "Weizen- und Roggenvollkornmehl", "Weizenvollkornmehl, Roggenvollkornmehl"],
+	['nl', "citroensap en -pulp", "citroensap, citroenpulp"],
+	['nl', "zonnebloem- en katoenzaadolie", "zonnebloemolie, katoenzaadolie"],
+	['sv', "gris- och nötkött", "griskött, nötkött"],
+	['fi', "rapsi- ja oliiviöljy", "rapsiöljy, oliiviöljy"],
+	['fi', "kalsiumkarbonaatti ja -fosfaatti", "kalsiumkarbonaatti, kalsiumfosfaatti"],
+	['nb', "syrer (melke- og sitronsyre)", "syrer (melkesyre, sitronsyre)"],
+	['da', "syre (mælke- og citronsyre)", "syre (mælkesyre, citronsyre)"],
+	['et', "hakkliha (sea- ja veiseliha)", "hakkliha (sealiha, veiseliha)"],
+	# the added part takes the letter case of the word it is added to
+	['de', "MALZ- und Maisextraktpulver", "MALZEXTRAKTPULVER, Maisextraktpulver"],
+	['da', "emulgator (solsikke- og SOJALECITHIN)", "emulgator (solsikkelecithin, SOJALECITHIN)"],
 	# unchanged: no known compound word, mono- and di- prefixes, language without compound words
 	['nl', "suiker - en zout", "suiker - en zout"],
+	# the first word is the start of the complete word: we must not rebuild the complete word
+	# ("palm" + "pitolie"), but we can find the shared end ("palm" + "olie")
+	['nl', "palm- en palmpitolie", "palmolie, palmpitolie"],
+	['de', "Milch- und Milchprodukte", "Milch - und Milchprodukte"],
 	# the abbreviated form is itself a known ingredient (flavouring)
 	['et', "looduslikud lõhna- ja maitseained", "looduslikud lõhna- ja maitseained"],
 	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
