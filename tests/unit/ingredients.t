@@ -2023,6 +2023,38 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'lt-oils-fats-and-traces',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"visų grūdo dalių kvietiniai miltai, cukrus, augaliniai aliejai (palmių, rapsų, saulėgrąžų), augaliniai riebalai (palmių branduolių, palmių, sviestmedžio), riebalai (kokosų), aliejai (rapsų, kukurūzų), palmių ir rapsų aliejus, druska. Gali turėti sojų pupelių ir kitų riešutų pėdsakų.",
+		}
+	],
+	[
+		'cs-oils-and-fats',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"cukr, rostlinné tuky (palmový, palmojádrový, bambucký), rostlinné oleje (řepkový, slunečnicový), rostlinný olej (kokosový), rostlinný tuk: palmový, rostlinný tuk (řepkový), sůl",
+		}
+	],
+	[
+		'cs-frequent-unknown-ingredients-3',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"texturovaná hrachová bílkovina, mlékařská kultura, mlékařské kultury, sýrařské kultury, mlékárenské kultury, mléčné kultury, sušený vaječný bílek, přírodní citronové aroma, ječná mouka sladová, mouka pšeničná sladová, xylanáza, dýňové semínko, startovací kultury, salát lollo bionda, bazalkové pesto, petržel hladkolistá, rýžová krupice, chilli koření, bílá cibule, nové koření celé, výtažek z bezového květu, fruktózový sirup, máselný tuk, hovězí maso, sirup z karamelizovaného cukru, pohanková mouka, citronová tráva, celozrnný oves, koncentrát ze spiruliny, žampiony, syrovátkový výrobek, červené fazole, škrob kukuřičný, cibule červená, kamenná sůl, sůl kamenná, drcená rajčata, banány, maltózový sirup, citronový olej, rajský protlak, rostlinný olej palmový, meduňka, koncentrát šťávy z černé mrkve, mrkvová šťáva, paprika zelená, rýžové vločky, bramborový protein, fosforečnany draselné, přírodní extrakt s vysokým obsahem tokoferolů, fosforečnany vápenaté, alginát sodný, citronan sodný, vinan draselný, extrakt z papriky, betakaroten, pyrofosforečnan železitý. Může obsahovat stopy mléka, ořechy, ořechů, mandlí, lískových ořechů, suché skořápkové plody, kešu ořechů, lepku, obiloviny obsahující lepek, pšenici, ryb, korýšů, lupiny, oxidu siřičitého, siřičitanů, sezamových semen.",
+		}
+	],
+	[
+		'lt-frequent-unknown-ingredients',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"natūrali kvapioji medžiaga, varškė, joduotoji druska, kukurūzų kruopos, ruginiai miltai, augalinis aliejus, kiaulienos baltymai, mažesnio riebumo kakavos milteliai, sumažinto riebumo kakavos milteliai, jūros druska, kmynai, gliukozės ir fruktozės sirupas, pieno rūgšties bakterijų kultūros, pieno rūgšties bakterijos, invertuotas cukraus sirupas, kokosų riebalai, agurkai, spirito actas, razinos, fermentai, jautiena, šokolado gabaliukai, kviečių krakmolas, juodieji pipirai, apyniai, avietės, bananai, juodoji ceilono arbata, pomidorai, kefyrinis raugas, liesas pienas, mangai, obuolių tyrė, jogurtinių bakterijų kultūros, jogurto bakterijų kultūros, jogurto bakterijos, linų sėmenys, braškės, juodieji serbentai, natūrali vanilės kvapioji medžiaga, skrebučiai, sūrio milteliai, cukraus sirupas, gliukuronolaktonas, kiaulienos nugarinė, kukurūzų dribsniai, laktazės fermentas, mikrobiologinės kilmės fermentas, pomidorų milteliai, vyšnios, česnakas, oligofruktozė, saulėgrąžų sėklos, garstyčių sėklos, kvapioji rūkymo medžiaga, sojos baltymų izoliatas, sausas gliukozės sirupas, svogūnas, raudonos paprikos, raudonėliai, čiobreliai, kvapieji pipirai, kalendros, dašis, bazilikai, manų kruopų, saldžiųjų išrūgų milteliai, ementalio sūrio, vištų kiaušinių milteliai, kokoso aliejus, kiaulienos kumpis, sojų baltymų hidrolizatas, ryžiai, saldžiosios paprikos, palmių branduolių aliejus, palmių branduolių riebalai, alyvpalmių riebalai, sviestmedžių riebalai, sviestmedžio riebalai, taukmedžio riebalai, sviestmedžių aliejus, sviestmedžio aliejus, taukmedžio aliejus, avižų aliejus, natrio citratai, karotenai, difosfatai, pektinai, karminas, citrinos rūgštis, guaro guma, natrio sacharinas, taurinas, stabilizatoriai (E407), rūgštingumą reguliuojančios medžiagos (E331), konservantai (E200), dažikliai (E100), tirštikliai (E415), tešlos kildymo medžiagos (E500), antioksidantai (E306), saldikliai (E420), aromato ir skonio stiprikliai (E621), pakeistų savybių krakmolas (E1422), pagalbinė medžiaga (E1520), pagalbinės medžiagos (E1520), glazūros medžiaga (E903), glazūros medžiagos (E903), įpakavimo dujos (E941), propelentas (E942), propelentai (E942), izoliuojanti medžiaga (E385), izoliuojančios medžiagos (E385), rūgštys (E330), drėgmę išlaikančios medžiagos (E422). Gali turėti pieno, sojų pupelių, sezamo sėklų.",
+		}
+	],
+	[
 		'hr-frequent-unknown-ingredients',
 		{
 			lc => "hr",
@@ -2115,6 +2147,22 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "sr",
 			ingredients_text =>
 				"suncokretovo, suncokretovo biljno ulje, kokosovo, palmina, palmino, lešnici, kukuruzni maltodekstrin, začin, repičino, uljane repice, ekstrakt paprike, kukuruzno brašno, kakao buter, čokolada u prahu, kaša jagode, slatka pavlaka, heljdino brašno, pirinač, koncentrisani sok limuna, proteini mleka, acerola u prahu, jabuka, kokosova, kvaščev ekstrakt, lan, čili u prahu, starter kultura, modifikovani krompirov skrob, vlakna graška, pileće kožice, jagode, hidrolizovani biljni protein, palmin olein, belance u prahu, koncentrovani sok od jabuke, suncokretova, maltozni sirup, sojini proteini, smeđi šećer, cvekla, prirodna aroma limuna, potpuno hidrogenizovana palmina mast, kafa, seme lana, sok od breskve, krastavac, pileće meso, kukuruz šećerac, alkoholno sirće, alkohol, kanola ulje, crni biber, jestivi želatin, crveni pasulj, potpuno hidrogenizovano palmino ulje koštice, spanać, kajsija, estri mono- i diacetilvinske kiseline i mono- i diglicerida masnih kiselina, mono- i diacetil estri vinske kiseline mono i diglicerida masnih kiselina, mono i diacetil estri vinske kiseline, l-askorbinska kiselina, silicijum dioksid, lecitini, karamel amonijačni, jabučna kiselina, natrijum-acetati, pektini, poliglicerolpoliricinoleat, amonijum-karbonati, natrijum-fosfati, natrijum-eritorbat, kalcijum hlorid, dl-α-tokoferilacetat, dl-alfa-tokoferil-acetat, kiselina (E330), kiseline (E330).",
+		}
+	],
+	[
+		'sk-oils-fats-and-traces',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"cukor, rastlinné tuky (palmový, palmojadrový), rastlinné oleje (repkový, slnečnicový, v rôznych pomeroch), rastlinný olej (kukuričný), rastlinný tuk (kokosový), soľ. Môže obsahovať stopy arašidov, sezam a iné orechy.",
+		}
+	],
+	[
+		'sk-frequent-unknown-ingredients-round-2',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"izoglukózový sirup, červená paprika, pšeničná bielkovina, ražná múka, tekvicové semená, jahodové pyré, lesné jahody, glukózo-fruktózový sirup, sójové lecitíny, lieskovooriešková pasta, vanilkový extrakt, sója, dymová aróma, kukuričná krupica, maslový tuk, mikrobiálne syridlo, citrusová vláknina, jedlá morská soľ, sušená sladká srvátka, čili, extra panenský olivový olej, ryžový škrob, invertný cukrový sirup, sirup z invertného cukru, lieskovce, cibuľový prášok, kokos, celozrnné ovsené vločky, odtučnená sójová múka, muškátový orech, červená repa, rastlinný olej slnečnicový, zmes korenín, hrachová vláknina, kokosový krém, mlieko sušené odtučnené, sušené mlieko odtučnené, paradajkový koncentrát, kukurica, jablká, sušený glukózový sirup, koncentrát citrónovej šťavy, pohánková múka, alkohol, koreninové extrakty, kakaový prášok so zníženým obsahom tuku, koncentrát spiruliny, kvasnice, odtučnené mlieko, rímska rasca, kakaová pasta, melasa z trstinového cukru, paradajková šťava, celozrnná jačmenná múka, celozrnná ražná múka, extrakt z jačmenného sladu, kardamóm, sirup z karamelizovaného cukru, koncentrát z čiernej mrkvy, citrónová šťava, karamelizovaný cukor, hrachový bielkovinový izolát, pšeničný bulgur, prírodný paprikový extrakt, hroznový cukor, čierna ríbezľa, ibištek, palmojadrový olej, palmojadrový tuk, kukuričný olej, ľanový olej, sójový olej, tokoferolový extrakt, pektíny, invertáza, octany sodné, sorbitoly, fosforečnany sodné, askorbylpalmitát. Môže obsahovať mlieko, orechov, škrupinové plody, lieskové orechy, sezam, semená sezamu, pšenicu, obilniny obsahujúce glutén, lepku.",
 		}
 	],
 );

@@ -3750,6 +3750,10 @@ Text to analyze
 								'^идентичный натуральному$', '^(g|ж|ул)$'
 							],
 
+							'sk' => [
+								'^v rôzn(?:ych|om) pomer(?:och|e)$',    # in variable proportions
+							],
+
 							'sl' => [
 								'lahko vsebuje',
 								'lahko vsebuje sledi',    # may contain traces
@@ -5953,7 +5957,11 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 
 	my $a_of_b;
 
-	if (($ingredients_lc eq "en") or ($ingredients_lc eq "hr") or ($ingredients_lc eq "lv")) {
+	if (   ($ingredients_lc eq "en")
+		or ($ingredients_lc eq "hr")
+		or ($ingredients_lc eq "lt")
+		or ($ingredients_lc eq "lv"))
+	{
 		# start by "with" (example: "mlijeko (s 1.0% mliječne masti)"), in which case it $b should be added after $a
 		# start by "with etc." should be added at the end of the previous ingredient
 		my %with = (hr => '(s | sa )',);
@@ -5988,7 +5996,6 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 		or ($ingredients_lc eq "hu")
 		or ($ingredients_lc eq "ru")
 		or ($ingredients_lc eq "pl")
-		or ($ingredients_lc eq "lt")
 		or ($ingredients_lc eq "rs")
 		or ($ingredients_lc eq "sk")
 		or ($ingredients_lc eq "sl")
@@ -7377,11 +7384,17 @@ my %ingredients_categories_and_types = (
 	],
 
 	cs => [
-		# oil and fat
+		# oil
 		{
-			categories => ["rostlinné oleje, rostlinné tuky"],
-			types => ["bambucký", "kokosový", "olivový", "palmový", "palmojadrový", "řepkový", "slunečnicový",],
+			categories => ["rostlinný olej", "rostlinné oleje"],
+			types => ["bambucký", "kokosový", "olivový", "palmojádrový", "palmový", "řepkový", "slunečnicový",],
 			alternate_names => ["<type> olej"],
+		},
+		# fat
+		{
+			categories => ["rostlinný tuk", "rostlinné tuky"],
+			types => ["bambucký", "kokosový", "olivový", "palmojádrový", "palmový", "řepkový", "slunečnicový",],
+			alternate_names => ["<type> tuk", "<type> olej"],
 		},
 	],
 
@@ -7645,10 +7658,25 @@ my %ingredients_categories_and_types = (
 	],
 
 	lt => [
-		#oils
+		# oils
 		{
-			categories => ["aliejai", "augaliniai aliejai",],
-			types => ["palmių", "rapsų", "saulėgrąžų",],
+			categories => ["augaliniai aliejai", "augalinis aliejus", "aliejai", "aliejus",],
+			types => [
+				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
+				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
+				"sviestmedžio", "taukmedžio", "avižų",
+			],
+			alternate_names => ["<type> aliejus", "<type> riebalai"],
+		},
+		# fats
+		{
+			categories => ["augaliniai riebalai", "riebalai",],
+			types => [
+				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
+				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
+				"sviestmedžio", "taukmedžio",
+			],
+			alternate_names => ["<type> riebalai", "<type> aliejus"],
 		},
 	],
 
@@ -7742,9 +7770,18 @@ my %ingredients_categories_and_types = (
 	sk => [
 		# oils
 		{
-			categories => ['rastlinné oleje'],
-			types => ["repkový", "slnečnicový",],
+			categories => ['rastlinné oleje', 'rastlinný olej'],
+			types => [
+				"kokosový", "kukuričný", "ľanový", "olivový", "palmojadrový", "palmový",
+				"repkový", "slnečnicový", "sójový",
+			],
 			alternate_names => ["<type> olej"],
+		},
+		# fats
+		{
+			categories => ['rastlinné tuky', 'rastlinný tuk'],
+			types => ["kokosový", "palmojadrový", "palmový",],
+			alternate_names => ["<type> tuk"],
 		},
 	],
 
@@ -7917,11 +7954,14 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 			$text =~ s/$regexps_ref->{dash_separated_types}/$1, $2/ig;
 
 			if (   ($ingredients_lc eq "en")
+				or ($ingredients_lc eq "cs")
 				or ($ingredients_lc eq "da")
 				or ($ingredients_lc eq "de")
 				or ($ingredients_lc eq "hr")
+				or ($ingredients_lc eq "lt")
 				or ($ingredients_lc eq "lv")
 				or ($ingredients_lc eq "ru")
+				or ($ingredients_lc eq "sk")
 				or ($ingredients_lc eq "sv")
 				or ($ingredients_lc eq "pl"))
 			{

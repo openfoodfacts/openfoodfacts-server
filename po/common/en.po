@@ -3196,6 +3196,10 @@ msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
 
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr "Learn more on Wikipedia"
+
 msgctxt "additives_classes"
 msgid "Functions"
 msgstr "Functions"
@@ -6328,6 +6332,11 @@ msgstr "The score of products with non-recyclable and non-biodegradable packagin
 msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score not applicable for this product category."
+
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr "Nutri-Score cannot currently be calculated for this product category: {category}."
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
