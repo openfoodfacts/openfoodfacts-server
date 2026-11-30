@@ -407,7 +407,7 @@ msgstr ""
 # Please change GetItOnGooglePlay_Badge_Web_color_English.svg to GetItOnGooglePlay_Badge_Web_color_<Language>.svg. check the url https://static.openfoodfacts.org/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_<Language>.svg . Note remove '<' and '>'. Also first letter of language should be capital.
 msgctxt "android_app_icon_url"
 msgid "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_English.svg"
-msgstr "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_Chinese_Traditional.svg"
+msgstr "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_Chinese-Taiwan.svg"
 
 msgctxt "android_app_icon_alt_text"
 msgid "Get It On Google Play"
@@ -1422,7 +1422,8 @@ msgctxt "licence_accept"
 msgid "By adding information, data and/or images, you accept to place irrevocably your contribution under the <a href=\"https://opendatacommons.org/licenses/dbcl/1.0/\">Database Contents Licence 1.0</a> licence\n"
 "for information and data, and under the <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.en\">Creative Commons Attribution - ShareAlike 3.0</a> licence for images.\n"
 "You accept to be credited by re-users by a link to the product your are contributing to."
-msgstr "通過添加資訊、資料和/或圖像, 您可以同意將您的貢獻不可撤銷地放置在 <a href=\"Https://opendatacommons.org/licenses/dbcl/1.0/\"> 資料庫內容許可 1.0 </a> 許可下, 以獲取資訊和資料, 並在 href = \"Https://creativecommons.org/licenses/by-sa/3.0/deed.en \"> 創意共用歸屬-署名 3.0 </a> 圖像許可證。您接受由 re-users 的連結, 您的產品的貢獻。"
+msgstr "通過添加資訊、資料和/或圖像，您可以同意將您的貢獻不可撤銷地放置在 <a href=\"https://opendatacommons.org/licenses/dbcl/1.0/\">資料庫內容許可 1.0</a> 許可下以獲取資訊和資料，並在 <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.en\">創意共用歸屬-署名 3.0</a> 圖像許可證下提供圖像。\n"
+"您接受由重用者透過連結至您所貢獻的產品來署名。"
 
 msgctxt "link"
 msgid "Link to the product page on the official site of the producer"
@@ -1571,7 +1572,7 @@ msgstr "此任務已完成:"
 
 msgctxt "mission_accomplished_by_n"
 msgid "Completed by %d persons."
-msgstr "完成率 %s"
+msgstr "已有 %d 人完成。"
 
 msgctxt "mission_accomplished_by_nobody"
 msgid "Be the first to complete this mission!"
