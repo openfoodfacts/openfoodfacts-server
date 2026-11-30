@@ -6171,6 +6171,7 @@ sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
 	elsif ($lc eq 'cs' || $lc eq 'sk') {$split_vitamins_list = "vitamíny"}
 	elsif ($lc eq 'es' || $lc eq 'pt') {$split_vitamins_list = "vitaminas"}
 	elsif ($lc eq 'fr') {$split_vitamins_list = "vitamines"}
+	elsif ($lc eq 'et') {$split_vitamins_list = "vitamiinid"}
 	elsif ($lc eq 'fi') {$split_vitamins_list = "vitamiinit"}
 	elsif ($lc eq 'hr' || $lc eq 'sl' || $lc eq 'sr') {$split_vitamins_list = "vitamini"}
 	elsif ($lc eq 'hu') {$split_vitamins_list = "vitaminok"}
@@ -7619,19 +7620,13 @@ my %ingredients_categories_and_types = (
 		# oils
 		{
 			categories => ["taimne õli", "taimsed õlid",],
-			types => [
-				"võiseemniku", "palmituuma", "võiseemiku", "päevalille", "kookose", "kookos",
-				"palmi", "rapsi", "shea",
-			],
-			alternate_names => ["<type>õli", "<type>rasv", "<type>"],
+			types => ["palmituuma", "võiseemiku", "päevalille", "kookose", "kookos", "palmi", "rapsi", "shea",],
+			alternate_names => ["<type>õli", "<type>"],
 		},
 		# fats
 		{
 			categories => ["taimne rasv", "taimsed rasvad",],
-			types => [
-				"võiseemniku", "palmituuma", "võiseemiku", "päevalille", "kookose", "kookos",
-				"palmi", "rapsi", "shea",
-			],
+			types => ["palmituuma", "võiseemiku", "päevalille", "kookose", "kookos", "palmi", "rapsi", "shea",],
 			alternate_names => ["<type>rasv", "<type>õli", "<type>"],
 		},
 	],
