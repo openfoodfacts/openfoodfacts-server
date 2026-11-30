@@ -122,12 +122,12 @@
             },
             {
                "from_palm_oil" : "yes",
-               "id" : "en:palm-kernel-oil",
+               "id" : "en:palm-kernel-fat",
                "is_in_taxonomy" : 1,
                "percent_estimate" : 1.38888888888889,
                "percent_max" : 8.33333333333333,
                "percent_min" : 0,
-               "text" : "palmituuma",
+               "text" : "palmituumarasv",
                "vegan" : "yes",
                "vegetarian" : "yes"
             }
@@ -289,7 +289,7 @@
       "en:palm-oil" : [
          "en:palm-fat",
          "en:palm-oil",
-         "en:palm-kernel-oil",
+         "en:palm-kernel-fat",
          "en:palm-fat",
          "en:palm-oil"
       ],
@@ -326,7 +326,7 @@
       "en:rapeseed-oil",
       "en:palm-oil",
       "en:shea-oil",
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:rapeseed-oil",
       "en:palm-fat",
       "en:coconut-fat",
@@ -354,7 +354,7 @@
       "en:rapeseed-oil",
       "en:palm-oil",
       "en:shea-oil",
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:palm-kernel-oil-and-fat"
    ],
    "ingredients_text" : "suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos.",
@@ -363,14 +363,14 @@
    "ingredients_with_unspecified_percent_n" : 15,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:vegetable-fat",
       "et:kookos",
       "et:täielikult hüdrogeenitud taimne rasv"
    ],
    "ingredients_without_ciqual_codes_n" : 4,
    "ingredients_without_ecobalyse_ids" : [
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:vegetable-fat",
       "et:kookos",
       "et:täielikult hüdrogeenitud taimne rasv"
