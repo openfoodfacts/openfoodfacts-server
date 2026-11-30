@@ -2142,6 +2142,30 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'et-oils-and-fats',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos.",
+		}
+	],
+	[
+		'et-sh-sub-ingredients',
+		{
+			lc => "et",
+			ingredients_text =>
+				"emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), sheaõli, sool.",
+		}
+	],
+	[
+		'et-cocoa-claims',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, kakaovõi, kakaomass. Kakao: vähemalt 30% piimašokolaadis. Šokolaadis kakaod vähemalt 47%. Piimašokolaad sisaldab lisaks kakaovõile ka teisi taimseid rasvu. Tume šokolaad Kakao sisaldus vähemalt 50%. Sisaldab fenüülalaniini allikat.",
+		}
+	],
+	[
 		'lv-frequent-unknown-ingredients',
 		{
 			lc => "lv",
