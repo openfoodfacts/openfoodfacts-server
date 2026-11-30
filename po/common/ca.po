@@ -415,8 +415,8 @@ msgstr "Aconseguiu-la a Google Play"
 msgctxt "app_please_take_pictures"
 msgid "<p>This product is not yet in the <<site_name>> database. Could you please take some pictures of the product, barcode, ingredients list and nutrition facts to add it on <a href=\"https://world.openfoodfacts.org\" target=\"_blank\"><<site_name>></a>?</p>\n"
 "<p>Thanks in advance!</p>\n"
-msgstr "<p>Aquest producte encara no es troba a la base de dades <<site_name>>. Podria, per favor, prendre algunes fotos del producte, codi de barres, llista d'ingredients i informació nutricional per afegir-lo a <a href=\"https://world.openfoodfacts.org\" target=\"_blank\"><<site_name>></a>?</p>\n"
-"<p>Gràcies per endavant!</p>\n"
+msgstr "<P> Aquest producte encara no es troba a la base de dades <site_name>. Podria, per favor prendre algunes fotos dels productes, codis de barres, llista d'ingredients i de informació sobre nutrients i afegir-los a <a href=\"https://ca.openfoodfacts.org\" target=\"_blank\"> <site_name> </a>? </p>\n"
+"<p> Gràcies per endavant! </p>\n"
 
 msgctxt "app_take_a_picture"
 msgid "Take a picture"
@@ -1518,7 +1518,7 @@ msgstr "Productes no fabricats o processats en %s"
 
 msgctxt "map_count"
 msgid "%d products match the search criteria, of which %i products have a known production place."
-msgstr "%d productes coincideixen amb els criteris de recerca, dels quals %i productes tenen un lloc de producció conegut."
+msgstr ""
 
 msgctxt "map_title"
 msgid "Map title"
@@ -5029,7 +5029,7 @@ msgstr "El Green-Score és una puntuació ambiental de la A+ a la F que facilita
 # keep %s, it will be replaced by the letter A+, A, B, C, D, E or F
 msgctxt "attribute_environmental_score_grade_title"
 msgid "Green-Score %s"
-msgstr "Eco-puntuació %s"
+msgstr "Green-Score %s"
 
 msgctxt "attribute_environmental_score_a_plus_description_short"
 msgid "Very low environmental impact"
@@ -5634,7 +5634,7 @@ msgstr "El Green-Score encara no és aplicable per a aquesta categoria, però es
 
 msgctxt "attribute_environmental_score_unknown_title"
 msgid "Green-Score not computed"
-msgstr "Puntuació ecològica no calculada"
+msgstr "Green-Score no calculat"
 
 msgctxt "attribute_environmental_score_unknown_description_short"
 msgid "Unknown environmental impact"
@@ -5788,7 +5788,7 @@ msgstr "Si sou el fabricant d'aquest producte, podeu enviar-nos la informació a
 
 msgctxt "environmental_score_warning_missing_information"
 msgid "Warning: some information necessary to calculate the Green-Score with precision is not provided (see the details of the calculation below)."
-msgstr "Advertiment: no es proporciona part de la informació necessària per calcular la puntuació ecològica amb precisió (vegeu els detalls del càlcul a continuació)."
+msgstr "Advertiment: no es proporciona part de la informació necessària per calcular el Green-Score amb precisió (vegeu els detalls del càlcul a continuació)."
 
 msgctxt "environmental_score_add_missing_information"
 msgid "You can edit the product to add the missing information."
@@ -6818,7 +6818,7 @@ msgstr "Podries afegir una categoria del producte més precisa perquè puguem ca
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "La categoria que tenim per a aquest producte no és prou precisa per calcular la puntuació verda. Podríeu afegir una categoria de producte més precisa?"
+msgstr "La categoria que tenim per a aquest producte no és prou precisa per calcular el Green-Score. Podríeu afegir una categoria de producte més precisa?"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
