@@ -49,5 +49,16 @@
             }
         },
         [% END %]
+        [% IF panel.jecfa_evaluation_url -%]
+        {
+            "element_type": "text",
+            "text_element": {
+                "html": `<a href="[% panel.jecfa_evaluation_url %]">[% lang("additives_jecfa_evaluation") %]</a>`,
+                "source_text": "JECFA[% IF panel.jecfa_evaluation_year %] ([% panel.jecfa_evaluation_year %])[% END %]",
+                "source_url": "[% panel.jecfa_evaluation_url %]",
+                "source_language": "en"
+            }
+        },
+        [% END %]
     ]
 }
