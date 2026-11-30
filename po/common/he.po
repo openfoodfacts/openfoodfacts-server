@@ -3440,11 +3440,11 @@ msgstr "מתודולוגיה"
 
 msgctxt "carbon_footprint_note_foodges_ademe"
 msgid "Carbon emissions computations rely on the CO<sub>2</sub> per kg values from the FoodGES program by <a href=\"https://www.ademe.fr\">ADEME</a>."
-msgstr "חישובי פליטות פחמן מסתמכות על ערכי ה־CO<sub>2</sub> לקילוגרם שנתרמו מהתכנית FoodGES מאת <a href=\"https://www.ademe.fr\">ADEME</a>."
+msgstr ""
 
 msgctxt "carbon_footprint_note_sustainable_annual_emissions"
 msgid "Sustainable annual emissions: 2 tons of CO<sub>2</sub> equivalent per person to achieve the goals set in COP21."
-msgstr "פליטות שנתיות בנות קיימא: 2 טונות של CO<sub>2</sub> או כל חומר תואם לאדם כדי להגיע ליעדים שנקבעו ב־COP21."
+msgstr ""
 
 msgctxt "carbon_footprint_note_uncertainty"
 msgid "Carbon footprint calculations have high uncertainty. Values should be looked at with caution and are more intended for relative comparison than as absolute values."
@@ -4775,7 +4775,7 @@ msgstr "חסרים נתונים לחישוב Nutri-Score"
 
 msgctxt "attribute_nutriscore_not_applicable_title"
 msgid "Nutri-Score not applicable"
-msgstr "ציון תזונתי לא רלוונטי"
+msgstr "Nutri-Score לא רלוונטי"
 
 msgctxt "attribute_nutriscore_not_applicable_description_short"
 msgid "Not applicable for the category"
@@ -5009,7 +5009,7 @@ msgstr "השפעה סביבתית נמוכה (Green-Score)"
 
 msgctxt "attribute_environmental_score_setting_note"
 msgid "The Green-Score is an environmental score from A+ to F which makes it easy to compare the impact of food products on the environment."
-msgstr "הציון הירוק הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
+msgstr "Green-Score הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
 
 # Note: the Eco-Score is renamed to Green-Score, but we keep the ecoscore identifier as it is stored in clients
 msgctxt "attribute_ecoscore_name"
@@ -5022,7 +5022,7 @@ msgstr "השפעה סביבתית נמוכה (Green-Score)"
 
 msgctxt "attribute_ecoscore_setting_note"
 msgid "The Green-Score is an environmental score from A+ to F which makes it easy to compare the impact of food products on the environment."
-msgstr "הציון הירוק הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
+msgstr "ה־Green-Score הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
 
 # keep %s, it will be replaced by the letter A+, A, B, C, D, E or F
 msgctxt "attribute_environmental_score_grade_title"
@@ -5561,7 +5561,7 @@ msgstr "מוצרים עם ה־Nutri-Score הטוב ביותר"
 
 msgctxt "sort_by_environmental_score_score"
 msgid "Products with the best Green-Score"
-msgstr "מוצרים עם ה־Edo-Score הטוב ביותר"
+msgstr "מוצרים עם ה־Green-Score הטוב ביותר"
 
 msgctxt "sort_by_created_t"
 msgid "Recently added products"
@@ -6581,7 +6581,7 @@ msgstr "ביטול בחירת התמונה"
 
 msgctxt "nutriscore_learn_more"
 msgid "Learn more about the Nutri-Score"
-msgstr "תודה רבה"
+msgstr "למידע נוסף על ה־Nutri-Score"
 
 msgctxt "environmental_score_learn_more"
 msgid "Learn more about the Green-Score"
@@ -6816,7 +6816,7 @@ msgstr "נוכל לבקש ממך להוסיף קטגוריה מדויקת כדי
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "הקטגוריה שיש לנו עבור מוצר זה אינה מדויקת מספיק כדי לחשב את הציון הירוק. האם תוכל להוסיף קטגוריית מוצר מדויקת יותר?"
+msgstr "הקטגוריה שיש לנו עבור מוצר זה אינה מדויקת מספיק כדי לחשב את ה־Green-Score. האם תוכל להוסיף קטגוריית מוצר מדויקת יותר?"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
@@ -7983,7 +7983,7 @@ msgstr "דיווח על התמונה הזאת למפקחים שלנו"
 
 msgctxt "missing_serving_size_value_and_or_unit"
 msgid "We are missing the serving size value and/or unit to calculate the Nutri-Score"
-msgstr "חסר לנו ערך גודל מנה ו/או יחידה לחישוב הציון התזונתי"
+msgstr "חסר לנו ערך גודל מנה ו/או יחידה לחישוב ה־Nutri-Score"
 
 msgctxt "bottom_content_split"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts.<br/><b>Thank you!</b>"
