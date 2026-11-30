@@ -1503,6 +1503,236 @@ sub _is_known_ingredient_name ($lc, $name) {
 	return $known_ingredient_names{$key};
 }
 
+# Regexps matching the fat content of an ingredient, by language, built once by _get_fat_content_regexps()
+my %fat_content_regexps = ();
+
+=head2 _get_fat_content_regexps ($ingredients_lc)
+
+Build (once per language) the regexps that match a fat content statement, from the words
+in %fat_content_strings (IngredientsStrings.pm).
+
+The fat content can be:
+- after the percent: "3,5 % Fett", "à 2 % de matières grasses", "45 % Fett in der Trockenmasse"
+- before the percent, for explicit fat content words: "Fettgehalt 3,5 %", "массовая доля жира 9%",
+"tuk v sušině 30 %"
+- a "48+" cheese grade (fat in dry matter) in some languages
+
+Each regexp has the named captures "min" (minimum word), "max_word" (maximum word), "value", "max" (end of a range)
+and "fat" (the whole fat content statement, to check if it is in dry matter).
+
+=head3 Return value
+
+A hash ref with the regexps, or undef if we have no fat content words for the language:
+- statement: a whole fat content statement, e.g. the content of the parenthesis of "cream (35% fat)"
+- after: an ingredient followed by its fat content, the ingredient name is in the "name" capture
+- middle: a fat content in the middle of the name, the name is in the "name" and "end" captures
+- before: a fat content followed by the ingredient, e.g. "25% fat milk", the ingredient name is in the "name" capture
+- dry_matter_plus: an ingredient followed by a "48+" grade, or undef
+- dry_matter: the dry matter words, to check if a statement is about fat in dry matter
+- reduced: matches a name that ends with a "reduced" word, or undef
+
+=cut
+
+sub _get_fat_content_regexps ($ingredients_lc) {
+
+	return $fat_content_regexps{$ingredients_lc} if exists $fat_content_regexps{$ingredients_lc};
+
+	my $strings_ref = $fat_content_strings{$ingredients_lc};
+	if (not defined $strings_ref) {
+		$fat_content_regexps{$ingredients_lc} = undef;
+		return;
+	}
+
+	my $number = '\d+(?:[.,\N{U+201A}]\d+)?';
+	my $min = join('|', grep {defined} ($min_regexp{$ingredients_lc}, $strings_ref->{min}));
+	$min = undef if $min eq '';
+	my $max = join('|', grep {defined} ($max_regexp{$ingredients_lc}, $strings_ref->{max}));
+	my @min_or_max = ();
+	push @min_or_max, '(?<min>' . $min . ')' if defined $min;
+	push @min_or_max, '(?<max_word>' . $max . ')' if $max ne '';
+	my $min_group = @min_or_max ? '(?:(?:' . join('|', @min_or_max) . ')\s*)?' : '';
+	# "3.5%", "min. 3.5%", "max. 0.3%", "82.5-85%", Hungarian suffixes: "20%-os"
+	my $percent = $min_group . '(?<value>' . $number . ')(?:\s*[-–]\s*(?<max>' . $number . '))?\s*%(?:-\p{L}+)?';
+	my $dry_matter = $strings_ref->{dry_matter} // '(?!)';
+	my $dry = '(?:\s*[,\/]?\s*(?:' . $dry_matter . '))?';
+	my $of = defined $strings_ref->{of} ? '(?:(?:' . $strings_ref->{of} . ')\s*)?' : '';
+	my $fat_words = join('|', grep {defined} ($strings_ref->{fat_content}, $strings_ref->{fat}));
+	# the fat words must end at a word end, but some of them end with a dot: "m.g."
+	my $word_end = '(?![\p{L}\d])';
+
+	my @alternatives = ($percent . '\s*' . $of . '(?:' . $fat_words . ')' . $word_end . $dry);
+	if (defined $strings_ref->{fat_content}) {
+		unshift @alternatives,
+			'(?:' . $strings_ref->{fat_content} . ')' . $word_end . $dry . '\s*[:\-]?\s*' . $percent . $dry;
+	}
+	# branch reset: the named captures have the same numbers in all alternatives
+	my $statement = '(?<fat>(?|' . join('|', @alternatives) . '))';
+	my $with = defined $strings_ref->{with} ? '(?:(?:' . $strings_ref->{with} . ')\s+)?' : '';
+
+	$fat_content_regexps{$ingredients_lc} = {
+		statement => qr/^\s*$with$statement\s*$/i,
+		# a space or separator is needed before the fat content: "panna 35% di grassi" is not "pann" + "a 35% di grassi"
+		after => qr/^(?<name>.*?[^\s,:\-])(?:\s*[,:\-]\s*|\s+)$with$statement\s*$/i,
+		# "Lait à 2,6% de matières grasses pasteurisé": the end of the name is after the fat content
+		middle => qr/^(?<name>.*?[^\s,:\-])\s+$with$statement\s+(?<end>\p{L}[\p{L}\s'\-]*)$/i,
+		before => qr/^\s*$percent\s*(?:$strings_ref->{fat})\s+(?<name>\p{L}.*)$/i,
+		dry_matter_plus => $strings_ref->{dry_matter_plus}
+		? qr/^(?<name>.*?\p{L}.*?)\s+(?<value>[1-7]\d)\s?\+$/
+		: undef,
+		dry_matter => qr/(?<![\p{L}\d])(?:$dry_matter)(?![\p{L}\d])/i,
+		# "kakaový prášek se sníženým obsahem tuku 10%": the fat content words are part of the name
+		# of a reduced fat ingredient, if the name ends with a "reduced" word
+		reduced => defined $strings_ref->{reduced} ? qr/(?<![\p{L}\d])(?:$strings_ref->{reduced})$/i : undef,
+	};
+	return $fat_content_regexps{$ingredients_lc};
+}
+
+=head2 _fat_content_fields_from_match ($regexps_ref, $dry_matter)
+
+Turn the named captures of the last successful match of a fat content regexp into ingredient fields.
+
+The fat content is stored in fat_percent, or in fat_in_dry_matter_percent if it is a fat content in dry matter.
+A range ("82,5-85%") is stored in the _min and _max fields, a minimum ("min. 3,2%") in the _min field,
+a maximum ("max. 0,3%") in the _max field.
+
+=head3 Arguments
+
+$regexps_ref: the fat content regexps of the language, from _get_fat_content_regexps()
+
+$dry_matter: 1 if the fat content is in dry matter even if the match does not say it ("48+" cheese grades)
+
+=head3 Return value
+
+A hash ref with the ingredient fields, e.g. { fat_percent => 3.5 }
+
+=cut
+
+sub _fat_content_fields_from_match ($regexps_ref, $dry_matter) {
+	# copy the captures first: any other regexp match resets %+
+	my ($min, $max_word, $value, $max, $fat) = ($+{min}, $+{max_word}, $+{value}, $+{max}, $+{fat});
+
+	if ((defined $fat) and ($fat =~ $regexps_ref->{dry_matter})) {
+		$dry_matter = 1;
+	}
+	my $field = ($dry_matter ? 'fat_in_dry_matter_percent' : 'fat_percent');
+	# decimal commas (possibly protected as U+201A by the preparsing) -> dots
+	$value =~ s/[,\N{U+201A}]/./g;
+	$value += 0;
+	my %fields = ();
+	if (defined $max) {
+		$max =~ s/[,\N{U+201A}]/./g;
+		$fields{$field . '_min'} = $value;
+		$fields{$field . '_max'} = $max + 0;
+	}
+	elsif ((defined $min) and ($min ne '')) {
+		$fields{$field . '_min'} = $value;
+	}
+	elsif ((defined $max_word) and ($max_word ne '')) {
+		$fields{$field . '_max'} = $value;
+	}
+	else {
+		$fields{$field} = $value;
+	}
+	return \%fields;
+}
+
+=head2 _can_have_a_fat_content ($ingredients_lc, $name)
+
+Check that the name before a fat content can be an ingredient: it needs a word of 3 letters or more,
+it must not be a unit and it must not end with a percent. Nutrition tables copied in the ingredients
+("465 kcal 23% Fett", "&lt;1% 8% Fett"), or a maximum word that we do not know ("Max 2% fat")
+are not ingredients with a fat content.
+
+=head3 Return value
+
+1 if the name can have a fat content, 0 otherwise
+
+=cut
+
+sub _can_have_a_fat_content ($ingredients_lc, $name) {
+	return 0 if $name !~ /\p{L}{3}/;
+	return 0 if $name =~ /%\s*$/;
+	# "465 kcal"
+	my $name_without_numbers = $name =~ s/[\d.,\s]+/ /gr;
+	return 0 if unit_only_string($ingredients_lc, $name_without_numbers);
+	return 1;
+}
+
+=head2 extract_fat_content_from_ingredient ($ingredients_lc, $ingredient)
+
+Remove the fat content from the text of an ingredient, so that it can be stored as a property
+of the ingredient (and so that its percent is not taken as the percent of the ingredient).
+
+e.g. "Vollmilch 3,5 % Fett" -> "Vollmilch", "lait à 2,2 % de matières grasses" -> "lait",
+"Speisequark 40 % Fett in der Trockenmasse" -> "Speisequark", "25% fat milk" -> "milk",
+"Lait à 2,6% de matières grasses pasteurisé" -> "Lait pasteurisé",
+"Gouda 48+" -> "Gouda" (in languages where "48+" is a cheese grade)
+
+=head3 Arguments
+
+$ingredients_lc: language of the ingredient
+
+$ingredient: text of the ingredient
+
+=head3 Return value
+
+A list with the text of the ingredient without its fat content, and a hash ref with the fat content
+fields (see _fat_content_fields_from_match()), or undef if there is no fat content.
+
+If the whole text is a fat content statement (e.g. "3,5% Fett"), the returned text is empty.
+
+=cut
+
+sub extract_fat_content_from_ingredient ($ingredients_lc, $ingredient) {
+
+	my $regexps_ref = _get_fat_content_regexps($ingredients_lc);
+	return ($ingredient, undef) if not defined $regexps_ref;
+
+	if ($ingredient =~ $regexps_ref->{statement}) {
+		return ('', _fat_content_fields_from_match($regexps_ref, 0));
+	}
+	if ($ingredient =~ $regexps_ref->{after}) {
+		my $name = $+{name};
+		my $fields_ref = _fat_content_fields_from_match($regexps_ref, 0);
+		if (    (not((defined $regexps_ref->{reduced}) and ($name =~ $regexps_ref->{reduced})))
+			and (_can_have_a_fat_content($ingredients_lc, $name)))
+		{
+			return ($name, $fields_ref);
+		}
+	}
+	if ((defined $regexps_ref->{dry_matter_plus}) and ($ingredient =~ $regexps_ref->{dry_matter_plus})) {
+		my $name = $+{name};
+		my $fields_ref = _fat_content_fields_from_match($regexps_ref, 1);
+		return ($name, $fields_ref) if _can_have_a_fat_content($ingredients_lc, $name);
+	}
+	# "Lait à 2,6% de matières grasses pasteurisé": only if the name without the fat content is a known ingredient
+	if ($ingredient =~ $regexps_ref->{middle}) {
+		my $name = $+{name} . ' ' . $+{end};
+		my $fields_ref = _fat_content_fields_from_match($regexps_ref, 0);
+		# the end of the name can be a processing: "lait pasteurisé"
+		if (_is_known_ingredient_name($ingredients_lc, $name)) {
+			return ($name, $fields_ref);
+		}
+	}
+	# "25% fat milk": only if the name without the fat content is a known ingredient,
+	# and the name with the fat word is not ("10% fat reduced cocoa powder" is 10% of fat reduced cocoa powder)
+	if ($ingredient =~ $regexps_ref->{before}) {
+		my $name = $+{name};
+		my $fields_ref = _fat_content_fields_from_match($regexps_ref, 0);
+		my $name_with_fat = $ingredient =~ s/^\s*[^%]*%\s*//r;
+		if (
+			exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $name))
+			and not exists_taxonomy_tag(
+				"ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $name_with_fat)
+			)
+			)
+		{
+			return ($name, $fields_ref);
+		}
+	}
+	return ($ingredient, undef);
+}
+
 # Remove the labels (organic, fair-trade...) from an ingredient name.
 # Returns the name without its labels, the list of labels and the last label text found (to name a standalone label).
 sub _extract_ingredient_labels ($lc, $ingredient) {
@@ -2349,6 +2579,8 @@ Text to analyze
 		my $between_level = $level;
 		my $percent_or_quantity_value = undef;
 		my $percent_or_quantity_unit = undef;
+		# fat content fields of the ingredient (fat_percent etc.), see extract_fat_content_from_ingredient()
+		my $fat_content_ref = undef;
 		my $origin = undef;
 		my $labels = undef;
 		my $vegan = undef;
@@ -2519,6 +2751,36 @@ Text to analyze
 					# solidus of "/kg" is treated as an ingredient separator
 					if (($between ne '') and (unit_only_string($ingredients_lc, $between))) {
 						$between = '';
+					}
+
+					# a fat content in parenthesis is a property of the ingredient, not a sub-ingredient:
+					# "crème (35% MG)", "Milch (Fettgehalt 3,5 %)", "lait (3,6 % MG, origine France)"
+					# The whole content is tried first, as it can contain a separator: "(zsírtartalom a szárazanyagban: 45%)"
+					if (    ($sep eq '(')
+						and ($between ne '')
+						and (_can_have_a_fat_content($ingredients_lc, $before =~ s/^\s+|\s+$//gr)))
+					{
+						my @parts = ($between);
+						if ($between =~ $separators) {
+							push @parts, $`;
+						}
+						foreach my $part (@parts) {
+							my ($rest, $fields_ref) = extract_fat_content_from_ingredient($ingredients_lc, $part);
+							next if not((defined $fields_ref) and ($rest eq ''));
+							# "fromage frais (0 % de matière grasse)" is a taxonomy entry with the fat content
+							# in its name: the parent and its fat content are combined later as for other children
+							last
+								if (($part eq $between)
+								and _is_known_ingredient_name($ingredients_lc, ($before =~ s/\s+$//r) . ' ' . $part));
+							$fat_content_ref = $fields_ref;
+							$between = substr($between, length($part));
+							$between =~ s/^$separators//;
+							$between =~ s/^\s+//;
+							$debug_ingredients and $log->debug("fat content in parenthesis",
+								{fat_content => $fat_content_ref, between => $between})
+								if $log->is_debug();
+							last;
+						}
 					}
 
 					$debug_ingredients and $log->debug("parse_ingredients_text - sub-ingredients found: $between")
@@ -3080,11 +3342,32 @@ Text to analyze
 
 				$current_ingredient = $ingredient;
 
-				# fat content is not part of the name of the ingredient
-				# e.g. "Lait pasteurisé à 2,2 % de matières grasses", "lait partiellement écrémé à 1.5% MG"
-				if ($ingredients_lc eq 'fr') {
-					$ingredient
-						=~ s/\s+(?:à|a)\s+\d+(?:[.,]\d+)?\s*%\s*(?:de\s+)?(?:mati[èe]res?\s+grasses?|m\.?\s?g\b\.?)$//i;
+				# fat content is not part of the name of the ingredient, and its percent is not the percent of the ingredient
+				# e.g. "Lait pasteurisé à 2,2 % de matières grasses", "Vollmilch 3,5 % Fett", "25% fat milk"
+				# It is removed before the percent of the ingredient: "fromage frais à 40% de MG 30%"
+				# is parsed on the next iteration, once "30%" is removed.
+				my ($ingredient_without_fat_content, $fat_content_fields_ref)
+					= extract_fat_content_from_ingredient($ingredients_lc, $ingredient);
+				if (defined $fat_content_fields_ref) {
+					if ($ingredient_without_fat_content ne '') {
+						# Some taxonomy entries include the fat content, e.g. "crème à 20% de matière grasse"
+						# (en:cream-with-20-milk-fat, with its own Ciqual code): keep the name, but store the fat content.
+						# The name can have a percent before it and processing words, removed later in this loop:
+						# "66% pasterizirano vrhnje s 10% mliječne masti"
+						my $name_with_fat_content = $ingredient =~ s/^\s*\d+(?:[.,\N{U+201A}]\d+)?\s*%\s*//r;
+						if (not _is_known_ingredient_name($ingredients_lc, $name_with_fat_content)) {
+							$ingredient = $ingredient_without_fat_content;
+						}
+						$fat_content_ref = $fat_content_fields_ref;
+					}
+					elsif ($between eq '') {
+						# A fat content alone ("Käse, 45% Fett i. Tr.") is a statement about the product
+						# or the previous ingredient, it is not an ingredient
+						$skip_ingredient = 1;
+						$debug_ingredients and $log->debug("fat content statement, skip", {ingredient => $ingredient})
+							if $log->is_debug();
+						last;
+					}
 				}
 
 				# Strawberry 10.3%
@@ -3997,6 +4280,12 @@ Text to analyze
 					defined $quantity_g and $ingredient{quantity_g} = $quantity_g + 0;
 					defined $quantity_ml and $ingredient{quantity_ml} = $quantity_ml + 0;
 				}
+				if (defined $fat_content_ref) {
+					%ingredient = (%ingredient, %$fat_content_ref);
+					# the fat content applies to this ingredient only: "lait (3,5% MG) et crème"
+					$fat_content_ref = undef;
+				}
+
 				if (defined $origin) {
 					$ingredient{origins} = $origin;
 				}

@@ -2101,6 +2101,88 @@ puffed orange and caramelized unknown_fruit4.",
 			ingredients_text => "витамины (B6, B12), витамин d3, d3",
 		}
 	],
+	# Fat content of ingredients, stored in fat_percent or fat_in_dry_matter_percent (+ _min / _max),
+	# and not taken as the percent of the ingredient
+	[
+		'fat-content-fr',
+		{
+			lc => "fr",
+			ingredients_text =>
+				"crème fraîche à 30% de matières grasses, lait entier (3,6% MG, origine France), fromage à 45% de MG sur extrait sec, Yogourt (lait pasteurisé avec au moins 3,8% de matière grasse), fromage frais à 40% de matière grasse 30%, mayonnaise allégée en matières grasses 20%, sel. 18% de matière grasse",
+		}
+	],
+	[
+		'fat-content-en',
+		{
+			lc => "en",
+			ingredients_text =>
+				"25% fat milk, cream (35% fat), cheese 45% fat in dry matter, cheese with 4% milk fat, 10% fat reduced cocoa powder, pork fat 20%",
+		}
+	],
+	[
+		'fat-content-de',
+		{
+			lc => "de",
+			ingredients_text =>
+				"Vollmilch 3,5% Fett, Sahne (30 % Fett), Joghurt mit 3,8 % Fett, Speisequark 40% Fett i. Tr., Milch (Fettgehalt 1,5%), fettarmes Kakaopulver 10%, Käse, 45 % Fett i.Tr.",
+		}
+	],
+	[
+		'fat-content-nl',
+		{
+			lc => "nl",
+			ingredients_text => "volle melk met een vetgehalte van 3,5%, room 35% vet, Gouda 48+, kaas 48% vet i.d.s.",
+		}
+	],
+	[
+		'fat-content-es',
+		{
+			lc => "es",
+			ingredients_text => "leche entera (3,6% materia grasa), nata (35% M.G.), leche con 3,5% de materia grasa",
+		}
+	],
+	['fat-content-it', {lc => "it", ingredients_text => "panna 35% di grassi, latte 3,6% di materia grassa"}],
+	['fat-content-pt', {lc => "pt", ingredients_text => "natas m.g. 35%, leite (3,5% m.g.), queijo"}],
+	[
+		'fat-content-sv',
+		{
+			lc => "sv",
+			ingredients_text => "mjölk 3% fetthalt, grädde (40% fett), salt",
+		}
+	],
+	['fat-content-da', {lc => "da", ingredients_text => "mælk (3,5% fedt), fløde 38% fedt, ost 45+"}],
+	['fat-content-fi', {lc => "fi", ingredients_text => "maito (3,5% rasvaa), kerma 35% rasvaa"}],
+	['fat-content-pl', {lc => "pl", ingredients_text => "mleko (3,2% tłuszczu), śmietana 30% tłuszczu"}],
+	[
+		'fat-content-cs',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"sýr (tuk v sušině 30 %), kakaový prášek se sníženým obsahem tuku 10%, smetana 33 % tuku"
+		}
+	],
+	[
+		'fat-content-hu',
+		{
+			lc => "hu",
+			ingredients_text =>
+				"túró (zsírtartalom a szárazanyagban: 45%), tej (2,8% zsírtartalom), zsírszegény kakaópor 10%"
+		}
+	],
+	['fat-content-ro', {lc => "ro", ingredients_text => "lapte 3,5% grăsime, grăsime vegetală 20%"}],
+	['fat-content-el', {lc => "el", ingredients_text => "στραγγιστό γιαούρτι 2% λιπαρών, γάλα (3,5% λιπαρά)"}],
+	[
+		'fat-content-hr',
+		{lc => "hr", ingredients_text => "pasterizirano mlijeko s 3,2% mliječne masti, vrhnje (20% m.m.)"}
+	],
+	[
+		'fat-content-ru',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог м. д. ж. 9% (молоко нормализованное, закваска), масло сливочное м.д.ж. 82,5%, сыр м.д. ж. в сухом веществе 45%, сливки массовая доля жира 33 %, масло сливочное м.д.ж. 82,5-85%, молоко с массовой долей жира не менее 3,2%, молоко жирностью 3,2%",
+		}
+	],
 	[
 		'sv-recognise-origin-odlat-i',
 		{
