@@ -8294,6 +8294,16 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		$text =~ s/(?<![\w,.])(\d+(?:[,.]\d+)?)\s+(?:à|ou)\s+(\d+(?:[,.]\d+)?)(?=\s)/$1-$2/g;
 	}
 
+	if ($ingredients_lc eq 'ru') {
+		# fat content is not part of the name of the ingredient, and the dots of "м. д. ж." would split it
+		# "сыр м.д.ж. в сухом веществе 45%" -> "сыр"
+		$text
+			=~ s/\s?\b(?:с\s+)?(?:м\.\s*д\.\s*ж\b\.?|массов\p{L}*\s+дол\p{L}*\s+жира)(?:\s*в\s+сухом\s+веществ\p{L}*)?(?:(?:\s*[-:])?\s*(?:не\s+менее\s+)?\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*%)?//ig;
+		# "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
+		$text
+			=~ s/\s?\bсодерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения\b\.?//ig;
+	}
+
 	# Remove _ underscores around allergens, e.g. "_milk_" -> "milk"
 	remove_underscores_around_allergens($ingredients_lc, \$text);
 

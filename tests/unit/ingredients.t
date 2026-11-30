@@ -2102,6 +2102,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'ru-fat-content-and-sugar-statement',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог м. д. ж. 9% (молоко нормализованное, закваска), масло сливочное м.д.ж. 82,5%, сыр м.д. ж. в сухом веществе 45%, сливки массовая доля жира 33 %, сметана м.д.ж.- 20%, масло сливочное м.д.ж. 82,5-85%, молоко с массовой долей жира не менее 3,2%, сахар. Содержат сахара природного (естественного) происхождения.",
+		}
+	],
+	[
 		'sv-recognise-origin-odlat-i',
 		{
 			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
