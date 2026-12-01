@@ -61,6 +61,7 @@ BEGIN {
 
 		&is_a
 		&get_taxonomy_tag_level
+		&get_taxonomy_tag_depth
 
 		&get_property
 		&get_property_with_fallbacks
@@ -733,7 +734,12 @@ sub is_a ($tagtype, $child, $parent) {
 
 =head2 get_taxonomy_tag_level ($tagtype, $tagid)
 
-Determine the taxonomy level (depth) of a tag. Higher means more specific. Returns 0 if undefined.
+Determine the taxonomy level (height) of a tag: the length of the longest chain of children
+from the tag to a leaf. Leaves have level 1, and broader tags have higher levels
+(e.g. en:plant-based-foods has a higher level than en:mueslis).
+Returns 0 if the tag is not in the taxonomy.
+
+To measure how specific a tag is, use get_taxonomy_tag_depth() instead.
 
 =head3 Arguments
 
@@ -749,6 +755,35 @@ The tag id for which we want to get the taxonomy level.
 
 sub get_taxonomy_tag_level ($tagtype, $tagid) {
 	return $level{$tagtype}{$tagid} // 0;
+}
+
+=head2 get_taxonomy_tag_depth ($tagtype, $tagid)
+
+Determine how specific a tag is: the number of tags in the list of the tag and all its parents
+(as returned by get_tag_with_parents()).
+Root tags have depth 1, and more specific tags have a higher depth
+(e.g. en:mueslis has a higher depth than en:plant-based-foods).
+
+=head3 Arguments
+
+=head4 $tagtype
+
+The type of the tag (e.g. categories, labels, allergens)
+
+=head4 $tagid
+
+The canonical tag id.
+
+=head3 Return value
+
+The depth of the tag, or 0 if the tag is not in the taxonomy.
+
+=cut
+
+sub get_taxonomy_tag_depth ($tagtype, $tagid) {
+	return 0 if not exists_taxonomy_tag($tagtype, $tagid);
+	my @tag_with_parents = get_tag_with_parents($tagtype, $tagid);
+	return scalar @tag_with_parents;
 }
 
 sub load_tags_images ($lc, $tagtype) {
