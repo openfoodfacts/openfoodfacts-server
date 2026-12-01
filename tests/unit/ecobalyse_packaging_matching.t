@@ -162,6 +162,45 @@ my @tests = (
 		}'
 	],
 
+	# Only a plastic cap is known: minor parts (caps, lids...) are not used to match materials,
+	# so no plastic entry is selected through the cap
+	[
+		'pkg_only_cap',
+		'{
+			"categories_tags": ["en:beverages", "en:plant-based-beverages"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:bottle-cap"}
+			],
+			"product_quantity": 1000
+		}'
+	],
+
+	# Fruit compote in a 90 g plastic pouch with a cap (real categories_tags of a product):
+	# the pouch shape has no Ecobalyse entry, so all plastic entries match on the material,
+	# and the one with the closest quantity is selected (not the one with the highest ECS)
+	[
+		'pkg_compote_pouch_with_cap',
+		'{
+			"categories_tags": ["en:plant-based-foods-and-beverages", "en:plant-based-foods",
+				"en:fruits-and-vegetables-based-foods", "en:desserts", "en:fruits-based-foods",
+				"en:compotes", "en:apple-compotes", "en:compotes-in-pouches"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:pouch-flask"},
+				{"material": "en:plastic", "shape": "en:bottle-cap"}
+			],
+			"product_quantity": 90
+		}'
+	],
+
+	# Olive oil with no packaging data, 1 L: the olive oil entry with the closest quantity is selected
+	[
+		'pkg_olive_oil_no_packaging_1l',
+		'{
+			"categories_tags": ["en:olive-oils"],
+			"product_quantity": 1000
+		}'
+	],
+
 	# Product with no packaging components and no categories
 	[
 		'pkg_no_packaging',

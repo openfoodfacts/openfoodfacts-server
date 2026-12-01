@@ -78,7 +78,7 @@ use Encode qw(decode_utf8 encode_utf8);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::HTTP qw/create_user_agent/;
-use ProductOpener::Tags qw/is_a get_taxonomy_tag_level get_property/;
+use ProductOpener::Tags qw/is_a get_taxonomy_tag_level get_property get_inherited_property/;
 use ProductOpener::ProductsTags qw/get_inherited_property_from_categories_tags add_tag remove_tag/;
 use File::Basename qw/dirname/;
 use Scalar::Util qw/looks_like_number/;
@@ -1002,12 +1002,38 @@ The match is scored with the following weighted factors:
 - Shape match: 70 (exact), 56 (is_a parent/child in either direction), 0
 - Category specificity: raw taxonomy level (0-10) of the matched category,
   via get_taxonomy_tag_level() (0 for category-less entries)
-- Quantity distance: 0-5, only counted if material and shape both match
-- ECS tiebreaker: higher ecs wins when total scores are equal
+- Quantity: 0-5, see _quantity_match_score()
+- Tiebreaker: when total scores are equal, the entry with the closest quantity wins,
+  then the entry with the smallest id (so that the result does not depend on the order of the candidates)
+
+Minor packaging components (caps, lids, seals, labels... with the minor_packaging_part:en property
+in the packaging_shapes taxonomy) are not used to match materials and shapes: e.g. a plastic cap on a brick
+says nothing about the main packaging, and matching it selected large plastic bottle entries.
 
 The selected entry (or undef when no candidate matched) is returned as a hashref.
 
 =cut
+
+# Return 1 if a packaging component is a minor part of the packaging (cap, lid, seal, label...),
+# according to the minor_packaging_part:en property of its shape (or of a parent shape), 0 otherwise.
+sub _is_minor_packaging_component ($packaging_component_ref) {
+	my $shape = $packaging_component_ref->{shape};
+	return 0 if not defined $shape;
+	my $minor = get_inherited_property('packaging_shapes', $shape, 'minor_packaging_part:en') // '';
+	return ($minor eq 'yes') ? 1 : 0;
+}
+
+# Score the match between the quantity of the product and the quantity of an Ecobalyse
+# packaging entry (both in g or ml). Returns 5 * (smaller quantity / larger quantity):
+# 5 for the same quantity, 2.5 when one is twice the other, and 0 if a quantity is unknown.
+sub _quantity_match_score ($product_quantity, $entry_quantity) {
+	return 0 if (not looks_like_number($product_quantity)) or (not looks_like_number($entry_quantity));
+	return 0 if ($product_quantity <= 0) or ($entry_quantity <= 0);
+	if ($product_quantity < $entry_quantity) {
+		return 5 * $product_quantity / $entry_quantity;
+	}
+	return 5 * $entry_quantity / $product_quantity;
+}
 
 sub get_ecobalyse_packaging_entry ($product_ref) {
 
@@ -1016,7 +1042,12 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	my %proxies_categoryless = %{$cache->{proxies_categoryless}};
 	my %proxies_manual = %{$cache->{proxies_manual}};
 
-	my @packagings = @{$product_ref->{packagings} // []};
+	# Minor packaging components (caps, lids...) are not used to match materials and shapes
+	my @packagings = ();
+	foreach my $packaging_component_ref (@{$product_ref->{packagings} // []}) {
+		next if _is_minor_packaging_component($packaging_component_ref);
+		push @packagings, $packaging_component_ref;
+	}
 
 	my @categories_tags = @{$product_ref->{categories_tags} // []};
 	my $product_quantity = $product_ref->{product_quantity} // 0;
@@ -1043,7 +1074,7 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	# Score each candidate
 	my $best_score = -1;
 	my $best_entry_ref;
-	my $highest_ecs = -1;
+	my $best_quantity_score = -1;
 
 	for my $entry_ref (@candidates) {
 		my $best_material = 0;
@@ -1073,25 +1104,26 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 			next;
 		}
 
-		# Quantity distance: only counted if material and shape both match at all
-		my $quantity_score = 0;
-		if ($best_material > 0 and $best_shape > 0 and $product_quantity) {
-			my $entry_quantity = $entry_ref->{quantity} // 0;
-			if ($entry_quantity > 0) {
-				my $diff = abs($entry_quantity - $product_quantity);
-				$quantity_score = 5 * (1 - $diff / $entry_quantity);
-				$quantity_score = 0 if $quantity_score < 0;
-			}
-		}
+		my $quantity_score = _quantity_match_score($product_quantity, $entry_ref->{quantity});
 
 		my $total = $best_material + $best_shape + $cat_level + $quantity_score;
 
-		# ECS tiebreaker: on equal total scores, prefer the higher-impact entry
-		if ($total > $best_score
-			or ($total == $best_score and ($entry_ref->{ecs} // 0) > $highest_ecs))
-		{
+		# Tiebreakers on equal total scores: closest quantity (higher quantity score), then smallest id
+		my $is_better = 0;
+		if ($total > $best_score) {
+			$is_better = 1;
+		}
+		elsif ($total == $best_score) {
+			if ($quantity_score > $best_quantity_score) {
+				$is_better = 1;
+			}
+			elsif (($quantity_score == $best_quantity_score) and ($entry_ref->{id} lt $best_entry_ref->{id})) {
+				$is_better = 1;
+			}
+		}
+		if ($is_better) {
 			$best_score = $total;
-			$highest_ecs = $entry_ref->{ecs} // 0;
+			$best_quantity_score = $quantity_score;
 			$best_entry_ref = $entry_ref;
 		}
 	}
