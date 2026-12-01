@@ -633,6 +633,7 @@ including localized strings like "minimum"
 
 # Words for "including" that introduce sub-ingredients of the preceding ingredient
 # e.g. "vürtsid (sh sinep)" -> "vürtsid (sinep)"
+# groups need to be non-capturing: prefixed with (?:
 
 %including = (et => 'sh\.?',);
 

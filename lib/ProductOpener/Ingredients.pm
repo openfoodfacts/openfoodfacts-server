@@ -8784,7 +8784,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "maitsetaimed sh seller, vürtsid" -> "maitsetaimed (seller), vürtsid"
 	if (defined $including{$ingredients_lc}) {
 		my $including = $including{$ingredients_lc};
-		$text =~ s/\(\s*\b(?:$including)\s+/(/ig;
+		$text =~ s/\(\s*\b(?:$including)(?:\s+|(?<=\.))/(/ig;
 		$text =~ s/(?<=[\p{L}_])\s+\b(?:$including)\s+([^,;:()\[\]]+?)(?=\s*(?:[,;:)\]]|\.\s|\.?$))/ ($1)/ig;
 	}
 
