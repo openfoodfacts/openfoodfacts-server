@@ -2102,6 +2102,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'ru-sugar-statement',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог (молоко нормализованное, закваска), масло сливочное, сыр, сливки, сметана, сахар. Содержат сахара природного (естественного) происхождения.",
+		}
+	],
+	[
 		'sv-recognise-origin-odlat-i',
 		{
 			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
