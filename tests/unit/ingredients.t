@@ -2193,7 +2193,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "cs",
 			ingredients_text =>
-				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
 		}
 	],
 	[
@@ -2201,7 +2201,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "lt",
 			ingredients_text =>
-				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
+				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (saulėgrąžų, kukurūzų), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
 		}
 	],
 	[

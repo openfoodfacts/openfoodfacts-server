@@ -9,9 +9,9 @@
                "from_palm_oil" : "no",
                "id" : "en:sunflower-fat",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 38.8888888888889,
+               "percent_estimate" : 35.4166666666667,
                "percent_max" : 100,
-               "percent_min" : 11.1111111111111,
+               "percent_min" : 8.33333333333333,
                "text" : "slunečnicový tuk",
                "vegan" : "yes",
                "vegetarian" : "yes"
@@ -23,7 +23,7 @@
                "from_palm_oil" : "no",
                "id" : "en:rapeseed-oil",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 13.8888888888889,
+               "percent_estimate" : 13.5416666666667,
                "percent_max" : 50,
                "percent_min" : 0,
                "text" : "řepkový tuk",
@@ -37,7 +37,7 @@
                "from_palm_oil" : "yes",
                "id" : "en:palm-fat",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 13.8888888888889,
+               "percent_estimate" : 13.5416666666667,
                "percent_max" : 33.3333333333333,
                "percent_min" : 0,
                "text" : "palmový tuk",
@@ -46,9 +46,44 @@
             }
          ],
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 66.6666666666667,
+         "percent_estimate" : 62.5,
          "percent_max" : 100,
-         "percent_min" : 33.3333333333333,
+         "percent_min" : 25,
+         "text" : "rostlinné tuky",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-fat",
+         "ingredients" : [
+            {
+               "ciqual_proxy_food_code" : "16129",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-fat",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 9.375,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "palmový tuk",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "id" : "cs:rostlinné tuky olivový",
+               "is_in_taxonomy" : 0,
+               "percent_estimate" : 9.375,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "rostlinné tuky olivový"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 18.75,
+         "percent_max" : 50,
+         "percent_min" : 0,
          "text" : "rostlinné tuky",
          "vegan" : "yes",
          "vegetarian" : "yes"
@@ -67,8 +102,8 @@
                "from_palm_oil" : "no",
                "id" : "en:sunflower-oil",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 8.33333333333333,
-               "percent_max" : 50,
+               "percent_estimate" : 4.6875,
+               "percent_max" : 33.3333333333333,
                "percent_min" : 0,
                "text" : "slunečnicový olej",
                "vegan" : "yes",
@@ -81,8 +116,8 @@
                "from_palm_oil" : "no",
                "id" : "en:rapeseed-oil",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 4.16666666666667,
-               "percent_max" : 25,
+               "percent_estimate" : 2.34375,
+               "percent_max" : 16.6666666666667,
                "percent_min" : 0,
                "text" : "rostlinné oleje řepkový",
                "vegan" : "yes",
@@ -95,8 +130,8 @@
                "from_palm_oil" : "no",
                "id" : "en:olive-oil",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 4.16666666666667,
-               "percent_max" : 16.6666666666667,
+               "percent_estimate" : 2.34375,
+               "percent_max" : 11.1111111111111,
                "percent_min" : 0,
                "text" : "olivový olej",
                "vegan" : "yes",
@@ -104,8 +139,8 @@
             }
          ],
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 16.6666666666667,
-         "percent_max" : 50,
+         "percent_estimate" : 9.375,
+         "percent_max" : 33.3333333333333,
          "percent_min" : 0,
          "text" : "rostlinné oleje",
          "vegan" : "yes",
@@ -117,8 +152,8 @@
          "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
          "id" : "en:salt",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 16.6666666666667,
-         "percent_max" : 33.3333333333333,
+         "percent_estimate" : 9.375,
+         "percent_max" : 25,
          "percent_min" : 0,
          "text" : "sůl",
          "vegan" : "yes",
@@ -127,27 +162,37 @@
    ],
    "ingredients_analysis" : {
       "en:palm-oil" : [
+         "en:palm-fat",
          "en:palm-fat"
+      ],
+      "en:vegan-status-unknown" : [
+         "cs:rostlinné tuky olivový"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "cs:rostlinné tuky olivový"
       ]
    },
    "ingredients_analysis_tags" : [
       "en:palm-oil",
-      "en:vegan",
-      "en:vegetarian"
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
    ],
    "ingredients_lc" : "cs",
-   "ingredients_n" : 9,
+   "ingredients_n" : 12,
    "ingredients_n_tags" : [
-      "9",
-      "1-10"
+      "12",
+      "11-20"
    ],
    "ingredients_original_tags" : [
+      "en:vegetable-fat",
       "en:vegetable-fat",
       "en:vegetable-oil",
       "en:salt",
       "en:sunflower-fat",
       "en:rapeseed-oil",
       "en:palm-fat",
+      "en:palm-fat",
+      "cs:rostlinné tuky olivový",
       "en:sunflower-oil",
       "en:rapeseed-oil",
       "en:olive-oil"
@@ -163,28 +208,31 @@
       "en:rapeseed-oil",
       "en:palm-fat",
       "en:palm-oil-and-fat",
+      "cs:rostlinné tuky olivový",
       "en:sunflower-oil",
       "en:olive-oil"
    ],
-   "ingredients_text" : "rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+   "ingredients_text" : "rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
-   "ingredients_with_unspecified_percent_n" : 7,
+   "ingredients_with_unspecified_percent_n" : 9,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
+      "cs:rostlinné tuky olivový",
       "en:sunflower-fat",
       "en:vegetable-fat"
    ],
-   "ingredients_without_ciqual_codes_n" : 2,
+   "ingredients_without_ciqual_codes_n" : 3,
    "ingredients_without_ecobalyse_ids" : [
+      "cs:rostlinné tuky olivový",
       "en:sunflower-fat",
       "en:vegetable-fat"
    ],
-   "ingredients_without_ecobalyse_ids_n" : 2,
-   "known_ingredients_n" : 9,
+   "ingredients_without_ecobalyse_ids_n" : 3,
+   "known_ingredients_n" : 11,
    "lc" : "cs",
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener"
    ],
-   "unknown_ingredients_n" : 0
+   "unknown_ingredients_n" : 1
 }
