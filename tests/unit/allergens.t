@@ -389,7 +389,7 @@ my @tests = (
 		{
 			lc => "sr",
 			lang => "sr",
-			ingredients_text_sr => "PSENICNO brasno, secer, so."
+			ingredients_text_sr => "_PSENICNO_ brasno, secer, so."
 		}
 	],
 
