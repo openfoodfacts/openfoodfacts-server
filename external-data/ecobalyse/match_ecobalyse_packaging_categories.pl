@@ -37,17 +37,19 @@ use ProductOpener::Store qw(get_string_id_for_lang);
 
 my $input_file;
 my $output_file;
+my $overrides_file;
 my $help;
 
 GetOptions(
 	'input=s' => \$input_file,
 	'output=s' => \$output_file,
+	'overrides=s' => \$overrides_file,
 	'help' => \$help,
 ) or die "Invalid options\n";
 
 if ($help) {
 	print <<EOF;
-Usage: $0 [--input FILE] [--output FILE] [--help]
+Usage: $0 [--input FILE] [--output FILE] [--overrides FILE] [--help]
 
 Parse packaging shape/material/food-category/quantity from Ecobalyse
 per-item packaging processes and match the food category to the OFF
@@ -57,6 +59,8 @@ categories taxonomy (via ProductOpener::Tags::canonicalize_taxonomy_tag).
             (default: external-data/ecobalyse/processes_packaging.json)
   --output  Output JSON file
             (default: external-data/ecobalyse/processes_packaging_matched.json)
+  --overrides  TSV file with manual fixes of the parsed fields of some entries
+            (default: external-data/ecobalyse/packaging_entries_overrides.tsv)
   --help    Show this help.
 EOF
 	exit 0;
@@ -64,6 +68,7 @@ EOF
 
 $input_file //= "external-data/ecobalyse/processes_packaging.json";
 $output_file //= "external-data/ecobalyse/processes_packaging_matched.json";
+$overrides_file //= "external-data/ecobalyse/packaging_entries_overrides.tsv";
 
 # ---------------------------------------------------------------------------
 # Read input
@@ -416,6 +421,51 @@ sub normalize_quantity {
 	return ($quantity, $unit);
 }
 
+# Fields of the matched entries that can be overridden by the overrides file
+my %overridable_fields = map {$_ => 1} qw(packaging_shape packaging_material categories_tagid quantity quantity_unit);
+
+# Load the manual overrides of the parsed fields of some Ecobalyse entries
+# (e.g. entries whose displayName does not match the activityName).
+# File format (TSV, # for comments): Ecobalyse id<TAB>field<TAB>value<TAB>comment
+# Returns a hashref: Ecobalyse id => {field => value}
+sub load_overrides {
+	my ($file) = @_;
+	my %overrides = ();
+	open(my $fh, '<:encoding(UTF-8)', $file) or die "Could not open overrides file $file: $!";
+	while (my $line = <$fh>) {
+		chomp $line;
+		next if $line =~ /^\s*(#|$)/;
+		my ($id, $field, $value) = split(/\t/, $line);
+		if ((not defined $value) or (not $overridable_fields{$field})) {
+			die "Invalid line in overrides file $file: $line\n";
+		}
+		$overrides{$id}{$field} = $value;
+	}
+	close($fh);
+	return \%overrides;
+}
+
+# Apply the overrides to the matched entries (array of hashrefs, modified in place).
+# Dies if an overridden entry does not exist, so that obsolete overrides are noticed
+# when the Ecobalyse data is updated.
+sub apply_overrides {
+	my ($results_ref, $overrides_ref) = @_;
+	my %results_by_id = map {$_->{id} => $_} @$results_ref;
+	foreach my $id (sort keys %$overrides_ref) {
+		my $entry_ref = $results_by_id{$id};
+		die "Overridden Ecobalyse packaging entry $id does not exist in the input data\n" unless defined $entry_ref;
+		foreach my $field (sort keys %{$overrides_ref->{$id}}) {
+			my $value = $overrides_ref->{$id}{$field};
+			$value = 0 + $value if $field eq 'quantity';
+			$entry_ref->{$field} = $value;
+			if ($field eq 'categories_tagid') {
+				$entry_ref->{categories_taxonomy_match} = ($value ne '') ? 1 : 0;
+			}
+		}
+	}
+	return;
+}
+
 # ---------------------------------------------------------------------------
 # Main processing loop
 # ---------------------------------------------------------------------------
@@ -471,6 +521,8 @@ for my $item (@$items) {
 		categories_taxonomy_match => $matched ? 1 : 0,
 		};
 }
+
+apply_overrides(\@results, load_overrides($overrides_file));
 
 # ---------------------------------------------------------------------------
 # Write output
