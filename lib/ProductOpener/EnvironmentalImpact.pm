@@ -53,6 +53,7 @@ BEGIN {
 		&estimate_environmental_impact_service
 		&get_ecobalyse_packaging_entry
 		&get_ecobalyse_transformation_entries
+		&add_ecobalyse_assumption
 		&get_ecobalyse_country_code
 		&get_ecobalyse_assembly_country
 		&get_ecobalyse_ingredient_origin_country
@@ -451,9 +452,16 @@ sub estimate_environmental_impact_service (
 		# A transformation without a country turns the origin of the ingredient into an unknown country
 		# (the country of the last transformation is the one used for the transport to the assembly site),
 		# which adds a transport leg with default distances.
-		# If we don't know where the product was made, we use France, as for the distribution.
+		# If we don't know where the product was made, we assume France (where the product is distributed),
+		# and we record this assumption so that it can be shown to users.
 		if (@transformation_entries) {
-			$transform_country = defined $assembly_country_ref ? $assembly_country_ref->{ecobalyse_country} : "FR";
+			if (defined $assembly_country_ref) {
+				$transform_country = $assembly_country_ref->{ecobalyse_country};
+			}
+			else {
+				$transform_country = "FR";
+				add_ecobalyse_assumption($product_ref, "transformations-in-france");
+			}
 			foreach my $transformation_ref (@{$input_ref->{transformations}}) {
 				$transformation_ref->{country} = $transform_country;
 			}
@@ -1235,6 +1243,25 @@ sub get_ecobalyse_transformation_entries ($product_ref) {
 	} @entries;
 
 	return @entries;
+}
+
+=head2 add_ecobalyse_assumption ($product_ref, $assumption)
+
+Record an assumption or a default value that we used to build the Ecobalyse request
+because the product data is missing (e.g. "transformations-in-france": we don't know where the product
+was made, so we assume that its transformations were done in France).
+
+Assumptions are listed in environmental_impact.ecobalyse_input.assumptions, so that the knowledge panel can show
+a warning for each of them (with the string environmental_cost_assumption_[assumption with _ instead of -]),
+and a misc tag en:ecobalyse-assumption-[assumption] is added, to count the products.
+
+=cut
+
+sub add_ecobalyse_assumption ($product_ref, $assumption) {
+	my $input_ref = $product_ref->{environmental_impact}{ecobalyse_input};
+	push @{$input_ref->{assumptions}}, $assumption;
+	add_tag($product_ref, "misc", "en:ecobalyse-assumption-$assumption");
+	return;
 }
 
 =head2 get_ecobalyse_country_code ($country_tagid)

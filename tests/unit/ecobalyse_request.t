@@ -240,6 +240,7 @@ my $countries_product_ref = {
 		"option off: no material and transform countries"
 	);
 	ok(!exists $input_ref->{assembly_country}, "option off: no assembly country in the input");
+	ok(!exists $input_ref->{assumptions}, "option off: no assumption");
 }
 
 {
@@ -248,6 +249,7 @@ my $countries_product_ref = {
 	$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
 	$input_ref = $countries_product_ref->{environmental_impact}{ecobalyse_input};
 	is($data_ref->{assembly}, {country => "FR"}, "option on: assembly country");
+	ok(!exists $input_ref->{assumptions}, "option on: no assumption when the assembly country is known");
 	is(
 		[map {$_->{elements}[0]} @{$data_ref->{components}}],
 		[
@@ -290,6 +292,13 @@ my $countries_product_ref = {
 		[{id => $cooking_id, country => "FR"}],
 		"option on: transform in France by default"
 	);
+	is(
+		$countries_product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+		["transformations-in-france"],
+		"option on: assumption recorded for the transform in France"
+	);
+	ok((grep {$_ eq "en:ecobalyse-assumption-transformations-in-france"} @{$countries_product_ref->{misc_tags}}),
+		"option on: misc tag for the assumption");
 }
 
 done_testing();

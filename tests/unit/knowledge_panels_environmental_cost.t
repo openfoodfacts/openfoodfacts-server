@@ -126,6 +126,17 @@ is(
 	"warning for stale results"
 );
 
+# Warning for each assumption made because some product data is missing
+my $assumption_product_ref = product_with_ecs();
+$assumption_product_ref->{environmental_impact}{ecobalyse_input}{assumptions} = ["transformations-in-france"];
+is(
+	get_texts(get_panel($assumption_product_ref, {moderator => 1}), "warning"),
+	[
+		"The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+	],
+	"warning for the transformations assumed to be done in France"
+);
+
 # Known product quantity: values for the whole product and for 100 g
 my $panel_ref = get_panel(product_with_ecs(), {moderator => 1});
 is(
