@@ -2158,6 +2158,13 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'et-sh-without-brackets',
+		{
+			lc => "et",
+			ingredients_text => "maitsetaimed sh seller, vürtsid, suhkur, maltodekstriin.",
+		}
+	],
+	[
 		'et-cocoa-claims',
 		{
 			lc => "et",
