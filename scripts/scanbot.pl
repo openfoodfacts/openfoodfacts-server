@@ -137,6 +137,12 @@ print STDERR "Running scanbot for year $year"
 	. ($incremental ? " (incremental)" : "")
 	. ($dry_run ? " (dry run)" : "") . "\n";
 
+# Countries of the scans (for scans.json, popularity tags and added countries) come from GeoIP:
+# without the GeoIP database, all scans would have an unknown country, so stop before changing anything
+if (not((defined $geolite2_path) and (-e $geolite2_path))) {
+	die("GeoIP database not found (\$geolite2_path: " . ($geolite2_path // "undef") . "), cannot run scanbot.\n");
+}
+
 my $start_time = time();
 my $phase_time = $start_time;
 
@@ -161,7 +167,7 @@ ensure_dir_created_or_die($output_dir);
 
 # State of the previous run: scan data of each found product, used to update only changed products
 my $state_file = "$output_dir/scanbot.$year.state.sto";
-# GeoIP results of the previous runs: ip -> country code ('' if unknown)
+# GeoIP results of the previous runs: ip -> country code (unknown countries are not saved)
 my $geoip_cache_file = "$output_dir/scanbot.$year.geoip.sto";
 
 my %options = (
@@ -256,7 +262,15 @@ foreach my $code (keys %codes) {
 my %geoips = ();
 
 if ($incremental and (-e $geoip_cache_file)) {
-	%geoips = %{retrieve($geoip_cache_file)};
+	my $cached_geoips_ref = retrieve($geoip_cache_file);
+	# Only reuse known countries: unknown ones ('' saved by older versions of scanbot) are looked up again,
+	# in case the GeoIP database was missing or did not know the IP at the time
+	foreach my $ip (keys %$cached_geoips_ref) {
+		my $country_code = $cached_geoips_ref->{$ip};
+		if ((defined $country_code) and ($country_code ne '')) {
+			$geoips{$ip} = $country_code;
+		}
+	}
 	print STDERR "Loaded " . (scalar keys %geoips) . " cached GeoIP results from $geoip_cache_file\n";
 }
 
@@ -266,22 +280,36 @@ print STDERR "Computing GeoIPs for $ips_n ip addresses\n";
 
 my $ips = 0;
 my $geoip_lookups = 0;
+my $unknown_geoips = 0;
 
 foreach my $ip (keys %ips) {
 	$ips++;
 	($ips % 1000) == 0 and print "$ips / $ips_n ips\n";
 	next if exists $geoips{$ip};
-	my $country_code = ProductOpener::GeoIP::get_country_code_for_ip($ip);
-	$geoips{$ip} = defined $country_code ? lc($country_code) : '';
 	$geoip_lookups++;
+	my $country_code = ProductOpener::GeoIP::get_country_code_for_ip($ip);
+	# Unknown countries are not cached, so that the next run looks them up again
+	if (defined $country_code) {
+		$geoips{$ip} = lc($country_code);
+	}
+	else {
+		$unknown_geoips++;
+	}
 }
 
-print STDERR "Computed GeoIPs: $geoip_lookups lookups, " . ($ips_n - $geoip_lookups) . " cached\n";
+print STDERR "Computed GeoIPs: $geoip_lookups lookups ($unknown_geoips unknown), "
+	. ($ips_n - $geoip_lookups)
+	. " cached\n";
 
 # The GeoIP cache is saved even in dry runs (it does not contain product data), so that the next run can reuse it
 {
-	# Keep only the IPs of this year's logs
-	my %geoips_to_save = map {$_ => $geoips{$_}} keys %ips;
+	# Keep only the known countries of the IPs of this year's logs
+	my %geoips_to_save = ();
+	foreach my $ip (keys %ips) {
+		if (defined $geoips{$ip}) {
+			$geoips_to_save{$ip} = $geoips{$ip};
+		}
+	}
 	nstore(\%geoips_to_save, "$geoip_cache_file.tmp");
 	rename("$geoip_cache_file.tmp", $geoip_cache_file) or die("Cannot rename $geoip_cache_file.tmp: $!\n");
 }
@@ -576,6 +604,14 @@ foreach my $code (@sorted_codes) {
 		if ((defined $previous_ref) and ($previous_ref->{f}) and same_scan_data($previous_ref, $new_state_ref)) {
 			$unchanged_products++;
 			$new_state{$code} = {%$new_state_ref, f => 1, s => $previous_ref->{s}};
+			# The product was not updated: if the previous state came from scans.json, its popularity tags
+			# and countries are still unknown (scans.json may come from a run without --add-countries).
+			# Keep them unknown, so that the next run does not skip the countries that reached 5 unique scans,
+			# and writes the popularity tags when the scan data changes.
+			if ($previous_ref->{from_scans_json}) {
+				$new_state{$code}{from_scans_json} = 1;
+				$new_state{$code}{t} = undef;
+			}
 			my $source = $previous_ref->{s} // "unknown";
 			print $PRODUCTS "$code\t$scans_n\t$unique_scans_n\tFOUND\t$source\t\"$countries_list\n";
 			next;

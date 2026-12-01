@@ -15,6 +15,7 @@ It reads web server logs filtered to keep only the app scans, and:
 Scans of products that do not exist are counted for the totals and the percentiles (e.g. `top-90-percent-scans-2026`), but the products are not created.
 
 A unique scan is a distinct IP address that scanned the product during the year. The country of the IP comes from GeoIP.
+scanbot stops if the GeoIP database (`$geolite2_path`) is missing.
 
 ## Outputs
 
@@ -99,11 +100,13 @@ With `--incremental`, scanbot compares each product with the state saved by the 
   (no product, `scans.json`, MongoDB or Redis update). Changes of ranks alone (because other products got more scans) do not update a product,
   so ranks in `scans.json` can be slightly out of date until the next full run.
 - countries are only added when they reach 5 unique scans since the previous run, so that countries removed by users are not added again
-- GeoIP results of the previous run are reused
+- GeoIP results of the previous run are reused (IPs with an unknown country are looked up again)
 
 The options `--update-popularity`, `--update-scans` and `--add-countries` must be the same as in the previous run, or scanbot stops.
 
 If there is no state file yet (e.g. the previous run was done with an older version of scanbot), products are compared with the data of the year in their `scans.json` file.
+Products skipped this way keep this status in the new state file until their scan data changes:
+their popularity tags and added countries are unknown, so the countries with at least 5 unique scans are added when they are updated.
 
 In November 2026, an incremental run on 5.1 million scans took 13 minutes for the analysis (logs 1 min, GeoIP 2 min for 1 million IPs, countries 3 min, products 7 min),
 and updated 129k of the 757k scanned products that exist, instead of rewriting all of them.
