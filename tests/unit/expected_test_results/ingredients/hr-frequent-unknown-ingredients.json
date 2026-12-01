@@ -170,13 +170,12 @@
       },
       {
          "ciqual_proxy_food_code" : "11009",
-         "id" : "en:yeast",
+         "id" : "en:yeast-extract",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.0029735076121824,
          "percent_max" : 6.66666666666667,
          "percent_min" : 0,
-         "processing" : "en:extract",
-         "text" : "kvaščevi",
+         "text" : "kvaščevi ekstrakti",
          "vegan" : "yes",
          "vegetarian" : "yes"
       },
@@ -498,7 +497,7 @@
       "en:cottage-cheese",
       "en:atlantic-salmon",
       "en:animal-based-rennet",
-      "en:yeast",
+      "en:yeast-extract",
       "en:lemon-peel",
       "en:spring-onion",
       "en:white-beans",
@@ -565,6 +564,7 @@
       "en:rennet",
       "en:coagulating-enzyme",
       "en:enzyme",
+      "en:yeast-extract",
       "en:yeast",
       "en:lemon-peel",
       "en:lemon",
@@ -668,7 +668,7 @@
       "en:retinyl-palmitate",
       "en:vanillin-flavour",
       "en:wheat-protein",
-      "en:yeast"
+      "en:yeast-extract"
    ],
    "ingredients_without_ecobalyse_ids_n" : 21,
    "known_ingredients_n" : 39,
