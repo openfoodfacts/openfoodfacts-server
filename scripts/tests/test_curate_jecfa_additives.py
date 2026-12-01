@@ -959,6 +959,8 @@ xx: E333(iii)
                 ("apply directory as output", ["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(tmp)]),
                 ("fetch-snapshot outside output", ["fetch-snapshot", "--output", str(outside_path)]),
                 ("fetch-snapshot into taxonomies", ["fetch-snapshot", "--output", str(curate.REPO_ROOT / "taxonomies" / "snap.json")]),
+                ("apply empty reviewed path", ["apply", "--taxonomy", str(tax_path), "--reviewed", "", "--dry-run"]),
+                ("apply NUL byte path", ["apply", "--taxonomy", str(tax_path), "--reviewed", "bad\x00.json", "--dry-run"]),
             ]
             for label, argv in bad_invocations:
                 with self.subTest(case=label), self.assertRaises(ValueError):

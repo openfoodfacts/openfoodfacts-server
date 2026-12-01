@@ -318,6 +318,27 @@ def _extract_row_pairs(section_html: str) -> dict[str, str]:
     return fields
 
 
+def _comments_indicate_non_tox(comments: str, adi: str, tox_is_missing_or_spec: bool) -> bool:
+    """Return True when JECFA evaluation comments describe a non-toxicological notice or unfinalized review."""
+    if not comments:
+        return False
+    if CCFA_NOTICE_RE.search(comments) or SPECS_ONLY_RE.search(comments) or EXPOSURE_ONLY_RE.search(comments):
+        return True
+    if tox_is_missing_or_spec and not adi and TENTATIVE_SPECS_WITHDRAWN_RE.search(comments):
+        return True
+    inconclusive_phrases = (
+        "evaluation not finalized",
+        "could draw no conclusions",
+        "could not carry out",
+        "did not evaluate",
+    )
+    comments_lower = comments.lower()
+    return bool(
+        NON_TOX_COMMENT_RE.search(comments)
+        and (tox_is_missing_or_spec or not adi or any(phrase in comments_lower for phrase in inconclusive_phrases))
+    )
+
+
 def _is_non_toxicological_evaluation(ev: JecfaEvaluation) -> bool:
     """Return True when a JECFA evaluation row is specs-only, exposure-only, CCFA notice, or non-toxicological."""
     adi = (ev.adi or "").strip()
@@ -332,38 +353,18 @@ def _is_non_toxicological_evaluation(ev: JecfaEvaluation) -> bool:
         or tox.lower().startswith("fao ")
     )
 
-    if CCFA_MEETING_RE.search(meeting):
-        return True
-    if comments and CCFA_NOTICE_RE.search(comments):
-        return True
-    if comments and SPECS_ONLY_RE.search(comments):
-        return True
-    if comments and EXPOSURE_ONLY_RE.search(comments):
-        return True
-    if tox_is_missing_or_spec and not adi and comments and TENTATIVE_SPECS_WITHDRAWN_RE.search(comments):
-        return True
-    inconclusive_phrases = (
-        "evaluation not finalized",
-        "could draw no conclusions",
-        "could not carry out",
-        "did not evaluate",
-    )
-    comments_lower = comments.lower()
-    if (
-        comments
-        and NON_TOX_COMMENT_RE.search(comments)
-        and (tox_is_missing_or_spec or not adi or any(phrase in comments_lower for phrase in inconclusive_phrases))
-    ):
+    if CCFA_MEETING_RE.search(meeting) or _comments_indicate_non_tox(comments, adi, tox_is_missing_or_spec):
         return True
     if adi and NON_TOX_ADI_RE.search(adi) and (tox_is_missing_or_spec or "decision postponed" in adi.lower()):
         return True
     if tox_is_missing_or_spec and report and SPECS_ONLY_REPORT_RE.search(report):
         return True
-    if tox_is_missing_or_spec and not adi and not comments and (
-        not report or report.lower().startswith("see trs ")
-    ):
-        return True
-    return False
+    return bool(
+        tox_is_missing_or_spec
+        and not adi
+        and not comments
+        and (not report or report.lower().startswith("see trs "))
+    )
 
 
 def _summarize_evaluations(evaluations: list[JecfaEvaluation]) -> tuple[int | None, int | None, bool]:
