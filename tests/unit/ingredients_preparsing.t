@@ -1552,6 +1552,10 @@ foreach my $test (
 	['nl', "citroensap en -pulp", "citroensap, citroenpulp"],
 	['nl', "zonnebloem- en katoenzaadolie", "zonnebloemolie, katoenzaadolie"],
 	['sv', "gris- och nötkött", "griskött, nötkött"],
+	# linking "s" (interfix) before the dash
+	['de', "Rinds- und Schweinefleisch", "Rindsfleisch, Schweinefleisch"],
+	['da', "hvidløgs- og løgpulver", "hvidløgspulver, løgpulver"],
+	['nb', "lamme- og svinekjøtt", "lammekjøtt, svinekjøtt"],
 	['fi', "rapsi- ja oliiviöljy", "rapsiöljy, oliiviöljy"],
 	['nb', "syrer (melke- og sitronsyre)", "syrer (melkesyre, sitronsyre)"],
 	['da', "syre (mælke- og citronsyre)", "syre (mælkesyre, citronsyre)"],
