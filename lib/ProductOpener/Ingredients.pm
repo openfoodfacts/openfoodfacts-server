@@ -8294,6 +8294,10 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		$text =~ s/(?<![\w,.])(\d+(?:[,.]\d+)?)\s+(?:à|ou)\s+(\d+(?:[,.]\d+)?)(?=\s)/$1-$2/g;
 	}
 
+	if (defined $non_ingredient_statements{$ingredients_lc}) {
+		$text =~ s/\s?\b(?:$non_ingredient_statements{$ingredients_lc})\b\.?//ig;
+	}
+
 	# Remove _ underscores around allergens, e.g. "_milk_" -> "milk"
 	remove_underscores_around_allergens($ingredients_lc, \$text);
 

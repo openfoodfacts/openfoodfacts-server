@@ -214,6 +214,13 @@ my @tests = (
 				"kikiriki pasta min. 90%, ugljen-dioksid (min 2 g/l), šećer najmanje 3%, so (max. 1.5%), ulje najviše 2%, aroma maksimum 0,5%"
 		},
 	],
+	[
+		'hr-minimum-maximum-percent',
+		{
+			lc => "hr",
+			ingredients_text => "šećer, lješnjaci najmanje 13%, voda najviše 6%, sol maksimum 1%"
+		},
+	],
 
 	# Relative percent
 
