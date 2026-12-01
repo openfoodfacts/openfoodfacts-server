@@ -74,6 +74,7 @@ BEGIN {
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
+		%non_ingredient_statements
 		%numbers_in_words_regexp
 
 		&convert_text_value_to_number
@@ -615,6 +616,15 @@ including localized strings like "minimum"
 	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
 	sv => "fetthalt",
 );
+
+# Statements on the label that are not ingredients, removed from the ingredients list
+# e.g. "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
+# groups need to be non-capturing: prefixed with (?:
+
+%non_ingredient_statements
+	= (ru =>
+		'содерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения',
+	);
 
 # Numbers from 1 to 12 in words, as regexps: the first element is 1, the second is 2 etc.
 # Used to parse "a pinch of salt", "une pincée de sel", "deux carottes" etc.

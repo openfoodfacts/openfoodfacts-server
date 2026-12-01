@@ -8299,9 +8299,10 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		# "сыр м.д.ж. в сухом веществе 45%" -> "сыр"
 		$text
 			=~ s/\s?\b(?:с\s+)?(?:м\.\s*д\.\s*ж\b\.?|массов\p{L}*\s+дол\p{L}*\s+жира)(?:\s*в\s+сухом\s+веществ\p{L}*)?(?:(?:\s*[-:])?\s*(?:не\s+менее\s+)?\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*%)?//ig;
-		# "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
-		$text
-			=~ s/\s?\bсодерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения\b\.?//ig;
+	}
+
+	if (defined $non_ingredient_statements{$ingredients_lc}) {
+		$text =~ s/\s?\b(?:$non_ingredient_statements{$ingredients_lc})\b\.?//ig;
 	}
 
 	# Remove _ underscores around allergens, e.g. "_milk_" -> "milk"
