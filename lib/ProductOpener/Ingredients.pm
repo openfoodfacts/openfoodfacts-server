@@ -7127,7 +7127,7 @@ sub is_compound_word_with_dash ($word_lc, $compound_word) {
 
 # Languages where compound words that share a part can be abbreviated with a dash:
 # "rogge- en tarwebloem" (shared end), "tarwekiemen en -zemelen" (shared start)
-my %languages_with_dash_abbreviated_compound_words = map {$_ => 1} qw(da de et fi is nb nl no sv);
+my %languages_with_dash_abbreviated_compound_words = map {$_ => 1} qw(da de et fi is nb nl nn sv);
 
 =head2 match_letter_case ( $word, $part )
 
