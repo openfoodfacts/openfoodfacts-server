@@ -503,7 +503,7 @@ my @may_contain_first_trace_tests = (
 	[
 		"el",
 		"ζάχαρη, αλάτι. Μπορεί να περιέχει ίχνη από γάλα, ξηρούς καρπούς και σουσάμι.",
-		["en:milk", "en:sesame-seeds"]
+		["en:milk", "en:nuts", "en:sesame-seeds"]
 	],
 	["fi", "sokeri, suola. Voi sisältää vähäisiä määriä maitoa.", ["en:milk"]],
 	["is", "sykur, salt. Getur innihaldið hnetur í snefilmagni.", ["en:nuts"]],
