@@ -42,6 +42,14 @@ jobs:
         REPO: ${{ github.repository }}
         PR_NO: ${{ github.event.issue.number }}
         GITHUB_TOKEN: ${{ github.token }}
+    - name: Get pull request head SHA
+      id: get-head-sha
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NO: ${{ github.event.issue.number }}
+      run: |
+        sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NO}" --jq .head.sha)"
+        echo "sha=${sha}" >> "${GITHUB_OUTPUT}"
     - &checkout-fork-repo
       name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,7 +58,7 @@ jobs:
         # see https://github.com/stefanzweifel/git-auto-commit-action?tab=readme-ov-file#workflow-should-run-in-base-repository
         fetch-depth: 1
         repository: "${{ steps.get-branch.outputs.repository }}"
-        ref: "${{ steps.get-branch.outputs.branch }}"
+        ref: "${{ steps.get-head-sha.outputs.sha }}"
         # The linting and tests steps below run the code of the pull request, so no
         # credential may be left in the workspace: it would be readable from .git/config by
         # that code. The token of this workflow is only used to read the pull request.
