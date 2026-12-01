@@ -26,15 +26,20 @@ import html as htmllib
 import http.client
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import socket
 import ssl
 import sys
+import tempfile
 import threading
 import time
 import unicodedata
 import urllib.request
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_TAXONOMY_PATH = REPO_ROOT / "taxonomies" / "additives.txt"
 
 JECFA_BASE_URL = "https://apps.who.int/food-additives-contaminants-jecfa-database"
 JECFA_FUN_ALL_URL = f"{JECFA_BASE_URL}/api/ChemicalData/GetBy/fun/-1"
@@ -337,16 +342,21 @@ def _is_non_toxicological_evaluation(ev: JecfaEvaluation) -> bool:
         return True
     if tox_is_missing_or_spec and not adi and comments and TENTATIVE_SPECS_WITHDRAWN_RE.search(comments):
         return True
-    if comments and NON_TOX_COMMENT_RE.search(comments):
-        if tox_is_missing_or_spec or not adi or re.search(
-            r"\b(?:evaluation\s+not\s+finalized|could\s+draw\s+no\s+conclusions|could\s+not\s+carry\s+out|did\s+not\s+evaluate)\b",
-            comments,
-            re.IGNORECASE,
-        ):
-            return True
-    if adi and NON_TOX_ADI_RE.search(adi):
-        if tox_is_missing_or_spec or re.search(r"\bdecision\s+postponed\b", adi, re.IGNORECASE):
-            return True
+    inconclusive_phrases = (
+        "evaluation not finalized",
+        "could draw no conclusions",
+        "could not carry out",
+        "did not evaluate",
+    )
+    comments_lower = comments.lower()
+    if (
+        comments
+        and NON_TOX_COMMENT_RE.search(comments)
+        and (tox_is_missing_or_spec or not adi or any(phrase in comments_lower for phrase in inconclusive_phrases))
+    ):
+        return True
+    if adi and NON_TOX_ADI_RE.search(adi) and (tox_is_missing_or_spec or "decision postponed" in adi.lower()):
+        return True
     if tox_is_missing_or_spec and report and SPECS_ONLY_REPORT_RE.search(report):
         return True
     if tox_is_missing_or_spec and not adi and not comments and (
@@ -390,15 +400,62 @@ def _has_insufficient_tox_evidence(ev: JecfaEvaluation) -> bool:
     return False
 
 
+class _JecfaHeadingParser(HTMLParser):
+    """Extract the ``<h1>`` text (preferring ``div.dynamic-content__heading``) in linear time."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._heading_div_depth: int | None = None
+        self._div_depth = 0
+        self._in_h1 = False
+        self._current_h1_parts: list[str] = []
+        self.preferred_heading: str | None = None
+        self.fallback_heading: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_l = tag.lower()
+        if tag_l == "div":
+            self._div_depth += 1
+            cls = dict(attrs).get("class") or ""
+            if self._heading_div_depth is None and "dynamic-content__heading" in cls.split():
+                self._heading_div_depth = self._div_depth
+        elif tag_l == "h1" and not self._in_h1:
+            self._in_h1 = True
+            self._current_h1_parts = []
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_l = tag.lower()
+        if tag_l == "h1" and self._in_h1:
+            text = re.sub(r"\s+", " ", "".join(self._current_h1_parts)).strip()
+            if text:
+                if self._heading_div_depth is not None and self.preferred_heading is None:
+                    self.preferred_heading = text
+                elif self.fallback_heading is None:
+                    self.fallback_heading = text
+            self._in_h1 = False
+            self._current_h1_parts = []
+        elif tag_l == "div" and self._div_depth > 0:
+            if self._heading_div_depth == self._div_depth:
+                self._heading_div_depth = None
+            self._div_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._in_h1:
+            self._current_h1_parts.append(data)
+
+
+def _extract_jecfa_heading(html_text: str, jecfa_id: int) -> str:
+    """Return the main chemical heading from a WHO JECFA HTML page."""
+    parser = _JecfaHeadingParser()
+    parser.feed(html_text)
+    parser.close()
+    return parser.preferred_heading or parser.fallback_heading or f"Chemical {jecfa_id}"
+
+
 def parse_jecfa_chemical_html(jecfa_id: int, html_text: str, url: str | None = None) -> JecfaRecord:
     """Parse a WHO JECFA ``Home/Chemical/<id>`` HTML page into a ``JecfaRecord``."""
     page_url = url or f"{JECFA_BASE_URL}/Home/Chemical/{jecfa_id}"
-
-    heading_match = re.search(r'<div[^>]+class="[^"]*dynamic-content__heading[^"]*"[^>]*>\s*<h1[^>]*>(.*?)</h1>',
-                              html_text, re.S | re.IGNORECASE)
-    if not heading_match:
-        heading_match = re.search(r"<h1[^>]*>(.*?)</h1>", html_text, re.S | re.IGNORECASE)
-    name = _strip_html(heading_match.group(1)).replace("\n", " ").strip() if heading_match else f"Chemical {jecfa_id}"
+    name = _extract_jecfa_heading(html_text, jecfa_id)
 
     # Extract Overview label/value pairs.
     details: dict[str, str] = {}
@@ -1364,19 +1421,139 @@ def _open_who_connection(timeout: int = 20) -> http.client.HTTPSConnection:
     return _IPv4FirstHTTPSConnection("apps.who.int", timeout=timeout)
 
 
-def fetch_jecfa_snapshot(
-    output_path: Path,
-    delay_seconds: float = 0.05,
-    limit: int | None = None,
-    workers: int = 8,
-) -> dict:
-    """Explicit offline-preparation command to download JECFA records into a JSON snapshot."""
-    def _decode_body(resp: http.client.HTTPResponse) -> bytes:
-        raw = resp.read()
-        if (resp.getheader("Content-Encoding") or "").lower() == "gzip":
-            return gzip.decompress(raw)
-        return raw
+def _get_allowed_roots() -> list[tuple[str, str]]:
+    """Return ``(raw_abs_root, canonical_realpath_root)`` pairs for safe CLI file operations."""
+    repo_raw = os.path.abspath(str(REPO_ROOT))
+    repo_real = os.path.realpath(repo_raw)
+    temp_raw = os.path.abspath(tempfile.gettempdir())
+    temp_real = os.path.realpath(temp_raw)
+    roots = [(repo_raw, repo_real)]
+    if os.path.normcase(temp_real) != os.path.normcase(repo_real):
+        roots.append((temp_raw, temp_real))
+    return roots
 
+
+def _check_no_symlink_components(abs_candidate: str, raw_root: str, real_root: str, raw_path: Path | str) -> None:
+    """Reject any symlink directory/file component below the matching allowed root."""
+    norm_abs = os.path.normcase(abs_candidate)
+    for base_candidate in (raw_root, real_root):
+        norm_base = os.path.normcase(base_candidate)
+        base_prefix = norm_base if norm_base.endswith(os.sep) else norm_base + os.sep
+        if not norm_abs.startswith(base_prefix):
+            continue
+        rel_under_base = Path(os.path.relpath(abs_candidate, base_candidate))
+        probe = Path(base_candidate)
+        for part in rel_under_base.parts:
+            probe = probe / part
+            if probe.is_symlink():
+                raise ValueError(f"Symlink component is not allowed in path: {raw_path!r}")
+        return
+    raise ValueError(f"Path {raw_path!r} traversed via an unexpected symlink outside {real_root!r}.")
+
+
+def _resolve_within_allowed_roots(raw_path: Path | str) -> tuple[str, str, str]:
+    """Validate traversal/symlinks and resolve ``raw_path`` inside allowed repo/temp directories."""
+    raw_str = os.fspath(raw_path)
+    if not raw_str or "\x00" in raw_str:
+        raise ValueError(f"Invalid empty or NUL-containing path: {raw_path!r}")
+
+    candidate = Path(raw_str)
+    if ".." in candidate.parts:
+        raise ValueError(f"Path traversal ('..') is not allowed: {raw_path!r}")
+
+    abs_candidate = os.path.abspath(raw_str)
+    if Path(abs_candidate).is_symlink():
+        raise ValueError(f"Symlink path is not allowed: {raw_path!r}")
+
+    real_candidate = os.path.realpath(abs_candidate)
+    norm_real = os.path.normcase(real_candidate)
+
+    matched_pair: tuple[str, str] | None = None
+    for raw_root, real_root in _get_allowed_roots():
+        norm_root = os.path.normcase(real_root)
+        prefix = norm_root if norm_root.endswith(os.sep) else norm_root + os.sep
+        if norm_real.startswith(prefix):
+            matched_pair = (raw_root, real_root)
+            break
+
+    if matched_pair is None:
+        raise ValueError(
+            f"Path {raw_path!r} (resolved to {real_candidate!r}) escapes allowed repository and temporary directories."
+        )
+
+    raw_root, real_root = matched_pair
+    _check_no_symlink_components(abs_candidate, raw_root, real_root, raw_path)
+    return raw_root, real_root, real_candidate
+
+
+def _validate_cli_path(
+    raw_path: Path | str,
+    *,
+    must_exist: bool = False,
+    is_write: bool = False,
+    forbid_taxonomies_dir: bool = False,
+    protected_inputs: tuple[Path, ...] = (),
+) -> Path:
+    """Validate and re-anchor a CLI file path safely within allowed directories."""
+    _, real_root, real_candidate = _resolve_within_allowed_roots(raw_path)
+
+    rel_parts = Path(os.path.relpath(real_candidate, real_root)).parts
+    if not rel_parts or rel_parts == (".",):
+        raise ValueError(f"Path must reference a file, not a directory: {raw_path!r}")
+    if ".git" in rel_parts:
+        raise ValueError(f"Repository .git metadata paths are not allowed: {raw_path!r}")
+
+    safe_path = Path(real_root).joinpath(*rel_parts)
+    if safe_path.is_symlink():
+        raise ValueError(f"Resolved target cannot be a symlink: {raw_path!r}")
+
+    if forbid_taxonomies_dir:
+        taxonomies_real = os.path.realpath(str(REPO_ROOT / "taxonomies"))
+        tax_prefix = os.path.normcase(taxonomies_real if taxonomies_real.endswith(os.sep) else taxonomies_real + os.sep)
+        if os.path.normcase(str(safe_path)).startswith(tax_prefix):
+            raise ValueError(f"Refusing to write non-taxonomy output into taxonomies directory: {raw_path!r}")
+
+    if is_write:
+        norm_dest = os.path.normcase(str(safe_path))
+        for inp in protected_inputs:
+            if norm_dest == os.path.normcase(os.path.realpath(str(inp))):
+                raise ValueError(f"Output path {raw_path!r} cannot overwrite input file {str(inp)!r}.")
+        if safe_path.exists() and not safe_path.is_file():
+            raise ValueError(f"Output path must not be a directory or special file: {raw_path!r}")
+
+    if must_exist and (not safe_path.exists() or not safe_path.is_file()):
+        raise ValueError(f"Input file does not exist or is not a regular file: {raw_path!r}")
+
+    return safe_path
+
+
+def _safe_read_text(safe_path: Path) -> str:
+    """Read UTF-8 text from a validated path using ``O_NOFOLLOW`` when supported by the OS."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(safe_path, flags)
+    with os.fdopen(fd, "r", encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _safe_write_text(safe_path: Path, content: str) -> None:
+    """Write UTF-8 text with LF newlines using ``O_NOFOLLOW`` when supported by the OS."""
+    safe_path.parent.mkdir(parents=True, exist_ok=True)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(safe_path, flags, 0o644)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(content)
+
+
+def _decode_http_body(resp: http.client.HTTPResponse) -> bytes:
+    """Read and gunzip-decode an HTTP response body when compressed."""
+    raw = resp.read()
+    if (resp.getheader("Content-Encoding") or "").lower() == "gzip":
+        return gzip.decompress(raw)
+    return raw
+
+
+def _fetch_jecfa_index() -> list[dict]:
+    """Fetch the full WHO JECFA chemical index list over HTTPS."""
     idx_conn = _open_who_connection(timeout=45)
     try:
         idx_conn.request(
@@ -1390,78 +1567,102 @@ def fetch_jecfa_snapshot(
         idx_resp = idx_conn.getresponse()
         if idx_resp.status >= 400:
             raise RuntimeError(f"HTTP {idx_resp.status} for {JECFA_FUN_ALL_URL}")
-        index_items = json.loads(_decode_body(idx_resp).decode("utf-8", errors="replace"))
+        return json.loads(_decode_http_body(idx_resp).decode("utf-8", errors="replace"))
     finally:
         idx_conn.close()
 
+
+def _load_partial_snapshot(snapshot_path: Path) -> dict[int, dict]:
+    """Load cached records from a previously written partial snapshot file."""
+    existing_by_id: dict[int, dict] = {}
+    if not snapshot_path.exists():
+        return existing_by_id
+    try:
+        prev = json.loads(_safe_read_text(snapshot_path))
+        for r in prev.get("records", []):
+            existing_by_id[int(r["jecfa_id"])] = r
+    except Exception:
+        return {}
+    return existing_by_id
+
+
+def _fetch_jecfa_chemical_page(
+    jecfa_id: int,
+    thread_local: threading.local,
+    delay_seconds: float,
+) -> dict:
+    """Download and parse a single WHO JECFA chemical evaluation page with retries."""
+    path = f"/food-additives-contaminants-jecfa-database/Home/Chemical/{jecfa_id}"
+    page_url = f"{JECFA_BASE_URL}/Home/Chemical/{jecfa_id}"
+    last_err: Exception | None = None
+    for attempt in range(4):
+        conn = getattr(thread_local, "conn", None)
+        if conn is None:
+            conn = _open_who_connection(timeout=45)
+            thread_local.conn = conn
+        try:
+            conn.request("GET", path, headers={
+                "User-Agent": "OpenFoodFacts-JECFA-Curator/1.0",
+                "Accept-Encoding": "gzip",
+                "Connection": "keep-alive",
+            })
+            resp = conn.getresponse()
+            body = _decode_http_body(resp)
+            if resp.status >= 400:
+                raise RuntimeError(f"HTTP {resp.status} for {page_url}")
+            page_html = body.decode("utf-8", errors="replace")
+            if delay_seconds > 0:
+                time.sleep(delay_seconds)
+            return asdict(parse_jecfa_chemical_html(jecfa_id, page_html, page_url))
+        except Exception as exc:
+            last_err = exc
+            try:
+                conn.close()
+            except Exception:
+                pass
+            thread_local.conn = None
+            time.sleep(0.5 * (attempt + 1))
+    raise RuntimeError(f"Failed fetching {page_url}: {last_err}")
+
+
+def _write_snapshot_file(safe_output_path: Path, records_by_id: dict[int, dict]) -> dict:
+    """Serialize snapshot records deterministically and write them to ``safe_output_path``."""
+    ordered = sorted(records_by_id.values(), key=lambda r: r["jecfa_id"])
+    snap = {
+        "schema_version": 1,
+        "source": JECFA_FUN_ALL_URL,
+        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "records": ordered,
+    }
+    _safe_write_text(safe_output_path, json.dumps(snap, indent=2, ensure_ascii=False) + "\n")
+    return snap
+
+
+def fetch_jecfa_snapshot(
+    output_path: Path,
+    delay_seconds: float = 0.05,
+    limit: int | None = None,
+    workers: int = 8,
+) -> dict:
+    """Explicit offline-preparation command to download JECFA records into a JSON snapshot."""
+    safe_output_path = _validate_cli_path(output_path, is_write=True, forbid_taxonomies_dir=True)
+    index_items = _fetch_jecfa_index()
     if limit is not None:
         index_items = index_items[:limit]
 
-    # Resume from an existing partial snapshot if present when fetching full dataset.
-    existing_by_id: dict[int, dict] = {}
-    if limit is None and output_path.exists():
-        try:
-            prev = json.loads(output_path.read_text(encoding="utf-8"))
-            for r in prev.get("records", []):
-                existing_by_id[int(r["jecfa_id"])] = r
-        except Exception:
-            existing_by_id = {}
-
+    existing_by_id = _load_partial_snapshot(safe_output_path) if limit is None else {}
     pending_items = [item for item in index_items if int(item["Id"]) not in existing_by_id]
     total = len(index_items)
     if existing_by_id:
         print(f"Resuming with {len(existing_by_id)} cached records; {len(pending_items)} remaining...", flush=True)
 
     thread_local = threading.local()
-
-    def _get_page(jecfa_id: int) -> dict:
-        path = f"/food-additives-contaminants-jecfa-database/Home/Chemical/{jecfa_id}"
-        page_url = f"{JECFA_BASE_URL}/Home/Chemical/{jecfa_id}"
-        last_err: Exception | None = None
-        for attempt in range(4):
-            conn = getattr(thread_local, "conn", None)
-            if conn is None:
-                conn = _open_who_connection(timeout=45)
-                thread_local.conn = conn
-            try:
-                conn.request("GET", path, headers={
-                    "User-Agent": "OpenFoodFacts-JECFA-Curator/1.0",
-                    "Accept-Encoding": "gzip",
-                    "Connection": "keep-alive",
-                })
-                resp = conn.getresponse()
-                body = _decode_body(resp)
-                if resp.status >= 400:
-                    raise RuntimeError(f"HTTP {resp.status} for {page_url}")
-                page_html = body.decode("utf-8", errors="replace")
-                if delay_seconds > 0:
-                    time.sleep(delay_seconds)
-                return asdict(parse_jecfa_chemical_html(jecfa_id, page_html, page_url))
-            except Exception as exc:
-                last_err = exc
-                try:
-                    conn.close()
-                except Exception:
-                    pass
-                thread_local.conn = None
-                time.sleep(0.5 * (attempt + 1))
-        raise RuntimeError(f"Failed fetching {page_url}: {last_err}")
-
-    def _write_snapshot(records_by_id: dict[int, dict]) -> dict:
-        ordered = sorted(records_by_id.values(), key=lambda r: r["jecfa_id"])
-        snap = {
-            "schema_version": 1,
-            "source": JECFA_FUN_ALL_URL,
-            "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "records": ordered,
-        }
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-        return snap
-
     records_by_id = dict(existing_by_id)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        futures = {executor.submit(_get_page, int(item["Id"])): int(item["Id"]) for item in pending_items}
+        futures = {
+            executor.submit(_fetch_jecfa_chemical_page, int(item["Id"]), thread_local, delay_seconds): int(item["Id"])
+            for item in pending_items
+        }
         for future in as_completed(futures):
             rec = future.result()
             records_by_id[int(rec["jecfa_id"])] = rec
@@ -1469,9 +1670,9 @@ def fetch_jecfa_snapshot(
             if done_total % 50 == 0 or done_total == total:
                 print(f"Fetched {done_total}/{total} JECFA records...", flush=True)
                 if limit is None:
-                    _write_snapshot(records_by_id)
+                    _write_snapshot_file(safe_output_path, records_by_id)
 
-    return _write_snapshot(records_by_id)
+    return _write_snapshot_file(safe_output_path, records_by_id)
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
@@ -1479,13 +1680,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     curate_p = subparsers.add_parser("curate", help="Match taxonomy entries against a local JECFA snapshot.")
-    curate_p.add_argument("--taxonomy", type=Path, default=Path("taxonomies/additives.txt"))
+    curate_p.add_argument("--taxonomy", type=Path, default=DEFAULT_TAXONOMY_PATH)
     curate_p.add_argument("--snapshot", type=Path, required=True, help="Local JECFA JSON snapshot file.")
     curate_p.add_argument("--candidates-out", type=Path, required=True, help="Output JSON candidates path.")
     curate_p.add_argument("--report-out", type=Path, required=True, help="Output Markdown human-review report path.")
 
     apply_p = subparsers.add_parser("apply", help="Apply an explicitly reviewed mapping JSON to a taxonomy file.")
-    apply_p.add_argument("--taxonomy", type=Path, default=Path("taxonomies/additives.txt"))
+    apply_p.add_argument("--taxonomy", type=Path, default=DEFAULT_TAXONOMY_PATH)
     apply_p.add_argument("--reviewed", type=Path, required=True, help="Reviewed candidates JSON file.")
     apply_p.add_argument("--output", type=Path, default=None, help="Write updated taxonomy to this path.")
     apply_p.add_argument("--in-place", action="store_true", help="Overwrite --taxonomy in place.")
@@ -1499,48 +1700,96 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _run_curate_command(args: argparse.Namespace) -> int:
+    """Execute the offline ``curate`` subcommand using validated input and output paths."""
+    taxonomy_path = _validate_cli_path(args.taxonomy, must_exist=True)
+    snapshot_path = _validate_cli_path(args.snapshot, must_exist=True)
+    candidates_out_path = _validate_cli_path(
+        args.candidates_out,
+        is_write=True,
+        forbid_taxonomies_dir=True,
+        protected_inputs=(taxonomy_path, snapshot_path),
+    )
+    report_out_path = _validate_cli_path(
+        args.report_out,
+        is_write=True,
+        forbid_taxonomies_dir=True,
+        protected_inputs=(taxonomy_path, snapshot_path, candidates_out_path),
+    )
+
+    taxonomy_text = _safe_read_text(taxonomy_path)
+    snapshot_data = json.loads(_safe_read_text(snapshot_path))
+    additives = parse_additives_taxonomy(taxonomy_text)
+    records = [record_from_dict(r) for r in snapshot_data.get("records", [])]
+    payload, report = build_curation_outputs(
+        additives,
+        records,
+        source_url=snapshot_data.get("source"),
+        snapshot_date=snapshot_data.get("fetched_at"),
+    )
+
+    _safe_write_text(candidates_out_path, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    _safe_write_text(report_out_path, report)
+    return 0
+
+
+def _run_apply_command(args: argparse.Namespace) -> int:
+    """Execute the ``apply`` subcommand with validated paths and explicit mode guards."""
+    if args.in_place and args.output is not None:
+        raise SystemExit("apply cannot combine --in-place and --output")
+    if not args.dry_run and not args.in_place and args.output is None:
+        raise SystemExit("apply requires --output <path>, --in-place, or --dry-run")
+
+    taxonomy_path = _validate_cli_path(args.taxonomy, must_exist=True)
+    reviewed_path = _validate_cli_path(args.reviewed, must_exist=True)
+
+    dest: Path | None = None
+    if not args.dry_run:
+        if args.in_place:
+            dest = _validate_cli_path(
+                args.taxonomy,
+                must_exist=True,
+                is_write=True,
+                protected_inputs=(reviewed_path,),
+            )
+        else:
+            dest = _validate_cli_path(
+                args.output,
+                is_write=True,
+                forbid_taxonomies_dir=True,
+                protected_inputs=(taxonomy_path, reviewed_path),
+            )
+    elif args.output is not None:
+        _validate_cli_path(
+            args.output,
+            is_write=True,
+            forbid_taxonomies_dir=True,
+            protected_inputs=(taxonomy_path, reviewed_path),
+        )
+
+    taxonomy_text = _safe_read_text(taxonomy_path)
+    reviewed_payload = json.loads(_safe_read_text(reviewed_path))
+    updated_text, stats = apply_reviewed_mappings(taxonomy_text, reviewed_payload)
+    if dest is not None:
+        _safe_write_text(dest, updated_text)
+    print(json.dumps(stats))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point for offline JECFA curation."""
     args = _build_arg_parser().parse_args(argv)
 
     if args.command == "curate":
-        taxonomy_text = args.taxonomy.read_text(encoding="utf-8")
-        snapshot_data = json.loads(args.snapshot.read_text(encoding="utf-8"))
-        additives = parse_additives_taxonomy(taxonomy_text)
-        records = [record_from_dict(r) for r in snapshot_data.get("records", [])]
-        payload, report = build_curation_outputs(
-            additives,
-            records,
-            source_url=snapshot_data.get("source"),
-            snapshot_date=snapshot_data.get("fetched_at"),
-        )
-
-        args.candidates_out.parent.mkdir(parents=True, exist_ok=True)
-        args.candidates_out.write_text(
-            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
-        args.report_out.parent.mkdir(parents=True, exist_ok=True)
-        args.report_out.write_text(report, encoding="utf-8", newline="\n")
-        return 0
+        return _run_curate_command(args)
 
     if args.command == "apply":
-        if not args.dry_run and not args.in_place and args.output is None:
-            raise SystemExit("apply requires --output <path>, --in-place, or --dry-run")
-        taxonomy_text = args.taxonomy.read_text(encoding="utf-8")
-        reviewed_payload = json.loads(args.reviewed.read_text(encoding="utf-8"))
-        updated_text, stats = apply_reviewed_mappings(taxonomy_text, reviewed_payload)
-        if not args.dry_run:
-            dest = args.taxonomy if args.in_place else args.output
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(updated_text, encoding="utf-8", newline="\n")
-        print(json.dumps(stats))
-        return 0
+        return _run_apply_command(args)
 
     if args.command == "fetch-snapshot":
-        snapshot = fetch_jecfa_snapshot(args.output, delay_seconds=args.delay, limit=args.limit)
-        print(f"Fetched {len(snapshot['records'])} records to {args.output}")
+        safe_output = _validate_cli_path(args.output, is_write=True, forbid_taxonomies_dir=True)
+        snapshot = fetch_jecfa_snapshot(safe_output, delay_seconds=args.delay, limit=args.limit)
+        print(f"Fetched {len(snapshot['records'])} records to {safe_output}")
         return 0
 
     return 1

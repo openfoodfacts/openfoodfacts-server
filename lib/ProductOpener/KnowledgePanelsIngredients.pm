@@ -379,7 +379,7 @@ sub create_additives_panel ($product_ref, $target_lc, $target_cc, $options_ref, 
 			}
 
 			my $jecfa_url = get_property("additives", $additive, "jecfa_evaluation_url:en") // "";
-			if ($jecfa_url =~ /^https?:\/\//) {
+			if ($jecfa_url =~ /^https:\/\//) {
 				$additive_panel_data_ref->{jecfa_evaluation_url} = $jecfa_url;
 				($additive_panel_data_ref->{jecfa_evaluation_year})
 					= (get_property("additives", $additive, "jecfa_evaluation_date:en") // "") =~ /^(\d{4})/;

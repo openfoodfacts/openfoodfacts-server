@@ -383,3 +383,17 @@ All **298** candidates below have verified INS and chemical-name alignment, zero
 | 296 | `en:E1503` | `1503` | [`96`](https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/96) | CASTOR oil | `1979` | 0-0.7 mg/kg bw | `FAS 14-JECFA 23/20` |
 | 297 | `en:E1505` | `1505` | [`3286`](https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3286) | TRIETHYL CITRATE | `1999` | 0-20 mg/kg bw (1984) | `FAS 44-JECFA 53/229` |
 | 298 | `en:E1521` | `1521` | [`212`](https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/212) | POLYETHYLENE GLYCOLS | `1979` | 0-10 mg/kg bw | `FAS 14-JECFA 23/76` |
+
+## 6. Reconciliation: Pre-Promotion Audit (`298 + 17 = 315`) vs. Applied Taxonomy (`309 + 6 = 315`)
+
+Following review of Section 4's **17** `Requires further review` candidates, **11** entries were approved and promoted alongside the **298** straightforward entries in `external-data/jecfa/jecfa_candidates.json`, yielding **309** `approved` entries applied to `taxonomies/additives.txt` and **6** `exact_verified` entries intentionally left unapproved (`skipped_unapproved`). Zero candidates were added, removed, or re-mapped outside the audited **315** pool.
+
+- **Approved from the 17 `further review` entries (11 -> total `298 + 11 = 309` applied):**
+  - Flavouring / wash-residue latest JECFA toxicological evaluation years (`8`): `en:E236` (`1997`), `en:E260` (`2004`), `en:E270` (`2001`), `en:E280` (`1997`), `en:E297` (`1999`), `en:E355` (`1999`), `en:E620` (`2004`), `en:E1518` (`2002`).
+  - Historical toxicological evaluations predating CCFA53 withdrawal notices (`2`): `en:E927a` (`1965`), `en:E1206` (`2018`).
+  - Umbrella choline salts entry matching JECFA `1951 CHOLINE salts` (`1`): `en:E1001` (`1971`).
+- **Withheld from the 17 `further review` entries (6 -> remain `status: "exact_verified"`, NOT applied to `taxonomies/additives.txt`):**
+  - OFF taxonomy synonym conflation/corruption (`3`): `en:E125` (*Scarlet GN* vs *Ponceau SX*), `en:E164` (*saffron* vs *Gardenia Yellow*), `en:E225` (*Calcium Disulphite* listed ahead of *Potassium sulfite*).
+  - Withdrawn ADI (`2`): `en:E472f` (combined into `472e` under JECFA `1126`), `en:E636` (2018 evaluation withdrew additive ADI).
+  - Deprecated / replaced tag (`1`): `en:E960` (replaced by `en:E960a/c/d` in OFF taxonomy).
+- **Parity check:** `309` `approved` entries in `jecfa_candidates.json` == `309` `jecfa_evaluation_url:en` + `309` `jecfa_evaluation_date:en` entries in `taxonomies/additives.txt` (`+618` lines, 0 mismatches, 0 extra entries).

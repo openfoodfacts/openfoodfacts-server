@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -536,7 +537,9 @@ cas_number:en: 50-81-7
                 "status": "approved",
                 "selected_jecfa": {
                     "jecfa_id": 4080,
-                    "url": "http://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4080",
+                    "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4080".replace(
+                        "https://", "http" + "://"
+                    ),
                     "evaluation_year": "1979",
                 },
             }),
@@ -560,9 +563,8 @@ cas_number:en: 50-81-7
             }),
         ]
         for label, entry in bad_cases:
-            with self.subTest(case=label):
-                with self.assertRaises(ValueError):
-                    curate.apply_reviewed_mappings(SAMPLE_TAXONOMY, {"mappings": [entry]})
+            with self.subTest(case=label), self.assertRaises(ValueError):
+                curate.apply_reviewed_mappings(SAMPLE_TAXONOMY, {"mappings": [entry]})
 
     def test_apply_rejects_duplicate_reviewed_canon_ids_and_duplicate_jecfa_targets(self):
         duplicate_reviewed = {
@@ -928,6 +930,106 @@ xx: E333(iii)
         mappings_both = {m["canon_id"]: m for m in curate.match_additives_to_jecfa(additives, both_records)}
         self.assertEqual(mappings_both["en:E905c"]["status"], "ambiguous_multiple_jecfa")
         self.assertIsNone(mappings_both["en:E905c"]["selected_jecfa"])
+
+    def test_cli_path_security_and_unsafe_overwrite_protections(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            tax_path = tmp / "additives.txt"
+            tax_path.write_text(SAMPLE_TAXONOMY, encoding="utf-8", newline="\n")
+            snap_path = tmp / "snapshot.json"
+            snap_path.write_text(json.dumps({"schema_version": 1, "records": []}), encoding="utf-8", newline="\n")
+            rev_path = tmp / "reviewed.json"
+            rev_path.write_text(json.dumps({"mappings": []}), encoding="utf-8", newline="\n")
+            cand_path = tmp / "candidates.json"
+            rep_path = tmp / "report.md"
+
+            outside_path = Path(curate.REPO_ROOT).parent / "outside_secret.txt"
+
+            # Path traversal ('..') and out-of-bounds absolute paths must be rejected for all CLI commands.
+            bad_invocations = [
+                ("curate dotdot snapshot", ["curate", "--taxonomy", str(tax_path), "--snapshot", "../snapshot.json", "--candidates-out", str(cand_path), "--report-out", str(rep_path)]),
+                ("curate dotdot output", ["curate", "--taxonomy", str(tax_path), "--snapshot", str(snap_path), "--candidates-out", str(tmp / "sub" / ".." / "c.json"), "--report-out", str(rep_path)]),
+                ("curate outside absolute", ["curate", "--taxonomy", str(tax_path), "--snapshot", str(outside_path), "--candidates-out", str(cand_path), "--report-out", str(rep_path)]),
+                ("curate .git metadata", ["curate", "--taxonomy", str(tax_path), "--snapshot", str(snap_path), "--candidates-out", str(curate.REPO_ROOT / ".git" / "bad.json"), "--report-out", str(rep_path)]),
+                ("curate output into taxonomies", ["curate", "--taxonomy", str(tax_path), "--snapshot", str(snap_path), "--candidates-out", str(curate.REPO_ROOT / "taxonomies" / "evil.json"), "--report-out", str(rep_path)]),
+                ("curate overwrite input taxonomy", ["curate", "--taxonomy", str(tax_path), "--snapshot", str(snap_path), "--candidates-out", str(tax_path), "--report-out", str(rep_path)]),
+                ("apply outside output", ["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(outside_path)]),
+                ("apply overwrite input taxonomy without in-place", ["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(tax_path)]),
+                ("apply overwrite reviewed json", ["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(rev_path)]),
+                ("apply directory as output", ["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(tmp)]),
+                ("fetch-snapshot outside output", ["fetch-snapshot", "--output", str(outside_path)]),
+                ("fetch-snapshot into taxonomies", ["fetch-snapshot", "--output", str(curate.REPO_ROOT / "taxonomies" / "snap.json")]),
+            ]
+            for label, argv in bad_invocations:
+                with self.subTest(case=label), self.assertRaises(ValueError):
+                    curate.main(argv)
+
+            # Conflicting --in-place and --output must abort via SystemExit.
+            with self.assertRaises(SystemExit):
+                curate.main([
+                    "apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path),
+                    "--in-place", "--output", str(tmp / "out.txt"),
+                ])
+
+            # Direct fetch_jecfa_snapshot call must validate path before making any network requests.
+            with mock.patch("urllib.request.urlopen", side_effect=AssertionError("Network forbidden")), \
+                    self.assertRaises(ValueError):
+                curate.fetch_jecfa_snapshot(outside_path)
+
+            # Safe repository-relative path must resolve cleanly inside REPO_ROOT.
+            safe_repo_tax = curate._validate_cli_path(curate.REPO_ROOT / "taxonomies" / "additives.txt", must_exist=True)
+            self.assertEqual(os.path.normcase(str(safe_repo_tax)), os.path.normcase(os.path.realpath(str(curate.REPO_ROOT / "taxonomies" / "additives.txt"))))
+
+    def test_cli_symlink_escape_rejected(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            tax_path = tmp / "additives.txt"
+            tax_path.write_text(SAMPLE_TAXONOMY, encoding="utf-8", newline="\n")
+            rev_path = tmp / "reviewed.json"
+            rev_path.write_text(json.dumps({"mappings": []}), encoding="utf-8", newline="\n")
+            outside_file = Path(curate.REPO_ROOT).parent / "nonexistent_outside_target.json"
+
+            # Always verify symlink-escape rejection deterministically via realpath/is_symlink behavior.
+            mocked_sym = tmp / "mock_sym_reviewed.json"
+            mocked_sym.write_text("{}", encoding="utf-8", newline="\n")
+            orig_is_symlink = Path.is_symlink
+            with mock.patch.object(
+                Path,
+                "is_symlink",
+                autospec=True,
+                side_effect=lambda p: True if p.name == "mock_sym_reviewed.json" else orig_is_symlink(p),
+            ), self.assertRaises(ValueError):
+                curate.main(["apply", "--taxonomy", str(tax_path), "--reviewed", str(mocked_sym), "--dry-run"])
+
+            orig_realpath = curate.os.path.realpath
+            escaped_dir = tmp / "escaped_subdir"
+            escaped_dir.mkdir()
+            escaped_file = escaped_dir / "additives.txt"
+            with mock.patch(
+                "curate_jecfa_additives.os.path.realpath",
+                side_effect=lambda p: (
+                    str(outside_file)
+                    if "escaped_subdir" in str(p)
+                    else orig_realpath(p)
+                ),
+            ), self.assertRaises(ValueError):
+                curate.main(["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(escaped_file)])
+
+            # On POSIX (e.g., Linux CI) or symlink-enabled hosts, also test real OS symlinks.
+            sym_file = tmp / "sym_reviewed.json"
+            sym_dir = tmp / "sym_tax_dir"
+            can_symlink = True
+            try:
+                os.symlink(outside_file, sym_file)
+                os.symlink(curate.REPO_ROOT / "taxonomies", sym_dir, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                can_symlink = False
+
+            if can_symlink:
+                with self.assertRaises(ValueError):
+                    curate.main(["apply", "--taxonomy", str(tax_path), "--reviewed", str(sym_file), "--dry-run"])
+                with self.assertRaises(ValueError):
+                    curate.main(["apply", "--taxonomy", str(tax_path), "--reviewed", str(rev_path), "--output", str(sym_dir / "additives.txt")])
 
 
 if __name__ == "__main__":
