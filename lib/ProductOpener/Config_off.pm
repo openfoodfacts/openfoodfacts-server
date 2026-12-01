@@ -276,7 +276,7 @@ $options{users_who_can_upload_small_images} = {
 # instead of the default source, e.g. "some-bot-user" => "some-bot-source"
 # This works only if the user (usually a bot) writes using API v3.6+
 # and bases its updates on tags_sources.categories.<bot-source>.tags, and not categories_tags
-$options{users_tags_sources} = {};
+$options{users_tags_sources} = {"categories-llm-bot" => "predictions"};
 
 # edit rules
 # see ProductOpener::Products::process_product_edit_rules for documentation
