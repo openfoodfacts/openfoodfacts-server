@@ -7349,6 +7349,18 @@ to the specified types in ingredients_categories_and_types.
 
 =cut
 
+# plant names in Slovenian oil and fat lists, shared by the oils and fats entries
+my @sl_oil_and_fat_plants = (
+	"kokosov oreh",
+	"oljna ogrščica",
+	"oljna palma",
+	"palma",
+	"palmina koščica",
+	"palmine koščice",
+	"shea",
+	"sončnica",
+);
+
 my %ingredients_categories_and_types = (
 
 	en => [
@@ -7786,43 +7798,32 @@ my %ingredients_categories_and_types = (
 	],
 
 	sl => [
-		# oils
-		{
-			categories => ['rastlinska olja', 'rastlinski olji', 'rastlinsko olje'],
-			types => [
-				"karitejeva", "kokosov oreh", "kokosova", "kokosovo",
-				"koruzno", "laneno", "oljna ogrščica", "oljna palma",
-				"palma", "palmina koščica", "palmine koščice", "palmina",
-				"palmino", "palmova", "palmovo", "repična",
-				"repično", "shea", "sojina", "sojino",
-				"sončnica", "sončnično",
-			],
-			alternate_names => ["<type> olje", "<type>"],
-		},
-		# fats
+		# oils: neuter adjectives (palmovo olje)
 		{
 			categories => [
-				'rastlinska maščoba',
-				'rastlinska mast',
+				'rastlinska olja',
+				'rastlinski olji',
+				'rastlinsko olje',
 				'rastlinska olja in maščobe',
-				'rastlinske maščobe',
 				'rastlinske maščobe in olja',
-				'rastlinski maščobi',
 			],
 			types => [
-				"karitejeva", "kokosov oreh", "kokosova", "kokosovo",
-				"koruzno", "laneno", "oljna ogrščica", "oljna palma",
-				"palma", "palmina koščica", "palmine koščice", "palmina",
-				"palmino", "palmova", "palmovo", "repična",
-				"repično", "shea", "sojina", "sojino",
-				"sončnica", "sončnično",
+				@sl_oil_and_fat_plants, "kokosovo", "koruzno", "laneno",
+				"palmino", "palmovo", "repično", "sojino",
+				"sončnično",
 			],
-			alternate_names => ["<type> maščoba", "<type> olje", "<type>"],
+			alternate_names => ["<type> olje"],
+		},
+		# fats: feminine adjectives (palmova maščoba)
+		{
+			categories => ['rastlinska maščoba', 'rastlinska mast', 'rastlinske maščobe', 'rastlinski maščobi',],
+			types => [@sl_oil_and_fat_plants, "karitejeva", "kokosova", "palmina", "palmova", "repična", "sojina",],
+			alternate_names => ["<type> maščoba"],
 		},
 		# starch
 		{
 			categories => ['škrob'],
-			types => ["koruza", "kukuruzni", "pšenica", "pšenični",],
+			types => ["koruzni", "pšenični",],
 		},
 	],
 
