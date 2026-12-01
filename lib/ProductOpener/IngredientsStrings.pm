@@ -75,6 +75,8 @@ BEGIN {
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
+		%including
+		%variable_proportions
 		%numbers_in_words_regexp
 
 		&convert_text_value_to_number
@@ -627,6 +629,17 @@ including localized strings like "minimum"
 	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
 	sv => "fetthalt",
 );
+
+# Words for "including" that introduce sub-ingredients of the preceding ingredient
+# e.g. "vürtsid (sh sinep)" -> "vürtsid (sinep)"
+
+%including = (et => 'sh\.?',);
+
+# "In variable proportions", removed from the ingredients list
+# e.g. "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
+# groups need to be non-capturing: prefixed with (?:
+
+%variable_proportions = (et => '(?:muutuvas|varieeruvas) suhtes',);
 
 # Numbers from 1 to 12 in words, as regexps: the first element is 1, the second is 2 etc.
 # Used to parse "a pinch of salt", "une pincée de sel", "deux carottes" etc.

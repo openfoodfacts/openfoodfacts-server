@@ -127,7 +127,7 @@
                "percent_estimate" : 1.43229166666667,
                "percent_max" : 8.33333333333333,
                "percent_min" : 0,
-               "text" : "palmituuma",
+               "text" : "palmituumaõli",
                "vegan" : "yes",
                "vegetarian" : "yes"
             }
@@ -145,18 +145,12 @@
          "id" : "en:vegetable-fat",
          "ingredients" : [
             {
-               "ciqual_food_code" : "17130",
-               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
-               "ecobalyse_name" : "Huile de colza par défaut -2025-",
-               "from_palm_oil" : "no",
-               "id" : "en:rapeseed-oil",
-               "is_in_taxonomy" : 1,
+               "id" : "et:rapsi taimsed rasvad",
+               "is_in_taxonomy" : 0,
                "percent_estimate" : 1.43229166666667,
                "percent_max" : 20,
                "percent_min" : 0,
-               "text" : "rapsiõli",
-               "vegan" : "yes",
-               "vegetarian" : "yes"
+               "text" : "rapsi taimsed rasvad"
             },
             {
                "ciqual_proxy_food_code" : "16129",
@@ -196,7 +190,8 @@
          "vegetarian" : "yes"
       },
       {
-         "id" : "et:täielikult hüdrogeenitud taimne rasv",
+         "from_palm_oil" : "maybe",
+         "id" : "en:fully-hydrogenated-vegetable-fat",
          "ingredients" : [
             {
                "ciqual_food_code" : "16040",
@@ -213,11 +208,13 @@
                "vegetarian" : "yes"
             }
          ],
-         "is_in_taxonomy" : 0,
+         "is_in_taxonomy" : 1,
          "percent_estimate" : 1.43229166666667,
          "percent_max" : 16.6666666666667,
          "percent_min" : 0,
-         "text" : "täielikult hüdrogeenitud taimne rasv"
+         "text" : "täielikult hüdrogeenitud taimne rasv",
+         "vegan" : "maybe",
+         "vegetarian" : "maybe"
       },
       {
          "ciqual_food_code" : "17001",
@@ -277,12 +274,17 @@
          "vegetarian" : "yes"
       },
       {
-         "id" : "et:kookos",
-         "is_in_taxonomy" : 0,
+         "ciqual_proxy_food_code" : "15006",
+         "ecobalyse_id" : "927231a5-c0c4-560f-8e89-ca4b01795fe6",
+         "ecobalyse_name" : "Noix de coco décortiquée HORS UE",
+         "id" : "en:coconut",
+         "is_in_taxonomy" : 1,
          "percent_estimate" : 0.179036458333336,
          "percent_max" : 11.1111111111111,
          "percent_min" : 0,
-         "text" : "kookos"
+         "text" : "kookos",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
       },
       {
          "id" : "en:vitamins",
@@ -300,7 +302,7 @@
          "percent_estimate" : 0.0447591145833357,
          "percent_max" : 9.09090909090909,
          "percent_min" : 0,
-         "text" : "vitamin C",
+         "text" : "C-vitamiin",
          "vegan" : "yes",
          "vegetarian" : "yes"
       },
@@ -310,7 +312,7 @@
          "percent_estimate" : 0.0447591145833428,
          "percent_max" : 8.33333333333333,
          "percent_min" : 0,
-         "text" : "vitamin D",
+         "text" : "D-vitamiin",
          "vegan" : "yes",
          "vegetarian" : "yes"
       }
@@ -324,10 +326,10 @@
          "en:palm-oil"
       ],
       "en:vegan-status-unknown" : [
-         "et:kookos"
+         "et:rapsi taimsed rasvad"
       ],
       "en:vegetarian-status-unknown" : [
-         "et:kookos"
+         "et:rapsi taimsed rasvad"
       ]
    },
    "ingredients_analysis_tags" : [
@@ -347,10 +349,10 @@
       "en:vegetable-oil",
       "en:vegetable-oil",
       "en:vegetable-fat",
-      "et:täielikult hüdrogeenitud taimne rasv",
+      "en:fully-hydrogenated-vegetable-fat",
       "en:vegetable-oil",
       "en:salt",
-      "et:kookos",
+      "en:coconut",
       "en:vitamins",
       "en:vitamin-c",
       "en:vitamin-d",
@@ -360,7 +362,7 @@
       "en:palm-oil",
       "en:shea-oil",
       "en:palm-kernel-oil",
-      "en:rapeseed-oil",
+      "et:rapsi taimsed rasvad",
       "en:palm-fat",
       "en:coconut-fat",
       "en:coconut-fat",
@@ -376,22 +378,25 @@
       "en:vegetable-oil-and-fat",
       "en:oil-and-fat",
       "en:vegetable-oil",
-      "et:täielikult hüdrogeenitud taimne rasv",
+      "en:fully-hydrogenated-vegetable-fat",
+      "en:hydrogenated-vegetable-fat",
+      "en:hydrogenated-fat",
+      "en:fat",
       "en:salt",
-      "et:kookos",
+      "en:coconut",
+      "en:fruit",
       "en:vitamins",
       "en:vitamin-c",
       "en:vitamin-d",
       "en:palm-fat",
       "en:palm-oil-and-fat",
       "en:coconut-fat",
-      "en:coconut",
-      "en:fruit",
       "en:rapeseed-oil",
       "en:palm-oil",
       "en:shea-oil",
       "en:palm-kernel-oil",
-      "en:palm-kernel-oil-and-fat"
+      "en:palm-kernel-oil-and-fat",
+      "et:rapsi taimsed rasvad"
    ],
    "ingredients_text" : "suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos, vitamiinid (C, D).",
    "ingredients_with_specified_percent_n" : 0,
@@ -399,29 +404,29 @@
    "ingredients_with_unspecified_percent_n" : 18,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
+      "en:fully-hydrogenated-vegetable-fat",
       "en:palm-kernel-oil",
       "en:vegetable-fat",
       "en:vitamin-c",
       "en:vitamin-d",
       "en:vitamins",
-      "et:kookos",
-      "et:täielikult hüdrogeenitud taimne rasv"
+      "et:rapsi taimsed rasvad"
    ],
    "ingredients_without_ciqual_codes_n" : 7,
    "ingredients_without_ecobalyse_ids" : [
+      "en:fully-hydrogenated-vegetable-fat",
       "en:palm-kernel-oil",
       "en:vegetable-fat",
       "en:vitamin-c",
       "en:vitamin-d",
       "en:vitamins",
-      "et:kookos",
-      "et:täielikult hüdrogeenitud taimne rasv"
+      "et:rapsi taimsed rasvad"
    ],
    "ingredients_without_ecobalyse_ids_n" : 7,
-   "known_ingredients_n" : 22,
+   "known_ingredients_n" : 23,
    "lc" : "et",
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener"
    ],
-   "unknown_ingredients_n" : 2
+   "unknown_ingredients_n" : 1
 }
