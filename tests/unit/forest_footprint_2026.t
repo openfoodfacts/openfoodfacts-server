@@ -369,6 +369,38 @@ my @tests = (
 			],
 		}
 	],
+	# No sub-ingredient for the primary ingredient of the parent (cocoa):
+	# keep the palm oil sub-ingredient and the parent chocolate
+	[
+		'fr-chocolate-with-palm-oil-sub-ingredient-and-no-cocoa-sub-ingredient',
+		{
+			lc => "fr",
+			ingredients => [
+				{
+					id => "en:chocolate",
+					percent => 20,
+					text => "chocolat",
+					ingredients => [
+						{
+							id => "en:sugar",
+							percent => 12,
+							text => "sucre",
+						},
+						{
+							id => "en:palm-oil",
+							percent => 8,
+							text => "huile de palme",
+						}
+					],
+				},
+				{
+					id => "en:wheat-flour",
+					percent_estimate => 80,
+					text => "farine de blé",
+				},
+			],
+		}
+	],
 	[
 		'fr-chicken-gizzards-ingredients',
 		{

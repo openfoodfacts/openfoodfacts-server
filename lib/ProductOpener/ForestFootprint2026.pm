@@ -579,6 +579,13 @@ e.g. "chocolate 20% (sugar, cocoa paste 10%, cocoa butter 5%)"
 
 Footprints of sub-ingredients for other primary ingredients are always kept.
 
+If no sub-ingredient has a footprint for the primary ingredient of the parent ingredient,
+the parent ingredient footprint is kept too, as the sub-ingredients do not tell us how much
+of the parent's primary ingredient it contains.
+
+e.g. "chocolate 20% (sugar, palm oil)": we keep the palm oil sub-ingredient for palm oil,
+and the 20% chocolate for cocoa (otherwise the product would have no cocoa footprint at all).
+
 =head3 Return value
 
 Reference to an array of footprints.
@@ -615,6 +622,8 @@ sub get_footprints_of_ingredients_2026 ($product_ref, $ingredients_ref) {
 
 		push @footprints, @other_primary_sub_footprints;
 
+		# No sub-ingredient for the primary ingredient of the parent (e.g. "chocolate (sugar, palm oil)"):
+		# the sub-ingredients do not describe the parent's primary ingredient, so we keep the parent footprint too
 		if (scalar @same_primary_sub_footprints == 0) {
 			push @footprints, $ingredient_footprint_ref;
 			next;
