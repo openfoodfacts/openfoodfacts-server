@@ -13,9 +13,9 @@
                "ecobalyse_proxy_name" : "Lait de vache HORS UE",
                "id" : "en:milk",
                "is_in_taxonomy" : 1,
-               "percent_estimate" : 31.25,
+               "percent_estimate" : 33.3333333333333,
                "percent_max" : 100,
-               "percent_min" : 6.25,
+               "percent_min" : 8.33333333333333,
                "text" : "молоко нормализованное",
                "vegan" : "no",
                "vegetarian" : "yes"
@@ -32,9 +32,9 @@
             }
          ],
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 56.25,
+         "percent_estimate" : 58.3333333333333,
          "percent_max" : 100,
-         "percent_min" : 12.5,
+         "percent_min" : 16.6666666666667,
          "text" : "Творог",
          "vegan" : "no",
          "vegetarian" : "maybe"
@@ -45,7 +45,7 @@
          "ecobalyse_name" : "Beurre à 82% MG ou huile de beurre Origine Inconnue",
          "id" : "en:butter",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 21.875,
+         "percent_estimate" : 20.8333333333333,
          "percent_max" : 50,
          "percent_min" : 0,
          "text" : "масло сливочное",
@@ -58,7 +58,7 @@
          "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
          "id" : "en:cheese",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 10.9375,
+         "percent_estimate" : 10.4166666666667,
          "percent_max" : 33.3333333333333,
          "percent_min" : 0,
          "text" : "сыр",
@@ -71,7 +71,7 @@
          "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
          "id" : "en:cream",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 5.46875,
+         "percent_estimate" : 5.20833333333333,
          "percent_max" : 25,
          "percent_min" : 0,
          "text" : "сливки",
@@ -84,36 +84,10 @@
          "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
          "id" : "en:smetana",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 2.734375,
+         "percent_estimate" : 2.60416666666666,
          "percent_max" : 20,
          "percent_min" : 0,
          "text" : "сметана",
-         "vegan" : "no",
-         "vegetarian" : "yes"
-      },
-      {
-         "ciqual_proxy_food_code" : "16400",
-         "ecobalyse_id" : "9f7ca704-e3b6-4ad9-b376-6c0662ebeeec",
-         "ecobalyse_name" : "Beurre à 82% MG ou huile de beurre Origine Inconnue",
-         "id" : "en:butter",
-         "is_in_taxonomy" : 1,
-         "percent_estimate" : 1.3671875,
-         "percent_max" : 16.6666666666667,
-         "percent_min" : 0,
-         "text" : "масло сливочное",
-         "vegan" : "no",
-         "vegetarian" : "yes"
-      },
-      {
-         "ciqual_proxy_food_code" : "19051",
-         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
-         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
-         "id" : "en:milk",
-         "is_in_taxonomy" : 1,
-         "percent_estimate" : 0.68359375,
-         "percent_max" : 14.2857142857143,
-         "percent_min" : 0,
-         "text" : "молоко",
          "vegan" : "no",
          "vegetarian" : "yes"
       },
@@ -123,8 +97,8 @@
          "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
          "id" : "en:sugar",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 0.68359375,
-         "percent_max" : 12.5,
+         "percent_estimate" : 2.60416666666666,
+         "percent_max" : 16.6666666666667,
          "percent_min" : 0,
          "text" : "сахар",
          "vegan" : "maybe",
@@ -142,9 +116,7 @@
          "en:butter",
          "en:cheese",
          "en:cream",
-         "en:smetana",
-         "en:butter",
-         "en:milk"
+         "en:smetana"
       ]
    },
    "ingredients_analysis_tags" : [
@@ -153,9 +125,9 @@
       "en:maybe-vegetarian"
    ],
    "ingredients_lc" : "ru",
-   "ingredients_n" : 10,
+   "ingredients_n" : 8,
    "ingredients_n_tags" : [
-      "10",
+      "8",
       "1-10"
    ],
    "ingredients_original_tags" : [
@@ -164,8 +136,6 @@
       "en:cheese",
       "en:cream",
       "en:smetana",
-      "en:butter",
-      "en:milk",
       "en:sugar",
       "en:milk",
       "en:ferment"
@@ -179,16 +149,16 @@
       "en:cream",
       "en:smetana",
       "en:sour-cream",
-      "en:milk",
       "en:sugar",
       "en:disaccharide",
       "en:added-sugar",
+      "en:milk",
       "en:ferment"
    ],
-   "ingredients_text" : "Творог м. д. ж. 9% (молоко нормализованное, закваска), масло сливочное м.д.ж. 82,5%, сыр м.д. ж. в сухом веществе 45%, сливки массовая доля жира 33 %, сметана м.д.ж.- 20%, масло сливочное м.д.ж. 82,5-85%, молоко с массовой долей жира не менее 3,2%, сахар. Содержат сахара природного (естественного) происхождения.",
+   "ingredients_text" : "Творог (молоко нормализованное, закваска), масло сливочное, сыр, сливки, сметана, сахар. Содержат сахара природного (естественного) происхождения.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
-   "ingredients_with_unspecified_percent_n" : 9,
+   "ingredients_with_unspecified_percent_n" : 7,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
       "en:ferment"
@@ -198,7 +168,7 @@
       "en:ferment"
    ],
    "ingredients_without_ecobalyse_ids_n" : 1,
-   "known_ingredients_n" : 10,
+   "known_ingredients_n" : 8,
    "lc" : "ru",
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener"
