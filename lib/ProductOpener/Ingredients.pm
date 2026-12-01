@@ -7394,7 +7394,7 @@ my %ingredients_categories_and_types = (
 		{
 			categories => ["rostlinný tuk", "rostlinné tuky"],
 			types => ["bambucký", "kokosový", "olivový", "palmojádrový", "palmový", "řepkový", "slunečnicový",],
-			alternate_names => ["<type> tuk", "<type> olej"],
+			alternate_names => ["<type> tuk"],
 		},
 	],
 
@@ -7662,21 +7662,21 @@ my %ingredients_categories_and_types = (
 		{
 			categories => ["augaliniai aliejai", "augalinis aliejus", "aliejai", "aliejus",],
 			types => [
-				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
-				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
-				"sviestmedžio", "taukmedžio", "avižų",
+				"palmių branduolių", "alyvpalmių branduolių", "alyvpalmių", "palmių",
+				"kokosų", "rapsų", "saulėgrąžų", "kukurūzų",
+				"sviestmedžių", "sviestmedžio", "taukmedžio", "avižų",
 			],
-			alternate_names => ["<type> aliejus", "<type> riebalai"],
+			alternate_names => ["<type> aliejus"],
 		},
 		# fats
 		{
 			categories => ["augaliniai riebalai", "riebalai",],
 			types => [
-				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
-				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
-				"sviestmedžio", "taukmedžio",
+				"palmių branduolių", "alyvpalmių branduolių", "alyvpalmių", "palmių",
+				"kokosų", "rapsų", "saulėgrąžų", "kukurūzų",
+				"sviestmedžių", "sviestmedžio", "taukmedžio",
 			],
-			alternate_names => ["<type> riebalai", "<type> aliejus"],
+			alternate_names => ["<type> riebalai"],
 		},
 	],
 
@@ -7686,17 +7686,23 @@ my %ingredients_categories_and_types = (
 			categories => ["šķiedrvielas",],
 			types => ["kartupeļu", "ceļmalītes",],
 		},
-		# oils
+		# oils and fats
 		{
-			categories => ["augu eļļa", "augu eļļas un tauki", "augu tauki un eļļas",],
+			categories => ["augu eļļas un tauki", "augu tauki un eļļas",],
 			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
 			alternate_names => ["<type> eļļa", "<type> tauki"],
+		},
+		# oils
+		{
+			categories => ["augu eļļa",],
+			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
+			alternate_names => ["<type> eļļa"],
 		},
 		# fats
 		{
 			categories => ["augu tauki",],
 			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
-			alternate_names => ["<type> tauki", "<type> eļļa"],
+			alternate_names => ["<type> tauki"],
 		},
 	],
 
