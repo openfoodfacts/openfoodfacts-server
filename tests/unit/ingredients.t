@@ -2150,6 +2150,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sr-and-in-lists',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"šećer, emulgatori (sojin lecitin i E476), vitamini (A i D), sredstva za dizanje testa (E503 i E500).",
+		}
+	],
+	[
 		'sk-oils-fats-and-traces',
 		{
 			lc => "sk",
