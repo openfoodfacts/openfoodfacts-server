@@ -2173,6 +2173,21 @@ puffed orange and caramelized unknown_fruit4.",
 				"izoglukózový sirup, červená paprika, pšeničná bielkovina, ražná múka, tekvicové semená, jahodové pyré, lesné jahody, glukózo-fruktózový sirup, sójové lecitíny, lieskovooriešková pasta, vanilkový extrakt, sója, dymová aróma, kukuričná krupica, maslový tuk, mikrobiálne syridlo, citrusová vláknina, jedlá morská soľ, sušená sladká srvátka, čili, extra panenský olivový olej, ryžový škrob, invertný cukrový sirup, sirup z invertného cukru, lieskovce, cibuľový prášok, kokos, celozrnné ovsené vločky, odtučnená sójová múka, muškátový orech, červená repa, rastlinný olej slnečnicový, zmes korenín, hrachová vláknina, kokosový krém, mlieko sušené odtučnené, sušené mlieko odtučnené, paradajkový koncentrát, kukurica, jablká, sušený glukózový sirup, koncentrát citrónovej šťavy, pohánková múka, alkohol, koreninové extrakty, kakaový prášok so zníženým obsahom tuku, koncentrát spiruliny, kvasnice, odtučnené mlieko, rímska rasca, kakaová pasta, melasa z trstinového cukru, paradajková šťava, celozrnná jačmenná múka, celozrnná ražná múka, extrakt z jačmenného sladu, kardamóm, sirup z karamelizovaného cukru, koncentrát z čiernej mrkvy, citrónová šťava, karamelizovaný cukor, hrachový bielkovinový izolát, pšeničný bulgur, prírodný paprikový extrakt, hroznový cukor, čierna ríbezľa, ibištek, palmojadrový olej, palmojadrový tuk, kukuričný olej, ľanový olej, sójový olej, tokoferolový extrakt, pektíny, invertáza, octany sodné, sorbitoly, fosforečnany sodné, askorbylpalmitát. Môže obsahovať mlieko, orechov, škrupinové plody, lieskové orechy, sezam, semená sezamu, pšenicu, obilniny obsahujúce glutén, lepku.",
 		}
 	],
+	[
+		'hr-frequent-unknown-ingredients-round-2',
+		{
+			lc => "hr",
+			ingredients_text =>
+				"bha, kalijevi tartrati, magnezijeve soli masnih kiselina, visoko fruktozni sirup, integralne ječmene pahuljice, vino marsala, brašno pšeničnog slada, integralno pirovo brašno, ljuti feferon, teksturirane bjelančevine graška, integralne pšenične pahuljice, jalapeño papričice, mliječne kulture, bobice bazge.",
+		}
+	],
+	[
+		'hr-yeast-extract',
+		{
+			lc => "hr",
+			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
