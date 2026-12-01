@@ -218,7 +218,7 @@ my @tests = (
 		'hr-minimum-maximum-percent',
 		{
 			lc => "hr",
-			ingredients_text => "lješnjaci najmanje 13%, šećer, voda najviše 16%, sol maksimum 1%"
+			ingredients_text => "šećer, lješnjaci najmanje 13%, voda najviše 6%, sol maksimum 1%"
 		},
 	],
 
