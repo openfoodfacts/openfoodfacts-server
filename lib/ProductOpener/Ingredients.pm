@@ -7350,16 +7350,8 @@ to the specified types in ingredients_categories_and_types.
 =cut
 
 # plant names in Slovenian oil and fat lists, shared by the oils and fats entries
-my @sl_oil_and_fat_plants = (
-	"kokosov oreh",
-	"oljna ogrščica",
-	"oljna palma",
-	"palma",
-	"palmina koščica",
-	"palmine koščice",
-	"shea",
-	"sončnica",
-);
+my @sl_oil_and_fat_plants
+	= ("kokosov oreh", "oljna ogrščica", "oljna palma", "palma", "palmina koščica", "palmine koščice", "sončnica",);
 
 my %ingredients_categories_and_types = (
 
