@@ -73,8 +73,8 @@
    ],
    "ingredients_text" : "pšenično brašno, voda, so. Moguće je prisustvo celera, jaja u tragovima.",
    "ingredients_text_sr" : "pšenično brašno, voda, so. Moguće je prisustvo celera, jaja u tragovima.",
-   "ingredients_text_with_allergens" : "pšenično brašno, voda, so. Moguće je prisustvo celera, <span class=\"allergen\">jaja</span> u tragovima.",
-   "ingredients_text_with_allergens_sr" : "pšenično brašno, voda, so. Moguće je prisustvo celera, <span class=\"allergen\">jaja</span> u tragovima.",
+   "ingredients_text_with_allergens" : "pšenično brašno, voda, so. Moguće je prisustvo <span class=\"allergen\">celera</span>, <span class=\"allergen\">jaja</span> u tragovima.",
+   "ingredients_text_with_allergens_sr" : "pšenično brašno, voda, so. Moguće je prisustvo <span class=\"allergen\">celera</span>, <span class=\"allergen\">jaja</span> u tragovima.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 3,
@@ -115,12 +115,14 @@
          "ingredients" : {
             "last_updated_t" : "--ignore--",
             "tags" : [
+               "en:celery",
                "en:eggs"
             ]
          }
       }
    },
    "traces_tags" : [
+      "en:celery",
       "en:eggs"
    ],
    "unknown_ingredients_n" : 0

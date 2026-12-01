@@ -368,6 +368,14 @@ my @tests = (
 		}
 	],
 	[
+		'sr-moguce-je-prisustvo-without-diacritics',
+		{
+			lc => "sr",
+			lang => "sr",
+			ingredients_text_sr => "pšenično brašno, voda, so. Moguce je prisustvo kikirikija i soje u tragovima."
+		}
+	],
+	[
 		'sr-traces-list-with-and',
 		{
 			lc => "sr",
@@ -381,7 +389,7 @@ my @tests = (
 		{
 			lc => "sr",
 			lang => "sr",
-			ingredients_text_sr => "_psenicno_ brasno, secer, so."
+			ingredients_text_sr => "PSENICNO brasno, secer, so."
 		}
 	],
 
