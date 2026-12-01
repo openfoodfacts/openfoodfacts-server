@@ -389,7 +389,7 @@ my @tests = (
 			lc => "lv",
 			lang => "lv",
 			ingredients_text_lv =>
-				"Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, piena produktu, sezama sēklu) ietekmi."
+				"Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi."
 		}
 	],
 
