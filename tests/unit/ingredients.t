@@ -836,6 +836,15 @@ Origin of peaches: Spain. Origin of some unknown ingredient: France. origin of A
 			ingredients_text => "Lingon, socker, vatten. Fruktmängd: 52g per 100 g sylt. Bärmängd: 40 g bär per 100g."
 		}
 	],
+	# quantity in parenthesis, with a word before "per 100 g"
+	# "Strawberries (46 g berries per 100 g), sugar" -> strawberries: 46 g
+	[
+		"sv-ingredient-quantity-of-berries-per-100g-in-parenthesis",
+		{
+			lc => "sv",
+			ingredients_text => "Jordgubbar (46 g bär per 100 g), socker, förtjockningsmedel (pektin)."
+		}
+	],
 	[
 		"fr-content-of-ingredient",
 		{

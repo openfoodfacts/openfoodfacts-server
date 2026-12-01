@@ -2701,10 +2701,14 @@ Text to analyze
 							{between => $between}
 						) if $log->is_debug();
 
+						# percent or quantity, optionally followed by per 100g
+						# an optional single word is allowed before per 100g, it is not captured
+						# e.g. sv: "Jordgubbar (46 g bär per 100 g)" ("Strawberries (46 g berries per 100 g)")
 						if (
 							$between =~ compiled_regexp(
 									  '^'
-									. $percent_or_quantity_with_symbols_regexps{$ingredients_lc} . '(?:'
+									. $percent_or_quantity_with_symbols_regexps{$ingredients_lc}
+									. '(?:(?:\s+[[:alpha:]]+)?'
 									. $per_100g_regexp . ')?$'
 							)
 							)
