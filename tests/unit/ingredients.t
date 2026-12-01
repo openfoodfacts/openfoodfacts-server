@@ -2137,6 +2137,13 @@ puffed orange and caramelized unknown_fruit4.",
 				"bha, kalijevi tartrati, magnezijeve soli masnih kiselina, visoko fruktozni sirup, integralne ječmene pahuljice, vino marsala, brašno pšeničnog slada, integralno pirovo brašno, ljuti feferon, teksturirane bjelančevine graška, integralne pšenične pahuljice, jalapeño papričice, mliječne kulture, bobice bazge.",
 		}
 	],
+	[
+		'hr-yeast-extract',
+		{
+			lc => "hr",
+			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
