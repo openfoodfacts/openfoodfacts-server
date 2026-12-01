@@ -272,6 +272,10 @@ $options{users_who_can_upload_small_images} = {
 		)
 };
 
+# Users whose tags fields edits through the API are stored in their own entry of tags_sources
+# instead of the default source, e.g. "some-bot-user" => "some-bot-source"
+$options{users_tags_sources} = {};
+
 # edit rules
 # see ProductOpener::Products::process_product_edit_rules for documentation
 @edit_rules = (
