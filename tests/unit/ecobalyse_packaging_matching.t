@@ -27,9 +27,9 @@ my @tests = (
 		'{
 			"categories_tags": ["en:olive-oils", "en:plant-based-foods"],
 			"packagings": [
-				{"material": "en:glass", "shape": "en:bottle", "quantity_per_unit": 0.75}
+				{"material": "en:glass", "shape": "en:bottle", "quantity_per_unit": 750}
 			],
-			"product_quantity": 0.75
+			"product_quantity": 750
 		}'
 	],
 
@@ -39,9 +39,9 @@ my @tests = (
 		'{
 			"categories_tags": ["en:olive-oils"],
 			"packagings": [
-				{"material": "en:plastic", "shape": "en:bottle", "quantity_per_unit": 1}
+				{"material": "en:plastic", "shape": "en:bottle", "quantity_per_unit": 1000}
 			],
-			"product_quantity": 1
+			"product_quantity": 1000
 		}'
 	],
 
@@ -50,7 +50,7 @@ my @tests = (
 		'pkg_olive_oil_no_packaging',
 		'{
 			"categories_tags": ["en:olive-oils"],
-			"product_quantity": 0.75
+			"product_quantity": 750
 		}'
 	],
 
@@ -85,9 +85,9 @@ my @tests = (
 		'{
 			"categories_tags": ["en:olive-oils"],
 			"packagings": [
-				{"material": "en:green-glass", "shape": "en:bottle", "quantity_per_unit": 0.75}
+				{"material": "en:green-glass", "shape": "en:bottle", "quantity_per_unit": 750}
 			],
-			"product_quantity": 0.75
+			"product_quantity": 750
 		}'
 	],
 
@@ -97,9 +97,9 @@ my @tests = (
 		'{
 			"categories_tags": ["en:olive-oils"],
 			"packagings": [
-				{"material": "en:pp-5-polypropylene", "shape": "en:bottle", "quantity_per_unit": 1}
+				{"material": "en:pp-5-polypropylene", "shape": "en:bottle", "quantity_per_unit": 1000}
 			],
-			"product_quantity": 1
+			"product_quantity": 1000
 		}'
 	],
 
@@ -110,9 +110,55 @@ my @tests = (
 			"categories_tags": ["en:biscuits", "en:olive-oils"],
 			"packagings": [
 				{"material": "en:plastic", "shape": "en:bag", "quantity_per_unit": 250},
-				{"material": "en:glass", "shape": "en:bottle", "quantity_per_unit": 0.75}
+				{"material": "en:glass", "shape": "en:bottle", "quantity_per_unit": 750}
 			],
-			"product_quantity": 0.75
+			"product_quantity": 750
+		}'
+	],
+
+	# 1 L soy drink in a brick with a plastic cap (real categories_tags of a product):
+	# must not select a large plastic bottle entry because of the plastic cap
+	[
+		'pkg_soy_drink_brick_with_cap',
+		'{
+			"categories_tags": ["en:beverages-and-beverages-preparations", "en:plant-based-foods-and-beverages",
+				"en:beverages", "en:plant-based-foods", "en:legumes-and-their-products", "en:dairy-substitutes",
+				"en:milk-substitutes", "en:plant-based-beverages", "en:plant-based-milk-alternatives",
+				"en:legume-based-drinks", "en:soy-based-drinks"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:bottle-cap"},
+				{"material": "en:tetra-pak", "shape": "en:brick"}
+			],
+			"product_quantity": 1000
+		}'
+	],
+
+	# Sliced chicken in a plastic film: the film shape must match a plastic film entry
+	[
+		'pkg_chicken_slices_film',
+		'{
+			"categories_tags": ["en:meats-and-their-products", "en:prepared-meats", "en:cooked-charcuterie",
+				"en:chicken-and-its-products", "en:prepared-poultry-meats", "en:poultry-hams",
+				"en:prepared-chicken-meats", "en:cooked-chicken-breast-slices"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:film"}
+			],
+			"product_quantity": 130
+		}'
+	],
+
+	# Muesli in a plastic bag (real categories_tags of a product):
+	# must not select the Ecobalyse entry for baby biscuits and cereals
+	[
+		'pkg_muesli_bag',
+		'{
+			"categories_tags": ["en:plant-based-foods-and-beverages", "en:plant-based-foods", "en:breakfasts",
+				"en:cereals-and-potatoes", "en:cereals-and-their-products", "en:breakfast-cereals",
+				"en:cereals-with-fruits", "en:mueslis", "en:mueslis-with-fruits"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:bag"}
+			],
+			"product_quantity": 375
 		}'
 	],
 

@@ -187,9 +187,35 @@ sub parse_display_name {
 	return \%part;
 }
 
-# Extract packaging shape from the categories array (packaging_type:*)
+# Shapes derived from the beginning of the French displayName.
+# The packaging_type:* categories of Ecobalyse are coarse: bricks, films, cans and tubes
+# have no packaging_type (or "packet" for multipacks), steel and aluminium cans are "box",
+# and all pots are "jar", while OFF uses en:brick, en:film, en:can, en:drink-can, en:pot and en:tube.
+# Each rule is [regexp on the displayName, shape in English (canonicalized with the packaging_shapes taxonomy)].
+# "Lot de 4 pots ..." (multipacks) get the shape of the individual items.
+# Glass pots ("Pot en verre") are jars in OFF, so they keep the "jar" packaging_type.
+my @shape_rules_for_display_name = (
+	[qr/^(?:lot de \S+ )?briques?\b/i, "brick"],
+	[qr/^films?\b/i, "film"],
+	[qr/^canettes?\b/i, "drink can"],
+	[qr/^(?:lot de \S+ )?bo[iî]te(?:s|r)? en (?:acier|aluminium)/i, "can"],
+	[qr/^(?:lot de \S+ )?pots? (?:en )?(?:plastique|carton|\(complexes)/i, "pot"],
+	[qr/^tubes?\b/i, "tube"],
+);
+
+# Extract the packaging shape of an Ecobalyse entry.
+# Takes the categories array of the entry and its displayName.
+# Returns the shape from the displayName rules above if one matches,
+# otherwise the shape from the categories array (packaging_type:*), or undef.
 sub extract_packaging_shape {
-	my ($categories) = @_;
+	my ($categories, $display_name) = @_;
+	if (defined $display_name) {
+		for my $rule (@shape_rules_for_display_name) {
+			if ($display_name =~ $rule->[0]) {
+				return $rule->[1];
+			}
+		}
+	}
 	if (defined $categories && ref($categories) eq 'ARRAY') {
 		for my $cat (@$categories) {
 			if ($cat =~ /^packaging_type:(.+)$/) {
@@ -376,6 +402,20 @@ sub canonicalize_shape {
 	return $exists ? $tagid : '';
 }
 
+# Convert a quantity in litres or centilitres to millilitres, so that the quantities of
+# all entries are in g or ml, like the product_quantity of OFF products.
+# Takes the quantity and its unit (g, l or cl), returns the converted quantity and unit.
+sub normalize_quantity {
+	my ($quantity, $unit) = @_;
+	return ($quantity, $unit) unless defined $quantity and defined $unit;
+	my %factor_to_ml = (l => 1000, cl => 10);
+	if (defined $factor_to_ml{$unit}) {
+		# round to avoid floating point artefacts (e.g. 0.68 * 1000 = 680.0000000000001)
+		return (0 + sprintf("%.0f", $quantity * $factor_to_ml{$unit}), "ml");
+	}
+	return ($quantity, $unit);
+}
+
 # ---------------------------------------------------------------------------
 # Main processing loop
 # ---------------------------------------------------------------------------
@@ -392,8 +432,8 @@ for my $item (@$items) {
 	# Parse displayName for French food category (fallback)
 	my $dn = parse_display_name($display_name);
 
-	# Packaging shape from categories tags
-	my $shape = extract_packaging_shape($item->{categories});
+	# Packaging shape from the displayName, or from the categories tags
+	my $shape = extract_packaging_shape($item->{categories}, $display_name);
 
 	# Packaging material from pack description (activityName), then displayName
 	my $material = extract_packaging_material($an->{pack_description});
@@ -411,6 +451,7 @@ for my $item (@$items) {
 		$quantity = $dn->{quantity};
 		$quantity_unit = $dn->{quantity_unit};
 	}
+	($quantity, $quantity_unit) = normalize_quantity($quantity, $quantity_unit);
 
 	push @results,
 		{
