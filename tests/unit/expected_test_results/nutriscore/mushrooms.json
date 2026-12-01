@@ -23,6 +23,9 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -175,6 +178,7 @@
       "en:nutriscore-2021-a-2023-a",
       "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-60-and-69",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a",

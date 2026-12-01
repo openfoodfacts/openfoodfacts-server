@@ -111,6 +111,19 @@ is($data_ref->{distribution}, "29118025-efa0-47bb-94e2-f5ccba31a903", "dry produ
 is($data_ref->{consumptions}, [], "no consumption");
 ok(!$data_ref->{transportOptions}{cooling}, "no cooled transport");
 
+is($product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+	undef, "no assumption when the storage conditions are known");
+
+# Unknown storage conditions: we assume ambient storage, and we record this assumption
+delete $product_ref->{storage_conditions};
+estimate_environmental_impact_service($product_ref, {}, []);
+is($product_ref->{environmental_impact}{ecobalyse_input}{distribution}, "ambient", "ambient storage by default");
+is($product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+	["ambient-storage"], "assumption recorded for the ambient storage");
+ok((grep {$_ eq "en:ecobalyse-assumption-ambient-storage"} @{$product_ref->{misc_tags}}),
+	"misc tag for the ambient storage assumption");
+$product_ref->{storage_conditions} = "en:ambient";
+
 # Ingredients of less than 0.5 mg would be sent with an amount of 0, which Ecobalyse rejects: they are skipped
 push @{$product_ref->{ingredients}},
 	{
@@ -294,8 +307,8 @@ my $countries_product_ref = {
 	);
 	is(
 		$countries_product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
-		["transformations-in-france"],
-		"option on: assumption recorded for the transform in France"
+		["unknown-manufacturing-country", "transformations-in-france"],
+		"option on: assumptions recorded for the unknown manufacturing country and the transform in France"
 	);
 	ok((grep {$_ eq "en:ecobalyse-assumption-transformations-in-france"} @{$countries_product_ref->{misc_tags}}),
 		"option on: misc tag for the assumption");

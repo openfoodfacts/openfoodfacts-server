@@ -101,6 +101,9 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [],
          "ingredients_coverage_percent" : 0,
@@ -2115,6 +2118,7 @@
    "misc_tags" : [
       "en:all-ingredients-with-specified-percent",
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-ingredients-matched-between-0-and-9",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-changed",

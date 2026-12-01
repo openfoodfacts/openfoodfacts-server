@@ -448,6 +448,10 @@ sub estimate_environmental_impact_service (
 			$payload_ref->{assembly} = {country => $assembly_country_ref->{ecobalyse_country}};
 			$input_ref->{assembly_country} = $assembly_country_ref;
 		}
+		else {
+			# Ecobalyse uses default transport distances for an unknown origin
+			add_ecobalyse_assumption($product_ref, "unknown-manufacturing-country");
+		}
 		# The generic transformations (e.g. cooking, canning) are done where the product is made.
 		# A transformation without a country turns the origin of the ingredient into an unknown country
 		# (the country of the last transformation is the one used for the transport to the assembly site),
@@ -594,10 +598,13 @@ sub estimate_environmental_impact_service (
 	# Add distribution
 	# storage_conditions is set by set_storage_conditions() when the product is processed,
 	# but it may be missing when this function is called through the product services API
-	my $storage_conditions
-		= $product_ref->{storage_conditions}
-		|| (get_inherited_property_from_categories_tags($product_ref, "storage_conditions:en"))[0]
-		|| "en:ambient";
+	my $storage_conditions = $product_ref->{storage_conditions}
+		|| (get_inherited_property_from_categories_tags($product_ref, "storage_conditions:en"))[0];
+	# Unknown storage conditions: we assume that the product is stored at room temperature
+	if (not $storage_conditions) {
+		$storage_conditions = "en:ambient";
+		add_ecobalyse_assumption($product_ref, "ambient-storage");
+	}
 	$storage_conditions = "en:" . $storage_conditions if $storage_conditions !~ /^[a-z]{2}:/;
 	my $distribution = $ecobalyse_distribution_for_storage_conditions{$storage_conditions} // "ambient";
 	$payload_ref->{distribution} = $ecobalyse_distribution_process_ids{$distribution};

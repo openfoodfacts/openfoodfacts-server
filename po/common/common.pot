@@ -6589,6 +6589,14 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr "This environmental cost was computed before the latest changes to the product and may not be up to date."
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+
 msgctxt "environmental_cost_assumption_transformations_in_france"
 msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
 msgstr "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
