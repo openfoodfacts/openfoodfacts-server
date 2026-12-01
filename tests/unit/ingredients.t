@@ -2138,7 +2138,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "et",
 			ingredients_text =>
-				"suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos, vitamiinid (C, D).",
+				"suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos, vitamiinid (C, D, B9, K2, PP).",
 		}
 	],
 	[
@@ -2146,7 +2146,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "et",
 			ingredients_text =>
-				"emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), sheaõli, sool.",
+				"emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), vürtsid (sh.kaneel), sheaõli, sool.",
 		}
 	],
 	[
