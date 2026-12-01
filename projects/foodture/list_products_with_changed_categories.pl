@@ -27,6 +27,9 @@ use ProductOpener::Store qw/get_string_id_for_lang/;
 use JSON::MaybeXS;
 use Text::CSV;
 use Getopt::Long;
+use FindBin;
+use lib $FindBin::Bin;
+use RepresentativeProducts qw/&open_jsonl &close_jsonl/;
 
 # This script lists the products whose categories change with a new version of the categories taxonomy,
 # so that only those products are reprocessed in production (update_all_products.pl --query-codes-from-file).
@@ -140,12 +143,14 @@ sub ancestors_string ($tagtype, $tagid) {
 my %old_canonical = map {$_ => 1} keys %{$translations_to{$old_tagtype}};
 my %new_canonical = map {$_ => 1} keys %{$translations_to{$new_tagtype}};
 
-# Tags of the new taxonomy whose relevant properties changed
+# Tags whose relevant properties changed. Tags of both taxonomies: a tag removed from the new taxonomy is kept as an
+# unknown tag (without properties) in the categories of the products, so their categories may not change.
 my %changed_properties = ();
 my %changed_property_names = ();
-foreach my $tagid (keys %new_canonical) {
+my %old_and_new_canonical = (%old_canonical, %new_canonical);
+foreach my $tagid (keys %old_and_new_canonical) {
 	my $old = $old_canonical{$tagid} ? properties_string($old_tagtype, $tagid) : '';
-	my $new = properties_string($new_tagtype, $tagid);
+	my $new = $new_canonical{$tagid} ? properties_string($new_tagtype, $tagid) : '';
 	if ($old ne $new) {
 		$changed_properties{$tagid} = 1;
 		my %old = map {$_ => 1} split(/\n/, $old);
@@ -244,13 +249,7 @@ sub get_categories ($tag_lc, @input_tags) {
 	};
 }
 
-my $IN;
-if ($jsonl_file =~ /\.gz$/) {
-	open($IN, '-|', 'gzip', '-dc', $jsonl_file) or die "Cannot read $jsonl_file: $!\n";
-}
-else {
-	open($IN, '<', $jsonl_file) or die "Cannot read $jsonl_file: $!\n";
-}
+my $IN = open_jsonl($jsonl_file);
 
 my $json = JSON::MaybeXS->new(utf8 => 1);
 
@@ -401,7 +400,8 @@ while (my $line = <$IN>) {
 		}
 	}
 }
-close $IN;
+# stop before writing the reports if the dump could not be read completely
+close_jsonl($IN, $jsonl_file);
 close $CODES;
 close $STALE;
 close $NON_NUMERIC;

@@ -28,6 +28,9 @@ use POSIX ();
 use Getopt::Long;
 use File::Copy ();
 use FindBin;
+use lib $FindBin::Bin;
+use RepresentativeProducts qw/die_on_csv_parse_error write_file_with_temporary_output
+	open_temporary_output replace_file_with_temporary_output/;
 
 # Static web pages of the FOODTURE campaign, made from foodture_campaign.json (list_campaign_needed_categories.pl):
 # - index.html: summary per country (sortable), with links to the country pages and to the campaign tools.
@@ -92,8 +95,11 @@ my $partners_contact = 'contact@openfoodfacts.org';
 # Photos of Open Food Facts members scanning products in shops (from the blog post of the campaign), shown in the
 # "How you can help" box: copied from assets/ next to this script to the output directory
 my @citizen_photos = map {"citizen_scan_$_.jpg"} 1 .. 4;
-# Funding logos of the footer (from the footer of https://foodture-project.eu/)
-my @funding_logos = qw/funded_by_the_eu.jpg swiss_sbfi.jpg/;
+# Logos of the footer, served from the output directory so that visitors do not load images from other sites.
+# Funding logos: from the footer of https://foodture-project.eu/
+# foodture_logo.png: FOODTURE-LOGO_Color-scaled.png of https://foodture-project.eu/, resized
+# fondation_de_france.png: Fondation_de_France.svg of fr.wikipedia.org (trademark of Fondation de France), resized
+my @funding_logos = qw/funded_by_the_eu.jpg swiss_sbfi.jpg foodture_logo.png fondation_de_france.png/;
 foreach my $photo (@citizen_photos, @funding_logos) {
 	File::Copy::copy("$FindBin::Bin/assets/$photo", "$output_dir/$photo")
 		or warn "Cannot copy $FindBin::Bin/assets/$photo to $output_dir: $!\n";
@@ -175,6 +181,7 @@ if (-e $scope_notes_file) {
 		$foodex2_scope_notes{$row_ref->{foodex2_code}} = $row_ref->{foodex2_scope_note}
 			if ($row_ref->{foodex2_scope_note} // '') ne '';
 	}
+	die_on_csv_parse_error($csv, $scope_notes_file);
 	close $NOTES;
 }
 else {
@@ -272,12 +279,9 @@ sub pct ($s) {
 	return $s->{total} ? 100 * ($s->{OK} // 0) / $s->{total} : 0;
 }
 
+# Write a file of the output directory (replaced only once it is completely written)
 sub write_file ($file, $content) {
-	my $path = "$output_dir/$file";
-	open(my $OUT, '>:encoding(UTF-8)', "$path.tmp") or die "Cannot write $path.tmp: $!\n";
-	print $OUT $content;
-	close $OUT;
-	rename("$path.tmp", $path) or die "Cannot rename $path.tmp: $!\n";
+	write_file_with_temporary_output("$output_dir/$file", $content);
 	return;
 }
 
@@ -372,6 +376,7 @@ details.table-view summary { cursor: pointer; color: var(--link); font-size: 0.9
 	.filters { position: static; }
 	table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; }
 	table.cards tr:not(.row) { display: none; }
+	table.cards tr.hidden { display: none; }
 	table.cards tr.row { border-bottom: 1px solid var(--line); padding: 8px 0; }
 	table.cards td { border: none; padding: 2px 0; }
 	table.cards td.counts { font-size: 0.9em; }
@@ -406,8 +411,8 @@ my $footer = <<'HTML';
 <footer>
 <div class="muted">Project supported by:</div>
 <div class="sponsors">
-<a href="https://www.fondationdefrance.org/en" title="Fondation de France"><img src="https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d2/Fondation_de_France.svg/langfr-330px-Fondation_de_France.svg.png" alt="Fondation de France"></a>
-<a href="https://foodture-project.eu/" title="FOODTURE project"><img src="https://foodture-project.eu/wp-content/uploads/2025/05/FOODTURE-LOGO_Color-scaled.png" alt="FOODTURE project"></a>
+<a href="https://www.fondationdefrance.org/en" title="Fondation de France"><img src="fondation_de_france.png" alt="Fondation de France"></a>
+<a href="https://foodture-project.eu/" title="FOODTURE project"><img src="foodture_logo.png" alt="FOODTURE project"></a>
 </div>
 <div class="funding">
 <div class="sponsors">
@@ -438,6 +443,8 @@ if (-e $history_file) {
 	while (my $line_ref = $csv->getline_hr($HISTORY)) {
 		$history{$line_ref->{country}}{$line_ref->{date}} = $line_ref;
 	}
+	# stop before rewriting the history with only the lines before a parse error
+	die_on_csv_parse_error($csv, $history_file);
 	close $HISTORY;
 }
 foreach my $country ((grep {$_ ne ''} keys %summary), '') {
@@ -460,15 +467,14 @@ foreach my $country ((grep {$_ ne ''} keys %summary), '') {
 }
 {
 	my $csv = Text::CSV->new({binary => 1, eol => "\n"});
-	open(my $HISTORY, '>:encoding(UTF-8)', "$history_file.tmp") or die "Cannot write $history_file.tmp: $!\n";
+	my $HISTORY = open_temporary_output($history_file);
 	$csv->print($HISTORY, ['date', 'country', @history_metrics]);
 	foreach my $country (sort keys %history) {
 		foreach my $date (sort keys %{$history{$country}}) {
 			$csv->print($HISTORY, [$date, $country, map {$history{$country}{$date}{$_} // ''} @history_metrics]);
 		}
 	}
-	close $HISTORY;
-	rename("$history_file.tmp", $history_file) or die "Cannot rename $history_file.tmp: $!\n";
+	replace_file_with_temporary_output($HISTORY, $history_file);
 }
 
 # Series of the progress charts: metric, name, color
@@ -1481,10 +1487,8 @@ sub round1 ($value) {
 
 	# keep the coverage at the start of the campaign (the baseline file is not overwritten once created,
 	# only completed with the countries that were not in it)
-	open(my $BASELINE, '>:raw', "$baseline_file.tmp") or die "Cannot write $baseline_file.tmp: $!\n";
-	print $BASELINE JSON::MaybeXS->new(utf8 => 1, canonical => 1, pretty => 1)->encode($baseline_ref);
-	close $BASELINE;
-	rename("$baseline_file.tmp", $baseline_file) or die "Cannot rename $baseline_file.tmp: $!\n";
+	write_file_with_temporary_output($baseline_file,
+		JSON::MaybeXS->new(utf8 => 1, canonical => 1, pretty => 1)->encode($baseline_ref), '>:raw');
 	print STDERR "Baseline " . ($new_baseline ? "created" : "read") . ": $baseline_file\n";
 }
 

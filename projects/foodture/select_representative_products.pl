@@ -29,7 +29,8 @@ use Getopt::Long;
 use FindBin;
 use lib $FindBin::Bin;
 use RepresentativeProducts
-	qw/@complete_states %missing_names &dataset_countries_ccs &count_uploaded_photos &get_current_categories &retrieve_product_scans &country_year_scans &is_better &open_jsonl/;
+	qw/@complete_states %missing_names &dataset_countries_ccs &count_uploaded_photos &get_current_categories &retrieve_product_scans &country_year_scans &is_better &open_jsonl
+	&close_jsonl &open_temporary_output &replace_file_with_temporary_output/;
 
 # This script selects the most scanned product for each country / category, for the FOODTURE countries
 # and for Canada and Iceland (representative products dataset).
@@ -173,12 +174,13 @@ while (my $line = <$IN>) {
 		}
 	}
 }
-close $IN;
+# stop before replacing the rankings if the dump could not be read completely
+close_jsonl($IN, $jsonl_file);
 
 print STDERR
 	"$n products read, $n_complete complete, $n_incomplete incomplete with photos, $n_selected in the countries\n";
 
-open(my $OUT, '>:encoding(UTF-8)', $out_file) or die "Cannot write $out_file: $!\n";
+my $OUT = open_temporary_output($out_file);
 my $csv_out = Text::CSV->new({binary => 1, eol => "\n"});
 $csv_out->print($OUT,
 	["code", "name", "country", "category", "scans", "complete_products", map {"country_scans_$_"} @years]);
@@ -198,13 +200,12 @@ foreach my $country_tag (sort keys %best) {
 		$rows++;
 	}
 }
-close $OUT;
+replace_file_with_temporary_output($OUT, $out_file);
 
 print STDERR "$rows country / category pairs written to $out_file\n";
 
 if ($incomplete_out_file ne '') {
-	open(my $INCOMPLETE, '>:encoding(UTF-8)', $incomplete_out_file)
-		or die "Cannot write $incomplete_out_file: $!\n";
+	my $INCOMPLETE = open_temporary_output($incomplete_out_file);
 	$csv_out->print(
 		$INCOMPLETE,
 		[
@@ -234,6 +235,6 @@ if ($incomplete_out_file ne '') {
 			}
 		}
 	}
-	close $INCOMPLETE;
+	replace_file_with_temporary_output($INCOMPLETE, $incomplete_out_file);
 	print STDERR "$incomplete_rows incomplete products written to $incomplete_out_file\n";
 }

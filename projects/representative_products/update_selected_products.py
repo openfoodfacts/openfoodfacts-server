@@ -7,8 +7,8 @@ with its status (active or removed). Git history shows how the set evolved.
 Input: the output of extract_data_for_representative_products.pl (representative_products.csv).
 Only rows with a product that is still complete are selected.
 
-Output:
-- selected_products.csv, updated in place (or --output)
+Output, in the directory of --selected (or in --output-dir):
+- selected_products.csv, updated
 - added_codes.txt: codes that are in the set now and were not before (to add the team to)
 - removed_codes.txt: codes that were in the set and are not anymore (to remove the team from)
 
@@ -42,10 +42,13 @@ here = os.path.dirname(os.path.abspath(__file__))
 parser = argparse.ArgumentParser()
 parser.add_argument("representative_products")
 parser.add_argument("--selected", default=os.path.join(here, "selected_products.csv"))
-parser.add_argument("--output-dir", default=here)
+# default: the directory of --selected, so that a custom --selected file is updated in place
+parser.add_argument("--output-dir")
 parser.add_argument("--date", default=datetime.date.today().isoformat())
 parser.add_argument("--reason", default="most scanned complete product")
 args = parser.parse_args()
+if args.output_dir is None:
+    args.output_dir = os.path.dirname(os.path.abspath(args.selected))
 
 csv.field_size_limit(sys.maxsize)
 

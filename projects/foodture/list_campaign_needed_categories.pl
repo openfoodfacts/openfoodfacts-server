@@ -31,7 +31,9 @@ use File::Basename qw/basename/;
 use FindBin;
 use lib $FindBin::Bin;
 use RepresentativeProducts
-	qw/%foodture_countries @complete_states %missing_names &dataset_countries_ccs &count_uploaded_photos &get_current_categories &retrieve_product_scans &country_year_scans &global_year_scans &is_better &open_jsonl/;
+	qw/%foodture_countries @complete_states %missing_names &dataset_countries_ccs &count_uploaded_photos &get_current_categories &retrieve_product_scans &country_year_scans &global_year_scans &is_better &open_jsonl
+	&close_jsonl &die_on_csv_parse_error &open_temporary_output &replace_file_with_temporary_output
+	&write_file_with_temporary_output &spreadsheet_safe_text/;
 
 # List of the FoodEx2 categories needed by FOODTURE in each country, for the in-store citizen science campaign:
 # contributors scan and photograph products of the categories that have no complete product in their country.
@@ -110,6 +112,7 @@ sub read_csv ($file) {
 	while (my $row_ref = $csv->getline_hr($IN)) {
 		push @rows, $row_ref;
 	}
+	die_on_csv_parse_error($csv, $file);
 	close $IN;
 	return @rows;
 }
@@ -326,7 +329,7 @@ while (my $line = <$IN>) {
 		}
 	}
 }
-close $IN;
+close_jsonl($IN, $jsonl_file);
 print STDERR "$n products read, $n_countries in the countries, $n_categories in the tracked categories\n";
 
 # Name of a category in a language, or empty if it is not translated
@@ -459,20 +462,28 @@ my @columns = (
 
 # CSV
 my $csv_file = "$output_dir/foodture_campaign.csv";
-open(my $CSV, '>:encoding(UTF-8)', "$csv_file.tmp") or die "Cannot write $csv_file.tmp: $!\n";
+my $CSV = open_temporary_output($csv_file);
 $csv->print($CSV, \@columns);
-# list fields (unknown ingredients can contain commas): separated by " | " in the CSV
-$csv->print($CSV, [map {ref $_ eq 'ARRAY' ? join(" | ", @$_) : $_ // ''} @$_{@columns}]) for @rows;
-close $CSV;
-rename("$csv_file.tmp", $csv_file) or die "Cannot rename $csv_file.tmp: $!\n";
+# Text contributed by users: protected from being read as a formula by spreadsheets (the CSV is downloaded from the
+# campaign site). The JSON keeps the original text.
+my %contributed_columns = map {$_ => 1} qw/product_name brands/;
+foreach my $row_ref (@rows) {
+	my @values = ();
+	foreach my $column (@columns) {
+		my $value = $row_ref->{$column};
+		# list fields (unknown ingredients can contain commas): separated by " | " in the CSV
+		$value = join(" | ", @$value) if ref $value eq 'ARRAY';
+		$value = spreadsheet_safe_text($value) if $contributed_columns{$column};
+		push @values, $value // '';
+	}
+	$csv->print($CSV, \@values);
+}
+replace_file_with_temporary_output($CSV, $csv_file);
 
 # Selected products of the dataset (FOODTURE pairs, and Iceland and Canada) that are not yet in the team
 my %without_team = map {($_->{code} => 1)} grep {$_->{dataset_needed} and $_->{code} and not $_->{in_team}} @rows;
 my $codes_file = "$output_dir/foodture_selected_products_without_team.txt";
-open(my $CODES, '>', "$codes_file.tmp") or die "Cannot write $codes_file.tmp: $!\n";
-print $CODES "$_\n" for sort keys %without_team;
-close $CODES;
-rename("$codes_file.tmp", $codes_file) or die "Cannot rename $codes_file.tmp: $!\n";
+write_file_with_temporary_output($codes_file, join("", map {"$_\n"} sort keys %without_team), '>');
 print STDERR scalar(keys %without_team) . " selected products are not in the $team team: $codes_file\n";
 
 # Summary per country
@@ -489,7 +500,7 @@ my $generated = strftime("%Y-%m-%d %H:%M UTC", gmtime());
 
 # JSON
 my $json_file = "$output_dir/foodture_campaign.json";
-open(my $JSON, '>', "$json_file.tmp") or die "Cannot write $json_file.tmp: $!\n";
+my $JSON = open_temporary_output($json_file, '>');
 print $JSON JSON::MaybeXS->new(utf8 => 1, canonical => 1, pretty => 1)->encode(
 	{
 		generated => $generated,
@@ -526,8 +537,7 @@ print $JSON JSON::MaybeXS->new(utf8 => 1, canonical => 1, pretty => 1)->encode(
 		rows => \@rows,
 	}
 );
-close $JSON;
-rename("$json_file.tmp", $json_file) or die "Cannot rename $json_file.tmp: $!\n";
+replace_file_with_temporary_output($JSON, $json_file);
 
 my $all = $summary{''} // {};
 
