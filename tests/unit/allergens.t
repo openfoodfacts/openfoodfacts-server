@@ -442,6 +442,16 @@ my @tests = (
 			lang => "ru",
 			ingredients_text_ru => "сахар, какао тертое. Продукт может содержать сою и молочные продукты."
 		}
+	],
+	# Norwegian allergen names in a traces sentence
+	[
+		'nb-traces',
+		{
+			lc => "nb",
+			lang => "nb",
+			ingredients_text_nb =>
+				"sukker, salt. Kan inneholde spor av skalldyr, bløtdyr, lupin, sulfitter, pekannøtter."
+		}
 	]
 );
 
