@@ -69,6 +69,7 @@ BEGIN {
 		%per
 		$one_hundred_grams_or_ml
 		%of_finished_product
+		%non_ingredient_statements
 
 		%prepared_with
 		%min_regexp
@@ -177,7 +178,7 @@ $symbols_regexp = join('|', @symbols);
 	is => "getur innihaldið leifar|gæti innihaldið snefil|getur innihaldið",
 	it =>
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
-	lt => "sudėtyje gali būti|Taip pat, gali būti|gali būti|dalių",
+	lt => "sudėtyje gali būti|Taip pat, gali būti|gali turėti|gali būti",
 	lv =>
 		"alergēni|iespējama šādu alergēnu klātbūtne|kupātdesiņa var|pārpalikumi|produkts var|dalinas|sastāva var but|var saturé|var ?satur[eēéë]t",
 	mk => "Производот може да содржи|може да содржи",
@@ -191,7 +192,7 @@ $symbols_regexp = join('|', @symbols);
 	ro => "poate con[țţt]ine urme de|poate con[țţt]ine|poate con[țţt]in|produsul poate conţine urme de",
 	ru =>
 		"может содержать незначительное количество|может содержать остаточные следы|может содержать следовые количества|может содержать следы|может содержать|возможно наличие незначительного количества|возможно наличие незначительных количеств|возможно наличие следовых количеств|возможно наличие следов|возможно наличие|возможно незначительное содержание|возможно незначительное количество|возможно незначительное наличие|возможно незначительное присутствие|возможно присутствие незначительного количества|возможно присутствие следов|возможно содержание|могут содержаться незначительные следы|могут содержаться следы|возможность содержания в наших продуктах следов следующих аллергенов|на предприятии|при производстве не использовались",
-	sk => "výrobok môže obsahovat|môže obsahovať",
+	sk => "výrobok môže obsahovat|môže obsahovať stopy|môže obsahovať",
 	sl => "lahko vsebuje sledi|lahko vsebuje sledove",
 	sr =>
 		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|može da sadrži|može sadržati|može sadržavati",
@@ -212,6 +213,7 @@ $symbols_regexp = join('|', @symbols);
 	hr => "sadrže",
 	it => "contengono",
 	lt => "yra",
+	nb => "inneholder",
 	nl => "bevat",
 	pl => "zawiera|zawierają",
 	ro => "con[țţt]ine|con[țţt]in",
@@ -363,6 +365,12 @@ $symbols_regexp = join('|', @symbols);
 	ru => [
 		["в/с", "высшего сорта"],    # or "высший сорт". = top grade, superfine. applied to flour.
 		["х/п", "хлебопекарная"],    # bakery/baking, also for flour.
+	],
+
+	sr => [
+		# minimum / maximum before a percent: "so max. 1.5%"
+		["min.", "minimum"],
+		["max.", "maksimum"],
 	],
 
 	sv => [
@@ -533,6 +541,15 @@ $one_hundred_grams_or_ml = '100\s*(?:g|gr|ml)';
 	sv => " sylt",
 );
 
+# Statements on the label that are not ingredients, removed from the ingredients list
+# e.g. "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
+# groups need to be non-capturing: prefixed with (?:
+
+%non_ingredient_statements
+	= (ru =>
+		'содерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения',
+	);
+
 =head1 FUNCTIONS
 
 =head2 init_percent_or_quantity_regexps($ingredients_lc) - initialize regular expressions needed for ingredients parsing
@@ -561,7 +578,7 @@ including localized strings like "minimum"
 	de => "min|min\.|mind\.|mindestens",
 	es => "min|min\.|mín|mín\.|mínimo|minimo|minimum",
 	fr => "min|min\.|mini|minimum",
-	hr => "min|min\.|mini|minimum",
+	hr => "min|min\.|mini|minimum|najmanje",
 	hu => "min|min\.|minimum|legalább",
 	it => "min|min\.|minimo|minima",
 	nb => "min\.|minimum",
@@ -571,6 +588,7 @@ including localized strings like "minimum"
 	pl => "min|min\.|minimum",
 	pt => "min|min\.|mín|mín\.|mínimo|minimo|no mínimo",
 	ro => "min|min\.|minim|minimum",
+	sr => "min|min\.|minimum|najmanje",
 	sv => "minimum|minst",
 );
 
@@ -582,7 +600,7 @@ including localized strings like "minimum"
 	de => "max|max\.|maximal|höchstens",
 	es => "max|max\.|máximo",
 	fr => "max|max\.|maxi|maximum",
-	hr => "max|max\.|maxi|maximum",
+	hr => "max|max\.|maxi|maximum|maksimum|najviše",
 	hu => "max|max\.|maximum|legfeljebb",
 	it => "max|max\.|massimo|massima",
 	nb => "maks\.|maksimum",
@@ -592,6 +610,7 @@ including localized strings like "minimum"
 	pl => "max|max\.|maximum",
 	pt => "max|max\.|máx|máx\.|máximo|maximo",
 	ro => "max|max\.|maxim|maximum",
+	sr => "max|max\.|maksimum|najviše",
 	sv => "max|maximum|högst",
 );
 
@@ -604,6 +623,7 @@ including localized strings like "minimum"
 	es => "(?:en el chocolate(?: con leche)?)",
 	fi => "jauhojen määrästä",
 	fr => "(?:dans le chocolat(?: (?:blanc|noir|au lait))?)|(?:du poids total|du poids)",
+	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
 	sv => "fetthalt",
 );
 
