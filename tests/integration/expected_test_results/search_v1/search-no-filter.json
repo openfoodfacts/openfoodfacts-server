@@ -448,9 +448,9 @@
                "packaging" : [
                   {
                      "category" : "",
-                     "id" : "d35bf802-b87f-4b7f-a0db-4b5efedf53a5",
-                     "name" : "Sparkling wine, 75cl | Packaging System, N0, All, Glass bottle (green) 560g with cork stopper {FR} U",
-                     "name_fr" : "Bouteille en verre vert de 560g pour vin effervescent - 75cl"
+                     "id" : "3fe4c238-f3e3-4530-a711-333bdcaa7353",
+                     "name" : "Sandwich, 190g | Packaging System, Proxy Pack, Plastic film {FR} U",
+                     "name_fr" : "Film en plastique (PE) pour sandwich - 190g - Proxy"
                   }
                ],
                "reference_quantity" : 100,
@@ -518,7 +518,7 @@
                   "packagings" : [
                      {
                         "amount" : 1,
-                        "processId" : "d35bf802-b87f-4b7f-a0db-4b5efedf53a5"
+                        "processId" : "3fe4c238-f3e3-4530-a711-333bdcaa7353"
                      }
                   ],
                   "transportOptions" : {
@@ -4668,14 +4668,6 @@
                ],
                "ingredients_coverage_percent" : 100,
                "ingredients_total_mass" : 100,
-               "packaging" : [
-                  {
-                     "category" : "en:cereals-and-their-products",
-                     "id" : "5a4135e0-ac80-45b9-8319-d71596704c87",
-                     "name" : "Baby biscuits and cereals, 340g | Packaging System, Proxy Pack, Rigid plastic, other than bottles {FR} U",
-                     "name_fr" : "Sachet en plastique (PE) pour dessert pour bébés - 340g - Proxy"
-                  }
-               ],
                "reference_quantity" : 100,
                "reference_quantity_source" : "product_quantity",
                "reference_quantity_unit" : "g"
@@ -4712,12 +4704,6 @@
                   ],
                   "consumptions" : [],
                   "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
-                  "packagings" : [
-                     {
-                        "amount" : 1,
-                        "processId" : "5a4135e0-ac80-45b9-8319-d71596704c87"
-                     }
-                  ],
                   "transportOptions" : {
                      "cooling" : false
                   }
@@ -5866,14 +5852,6 @@
                ],
                "ingredients_coverage_percent" : 100,
                "ingredients_total_mass" : 100,
-               "packaging" : [
-                  {
-                     "category" : "en:cereals-and-their-products",
-                     "id" : "5a4135e0-ac80-45b9-8319-d71596704c87",
-                     "name" : "Baby biscuits and cereals, 340g | Packaging System, Proxy Pack, Rigid plastic, other than bottles {FR} U",
-                     "name_fr" : "Sachet en plastique (PE) pour dessert pour bébés - 340g - Proxy"
-                  }
-               ],
                "reference_quantity" : 100,
                "reference_quantity_source" : "product_quantity",
                "reference_quantity_unit" : "g"
@@ -5923,12 +5901,6 @@
                   ],
                   "consumptions" : [],
                   "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
-                  "packagings" : [
-                     {
-                        "amount" : 1,
-                        "processId" : "5a4135e0-ac80-45b9-8319-d71596704c87"
-                     }
-                  ],
                   "transportOptions" : {
                      "cooling" : false
                   }
