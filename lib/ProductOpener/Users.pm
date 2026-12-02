@@ -685,8 +685,8 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 	}
 
 	# contributor settings
-	$user_ref->{display_barcode} = !!remove_tags_and_quote(single_param("display_barcode"));
-	$user_ref->{edit_link} = !!remove_tags_and_quote(single_param("edit_link"));
+	$user_ref->{display_barcode} = remove_tags_and_quote(single_param("display_barcode")) ? builtin::true() : builtin::false();
+	$user_ref->{edit_link} = remove_tags_and_quote(single_param("edit_link")) ? builtin::true() : builtin::false();
 
 	if (get_oidc_implementation_level() < 5) {
 		# Check input parameters, redisplay if necessary. Delegate all validation to Keycloak from level 5
@@ -987,6 +987,11 @@ user keeps moderating the organization they were moderating before).
 
 =head4 array to collect errors $errors_ref
 
+=head4 Owner id $ownerid
+
+Optional owner id (e.g. C<org-acme-inc>) to check and set directly, instead of
+reading the C<pro_moderator_owner> request parameter.
+
 =cut
 
 sub check_edit_owner ($user_ref, $errors_ref, $ownerid = undef) {
@@ -1006,7 +1011,7 @@ sub check_edit_owner ($user_ref, $errors_ref, $ownerid = undef) {
 	}
 
 	# if there is no user- or org- prefix, assume it is an org
-	if (($pro_moderator_owner ne "") and ($pro_moderator_owner !~ /^(user-|org-|all$)/)) {
+	if (($pro_moderator_owner ne "") and ($pro_moderator_owner !~ /^(?:user-|org-)/) and ($pro_moderator_owner ne 'all')) {
 		$pro_moderator_owner = "org-" . $pro_moderator_owner;
 	}
 
@@ -1789,14 +1794,7 @@ sub init_user ($request_ref, $r = undef) {
 			remove_user_session(single_param('user_id'), single_param('user_session'));
 		}
 
-		my $session = {};
-		$request_ref->{cookie} = cookie(
-			-name => $cookie_name,
-			-expires => '-1d',
-			-value => $session,
-			-path => '/',
-			-domain => "$cookie_domain"
-		);
+		$request_ref->{cookie} = clear_session_cookie();
 	}
 
 	# User was authenticated via OIDC
@@ -2057,14 +2055,7 @@ sub init_user ($request_ref, $r = undef) {
 								delete $request_ref->{refresh_token};
 								delete $request_ref->{refresh_expires_at};
 								delete $request_ref->{id_token};
-								my $session = {};
-								$request_ref->{cookie} = cookie(
-									-name => $cookie_name,
-									-expires => '-1d',
-									-value => $session,
-									-path => '/',
-									-domain => "$cookie_domain"
-								);
+								$request_ref->{cookie} = clear_session_cookie();
 							}
 						}
 					}

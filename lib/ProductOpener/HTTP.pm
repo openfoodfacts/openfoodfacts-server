@@ -596,7 +596,7 @@ rejecting the request, for example by returning a 405 Method Not Allowed status 
 
 sub is_post_request ($request_ref) {
 	my $method = $request_ref->{method} // $ENV{REQUEST_METHOD} // '';
-	return !!($method eq 'POST');
+	return ($method eq 'POST') ? builtin::true() : builtin::false();
 }
 
 =head2 is_cross_site_request()
@@ -618,8 +618,8 @@ send the header at all.
 
 sub is_cross_site_request () {
 	my $sec_fetch_site = get_http_request_header('Sec-Fetch-Site');
-	return !!0 unless defined $sec_fetch_site;
-	return !!(lc($sec_fetch_site) eq 'cross-site');
+	return builtin::false() unless defined $sec_fetch_site;
+	return (lc($sec_fetch_site) eq 'cross-site') ? builtin::true() : builtin::false();
 }
 
 =head2 require_same_origin_post($request_ref)
@@ -678,11 +678,11 @@ for rejecting the request, for example by returning a 403 Forbidden status code.
 
 sub require_same_origin_post ($request_ref) {
 
-	return !!0 if (is_cross_site_request());
+	return builtin::false() if (is_cross_site_request());
 
 	my $origin = get_http_request_header('Origin');
 	# Non browser clients do not send an Origin header
-	return !!1 unless defined $origin;
+	return builtin::true() unless defined $origin;
 
 	my $origin_uri = URI->new($origin);
 	my $origin_host = $origin_uri->isa('URI::http') ? $origin_uri->host() : undef;
@@ -691,11 +691,11 @@ sub require_same_origin_post ($request_ref) {
 
 	if ((not defined $origin_host) or (not defined $host) or ($host eq '')) {
 		$log->warn("require_same_origin_post: could not get the Origin ($origin) or Host ($host) header");
-		return !!0;
+		return builtin::false();
 	}
 
-	return !!0 if defined $origin_uri->userinfo();
-	return !!0 if lc($origin_host) ne lc($host);
+	return builtin::false() if defined $origin_uri->userinfo();
+	return builtin::false() if lc($origin_host) ne lc($host);
 
 	# Apache exposes the port separately from hostname(). TLS may end at a proxy,
 	# so compare default HTTP/HTTPS ports as equivalent, while keeping other ports.
@@ -704,7 +704,7 @@ sub require_same_origin_post ($request_ref) {
 	$origin_port = 0 if $origin_port == $origin_uri->default_port();
 	$request_port = 0 if ($request_port == 80) or ($request_port == 443);
 
-	return !!($origin_port == $request_port);
+	return ($origin_port == $request_port) ? builtin::true() : builtin::false();
 }
 
 1;

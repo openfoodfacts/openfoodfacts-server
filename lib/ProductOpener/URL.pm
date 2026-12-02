@@ -127,8 +127,8 @@ The function returns true after evaluating the true value for the regular expres
 sub subdomain_supports_https ($sd) {
 
 	return $sd unless $sd;
-	return !!1 if grep {$_ eq '*'} @ssl_subdomains;
-	return grep {$_ eq $sd} @ssl_subdomains;
+	return builtin::true() if grep {$_ eq '*'} @ssl_subdomains;
+	return (grep {$_ eq $sd} @ssl_subdomains) ? builtin::true() : builtin::false();
 
 }
 
@@ -192,7 +192,7 @@ sub is_https_request() {
 	# as TLS may be terminated by a load balancer in front of us
 	return 0 if not defined $r;
 	my $forwarded_proto = $r->headers_in->{'X-Forwarded-Proto'};
-	return 1 if (defined $forwarded_proto) and ($forwarded_proto eq 'https');
+	return 1 if (defined $forwarded_proto) and (lc($forwarded_proto) eq 'https');
 
 	return 0;
 }
