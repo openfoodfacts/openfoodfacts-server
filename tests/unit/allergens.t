@@ -381,6 +381,28 @@ my @tests = (
 			ingredients_text_lv => "Cūkgaļa, sāls. Varsaturēt olas un sojas daļiņas."
 		}
 	],
+
+	# Lithuanian traces: "Gali turėti", trailing "pėdsakų", "kitų", "produktų"
+	[
+		'lt-traces',
+		{
+			lc => "lt",
+			lang => "lt",
+			ingredients_text_lt =>
+				"Kvietiniai miltai, cukrus, rapsų aliejus. Gali turėti sojų, pieno produktų, žemės riešutų ir kitų riešutų pėdsakų."
+		}
+	],
+
+	# Lithuanian whole grain "visų grūdo dalių" is not a "may contain" phrase
+	[
+		'lt-whole-grain',
+		{
+			lc => "lt",
+			lang => "lt",
+			ingredients_text_lt =>
+				"Visų grūdo dalių kvietiniai miltai 40%, visų grūdo dalių _AVIŽŲ_ dribsniai, cukrus. Gali būti pieno pėdsakų."
+		}
+	],
 	# Russian "possible presence of traces"
 	[
 		'ru-traces-possible-presence',
@@ -419,6 +441,16 @@ my @tests = (
 			lc => "ru",
 			lang => "ru",
 			ingredients_text_ru => "сахар, какао тертое. Продукт может содержать сою и молочные продукты."
+		}
+	],
+	# Norwegian allergen names in a traces sentence
+	[
+		'nb-traces',
+		{
+			lc => "nb",
+			lang => "nb",
+			ingredients_text_nb =>
+				"sukker, salt. Kan inneholde spor av skalldyr, bløtdyr, lupin, sulfitter, pekannøtter."
 		}
 	]
 );
@@ -475,6 +507,65 @@ foreach my $test_ref (@underscore_compound_word_tests) {
 		$expected_html, "allergen markup works inside a $lc compound word");
 	is($product_ref->{allergens_tags}, [$expected_allergen], "allergen is detected inside a $lc compound word");
 }
+
+# The first allergen after "may contain" is a trace also in languages without a "contains" phrase.
+my @may_contain_first_trace_tests = (
+	[
+		"el",
+		"ζάχαρη, αλάτι. Μπορεί να περιέχει ίχνη από γάλα, ξηρούς καρπούς και σουσάμι.",
+		["en:milk", "en:nuts", "en:sesame-seeds"]
+	],
+	["fi", "sokeri, suola. Voi sisältää vähäisiä määriä maitoa.", ["en:milk"]],
+	["is", "sykur, salt. Getur innihaldið hnetur í snefilmagni.", ["en:nuts"]],
+	[
+		"nb",
+		"sukker, salt. Kan inneholde spor av melk, mandler, hasselnøtter, cashewnøtter og pistasjnøtter.",
+		["en:milk", "en:nuts"]
+	],
+	[
+		"pt",
+		"Arroz (98%), sal, antioxidante (extracto rico em tocoferóis). Pode conter vestígios de soja e leite.",
+		["en:milk", "en:soybeans"]
+	],
+	[
+		"ru",
+		"сахар, соль. На предприятии используются молочные продукты, яичные продукты, кунжут.",
+		["en:eggs", "en:milk", "en:sesame-seeds"]
+	],
+	["sk", "Semolina z tvrdej pšenice, voda. Môže obsahovať stopy sóje a horčice.", ["en:mustard", "en:soybeans"]],
+	[
+		"sl",
+		"naravna aroma, etilni alkohol. Lahko vsebuje sledi soje, volčjega boba, gorčice in sezama.",
+		["en:lupin", "en:mustard", "en:sesame-seeds", "en:soybeans"]
+	],
+);
+
+foreach my $test_ref (@may_contain_first_trace_tests) {
+	my ($lc, $ingredients_text, $expected_traces) = @{$test_ref};
+	my $product_ref = {lc => $lc, lang => $lc, "ingredients_text_$lc" => $ingredients_text};
+
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+
+	is($product_ref->{traces_tags}, $expected_traces, "first allergen after may contain is a trace ($lc)");
+}
+
+# Norwegian "inneholder" (contains) in parentheses is an allergen, not an ingredient
+my $nb_contains_ref = {lc => "nb", lang => "nb", ingredients_text_nb => "aroma (inneholder melk), salt."};
+compute_languages($nb_contains_ref);
+extract_ingredients_from_text($nb_contains_ref);
+detect_allergens_from_text($nb_contains_ref);
+is($nb_contains_ref->{allergens_tags}, ["en:milk"], "nb inneholder: allergen");
+is($nb_contains_ref->{unknown_ingredients_n}, 0, "nb inneholder: no unknown ingredient");
+
+# Without a "may contain" phrase in the language, an allergen is not a trace
+my $ga_ref = {lc => "ga", lang => "ga", ingredients_text_ga => "plúr, uibheacha."};
+compute_languages($ga_ref);
+extract_ingredients_from_text($ga_ref);
+detect_allergens_from_text($ga_ref);
+is($ga_ref->{allergens_tags}, ["en:eggs"], "ga: allergen");
+is($ga_ref->{traces_tags}, [], "ga: no trace");
 
 # The underscore markup is the allergen bolding markup: it must survive the
 # ingredients text cleaning (which rewrites the stored ingredients text),

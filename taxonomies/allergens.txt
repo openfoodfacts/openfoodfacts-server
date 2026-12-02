@@ -10,10 +10,11 @@ stopwords:fr: d'autres, autre, autres, ce, produit, est, fabriqué, élaboré, t
 stopwords:hr: i, ili, može, sadržavati, sadrži, tragove, u tragovima, mogući tragovi
 stopwords:is: í, snefilmagni
 stopwords:it: derivanti, del, di, de, la, e, tracce, contiene, una, fonte, di, puo, può, contenere, altra, contenenti, a, base, semi
+stopwords:lt: pėdsakų, pėdsakai, pėdsaku, kitų, rūšių, jų, produktų
 stopwords:lv: var, saturēt, saturet, saturét, saturët, varsaturēt, varsaturet, produkts, daļiņas, dalinas, citu, citus, dažādu
 stopwords:pt: traços, vestígios, vestígio, a, e, uma, em, ou, de, que, com, contém, contêm, possível, eventual, outros, produto, produtos, derivado, derivados, incluido, incluidos, incluida, incluidas, fonte, pode, elaborado, onde, se, processa, grãos, possível, possíveis, este, feito, manofaturado, fabricado, fábrica, também, usa, subproduto, subprodutos, mín, min, mínimo, refinado
 stopwords:ru: может, могут, содержать, содержаться, следы, следов, следовые, следовых, количество, количества, количеств, незначительное, незначительного, незначительных, незначительные, остаточные, возможно, наличие, присутствие, содержание, где, используются, используется
-stopwords:sk: obsahuje, s obsahom, výrobky zo, výrobok zo, výrobky z, výrobok z
+stopwords:sk: obsahuje, s obsahom, výrobky zo, výrobok zo, výrobky z, výrobok z, môže, obsahovať, obsahovat
 stopwords:sr: i, ili, može, da, sadrži, sadržati, sadrzati, sadržavati, tragove, u tragovima
 
 en: none, allergens-free, without allergens, without, n, no, no allergens, 0
@@ -52,7 +53,7 @@ en: gluten, cereals containing gluten, other cereals containing gluten, barley, 
 ar: غلوتين
 bg: глутен, ечемик, ечемичен, ечемично-малцов, пшеница, пшенично, пшеничено, ръж, овес, спелта, камут, хоросан, вид едра твърда пшеница, лимец, булгур, пшеничен глутен
 bs: gluten
-cs: lepek, pšenice, žito, ječmen, oves, špalda, kamut, obilovin obsahujících lepek
+cs: lepek, pšenice, žito, ječmen, oves, špalda, kamut, obilovin obsahujících lepek, lepku, obiloviny obsahující lepek, pšenici
 da: gluten, hvede, durumhvede, rug, byg, havre, spelt, kamut, bygmalt, bygmaltmel, bygmaltekstrakt, havremel, hvedemel, durumhvedemel, fuldkornshvede, fuldkornshvedemel, havregryn, ruggryn, havreflager, speltflager, hvedeklid, hvedestivelse, hvedegluten, khorasanhvede, bygmalteddike, kornprodukter som indeholder gluten, fuldkornsrugmel, rugbrødsrasp, rugmel
 de: Gluten, Weizen, Roggen, Gerste, Hafer, Dinkel, Dinkelweizen, Kamut, Gerstenmehl, Gerstenvollkornmehl, Hafer-Vollkornmehl, Haferflocken, Haferkleie, Hafervollkornflocken, Hafervollkornmehl, Vollkorn-Hafer, Vollkorn-Haferflocken, Vollkorn-Hafermehl, Vollkornhafermehl, Vollkornhafer, Vollkornhaferflocken, Vollkornhaferschrot, Vollkornweizenmehl, Weizenvollkornmehl, Weizenmehl, Weizengluten, Weizensauerteig, Hartweizen, weitere glutenhaltige Getreide, weiteren glutenhaltigen Getreiden, glutenhaltige Getreide, glutenhaltigem Getreide, anderem glutenhaltigem Getreide, anderen glutenhaltigen Getreiden, andere glutenhaltige Getreide, anderes Glutenhaltiges Getreide, Glutenhaltiges Getreide, Gluten enthaltendes Getreide, Gluten-enthaltendes-Getreide, Gerstenmalzextrakt, Gerstenmalz, Weizenstärke, Hartweizengriess, Hartweizengrieß, Roggenmehl, Weizenmalzmehl, Dinkelmehl, Gerstenmalzmehl, Weizenmalz, Roggenvollkornmehl, Weizenkleber, Roggenvollkornschrot, Dinkelvollkornmehl, Hafermehl, Weizenflocken, Weizenvollkornflocken, Weizengrieß, Weizengriess, Weizenkleie, Gerstenflocken, Weizenquellmehl, Roggenflocken, Vollkorn-Weizenflocken, Weizenvollkornschrot, Weizenspeisekleie, Weichweizenmehl, Dinkelflocken, Roggenvollkornflocken, Malzmehl, Dinkelvollkornflocken, Dinkelvollkornschrot, Roggenschrot, Gersten, Weizenrostmalzmehl, Vollkornweizen, Haferfaser, glutenhaltigen Getreidearten, Gluten anderer Getreidesorten
 ee: nisu, odrasiirup, odralinnaseekstrakt
@@ -77,8 +78,8 @@ nl_be: gluten, tarwe, rogge, gerst, haver, spelt, kamut, tarwemeel, volkorentarw
 pl: gluten, glutenem, glutenu, gluten pszenny, kamut, zboża zawierające gluten, zboża, jęczmień, jęczmienia, jęczmienna, jęczmiennego, jęczmienny, żyto, żyta, żytni, żytnie, żytnia, owies, owsa, owsiane, owsiana, owsiany, owsiane, pszenica, pszenicą, pszenicy, pszenna, pszenicę, pszenne, pszenny, orkisz, orkiszowe
 pt: glúten, trigo, centeio, cevada, aveia, malte, extrato de malte, espelta, trigo-vermelho, farinha de espelta, farinha de trigo-vermelho, kamut, cereais com glúten, cereais, farinha de trigo, farinha de trigo integral, farinha de centeio, farinha de malte, cereais que contêm glúten, sêmola de trigo
 ro: gluten, grâu, secară, orz, ovăz, grâu spelt, grâu dur, griș de grău
-ru: глютен, пшеница, рожь, ячмень, овёс, полба (камут) (спельта) (двузернянка) (фарро), манная крупа, глютена, пшеницы, злаков
-sk: pšenica, pšenica obyčajná, raž, jačmeň, ovos, pšenica, špalda, cirok, glutén, lepok
+ru: глютен, пшеница, рожь, ячмень, овёс, полба (камут) (спельта) (двузернянка) (фарро), манная крупа, глютена, пшеницы, злаков, ржи, ячменя, овса
+sk: pšenica, pšenica obyčajná, raž, jačmeň, ovos, pšenica, špalda, cirok, glutén, lepok, pšenicu, obilniny obsahujúce glutén, lepku
 sl: gluten, pšenica, pšenico, rž, ječmen, oves, pira, kamut, glutena, pšenice
 sr: pšenica, pšenično, pšenični, gluten, glutenom, glutenski, spelta, pšenični griz, glutena
 sv: gluten, vete, durumvete, råg, korn, havre, spelt, kamut, dinkel, dinkelvete, vetemjöl, durumvetemjöl, rågmjöl, kornmjöl, havremjöl, speltmjöl, kamutmjöl, havrekorn, vetekli, rågkli, kornkli, havrekli, speltkli, kamutkli, veteflingor, rågflingor, kornflingor, havreflingor, speltflingor, kamutflingor, dinkelflingor, fullkornsvete, fullkornsdurumvete, fullkornsråg, fullkornskorn, fullkornshavre, fullkornsspelt, fullkornskamut, fullkornsvetemjöl, fullkornsdurumvetemjöl, fullkornsrågmjöl, fullkornshavremjöl, fullkornsveteflingor, fullkornsrågflingor, fullkornshavreflingor, fullkornsspeltflingor, fullkornskamutflingor, fullkornsrågkross, malt, vetemalt, vetemaltextrakt, rågmalt, rågmaltextrakt, kornmalt, kornmaltextrakt, kornmaltsextrakt, havremalt, havremaltextrakt, speltmalt, speltmaltextrakt, kamutmalt, kamutmaltextrakt, dinkelmalt, vetegryn, råggryn, korngryn, havregryn, speltgryn, kamutgryn, vetegroddar, råggroddar, korngroddar, havregroddar, speltgroddar, kamutgroddar, vetefibrer, vetestärkelse, kornmaltvinäger, vetedextros, vetegluten, råggluten, korngluten, havreglute, sädesslag, andra sädesslag, spannmål som innehåller gluten, durum, durumkärnor, rågsikt, rågskållning, rågkärnor, havrefiber, veteknäckebröd, maltmjöl, vetegrits
@@ -90,7 +91,7 @@ en: crustaceans, crab, lobster, crayfish, prawn, shrimp
 ar: قشريات
 bg: ракообразни
 ca: crustacis, crustaci, cranc, gamba, llagosta, escamarlà
-cs: korýši
+cs: korýši, korýšů
 da: krebsdyr, skaldyr
 de: Krebstiere, Krebstieren
 el: καρκινοειδή
@@ -106,6 +107,7 @@ ja: えび/かに, えび, 甲殻類, カニ, エビ, かに
 lt: vėžiagyviai, krabai, krabų, omarai, omarų, vėžiai, krevetės, krevečių
 lv: vēžveidīgie
 mt: krustaċej
+nb: skalldyr, krepsdyr
 nl: schaaldieren, schaaldier
 pl: skorupiaki, skorupiaków
 pt: crustáceos, caranguejo, lagosta, lagostim, gambas, gamba, camarão
@@ -158,7 +160,7 @@ en: fish, fishes, cod, mackerel, flounder, halibut, turbot, haddock, salmon, sol
 ar: سمك
 bg: риба
 ca: peixos, peix, bacallà, btonyina, bacora, salmó, sardina, truita, anxova, lluç
-cs: ryby
+cs: ryby, ryb
 da: fisk, alaska pollock, hoki, fiskesauce, ansjosekstrakt
 de: Fisch, Fische, Alaska-Seelachs, Alaska-Seelachsfilet, Alaska-Seelachs-Filet, Hering, Heringsfilet, Heringsfilets, Lachs, Lachsfilet, Lachsfilets, Makrele, Makrelenfilet, Makrelenfilets, Thunfisch, Fischöl
 el: ψάρια
@@ -248,7 +250,7 @@ ja: 落花生, ラッカセイ, ピーナッツ
 lt: žemės riešutai, žemės riešutų, arachis hypogaea
 lv: zemesrieksti, arachis hypogaea, zemesriekstu, zemesriekstus
 mt: karawett, arachis hypogaea
-nb: peanøtt, peanøtter
+nb: peanøtt, peanøtter, peanøttolje
 nl: pinda, aardnoten, pindas, pinda's, arachis hypogaea
 nl_be: aardnoten, pinda, pindas, pinda's, arachis hypogaea
 pl: orzeszki ziemne, orzechy ziemne, orzechów ziemnych, orzeszki arachidowe, orzechy arachidowe, orzechów arachidowych, arachidowy, arachidowe, arachis hypogaea
@@ -273,7 +275,7 @@ de: Soja, Sojabohnen, Sojamilch, Sojalecithin, Sojalecithine, Soja-Lecithine, So
 el: σόγια
 es: soja, habas de soja, lecitina de soja, soya, habas de soya, lecitina de soya
 et: soja, sojaoad
-fi: soija, soijaa, soijasta, soijat, soijia, soijista, soijapapu, soijapapua, soijapavusta, soijapavut, soijapapuja, soijapavuista, soijajuoma, soijajuomaa, soijajuomasta, soijajuomat, soijajuomia, soijajuomista, soijamaito, soijamaitoa, soijamaidosta, soijamaidot, soijamaitoja, soijamaidoista, soijalesitiini, soijalesitiiniä, soijalesitiinistä, soijalesitiinit, soijalesitiinejä, soijalesitiineistä, soijaproteiini, soijaproteiinia, soijaproteiinista, soijaproteiinit, soijaproteiineja, soijaproteiineista, soijakastike, soijakastiketta, soijakastikkeesta, soijakastikkeet, soijakastikkeita, soijakastikkeista, soijahiutale, soijahiutaletta, soijahiutaleesta, soijahiutaleet, soijahiutaleita, soijahiutaleista, soijajauho, soijajauhoa, soijajauhosta, soijajauhot, soijajauhoja, soijajauhoista, soijajauhe, soijarouhe, soijarouhetta, soijarouheesta, soijarouheet, soijarouheita, soijarouheista, soijaöljy, soijaöljyä, soijaöljystä, soijaöljyt, soijaöljyjä, soijaöljyistä, soijapapuöljy, soijapapuöljyä, soijapapuöljystä, soijapapuöljyt, soijapapuöljyjä, soijapapuöljyistä, soijaproteiini-isolaatti, soijaproteiini-isolaattia, soijaproteiini-isolaatista, soijaproteiinihydrolysaatti, soijaproteiinihydrolysaattia, soijaproteiinihydrolysaatista, soijan
+fi: soija, soijaa, soijasta, soijat, soijia, soijista, soijapapu, soijapapua, soijapavusta, soijapavut, soijapapuja, soijapavuista, soijajuoma, soijajuomaa, soijajuomasta, soijajuomat, soijajuomia, soijajuomista, soijamaito, soijamaitoa, soijamaidosta, soijamaidot, soijamaitoja, soijamaidoista, soijalesitiini, soijalesitiiniä, soijalesitiinistä, soijalesitiinit, soijalesitiinejä, soijalesitiineistä, soijaproteiini, soijaproteiinia, soijaproteiinista, soijaproteiinit, soijaproteiineja, soijaproteiineista, soijakastike, soijakastiketta, soijakastikkeesta, soijakastikkeet, soijakastikkeita, soijakastikkeista, soijahiutale, soijahiutaletta, soijahiutaleesta, soijahiutaleet, soijahiutaleita, soijahiutaleista, soijajauho, soijajauhoa, soijajauhosta, soijajauhot, soijajauhoja, soijajauhoista, soijajauhe, soijarouhe, soijarouhetta, soijarouheesta, soijarouheet, soijarouheita, soijarouheista, soijaöljy, soijaöljyä, soijaöljystä, soijaöljyt, soijaöljyjä, soijaöljyistä, soijapapuöljy, soijapapuöljyä, soijapapuöljystä, soijapapuöljyt, soijapapuöljyjä, soijapapuöljyistä, soijaproteiini-isolaatti, soijaproteiini-isolaattia, soijaproteiini-isolaatista, soijaproteiinihydrolysaatti, soijaproteiinihydrolysaattia, soijaproteiinihydrolysaatista, soijan, soijaproteiinikonsentraatt
 fr: soja, soya, soia, sojas, son de soja, lécithine de soja, tonyu, graine de soja, graines de soja, tofu, soja noir, huile de soja
 ga: pónairí soighe, soighe
 he: סויה, פולי סויה, לציטין סויה, קמח סויה
@@ -282,7 +284,7 @@ hu: szója, szójabab, szójalecitin, szójalecitinek, szójatej, szójaliszt, s
 is: soja
 it: soia, lecitina di soia
 ja: 大豆, だいず, ダイズ, 醤油
-lt: sojų pupelės, sojų, soja, sojos, sojos pupelė, sojų miltai, sojų lecitinas, sojų lecitinai, sojos baltymas, sojų baltymai, sojų baltymų izoliatas, sojų produktų, sojos produktų
+lt: sojų pupelės, sojų, soja, sojos, sojos pupelė, sojų miltai, sojų lecitinas, sojų lecitinai, sojos baltymas, sojų baltymai, sojų baltymų izoliatas, sojų produktų, sojos produktų, sojų pupelių
 lv: sojas pupas, sojas, sojas pārpalikumi, soju, sojas produktu, sojas daļiņas
 mt: soybeans
 nb: soya, soyabønner, soyamel, soyalecitin, soyalecitiner, soyapulver
@@ -340,10 +342,10 @@ ar: بندقة, الكاجو, المكاداميا, الفستقجوز, لوز
 bg: ядки, бадеми, лешници, орехи, кашу, пеканови ядки, бразилски орехи, шамфъстък, орехи макадамия, орехи Куинсленд, други ядки
 bs: bademe, lešnike
 ca: fruits de closca, nou, nous, ametlla, ametlles, avellana, avellanes, anacard, anacards, pacana, pacanes, castanya de Brasil, castanyes de Brasil, pistatxo, pistatxos
-cs: skořápkové plody, skořápko plodů, skořápkových plodů, jiných skořápkových plodů, mandle, lískové ořechy, vlašské ořechy, kešu ořechy, pekanové ořechy, para ořechy, pistácie, makadamie
+cs: skořápkové plody, skořápko plodů, skořápkových plodů, jiných skořápkových plodů, mandle, lískové ořechy, vlašské ořechy, kešu ořechy, pekanové ořechy, para ořechy, pistácie, makadamie, ořechy, ořechů, mandlí, lískových ořechů, suché skořápkové plody, kešu ořechů
 da: nødder, mandel, mandler, mandelprotein, hasselnød, hasselnødder, hasselnøddepuré, valnød, valnødder, cashewnødder, pekannødder, paranødder, pistacienød, pistacienødder, queenslandnødder, macadamianødder, andre nødder
 de: Schalenfrüchte, Schalenfrüchten, Mandel, Mandeln, Mandelkerne, Mandelstücke, Mandelstückchen, Mandelprotein, Haselnüsse, Haselnüssen, Haselnussmasse, Haselnusskerne, Haselnussmark, Haselnusspaste, Walnüsse, Walnüssen, Walnusskerne, Walnussöl, Kaschunüsse, Kaschunüssen, Pekannuss, Pekannüsse, Pekannüssen, Pecannüsse, Pecannüssen, Paranüsse, Paranüssen, Paranusskerne, Pistazie, Pistazien, Macadamianüsse, Macadamianüssen, Macadamianuss, Makadamianuss, Makadamianüsse, Queenslandnüsse, Cashewkerne, Cashewkernen, Cashewnuss, Cashewnüsse, Cashewnüssen, Cashews, Nüsse, Nüssen, Haselnuss, Haselnussstücke, Erdnussöl, andere Nüsse, anderen Nüssen, andere Schalenfrüchte, anderen Schalenfrüchten, weitere Schalenfrüchte, weiterer Schalenfrüchte, weiteren Schalenfrüchte, weiteren Schalenfrüchten
-el: καρποί με κέλυφος, αμύγδαλα, φουντούκια, καρύδια, καρύδια κάσιους, καρύδια πεκάν, καρύδια Βραζιλίας, φυστίκια, καρύδια μακαντάμια, καρύδια Κουίνσλαντ
+el: καρποί με κέλυφος, ξηροί καρποί, ξηρούς καρπούς, αμύγδαλα, φουντούκια, καρύδια, καρύδια κάσιους, καρύδια πεκάν, καρύδια Βραζιλίας, φυστίκια, καρύδια μακαντάμια, καρύδια Κουίνσλαντ
 es: frutos de cáscara, frutos con cáscara, almendras, avellanas, nuez, nueces, anacardos, pacanas, nueces de Brasil, nuez de Brasil, nueces del Amazonas, coquitos, coquito, alfóncigos, nueces macadamia, nueces de macadamia, nueces de Australia, pistacho, pistachos, frutos secos, frutos secos de cáscara, otros frutos secos de cáscara, otros frutos de cáscara, otros frutos secos, frutos de cáscara y derivados, piñones, piñón, castañas, castaña, nueces de árboles, otros nueces
 et: pähklid, mandlid, sarapuupähklid, kreeka pähklid, india pähklid, kašupähklid, pekanipähklid, brasiilia pähklid, parapähklid, pistaatsiapähklid, makadaamiapähklid
 fi: pähkinät, pähkinä, pähkinää, pähkinästä, pähkinöitä, pähkinöistä, manteli, mantelia, mantelista, mantelit, manteleita, manteleja, manteleista, hasselpähkinä, hasselpähkinää, hasselpähkinästä, hasselpähkinät, hasselpähkinöitä, hasselpähkinöistä, saksanpähkinä, saksanpähkinää, saksanpähkinästä, saksanpähkinät, saksanpähkinöitä, saksanpähkinöistä, cashewpähkinä, cashewpähkinää, cashewpähkinästä, cashewpähkinät, cashewpähkinöitä, cashewpähkinöistä, pekaanipähkinä, pekaanipähkinää, pekaanipähkinästä, pekaanipähkinät, pekaanipähkinöitä, pekaanipähkinöistä, parapähkinä, parapähkinää, parapähkinästä, parapähkinät, parapähkinöitä, parapähkinöistä, pistaasipähkinä, pistaasipähkinää, pistaasipähkinästä, pistaasipähkinät, pistaasipähkinöitä, pistaasipähkinöistä, pistaasi, pistaasia, pistaasista, pistaasit, pistaaseja, pistaaseista, Macadamia-pähkinä, Macadamia-pähkinää, Macadamia-pähkinästä, Macadamia-pähkinät, Macadamia-pähkinöitä, Macadamia-pähkinöistä, Macadamiapähkinä, Macadamiapähkinää, Macadamiapähkinästä, Macadamiapähkinät, Macadamiapähkinöitä, Macadamiapähkinöistä, Queensland-pähkinä, Queensland-pähkinää, Queensland-pähkinästä, Queensland-pähkinät, Queensland-pähkinöitä, Queensland-pähkinöistä, pekaania, pekaanista, pekaanit, pekaaneja, pekaaneista, muu pähkinä, muuta pähkinää, muusta pähkinästä, muut pähkinät, muita pähkinöitä, muista pähkinöistä, hasselpähkinäpasta, hasselpähkinärouhe
@@ -358,15 +360,15 @@ ja: くるみ/アーモンド, くるみ, 種実類, 木の実, 木の実類, �
 lt: riešutai, riešutų, riešutas, riešutais, migdolai, migdolų, migdolas, migdolais, lazdyno riešutai, lazdynų, lazdynas, lazdynais, lazdyno, graikiniai riešutai, graikinių riešutų, graikiniais riešutais, anakardžiai, anakardžių, anakardžiais, Anakardium occidentale, pekaninės karijos, pekaninių karijų, brazilinės bertoletijos, brazilinių bertoletijų, pistacijos, pistacijų, pistacija, makadamijos, makadamijų, makadamija, Kvinslendo riešutai, kitų riešutų
 lv: rieksti, mandeles, lazdu rieksti, valrieksti, Indijas rieksti, pekanrieksti, Brazīlijas rieksti, pistāciju rieksti, makadāmijas, Kvīnslendas rieksti, riekstu, riekstus, citus riekstus, citu riekstu, citu riekstu daļiņas, mandeļu
 mt: ġewż, lewż, ġellewż, ġewż, anakardji, ġewż Amerikan, ġewż tal-Brażil, pistaċċi, macadamia, Queensland nuts
-nb: nøtter, andre nøtter, andre typer nøtter, mandel, mandler, mandelprotein, hasselnøtt, hasselnøtter, hasselnøttpasta, hasselnøttmasse, hasselnøttkjerner, kasjunøtt, kasjunøtter, cashewnøtt, cashewnøtter, pistasjnøtt, valnøtt, valnøtter, paranøtt, paranøtter
+nb: nøtter, andre nøtter, andre typer nøtter, mandel, mandler, mandelprotein, hasselnøtt, hasselnøtter, hasselnøttpasta, hasselnøttmasse, hasselnøttkjerner, kasjunøtt, kasjunøtter, cashewnøtt, cashewnøtter, pistasjnøtt, valnøtt, valnøtter, paranøtt, paranøtter, pekannøtt, pekannøtter, pistasjnøtter, makadamianøtter, macadamianøtter, pistasjenøtter
 nl: noten, amandelen, hazelnoten, walnoten, cashewnoten, pecannoten, paranoten, pistachenoten, macadamianoten, amandel, hazelnoot, walnoot, cashewnoot, pecannoot, paranoot, pistache, pistachenoot, macadamia, macadamianoot
 nl_be: noten, amandelen, hazelnoten, walnoten, cashewnoten, pecannoten, paranoten, pistachenoten, macadamianoten, amandel, hazelnoot, walnoot, cashewnoot, pecannoot, paranoot, pistache, pistachenoot, macadamia, macadamianoot
 pl: orzechy, migdały, migdał, migdałów, orzechy laskowe, orzecha laskowego, orzech laskowy, orzeszki laskowe, orzechów laskowych, orzech włoski, orzechy włoskie, orzechy nerkowca, orzechy pekan, orzeszki pekan, orzechy brazylijskie, pistacje, orzechy pistacjowe, orzechy makadamia, orzechy Queensland, inne orzechy, podobne typy orzechy, łuskane
 pt: nozes, frutos de casca rija, amêndoas, avelãs, castanhas de caju, nozes pécan, castanhas do Brasil, pistácios, pistáchios, nozes de macadâmia, nozes do Queensland
 ro: fructe cu coajă lemnoasă, migdale, alune de pădure, nuci, nuci Caju, nuci Pecan, nuci de Brazilia, fistic, nuci de macadamia, nuci de Queensland, alte fructe cu coajă lemnoasă
-ru: орехи, миндаль, кешью, пекан, бразильский орех, макадамия, фисташки, орехи Куинсленд, орехов, фундука, миндаля, грецкого ореха, пекана, ядер орехов
-sk: orechy, mandle, Amygdalus communis L., lieskové oriešky, Corylus avellana, vlašské orechy, Juglans regia, kešu oriešky, Anacardium occidentale, pekanové orechy, Carya illinoinensis, brazílske orechy, Bertholletia excelsa, pistáciové oriešky, Pistacia vera, makadamové orechy, queenslandské orechy, Macadamia ternifolia
-sl: oreški, mandlji, lešniki, lešnike, orehi, indijski oreščki, ameriški orehi, brazilski oreščki, pistacija, makadamija, orehi Queensland, drugih oreškov, oreškov, oreščkov, lešnikov, mandljev
+ru: орехи, миндаль, кешью, пекан, бразильский орех, макадамия, фисташки, орехи Куинсленд, орехов, фундука, миндаля, грецкого ореха, пекана, ядер орехов, фисташек
+sk: orechy, mandle, Amygdalus communis L., lieskové oriešky, Corylus avellana, vlašské orechy, Juglans regia, kešu oriešky, Anacardium occidentale, pekanové orechy, Carya illinoinensis, brazílske orechy, Bertholletia excelsa, pistáciové oriešky, Pistacia vera, makadamové orechy, queenslandské orechy, Macadamia ternifolia, orechov, škrupinové plody, lieskové orechy, iné orechy, iných orechov, mandlí
+sl: oreški, mandlji, lešniki, lešnike, orehi, indijski oreščki, ameriški orehi, brazilski oreščki, pistacija, makadamija, orehi Queensland, drugih oreškov, oreškov, oreščkov, lešnikov, mandljev, lupinasto sadje, lupinastega sadja, pistacije
 sr: jezgrasto voće, orasi, badem, badema, bademi, indijski orah, indijski orasi, pekan, pekan orasi, pistaći, makadamija, ostalog jezgrastog voća, jezgrastog voća, orašaste plodove, lešnika, lešnik
 sv: nötter, notter, mandel, mandlar, mandelprotein, hasselnöt, hasselnötter, hasselnötshalvor, hasselnötpasta, hasselnötssmör, valnöt, valnötter, cashewnöt, cashewnötter, pekannöt, pekannötter, paranöt, paranötter, pistachnöt, pistagenöt, pistagenötter, pistaschmandel, makadamianöt, makadamianötter, macadamianöt, macadamianötter, Queenslandsnöt, Queenslandsnötter, andra nötter, nötter (inga jordnötter)
 th: อัลมอนด์
@@ -449,7 +451,7 @@ en: sesame seeds, sesame
 ar: سمسم
 bg: сусамово семе
 ca: sèsam, grans de sèsam, llavor de sèsam
-cs: sezamová semena, sezamová, sezamu, sezam
+cs: sezamová semena, sezamová, sezamu, sezam, sezamových semen
 da: sesamfrø, sesam
 de: Sesam, Sesamsamen, Sesambrötchen, Sesampaste, Sesamöl, Sesamkörner, Sesamkorn
 el: σπόροι σησαμιού, σησαμο, σουσάμι
@@ -463,7 +465,7 @@ hr: sezam, sezama, sjeme sezama, sjemenki sezama
 hu: szezámmag, szezám, szezámmagot
 it: semi di sesamo, sesamo
 ja: ごま, ゴマ, 胡麻
-lt: sezamo sėklos, sezamo, sezamas, sezamų, sezamai, sezamais, sezamu
+lt: sezamo sėklos, sezamo, sezamas, sezamų, sezamai, sezamais, sezamu, sezamo sėklų
 lv: sezama sēklas, sezama, sezama sēklu, sezama sēklu daļiņas
 mt: ġulġlien
 nb: sesamfrø, sesam
@@ -472,8 +474,8 @@ nl_be: sesamzaad, sesam
 pl: nasiona sezamu, sezamu, sezamowy, sezamków, sezamowa, sezamowe, sezam, ziarno sezamu
 pt: sementes de sésamo, sésamo
 ro: semințe de susan, susan
-ru: сезам, кунжут, кунжута, семян кунжута
-sk: sezamové semeno, sezamových semien
+ru: сезам, кунжут, кунжута, семян кунжута, сезама
+sk: sezamové semeno, sezamových semien, sezam, semená sezamu
 sl: sezamovo seme, sezamovo, sezamovega semena, sezama, sezamovih semen
 sr: susam, susamovo seme, seme susama, susama, sezama
 sv: sesamfrön, sesamfrö, sesam
@@ -490,7 +492,7 @@ wikidata:en: Q20026786
 en: sulphur dioxide and sulphites, sulphur dioxide, sulphites, sulfites
 ar: ثاني أكسيد الكبريت والكبريتات, ثاني أكسيد الكبريت, الكبريتات
 bg: серен диоксид и сулфити, серен диоксид, сулфити
-cs: oxid siřičitý a siřičitany, oxid siřičitý, siřičitany
+cs: oxid siřičitý a siřičitany, oxid siřičitý, siřičitany, oxidu siřičitého, siřičitanů
 da: svovldioxid og sulfitter, svovldioxid, sulfitter, natriumsulfit
 de: Schwefeldioxid und Sulfite, Schwefeldioxid, Sulfit, Sulfite, Sulfiten, Sulphite
 el: διοξείδιο του θείου και θειώδεις, διοξείδιο του θείου, θειώδεις
@@ -506,13 +508,13 @@ ja: 二酸化硫黄および亜硫酸塩, 二酸化硫黄, 亜硫酸塩
 lt: sieros dioksidas ir sulfitai, sieros dioksidas, sulfitai, sulfitų, sieros dioksidų, sieros dioksidų ir sulfitų
 lv: sēra dioksīds un sulfīt, sēra dioksīds, sulfīti
 mt: dijossidu tal-kubrit u sulfiti, dijossidu tal-kubrit, sulfiti
-nb: svovedioxide en sulfieten, zwaveldioxide, sulfit, sulfieten
+nb: svoveldioksid og sulfitter, svoveldioksid, sulfit, sulfitter, sulfitt
 nl: zwaveldioxide en sulfieten, zwaveldioxide, sulfieten, sulfiet
 nl_be: zwaveldioxide en sulfieten, zwaveldioxide, sulfieten, sulfiet
 pl: dwutlenek siarki i siarczyny, dwutlenek siarki, siarczyny, pirosiarczyn, SO2
 pt: dióxido de enxofre e sulfitos, dióxido de enxofre, sulfitos
 ro: dioxidul de sulf și sulfiții, dioxidul de sulf, sulfit, sulfiţi, sulfiții, dioxid de sulf, dioxid de sulf și sulfiți
-ru: диоксид и сульфит серы, серный диоксид, сульфиты, диоксид серы
+ru: диоксид и сульфит серы, серный диоксид, сульфиты, диоксид серы, диоксида серы, сульфитов
 sk: oxid siričitý a siričitany, oxid siričitý, siričitany
 sl: žveplov dioksid in sulfiti, žveplov dioksid, sulfiti
 sr: sumpor dioksid i sulfiti, sumpor dioksid, sulfiti
@@ -524,7 +526,7 @@ en: lupin, lupine
 ar: ترمس
 bg: лупина
 ca: tramús
-cs: vlčí bob, vlčího bobu, lupina, lupinu
+cs: vlčí bob, vlčího bobu, lupina, lupinu, lupiny
 da: lupin
 de: Lupine, Lupinen, Lupinenmehl, Süßlupinenmehl
 el: λούπινο
@@ -540,12 +542,13 @@ ja: ルピナス属
 lt: lubinai
 lv: lupīna, lupīnu
 mt: lupina
+nb: lupin
 nl: lupine
 nl_be: lupine
 pl: łubin
 pt: tremoço, tremoços
 ro: lupin
-ru: люпин
+ru: люпин, люпина
 sk: vlčí bôb, lupina, vlčieho bôbu
 sl: volčji, volčji bob, volčjega boba
 sr: lupina, lupine
@@ -574,6 +577,7 @@ ja: あわび/いか, あわび, いか, 軟体動物, イカ, タコ, カキ, �
 lt: moliuskai, moliuskas, moliuskų, moliuskais
 lv: gliemji
 mt: molluski
+nb: bløtdyr
 nl: weekdieren
 nl_be: weekdieren
 pl: mięczaki, mięczaków
