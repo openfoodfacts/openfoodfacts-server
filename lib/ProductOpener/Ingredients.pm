@@ -2911,13 +2911,15 @@ Text to analyze
 			}
 
 			# a percent after an allergen or a label in brackets applies to the parent ingredient
-			# e.g. "butter (milk) 34%" or "butter (milk) (34%)"
+			# e.g. "butter (milk) (34%)"; a bare number like the footnote in "butter (milk) (1)" is not a quantity
 			my $bracketed_percent_regexp
 				= compiled_regexp('^\s*\(?\s*' . $percent_or_quantity_regexp . '\s*\)?(' . $separators . '|$)');
 			if (    ($between eq '')
 				and ($sep =~ /^[(\[{\N{U+FF08}]$/)
 				and (not defined $percent_or_quantity_value)
-				and ($after =~ $bracketed_percent_regexp))
+				and ($after =~ $bracketed_percent_regexp)
+				and (defined $2)
+				and ($2 ne ''))
 			{
 				$percent_or_quantity_value = convert_text_value_to_number($ingredients_lc, $1);
 				$percent_or_quantity_unit = $2;
