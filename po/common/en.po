@@ -1728,8 +1728,8 @@ msgid "Comparison to average values of products in the same category:"
 msgstr "Comparison to average values of products in the same category:"
 
 msgctxt "nutrition_data_comparison_with_categories_note"
-msgid "Please note: for each nutriment, the average is computed for products for which the nutriment quantity is known, not on all products of the category."
-msgstr "Please note: for each nutriment, the average is computed for products for which the nutriment quantity is known, not on all products of the category."
+msgid "Please note: for each nutriment, the average is computed for products for which the nutriment quantity is known, not on all products of the category. The percentage next to each average is the difference of the product from that average (e.g. +4% means the product has 4% more than the average)."
+msgstr "Please note: for each nutriment, the average is computed for products for which the nutriment quantity is known, not on all products of the category. The percentage next to each average is the difference of the product from that average (e.g. +4% means the product has 4% more than the average)."
 
 msgctxt "nutrition_data_note"
 msgid "If the picture is sufficiently sharp and level, nutrition facts can be automatically extracted from the picture."
@@ -6394,11 +6394,11 @@ msgid "Some infos about data quality on this product"
 msgstr "Some infos about data quality on this product"
 
 # Header of the nutrition table column that compares the product to a category average.
-# will be followed by : and a category name, e.g. "Product compared to the category average: Spreads".
-# The percentage shown in the column is the product's value relative to that average, e.g. +4% = the product has 4% more than the average.
+# will be followed by : and a category name, e.g. "Category average: Spreads".
+# The percentage next to each value is explained in nutrition_data_comparison_with_categories_note.
 msgctxt "compared_to"
-msgid "Product compared to the category average"
-msgstr "Product compared to the category average"
+msgid "Category average"
+msgstr "Category average"
 
 # name of an activity / a sport
 msgctxt "activity_walking"
