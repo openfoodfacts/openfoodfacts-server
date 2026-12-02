@@ -127,3 +127,17 @@ document.addEventListener('donation-banner-state', function (event) {
         trackMatomoEvent('donation', events[event.detail.action], name);
     }
 });
+
+// Nutri-Sight (robotoff-nutrient-extraction web component)
+document.addEventListener('nutrient-state', (event) => {
+    const state = event.detail?.state;
+    const events = {
+        'has-data': 'nutrisight_shown',
+        annotated: 'nutrisight_annotated',
+        FINISHED: 'nutrisight_finished',
+    };
+    const action = state && events[state];
+    if (action) {
+        trackMatomoEvent('nutri_sight', action);
+    }
+});
