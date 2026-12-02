@@ -3301,6 +3301,12 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 
 	my $description = "";
 
+	# Fields shown in the additive facts knowledge panel are not repeated here
+	my %fields_in_panel = ();
+	if ($tagtype eq "additives") {
+		%fields_in_panel = (additives_classes => 1, efsa_evaluation => 1, wikipedia => 1);
+	}
+
 	foreach my $field_orig (@{$options{"display_tag_" . $tagtype}}) {
 
 		my $field = $field_orig;
@@ -3312,6 +3318,8 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 			$field = $';
 			$array = 1;
 		}
+
+		next if $fields_in_panel{$field};
 
 		# Section title?
 
@@ -3940,7 +3948,6 @@ sub display_tag_page ($request_ref) {
 			}
 		}
 
-		my @markers = ();
 		if ($tagtype eq 'emb_codes') {
 
 			my $city_code = get_city_code($tagid);
@@ -3956,198 +3963,13 @@ sub display_tag_page ($request_ref) {
 					. separator_before_colon($lc) . ": "
 					. display_tag_link('cities', $emb_codes_cities{$city_code}) . "</p>";
 			}
-
-			$log->debug("checking if the canon_tagid is a packager code") if $log->is_debug();
-			if (exists $packager_codes{$canon_tagid}) {
-				$log->debug("packager code found for the canon_tagid", {cc => $packager_codes{$canon_tagid}{cc}})
-					if $log->is_debug();
-
-				# Generate a map if we have coordinates
-				my ($lat, $lng) = get_packager_code_coordinates($canon_tagid);
-				if ((defined $lat) and (defined $lng)) {
-					my @geo = ($lat + 0.0, $lng + 0.0);
-					push @markers, \@geo;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'at') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Österreich)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ch') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{full_address}</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cy') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Cyprus)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cz') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Czech)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'dk') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Denmark)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'es') {
-					# Razón Social;Provincia/Localidad
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{razon_social}<br>
-$packager_codes{$canon_tagid}{provincia_localidad}
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fi') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Finland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{raison_sociale_enseigne_commerciale}<br>
-$packager_codes{$canon_tagid}{adresse} $packager_codes{$canon_tagid}{code_postal} $packager_codes{$canon_tagid}{commune}<br>
-SIRET : $packager_codes{$canon_tagid}{siret} - <a href="$packager_codes{$canon_tagid}{section}">Source</a>
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{city} $packager_codes{$canon_tagid}{postalcode} (Croatia/Hrvatska)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Hungary)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ie') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Ireland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'it') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address}, $packager_codes{$canon_tagid}{region} (Italy)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'lu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Luxembourg)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'si') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Slovenija)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'uk') {
-
-					my $district = '';
-					my $local_authority = '';
-					if ($packager_codes{$canon_tagid}{district} =~ /\w/) {
-						$district = "District: $packager_codes{$canon_tagid}{district}<br>";
-					}
-					if ($packager_codes{$canon_tagid}{local_authority} =~ /\w/) {
-						$local_authority = "Local authority: $packager_codes{$canon_tagid}{local_authority}<br>";
-					}
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$district
-$local_authority
-</p>
-HTML
-						;
-					# FSA ratings
-					if (exists $packager_codes{$canon_tagid}{fsa_rating_business_name}) {
-						my $logo = '';
-						my $img = "images/countries/uk/ratings/large/72ppi/"
-							. lc($packager_codes{$canon_tagid}{fsa_rating_key}) . ".jpg";
-						if (-e "$www_root/$img") {
-							$logo = <<HTML
-<img src="/$img" alt="Rating">
-HTML
-								;
-						}
-						$description .= <<HTML
-<div>
-<a href="https://ratings.food.gov.uk/">Food Hygiene Rating</a> from the Food Standards Agency (FSA):
-<p>
-Business name: $packager_codes{$canon_tagid}{fsa_rating_business_name}<br>
-Business type: $packager_codes{$canon_tagid}{fsa_rating_business_type}<br>
-Address: $packager_codes{$canon_tagid}{fsa_rating_address}<br>
-Local authority: $packager_codes{$canon_tagid}{fsa_rating_local_authority}<br>
-Rating: $packager_codes{$canon_tagid}{fsa_rating_value}<br>
-Rating date: $packager_codes{$canon_tagid}{fsa_rating_date}<br>
-</p>
-$logo
-</div>
-HTML
-							;
-					}
-				}
-			}
 		}
 
 		my $map_html;
-		if (((scalar @wikidata_objects) > 0) or ((scalar @markers) > 0)) {
+		if ((scalar @wikidata_objects) > 0) {
 			my $map_template_data_ref = {
 				wikidata => \@wikidata_objects,
-				pointers => \@markers
+				pointers => []
 			};
 			process_template('web/pages/tags_map/map_of_tags.tt.html', $map_template_data_ref, \$map_html, $request_ref)
 				|| ($map_html .= 'template error: ' . $tt->error());
@@ -4324,10 +4146,14 @@ HTML
 				my $tag_ref = {};    # Object to store the knowledge panels
 				my $panels_created
 					= create_tag_knowledge_panels($tag_ref, $lc, $request_ref->{cc}, $knowledge_panels_options_ref,
-					$tagtype, $canon_tagid, $request_ref);
+					$tagtype, $canon_tagid // $new_tagid, $request_ref);
 				if ($panels_created) {
 					$tag_template_data_ref->{tag_panels}
 						= display_knowledge_panel($tag_ref, $tag_ref->{"knowledge_panels_" . $lc}, "root");
+					# panel before the legacy risk block
+					if ($tagtype eq "additives") {
+						$tag_template_data_ref->{tag_panels_first} = 1;
+					}
 				}
 			}
 		}
@@ -4462,7 +4288,7 @@ sub get_all_request_params ($request_ref) {
 	my %params = map {$_ => decode("utf8", single_param($_))} multi_param();
 
 	# Add params from the JSON body if any (JSON body overwrites CGI params if there is a conflict)
-	if (defined $request_ref->{body_json}) {
+	if (defined $request_ref->{body_json} && ref($request_ref->{body_json}) eq 'HASH') {
 		@params{keys %{$request_ref->{body_json}}} = values %{$request_ref->{body_json}};
 	}
 
@@ -8949,7 +8775,7 @@ sub data_to_display_nutrient_levels ($product_ref) {
 	return $result_data_ref;
 }
 
-=head2 data_to_display_nutriscore ($nutriscore_data_ref, $version = "2021" )
+=head2 data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef)
 
 Generates a data structure to display the Nutri-Score.
 
@@ -8959,14 +8785,19 @@ The resulting data structure can be passed to a template to generate HTML or the
 
 =head4 Product reference $product_ref
 
+=head4 Nutri-Score version $version (optional, defaults to "2021")
+
+=head4 Target language code $target_lc (optional, defaults to $lc)
+
 =head3 Return values
 
 Reference to a data structure with needed data to display.
 
 =cut
 
-sub data_to_display_nutriscore ($product_ref, $version = "2021") {
+sub data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef) {
 
+	my $use_lc = $target_lc // $lc // "en";
 	my $result_data_ref = {};
 
 	# Nutri-Score data
@@ -9049,18 +8880,48 @@ sub data_to_display_nutriscore ($product_ref, $version = "2021") {
 
 		# Category without Nutri-Score: baby food, alcoholic beverages etc.
 		if (has_tag($product_ref, "misc", "en:nutriscore-not-applicable")) {
-			push @nutriscore_warnings, lang("nutriscore_not_applicable");
+			my $not_applicable_category = deep_get($product_ref, "nutriscore", $version, "not_applicable_category")
+				// deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
+				// deep_get($product_ref, "nutriscore", ($version eq "2023" ? "2021" : "2023"),
+				"not_applicable_category");
+
+			my $category_name
+				= (defined $not_applicable_category && $not_applicable_category ne "")
+				? display_taxonomy_tag_name($use_lc, "categories", $not_applicable_category)
+				: "";
+
+			if (defined $category_name && $category_name =~ /\S/) {
+				my $warning
+					= f_lang_in_lc($use_lc, "f_nutriscore_not_applicable_for_category", {category => $category_name});
+				$warning = f_lang_in_lc("en", "f_nutriscore_not_applicable_for_category", {category => $category_name})
+					if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = f_lang_in_lc(
+					$use_lc,
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				);
+				$short_desc = f_lang_in_lc(
+					"en",
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				) if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+			else {
+				my $warning = lang_in_other_lc($use_lc, "nutriscore_not_applicable");
+				$warning = lang_in_other_lc("en", "nutriscore_not_applicable") if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = lang_in_other_lc($use_lc, "attribute_nutriscore_not_applicable_description_short");
+				$short_desc = lang_in_other_lc("en", "attribute_nutriscore_not_applicable_description_short")
+					if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+
 			$result_data_ref->{nutriscore_grade} = "not-applicable";
 			$result_data_ref->{nutriscore_unknown_reason} = "not_applicable";
-			$result_data_ref->{nutriscore_unknown_reason_short} = f_lang(
-				"f_attribute_nutriscore_not_applicable_description",
-				{
-					category => display_taxonomy_tag_name(
-						$lc, "categories",
-						deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
-					)
-				}
-			);
 		}
 		else {
 
