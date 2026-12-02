@@ -1934,6 +1934,42 @@ puffed orange and caramelized unknown_fruit4.",
 				"Yogurt di latte intero, yogurt colato, fermenti lattici specifici vivi (Lactococcus cremoris, Leuconostoc mesenteroides), fermenti vivi, uova da galline allevate a terra, preparazione alla vaniglia, galattosio",
 		}
 	],
+	# IT - storage, best before and other statements printed inside the ingredients list
+	[
+		'it-label-statements',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Latte intero, zucchero, cacao magro (cacao: 25% min). Conservare in luogo fresco e asciutto, al riparo dalla luce. Dopo l'apertura conservare in frigorifero. Da consumarsi preferibilmente entro il: vedi retro. Confezionato in atmosfera protettiva. L'eventuale separazione dell'olio è un processo naturale. Prodotto nello stabilimento di Lavis (TN)",
+		}
+	],
+	# IT - origin of the wheat (Italian pasta labelling), the milling country is not an origin
+	[
+		'it-origin-paese-di-coltivazione',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Semola di grano duro, acqua. Paese di coltivazione del grano: Italia. Paese di molitura: Italia",
+		}
+	],
+	# IT - percentages of the finished product
+	[
+		'it-percent-sul-prodotto-finito',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Farina di mais 7% sul prodotto finito, zucchero, olio di semi di girasole 3% sul prodotto finito. Le percentuali sono espresse sul prodotto finito",
+		}
+	],
+	# IT - fruit content of jams
+	[
+		'it-frutta-utilizzata',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Pesche, zucchero, gelificante: pectina, correttore di acidità: acido citrico. Frutta utilizzata: 50 g per 100 g di prodotto finito",
+		}
+	],
 	# European Portuguese (pt-PT) ingredient names: polme, alperce, sêmea, couratos, fiambre, colza...
 	[
 		'pt-european-portuguese-fruit-and-dairy',
@@ -2074,6 +2110,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'ru-sugar-statement',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог (молоко нормализованное, закваска), масло сливочное, сыр, сливки, сметана, сахар. Содержат сахара природного (естественного) происхождения.",
+		}
+	],
+	[
 		'sv-recognise-origin-odlat-i',
 		{
 			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
@@ -2135,6 +2179,21 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "sk",
 			ingredients_text =>
 				"izoglukózový sirup, červená paprika, pšeničná bielkovina, ražná múka, tekvicové semená, jahodové pyré, lesné jahody, glukózo-fruktózový sirup, sójové lecitíny, lieskovooriešková pasta, vanilkový extrakt, sója, dymová aróma, kukuričná krupica, maslový tuk, mikrobiálne syridlo, citrusová vláknina, jedlá morská soľ, sušená sladká srvátka, čili, extra panenský olivový olej, ryžový škrob, invertný cukrový sirup, sirup z invertného cukru, lieskovce, cibuľový prášok, kokos, celozrnné ovsené vločky, odtučnená sójová múka, muškátový orech, červená repa, rastlinný olej slnečnicový, zmes korenín, hrachová vláknina, kokosový krém, mlieko sušené odtučnené, sušené mlieko odtučnené, paradajkový koncentrát, kukurica, jablká, sušený glukózový sirup, koncentrát citrónovej šťavy, pohánková múka, alkohol, koreninové extrakty, kakaový prášok so zníženým obsahom tuku, koncentrát spiruliny, kvasnice, odtučnené mlieko, rímska rasca, kakaová pasta, melasa z trstinového cukru, paradajková šťava, celozrnná jačmenná múka, celozrnná ražná múka, extrakt z jačmenného sladu, kardamóm, sirup z karamelizovaného cukru, koncentrát z čiernej mrkvy, citrónová šťava, karamelizovaný cukor, hrachový bielkovinový izolát, pšeničný bulgur, prírodný paprikový extrakt, hroznový cukor, čierna ríbezľa, ibištek, palmojadrový olej, palmojadrový tuk, kukuričný olej, ľanový olej, sójový olej, tokoferolový extrakt, pektíny, invertáza, octany sodné, sorbitoly, fosforečnany sodné, askorbylpalmitát. Môže obsahovať mlieko, orechov, škrupinové plody, lieskové orechy, sezam, semená sezamu, pšenicu, obilniny obsahujúce glutén, lepku.",
+		}
+	],
+	[
+		'hr-frequent-unknown-ingredients-round-2',
+		{
+			lc => "hr",
+			ingredients_text =>
+				"bha, kalijevi tartrati, magnezijeve soli masnih kiselina, visoko fruktozni sirup, integralne ječmene pahuljice, vino marsala, brašno pšeničnog slada, integralno pirovo brašno, ljuti feferon, teksturirane bjelančevine graška, integralne pšenične pahuljice, jalapeño papričice, mliječne kulture, bobice bazge.",
+		}
+	],
+	[
+		'hr-yeast-extract',
+		{
+			lc => "hr",
+			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
 		}
 	],
 );
