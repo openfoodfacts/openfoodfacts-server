@@ -681,4 +681,27 @@ foreach my $test (
 	is([$id, $exists], [$expected, $known], "code and name consistency: $text");
 }
 
+# get_taxonomy_tag_depth(): length of the longest chain of parents to a root entry (higher is more specific)
+# get_taxonomy_tag_level(): length of the longest chain of children to a leaf (higher is broader)
+foreach my $test (
+	# root entry
+	['en:plant-based-foods-and-beverages', 1],
+	['en:breakfasts', 1],
+	# en:plant-based-foods-and-beverages > en:plant-based-foods > en:cereals-and-potatoes > en:cereals-and-their-products
+	['en:cereals-and-their-products', 4],
+	# 2 direct parents: en:breakfasts (depth 1) and en:cereals-and-their-products (depth 4),
+	# the depth is the longest chain + 1, not the number of ancestors (5)
+	['en:breakfast-cereals', 5],
+	['en:mueslis', 6],
+	# not in the taxonomy
+	['en:not-a-category-in-the-taxonomy', 0],
+	)
+{
+	my ($tagid, $expected_depth) = @$test;
+	is(get_taxonomy_tag_depth('categories', $tagid), $expected_depth, "get_taxonomy_tag_depth: $tagid");
+}
+
+ok(get_taxonomy_tag_level('categories', 'en:plant-based-foods') > get_taxonomy_tag_level('categories', 'en:mueslis'),
+	"get_taxonomy_tag_level: broader categories have a higher level");
+
 done_testing();

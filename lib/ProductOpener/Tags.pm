@@ -329,6 +329,8 @@ my %synonyms_for_extended = ();
 %translations_to = ();
 %level = ();    # level of a tag is the maximum length of the chain of children from that tag to a leaf
 my %direct_parents = ();
+# depth of a tag is the maximum length of the chain of parents from that tag to a root, computed on demand
+my %depth = ();
 my %direct_children = ();
 my %all_parents = ();
 my %root_entries = ();
@@ -759,10 +761,14 @@ sub get_taxonomy_tag_level ($tagtype, $tagid) {
 
 =head2 get_taxonomy_tag_depth ($tagtype, $tagid)
 
-Determine how specific a tag is: the number of tags in the list of the tag and all its parents
-(as returned by get_tag_with_parents()).
-Root tags have depth 1, and more specific tags have a higher depth
+Determine the taxonomy depth of a tag: the length of the longest chain of parents
+from the tag to a root entry. Root entries have depth 1, their children have depth 2, etc.
+If a tag has multiple direct parents, its depth is the maximum of the depths of its parents + 1.
+
+This is the counterpart of get_taxonomy_tag_level(): higher means more specific
 (e.g. en:mueslis has a higher depth than en:plant-based-foods).
+
+Depths are computed from the direct parents when first requested, and cached.
 
 =head3 Arguments
 
@@ -782,8 +788,40 @@ The depth of the tag, or 0 if the tag is not in the taxonomy.
 
 sub get_taxonomy_tag_depth ($tagtype, $tagid) {
 	return 0 if not exists_taxonomy_tag($tagtype, $tagid);
-	my @tag_with_parents = get_tag_with_parents($tagtype, $tagid);
-	return scalar @tag_with_parents;
+	return _compute_taxonomy_tag_depth($tagtype, $tagid, {});
+}
+
+=head2 _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref)
+
+Recursive helper for get_taxonomy_tag_depth(): return the depth of $tagid (1 + the maximum depth of its
+direct parents, or 1 if it has none), and store it in %depth.
+
+$path_ref is a hash of the tags on the current chain of parents, to stop on circular parents
+(they are reported as errors when the taxonomy is built).
+
+=cut
+
+sub _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref) {
+
+	if (defined $depth{$tagtype}{$tagid}) {
+		return $depth{$tagtype}{$tagid};
+	}
+
+	my $max_parent_depth = 0;
+	$path_ref->{$tagid} = 1;
+
+	foreach my $parentid (sort keys %{$direct_parents{$tagtype}{$tagid} // {}}) {
+		# Skip circular parents
+		next if $path_ref->{$parentid};
+		my $parent_depth = _compute_taxonomy_tag_depth($tagtype, $parentid, $path_ref);
+		if ($parent_depth > $max_parent_depth) {
+			$max_parent_depth = $parent_depth;
+		}
+	}
+
+	delete $path_ref->{$tagid};
+	$depth{$tagtype}{$tagid} = $max_parent_depth + 1;
+	return $depth{$tagtype}{$tagid};
 }
 
 sub load_tags_images ($lc, $tagtype) {
@@ -1451,6 +1489,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 	# eg: tagtype -> canon_tagid -> lc gives you text tag
 	$translations_to{$tagtype} = {};
 	$level{$tagtype} = {};
+	$depth{$tagtype} = {};
 	# list of parents for every tag as a hashmap (only canonical tagid)
 	# $tagtype -> $canon_tagid -> $parentid contains 1
 	$direct_parents{$tagtype} = {};
@@ -2802,6 +2841,7 @@ sub retrieve_tags_taxonomy ($tagtype, $die_if_taxonomy_cannot_be_loaded = 0) {
 	$translations_to{$tagtype} = $taxonomy_ref->{translations_to};
 	$level{$tagtype} = $taxonomy_ref->{level};
 	$direct_parents{$tagtype} = $taxonomy_ref->{direct_parents};
+	$depth{$tagtype} = {};
 	$direct_children{$tagtype} = $taxonomy_ref->{direct_children};
 	$all_parents{$tagtype} = $taxonomy_ref->{all_parents};
 	$root_entries{$tagtype} = $taxonomy_ref->{root_entries};
