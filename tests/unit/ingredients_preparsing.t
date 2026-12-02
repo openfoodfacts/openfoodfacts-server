@@ -1408,6 +1408,16 @@ my @tests = (
 		id => 'hu-traces-stop-word-at-end-3',
 		lc => 'hu',
 		ingredients_text => 'Földimogyorót, szóját, tejet, dióféléket és szezámmagot tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-comma',
+		lc => 'hu',
+		ingredients_text => 'cukor, tej, búzaliszt, földimogyorót és szóját tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-sentence',
+		lc => 'hu',
+		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
 	}
 );
 

@@ -8730,11 +8730,13 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		# optional "may contain" words before the list, then the allergens, then the "may contain" suffix
 		my $separators = '(?: |\/| \/ | - |,|, |' . $and . '|' . $of . '|' . $and_of . ')+';
 		my $list_regexp = '((?:(?:' . $allergens_regexp . ')' . $separators . ')*(?:' . $allergens_regexp . '))';
-		my $prefix_part_regexp = '\b(?:(?:' . $prefix_regexp . ')\s+)?';
+		# the statement must start the text or a sentence (not after a comma), otherwise the list would
+		# grow back over the ingredients that come before it: sugar, milk, peanuts may contain
+		my $prefix_part_regexp = '(^\s*|[.;:]\s+)(?:(?:' . $prefix_regexp . ')\s+)?';
 		my $suffix_part_regexp = '\s+(?:' . $suffix_regexp . ')\b';
 		my $suffix_traces_regexp = compiled_regexp($prefix_part_regexp . $list_regexp . $suffix_part_regexp);
 
-		$text =~ s/$suffix_traces_regexp/normalize_allergens_enumeration("traces",$ingredients_lc,"",$1,"")/eg;
+		$text =~ s/$suffix_traces_regexp/$1 . normalize_allergens_enumeration("traces",$ingredients_lc,"",$2,"")/eg;
 		# we may have added an extra dot in order to make sure we have at least one
 		$text =~ s/\.\./\./g;
 	}
