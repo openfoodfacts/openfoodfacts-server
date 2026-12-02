@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.129.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.128.0...v2.129.0) (2026-12-02)
+
+
+### Features
+
+* develop compound words abbreviated with a dash (rogge- en tarwebloem, tarwekiemen en -zemelen) ([#15666](https://github.com/openfoodfacts/openfoodfacts-server/issues/15666)) ([68c5a2c](https://github.com/openfoodfacts/openfoodfacts-server/commit/68c5a2cb2a5c679894147f716310aea6d4af70e9))
+
+
+### Bug Fixes
+
+* don't canonicalize unloaded taxonomies in additives extraction ([#15614](https://github.com/openfoodfacts/openfoodfacts-server/issues/15614)) ([bdad3b4](https://github.com/openfoodfacts/openfoodfacts-server/commit/bdad3b4faa02bde328b4175189bef9600ca43222))
+* first allergen after "may contain" is a trace in languages without a "contains" phrase ([#15631](https://github.com/openfoodfacts/openfoodfacts-server/issues/15631)) ([eef42f7](https://github.com/openfoodfacts/openfoodfacts-server/commit/eef42f77c6e67f882497a019b4bab1fef4039a5e))
+* Ingredients fixes in Latvian for Foodture ([#15703](https://github.com/openfoodfacts/openfoodfacts-server/issues/15703)) ([622a59e](https://github.com/openfoodfacts/openfoodfacts-server/commit/622a59e6c92ffdaee17dcafee7f3479f9101d998))
+* **ingredients:** Czech, Lithuanian and Latvian fat lists no longer read as oils ([#15689](https://github.com/openfoodfacts/openfoodfacts-server/issues/15689)) ([00fc97a](https://github.com/openfoodfacts/openfoodfacts-server/commit/00fc97a9ce61028cd5d84ec7c0b399c9a65759f7))
+* restart minion workers on failure ([#15699](https://github.com/openfoodfacts/openfoodfacts-server/issues/15699)) ([ec46be4](https://github.com/openfoodfacts/openfoodfacts-server/commit/ec46be42dc8754888ceb5c413f2862e509835935))
+
+
+### Taxonomy
+
+* **allergens, additives:** add Russian genitive allergen forms and erythritol synonyms ([#15585](https://github.com/openfoodfacts/openfoodfacts-server/issues/15585)) ([7035987](https://github.com/openfoodfacts/openfoodfacts-server/commit/7035987a735fdf8742deccdc5f25864bbd636479))
+* **brands:** 21 retailer private label brands ([#15706](https://github.com/openfoodfacts/openfoodfacts-server/issues/15706)) ([246c2a6](https://github.com/openfoodfacts/openfoodfacts-server/commit/246c2a621a11ec5a94ee9e58933e2f8d29e42d44))
+* **brands:** 23 more food & drink brands ([#15707](https://github.com/openfoodfacts/openfoodfacts-server/issues/15707)) ([77701f4](https://github.com/openfoodfacts/openfoodfacts-server/commit/77701f4bf554f33c2f2bec75104bdcc19763281f))
+* **ingredients:** Norwegian Bokmål synonyms for frequent unknown ingredients and allergen forms ([#15527](https://github.com/openfoodfacts/openfoodfacts-server/issues/15527)) ([eb1d9b6](https://github.com/openfoodfacts/openfoodfacts-server/commit/eb1d9b6cc82e56b9ea71bd9fe6c8d90e9c4c8bda))
+
 ## [2.128.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.127.0...v2.128.0) (2026-12-01)
 
 
