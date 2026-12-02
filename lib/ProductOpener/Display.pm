@@ -1670,7 +1670,6 @@ sub query_list_of_tags ($request_ref, $query_ref) {
 
 	# groupby_tagtype
 	my $group_field_name = $groupby_tagtype . "_tags";
-	my @pre_unwind_stages = ();
 	my @unwind_req = ({"\$unwind" => ("\$" . $group_field_name)},);
 	# specific case
 	if ($groupby_tagtype eq 'users') {
@@ -1680,14 +1679,14 @@ sub query_list_of_tags ($request_ref, $query_ref) {
 
 	my $aggregate_count_parameters = [
 		{"\$match" => $query_ref},
-		@pre_unwind_stages, @unwind_req,
+		@unwind_req,
 		{"\$group" => {"_id" => ("\$" . $group_field_name)}},
 		{"\$count" => ($group_field_name)}
 	];
 
 	my $aggregate_parameters = [
 		{"\$match" => $query_ref},
-		@pre_unwind_stages, @unwind_req,
+		@unwind_req,
 		{"\$group" => {"_id" => ("\$" . $group_field_name), "count" => {"\$sum" => 1}}},
 		{"\$sort" => $sort_ref},
 		{"\$skip" => $skip},
