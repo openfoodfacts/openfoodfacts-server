@@ -25,13 +25,21 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assembly_country" : {
+            "countries" : [
+               "en:france"
+            ],
+            "ecobalyse_country" : "FR",
+            "source" : "labels"
+         },
          "distribution" : "ambient",
          "ingredients" : [
             {
                "ecobalyse_name" : "Haricots verts FR",
                "id" : "57554a46-e732-58e0-913a-236a55091e1a",
                "mass" : 266.666666666667,
-               "name" : "haricots verts"
+               "name" : "haricots verts",
+               "origin_country" : "FR"
             },
             {
                "ecobalyse_name" : "Eau du robinet UE -2025-",
@@ -61,6 +69,7 @@
          "reference_quantity_unit" : "g",
          "transformations" : [
             {
+               "country" : "FR",
                "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283",
                "name" : "Canning",
                "name_fr" : "Mise en conserve"
@@ -69,16 +78,23 @@
       },
       "ecobalyse_request" : {
          "data" : {
+            "assembly" : {
+               "country" : "FR"
+            },
             "components" : [
                {
                   "elements" : [
                      {
                         "amount" : 0.266667,
                         "material" : {
+                           "country" : "FR",
                            "id" : "57554a46-e732-58e0-913a-236a55091e1a"
                         },
                         "transforms" : [
-                           "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
                         ]
                      }
                   ],
@@ -93,7 +109,10 @@
                            "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
                         },
                         "transforms" : [
-                           "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
                         ]
                      }
                   ],
@@ -108,7 +127,10 @@
                            "id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3"
                         },
                         "transforms" : [
-                           "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
                         ]
                      }
                   ],
@@ -145,7 +167,7 @@
                "name" : "haricots verts",
                "score" : {
                   "complements" : -1.78934,
-                  "ecs" : 59.1361
+                  "ecs" : 24.4587
                }
             },
             {
@@ -154,7 +176,7 @@
                "name" : "eau",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 7.35992
+                  "ecs" : 6.02991
                }
             },
             {
@@ -163,14 +185,14 @@
                "name" : "sel",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 9.45045
+                  "ecs" : 8.12044
                }
             }
          ],
          "productMass" : 0.400001,
          "score" : {
             "complements" : -1.78934,
-            "ecs" : 172.162
+            "ecs" : 63.361
          },
          "stages" : {
             "assembly" : 0,
@@ -179,13 +201,13 @@
             "materials" : 19.9828,
             "packaging" : 17.24,
             "transform" : 7.81602,
-            "transports" : 128.128,
+            "transports" : 19.3275,
             "usage" : 0
          }
       },
       "ecs_per" : "100g",
-      "ecs_per_100g_or_100ml" : 43.0405,
-      "ecs_per_product" : 172.162
+      "ecs_per_100g_or_100ml" : 15.84025,
+      "ecs_per_product" : 63.361
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "ingredients" : [

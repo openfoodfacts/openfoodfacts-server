@@ -434,41 +434,36 @@ sub estimate_environmental_impact_service (
 	}
 
 	# Countries: where the product was made (assembly), where the ingredients come from (materials),
-	# and where they are transformed (e.g. cooked).
+	# and where they are transformed (e.g. cooked), from the product data (packager codes, manufacturing places,
+	# "made in" labels, origins of ingredients).
 	# Without countries, Ecobalyse uses default transport distances for an unknown origin
 	# (in particular 18 000 km by sea from the assembly site to France).
-	# This uses declared data (packager codes, manufacturing places, labels, origins of ingredients):
-	# it is behind an option until Ecobalyse agrees that declared data can be used.
-	my $send_countries = $options{ecobalyse_send_countries} // 0;
-	# Country of the transformations (undef: transformations are sent without a country)
+	my $assembly_country_ref = get_ecobalyse_assembly_country($product_ref);
+	if (defined $assembly_country_ref) {
+		$payload_ref->{assembly} = {country => $assembly_country_ref->{ecobalyse_country}};
+		$input_ref->{assembly_country} = $assembly_country_ref;
+	}
+	else {
+		# Ecobalyse uses default transport distances for an unknown origin
+		add_ecobalyse_assumption($product_ref, "unknown-manufacturing-country");
+	}
+	# The generic transformations (e.g. cooking, canning) are done where the product is made.
+	# A transformation without a country turns the origin of the ingredient into an unknown country
+	# (the country of the last transformation is the one used for the transport to the assembly site),
+	# which adds a transport leg with default distances.
+	# If we don't know where the product was made, we assume France (where the product is distributed),
+	# and we record this assumption so that it can be shown to users.
 	my $transform_country;
-	if ($send_countries) {
-		my $assembly_country_ref = get_ecobalyse_assembly_country($product_ref);
+	if (@transformation_entries) {
 		if (defined $assembly_country_ref) {
-			$payload_ref->{assembly} = {country => $assembly_country_ref->{ecobalyse_country}};
-			$input_ref->{assembly_country} = $assembly_country_ref;
+			$transform_country = $assembly_country_ref->{ecobalyse_country};
 		}
 		else {
-			# Ecobalyse uses default transport distances for an unknown origin
-			add_ecobalyse_assumption($product_ref, "unknown-manufacturing-country");
+			$transform_country = "FR";
+			add_ecobalyse_assumption($product_ref, "transformations-in-france");
 		}
-		# The generic transformations (e.g. cooking, canning) are done where the product is made.
-		# A transformation without a country turns the origin of the ingredient into an unknown country
-		# (the country of the last transformation is the one used for the transport to the assembly site),
-		# which adds a transport leg with default distances.
-		# If we don't know where the product was made, we assume France (where the product is distributed),
-		# and we record this assumption so that it can be shown to users.
-		if (@transformation_entries) {
-			if (defined $assembly_country_ref) {
-				$transform_country = $assembly_country_ref->{ecobalyse_country};
-			}
-			else {
-				$transform_country = "FR";
-				add_ecobalyse_assumption($product_ref, "transformations-in-france");
-			}
-			foreach my $transformation_ref (@{$input_ref->{transformations}}) {
-				$transformation_ref->{country} = $transform_country;
-			}
+		foreach my $transformation_ref (@{$input_ref->{transformations}}) {
+			$transformation_ref->{country} = $transform_country;
 		}
 	}
 
@@ -491,8 +486,8 @@ sub estimate_environmental_impact_service (
 		next unless defined $quantity and defined $id and $quantity > 0;
 
 		my $ingredient_ref = $leaf_ref->{ingredient};
-		# Ecobalyse country of the origin of the ingredient (only if we send countries)
-		my $origin_country = $send_countries ? get_ecobalyse_ingredient_origin_country($ingredient_ref) : undef;
+		# Ecobalyse country of the origin of the ingredient
+		my $origin_country = get_ecobalyse_ingredient_origin_country($ingredient_ref);
 		my $key = $id . " " . ($ingredient_ref->{id} // $ingredient_ref->{text} // '') . " " . ($origin_country // '');
 		my $input_ingredient_ref = $input_ingredients{$key};
 		if (not defined $input_ingredient_ref) {
@@ -535,12 +530,7 @@ sub estimate_environmental_impact_service (
 		my @transforms = ();
 		if ($unit eq "kg") {
 			foreach my $transformation_entry_ref (@transformation_entries) {
-				if (defined $transform_country) {
-					push @transforms, {id => $transformation_entry_ref->{id}, country => $transform_country};
-				}
-				else {
-					push @transforms, $transformation_entry_ref->{id};
-				}
+				push @transforms, {id => $transformation_entry_ref->{id}, country => $transform_country};
 			}
 		}
 		push @{$payload_ref->{components}},

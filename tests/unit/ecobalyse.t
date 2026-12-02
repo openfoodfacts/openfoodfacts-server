@@ -4,7 +4,6 @@ use Test2::V0;
 use JSON;
 
 use ProductOpener::PerlStandards;
-use ProductOpener::Config qw/%options/;
 use ProductOpener::Test qw/init_expected_results compare_to_expected_results/;
 use ProductOpener::EnvironmentalImpact qw/estimate_environmental_impact_service get_ecobalyse_reference_quantity/;
 use ProductOpener::Paths qw/ensure_dir_created_or_die/;
@@ -38,7 +37,6 @@ if (($update_expected_results) and (!$ENV{ECOBALYSE_API_TOKEN})) {
 }
 
 # If the 3rd argument of a test case is set to 1, it indicates that the Ecobalyse API call is skipped (for example, when there are no ingredients to send to Ecobalyse, or when the product quantity is unknown).
-# The optional 4th argument is a hash of options (%options of Config.pm) to set for the test.
 
 my @tests = (
 	[
@@ -123,22 +121,9 @@ my @tests = (
 			quantity => "300 g",
 		}
 	],
-	# Countries sent to Ecobalyse (option ecobalyse_send_countries):
+	# Countries sent to Ecobalyse:
 	# assembly country from the "made in France" label, transformation (canning) in the assembly country,
 	# and material country from the origin of the green beans
-	[
-		'fr-canned-green-beans-made-in-france-send-countries',
-		{
-			lc => "fr",
-			ingredients_text => "haricots verts origine France, eau, sel",
-			categories => "légumes en conserve",
-			labels => "Fabriqué en France",
-			quantity => "400 g",
-		},
-		0,
-		{ecobalyse_send_countries => 1}
-	],
-	# Same product without the option: no countries
 	[
 		'fr-canned-green-beans-made-in-france',
 		{
@@ -148,8 +133,6 @@ my @tests = (
 			labels => "Fabriqué en France",
 			quantity => "400 g",
 		},
-		0,
-		{ecobalyse_send_countries => 0}
 	],
 );
 
@@ -197,8 +180,6 @@ foreach my $test_ref (@tests) {
 	my $testid = $test_ref->[0];
 	my $product_ref = $test_ref->[1];
 	my $skip_ecobalyse_call = $test_ref->[2] // 0;
-	my $test_options_ref = $test_ref->[3] // {};
-	local @options{keys %$test_options_ref} = values %$test_options_ref;
 
 	# We add the testid to the product_ref so that the call_ecobalyse() mock can use it to return a mock response instead of calling the real Ecobalyse API.
 	$product_ref->{testid} = $testid;

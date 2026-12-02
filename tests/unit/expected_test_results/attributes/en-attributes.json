@@ -442,6 +442,7 @@
    "environmental_impact" : {
       "ecobalyse_input" : {
          "assumptions" : [
+            "unknown-manufacturing-country",
             "ambient-storage"
          ],
          "distribution" : "ambient",
@@ -450,13 +451,15 @@
                "ecobalyse_name" : "Farine UE agrégée -2025-",
                "id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa",
                "mass" : 54.5454545454545,
-               "name" : "wheat flour"
+               "name" : "wheat flour",
+               "origin_country" : "REO"
             },
             {
                "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
                "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
                "mass" : 12.5,
-               "name" : "sugar"
+               "name" : "sugar",
+               "origin_country" : "RLA"
             },
             {
                "ecobalyse_name" : "Oeuf, décoquillé, de poule, de cane ou d'oie, cru Origine Inconnue",
@@ -516,6 +519,7 @@
                      {
                         "amount" : 0.054545,
                         "material" : {
+                           "country" : "REO",
                            "id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa"
                         },
                         "transforms" : []
@@ -529,6 +533,7 @@
                      {
                         "amount" : 0.0125,
                         "material" : {
+                           "country" : "RLA",
                            "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3"
                         },
                         "transforms" : []
@@ -1366,6 +1371,7 @@
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
       "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-changed",

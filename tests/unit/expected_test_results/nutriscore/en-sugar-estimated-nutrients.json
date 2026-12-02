@@ -30,6 +30,7 @@
    "environmental_impact" : {
       "ecobalyse_input" : {
          "assumptions" : [
+            "unknown-manufacturing-country",
             "ambient-storage"
          ],
          "distribution" : "ambient",
@@ -161,6 +162,7 @@
       "en:nutriscore-2021-better-than-2023",
       "en:nutriscore-2021-d-2023-e",
       "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-not-called",

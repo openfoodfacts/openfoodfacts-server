@@ -230,11 +230,6 @@ HTML
 	# Call the Ecobalyse API each time a product is updated or reprocessed (if ECOBALYSE_API_TOKEN is also set).
 	# Otherwise we only prepare the request payload, and the API is called only by update_all_products.pl --compute-ecobalyse
 	ecobalyse_call_api_on_product_update => $ENV{ECOBALYSE_CALL_API_ON_PRODUCT_UPDATE} // 0,
-	# Send to Ecobalyse the countries where the product was made (assembly and transformations)
-	# and where its ingredients come from, from declared data (packager codes, manufacturing places,
-	# "made in" labels, origins of ingredients). Without countries, Ecobalyse uses default distances
-	# for an unknown origin. Off until Ecobalyse agrees that declared data can be used.
-	ecobalyse_send_countries => $ENV{ECOBALYSE_SEND_COUNTRIES} // 0,
 	# Tags rules (rules/food/, lib/ProductOpener/TagsRules.pm), see docs/dev/explain-tags-rules.md
 	# Flavors without this setting do not run tags rules.
 	tags_rules => {

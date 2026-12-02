@@ -110,6 +110,7 @@
    "environmental_impact" : {
       "ecobalyse_input" : {
          "assumptions" : [
+            "unknown-manufacturing-country",
             "ambient-storage"
          ],
          "distribution" : "ambient",
@@ -2179,6 +2180,7 @@
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
       "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-60-and-69",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-not-computed",

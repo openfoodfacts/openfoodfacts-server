@@ -6,7 +6,6 @@ use Test2::V0;
 use JSON;
 
 use ProductOpener::PerlStandards;
-use ProductOpener::Config qw/%options/;
 use ProductOpener::Tags qw/:all/;
 use ProductOpener::EnvironmentalImpact
 	qw/estimate_environmental_impact_service get_ecobalyse_country_code get_ecobalyse_assembly_country/;
@@ -74,13 +73,15 @@ is(
 		{
 			quantity => 1,
 			name => "riz",
-			elements => [{amount => 0.15, material => {id => $rice_id}, transforms => [$cooking_id]}]
+			elements =>
+				[{amount => 0.15, material => {id => $rice_id}, transforms => [{id => $cooking_id, country => "FR"}]}]
 		},
 		# water from the main recipe and from the beans sub-recipe is merged
 		{
 			quantity => 1,
 			name => "eau",
-			elements => [{amount => 0.15, material => {id => $water_id}, transforms => [$cooking_id]}]
+			elements =>
+				[{amount => 0.15, material => {id => $water_id}, transforms => [{id => $cooking_id, country => "FR"}]}]
 		},
 		# red wine is in L in Ecobalyse: no transformation (they are in kg)
 		{
@@ -111,15 +112,21 @@ is($data_ref->{distribution}, "29118025-efa0-47bb-94e2-f5ccba31a903", "dry produ
 is($data_ref->{consumptions}, [], "no consumption");
 ok(!$data_ref->{transportOptions}{cooling}, "no cooled transport");
 
-is($product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
-	undef, "no assumption when the storage conditions are known");
+is(
+	$product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+	["unknown-manufacturing-country", "transformations-in-france"],
+	"no storage assumption when the storage conditions are known"
+);
 
 # Unknown storage conditions: we assume ambient storage, and we record this assumption
 delete $product_ref->{storage_conditions};
 estimate_environmental_impact_service($product_ref, {}, []);
 is($product_ref->{environmental_impact}{ecobalyse_input}{distribution}, "ambient", "ambient storage by default");
-is($product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
-	["ambient-storage"], "assumption recorded for the ambient storage");
+is(
+	$product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+	["unknown-manufacturing-country", "transformations-in-france", "ambient-storage"],
+	"assumption recorded for the ambient storage"
+);
 ok((grep {$_ eq "en:ecobalyse-assumption-ambient-storage"} @{$product_ref->{misc_tags}}),
 	"misc tag for the ambient storage assumption");
 $product_ref->{storage_conditions} = "en:ambient";
@@ -237,81 +244,59 @@ my $countries_product_ref = {
 	],
 };
 
-# Countries are not sent by default
-{
-	local $options{ecobalyse_send_countries} = 0;
-	estimate_environmental_impact_service($countries_product_ref, {}, []);
-	$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
-	$input_ref = $countries_product_ref->{environmental_impact}{ecobalyse_input};
-	ok(!exists $data_ref->{assembly}, "option off: no assembly country");
-	is(
-		[map {$_->{elements}[0]} @{$data_ref->{components}}],
-		[
-			{amount => 0.06, material => {id => $rice_id}, transforms => [$cooking_id]},
-			{amount => 0.04, material => {id => $water_id}, transforms => [$cooking_id]},
-		],
-		"option off: no material and transform countries"
-	);
-	ok(!exists $input_ref->{assembly_country}, "option off: no assembly country in the input");
-	ok(!exists $input_ref->{assumptions}, "option off: no assumption");
-}
+estimate_environmental_impact_service($countries_product_ref, {}, []);
+$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
+$input_ref = $countries_product_ref->{environmental_impact}{ecobalyse_input};
+is($data_ref->{assembly}, {country => "FR"}, "assembly country");
+ok(!exists $input_ref->{assumptions}, "no assumption when the assembly country is known");
+is(
+	[map {$_->{elements}[0]} @{$data_ref->{components}}],
+	[
+		{
+			amount => 0.06,
+			material => {id => $rice_id, country => "IT"},
+			transforms => [{id => $cooking_id, country => "FR"}]
+		},
+		{amount => 0.04, material => {id => $water_id}, transforms => [{id => $cooking_id, country => "FR"}]},
+	],
+	"material country from the ingredient origin, transform in the assembly country"
+);
+is(
+	$input_ref->{assembly_country},
+	{ecobalyse_country => "FR", countries => ["en:france"], source => "emb_codes"},
+	"assembly country in the input"
+);
+is($input_ref->{ingredients}[0]{origin_country}, "IT", "origin country in the input");
+is($input_ref->{transformations}[0]{country}, "FR", "transformation country in the input");
 
-{
-	local $options{ecobalyse_send_countries} = 1;
-	estimate_environmental_impact_service($countries_product_ref, {}, []);
-	$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
-	$input_ref = $countries_product_ref->{environmental_impact}{ecobalyse_input};
-	is($data_ref->{assembly}, {country => "FR"}, "option on: assembly country");
-	ok(!exists $input_ref->{assumptions}, "option on: no assumption when the assembly country is known");
-	is(
-		[map {$_->{elements}[0]} @{$data_ref->{components}}],
-		[
-			{
-				amount => 0.06,
-				material => {id => $rice_id, country => "IT"},
-				transforms => [{id => $cooking_id, country => "FR"}]
-			},
-			{amount => 0.04, material => {id => $water_id}, transforms => [{id => $cooking_id, country => "FR"}]},
-		],
-		"option on: material country from the ingredient origin, transform in the assembly country"
-	);
-	is(
-		$input_ref->{assembly_country},
-		{ecobalyse_country => "FR", countries => ["en:france"], source => "emb_codes"},
-		"option on: assembly country in the input"
-	);
-	is($input_ref->{ingredients}[0]{origin_country}, "IT", "option on: origin country in the input");
-	is($input_ref->{transformations}[0]{country}, "FR", "option on: transformation country in the input");
+# Made in Italy: transformations are in the assembly country
+delete $countries_product_ref->{emb_codes_tags};
+$countries_product_ref->{labels_tags} = ["en:made-in-italy"];
+estimate_environmental_impact_service($countries_product_ref, {}, []);
+$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
+is($data_ref->{assembly}, {country => "IT"}, "assembly country from the label");
+is(
+	$data_ref->{components}[0]{elements}[0]{transforms},
+	[{id => $cooking_id, country => "IT"}],
+	"transform in the assembly country"
+);
 
-	# Made in Italy: transformations are in the assembly country
-	delete $countries_product_ref->{emb_codes_tags};
-	$countries_product_ref->{labels_tags} = ["en:made-in-italy"];
-	estimate_environmental_impact_service($countries_product_ref, {}, []);
-	$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
-	is($data_ref->{assembly}, {country => "IT"}, "option on: assembly country from the label");
-	is(
-		$data_ref->{components}[0]{elements}[0]{transforms},
-		[{id => $cooking_id, country => "IT"}],
-		"option on: transform in the assembly country"
-	);
-
-	# Unknown assembly country: no assembly country, transformations in France
-	delete $countries_product_ref->{labels_tags};
-	estimate_environmental_impact_service($countries_product_ref, {}, []);
-	$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
-	ok(!exists $data_ref->{assembly}, "option on: unknown assembly country");
-	is(
-		$data_ref->{components}[0]{elements}[0]{transforms},
-		[{id => $cooking_id, country => "FR"}],
-		"option on: transform in France by default"
-	);
-	is(
-		$countries_product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
-		["unknown-manufacturing-country", "transformations-in-france"],
-		"option on: assumptions recorded for the unknown manufacturing country and the transform in France"
-	);
-	ok((grep {$_ eq "en:ecobalyse-assumption-transformations-in-france"} @{$countries_product_ref->{misc_tags}}),
-		"option on: misc tag for the assumption");
-}
+# Unknown assembly country: no assembly country, transformations in France
+delete $countries_product_ref->{labels_tags};
+estimate_environmental_impact_service($countries_product_ref, {}, []);
+$data_ref = $countries_product_ref->{environmental_impact}{ecobalyse_request}{data};
+ok(!exists $data_ref->{assembly}, "unknown assembly country");
+is(
+	$data_ref->{components}[0]{elements}[0]{transforms},
+	[{id => $cooking_id, country => "FR"}],
+	"transform in France by default"
+);
+is(
+	$countries_product_ref->{environmental_impact}{ecobalyse_input}{assumptions},
+	["unknown-manufacturing-country", "transformations-in-france"],
+	"assumptions recorded for the unknown manufacturing country and the transform in France"
+);
+ok((grep {$_ eq "en:ecobalyse-assumption-transformations-in-france"} @{$countries_product_ref->{misc_tags}}),
+	"misc tag for the assumption");
 
 done_testing();
