@@ -2196,6 +2196,30 @@ puffed orange and caramelized unknown_fruit4.",
 			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
 		}
 	],
+	[
+		'cs-fat-and-oil-lists',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+		}
+	],
+	[
+		'lt-fat-and-oil-lists',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (saulėgrąžų, kukurūzų), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
+		}
+	],
+	[
+		'lv-fat-and-oil-lists',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
