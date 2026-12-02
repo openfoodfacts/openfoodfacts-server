@@ -523,6 +523,14 @@ my @tests = (
 		}
 	],
 	[
+		'bg-may-contain-may-have-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да има следи от фъстъци."
+		}
+	],
+	[
 		'bg-traces-allergen-forms',
 		{
 			lc => "bg",
