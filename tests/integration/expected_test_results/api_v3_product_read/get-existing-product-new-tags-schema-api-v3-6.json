@@ -160,6 +160,13 @@
       "entry_dates_tags" : "--ignore--",
       "environmental_impact" : {
          "ecobalyse_input" : {
+            "assembly_country" : {
+               "countries" : [
+                  "en:france"
+               ],
+               "ecobalyse_country" : "FR",
+               "source" : "emb_codes"
+            },
             "assumptions" : [
                "ambient-storage"
             ],
@@ -200,6 +207,9 @@
          },
          "ecobalyse_request" : {
             "data" : {
+               "assembly" : {
+                  "country" : "FR"
+               },
                "components" : [
                   {
                      "elements" : [
