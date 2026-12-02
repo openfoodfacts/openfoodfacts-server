@@ -9,7 +9,6 @@
 # from the FoodEx2 MTX catalogue 17.0 (2026-01-30) © EFSA, reused under CC BY 4.0: https://zenodo.org/records/18429596
 # foodex2_common_names are separated by "; ", foodex2_implicit_facets use the FoodEx2 code format (facet group.term code, separated by $).
 # Scope notes are shortened: the sentences about sampling and reporting (part consumed / analysed, facets to report) are removed.
-# FoodEx2 infusion terms (tea and herbal teas as drunk) are on the dry categories (as sold in stores), see the comments next to their foodex2_code.
 
 # please keep an extra line between synonyms
 # also: don't add synonyms if they are already the name of an individual category, in that case add the synonym to the category
@@ -10025,7 +10024,6 @@ agribalyse_proxy_food_code:en: 18020
 agribalyse_proxy_food_name:en: Tea, brewed, without sugar
 # 2026/01/22: (Stéphane) we had an old comment "should not be in pnns_group_2:en:Teas and herbal teas and coffees", and only the "herbal tea beverages" were under it, but it would make sense to have them here.
 food_groups:en: en:teas-and-herbal-teas-and-coffees
-# FoodEx2 A03LG (Herbal and other non-tea infusions) also maps to this category: the infusion (as drunk) is sold as these dry products
 foodex2_code:en: A03JA
 foodex2_extended_name:en: Herbal infusion materials (generic)
 foodex2_implicit_facets:en: F33.A0C1Q
@@ -10144,33 +10142,23 @@ lt: Ramunėlės
 nl: Kamille
 pl: Rumianek
 sv: Kamomillteer, Kamomill
-# FoodEx2 A03LH (Camomile infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03JC
 foodex2_code:en: A03JC
+foodex2_common_names:en: German Camomile; Scented Camomile; Scented mayweed; Camomile, Roman or Noble
 foodex2_extended_name:en: Chamomile
+foodex2_implicit_facets:en: F27.A03JC$F33.A0C1Q
 foodex2_old_code:en: A.01.000407
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the species Matricaria recutitaL. or Matricaria chamomilla recutita or Chamomilla recutita (L.) Rauschert or Chamaemelum nobile (L.) All. or Anthemis nobilis L., commonly known as German Camomile or Scented Camomile or Scented mayweed or Roman or Noble camomile or Chamomile.
 wikidata:en: Q19704254
 
 < en: Herbal teas from leaves
 en: Peppermint herbal teas, Peppermint teas, Peppermint infusions
 de: Pfefferminztees, Pfefferminztee
 fr: Infusions de menthe poivrée, Tisanes à la menthe poivrée
-# FoodEx2 infusion term (as drunk): the infusion is sold as this dry herbal tea, which has no FoodEx2 term of its own
-foodex2_code:en: A16GQ
-foodex2_extended_name:en: Peppermint infusion
-foodex2_implicit_facets:en: F04.A00YB$F04.A03DK$F28.A07MK$F33.A0C1Q
-foodex2_old_code:en: A.01.001519
-foodex2_scope_note:en: The group includes any type of Peppermint infusion.
 
 < en: Herbal teas
 en: Fennel herbal teas, Fennel teas, Fennel infusions
 de: Fencheltees, Fencheltee
 fr: Infusions de fenouil, Tisanes au fenouil
-# FoodEx2 infusion term (as drunk): the infusion is sold as this dry herbal tea, which has no FoodEx2 term of its own
-foodex2_code:en: A16GR
-foodex2_extended_name:en: Fennel infusion
-foodex2_implicit_facets:en: F04.A018G$F04.A03DK$F28.A07MK$F33.A0C1Q
-foodex2_old_code:en: A.01.001519
-foodex2_scope_note:en: The group includes any type of Fennel infusion.
 
 < en: Camomile teas
 < en: Herbal teas in tea bags
@@ -10400,12 +10388,6 @@ pl: Herbatki owocowe
 ro: Ceaiuri de fructe, Ceai de fructe
 sv: Fruktteer
 zh: 水果茶
-# FoodEx2 infusion term (as drunk): the infusion is sold as this dry herbal tea, which has no FoodEx2 term of its own
-foodex2_code:en: A03LK
-foodex2_extended_name:en: Fruit infusion
-foodex2_implicit_facets:en: F04.A04RK$F04.A03DK$F28.A07MK$F33.A0C1Q
-foodex2_old_code:en: A.01.001518
-foodex2_scope_note:en: The group includes any type of Fruit infusion.
 wikidata:en: Q744457
 
 < en: Fruit teas
@@ -10591,10 +10573,12 @@ la: Tilia
 lt: Liepų arbata, Liepa, Liepų
 nl: Linde
 pl: Lipa
-# FoodEx2 A03LP (Lime blossoms infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03JH
 foodex2_code:en: A03JH
+foodex2_common_names:en: Linden infusion flowers; Small leaved lime
 foodex2_extended_name:en: Lime infusion flowers
+foodex2_implicit_facets:en: F01.A065Q$F27.A03JH$F33.A0C1Q
 foodex2_old_code:en: A.01.000412
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the genus Tilia L. spp., commonly known as Linden infusion flowers or Small leaved lime or Lime infusion flowers.
 wikidata:en: Q127849
 
 < en: Limeflower tea
@@ -10762,10 +10746,12 @@ ja: ルイボス
 la: Aspalathus linearis
 nl: Rooibos
 pl: Rooibos, Czerwonokrzew
-# FoodEx2 A03LT (Rooibos infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03JP
 foodex2_code:en: A03JP
+foodex2_common_names:en: Red bush tea; bush tea; South African red tea; red tea
 foodex2_extended_name:en: Rooibos
+foodex2_implicit_facets:en: F01.A066C$F27.A03JP$F33.A0C1Q
 foodex2_old_code:en: A.01.000414
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aspalathus linearis (Burm. f.) R. Dahlgren, commonly known as Red bush tea or bush tea or South African red tea or red tea or Rooibos.
 wikidata:en: Q272181
 
 < en: Herbal teas from leaves
@@ -10773,10 +10759,11 @@ en: Lemon verbena teas, Lemon verbena infusions
 de: Zitronenverbenentees, Zitronenverbene-Tee
 es: Infusiones de hierba luisa
 fr: Infusions de verveine citronnelle, Infusions de verveine odorante
-# FoodEx2 A03LS (Lemon verbena infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03JN
 foodex2_code:en: A03JN
 foodex2_extended_name:en: Lemon verbena infusion leaves
+foodex2_implicit_facets:en: F01.A066B$F27.A03JN$F33.A0C1Q
 foodex2_old_code:en: A.01.000404
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aloysia citriodora Palau, Lippia triphylla (L'Hér.) Kuntze or Lippia citriodora (Lam.) Kunth. L., commonly known as Lemon verbena infusion leaves.
 
 # mixes based on rooibos
 < en: Rooibos
@@ -10979,7 +10966,6 @@ ru: Чай чёрный, Чёрный чай, Чай черный, Черный 
 sv: svarta teer, svart te
 tr: Siyah çay
 zh: 黑茶
-# FoodEx2 A03LC (Fermented tea infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03HR
 foodex2_code:en: A03HR
 foodex2_common_names:en: black tea; earl grey; orange pekoe; breakfast tea
 foodex2_extended_name:en: Tea leaves and stalks, fermented
@@ -11061,10 +11047,12 @@ pl: Herbaty bezkofeinowe
 pt: Chás descafeinados
 ru: Безкофеиновые чаи
 zh: 无咖啡因茶
-# FoodEx2 A03LE (Tea, decaffeinated, infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03HV
 foodex2_code:en: A03HV
+foodex2_common_names:en: Tea leaves and stalks caffeine-free
 foodex2_extended_name:en: Tea leaves and stalks decaffeinated
+foodex2_implicit_facets:en: F10.A0CQH$F27.A16GV$F28.A07MN$F28.A0CQZ$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000406
+foodex2_scope_note:en: The group includes any type of tea leaves and stalks decaffeinated (caffeine-free).
 
 < en: Fermented drinks
 < en: Teas
@@ -11093,7 +11081,6 @@ lt: Aromatizuotos arbatos
 nl: Gearomatiseerde theeën, Gearomatiseerde thee
 pl: Herbaty aromatyzowane
 pt: Chás com sabor
-# FoodEx2 A03LF (Tea infusion with added flavouring ingredients) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03HS
 foodex2_code:en: A03HS
 foodex2_extended_name:en: Tea leaves and stalks with fruit and flavours
 foodex2_implicit_facets:en: F27.A16GV$F28.A0CQZ$F28.A07KG$F33.A0C1Q
@@ -11403,10 +11390,12 @@ en: Green or white teas, Non-fermented teas
 de: Grüne oder weiße Tees
 fr: Thés verts ou blancs
 it: Tè verdi o bianchi
-# FoodEx2 A03LD (Non-fermented tea, infusion) also maps to this category: the infusion (as drunk) is sold as this dry product, its FoodEx2 implicit ingredient is F04.A03HT
 foodex2_code:en: A03HT
+foodex2_common_names:en: Green tea; White tea
 foodex2_extended_name:en: Non-fermented tea leaves (green or white tea)
+foodex2_implicit_facets:en: F27.A16GV$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000405
+foodex2_scope_note:en: The group includes unfermented dry leaves from the plant classified under the species Camellia sinensis (L.) O. Kuntze L. or Thea sinensis L.
 
 < en: White teas
 en: Baihao Yinzhen teas, Baihao Yinzhen, Bai Hao Yinzhen teas, Bai Hao Yinzhen, White Hair Silver Needle
@@ -14154,7 +14143,11 @@ fr: Tisanes infusées, Boissons à la tisane
 hr: Napitci od biljnih čajeva
 nl: Fusion dranken, Dranken met kruidenthee-extract, Dranken met kruidenthee-extracten
 food_groups:en: en:teas-and-herbal-teas-and-coffees
-# FoodEx2 A03LG (Herbal and other non-tea infusions) is on the dry category Herbal teas: the infusion is sold dry
+foodex2_code:en: A03LG
+foodex2_extended_name:en: Herbal and other non-tea infusions
+foodex2_implicit_facets:en: F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Herbal and other non-tea infusions.
 pnns_group_2:en: Teas and herbal teas and coffees
 
 < en: Herbal tea beverages
@@ -14162,14 +14155,22 @@ en: Brewed peppermint teas
 de: Aufgebrühte Pfefferminztees
 fr: Infusions de menthe poivrée préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Peppermint herbal teas.
-# FoodEx2 A16GQ (Peppermint infusion) is on the dry category Peppermint herbal teas: the infusion is sold dry
+foodex2_code:en: A16GQ
+foodex2_extended_name:en: Peppermint infusion
+foodex2_implicit_facets:en: F04.A00YB$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Peppermint infusion.
 
 < en: Herbal tea beverages
 en: Brewed fennel teas
 de: Aufgebrühte Fencheltees
 fr: Infusions de fenouil préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Fennel herbal teas.
-# FoodEx2 A16GR (Fennel infusion) is on the dry category Fennel herbal teas: the infusion is sold dry
+foodex2_code:en: A16GR
+foodex2_extended_name:en: Fennel infusion
+foodex2_implicit_facets:en: F04.A018G$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Fennel infusion.
 
 < en: Herbal tea beverages
 en: Brewed rooibos
@@ -14177,62 +14178,102 @@ de: Aufgebrühter Rooibos
 fr: Infusions de rooibos préparées
 nl: Rooibos dranken
 description:en: Prepared with hot water, as drunk. The dry product is in Rooibos.
-# FoodEx2 A03LT (Rooibos infusion) is on the dry category Rooibos: the infusion is sold dry
+foodex2_code:en: A03LT
+foodex2_extended_name:en: Rooibos infusion
+foodex2_implicit_facets:en: F04.A03JP$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Rooibos infusion.
 
 < en: Herbal tea beverages
 en: Brewed lime blossom teas
 de: Aufgebrühte Lindenblütentees
 fr: Infusions de tilleul préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Limeflower tea.
-# FoodEx2 A03LP (Lime blossoms infusion) is on the dry category Limeflower tea: the infusion is sold dry
+foodex2_code:en: A03LP
+foodex2_extended_name:en: Lime blossoms infusion
+foodex2_implicit_facets:en: F04.A03JH$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Lime blossoms infusion.
 
 < en: Herbal tea beverages
 en: Brewed lemon verbena teas
 de: Aufgebrühte Zitronenverbenentees
 fr: Infusions de verveine citronnelle préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Lemon verbena teas.
-# FoodEx2 A03LS (Lemon verbena infusion) is on the dry category Lemon verbena teas: the infusion is sold dry
+foodex2_code:en: A03LS
+foodex2_extended_name:en: Lemon verbena infusion
+foodex2_implicit_facets:en: F04.A03JN$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Lemon verbena infusion.
 
 < en: Herbal tea beverages
 en: Brewed fruit teas
 de: Aufgebrühte Früchtetees
 fr: Infusions aux fruits préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Fruit teas.
-# FoodEx2 A03LK (Fruit infusion) is on the dry category Fruit teas: the infusion is sold dry
+foodex2_code:en: A03LK
+foodex2_extended_name:en: Fruit infusion
+foodex2_implicit_facets:en: F04.A04RK$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001518
+foodex2_scope_note:en: The group includes any type of Fruit infusion.
 
 < en: Herbal tea beverages
 en: Brewed camomile teas
 de: Aufgebrühte Kamillentees
 fr: Infusions de camomille préparées
 description:en: Prepared with hot water, as drunk. The dry product is in Camomile teas.
-# FoodEx2 A03LH (Camomile infusion) is on the dry category Camomile teas: the infusion is sold dry
+foodex2_code:en: A03LH
+foodex2_common_names:en: Chamomile infusion
+foodex2_extended_name:en: Camomile infusion
+foodex2_implicit_facets:en: F04.A03JC$F04.A03DK$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001519
+foodex2_scope_note:en: The group includes any type of Camomile (Chamomile) infusion.
 
 < en: Tea-based beverages
 en: Brewed flavoured teas, Brewed flavored teas, Flavoured tea infusions
 de: Aufgebrühte aromatisierte Tees
 fr: Thés aromatisés infusés
 description:en: Tea with added flavouring ingredients (e.g. bergamot, spearmint, vanilla) prepared with hot water, as drunk. Dry flavoured teas are in Flavoured teas.
-# FoodEx2 A03LF (Tea infusion with added flavouring ingredients) is on the dry category Flavoured teas: the infusion is sold dry
+foodex2_code:en: A03LF
+foodex2_extended_name:en: Tea infusion with added flavouring ingredients
+foodex2_implicit_facets:en: F04.A03DK$F04.A03HS$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001515
+foodex2_scope_note:en: The group includes any type of Tea infusion with added flavouring ingredients (e.g. bergamot, spearmint, vanilla).
 
 < en: Tea-based beverages
 en: Brewed decaffeinated teas, Decaffeinated tea infusions
 de: Aufgebrühte entkoffeinierte Tees
 fr: Thés décaféinés infusés
-# FoodEx2 A03LE (Tea, decaffeinated, infusion) is on the dry category Decaffeinated teas: the infusion is sold dry
+foodex2_code:en: A03LE
+foodex2_common_names:en: Caffeine-free, tea infusion
+foodex2_extended_name:en: Tea, decaffeinated, infusion
+foodex2_implicit_facets:en: F04.A03DK$F04.A03HV$F10.A0CQH$F28.A07MN$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001515
+foodex2_scope_note:en: The group includes any type of decaffeinated (caffeine-free) tea infusion, i.e. a beverage prepared with hot water and decaffeinated tea leves.
 
 < en: Tea-based beverages
 en: Brewed green or white teas, Green or white tea infusions, Green tea infusions, White tea infusions
 de: Aufgebrühte grüne oder weiße Tees
 fr: Thés verts ou blancs infusés
 description:en: Green or white tea prepared with hot water, as drunk. Dry green and white teas are in Green teas and White teas.
-# FoodEx2 A03LD (Non-fermented tea, infusion) is on the dry category Green or white teas: the infusion is sold dry
+foodex2_code:en: A03LD
+foodex2_common_names:en: Green tea, infusion; White tea, infusion
+foodex2_extended_name:en: Non-fermented tea, infusion
+foodex2_implicit_facets:en: F04.A03DK$F04.A03HT$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001517
+foodex2_scope_note:en: The group includes any type of Non-fermented tea infusion (green and white tea infusions), i.e. a beverage prepared with hot water and non-fermented tea leaves.
 
 < en: Tea-based beverages
 en: Brewed black teas, Black tea infusions
 de: Aufgebrühte Schwarztees
 fr: Thés noirs infusés
 description:en: Black tea prepared with hot water, as drunk. Dry black tea is in Black teas.
-# FoodEx2 A03LC (Fermented tea infusion) is on the dry category Black teas: the infusion is sold dry
+foodex2_code:en: A03LC
+foodex2_common_names:en: Black tea, infusion
+foodex2_extended_name:en: Fermented tea infusion
+foodex2_implicit_facets:en: F04.A03DK$F04.A03HR$F28.A07MK$F33.A0C1Q
+foodex2_old_code:en: A.01.001516
+foodex2_scope_note:en: The group includes any type of Fermented tea infusion (e.g. black tea infusion), i.e. a beverage prepared with hot water and fermented tea leaves.
 
 < en: Herbal tea beverages
 en: Brewed infusions without sugar
