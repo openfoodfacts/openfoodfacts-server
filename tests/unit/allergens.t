@@ -359,6 +359,39 @@ my @tests = (
 			ingredients_text_sr => "šećer, kakao maslac, mleko u prahu. Može da sadrži u tragovima: kikiriki."
 		}
 	],
+	[
+		'sr-moguce-je-prisustvo',
+		{
+			lc => "sr",
+			lang => "sr",
+			ingredients_text_sr => "pšenično brašno, voda, so. Moguće je prisustvo celera, jaja u tragovima."
+		}
+	],
+	[
+		'sr-moguce-je-prisustvo-without-diacritics',
+		{
+			lc => "sr",
+			lang => "sr",
+			ingredients_text_sr => "pšenično brašno, voda, so. Moguce je prisustvo kikirikija i soje u tragovima."
+		}
+	],
+	[
+		'sr-traces-list-with-and',
+		{
+			lc => "sr",
+			lang => "sr",
+			ingredients_text_sr =>
+				"šećer, kakao maslac. Može da sadrži tragove kikirikija, susama i soje. Može sadržati tragove mleka, slačice i lupine."
+		}
+	],
+	[
+		'sr-wheat-without-diacritics',
+		{
+			lc => "sr",
+			lang => "sr",
+			ingredients_text_sr => "_PSENICNO_ brasno, secer, so."
+		}
+	],
 
 	# Latvian traces: first item after "Var saturēt", trailing "daļiņas", "iespējama ... klātbūtne"
 	# the first item right after "klātbūtne:" is not picked up yet

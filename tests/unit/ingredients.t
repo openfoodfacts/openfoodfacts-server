@@ -2166,6 +2166,22 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sr-and-in-lists',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"šećer, emulgatori (sojin lecitin i E476), vitamini (A i D), sredstva za dizanje testa (E503 i E500).",
+		}
+	],
+	[
+		'sr-roman-numeral-and-elided-pairs',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"meso I kategorije, svinjsko meso I kategorije, pileće meso prve kategorije, pšenične i ovsene pahuljice.",
+		}
+	],
+	[
 		'sk-oils-fats-and-traces',
 		{
 			lc => "sk",
