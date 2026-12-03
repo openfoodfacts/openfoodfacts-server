@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.129.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.129.0...v2.129.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ingredients:** Czech "may contain" allergens no longer recorded as contained ([#15692](https://github.com/openfoodfacts/openfoodfacts-server/issues/15692)) ([2a13a03](https://github.com/openfoodfacts/openfoodfacts-server/commit/2a13a03f88f668d6c64ffce881fa5400f6418c14))
+* **ingredients:** Serbian "may contain" phrase, "and" word and gluten form ([#15691](https://github.com/openfoodfacts/openfoodfacts-server/issues/15691)) ([1ec480c](https://github.com/openfoodfacts/openfoodfacts-server/commit/1ec480c6091c4a435efd385eefaa9e22772bdf1e))
+* **ingredients:** Slovenian oil and fat lists split, with plural and dual names ([#15645](https://github.com/openfoodfacts/openfoodfacts-server/issues/15645)) ([a8a1b0a](https://github.com/openfoodfacts/openfoodfacts-server/commit/a8a1b0a71620ee4fd9d31bbf11c57c80f4d788d7))
+
+
+### Taxonomy
+
+* **brands:** 24 retailer names used as brands ([#15708](https://github.com/openfoodfacts/openfoodfacts-server/issues/15708)) ([18356d8](https://github.com/openfoodfacts/openfoodfacts-server/commit/18356d8866405d1b61f90efb6a99cbf7e7318aef))
+* Polenta dishes ([#15726](https://github.com/openfoodfacts/openfoodfacts-server/issues/15726)) ([f082b9b](https://github.com/openfoodfacts/openfoodfacts-server/commit/f082b9be457cd8cc32a10277c4198795b9f5346c))
+
+
+### Technical
+
+* **api:** document lc parameter and section_title for external sources ([#15647](https://github.com/openfoodfacts/openfoodfacts-server/issues/15647)) ([0128800](https://github.com/openfoodfacts/openfoodfacts-server/commit/01288002a158712070c2f030848ace3d50a3954a))
+
 ## [2.129.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.128.0...v2.129.0) (2026-12-02)
 
 
