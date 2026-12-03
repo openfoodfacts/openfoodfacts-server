@@ -5930,7 +5930,8 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 	if (   ($ingredients_lc eq "en")
 		or ($ingredients_lc eq "hr")
 		or ($ingredients_lc eq "lt")
-		or ($ingredients_lc eq "lv"))
+		or ($ingredients_lc eq "lv")
+		or ($ingredients_lc eq "sl"))
 	{
 		# start by "with" (example: "mlijeko (s 1.0% mliječne masti)"), in which case it $b should be added after $a
 		# start by "with etc." should be added at the end of the previous ingredient
@@ -5968,7 +5969,6 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 		or ($ingredients_lc eq "pl")
 		or ($ingredients_lc eq "rs")
 		or ($ingredients_lc eq "sk")
-		or ($ingredients_lc eq "sl")
 		or ($ingredients_lc eq "sv"))
 	{
 		$a_of_b = $a . " " . $b;
@@ -7482,6 +7482,10 @@ to the specified types in ingredients_categories_and_types.
 
 =cut
 
+# plant names in Slovenian oil and fat lists, shared by the oils and fats entries
+my @sl_oil_and_fat_plants
+	= ("kokosov oreh", "oljna ogrščica", "oljna palma", "palma", "palmina koščica", "palmine koščice", "sončnica",);
+
 my %ingredients_categories_and_types = (
 
 	en => [
@@ -7925,16 +7929,32 @@ my %ingredients_categories_and_types = (
 	],
 
 	sl => [
-		# oils
+		# oils: neuter adjectives (palmovo olje)
 		{
-			categories => ['rastlinska maščoba', 'rastlinska olja'],
-			types => ["palmina", "repična", "repično", "sončnično",],
-			alternate_names => ["<type>", "<type> olje"],
+			categories => [
+				'rastlinska olja',
+				'rastlinski olji',
+				'rastlinsko olje',
+				'rastlinska olja in maščobe',
+				'rastlinske maščobe in olja',
+			],
+			types => [
+				@sl_oil_and_fat_plants, "kokosovo", "koruzno", "laneno",
+				"palmino", "palmovo", "repično", "sojino",
+				"sončnično",
+			],
+			alternate_names => ["<type> olje"],
+		},
+		# fats: feminine adjectives (palmova maščoba)
+		{
+			categories => ['rastlinska maščoba', 'rastlinska mast', 'rastlinske maščobe', 'rastlinski maščobi',],
+			types => [@sl_oil_and_fat_plants, "karitejeva", "kokosova", "palmina", "palmova", "repična", "sojina",],
+			alternate_names => ["<type> maščoba"],
 		},
 		# starch
 		{
 			categories => ['škrob'],
-			types => ["koruza", "kukuruzni", "pšenica", "pšenični",],
+			types => ["koruzni", "pšenični",],
 		},
 	],
 
@@ -8101,6 +8121,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "lv")
 				or ($ingredients_lc eq "ru")
 				or ($ingredients_lc eq "sk")
+				or ($ingredients_lc eq "sl")
 				or ($ingredients_lc eq "sv")
 				or ($ingredients_lc eq "pl"))
 			{

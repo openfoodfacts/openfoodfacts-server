@@ -2055,6 +2055,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sl-oils-fats-and-starch',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"Ovsena moka 29%, rastlinska maščoba (palmina, repična), rastlinska olja (repično, sončnično), rastlinske maščobe (palma, shea), rastlinske maščobe (palmova, repična), rastlinski maščobi (kokosova, palmova), rastlinsko olje (palmino, sončnica), rastlinske maščobe (palmine koščice, oljna palma, oljna ogrščica), rastlinska olja in maščobe (palmovo, sojino, laneno), škrob (koruzni, pšenični), olje palminih koščic, maščoba palminih koščic, sol.",
+		}
+	],
+	[
 		'hr-frequent-unknown-ingredients',
 		{
 			lc => "hr",
