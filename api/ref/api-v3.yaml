@@ -713,6 +713,8 @@ paths:
         `https://provider.example.com/off/v1/knowledge-panel/$code?lang=$lc&country=$cc`
 
         The frontend percent-encodes the variable values when substituting them into the URL.
+      parameters:
+        - $ref: "./parameters/lc.yaml#/components/parameters/Lc"
       responses:
         "200":
           description: OK
