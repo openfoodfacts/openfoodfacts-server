@@ -69,6 +69,7 @@ BEGIN {
 		%per
 		$one_hundred_grams_or_ml
 		%of_finished_product
+		%non_ingredient_statements
 
 		%prepared_with
 		%min_regexp
@@ -194,7 +195,7 @@ $symbols_regexp = join('|', @symbols);
 	sk => "výrobok môže obsahovat|môže obsahovať stopy|môže obsahovať",
 	sl => "lahko vsebuje sledi|lahko vsebuje sledove",
 	sr =>
-		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|može da sadrži|može sadržati|može sadržavati",
+		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|moguće je prisustvo|moguce je prisustvo|može da sadrži|može sadržati|može sadržavati",
 	sv =>
 		"denna produkt kan innet?h[åa]lla sp[åa]r av|kan innehålla små mängder|kan innehålla spår av|innehåller spår av|kan innehålla spår|kan innehålla",
 );
@@ -212,6 +213,7 @@ $symbols_regexp = join('|', @symbols);
 	hr => "sadrže",
 	it => "contengono",
 	lt => "yra",
+	nb => "inneholder",
 	nl => "bevat",
 	pl => "zawiera|zawierają",
 	ro => "con[țţt]ine|con[țţt]in",
@@ -455,6 +457,7 @@ $symbols_regexp = join('|', @symbols);
 	sk => " a ",
 	sl => " in ",
 	sq => " dhe ",
+	sr => " i ",
 	sv => " och ",
 	tl => " at ",
 	tr => " ve ",
@@ -539,6 +542,15 @@ $one_hundred_grams_or_ml = '100\s*(?:g|gr|ml)';
 	sv => " sylt",
 );
 
+# Statements on the label that are not ingredients, removed from the ingredients list
+# e.g. "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
+# groups need to be non-capturing: prefixed with (?:
+
+%non_ingredient_statements
+	= (ru =>
+		'содерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения',
+	);
+
 =head1 FUNCTIONS
 
 =head2 init_percent_or_quantity_regexps($ingredients_lc) - initialize regular expressions needed for ingredients parsing
@@ -567,7 +579,7 @@ including localized strings like "minimum"
 	de => "min|min\.|mind\.|mindestens",
 	es => "min|min\.|mín|mín\.|mínimo|minimo|minimum",
 	fr => "min|min\.|mini|minimum",
-	hr => "min|min\.|mini|minimum",
+	hr => "min|min\.|mini|minimum|najmanje",
 	hu => "min|min\.|minimum|legalább",
 	it => "min|min\.|minimo|minima",
 	nb => "min\.|minimum",
@@ -589,7 +601,7 @@ including localized strings like "minimum"
 	de => "max|max\.|maximal|höchstens",
 	es => "max|max\.|máximo",
 	fr => "max|max\.|maxi|maximum",
-	hr => "max|max\.|maxi|maximum",
+	hr => "max|max\.|maxi|maximum|maksimum|najviše",
 	hu => "max|max\.|maximum|legfeljebb",
 	it => "max|max\.|massimo|massima",
 	nb => "maks\.|maksimum",

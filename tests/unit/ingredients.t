@@ -2102,6 +2102,22 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'nb-frequent-unknown-ingredients',
+		{
+			lc => "nb",
+			ingredients_text =>
+				"natriumcitrat, natriumklorid, meierismør, naturlig vaniljearoma, eplejuicekonsentrat, fullkornsspeltflak, kokosflak, hvetemaltmel, maltet hvetemel, sideflesk av svin, hvitvinseddik, gulrøtter, semolina durumhvetemel, semolina durumhvete, fjørfeekstrakt, vårløk, åkerbønner, sitrusfiber, soppekstrakt, kardemomme, melkeprotein, hvitløkspulver, naturlige aromaer, fettredusert kakao, vaniljearoma, pekannøtter, maltodextrin, melis, sakkarose, nellik, risstivelse, glykosesirup, invertsukkersirup, sirup av invertsukker, invertsirup, soyabønner, muskat, muskatnøtt, rosiner, helmelkspulver, sheaolje, valnøtter, valnøtt, tomatkonsentrat, tomatpasta, dextrose, laktase, appelsinjuice fra konsentrat, havrekli, sammalt rug, smøraroma, sitronsaft, mango, soyaprotein, gressløk, tørket løk, extra virgin olivenolje, ekstra jomfru olivenolje, soyalecithin, drue, fersken, sitronjuice fra konsentrat, naturlig appelsinaroma, konsentrert tomatpuré, knuste tomater, konsentrert smør, smørolje, svinelever, makrellfilet, rømme, kyllingfilet, kikerter, tørrgjær, mangopuré, alkohol, svisker, svinefett, grønn paprika, potetflak, dadler, sammalt rugmel, fullkornsmel av rug, smaksstoffer, havreflak, kullsyret vann, grønn pepper, salt tilsatt jod, svineprotein, chilli, eggepulver, heleggpulver, røkt paprika, konsentrert sitronjuice, sitronkonsentrat, destillert eddik, svart gulrot, byggflak, guava, havrefiber, hyllebærkonsentrat, hvetemalt, pinjekjerner, siktet rugmel, edamer, kokosnøttolje, agurker, maiskjerner, glukosefruktosesirup, naturlig sitronaroma, grønn chili, tørket hvitløk, hvitløkspuré, laurbærblad, spriteddik, palmekjernefett, kefirkultur, fullkornshvete, kyllingskinn, myseprodukt, maisgryn, bambusfiber, hydrolysert soyaprotein, galanga, rips, kyllingaroma, makadamianøtter, hyllebærjuice, kostfiber, agavesirup, erteprotein, svor, xylanase, glykose, gul løk, sulfitter, linser, tørket glukosesirup, epler, appelsinskall, hvitløksekstrakt, glukuronolakton, ferskenjuice, fullkornsmel av hvete, natriumdifosfat, dinatriumdifosfat, trikalsiumfosfat, glyserol, pektin, gummi arabicum, akasiegummi, arabisk gummi, lecitin, lecithin, antocyaner, cellulosegummi, steviolglykosid, tokoferolrik ekstrakt, natriumfosfater, gellan-gummi, gellangummi, melkesyreestere av mono- og diglyserider av fettsyrer, ammoniumklorid, polydekstrose, kaliumjodat, guargummi, vinsyre, kalsiumfosfater, kalsiumfosfat, dikaliumfosfat, beta-apokarotenal, natriumdiacetat, mononatriumglutamat, kaliumfosfater, natriumpropionat, ammoniumkarbonater, kaliumkarbonater, sorbitolsirup, natriumbicarbonat, natriumsakkarin, aspartame, acesulfame-k, amylase, invertase, briljantblå fcf, natriumbensoat, nisin, curcumin, metylcellulose, inositol, cyanokobalamin, salterstatter (E508). Kan inneholde spor av melk, pekannøtter, pekannøtt, pistasjnøtter, makadamianøtter, macadamianøtter, pistasjenøtter, peanøttolje, skalldyr, krepsdyr, bløtdyr, lupin, sulfitter, sulfitt.",
+		}
+	],
+	[
+		'ru-sugar-statement',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог (молоко нормализованное, закваска), масло сливочное, сыр, сливки, сметана, сахар. Содержат сахара природного (естественного) происхождения.",
+		}
+	],
+	[
 		'sv-recognise-origin-odlat-i',
 		{
 			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
@@ -2150,6 +2166,22 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sr-and-in-lists',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"šećer, emulgatori (sojin lecitin i E476), vitamini (A i D), sredstva za dizanje testa (E503 i E500).",
+		}
+	],
+	[
+		'sr-roman-numeral-and-elided-pairs',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"meso I kategorije, svinjsko meso I kategorije, pileće meso prve kategorije, pšenične i ovsene pahuljice.",
+		}
+	],
+	[
 		'sk-oils-fats-and-traces',
 		{
 			lc => "sk",
@@ -2163,6 +2195,45 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "sk",
 			ingredients_text =>
 				"izoglukózový sirup, červená paprika, pšeničná bielkovina, ražná múka, tekvicové semená, jahodové pyré, lesné jahody, glukózo-fruktózový sirup, sójové lecitíny, lieskovooriešková pasta, vanilkový extrakt, sója, dymová aróma, kukuričná krupica, maslový tuk, mikrobiálne syridlo, citrusová vláknina, jedlá morská soľ, sušená sladká srvátka, čili, extra panenský olivový olej, ryžový škrob, invertný cukrový sirup, sirup z invertného cukru, lieskovce, cibuľový prášok, kokos, celozrnné ovsené vločky, odtučnená sójová múka, muškátový orech, červená repa, rastlinný olej slnečnicový, zmes korenín, hrachová vláknina, kokosový krém, mlieko sušené odtučnené, sušené mlieko odtučnené, paradajkový koncentrát, kukurica, jablká, sušený glukózový sirup, koncentrát citrónovej šťavy, pohánková múka, alkohol, koreninové extrakty, kakaový prášok so zníženým obsahom tuku, koncentrát spiruliny, kvasnice, odtučnené mlieko, rímska rasca, kakaová pasta, melasa z trstinového cukru, paradajková šťava, celozrnná jačmenná múka, celozrnná ražná múka, extrakt z jačmenného sladu, kardamóm, sirup z karamelizovaného cukru, koncentrát z čiernej mrkvy, citrónová šťava, karamelizovaný cukor, hrachový bielkovinový izolát, pšeničný bulgur, prírodný paprikový extrakt, hroznový cukor, čierna ríbezľa, ibištek, palmojadrový olej, palmojadrový tuk, kukuričný olej, ľanový olej, sójový olej, tokoferolový extrakt, pektíny, invertáza, octany sodné, sorbitoly, fosforečnany sodné, askorbylpalmitát. Môže obsahovať mlieko, orechov, škrupinové plody, lieskové orechy, sezam, semená sezamu, pšenicu, obilniny obsahujúce glutén, lepku.",
+		}
+	],
+	[
+		'hr-frequent-unknown-ingredients-round-2',
+		{
+			lc => "hr",
+			ingredients_text =>
+				"bha, kalijevi tartrati, magnezijeve soli masnih kiselina, visoko fruktozni sirup, integralne ječmene pahuljice, vino marsala, brašno pšeničnog slada, integralno pirovo brašno, ljuti feferon, teksturirane bjelančevine graška, integralne pšenične pahuljice, jalapeño papričice, mliječne kulture, bobice bazge.",
+		}
+	],
+	[
+		'hr-yeast-extract',
+		{
+			lc => "hr",
+			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
+		}
+	],
+	[
+		'cs-fat-and-oil-lists',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+		}
+	],
+	[
+		'lt-fat-and-oil-lists',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (saulėgrąžų, kukurūzų), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
+		}
+	],
+	[
+		'lv-fat-and-oil-lists',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
 		}
 	],
 );
