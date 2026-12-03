@@ -799,6 +799,170 @@ sub add_specific_ingredients_from_labels ($product_ref) {
 	return;
 }
 
+=head2 get_per_100g_prepared_with_regexp ( $ingredients_lc )
+
+Return a regular expression to match phrases that give the quantity of ingredients used
+to make 100 g of the finished product.
+
+e.g. "100 g de rosette sont élaborés à partir de 135 g de viande de porc",
+"100 g Salami werden aus 108 g Schweinefleisch und 20 g Rindfleisch hergestellt"
+
+The regexp has 2 capturing groups: the separator before the phrase, and the list of quantities and ingredients
+("108 g Schweinefleisch und 20 g Rindfleisch"), to be split with get_ingredients_and_quantities_from_list().
+
+Return undef if we do not have a "prepared with" string or a quantity regexp for the language.
+
+=cut
+
+sub get_per_100g_prepared_with_regexp ($ingredients_lc) {
+
+	my $prepared_with = $prepared_with{$ingredients_lc};
+	my $quantity = $quantity_with_unit_regexps{$ingredients_lc};
+	return if ((not defined $prepared_with) or (not defined $quantity));
+
+	my $of = $of{$ingredients_lc} || ' ';
+	my $and = $and{$ingredients_lc} || ' and ';
+	my $prepared_with_end = $prepared_with_end{$ingredients_lc} || 'do not match';
+
+	# 100 g, followed by the name of the product, an optional comma, and prepared with: "100 g de rosette sont élaborés à partir"
+	my $per_100g_prepared_with
+		= $one_hundred_grams_or_ml . '(?![[:alpha:]])[^,.;]*?,?\s*(?:' . $prepared_with . ')(?:' . $of . '|\s|:)+';
+
+	# quantity followed by an ingredient: "135 g de viande de porc"
+	my $quantity_and_ingredient = $quantity . '(?:' . $of . '|\s|:)+[^,.;]+?';
+
+	return compiled_regexp(
+		# separator before the phrase
+		'((?:^|;|,|\.| - )\s*)' . $per_100g_prepared_with
+			# list of quantities and ingredients: "92 g de viande de porc et 46 g de viande de bœuf"
+			# (a following "100 g of [product] are made from" phrase is not part of the list)
+			. '('
+			. $quantity_and_ingredient
+			. '(?:\s*(?:,|'
+			. $and
+			. ')\s*(?!'
+			. $per_100g_prepared_with . ')'
+			. $quantity_and_ingredient . ')*)'
+			# optional verb at the end (e.g. in German), followed by a separator
+			. '(?:\s+(?:' . $prepared_with_end . '))?\s*(?:;|,|\.| - |$)'
+	);
+}
+
+=head2 get_ingredients_and_quantities_from_list ( $ingredients_lc, $ingredients_list, $percent_or_quantity_regexp )
+
+Split a list of quantities and ingredients like "92 g de viande de porc et 46 g de viande de bœuf"
+(matched by the regexp returned by get_per_100g_prepared_with_regexp()).
+
+Return a list of hashes with the ingredient, percent_or_quantity_value and percent_or_quantity_unit keys,
+that can be passed to add_specific_ingredient().
+
+=cut
+
+sub get_ingredients_and_quantities_from_list ($ingredients_lc, $ingredients_list, $percent_or_quantity_regexp) {
+
+	my $of = $of{$ingredients_lc} || ' ';
+	my $and = $and{$ingredients_lc} || ' and ';
+	my $quantity = $quantity_with_unit_regexps{$ingredients_lc};
+
+	my @ingredients_and_quantities = ();
+
+	# split before each quantity that follows a comma or "and"
+	foreach my $quantity_and_ingredient (split(/\s*(?:,|$and)\s*(?=$quantity)/i, $ingredients_list)) {
+		if ($quantity_and_ingredient =~ /^\s*$percent_or_quantity_regexp(?:$of|\s|:)+(.+?)\s*$/i) {
+			push @ingredients_and_quantities,
+				{
+				percent_or_quantity_value => convert_text_value_to_number($ingredients_lc, $1),
+				percent_or_quantity_unit => $2,
+				ingredient => $3,
+				};
+		}
+	}
+	return @ingredients_and_quantities;
+}
+
+=head2 add_specific_ingredient ( $product_ref, $ingredients_lc, $ingredient_and_quantity_ref, $matched_text, $origins, $intermediate_product )
+
+Add an ingredient found by parse_specific_ingredients_from_text() to the specific_ingredients structure of the product.
+
+=head3 Arguments
+
+=head4 $ingredient_and_quantity_ref
+
+Hash with the ingredient name (ingredient), and optional percent_or_quantity_value and percent_or_quantity_unit.
+
+=head4 $matched_text
+
+Text of the phrase that mentions the ingredient.
+
+=head4 $origins
+
+Optional comma separated list of origins.
+
+=head4 $intermediate_product
+
+Optional intermediate product (e.g. "filling") that the percent is relative to.
+
+=cut
+
+sub add_specific_ingredient ($product_ref, $ingredients_lc, $ingredient_and_quantity_ref, $matched_text, $origins,
+	$intermediate_product)
+{
+	my $ingredient = $ingredient_and_quantity_ref->{ingredient};
+	my $percent_or_quantity_value = $ingredient_and_quantity_ref->{percent_or_quantity_value};
+	my $percent_or_quantity_unit = $ingredient_and_quantity_ref->{percent_or_quantity_unit};
+
+	my $ingredient_id
+		= get_taxonomyid($ingredients_lc, canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $ingredient));
+
+	# remove starting or ending separators in matched text
+	$matched_text =~ s/^(;|,|\.| - |\s)+//;
+	$matched_text =~ s/(;|,|\.| - |\s)+$//;
+	$matched_text =~ s/^\s+//;
+
+	# remove ending separators for ingredient
+	$ingredient =~ s/(:|\s)*$//;
+
+	my $specific_ingredients_ref = {
+		id => $ingredient_id,
+		ingredient => $ingredient,
+		text => $matched_text,
+	};
+
+	# Add percent and quantity fields
+
+	if (defined $percent_or_quantity_value) {
+		my ($percent, $quantity, $quantity_g, $quantity_ml)
+			= get_ingredient_percent_or_quantity_and_normalized_quantity($ingredient_id,
+			$percent_or_quantity_value, $percent_or_quantity_unit);
+
+		defined $percent and $specific_ingredients_ref->{percent} = $percent + 0;
+		defined $quantity and $specific_ingredients_ref->{quantity} = $quantity;
+		defined $quantity_g and $specific_ingredients_ref->{quantity_g} = $quantity_g + 0;
+		defined $quantity_ml and $specific_ingredients_ref->{quantity_ml} = $quantity_ml + 0;
+
+		# the percent is relative to the intermediate product (e.g. the filling), it is turned to a percent
+		# of the product by scale_specific_ingredients_percent_in_intermediate_products() if we know the
+		# percent of the intermediate product
+		if ((defined $intermediate_product) and (defined $specific_ingredients_ref->{percent})) {
+			$specific_ingredients_ref->{intermediate_product}
+				= canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $intermediate_product);
+			$specific_ingredients_ref->{percent_in_intermediate_product} = delete $specific_ingredients_ref->{percent};
+		}
+	}
+
+	# Add origin field
+
+	my $and_or = $and_or{$ingredients_lc};
+
+	defined $origins
+		and $specific_ingredients_ref->{origins}
+		= join(",", map {canonicalize_taxonomy_tag($ingredients_lc, "origins", $_)} split(/,|$and_or/, $origins));
+
+	push @{$product_ref->{specific_ingredients}}, $specific_ingredients_ref;
+
+	return;
+}
+
 =head2 parse_specific_ingredients_from_text ( product_ref, $text, $percent_or_quantity_regexp, $per_100g_regexp )
 
 Lists of ingredients sometime include extra mentions for specific ingredients
@@ -836,9 +1000,8 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
 
-	# Go through the ingredient lists multiple times
-	# as long as we have one match
-	my $ingredient = "start";
+	# ingredient found in the current pass of the loop below
+	my $ingredient;
 
 	# total or minimum
 	my %minimum_or_total = (
@@ -930,7 +1093,15 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 
 	my $prepared_with = $prepared_with{$ingredients_lc} || '';
 
-	while ($ingredient) {
+	# "100 g of product are made from 130 g of pork and 20 g of beef"
+	# (only if we look for quantities: not when parsing the origins of ingredients field)
+	my $per_100g_prepared_with_regexp
+		= (defined $percent_or_quantity_regexp) ? get_per_100g_prepared_with_regexp($ingredients_lc) : undef;
+
+	# Go through the text as long as we find a phrase
+	my $found_phrase = 1;
+
+	while ($found_phrase) {
 
 		# Initialize values
 		$ingredient = undef;
@@ -939,6 +1110,8 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 		my ($percent_or_quantity_value, $percent_or_quantity_unit);
 		my $origins;
 		my $intermediate_product;
+		# ingredients and quantities, for phrases that list several ingredients
+		my @ingredients_and_quantities = ();
 
 		# Note: in regular expressions below, use non-capturing groups (starting with (?: )
 		# for all groups, except groups that capture actual data: ingredient name, percent, origins
@@ -947,12 +1120,30 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 
 		$log->debug("parse_specific_ingredients_from_text - text: $text") if $log->is_debug();
 
+		# quantity of the ingredients used for 100 g of the finished product
+		# Often found on dry-cured meat, as meat loses water: quantities are often more than 100 g
+		# e.g.
+		# - 100 g de rosette sont élaborés à partir de 135 g de viande de porc
+		# - 100 g de salami sont élaborés à partir de 92 g de viande de porc et 46 g de viande de bœuf
+		# - 100 g Salami werden aus 128 g Schweinefleisch hergestellt
+		if (    (defined $per_100g_prepared_with_regexp)
+			and ($text =~ $per_100g_prepared_with_regexp))
+		{
+			my $ingredients_list = $2;
+			$matched_text = $&;
+			# Remove the matched text
+			$text = $` . $1 . ' ' . $';
+
+			@ingredients_and_quantities
+				= get_ingredients_and_quantities_from_list($ingredients_lc, $ingredients_list,
+				$percent_or_quantity_regexp);
+		}
 		# text in this order: ingredient - quantity - percent
 		# e.g.
 		# - minimum content of fruit : 150g
 		# - fruit content: minimum 80%
 		# - total fruit content: 150g per 100g
-		if (
+		elsif (
 			(defined $percent_or_quantity_regexp)
 			and (
 				(
@@ -1144,58 +1335,20 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 
 		# If we found an ingredient, save it in specific_ingredients
 		if (defined $ingredient) {
-			my $ingredient_id
-				= get_taxonomyid($ingredients_lc,
-				canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $ingredient));
-
-			# remove starting or ending separators in matched text
-			$matched_text =~ s/^(;|,|\.| - |\s)+//;
-			$matched_text =~ s/(;|,|\.| - |\s)+$//;
-			$matched_text =~ s/^\s+//;
-
-			# remove ending separators for ingredient
-			$ingredient =~ s/(:|\s)*$//;
-
-			my $specific_ingredients_ref = {
-				id => $ingredient_id,
+			push @ingredients_and_quantities,
+				{
 				ingredient => $ingredient,
-				text => $matched_text,
-			};
-
-			# Add percent and quantity fields
-
-			if (defined $percent_or_quantity_value) {
-				my ($percent, $quantity, $quantity_g, $quantity_ml)
-					= get_ingredient_percent_or_quantity_and_normalized_quantity($ingredient_id,
-					$percent_or_quantity_value, $percent_or_quantity_unit);
-
-				defined $percent and $specific_ingredients_ref->{percent} = $percent + 0;
-				defined $quantity and $specific_ingredients_ref->{quantity} = $quantity;
-				defined $quantity_g and $specific_ingredients_ref->{quantity_g} = $quantity_g + 0;
-				defined $quantity_ml and $specific_ingredients_ref->{quantity_ml} = $quantity_ml + 0;
-
-				# the percent is relative to the intermediate product (e.g. the filling), it is turned to a percent
-				# of the product by scale_specific_ingredients_percent_in_intermediate_products() if we know the
-				# percent of the intermediate product
-				if ((defined $intermediate_product) and (defined $specific_ingredients_ref->{percent})) {
-					$specific_ingredients_ref->{intermediate_product}
-						= canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $intermediate_product);
-					$specific_ingredients_ref->{percent_in_intermediate_product}
-						= delete $specific_ingredients_ref->{percent};
-				}
-			}
-
-			# Add origin field
-
-			my $and_or = $and_or{$ingredients_lc};
-
-			defined $origins
-				and $specific_ingredients_ref->{origins}
-				= join(",",
-				map {canonicalize_taxonomy_tag($ingredients_lc, "origins", $_)} split(/,|$and_or/, $origins));
-
-			push @{$product_ref->{specific_ingredients}}, $specific_ingredients_ref;
+				percent_or_quantity_value => $percent_or_quantity_value,
+				percent_or_quantity_unit => $percent_or_quantity_unit,
+				};
 		}
+
+		foreach my $ingredient_and_quantity_ref (@ingredients_and_quantities) {
+			add_specific_ingredient($product_ref, $ingredients_lc, $ingredient_and_quantity_ref,
+				$matched_text, $origins, $intermediate_product);
+		}
+
+		$found_phrase = scalar @ingredients_and_quantities;
 	}
 
 	return $text;

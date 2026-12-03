@@ -1,0 +1,216 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "28205",
+         "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+         "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+         "id" : "en:pork-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 55.5555555555556,
+         "percent_max" : 100,
+         "percent_min" : 11.1111111111111,
+         "text" : "viande de porc",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 22.2222222222222,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "sel",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 11.1111111111111,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "sucre",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_proxy_id" : "06dffb5c-07ad-48de-9630-632f4c84e02d",
+         "ecobalyse_proxy_name" : "Sirop de glucose FR ou UE ou par défaut -2025-",
+         "id" : "en:dextrose",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.55555555555556,
+         "percent_max" : 25.0,
+         "percent_min" : 0,
+         "text" : "dextrose",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "11015",
+         "ecobalyse_proxy_id" : "217df27a-7ab5-5d1d-97a4-8b20db8f4952",
+         "ecobalyse_proxy_name" : "Poivre noir Origine Inconnue",
+         "id" : "en:pepper",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.77777777777778,
+         "percent_max" : 20.0,
+         "percent_min" : 0,
+         "text" : "poivre",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:caraway",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.38888888888889,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "carvi",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:ferment",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.694444444444443,
+         "percent_max" : 14.2857142857143,
+         "percent_min" : 0,
+         "text" : "ferments",
+         "vegan" : "maybe",
+         "vegetarian" : "maybe"
+      },
+      {
+         "additive_class" : "en:preservative",
+         "id" : "en:e250",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.347222222222221,
+         "percent_max" : 12.5,
+         "percent_min" : 0,
+         "text" : "nitrite de sodium",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:casing",
+         "ingredients" : [
+            {
+               "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+               "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+               "id" : "fr:boyau-naturel-de-porc",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.347222222222229,
+               "percent_max" : 11.1111111111111,
+               "percent_min" : 0,
+               "text" : "boyau naturel de porc",
+               "vegan" : "no",
+               "vegetarian" : "no"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.347222222222229,
+         "percent_max" : 11.1111111111111,
+         "percent_min" : 0,
+         "text" : "Enveloppe"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:pork-meat",
+         "fr:boyau-naturel-de-porc"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-meat",
+         "fr:boyau-naturel-de-porc"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 10,
+   "ingredients_n_tags" : [
+      "10",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:pork-meat",
+      "en:salt",
+      "en:sugar",
+      "en:dextrose",
+      "en:pepper",
+      "en:caraway",
+      "en:ferment",
+      "en:e250",
+      "en:casing",
+      "fr:boyau-naturel-de-porc"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:salt",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:dextrose",
+      "en:glucose",
+      "en:monosaccharide",
+      "en:pepper",
+      "en:seed",
+      "en:caraway",
+      "en:spice",
+      "en:condiment",
+      "en:ferment",
+      "en:e250",
+      "en:casing",
+      "fr:boyau-naturel-de-porc",
+      "en:pork-collagen",
+      "en:collagen"
+   ],
+   "ingredients_text" : "viande de porc, sel, sucre, dextrose, poivre, carvi, ferments, conservateur : nitrite de sodium, Enveloppe : boyau naturel de porc, 100 g de saucisse de Montbéliard sont élaborés à partir de 110 g de viande de porc.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 9,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_without_ciqual_codes" : [
+      "en:casing",
+      "en:e250",
+      "en:ferment",
+      "fr:boyau-naturel-de-porc"
+   ],
+   "ingredients_without_ciqual_codes_n" : 4,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:caraway",
+      "en:casing",
+      "en:e250",
+      "en:ferment"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 4,
+   "known_ingredients_n" : 10,
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "viande de porc",
+         "quantity" : "110 g",
+         "quantity_g" : 110,
+         "text" : "100 g de saucisse de Montbéliard sont élaborés à partir de 110 g de viande de porc"
+      }
+   ],
+   "unknown_ingredients_n" : 0
+}
