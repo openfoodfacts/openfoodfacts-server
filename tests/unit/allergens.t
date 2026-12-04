@@ -573,6 +573,14 @@ my @tests = (
 			ingredients_text_de => "Zucker, Gewürze (enthält Senf)."
 		}
 	],
+	[
+		'de-may-contain-starting-like-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Kakaobutter. Enthält möglicherweise Milch."
+		}
+	],
 	# a word before the "may contain" phrase
 	[
 		'cs-word-before-may-contain',
