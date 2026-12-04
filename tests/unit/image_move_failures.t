@@ -54,6 +54,10 @@ my ($delete_calls, $allow_small_image) = move_result(-4);
 is($allow_small_image, 1, 'image moves bypass the minimum-size check');
 is($delete_calls, 0, 'a rejected move keeps the source image');
 
+($delete_calls, $allow_small_image) = move_result(-3);
+is($allow_small_image, 1, 'duplicate moves also allow existing small images');
+is($delete_calls, 1, 'a move where the target already has the image removes the source image');
+
 ($delete_calls, $allow_small_image) = move_result(2);
 is($allow_small_image, 1, 'successful moves also allow existing small images');
 is($delete_calls, 1, 'a successful move removes the source image');

@@ -1533,8 +1533,8 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 				);
 			}
 
-			# Don't delete images to be moved if they weren't moved correctly
-			if (defined $ok and $ok > 0) {
+			# Don't delete images to be moved if they weren't moved correctly (keep -3: already on target)
+			if (defined $ok and ($ok > 0 or $ok == -3)) {
 				# Delete images (move them to the deleted.images dir)
 				delete_uploaded_image_and_associated_selected_images($product_ref, $imgid);
 			}
