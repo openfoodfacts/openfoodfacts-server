@@ -2552,6 +2552,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"valge sinepi seemned, hemoglobin, kirss, värskelt purustatud tomatid, pastöriseeritud rasvata piim, vähese rasvasisaldusega kakaopulber. Võib sisaldada pähklid, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, pähklite jälgi, pähklite jääke, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, maapähkleid, maapähklit, maapähklite, gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, sinepit, sinepi, sellerit, seesamiseemneid, seesamiseemnete, seesamiseemnete jälgi, munatooteid, piimatooteid, piimavalku, soja osakesi.",
 		}
 	],
+	[
+		'bg-held-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"подправки и екстракти от подправки, жива закваска, слънчогледов тахан, млечен продукт, ароматизатор, ароматизатори, лимец, пушек от букова дървесина, жива ръжена закваска, яйца от кокошки, нискомаслено какао, сух пшеничен квас, кувертюр, какаов кувертюр, кашкавал, обезмаслено какао на прах, каротени, e472е, в6, в12, в1, в5, в9. може да съдържа следи от мляко, млечен продукт.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
