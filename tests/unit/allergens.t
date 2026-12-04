@@ -538,6 +538,15 @@ my @tests = (
 			ingredients_text_bg =>
 				"захар, какаово масло. Продуктът може да съдържа следи от ядки, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, орехови ядки, сусамено семе."
 		}
+	],
+	# Swedish allergen names in a traces sentence
+	[
+		'sv-traces',
+		{
+			lc => "sv",
+			lang => "sv",
+			ingredients_text_sv => "socker, salt. Kan innehålla spår av selleri, sötmandel, kamutvete, pistaschnöt."
+		}
 	]
 );
 
