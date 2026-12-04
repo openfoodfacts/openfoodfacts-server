@@ -2317,6 +2317,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"naatriumvesinik glutamaat, tokoferoolide segu, kaaliumfosfaadid, modifitseeritud riisitärklis, sojavalgud, tapiokitärklis, sojavalgu kontsentraat, suhkruhernes, maasikad, musta porgandi mahlakontsentraat, kohupiim, piimavalk, porgandid, tekstureeritud hernevalk, riisi valk, pärmi ekstrakt, loorberilehed, rosinad, rasvata piimapulber, rasvata piima pulber, piimhappebakter, piimhappekultuur, sojaletsitiinid, roosuhkur, maisiõli, piimavadaku pulber, sheapähkliõli, võiseemikurasv, kookoserasv, palmituumarasv, päevalillerasv, vitamiin d3.",
 		}
 	],
+	[
+		'bg-held-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"подправки и екстракти от подправки, жива закваска, слънчогледов тахан, млечен продукт, ароматизатор, ароматизатори, лимец, пушек от букова дървесина, жива ръжена закваска, яйца от кокошки, нискомаслено какао, сух пшеничен квас, кувертюр, какаов кувертюр, кашкавал, обезмаслено какао на прах, каротени, e472е, в6, в12, в1, в5, в9. може да съдържа следи от мляко, млечен продукт.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
