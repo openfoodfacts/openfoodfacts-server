@@ -485,6 +485,59 @@ my @tests = (
 			ingredients_text_nb =>
 				"sukker, salt. Kan inneholde spor av skalldyr, bløtdyr, lupin, sulfitter, pekannøtter."
 		}
+	],
+	# Czech traces sentence with a non-allergen item: the items after it stay in the ingredients list,
+	# they must still be tagged as traces only, not as contained allergens
+	[
+		'cs-traces-with-non-allergen-item',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs =>
+				"Cukr, kakaové máslo. Může obsahovat stopy arašídů, jiných skořápkových plodů, vajec, sezamu a celeru."
+		}
+	],
+	[
+		'cs-traces-accusative-forms',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Koření, jedlá sůl. Může obsahovat hořčici a sezamová semínka."
+		}
+	],
+	[
+		'cs-traces-sesame-seeds',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Ovesné vločky, cukr. Může obsahovat vejce, mléko, semena sezamu a ořechy."
+		}
+	],
+	# Czech "may contain" written without diacritics
+	[
+		'cs-traces-without-diacritics',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI."
+		}
+	],
+	[
+		'bg-may-contain-may-have-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да има следи от фъстъци."
+		}
+	],
+	[
+		'bg-traces-allergen-forms',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg =>
+				"захар, какаово масло. Продуктът може да съдържа следи от ядки, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, орехови ядки, сусамено семе."
+		}
 	]
 );
 
@@ -600,6 +653,22 @@ detect_allergens_from_text($ga_ref);
 is($ga_ref->{allergens_tags}, ["en:eggs"], "ga: allergen");
 is($ga_ref->{traces_tags}, [], "ga: no trace");
 
+# Items of a "may contain" sentence that stay in the ingredients list are not contained allergens
+my @traces_left_in_ingredients_tests = (
+	"Cukr. Může obsahovat stopy arašídů, ostatních skořápkových plodů, vajec, sezamu a celeru.",
+	"Koření. Může obsahovat: mléko (včetně laktózy), hořčici.",
+);
+
+foreach my $ingredients_text (@traces_left_in_ingredients_tests) {
+	my $product_ref = {lc => "cs", lang => "cs", ingredients_text_cs => $ingredients_text};
+
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+
+	is($product_ref->{allergens_tags}, [], "no allergen is contained in: $ingredients_text");
+}
+
 # The underscore markup is the allergen bolding markup: it must survive the
 # ingredients text cleaning (which rewrites the stored ingredients text),
 # still mark the allergen, and not leak into the parsed ingredient names.
@@ -626,6 +695,30 @@ foreach my $test_ref (@underscore_markup_survives_cleaning_tests) {
 }
 
 # Additional tests for canonicalize_allergens_taxonomy_tag
+my %bg_allergen_forms = (
+	"пшенично нишесте" => "en:gluten",
+	"зърнени култури съдържащи глутен" => "en:gluten",
+	"съдържащи глутен зърнени култури" => "en:gluten",
+	"яйчен меланж" => "en:eggs",
+	"яйчни продукти" => "en:eggs",
+	"яйчен протеин" => "en:eggs",
+	"соев лецитин" => "en:soybeans",
+	"соеви продукти" => "en:soybeans",
+	"мляко на прах" => "en:milk",
+	"сухо мляко" => "en:milk",
+	"суроватка на прах" => "en:milk",
+	"млечни протеини" => "en:milk",
+	"орехови ядки" => "en:nuts",
+	"сусамено семе" => "en:sesame-seeds",
+);
+foreach my $form (sort keys %bg_allergen_forms) {
+	is(
+		canonicalize_allergens_taxonomy_tag("bg", $form),
+		$bg_allergen_forms{$form},
+		"Testing canonicalize_allergens_taxonomy_tag for $form (bg)"
+	);
+}
+
 is(canonicalize_allergens_taxonomy_tag("en", "egg"),
 	"en:eggs", "Testing canonicalize_allergens_taxonomy_tag for egg (en)");
 is(canonicalize_allergens_taxonomy_tag("fr", "fromage"),

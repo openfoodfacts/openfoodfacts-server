@@ -2055,6 +2055,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sl-oils-fats-and-starch',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"Ovsena moka 29%, rastlinska maščoba (palmina, repična), rastlinska olja (repično, sončnično), rastlinske maščobe (palma, shea), rastlinske maščobe (palmova, repična), rastlinski maščobi (kokosova, palmova), rastlinsko olje (palmino, sončnica), rastlinske maščobe (palmine koščice, oljna palma, oljna ogrščica), rastlinska olja in maščobe (palmovo, sojino, laneno), škrob (koruzni, pšenični), olje palminih koščic, maščoba palminih koščic, sol.",
+		}
+	],
+	[
 		'hr-frequent-unknown-ingredients',
 		{
 			lc => "hr",
@@ -2083,7 +2091,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "cs",
 			ingredients_text =>
-				"chilli, sóju, sóji, surový třtinový cukr, celeru, ibišek, petrželová nať, citronový koncentrát, švestky, sul, jablečný protlak, strouhaný kokos, sladká paprika, vajec, vanilkové aroma, zeleninová směs, citrónová šťáva, jedlá želatina, citrón, sezamová semínka, ředkev, pšeničná mouka hladká, bezvodý mléčný tuk, hořčici, saturejka, sezamu, škrobový sirup, extrakt z kurkumy, guma euchema, mandlová pasta, regulator kyselosti (E330). Muže obsahovat stopy mléka, celeru, hořčici.",
+				"chilli, sóju, sóji, surový třtinový cukr, ibišek, petrželová nať, citronový koncentrát, švestky, sul, jablečný protlak, strouhaný kokos, sladká paprika, vanilkové aroma, zeleninová směs, citrónová šťáva, jedlá želatina, citrón, sezamová semínka, ředkev, pšeničná mouka hladká, bezvodý mléčný tuk, saturejka, škrobový sirup, extrakt z kurkumy, guma euchema, mandlová pasta, regulator kyselosti (E330). Muže obsahovat stopy mléka, celeru, hořčici.",
 		}
 	],
 	[
@@ -2234,6 +2242,14 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "lv",
 			ingredients_text =>
 				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
+	[
+		'bg-frequent-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"чубрица, витамин с, витамин E, пастьоризиран яйчен меланж, суха суроватка, какаова глазура, растителна мазнина палмова, растителна палмова мазнина, сирище, мая за сирене, какаов крем, слънчогледово растително масло, палмово олио, суха сладка суроватка, цикламат, цикламати, брашно пшенично тип 500, крема сирене, пивоварен ечемик, млечна суроватка, хмелов екстракт, йогурт, вафлени кори, рафинирани растителни масла, сладка суроватка, тъмен шоколад, хидролизиран растителен протеин, сух яйчен жълтък, соев протеин изолат, дрожди, сирищни ензими с животински произход, лют червен пипер, зърнени култури, млечнокисели бактерии, корнфлейкс, дрождев екстракт, сирене моцарела, сирене гауда, пшеничен белтък, млян черен пипер, текстуриран грахов белтък, брашно от щир, яйчен меланж, сух яйчен меланж, сушен яйчен меланж, витамин в6, калциев d пантотенат, витамин в1, натриев стеароил 2 лактилат, e160а, глицеролови естери на дървесни смоли, карбоксиметил целулоза, натриев изоаскорбат, натриев дифосфат, полиглицеролови естери на мастните киселини, натриев кисел пирофосфат, стевиолови гликозиди от стевия, киселинен регулатор (E331), регулатори на киселинност (E331), влагозадържащи агенти (E422), овлажнител (E422), овлажнители (E422), агент за обработка на брашно (E300), агент за обработка на брашна (E300), агенти за обработка на брашно (E300), подобрител на брашното (E300), подобрител за брашно (E300), подобрители на брашно (E300), киселини (E330), антислепващи агенти (E551), антипенители (E900), пълнители (E1200), носител (E1520), носители (E1520), втвърдители (E509), пенообразувател (E999), пенообразуватели (E999), пенител (E999), желиращи агенти (E440), глазиращи агенти (E903), опаковъчни газове (E941), пропелент (E942), пропеленти (E942), комплексообразувател (E385), подобрител на вкуса (E621), подобрители на вкуса (E621). Продуктът може да съдържа следи от соя, сусамено семе, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, орехови ядки.",
 		}
 	],
 );

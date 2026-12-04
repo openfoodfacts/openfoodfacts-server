@@ -158,10 +158,11 @@ $symbols_regexp = join('|', @symbols);
 
 	en =>
 		"made in a facility that processes foods containing|made in a facility that handles|Produced in a factory handling|it may contain traces of|may contain traces of|may also contain|also may contain|possible traces|may be present|may contain|traces",
-	bg => "продуктът може да съдържа следи от|mоже да съдържа следи от|може да съдържа|може да съдържа следи от",
+	bg =>
+		"продуктът може да съдържа следи от|може да съдържа следи от|mоже да съдържа следи от|може да има следи от|може да има следи|може да съдържа",
 	bs => "može da sadrži",
 	ca => "pot contenir",
-	cs => "může obsahovat|může obsahovat stopy|muže obsahovat|muže obsahovat stopy",
+	cs => "může obsahovat stopy|může obsahovat|muže obsahovat stopy|muže obsahovat|muze obsahovat stopy|muze obsahovat",
 	da =>
 		"produktet kan indeholde|kan også indeholde bestanddele fra|kan indeholde spor af|kan indeholde spor|eventuelle spor|kan indeholde|mulige spor",
 	de => "Kann enthalten|Kann Spuren|Spuren|Kann Anteile|Anteile|Kann auch|Kann|Enthält möglicherweise",
