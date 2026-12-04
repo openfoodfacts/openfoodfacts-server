@@ -1,8 +1,5 @@
 {
-   "complements" : {
-      "hedges" : -0.39,
-      "plotSize" : -1.2779
-   },
+   "complements" : {},
    "composition" : [
       {
          "complements" : {},
@@ -10,7 +7,7 @@
          "name" : "Sucre",
          "score" : {
             "complements" : 0,
-            "ecs" : 13.8538
+            "ecs" : 13.1138
          }
       },
       {
@@ -19,19 +16,16 @@
          "name" : "huile de palme",
          "score" : {
             "complements" : 0,
-            "ecs" : 13.4869
+            "ecs" : 13.1169
          }
       },
       {
-         "complements" : {
-            "hedges" : -0.39,
-            "plotSize" : -1.2779
-         },
+         "complements" : {},
          "mass" : 0.013,
          "name" : "NOISETTES",
          "score" : {
-            "complements" : -1.6679,
-            "ecs" : 13.5288
+            "complements" : 0,
+            "ecs" : 45.1123
          }
       },
       {
@@ -40,7 +34,7 @@
          "name" : "LAIT écrémé en poudre",
          "score" : {
             "complements" : 0,
-            "ecs" : 0.964908
+            "ecs" : 0.836148
          }
       },
       {
@@ -49,23 +43,23 @@
          "name" : "cacao maigre",
          "score" : {
             "complements" : 0,
-            "ecs" : 4.42192
+            "ecs" : 4.37308
          }
       }
    ],
    "productMass" : 0.1,
    "score" : {
-      "complements" : -1.6679,
-      "ecs" : 61.2566
+      "complements" : 0,
+      "ecs" : 108.115
    },
    "stages" : {
       "assembly" : 0,
-      "distribution" : 0.238075,
+      "distribution" : 0.195975,
       "endOfLife" : 0,
-      "materials" : 37.4266,
-      "packaging" : 0,
+      "materials" : 67.5346,
+      "packaging" : 17.24,
       "transform" : 1.954,
-      "transports" : 23.3058,
+      "transports" : 21.1908,
       "usage" : 0
    }
 }

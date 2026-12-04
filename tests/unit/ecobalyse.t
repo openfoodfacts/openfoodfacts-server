@@ -121,6 +121,19 @@ my @tests = (
 			quantity => "300 g",
 		}
 	],
+	# Countries sent to Ecobalyse:
+	# assembly country from the "made in France" label, transformation (canning) in the assembly country,
+	# and material country from the origin of the green beans
+	[
+		'fr-canned-green-beans-made-in-france',
+		{
+			lc => "fr",
+			ingredients_text => "haricots verts origine France, eau, sel",
+			categories => "légumes en conserve",
+			labels => "Fabriqué en France",
+			quantity => "400 g",
+		},
+	],
 );
 
 # Reference quantity of product for which we send the ingredients to Ecobalyse

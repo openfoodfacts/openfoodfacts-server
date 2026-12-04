@@ -430,6 +430,9 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country"
+         ],
          "distribution" : "fresh",
          "ingredients" : [
             {
@@ -1119,6 +1122,7 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-80-and-89",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-changed",

@@ -53,6 +53,10 @@ BEGIN {
 		&estimate_environmental_impact_service
 		&get_ecobalyse_packaging_entry
 		&get_ecobalyse_transformation_entries
+		&add_ecobalyse_assumption
+		&get_ecobalyse_country_code
+		&get_ecobalyse_assembly_country
+		&get_ecobalyse_ingredient_origin_country
 		&filter_ecobalyse_response_for_open_data
 		&get_ecobalyse_ingredients_quantities
 		&set_ecobalyse_coverage_misc_tags
@@ -78,7 +82,8 @@ use Encode qw(decode_utf8 encode_utf8);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::HTTP qw/create_user_agent/;
-use ProductOpener::Tags qw/is_a get_taxonomy_tag_level get_property/;
+use ProductOpener::Tags
+	qw/is_a get_taxonomy_tag_level get_property get_inherited_property canonicalize_taxonomy_tag cc_to_country/;
 use ProductOpener::ProductsTags qw/get_inherited_property_from_categories_tags add_tag remove_tag/;
 use File::Basename qw/dirname/;
 use Scalar::Util qw/looks_like_number/;
@@ -428,6 +433,40 @@ sub estimate_environmental_impact_service (
 			= [map {{id => $_->{id}, name => $_->{name}, name_fr => $_->{name_fr}}} @transformation_entries];
 	}
 
+	# Countries: where the product was made (assembly), where the ingredients come from (materials),
+	# and where they are transformed (e.g. cooked), from the product data (packager codes, manufacturing places,
+	# "made in" labels, origins of ingredients).
+	# Without countries, Ecobalyse uses default transport distances for an unknown origin
+	# (in particular 18 000 km by sea from the assembly site to France).
+	my $assembly_country_ref = get_ecobalyse_assembly_country($product_ref);
+	if (defined $assembly_country_ref) {
+		$payload_ref->{assembly} = {country => $assembly_country_ref->{ecobalyse_country}};
+		$input_ref->{assembly_country} = $assembly_country_ref;
+	}
+	else {
+		# Ecobalyse uses default transport distances for an unknown origin
+		add_ecobalyse_assumption($product_ref, "unknown-manufacturing-country");
+	}
+	# The generic transformations (e.g. cooking, canning) are done where the product is made.
+	# A transformation without a country turns the origin of the ingredient into an unknown country
+	# (the country of the last transformation is the one used for the transport to the assembly site),
+	# which adds a transport leg with default distances.
+	# If we don't know where the product was made, we assume France (where the product is distributed),
+	# and we record this assumption so that it can be shown to users.
+	my $transform_country;
+	if (@transformation_entries) {
+		if (defined $assembly_country_ref) {
+			$transform_country = $assembly_country_ref->{ecobalyse_country};
+		}
+		else {
+			$transform_country = "FR";
+			add_ecobalyse_assumption($product_ref, "transformations-in-france");
+		}
+		foreach my $transformation_ref (@{$input_ref->{transformations}}) {
+			$transformation_ref->{country} = $transform_country;
+		}
+	}
+
 	# Add ingredients
 	# We only add leaf ingredients (without their parents)
 	# Leaf ingredients that are listed more than once (e.g. water in the main recipe and in a sub-recipe)
@@ -447,7 +486,9 @@ sub estimate_environmental_impact_service (
 		next unless defined $quantity and defined $id and $quantity > 0;
 
 		my $ingredient_ref = $leaf_ref->{ingredient};
-		my $key = $id . " " . ($ingredient_ref->{id} // $ingredient_ref->{text} // '');
+		# Ecobalyse country of the origin of the ingredient
+		my $origin_country = get_ecobalyse_ingredient_origin_country($ingredient_ref);
+		my $key = $id . " " . ($ingredient_ref->{id} // $ingredient_ref->{text} // '') . " " . ($origin_country // '');
 		my $input_ingredient_ref = $input_ingredients{$key};
 		if (not defined $input_ingredient_ref) {
 			$input_ingredient_ref = $input_ingredients{$key} = {
@@ -457,6 +498,7 @@ sub estimate_environmental_impact_service (
 				name => $ingredient_ref->{text} // '',
 				ecobalyse_name => $ingredient_ref->{ecobalyse_name} || $ingredient_ref->{ecobalyse_proxy_name} // '',
 			};
+			$input_ingredient_ref->{origin_country} = $origin_country if defined $origin_country;
 			# Unit of the Ecobalyse ingredient: kg for most ingredients, L for some liquids
 			# (the unit property is in the ingredients taxonomy only for ingredients that are not in kg)
 			my $prefix = $ingredient_ref->{ecobalyse_id} ? "ecobalyse" : "ecobalyse_proxy";
@@ -481,6 +523,16 @@ sub estimate_environmental_impact_service (
 		# Amounts are in the unit of the Ecobalyse material: kg for most ingredients, L for some liquids
 		# (for which we consider that 1 g is 1 ml)
 		# Transformations are in kg, and they can only be applied to materials in kg
+		my $material_ref = {id => $input_ingredient_ref->{id}};
+		if (defined $input_ingredient_ref->{origin_country}) {
+			$material_ref->{country} = $input_ingredient_ref->{origin_country};
+		}
+		my @transforms = ();
+		if ($unit eq "kg") {
+			foreach my $transformation_entry_ref (@transformation_entries) {
+				push @transforms, {id => $transformation_entry_ref->{id}, country => $transform_country};
+			}
+		}
 		push @{$payload_ref->{components}},
 			{
 			quantity => 1,
@@ -490,8 +542,8 @@ sub estimate_environmental_impact_service (
 			elements => [
 				{
 					amount => $amount,
-					material => {id => $input_ingredient_ref->{id}},
-					transforms => [$unit eq "kg" ? (map {$_->{id}} @transformation_entries) : ()],
+					material => $material_ref,
+					transforms => \@transforms,
 				}
 			],
 			};
@@ -536,10 +588,13 @@ sub estimate_environmental_impact_service (
 	# Add distribution
 	# storage_conditions is set by set_storage_conditions() when the product is processed,
 	# but it may be missing when this function is called through the product services API
-	my $storage_conditions
-		= $product_ref->{storage_conditions}
-		|| (get_inherited_property_from_categories_tags($product_ref, "storage_conditions:en"))[0]
-		|| "en:ambient";
+	my $storage_conditions = $product_ref->{storage_conditions}
+		|| (get_inherited_property_from_categories_tags($product_ref, "storage_conditions:en"))[0];
+	# Unknown storage conditions: we assume that the product is stored at room temperature
+	if (not $storage_conditions) {
+		$storage_conditions = "en:ambient";
+		add_ecobalyse_assumption($product_ref, "ambient-storage");
+	}
 	$storage_conditions = "en:" . $storage_conditions if $storage_conditions !~ /^[a-z]{2}:/;
 	my $distribution = $ecobalyse_distribution_for_storage_conditions{$storage_conditions} // "ambient";
 	$payload_ref->{distribution} = $ecobalyse_distribution_process_ids{$distribution};
@@ -1185,6 +1240,177 @@ sub get_ecobalyse_transformation_entries ($product_ref) {
 	} @entries;
 
 	return @entries;
+}
+
+=head2 add_ecobalyse_assumption ($product_ref, $assumption)
+
+Record an assumption or a default value that we used to build the Ecobalyse request
+because the product data is missing (e.g. "transformations-in-france": we don't know where the product
+was made, so we assume that its transformations were done in France).
+
+Assumptions are listed in environmental_impact.ecobalyse_input.assumptions, so that the knowledge panel can show
+a warning for each of them (with the string environmental_cost_assumption_[assumption with _ instead of -]),
+and a misc tag en:ecobalyse-assumption-[assumption] is added, to count the products.
+
+=cut
+
+sub add_ecobalyse_assumption ($product_ref, $assumption) {
+	my $input_ref = $product_ref->{environmental_impact}{ecobalyse_input};
+	push @{$input_ref->{assumptions}}, $assumption;
+	add_tag($product_ref, "misc", "en:ecobalyse-assumption-$assumption");
+	return;
+}
+
+=head2 get_ecobalyse_country_code ($country_tagid)
+
+Return the Ecobalyse food2 country or region code (e.g. "FR", "ES", "REO" for Western Europe)
+of an OFF country (e.g. "en:france"), from the ecobalyse_country:en property of the countries taxonomy.
+
+Food2 accepts only a few countries, the other countries are mapped to a region.
+
+Returns undef if the country has no Ecobalyse code.
+
+=cut
+
+sub get_ecobalyse_country_code ($country_tagid) {
+	return if not defined $country_tagid;
+	return get_property("countries", $country_tagid, "ecobalyse_country:en");
+}
+
+=head2 _get_countries_from_packager_codes ($product_ref)
+
+Return the list of countries (e.g. "en:france") of the packager codes of the product (emb_codes_tags).
+
+Packager codes identify the establishment that made or packed the product:
+- EC health marks start with the country code (e.g. "fr-56-081-ec", "de-rp-25-ec"),
+- French EMB codes start with "emb-" (e.g. "emb-62863c").
+
+=cut
+
+sub _get_countries_from_packager_codes ($product_ref) {
+	my @countries = ();
+	foreach my $packager_code (@{$product_ref->{emb_codes_tags} // []}) {
+		my $country;
+		if ($packager_code =~ /^emb-/) {
+			$country = "en:france";
+		}
+		elsif ($packager_code =~ /^([a-z]{2})-.*-ec$/) {
+			$country = cc_to_country($1);
+		}
+		push @countries, $country if $country;
+	}
+	return @countries;
+}
+
+=head2 _get_countries_from_manufacturing_places ($product_ref)
+
+Return the list of countries (e.g. "en:france") found in the manufacturing places of the product
+(manufacturing_places_tags). Places that are not countries (cities, regions...) are ignored.
+
+=cut
+
+sub _get_countries_from_manufacturing_places ($product_ref) {
+	my @countries = ();
+	my $tag_lc = $product_ref->{lc} // "en";
+	foreach my $place (@{$product_ref->{manufacturing_places_tags} // []}) {
+		my $exists_in_taxonomy = 0;
+		my $country = canonicalize_taxonomy_tag($tag_lc, "countries", $place, \$exists_in_taxonomy);
+		push @countries, $country if $exists_in_taxonomy;
+	}
+	return @countries;
+}
+
+=head2 _get_countries_from_labels ($product_ref)
+
+Return the list of countries (e.g. "en:france") of the "made in" labels of the product,
+from the manufacturing_places:en property of the labels taxonomy (e.g. en:made-in-france).
+
+=cut
+
+sub _get_countries_from_labels ($product_ref) {
+	my @countries = ();
+	foreach my $label (@{$product_ref->{labels_tags} // []}) {
+		my $places = get_inherited_property("labels", $label, "manufacturing_places:en");
+		next if not defined $places;
+		foreach my $place (split(/\s*,\s*/, $places)) {
+			my $exists_in_taxonomy = 0;
+			my $country = canonicalize_taxonomy_tag("en", "countries", $place, \$exists_in_taxonomy);
+			push @countries, $country if $exists_in_taxonomy;
+		}
+	}
+	return @countries;
+}
+
+=head2 get_ecobalyse_assembly_country ($product_ref)
+
+Return the country where the product was made (assembled), to be sent as the assembly country to Ecobalyse.
+
+We use the first source that gives a single Ecobalyse country or region, in this order:
+1. packager codes (emb_codes_tags),
+2. manufacturing places (manufacturing_places_tags),
+3. "made in" labels (e.g. en:made-in-france).
+
+If a source gives several Ecobalyse countries (e.g. a product made in France and in Spain),
+we cannot know where the product was made, and we try the next source.
+
+=head3 Return value
+
+A hash reference with:
+- ecobalyse_country: the Ecobalyse food2 country or region code (e.g. "FR"),
+- countries: the OFF countries of the source (e.g. ["en:france"]),
+- source: "emb_codes", "manufacturing_places" or "labels",
+
+or undef if the country is unknown.
+
+=cut
+
+sub get_ecobalyse_assembly_country ($product_ref) {
+
+	my @sources = (
+		["emb_codes", \&_get_countries_from_packager_codes],
+		["manufacturing_places", \&_get_countries_from_manufacturing_places],
+		["labels", \&_get_countries_from_labels],
+	);
+
+	foreach my $source_ref (@sources) {
+		my ($source, $get_countries_sub) = @$source_ref;
+
+		# Keep the countries that have an Ecobalyse code, without duplicates
+		my %seen_countries = ();
+		my %ecobalyse_countries = ();
+		my @countries = ();
+		foreach my $country ($get_countries_sub->($product_ref)) {
+			next if $seen_countries{$country}++;
+			my $ecobalyse_country = get_ecobalyse_country_code($country);
+			next if not defined $ecobalyse_country;
+			$ecobalyse_countries{$ecobalyse_country} = 1;
+			push @countries, $country;
+		}
+
+		# Several countries or regions: we don't know where the product was made
+		if (scalar keys %ecobalyse_countries == 1) {
+			return {
+				ecobalyse_country => (keys %ecobalyse_countries)[0],
+				countries => \@countries,
+				source => $source,
+			};
+		}
+	}
+	return;
+}
+
+=head2 get_ecobalyse_ingredient_origin_country ($ingredient_ref)
+
+Return the Ecobalyse food2 country or region code of the origin of an ingredient (ingredients[].origins),
+or undef if the origin is unknown, has no Ecobalyse code, or if the ingredient has several origins.
+
+=cut
+
+sub get_ecobalyse_ingredient_origin_country ($ingredient_ref) {
+	return if not defined $ingredient_ref->{origins};
+	my @origins = split(/\s*,\s*/, $ingredient_ref->{origins});
+	return if scalar @origins != 1;
+	return get_ecobalyse_country_code($origins[0]);
 }
 
 =head2 filter_ecobalyse_response_for_open_data ( $response_ref )
