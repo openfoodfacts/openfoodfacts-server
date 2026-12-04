@@ -28,7 +28,7 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Store qw/get_fileid/;
 use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
-use ProductOpener::HTTP qw/single_param/;
+use ProductOpener::HTTP qw/single_param is_post_request require_same_origin_post/;
 use ProductOpener::Users qw/:all/;
 use ProductOpener::Lang qw/$lc %Lang lang/;
 use ProductOpener::Orgs qw/:all/;
@@ -85,6 +85,12 @@ if (not(is_user_in_org_group($org_ref, $User_id, "admins") or $request_ref->{adm
 my @errors = ();
 
 if ($action eq 'process') {
+
+	# Reject state changes that are not origin-bound POST requests
+	is_post_request($request_ref)
+		or display_error_and_exit($request_ref, $Lang{error_invalid_method}{$lc}, 405);
+	require_same_origin_post($request_ref)
+		or display_error_and_exit($request_ref, $Lang{error_no_permission}{$lc}, 403);
 
 	if ($type eq 'edit') {
 		#11867: Add a honeypot field
