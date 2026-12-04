@@ -378,6 +378,13 @@ sub create_additives_panel ($product_ref, $target_lc, $target_cc, $options_ref, 
 					= (get_property("additives", $additive, "efsa_evaluation_date:en") // "") =~ /^(\d{4})/;
 			}
 
+			my $jecfa_url = get_property("additives", $additive, "jecfa_evaluation_url:en") // "";
+			if ($jecfa_url =~ /^https:\/\//) {
+				$additive_panel_data_ref->{jecfa_evaluation_url} = $jecfa_url;
+				($additive_panel_data_ref->{jecfa_evaluation_year})
+					= (get_property("additives", $additive, "jecfa_evaluation_date:en") // "") =~ /^(\d{4})/;
+			}
+
 			create_panel_from_json_template($additive_panel_id,
 				"api/knowledge-panels/health/ingredients/additive.tt.json",
 				$additive_panel_data_ref, $product_ref, $target_lc, $target_cc, $options_ref, $request_ref);
