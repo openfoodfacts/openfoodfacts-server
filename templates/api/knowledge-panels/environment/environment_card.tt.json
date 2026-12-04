@@ -9,9 +9,12 @@
         "environment"
     ],
     "title_element": {
+        [% IF panels.environmental_score.title_element.icon_url.defined %]
+        "icon_url": "[% panels.environmental_score.title_element.icon_url %]",
+        [% END %]
         "title": "[% edq(lang('environment_card_title')) %]",
         [% IF panel.summary %]
-        "subtitle": "[% edq(panel.summary) %]",
+        "subtitle": `[% panel.summary %]`,
         [% END %]
     },    
     "elements": [
