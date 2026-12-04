@@ -134,7 +134,7 @@ bg: композитен материал
 ca: Material compost
 da: Kompositmateriale
 de: Verbundwerkstoff, Verbundstoff, Mehrschichtverbund, Mehrschicht, Verbundmaterial, Polycoat
-es: material compuesto
+es: Material compuesto, Multicapa compuesto, multicapa, compuesto, materiales compuestos
 et: Komposiitmaterjal
 eu: Material konposatu
 fi: komposiittimateriaali
@@ -175,7 +175,7 @@ bg: Рециклируем материал
 ca: Material reciclable
 da: Genanvendeligt materiale
 de: wiederverwertbares Material
-es: material reciclable
+es: Material reciclable
 et: Töödeldav materjal
 eu: Material birziklagarri
 fi: Kierrätettävä materiaali
@@ -388,6 +388,7 @@ en: PET 1 - Polyethylene terephthalate, PET - Polyethylene terephthalate, Polyet
 xx: PET, PET(E), PETE, PET 1, PET 01, 1 PET, 01 PET, ♳
 bg: PET 1 - Полиетилентерефталат, PET - Полиетилентерефталат, Полиетилен терефталат
 de: PET 1 - Polyethylenterephtalat, PET - Polyethylenterephtalat, Polyethylenterephtalat
+es: PET 1 - Tereftalato de polietileno, PET - Tereftalato de polietileno, Tereftalato de polietileno
 fr: PET 1 - Polytéréphtalate d'éthylène, PET - Polytéréphtalate d'éthylène, Polytéréphtalate d'éthylène, polyéthylène téréphtalate
 hr: PET 1 - polietilen tereftalat, PET - polietilen tereftalat, olietilen tereftalat
 hu: PET 1 - Polietilén-tereftalát, PET - Polietilén-tereftalát, Polietilén-tereftalát
@@ -431,7 +432,7 @@ description:nl: Polyvinylideenchloride wordt als coating op waterbasis aangebrac
 description:pt: O cloreto de polivinilideno é aplicado como revestimento à base de água em filmes feitos de outros plásticos, o que aumenta a vida útil dos alimentos embalados.
 wikidata:en: Q146383
 
-< en: Polyethylene terephthalate
+< en: PET 1 - Polyethylene terephthalate
 < en: Recycled plastic
 en: rPET - Recycled Polyethylene terephthalate, Recycled PET, Recycled Polyethylene terephthalate
 xx: rPET, r-PET
@@ -442,7 +443,7 @@ cs: rPET - Recyklovaný polyethylentereftalát
 da: rPET - Genanvendt polyethylenterephthalat
 de: rPET - Wiederverwertetes PET
 el: rPET - Ανακυκλωμένο τερεφθαλικό πολυαιθυλένιο
-es: rPET - Tereftalato de polietileno reciclado
+es: rPET - Tereftalato de polietileno reciclado, PET reciclado, Tereftalato de polietileno reciclado
 et: rPET - Taaskasutatud polüetüleentereftalaat
 fi: rPET - Kierrätetty polyeteenitereftalaatti
 fr: rPET - Polytéréphtalate d'éthylène recyclé, Polytéréphtalate d'éthylène recyclé, PET recyclé
@@ -520,10 +521,11 @@ description:it: Il PET biobased è plastica parzialmente prodotta utilizzando bi
 description:nl: Biobased PET is plastic dat gedeeltelijk wordt geproduceerd met behulp van jaarlijks hernieuwbare biomassa, zoals verschillende suikers die worden verkregen uit landbouwactiviteiten.
 description:pt: O PET de base biológica é um plástico parcialmente produzido usando biomassa renovável anualmente, como diferentes açúcares obtidos de atividades agrícolas.
 
-< xx: PET
+< en: PET 1 - Polyethylene terephthalate
 en: PET - Transparent, Clear PET, transparent PET
 da: PET - gennemsigtig, gennemsigtig PET
 de: PET - Transparentes
+es: PET - Transparente
 fr: PET - transparent
 hu: PET - Átlátszó
 it: PET - trasparente
@@ -598,11 +600,11 @@ description:nl: Gekleurd PET (polyethyleentereftalaat), dat extra recyclingproce
 description:pt: PET colorido (tereftalato de polietileno), que requer processos de reciclagem adicionais
 #comment:en:This is banned in India, Japan and South Korea
 
-< xx: PET
+< en: PET 1 - Polyethylene terephthalate
 en: PET - Opaque, Opaque PET
 da: PET - ugennemsigtig, ugennemsigtig PET
 de: PET - Undurchsichtiges, Intransparentes PET
-es: PET - opaco
+es: PET - Opaco
 fr: PET - opaque
 it: PET - opaco
 nl: PET - ondoorzichtig, Ondoorzichtig PET
@@ -671,7 +673,7 @@ description:nl: Bio-based PE plastic wordt geheel of gedeeltelijk gemaakt van he
 description:pt: O plástico PE de base biológica é feito total ou parcialmente de recursos vegetais renováveis, como cana-de-açúcar ou milho ou outros recursos biológicos. Ele pode ser facilmente reciclado no mesmo fluxo que os plásticos tradicionais.
 
 < en: Plastic
-< xx: PE
+< en: PE 7 - Polyethylene
 en: HDPE 2 - High-density polyethylene, HDPE - High-density polyethylene, High-density polyethylene
 xx: HDPE, 2 HDPE, HDPE 2, 02 HDPE, HDPE 02, PEHD, 2 PEHD, PEHD 2, 02 PEHD, PEHD 02, HD-PE, 2 HD-PE, HD-PE 2, 02 HD-PE, HD-PE 02, PE-HD, 2 PE-HD, PE-HD 2, 02 PE-HD, PE-HD 02, RC 2, RC 02, RC2, RC02, ♴
 ar: HDPE 2 - متعدد إثيلين عالي الكثافة
@@ -679,6 +681,7 @@ bg: HDPE 2 - Полиетилен с висока плътност, HDPE - По�
 ca: HDPE 2 - polietilè d'alta densitat, polietilè d'alta densitat
 cs: HDPE 2 - Polyethylen s vysokou hustotou, Polyethylen s vysokou hustotou
 de: HDPE 2 - Polyethylen hoher Dichte, HDPE - Polyethylen hoher Dichte, Polyethylen hoher Dichte
+es: HDPE 2 - Polietileno de alta densidad, HDPE - Polietileno de alta densidad, Polietileno de alta densidad
 fi: HDPE 2 - suurtiheyspolyeteeni, suurtiheyspolyeteeni
 fr: PEHD 2 - Polyéthylène haute densité, PEHD - Polyéthylène haute densité, polyéthylène haute densité, HDPE - 2 - Polyéthylène haute densité, Surlyn
 hr: HDPE 2 - polietilen visoke gustoće, HDPE - polietilen visoke gustoće, polietilen visoke gustoće
@@ -729,7 +732,7 @@ cs: PVC 3 - polyvinylchlorid, polyvinylchlorid
 da: PVC 3 - Polyvinylchlorid, Polyvinylchlorid
 de: PVC 3 - Polyvinylchlorid, PVC - Polyvinylchlorid, Polyvinylchlorid
 el: PVC 3 - Πολυβινυλοχλωρίδιο, Πολυβινυλοχλωρίδιο
-es: PVC 3 - cloruro de polivinilo, cloruro de polivinilo
+es: PVC 3 - Cloruro de polivinilo, PVC - Cloruro de polivinilo, Cloruro de polivinilo
 et: PVC 3 - polüvinüülkloriid, polüvinüülkloriid
 fi: PVC 3 - polyvinyylikloridi, polyvinyylikloridi
 fr: PVC 3 - Polychlorure de vinyle, PVC - Polychlorure de vinyle, Polychlorure de vinyle, chlorure de polyvinyle
@@ -755,14 +758,14 @@ descrirption:es: El PVC es uno de los plásticos más utilizados. Se utiliza com
 wikidata:en: Q146368
 
 < en: Plastic
-< xx: PE
+< en: PE 7 - Polyethylene
 en: LDPE 4 - Low-density polyethylene, LDPE - Low-density polyethylene, Low-density polyethylene
 xx: LDPE, 4 LDPE, LDPE 4, 04 LDPE, LDPE 04, PELD, 4 PELD, PELD 4, 04 PELD, PELD 04, LD-PE, 4 LD-PE, LD-PE 4, 04 LD-PE, LD-PE 04, PE-LD, 4 PE-LD, PE-LD 4, 04 PE-LD, PE-LD 04, 04 PE, ♶
 bg: LDPE 4 - Полиетилен с ниска плътност, LDPE - Полиетилен с ниска плътност
 ca: LDPE 4 - Polietilè de baixa densitat, Polietilè de baixa densitat
 cs: LDPE 4 - Polyethylen s nízkou hustotou, Polyethylen s nízkou hustotou
 de: LDPE 4 - Polyethylen niedriger Dichte, LDPE - Polyethylen niedriger Dichte, Polyethylen niedriger Dichte
-es: LDPE 4 - polietileno de baja densidad, polietileno de baja densidad
+es: LDPE 4 - Polietileno de baja densidad, LDPE - Polietileno de baja densidad, Polietileno de baja densidad
 fr: PEBD 4 - Polyéthylène basse densité, PEBD - Polyéthylène basse densité, polyéthylène basse densité, PEBD, PE-BD, PEBDL, PEBDL - Polyethylène basse densité linéaire
 hr: LDPE 4 - polietilen niske gustoće, LDPE - polietilen niske gustoće
 hu: LDPE 4 - Kis sűrűségű polietilén, LDPE - Kis sűrűségű polietilén, Kis sűrűségű polietilén
@@ -836,6 +839,7 @@ cs: pp 5 - polypropylen, polypropylen
 da: PP 5 - polypropylen, polypropylen
 de: PP 5 - Polypropylen, PP - Polypropylen, Polypropylen
 el: PP 5 - Πολυπροπυλένιο, Πολυπροπυλένιο
+es: PP 5 - Polipropileno, PP -Polipropileno, Polipropileno
 et: PP 5 - polüpropeen, polüpropeen
 fi: PP 5 - polypropeeni, polypropeeni
 fr: PP 5 - Polypropylène, PP - Polypropylène, Polypropylène, polypropène
@@ -905,6 +909,7 @@ cs: PS 6 - polystyren, polystyren
 da: PS 6 - Polystyren, Polystyren
 de: PS 6 - Polystyrol, PS - Polystyrol, Polystyrol
 el: PS 6 - Πολυστυρένιο, Πολυστυρένιο
+es: PS 6 - Poliestireno, PS -Poliestireno, Poliestireno
 et: PS 6 - Polüstürool, Polüstürool
 fi: PS 6 - Polystyreeni, Polystyreeni
 fr: PS 6 - Polystyrène, PS - Polystyrène, Polystyrène
@@ -973,6 +978,7 @@ xx: 07 OTHER, OTHER 07, 7 OTHER, OTHER 7, 07 O, O 07, 7 O, O 7, ♹
 bg: O 7 - Други пластмаси, O - Други пластмаси, Други пластмаси
 da: O 7 - Anden plast, O - Anden plast, Anden plast
 de: O 7 - Andere Kunststoffe, O - Andere Kunststoffe, Andere Kunststoffe
+es: O 7 - Otros plásticos, O - Otros plásticos, Otros plásticos
 fr: O 7 - Autres plastiques, O - Autres plastiques, Autres plastiques, autre plastique
 hr: O 7 - ostali polimerni materijali, O - ostali polimerni materijali, ostali polimerni materijali
 hu: O 7 - Egyéb műanyag, O - Egyéb műanyag, Egyéb műanyag, Más műanyag, Minden más műanyag
@@ -1412,6 +1418,7 @@ pt: Bateria de zinco-carbono, pilha de zinco-carbono
 wikidata:en: Q28765
 
 en: Paper or cardboard
+es: Papel o cartón
 fr: Papier ou carton
 it: Carta o cartone
 sv: Papper eller kartong
@@ -1428,6 +1435,7 @@ ca: cartó
 cs: lepenka
 da: karton, Pap
 de: Karton, Pappe
+es: Cartón, Cartón de fibra
 et: papp
 fi: pahvi
 fr: Carton, carton standard, cartonné, cartonnée
@@ -1455,14 +1463,14 @@ desription:nl: Karton is een verzamelnaam voor op papier gebaseerde producten ge
 wikidata:en: Q389782
 
 # fr:Cellulosique / Carton ondulé in data from Les Mousquetaires
-< en: cardboard
+< en: Cardboard
 en: Corrugated cardboard
 xx: 20 PAP, PAP 20, 20PAP, PAP20, 20 C PAP, 20 C PCB
 bg: Вълнообразен картон
 ca: Cartró ondulat
 cs: vlnitá lepenka
 de: Wellpappe
-es: cartón ondulado, cartón corrugado
+es: Cartón ondulado, Cartón corrugado
 fi: aaltopahvi
 fr: Carton ondulé, Cellulosique / Carton ondulé
 hr: valovita ljepenka
@@ -1572,7 +1580,7 @@ xx: 22 PAP, PAP 22, 22PAP, PAP22
 bg: Хартия
 da: Papir
 de: Papier
-es: Papel, 22 PAP
+es: Papel
 fr: Papier, papier standard, Cellulosique / Papier / Vélin
 hr: papir
 hu: Papír
@@ -1592,7 +1600,7 @@ cs: pečicí papír
 da: bagepapir
 de: Backpapier
 el: λαδόκολλα
-es: papel sulfurizado, papel de horno, papel para hornear
+es: Papel de horno, Papel para hornear, Papel sulfurizado, Papel pergamino
 fi: leivinpaperi
 fr: Papier sulfurisé, papier cuisson, papier parchemin
 hu: sütőpapír
@@ -1721,7 +1729,7 @@ cs: vosk
 da: Voks
 de: Wachs
 el: κερί
-es: cera
+es: Cera
 et: Vahad
 fi: vaha
 fr: Cire
@@ -1819,11 +1827,11 @@ description:nl: Alle metalen kunnen worden hergebruikt, mits correct geretournee
 description:pt: Todos os metais podem ser reutilizados, se devolvidos adequadamente. O aço é magnético. Se você se aproximar de um ímã, ele deve ser atraído, ao contrário do alumínio. Assim, pode ser facilmente extraído de qualquer resíduo.
 wikidata:en: Q11427
 
-< en: steel
+< en: Steel
 en: Tin-plated steel
 ca: Llauna
 de: Weißblech, Weissblech
-es: hojalata
+es: Hojalata
 eu: Latorri
 fr: Fer blanc
 hu: fehérbádog
@@ -1852,7 +1860,7 @@ cs: hliník
 da: aluminium
 de: Aluminium
 el: αργίλιο
-es: aluminio
+es: Aluminio
 et: alumiinium
 fi: alumiini
 fr: Aluminium
@@ -1934,7 +1942,7 @@ cs: Lehký hliník, tenký hliník
 da: Lette aluminium, tyndt aluminium
 de: Leichtes Aluminium, dünnes Aluminium
 el: Ελαφρύ αργίλιο, λεπτό αργίλιο
-es: Papel de aluminio, hojas finas de aluminio, aluminio fino, papel albal
+es: Aluminio ligero, aluminio delgado
 et: Kerge alumiinium, õhuke alumiinium
 eu: Aluminio arina, aluminio tenka, aluminio txiki
 fi: Kevyt alumiini, ohut alumiini
@@ -1967,19 +1975,21 @@ description:it: La produzione di alluminio dal minerale ha una grande impronta d
 description:nl: Aluminiumproductie vanuit erts heeft een grote koolstofvoetafdruk, maar door hergebruik kan dit 20x beter worden. Dun aluminium wordt bijvoorbeeld gebruikt als folie. Dun aluminium is moeilijk recycleerbaar, omdat het niet uit afvalstromen kan worden gehaald.
 description:pt: A produção de alumínio a partir do minério tem uma grande pegada de carbono, mas a reciclagem pode melhorar isso em 20 vezes. Por exemplo, alumínio fino é usado como folha. O alumínio fino é difícil de reciclar porque não pode ser extraído dos fluxos de resíduos.
 
-< en: light aluminium
+< en: Light aluminium
 en: aluminium foil, aluminum foil, tin foil
 da: stanniol, alufolie, sølvpapir, tinfolie
 eo: aluminifolio
+es: Papel de aluminio
 fi: alumiinifolio
 se: silbabábir
 sv: aluminiumfolie
 packaging_shapes:en: en:film
 wikidata:en: Q447349
 
-< en: aluminium
-< en: recycled material
+< en: Aluminium
+< en: Recycled material
 en: recycled aluminium
+es: Aluminio reciclado
 sv: återvunnen aluminium, 100% återvunnen aluminium
 
 en: Wood, wooden
@@ -1990,7 +2000,7 @@ cs: dřevo
 da: Træ
 de: Holz
 el: ξύλο
-es: madera
+es: Madera
 et: puit
 eu: zur
 fi: puuaines
@@ -2037,7 +2047,7 @@ cs: korek
 da: Kork
 de: Kork
 eo: korko
-es: corcho
+es: Corcho
 fi: korkki
 fo: tøppur
 fr: Liège, Cellulosique / Liège
@@ -2311,12 +2321,14 @@ wikidata:en: Q28869937
 < en: Glass
 en: Uncoloured Glass, Uncolored Glass
 da: ufarvet glas
+es: Vidrio no coloreado
 fr: Verre incolore
 sv: ofärgat glas
 
 < en: Glass
 en: Coloured Glass, Colored Glass
 da: farvet glas
+es: Vidrio coloreado, Vidrio de color
 fr: Verre coloré
 sv: färgat glas
 
@@ -2362,7 +2374,7 @@ cs: hnědé sklo
 da: brunt glas
 de: Braunglas, Braunes Glas
 el: καφέ γυαλί
-es: vidrio marrón
+es: Vidrio marrón, Vidrio café
 et: pruun klaas
 fi: ruskea lasi
 fr: Verre brun
@@ -2489,11 +2501,12 @@ comment:en: This should not exist as 80 by definition contains no iron
 xx: 80 C/ALU
 comment:en: This should not exist as 80 by definition contains no aluminium
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and plastic, Paper + Plastic
 xx: 81 C/X, 81 C/*, 81 CX, 81 C*, 81 PapPet
 bg: Хартия и картон / пластмаси
 de: Papier und Pappe/Kunststoff, Papier und Pappe + Kunststoff
+es: Papel y plástico, Papel + Plástico
 fr: Papier et plastique
 hr: papir i karton/plastika
 hu: Papír és műanyag
@@ -2850,6 +2863,7 @@ en: Biodegradable plastic, Card-stock Laminate
 xx: 87 CSL, CSL 87
 bg: Биоразградима пластмаса
 de: Biologisch abbaubarer Kunststoff, Kartonlaminat
+es: Plástico biodegradable
 hu: Lebomló műanyag, Laminált kartonpapír
 it: Plastica biodegradabile
 nl: Biologisch afbreekbaar plastic, Biologisch afbreekbaar plastiek
@@ -3521,7 +3535,7 @@ bg: порцелан
 da: porcelæn
 de: Porzellan
 eo: porcelano
-es: porcelana
+es: Porcelana
 fr: Porcelaine
 it: porcellana
 nl: porselein
@@ -3538,6 +3552,7 @@ en: Ceramic
 bg: Керамика
 da: Keramik
 de: Keramik
+es: Cerámica
 fr: Céramique
 hr: keramika
 hu: Kerámia
