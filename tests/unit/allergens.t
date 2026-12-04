@@ -521,6 +521,23 @@ my @tests = (
 			lang => "cs",
 			ingredients_text_cs => "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI."
 		}
+	],
+	[
+		'bg-may-contain-may-have-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да има следи от фъстъци."
+		}
+	],
+	[
+		'bg-traces-allergen-forms',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg =>
+				"захар, какаово масло. Продуктът може да съдържа следи от ядки, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, орехови ядки, сусамено семе."
+		}
 	]
 );
 
@@ -678,6 +695,30 @@ foreach my $test_ref (@underscore_markup_survives_cleaning_tests) {
 }
 
 # Additional tests for canonicalize_allergens_taxonomy_tag
+my %bg_allergen_forms = (
+	"пшенично нишесте" => "en:gluten",
+	"зърнени култури съдържащи глутен" => "en:gluten",
+	"съдържащи глутен зърнени култури" => "en:gluten",
+	"яйчен меланж" => "en:eggs",
+	"яйчни продукти" => "en:eggs",
+	"яйчен протеин" => "en:eggs",
+	"соев лецитин" => "en:soybeans",
+	"соеви продукти" => "en:soybeans",
+	"мляко на прах" => "en:milk",
+	"сухо мляко" => "en:milk",
+	"суроватка на прах" => "en:milk",
+	"млечни протеини" => "en:milk",
+	"орехови ядки" => "en:nuts",
+	"сусамено семе" => "en:sesame-seeds",
+);
+foreach my $form (sort keys %bg_allergen_forms) {
+	is(
+		canonicalize_allergens_taxonomy_tag("bg", $form),
+		$bg_allergen_forms{$form},
+		"Testing canonicalize_allergens_taxonomy_tag for $form (bg)"
+	);
+}
+
 is(canonicalize_allergens_taxonomy_tag("en", "egg"),
 	"en:eggs", "Testing canonicalize_allergens_taxonomy_tag for egg (en)");
 is(canonicalize_allergens_taxonomy_tag("fr", "fromage"),
