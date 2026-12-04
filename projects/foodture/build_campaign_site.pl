@@ -770,16 +770,70 @@ including %d with at least 95%% of the ingredients recognized (Full Coverage: %.
 				. "</small>";
 		}
 		$html .= sprintf(
-			qq{<tr class="row" data-status="%s" data-search="%s"><td>%s</td><td><span class="badge %s">%s</span></td><td class="counts">%s</td><td class="details-col">%s</td></tr>\n},
-			$r->{status}, h($search), $category, $r->{status}, h($r->{status_label}),
+			qq{<tr class="row" data-status="%s" data-aisle="%s" data-search="%s"><td>%s</td><td><span class="badge %s">%s</span></td><td class="counts">%s</td><td class="details-col">%s</td></tr>\n},
+			$r->{status}, h(aisle_of($r)), h($search), $category, $r->{status}, h($r->{status_label}),
 			$counts, $product
 		);
 	}
 	return $html . "</table></div>\n";
 }
 
-# Status filters, with the number of categories of each status
-sub filters ($counts_ref) {
+# Supermarket aisles mapped from FoodEx2 l1/l2 groups (ordered as in a typical store)
+my @aisles_order = (
+	'Fruits & Vegetables',
+	'Dairy & Eggs',
+	'Meat & Poultry',
+	'Fish & Seafood',
+	'Plant-based Alternatives',
+	'Bakery, Cereals & Pasta',
+	'Prepared Meals & Salads',
+	'Pantry, Oils & Condiments',
+	'Snacks & Sweets',
+	'Beverages',
+	'Alcoholic Beverages',
+	'Health & Supplements',
+	'Other',
+);
+
+my %l1_to_aisle = (
+	'Fruit and fruit products' => 'Fruits & Vegetables',
+	'Vegetables and vegetable products' => 'Fruits & Vegetables',
+	'Starchy roots or tubers and products thereof, sugar plants' => 'Fruits & Vegetables',
+	'Milk and dairy products' => 'Dairy & Eggs',
+	'Meat and meat products' => 'Meat & Poultry',
+	'Fish and seafood' => 'Fish & Seafood',
+	'Alternative products (outside of FoodEx)' => 'Plant-based Alternatives',
+	'Grains and grain-based products' => 'Bakery, Cereals & Pasta',
+	'Composite dishes' => 'Prepared Meals & Salads',
+	'Animal and vegetable fats and oils and primary derivatives thereof' => 'Pantry, Oils & Condiments',
+	'Seasoning, sauces and condiments' => 'Pantry, Oils & Condiments',
+	'Legumes, nuts, oilseeds and spices' => 'Pantry, Oils & Condiments',
+	'Sugar and similar, confectionery and water-based sweet desserts' => 'Snacks & Sweets',
+	'Water and water-based beverages' => 'Beverages',
+	'Fruit and vegetable juices and nectars (including concentrates)' => 'Beverages',
+	'Coffee, cocoa, tea and infusions' => 'Beverages',
+	'Alcoholic beverages' => 'Alcoholic Beverages',
+);
+
+# Returns the supermarket aisle name for a campaign category row ($r) using FoodEx2 l1/l2
+sub aisle_of ($r) {
+	my $l1 = $r->{l1} // '';
+	my $l2 = $r->{l2} // '';
+	my $cat = $r->{off_category} // '';
+	my $name = lc($r->{foodex2_name} // '');
+	return 'Bakery, Cereals & Pasta' if $cat eq 'en:pizza-dough';
+	return 'Snacks & Sweets'
+		if ($l2 eq 'Fine bakery wares') or ($l2 eq 'Fried or extruded cereal, seed or root-based products');
+	return 'Plant-based Alternatives' if $l2 eq 'Meat and dairy imitates';
+	return 'Health & Supplements' if $l2 eq 'Food supplements and similar preparations';
+	return $l1_to_aisle{$l1} if exists $l1_to_aisle{$l1};
+	return 'Fish & Seafood' if ($name =~ /fish/) or ($cat =~ /fish/);
+	return 'Meat & Poultry' if ($name =~ /meat/) or ($cat =~ /meat/);
+	return 'Other';
+}
+
+# Status and aisle filters, with the number of categories of each status/aisle
+sub filters ($counts_ref, $aisle_counts_ref) {
 	my $html = '';
 	foreach my $status (['MISSING', 'no product'], ['INCOMPLETE', 'incomplete only'], ['OK', 'complete']) {
 		my ($code, $label) = @$status;
@@ -788,6 +842,13 @@ sub filters ($counts_ref) {
 			. ($counts_ref->{$code} // 0)
 			. " $label</span></label>\n";
 	}
+	$html .= qq{<label>Aisle <select id="f-aisle">\n<option value="">All aisles</option>\n};
+	foreach my $aisle (@aisles_order) {
+		my $n = $aisle_counts_ref->{$aisle} // 0;
+		next if not $n;
+		$html .= sprintf(qq{<option value="%s">%s (%d)</option>\n}, h($aisle), h($aisle), $n);
+	}
+	$html .= "</select></label>\n";
 	return $html . <<'HTML';
 <label><input type="search" id="f-text" placeholder="Search a category"></label>
 <span id="f-count" class="muted"></span>
@@ -799,17 +860,21 @@ my $filters_script = <<'HTML';
 (function () {
 	var select = document.getElementById('f-country');
 	select.addEventListener('change', function () { location.href = select.value; });
+	var aisle = document.getElementById('f-aisle');
 	var text = document.getElementById('f-text');
 	var statuses = document.querySelectorAll('.f-status');
 	var count = document.getElementById('f-count');
 	function apply() {
 		var wanted = {};
 		statuses.forEach(function (s) { wanted[s.value] = s.checked; });
+		var selectedAisle = aisle ? aisle.value : '';
 		var t = text.value.trim().toLowerCase(), shown = 0;
 		document.querySelectorAll('section.country').forEach(function (section) {
 			var visible = 0;
 			section.querySelectorAll('tr.row').forEach(function (row) {
-				var ok = wanted[row.dataset.status] && (!t || row.dataset.search.indexOf(t) >= 0);
+				var ok = wanted[row.dataset.status]
+					&& (!selectedAisle || row.dataset.aisle === selectedAisle)
+					&& (!t || row.dataset.search.indexOf(t) >= 0);
 				row.classList.toggle('hidden', !ok);
 				if (ok) { visible++; }
 			});
@@ -818,6 +883,7 @@ my $filters_script = <<'HTML';
 		});
 		count.textContent = shown + ' categories shown';
 	}
+	if (aisle) { aisle.addEventListener('change', apply); }
 	text.addEventListener('input', apply);
 	statuses.forEach(function (s) { s.addEventListener('change', apply); });
 	apply();
@@ -999,6 +1065,16 @@ sub status_counts ($country) {
 	return \%counts;
 }
 
+# Returns a hashref of {aisle => count} for a country (or all rows if $country is undef)
+sub aisle_counts ($country = undef) {
+	my %counts = ();
+	foreach my $r (@rows) {
+		next if defined $country and $r->{country} ne $country;
+		$counts{aisle_of($r)}++;
+	}
+	return \%counts;
+}
+
 # "How you can help" box at the top of the country pages, for people who do not know Open Food Facts
 # (e.g. members of a partner organization)
 my $app_links = <<'HTML';
@@ -1118,7 +1194,7 @@ foreach my $country (@country_names) {
 		. "</h2>\n"
 		. qq{<div class="filters">\n}
 		. country_select($country)
-		. filters(status_counts($country))
+		. filters(status_counts($country), aisle_counts($country))
 		. "</div>\n"
 		. qq{<section class="country">\n}
 		. country_table($country, 0)
@@ -1165,7 +1241,7 @@ foreach my $country (@country_names) {
 		. $foodture_intro
 		. qq{<div class="filters">\n}
 		. country_select('*')
-		. filters(\%counts)
+		. filters(\%counts, aisle_counts())
 		. "</div>\n";
 	foreach my $country (@foodture_names, @other_names) {
 		$body .= qq{<section class="country">\n};
@@ -1425,6 +1501,7 @@ sub round1 ($value) {
 				{
 				category_tag => $category_tag,
 				category_name => $r->{off_category_name_en},
+				aisle => aisle_of($r),
 				code => $has_code ? $r->{code} : '',
 				has_code => $has_code ? JSON::MaybeXS::true : JSON::MaybeXS::false,
 				status => $has_code ? 'In database' : 'Needs photo / barcode',
