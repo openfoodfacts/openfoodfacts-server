@@ -2142,6 +2142,37 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'et-oils-and-fats',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos, vitamiinid (C, D, B9, K2, PP).",
+		}
+	],
+	[
+		'et-sh-sub-ingredients',
+		{
+			lc => "et",
+			ingredients_text =>
+				"emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), vürtsid (sh.kaneel), sheaõli, sool.",
+		}
+	],
+	[
+		'et-sh-without-brackets',
+		{
+			lc => "et",
+			ingredients_text => "maitsetaimed sh seller, vürtsid, suhkur, maltodekstriin.",
+		}
+	],
+	[
+		'et-cocoa-claims',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, kakaovõi, kakaomass. Kakao: vähemalt 30% piimašokolaadis. Šokolaadis kakaod vähemalt 47%. Piimašokolaad sisaldab lisaks kakaovõile ka teisi taimseid rasvu. Tume šokolaad Kakao sisaldus vähemalt 50%. Sisaldab fenüülalaniini allikat.",
+		}
+	],
+	[
 		'lv-frequent-unknown-ingredients',
 		{
 			lc => "lv",
@@ -2242,6 +2273,14 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "lv",
 			ingredients_text =>
 				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
+	[
+		'et-frequent-unknown-ingredients-round-2',
+		{
+			lc => "et",
+			ingredients_text =>
+				"naatriumvesinik glutamaat, tokoferoolide segu, kaaliumfosfaadid, modifitseeritud riisitärklis, sojavalgud, tapiokitärklis, sojavalgu kontsentraat, suhkruhernes, maasikad, musta porgandi mahlakontsentraat, kohupiim, piimavalk, porgandid, tekstureeritud hernevalk, riisi valk, pärmi ekstrakt, loorberilehed, rosinad, rasvata piimapulber, rasvata piima pulber, piimhappebakter, piimhappekultuur, sojaletsitiinid, roosuhkur, maisiõli, piimavadaku pulber, sheapähkliõli, võiseemikurasv, kookoserasv, palmituumarasv, päevalillerasv, vitamiin d3.",
 		}
 	],
 );

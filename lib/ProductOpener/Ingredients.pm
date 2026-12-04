@@ -3523,6 +3523,14 @@ Text to analyze
 								'^convient aux',
 							],
 
+							'et' => [
+								'^(?:Kakao )?vähemalt(?: \d{1,3}\s*% piimašokolaadis)?$',
+								'^Šokolaadis kakaod vähemalt',
+								'^(?:(?:Tume |piima)?šokolaad\s?-?\s?)?Kakao ?sisaldus(?: šokolaadis)? vähemalt',
+								'^(?:Piimašokolaad )?sisaldab lisaks kakaovõile (?:ka )?(?:teisi|muid) taimseid rasvu',
+								'^Sisaldab fenüülalaniini allikat$',
+							],
+
 							'fi' => [
 								'^(?:Täysjyvää|Kauraa) \d{1,3}\s*% leivän viljasta ja \d{1,3}\s*% leivän painosta$',
 								'^jyviä ja siemeniä \d{1,3}\s*% leivontaan käytettyjen jauhojen määrästä$',
@@ -5928,6 +5936,7 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 	my $a_of_b;
 
 	if (   ($ingredients_lc eq "en")
+		or ($ingredients_lc eq "et")
 		or ($ingredients_lc eq "hr")
 		or ($ingredients_lc eq "lt")
 		or ($ingredients_lc eq "lv")
@@ -6126,6 +6135,7 @@ sub normalize_vitamin ($lc, $a) {
 	if ($a =~ /^[a-z][a-z]?-? ?\d?\d?$/i) {
 		($lc eq 'ca') and return "vitamina $a";
 		($lc eq 'es') and return "vitamina $a";
+		($lc eq 'et') and return "$a-vitamiin";
 		($lc eq 'fr') and return "vitamine $a";
 		($lc eq 'fi') and return "$a-vitamiini";
 		($lc eq 'it') and return "vitamina $a";
@@ -6141,6 +6151,32 @@ sub normalize_vitamin ($lc, $a) {
 	}
 }
 
+my %vitamins_word = (
+	bg => "витамини",
+	ca => "vitamines",
+	cs => "vitamíny",
+	da => "vitaminer",
+	de => "vitamine",
+	es => "vitaminas",
+	et => "vitamiinid",
+	fi => "vitamiinit",
+	fr => "vitamines",
+	hr => "vitamini",
+	hu => "vitaminok",
+	is => "vítamín",
+	it => "vitamine",
+	nb => "vitaminer",
+	nl => "vitaminen",
+	pl => "witaminy",
+	pt => "vitaminas",
+	ro => "vitamine",
+	ru => "витамины",
+	sk => "vitamíny",
+	sl => "vitamini",
+	sr => "vitamini",
+	sv => "vitaminer",
+);
+
 sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
 
 	# do not match anything if we don't have a translation for "and"
@@ -6153,23 +6189,7 @@ sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
 	$log->debug("splitting vitamins", {vitamins_list => $vitamins_list, vitamins => \@vitamins}) if $log->is_debug();
 
 	# first output "vitamines," so that the current additive class is set to "vitamins"
-	my $split_vitamins_list;
-
-	if ($lc eq 'da' || $lc eq 'nb' || $lc eq 'sv') {$split_vitamins_list = "vitaminer"}
-	elsif ($lc eq 'bg') {$split_vitamins_list = "витамини"}
-	elsif ($lc eq 'de' || $lc eq 'it' || $lc eq 'ro') {$split_vitamins_list = "vitamine"}
-	elsif ($lc eq 'ca') {$split_vitamins_list = "vitamines"}
-	elsif ($lc eq 'cs' || $lc eq 'sk') {$split_vitamins_list = "vitamíny"}
-	elsif ($lc eq 'es' || $lc eq 'pt') {$split_vitamins_list = "vitaminas"}
-	elsif ($lc eq 'fr') {$split_vitamins_list = "vitamines"}
-	elsif ($lc eq 'fi') {$split_vitamins_list = "vitamiinit"}
-	elsif ($lc eq 'hr' || $lc eq 'sl' || $lc eq 'sr') {$split_vitamins_list = "vitamini"}
-	elsif ($lc eq 'hu') {$split_vitamins_list = "vitaminok"}
-	elsif ($lc eq 'nl') {$split_vitamins_list = "vitaminen"}
-	elsif ($lc eq 'is') {$split_vitamins_list = "vítamín"}
-	elsif ($lc eq 'pl') {$split_vitamins_list = "witaminy"}
-	elsif ($lc eq 'ru') {$split_vitamins_list = "витамины"}
-	else {$split_vitamins_list = "vitamins"}
+	my $split_vitamins_list = $vitamins_word{$lc} // "vitamins";
 
 	$split_vitamins_list .= ", " . join(", ", map {normalize_vitamin($lc, $_)} @vitamins);
 
@@ -7610,6 +7630,21 @@ my %ingredients_categories_and_types = (
 		},
 	],
 
+	et => [
+		# oils
+		{
+			categories => ["taimne õli", "taimsed õlid",],
+			types => ["palmituuma", "päevalille", "kookose", "kookos", "palmi", "rapsi", "shea",],
+			alternate_names => ["<type>õli"],
+		},
+		# fats
+		{
+			categories => ["taimne rasv", "taimsed rasvad",],
+			types => ["palmituuma", "võiseemiku", "päevalille", "kookose", "kookos", "palmi", "rapsi", "shea",],
+			alternate_names => ["<type>rasv"],
+		},
+	],
+
 	fr => [
 		# huiles
 		{
@@ -8116,6 +8151,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "cs")
 				or ($ingredients_lc eq "da")
 				or ($ingredients_lc eq "de")
+				or ($ingredients_lc eq "et")
 				or ($ingredients_lc eq "hr")
 				or ($ingredients_lc eq "lt")
 				or ($ingredients_lc eq "lv")
@@ -8732,6 +8768,24 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "lõhna - ja maitseaine" -> "lõhna- ja maitseaine"
 	if ($ingredients_lc eq "et") {
 		$text =~ s/(\p{L}) - ((?:$and_without_spaces)\s)/$1- $2/ig;
+		# "taimsed rasvad (rapsi-, palmi-, kookos-)" -> "taimsed rasvad (rapsi, palmi, kookos)"
+		$text =~ s/(\p{L})-(?=\s*[,)])/$1/g;
+		# "Kakao: vähemalt 30% piimašokolaadis" is a cocoa content claim, not cocoa with a sub-ingredient
+		$text =~ s/\b(kakao):\s*(?=vähemalt\b)/$1 /ig;
+	}
+
+	# "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
+	if (defined $variable_proportions{$ingredients_lc}) {
+		$text =~ s/\s*\b(?:$variable_proportions{$ingredients_lc})\b\s*/ /ig;
+	}
+
+	# "including" introduces sub-ingredients of the preceding ingredient. Without brackets, only the first item is nested:
+	# "vürtsid (sh sinep, must pipar)" -> "vürtsid (sinep, must pipar)"
+	# "maitsetaimed sh seller, vürtsid" -> "maitsetaimed (seller), vürtsid"
+	if (defined $including{$ingredients_lc}) {
+		my $including = $including{$ingredients_lc};
+		$text =~ s/\(\s*\b(?:$including)(?:\s+|(?<=\.))/(/ig;
+		$text =~ s/(?<=[\p{L}_])\s+\b(?:$including)\s+([^,;:()\[\]]+?)(?=\s*(?:[,;:)\]]|\.\s|\.?$))/ ($1)/ig;
 	}
 
 	# mono-, di-, tri-, tetra- and poly- prefixes followed by "and" and another prefix:
