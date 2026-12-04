@@ -1,0 +1,137 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "28205",
+         "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+         "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+         "id" : "en:pork-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 66.6666666666667,
+         "percent_max" : 100,
+         "percent_min" : 33.3333333333333,
+         "text" : "Viande de porc",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_proxy_food_code" : "6101",
+         "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
+         "ecobalyse_name" : "Viande de boeuf sans os par défaut",
+         "id" : "en:beef-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "viande de bœuf",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "sel",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:pork-meat",
+         "en:beef-meat"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-meat",
+         "en:beef-meat"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 3,
+   "ingredients_n_tags" : [
+      "3",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:pork-meat",
+      "en:beef-meat",
+      "en:salt"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:beef-meat",
+      "en:beef",
+      "en:salt"
+   ],
+   "ingredients_text" : "Viande de porc, viande de bœuf, sel. 100 g de salami biologique sont élaborés à partir de 92 g de viande de porc et 46 g de viande de bœuf. 100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4,6 g de farine de blé, 0,5 g de farine de riz complet et 29 g de semoule de maïs complet.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 3,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 3,
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "viande de porc",
+         "quantity" : "92 g",
+         "quantity_g" : 92,
+         "text" : "100 g de salami biologique sont élaborés à partir de 92 g de viande de porc et 46 g de viande de bœuf"
+      },
+      {
+         "id" : "en:beef-meat",
+         "ingredient" : "viande de bœuf",
+         "quantity" : "46 g",
+         "quantity_g" : 46,
+         "text" : "100 g de salami biologique sont élaborés à partir de 92 g de viande de porc et 46 g de viande de bœuf"
+      },
+      {
+         "id" : "en:whole-wheat-flour",
+         "ingredient" : "farine de blé complet",
+         "quantity" : "47 g",
+         "quantity_g" : 47,
+         "text" : "100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4.6% de farine de blé, 0.5% de farine de riz complet et 29 g de semoule de maïs complet"
+      },
+      {
+         "id" : "en:wheat-flour",
+         "ingredient" : "farine de blé",
+         "percent" : 4.6,
+         "text" : "100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4.6% de farine de blé, 0.5% de farine de riz complet et 29 g de semoule de maïs complet"
+      },
+      {
+         "id" : "en:brown-rice-flour",
+         "ingredient" : "farine de riz complet",
+         "percent" : 0.5,
+         "text" : "100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4.6% de farine de blé, 0.5% de farine de riz complet et 29 g de semoule de maïs complet"
+      },
+      {
+         "id" : "en:wholegrain-maize-semolina",
+         "ingredient" : "semoule de maïs complet",
+         "quantity" : "29 g",
+         "quantity_g" : 29,
+         "text" : "100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4.6% de farine de blé, 0.5% de farine de riz complet et 29 g de semoule de maïs complet"
+      }
+   ],
+   "unknown_ingredients_n" : 0
+}

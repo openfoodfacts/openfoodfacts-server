@@ -1,0 +1,180 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "28205",
+         "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+         "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+         "id" : "en:pork-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 60,
+         "percent_max" : 100,
+         "percent_min" : 20,
+         "text" : "Schweinefleisch",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_proxy_food_code" : "6101",
+         "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
+         "ecobalyse_name" : "Viande de boeuf sans os par défaut",
+         "id" : "en:beef-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 20,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "Rindfleisch",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "Speisesalz",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_proxy_id" : "06dffb5c-07ad-48de-9630-632f4c84e02d",
+         "ecobalyse_proxy_name" : "Sirop de glucose FR ou UE ou par défaut -2025-",
+         "id" : "en:dextrose",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "Dextrose",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:spice",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "Gewürze",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:pork-meat",
+         "en:beef-meat"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-meat",
+         "en:beef-meat"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "de",
+   "ingredients_n" : 5,
+   "ingredients_n_tags" : [
+      "5",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:pork-meat",
+      "en:beef-meat",
+      "en:salt",
+      "en:dextrose",
+      "en:spice"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:beef-meat",
+      "en:beef",
+      "en:salt",
+      "en:dextrose",
+      "en:glucose",
+      "en:monosaccharide",
+      "en:added-sugar",
+      "en:spice",
+      "en:condiment"
+   ],
+   "ingredients_text" : "Schweinefleisch, Rindfleisch, Speisesalz, Dextrose, Gewürze. 100 g Salami werden aus 108 g Schweinefleisch und 20 g Rindfleisch hergestellt. 100 g Salami, hergestellt aus 119 g Schweinefleisch und 21 g Rindfleisch. 100 g Salami werden hergestellt aus 60 g Hähnchenfleisch, 54 g Putenfleisch und 11 g Palmfett.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 5,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:spice"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 5,
+   "lc" : "de",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "Schweinefleisch",
+         "quantity" : "108 g",
+         "quantity_g" : 108,
+         "text" : "100 g Salami werden aus 108 g Schweinefleisch und 20 g Rindfleisch hergestellt"
+      },
+      {
+         "id" : "en:beef-meat",
+         "ingredient" : "Rindfleisch",
+         "quantity" : "20 g",
+         "quantity_g" : 20,
+         "text" : "100 g Salami werden aus 108 g Schweinefleisch und 20 g Rindfleisch hergestellt"
+      },
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "Schweinefleisch",
+         "quantity" : "119 g",
+         "quantity_g" : 119,
+         "text" : "100 g Salami, hergestellt aus 119 g Schweinefleisch und 21 g Rindfleisch"
+      },
+      {
+         "id" : "en:beef-meat",
+         "ingredient" : "Rindfleisch",
+         "quantity" : "21 g",
+         "quantity_g" : 21,
+         "text" : "100 g Salami, hergestellt aus 119 g Schweinefleisch und 21 g Rindfleisch"
+      },
+      {
+         "id" : "de:hähnchenfleisch",
+         "ingredient" : "Hähnchenfleisch",
+         "quantity" : "60 g",
+         "quantity_g" : 60,
+         "text" : "100 g Salami werden hergestellt aus 60 g Hähnchenfleisch, 54 g Putenfleisch und 11 g Palmfett"
+      },
+      {
+         "id" : "de:putenfleisch",
+         "ingredient" : "Putenfleisch",
+         "quantity" : "54 g",
+         "quantity_g" : 54,
+         "text" : "100 g Salami werden hergestellt aus 60 g Hähnchenfleisch, 54 g Putenfleisch und 11 g Palmfett"
+      },
+      {
+         "id" : "en:palm-fat",
+         "ingredient" : "Palmfett",
+         "quantity" : "11 g",
+         "quantity_g" : 11,
+         "text" : "100 g Salami werden hergestellt aus 60 g Hähnchenfleisch, 54 g Putenfleisch und 11 g Palmfett"
+      }
+   ],
+   "unknown_ingredients_n" : 0
+}

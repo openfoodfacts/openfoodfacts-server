@@ -72,6 +72,7 @@ BEGIN {
 		%non_ingredient_statements
 
 		%prepared_with
+		%prepared_with_end
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
@@ -562,15 +563,23 @@ including localized strings like "minimum"
 =cut
 
 # prepared with
+# e.g. "prepared with 50g of fruits per 100g", "100 g of product are made from 130 g of pork"
 %prepared_with = (
-	en => "(?:made|prepared|produced) with",
+	en => "(?:made|prepared|produced) (?:with|from)",
 	da => "fremstillet af",
+	# "100 g Salami werden aus 128 g Schweinefleisch hergestellt", "100 g Salami, hergestellt aus 119 g Schweinefleisch"
+	de => "(?:hergestellt|zubereitet) (?:aus|mit)|(?:werden|wurden|wird|sind|ist) (?:aus|mit)",
 	es => "elabora con",
-	fr => "(?:(?:é|e)labor(?:é|e)|fabriqu(?:é|e)|pr(?:é|e)par(?:é|e)|produit)(?:e)?(?:s)? (?:avec|à partir)",
+	fr => "(?:(?:é|e)labor(?:é|e)|fabriqu(?:é|e)|pr(?:é|e)par(?:é|e)|produit)(?:e)?(?:s)? (?:avec|(?:à|a) partir)",
 	hr => "(?:proizvedeno od|sadrži)",
-	nl => "bereid met",
+	# "100 g pancetta wordt bereid uit 125 g varkensvlees"
+	nl => "bereid (?:met|uit)",
 	sv => "är|med",
 );
+
+# end of a "prepared with" phrase, for languages that put the verb after the ingredients
+# e.g. "100 g Salami werden aus 128 g Schweinefleisch hergestellt"
+%prepared_with_end = (de => "hergestellt|zubereitet",);
 
 %min_regexp = (
 	en => "min|min\.|minimum",
