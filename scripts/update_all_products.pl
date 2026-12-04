@@ -1605,7 +1605,7 @@ while (my $product_ref = $cursor->next) {
 			# Create a new version of the product and create a new .sto file
 			# Useful when we actually change a value entered by a user
 			if ((defined $User_id) and ($User_id ne '') and ($product_values_changed or $force_new_version)) {
-				store_product($User_id, $product_ref, "update_all_products.pl - " . $comment);
+				store_product($User_id, $product_ref, "update_all_products.pl - " . $comment, undef, 1);
 				$products_new_version_created++;
 			}
 			# Otherwise, we silently update the .sto file of the last version
@@ -1666,7 +1666,7 @@ while (my $product_ref = $cursor->next) {
 						print STDERR ". Pushed to Redis stream";
 						push_product_update_to_redis($product_ref,
 							{"userid" => 'update_all_products', "comment" => $comment},
-							"reprocessed");
+							"reprocessed", 1);
 					}
 				}
 				else {
