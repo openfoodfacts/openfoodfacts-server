@@ -156,7 +156,8 @@ while (my $line = <$csv_fh>) {
 				"userid" => 'remove-duplicates-bot',
 				"comment" => "duplicate product: keep product on $kept_flavor, remove from $flavor"
 			},
-			"deleted"
+			"deleted",
+			1
 		);
 	}
 }
