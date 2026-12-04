@@ -85656,7 +85656,7 @@ ciqual_proxy_food_name:en: Fish, cooked (average)
 description:en: Fish are gill-bearing aquatic craniate animals that lack limbs with digits.
 ecobalyse_proxy_alias:en: fish-secondary-ingredient-default
 ecobalyse_proxy_category:en: other_food_items
-ecobalyse_proxy_default_origin:en:
+ecobalyse_proxy_default_origin:en: 
 ecobalyse_proxy_id:en: cacf491b-5529-4e0c-af3f-75ab1d007659
 ecobalyse_proxy_name:fr: Poissons ingrédients secondaires Origine Inconnue
 ecobalyse_proxy_origins_en_europe_and_maghreb_alias:en: fish-secondary-ingredient-eu
@@ -85792,6 +85792,14 @@ vegetarian:en: no
 # zh-tw:魚
 wikidata:en: Q600396
 wikipedia:en: https://en.wikipedia.org/wiki/Fish
+
+< en: fish
+en: sturgeon
+de: stör
+es: esturión
+fr: esturgeon
+it: storione
+pt: esturjão
 
 < en: fish
 en: flat fish
@@ -85931,6 +85939,13 @@ hr: srna
 it: uova di pesce
 wikidata:en: Q219426
 wikipedia:en: https://en.wikipedia.org/wiki/Roe
+
+< en: roe
+en: sturgeon roe
+es: huevas de esturión
+fr: oeufs d'esturgeon, œufs d'esturgeon
+it: uova di storione
+pt: ovas de esturjão
 
 < en: fish
 en: Salema
