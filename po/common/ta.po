@@ -42,7 +42,7 @@ msgstr "உலகெங்கிலும் உள்ள அழகுசாத�
 
 msgctxt "tagline_obf"
 msgid "Open Beauty Facts gathers information and data on cosmetic products from around the world."
-msgstr "Open Beauty Facts, உலகம் முழுவதிலுமிருந்து அழகுசாதனப் பொருட்கள் குறித்த தகவல்களையும் தரவுகளையும் சேகரிக்கிறது."
+msgstr "Open Beauty Facts உலகம் முழுவதிலுமிருந்து அழகுசாதனப் பொருட்கள் குறித்த தகவல்களையும் தரவுகளையும் சேகரிக்கிறது."
 
 msgctxt "footer_tagline_obf"
 msgid "A collaborative, free and open database of cosmetic products from around the world."
@@ -63,7 +63,7 @@ msgstr "மற்றும் பங்களிப்பாளர்களு�
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "Open Beauty Facts தயாரிப்புத் தேடலைத் திறக்கவும்"
+msgstr "Open Beauty Facts தயாரிப்புத் தேடல்"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -154,7 +154,7 @@ msgstr "உலகெங்கிலும் உள்ள பொருட்க�
 
 msgctxt "tagline_opff"
 msgid "Open Pet Food Facts gathers information and data on pet food products from around the world."
-msgstr "Open Pet Food Facts உலகெங்கிலும் உள்ள பல்வேறு வகையான தயாரிப்புகள்பற்றிய தகவல்களையும் தரவையும் சேகரிக்கிறது."
+msgstr "Open Pet Food Facts உலகெங்கிலும் உள்ள செல்லப்பிராணி உணவுப் பொருட்கள் பற்றிய தகவல்களையும் தரவையும் சேகரிக்கிறது."
 
 msgctxt "footer_tagline_opff"
 msgid "A collaborative, free and open database of pet food products from around the world."
@@ -1545,6 +1545,14 @@ msgstr ""
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "menu_discover_link"
 msgid "/discover"
+msgstr ""
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "பின்செல்"
+
+msgctxt "search_country"
+msgid "Search for a country…"
 msgstr ""
 
 msgctxt "mission_"
@@ -3104,6 +3112,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr ""
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr ""
@@ -3162,6 +3174,10 @@ msgstr ""
 
 msgctxt "wikipedia"
 msgid "Wikipedia"
+msgstr ""
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
 msgstr ""
 
 msgctxt "additives_classes"
@@ -5179,7 +5195,7 @@ msgstr ""
 # Numerical score for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_score"
 msgid "Green-Score score"
-msgstr "Green-Score ஸ்கோர்"
+msgstr "Green-Score மதிப்பெண்"
 
 # Letter grade from A to E for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_grade"
@@ -5610,7 +5626,7 @@ msgstr "துல்லியமான வகை இல்லை."
 
 msgctxt "environmental_score_unknown_call_to_help"
 msgid "We could not compute the Green-Score of this product as it is missing some data, could you help complete it?"
-msgstr "இந்தத் தயாரிப்பில் சில தரவு இல்லாததால், அதன் Green-Score எங்களால் கணக்கிட முடியவில்லை, அதை முடிக்க உதவ முடியுமா?"
+msgstr "இந்தத் தயாரிப்பில் சில தரவு இல்லாததால், அதன் Green-Score-ஐ எங்களால் கணக்கிட முடியவில்லை, அதை முடிக்க உதவ முடியுமா?"
 
 msgctxt "org_list_of_gs1_gln_description"
 msgid "GS1 data is automatically associated with an OFF organization identifier that corresponds to the GS1 partyName field. To change the OFF organization identifier, you can directly assign 1 or more GS1 GLN identifiers."
@@ -5740,7 +5756,7 @@ msgstr ""
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
-msgstr "தயாரிப்பு போதுமான துல்லியமான வகையைக் கொண்டிருந்தால் மட்டுமே Green-Score கணக்கிட முடியும்."
+msgstr "தயாரிப்பு போதுமான துல்லியமான வகையைக் கொண்டிருந்தால் மட்டுமே Green-Score-ஐக் கணக்கிட முடியும்."
 
 msgctxt "environmental_score_add_more_precise_category"
 msgid "You can modify the product page to add a more precise category."
@@ -5752,7 +5768,7 @@ msgstr "நீங்கள் இந்தத் தயாரிப்பின�
 
 msgctxt "environmental_score_warning_missing_information"
 msgid "Warning: some information necessary to calculate the Green-Score with precision is not provided (see the details of the calculation below)."
-msgstr "எச்சரிக்கை: Green-Scoreத் துல்லியமாகக் கணக்கிடத் தேவையான சில தகவல்கள் வழங்கப்படவில்லை (கீழே உள்ள கணக்கீட்டின் விவரங்களைப் பார்க்கவும்)."
+msgstr "எச்சரிக்கை: Green-Score-ஐத் துல்லியமாகக் கணக்கிடத் தேவையான சில தகவல்கள் வழங்கப்படவில்லை (கீழே உள்ள கணக்கீட்டின் விவரங்களைப் பார்க்கவும்)."
 
 msgctxt "environmental_score_add_missing_information"
 msgid "You can edit the product to add the missing information."
@@ -6297,6 +6313,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr ""
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr ""
@@ -6625,6 +6646,102 @@ msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr ""
 
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "பகிர்க"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
+
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
@@ -6681,7 +6798,7 @@ msgstr ""
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "இந்த தயாரிப்புக்கு எங்களிடம் உள்ள வகை Green-Score கணக்கிடும் அளவுக்கு துல்லியமாக இல்லை. இன்னும் துல்லியமான தயாரிப்பு வகையைச் சேர்க்க முடியுமா?"
+msgstr "இந்த தயாரிப்புக்கு எங்களிடம் உள்ள வகை Green-Score-ஐக் கணக்கிடும் அளவுக்கு துல்லியமாக இல்லை. இன்னும் துல்லியமான தயாரிப்பு வகையைச் சேர்க்க முடியுமா?"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
@@ -7306,7 +7423,7 @@ msgstr ""
 
 msgctxt "nutriscore_new_computation_title"
 msgid "Discover the new Nutri-Score!"
-msgstr "புதிய Nutri-Score கண்டறியவும்!"
+msgstr "புதிய Nutri-Score-ஐக் கண்டறியவும்!"
 
 msgctxt "nutriscore_new_computation_description"
 msgid "<p>The computation of the Nutri-Score is evolving to provide better recommendations based on the latest scientific evidence.</p><p>Main improvements:</p><ul><li>Better score for some fatty fish and oils rich in good fats</li><li>Better score for whole products rich in fiber</li><li>Worse score for products containing a lot of salt or sugar</li><li>Worse score for red meat (compared to poultry)</li></ul>"
@@ -7314,7 +7431,7 @@ msgstr ""
 
 msgctxt "nutriscore_new_computation_link_text"
 msgid "Discover all the improvements of the new Nutri-Score"
-msgstr "புதிய Nutri-Score அனைத்து மேம்பாடுகளையும் கண்டறியவும்"
+msgstr "புதிய Nutri-Score-இன் அனைத்து மேம்பாடுகளையும் கண்டறியவும்"
 
 msgctxt "nutriscore_explanation_what_it_is"
 msgid "The Nutri-Score is a logo on the overall nutritional quality of products."
@@ -7848,7 +7965,7 @@ msgstr "இந்தப் படத்தை எங்கள் மதிப்
 
 msgctxt "missing_serving_size_value_and_or_unit"
 msgid "We are missing the serving size value and/or unit to calculate the Nutri-Score"
-msgstr "Nutri-Score கணக்கிடுவதற்கான பரிமாறும் அளவு மதிப்பு மற்றும்/அல்லது அலகு எங்களிடம் இல்லை."
+msgstr "Nutri-Score-ஐக் கணக்கிடுவதற்கான பரிமாறும் அளவு மதிப்பு மற்றும்/அல்லது அலகு எங்களிடம் இல்லை."
 
 msgctxt "bottom_content_split"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts.<br/><b>Thank you!</b>"
@@ -7954,7 +8071,7 @@ msgstr "தேவையற்ற பொருட்கள்"
 
 msgctxt "attribute_unwanted_ingredients_note"
 msgid "This preference is based on Open Food Facts' understanding of the ingredient list and may not be accurate, always check the product yourself."
-msgstr "இந்த விருப்பம் மூலப்பொருள் பட்டியலைப் பற்றிய Open Food Facts புரிதலை அடிப்படையாகக் கொண்டது மற்றும் துல்லியமாக இருக்காது, எப்போதும் தயாரிப்பை நீங்களே சரிபார்க்கவும்."
+msgstr "இந்த விருப்பம் மூலப்பொருள் பட்டியலைப் பற்றிய Open Food Facts-இன் புரிதலை அடிப்படையாகக் கொண்டது மற்றும் துல்லியமாக இருக்காது, எப்போதும் தயாரிப்பை நீங்களே சரிபார்க்கவும்."
 
 msgctxt "presence_of_unwanted_ingredients_unknown"
 msgid "Presence of unwanted ingredients unknown"
@@ -7982,7 +8099,7 @@ msgstr "எங்களுக்கு இது தெரியவில்ல�
 
 msgctxt "attribute_group_ingredients_analysis_warning"
 msgid "Those preferences are based on Open Food Facts' understanding of the ingredient list and there is always a possibility that it may not be accurate or complete, always check the product yourself."
-msgstr "அந்த விருப்பத்தேர்வுகள் மூலப்பொருள் பட்டியலைப் பற்றிய Open Food Facts புரிதலை அடிப்படையாகக் கொண்டவை, மேலும் அது துல்லியமாகவோ அல்லது முழுமையாகவோ இல்லாமல் இருக்க எப்போதும் வாய்ப்பு உள்ளது, எப்போதும் தயாரிப்பை நீங்களே சரிபார்க்கவும்."
+msgstr "அந்த விருப்பத்தேர்வுகள் மூலப்பொருள் பட்டியலைப் பற்றிய Open Food Facts-இன் புரிதலை அடிப்படையாகக் கொண்டவை, மேலும் அது துல்லியமாகவோ அல்லது முழுமையாகவோ இல்லாமல் இருக்க எப்போதும் வாய்ப்பு உள்ளது, எப்போதும் தயாரிப்பை நீங்களே சரிபார்க்கவும்."
 
 msgctxt "external_sources_empreinte_souffrance_name"
 msgid "Suffering Footprint"
@@ -8266,6 +8383,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"

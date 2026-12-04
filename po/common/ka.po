@@ -63,7 +63,7 @@ msgstr "და <a href=\"https://www.facebook.com/groups/OpenBeautyFacts/\">Face
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "გახსენით Open Beauty Facts პროდუქტის ძიება"
+msgstr "Open Beauty Facts პროდუქტის ძიება"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -1063,7 +1063,7 @@ msgstr "https://wiki.openfoodfacts.org"
 # Do not translate Open Beauty Facts but do translate Cosmetics
 msgctxt "footer_obf"
 msgid "Open Beauty Facts - Cosmetics"
-msgstr "ღია Open Beauty Facts - კოსმეტიკა"
+msgstr "Open Beauty Facts - კოსმეტიკა"
 
 msgctxt "footer_obf_link"
 msgid "https://world.openbeautyfacts.org"
@@ -1551,6 +1551,14 @@ msgstr ""
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "უკან"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -3121,6 +3129,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d პროდუქტები %s-ით"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "ევროპის სურსათის უვნებლობის ორგანომ (EFSA) დაადგინა, რომ მოსახლეობის არცერთ ჯგუფში არ არის წევრების 5%-ზე მეტი, რომლებიც ემუქრებათ <tag>-ის დასაშვებ დღიურ ნორმაზე მეტის მოხმარების რისკს."
@@ -3180,6 +3192,10 @@ msgstr "ადამიანების 50% ან მეტი"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "ვიკიპედია"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4859,7 +4875,7 @@ msgstr "მოთხოვნის ფილტრი"
 
 msgctxt "nova_group_producer"
 msgid "NOVA group"
-msgstr "NOVA"
+msgstr "NOVA ჯგუფი"
 
 msgctxt "error_unknown_org"
 msgid "Unknown organization."
@@ -5206,12 +5222,12 @@ msgstr "Green-Score შეფასება"
 # do not translate Green-Score
 msgctxt "environmental_score_calculation_details"
 msgid "Details of the calculation of the Green-Score"
-msgstr "Green-Score გაანგარიშების დეტალები"
+msgstr "Green-Score-ის გაანგარიშების დეტალები"
 
 # do not translate Green-Score
 msgctxt "environmental_score_information"
 msgid "Information about the Green-Score"
-msgstr "ინფორმაცია Green-Score შესახებ"
+msgstr "ინფორმაცია Green-Score-ის შესახებ"
 
 msgctxt "preferences_currently_selected_preferences"
 msgid "Currently selected preferences"
@@ -5540,11 +5556,11 @@ msgstr "ყველაზე ხშირად დასკანირებ�
 
 msgctxt "sort_by_nutriscore_score"
 msgid "Products with the best Nutri-Score"
-msgstr "პროდუქტები საუკეთესო Nutri-Score"
+msgstr "პროდუქტები საუკეთესო Nutri-Score-ით"
 
 msgctxt "sort_by_environmental_score_score"
 msgid "Products with the best Green-Score"
-msgstr "საუკეთესო Green-Score მქონე პროდუქტები"
+msgstr "საუკეთესო Green-Score-ის მქონე პროდუქტები"
 
 msgctxt "sort_by_created_t"
 msgid "Recently added products"
@@ -5627,7 +5643,7 @@ msgstr "ზუსტი კატეგორია აკლია"
 
 msgctxt "environmental_score_unknown_call_to_help"
 msgid "We could not compute the Green-Score of this product as it is missing some data, could you help complete it?"
-msgstr "ამ პროდუქტის Green-Score გამოთვლა ვერ შევძელით, რადგან მას გარკვეული მონაცემები აკლია. შეგიძლიათ დაგვეხმაროთ მის შევსებაში?"
+msgstr "ამ პროდუქტის Green-Score-ის გამოთვლა ვერ შევძელით, რადგან მას გარკვეული მონაცემები აკლია. შეგიძლიათ დაგვეხმაროთ მის შევსებაში?"
 
 msgctxt "org_list_of_gs1_gln_description"
 msgid "GS1 data is automatically associated with an OFF organization identifier that corresponds to the GS1 partyName field. To change the OFF organization identifier, you can directly assign 1 or more GS1 GLN identifiers."
@@ -5757,7 +5773,7 @@ msgstr ""
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
-msgstr "Green-Score გამოთვლა მხოლოდ იმ შემთხვევაშია შესაძლებელი, თუ პროდუქტს საკმარისად ზუსტი კატეგორია აქვს."
+msgstr "Green-Score-ის გამოთვლა მხოლოდ იმ შემთხვევაშია შესაძლებელი, თუ პროდუქტს საკმარისად ზუსტი კატეგორია აქვს."
 
 msgctxt "environmental_score_add_more_precise_category"
 msgid "You can modify the product page to add a more precise category."
@@ -5769,7 +5785,7 @@ msgstr "თუ თქვენ ხართ ამ პროდუქტის �
 
 msgctxt "environmental_score_warning_missing_information"
 msgid "Warning: some information necessary to calculate the Green-Score with precision is not provided (see the details of the calculation below)."
-msgstr "გაფრთხილება: Green-Score ზუსტად გამოსათვლელად საჭირო ზოგიერთი ინფორმაცია არ არის მოცემული (გამოთვლის დეტალები იხილეთ ქვემოთ)."
+msgstr "გაფრთხილება: Green-Score-ის ზუსტად გამოსათვლელად საჭირო ზოგიერთი ინფორმაცია არ არის მოცემული (გამოთვლის დეტალები იხილეთ ქვემოთ)."
 
 msgctxt "environmental_score_add_missing_information"
 msgid "You can edit the product to add the missing information."
@@ -5924,12 +5940,12 @@ msgstr "ამ პროდუქტის შეფუთვის შესა
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
 msgid "For a more precise calculation of the Green-Score, you can modify the product page and add them."
-msgstr "Green-Score უფრო ზუსტი გამოთვლისთვის, შეგიძლიათ შეცვალოთ პროდუქტის გვერდი და დაამატოთ ისინი."
+msgstr "Green-Score-ის უფრო ზუსტი გამოთვლისთვის, შეგიძლიათ შეცვალოთ პროდუქტის გვერდი და დაამატოთ ისინი."
 
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
 msgid "For a more precise calculation of the Green-Score, you can edit the product page and add them."
-msgstr "Green-Score უფრო ზუსტი გამოთვლისთვის, შეგიძლიათ შეცვალოთ პროდუქტის გვერდი და დაამატოთ ისინი."
+msgstr "Green-Score-ის უფრო ზუსტი გამოთვლისთვის, შეგიძლიათ შეცვალოთ პროდუქტის გვერდი და დაამატოთ ისინი."
 
 msgctxt "environmental_score_final_score"
 msgid "Final score"
@@ -5956,12 +5972,12 @@ msgstr "<a href=\"/green-score\">Green-Score</a> არის ექსპერ
 # do not translate Green-Score
 msgctxt "environmental_score_warning_fr"
 msgid "The Green-Score formula is subject to change as it is regularly improved to make it more precise."
-msgstr "Green-Score ფორმულა შეიძლება შეიცვალოს, რადგან ის რეგულარულად იხვეწება უფრო ზუსტი რომ იყოს."
+msgstr "Green-Score-ის ფორმულა შეიძლება შეიცვალოს, რადგან ის რეგულარულად იხვეწება უფრო ზუსტი რომ იყოს."
 
 # do not translate Green-Score
 msgctxt "environmental_score_warning_international"
 msgid "The Green-Score was initially developed for France and it is being extended to other European countries. The Green-Score formula is subject to change as it is regularly improved to make it more precise and better suited to each country."
-msgstr "Green-Score ფორმულა თავდაპირველად საფრანგეთისთვის შემუშავდა და ამჟამად სხვა ევროპულ ქვეყნებშიც ვრცელდება. Green-Score ფორმულა შეიძლება შეიცვალოს, რადგან ის რეგულარულად იხვეწება, რათა უფრო ზუსტი და თითოეული ქვეყნისთვის უკეთ მორგებული გახდეს."
+msgstr "Green-Score თავდაპირველად საფრანგეთისთვის შემუშავდა და ამჟამად სხვა ევროპულ ქვეყნებშიც ვრცელდება. Green-Score-ის ფორმულა შეიძლება შეიცვალოს, რადგან ის რეგულარულად იხვეწება, რათა უფრო ზუსტი და თითოეული ქვეყნისთვის უკეთ მორგებული გახდეს."
 
 msgctxt "environmental_score_warning_transportation_world"
 msgid "Select a country in order to include the full impact of transportation."
@@ -6314,6 +6330,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score არ ვრცელდება ამ პროდუქტის კატეგორიაზე."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "Nutri-Score-ის გამოსათვლელად აუცილებელია პროდუქტის კატეგორიის მითითება."
@@ -6642,6 +6663,102 @@ msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "სულ"
 
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "გაზიარება"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
+
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
@@ -6698,7 +6815,7 @@ msgstr "შეგიძლიათ დაამატოთ პროდუქ�
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "ამ პროდუქტისთვის ჩვენს მიერ შემუშავებული კატეგორია საკმარისად ზუსტი არ არის Green-Score გამოსათვლელად. შეგიძლიათ დაამატოთ უფრო ზუსტი პროდუქტის კატეგორია?"
+msgstr "ამ პროდუქტისთვის ჩვენს მიერ შემუშავებული კატეგორია საკმარისად ზუსტი არ არის Green-Score-ის გამოსათვლელად. შეგიძლიათ დაამატოთ უფრო ზუსტი პროდუქტის კატეგორია?"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
@@ -7865,7 +7982,7 @@ msgstr "შეატყობინეთ ამ სურათის შეს
 
 msgctxt "missing_serving_size_value_and_or_unit"
 msgid "We are missing the serving size value and/or unit to calculate the Nutri-Score"
-msgstr "Nutri-Score გამოსათვლელად პორციის ზომის მნიშვნელობა და/ან ერთეული არ გვაქვს მითითებული."
+msgstr "Nutri-Score-ის გამოსათვლელად პორციის ზომის მნიშვნელობა და/ან ერთეული არ გვაქვს მითითებული."
 
 msgctxt "bottom_content_split"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts.<br/><b>Thank you!</b>"
@@ -8283,6 +8400,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"

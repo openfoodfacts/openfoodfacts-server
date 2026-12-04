@@ -1553,6 +1553,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "חזרה"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "משימה: "
@@ -3122,6 +3130,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d מוצרים עם %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "הרשות האירופית לבטיחות המזון (EFSA) קבעה שאין קבוצות אוכלוסיה בהן למעלה מ־5% מהחברים בהן נמצאים בסכנה לצריכה של יותר מהתצורכת היומית המקובלת של <tag>."
@@ -3181,6 +3193,10 @@ msgstr "50% מהאנשים ומעלה"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "ויקיפדיה"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -5006,7 +5022,7 @@ msgstr "השפעה סביבתית נמוכה (Green-Score)"
 
 msgctxt "attribute_ecoscore_setting_note"
 msgid "The Green-Score is an environmental score from A+ to F which makes it easy to compare the impact of food products on the environment."
-msgstr "Green-Score הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
+msgstr "ה־Green-Score הוא ציון סביבתי מ-A+ עד F, המאפשר להשוות בקלות את ההשפעה של מוצרי מזון על הסביבה."
 
 # keep %s, it will be replaced by the letter A+, A, B, C, D, E or F
 msgctxt "attribute_environmental_score_grade_title"
@@ -6315,6 +6331,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score אינו תקף עבור קטגוריית מוצרים זו."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "יש לציין את קטגוריית המוצר כדי לחשב Nutri-Score."
@@ -6560,7 +6581,7 @@ msgstr "ביטול בחירת התמונה"
 
 msgctxt "nutriscore_learn_more"
 msgid "Learn more about the Nutri-Score"
-msgstr "מידע נוסף על Nutri-Score"
+msgstr "למידע נוסף על ה־Nutri-Score"
 
 msgctxt "environmental_score_learn_more"
 msgid "Learn more about the Green-Score"
@@ -6643,6 +6664,102 @@ msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "סך הכול"
 
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "שיתוף"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
+
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
@@ -6699,7 +6816,7 @@ msgstr "נוכל לבקש ממך להוסיף קטגוריה מדויקת כדי
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "הקטגוריה שיש לנו עבור מוצר זה אינה מדויקת מספיק כדי לחשב את Green-Score. האם תוכל להוסיף קטגוריית מוצר מדויקת יותר?"
+msgstr "הקטגוריה שיש לנו עבור מוצר זה אינה מדויקת מספיק כדי לחשב את ה־Green-Score. האם תוכל להוסיף קטגוריית מוצר מדויקת יותר?"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
@@ -7866,7 +7983,7 @@ msgstr "דיווח על התמונה הזאת למפקחים שלנו"
 
 msgctxt "missing_serving_size_value_and_or_unit"
 msgid "We are missing the serving size value and/or unit to calculate the Nutri-Score"
-msgstr "חסר לנו ערך גודל מנה ו/או יחידה לחישוב Nutri-Score"
+msgstr "חסר לנו ערך גודל מנה ו/או יחידה לחישוב ה־Nutri-Score"
 
 msgctxt "bottom_content_split"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts.<br/><b>Thank you!</b>"
@@ -8286,6 +8403,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr ""
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr ""
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr ""
@@ -8389,3 +8510,4 @@ msgstr ""
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr ""
+

@@ -30,7 +30,7 @@ msgstr ""
 #. make sure the text file exists for your language, otherwise ask @teolemon
 msgctxt "get_the_app_link_off"
 msgid "/open-food-facts-mobile-app"
-msgstr "/open-food-facts-mobile-app"
+msgstr "/ئوچۇق-يېمەكلىك-پاكىتلىرى-موبىل-ئەپچىسى"
 
 msgctxt "product_description_off"
 msgid "Ingredients, allergens, additives, nutrition facts, labels, origins, CO2 impact and information on product %s"
@@ -42,7 +42,7 @@ msgstr "دۇنيانىڭ ھەرقايسى جايلىرىدىكى گىرىم بۇ
 
 msgctxt "tagline_obf"
 msgid "Open Beauty Facts gathers information and data on cosmetic products from around the world."
-msgstr "«Open Beauty Facts» دۇنيانىڭ ھەرقايسى جايلىرىدىكى گىرىم بۇيۇملىرىغا ئائىت ئۇچۇر ۋە سانلىق مەلۇماتلارنى توپلايدۇ."
+msgstr "Open Beauty Facts دۇنيانىڭ ھەرقايسى جايلىرىدىكى گىرىم بۇيۇملىرىغا ئائىت ئۇچۇر ۋە سانلىق مەلۇماتلارنى توپلايدۇ."
 
 msgctxt "footer_tagline_obf"
 msgid "A collaborative, free and open database of cosmetic products from around the world."
@@ -55,7 +55,7 @@ msgstr "تەركىبى INCI، ئاللېرگېنلار، قوشۇمچە مادد
 #. make sure the text file exists for your language, otherwise ask @teolemon
 msgctxt "get_the_app_link_obf"
 msgid "/open-beauty-facts-mobile-app"
-msgstr "/open-beauty-facts-mobile-app"
+msgstr "/ئوچۇق گۈزەللىك پاكىتلىرى يانفون ئەپ دېتالى"
 
 msgctxt "footer_and_the_facebook_group_obf"
 msgid "and the <a href=\"https://www.facebook.com/groups/OpenBeautyFacts/\">Facebook group for contributors</a>"
@@ -170,7 +170,7 @@ msgstr ""
 
 msgctxt "warning_not_complete_opff"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal Open Food Facts app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
-msgstr "بۇ مەھسۇلات بېتى تولۇق ئەمەس. سىز ئۇنى تەھرىرلەپ، قولىمىزدىكى سۈرەتلەردىن كۆپرەك سانلىق مەلۇمات قوشۇش ئارقىلىق ياكى <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">ئاندروئىد</a> ياكى <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>ئۈچۈن ئۇنىۋېرسال Open Food Facts ئەپ دېتالىنى ئىشلىتىپ كۆپرەك سۈرەتكە تارتىش ئارقىلىق ئۇنى تولۇقلاشقا ياردەم قىلالايسىز. رەھمەت!"
+msgstr "بۇ مەھسۇلات بېتى تولۇق ئەمەس. سىز ئۇنى تەھرىرلەپ، قولىمىزدىكى سۈرەتلەردىن كۆپرەك سانلىق مەلۇمات قوشۇش ئارقىلىق ياكى <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">ئاندروئىد</a> ياكى <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a> ئۈچۈن ئۇنىۋېرسال Open Food Facts ئەپ دېتالىنى ئىشلىتىپ كۆپرەك سۈرەتكە تارتىش ئارقىلىق ئۇنى تولۇقلاشقا ياردەم قىلالايسىز. رەھمەت!"
 
 msgctxt "brands_example_petfood"
 msgid "Purina, Pedigree"
@@ -1546,6 +1546,14 @@ msgstr "بايقاش"
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr ""
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -3104,6 +3112,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr ""
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr ""
@@ -3162,6 +3174,10 @@ msgstr ""
 
 msgctxt "wikipedia"
 msgid "Wikipedia"
+msgstr ""
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
 msgstr ""
 
 msgctxt "additives_classes"
@@ -4988,7 +5004,7 @@ msgstr ""
 
 msgctxt "attribute_ecoscore_setting_note"
 msgid "The Green-Score is an environmental score from A+ to F which makes it easy to compare the impact of food products on the environment."
-msgstr "Green-Score A+ دىن F گىچە بولغان مۇھىت نومۇرى بولۇپ، يېمەكلىك مەھسۇلاتلىرىنىڭ مۇھىتقا بولغان تەسىرىنى سېلىشتۇرۇشنى ئاسانلاشتۇرىدۇ."
+msgstr "Green-Score بولسا A+ دىن F گىچە بولغان مۇھىت نومۇرى بولۇپ، يېمەكلىك مەھسۇلاتلىرىنىڭ مۇھىتقا بولغان تەسىرىنى سېلىشتۇرۇشنى ئاسانلاشتۇرىدۇ."
 
 # keep %s, it will be replaced by the letter A+, A, B, C, D, E or F
 msgctxt "attribute_environmental_score_grade_title"
@@ -6297,6 +6313,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr ""
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr ""
@@ -6625,6 +6646,102 @@ msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr ""
 
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "ھەمبەھىرلەش"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
+
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
@@ -6681,7 +6798,7 @@ msgstr ""
 
 msgctxt "actions_to_compute_environmental_score_unprecise_category"
 msgid "The category we have for this product is not precise enough to compute the Green-Score. Could you add a more precise product category?"
-msgstr "بىزنىڭ بۇ مەھسۇلاتقا ئىگە بولغان تۈرىمىز Green-Scoreنى ھېسابلاشقا يېتەرلىك ئېنىق ئەمەس. تېخىمۇ ئېنىق مەھسۇلات تۈرىنى قوشالامسىز؟"
+msgstr "بىزنىڭ بۇ مەھسۇلاتقا ئىگە بولغان تۈرىمىز Green-Score نى ھېسابلاشقا يېتەرلىك ئېنىق ئەمەس. تېخىمۇ ئېنىق مەھسۇلات تۈرىنى قوشالامسىز؟"
 
 msgctxt "action_add_ingredients_text"
 msgid "Add the ingredients"
@@ -7864,7 +7981,7 @@ msgstr "Lilo ئىزدەش ماتورى"
 
 msgctxt "robots_not_served_here"
 msgid "Due to heavy abuse from robots, we are unable to serve this page to unidentified users. Please create a free Open Food Facts account to access all of Open Food Facts."
-msgstr "ماشىنا ئادەملەرنىڭ قاتتىق خورلىنىشى سەۋەبىدىن ، بىز بۇ بەتنى نامەلۇم ئىشلەتكۈچىلەرگە مۇلازىمەت قىلالمايمىز. ھەقسىز يېمەكلىك پاكىتلىرى ھېساباتىنى قۇرۇپ ، Open Food Factsنىڭ ھەممىسىنى زىيارەت قىلىڭ."
+msgstr "ماشىنا ئادەملەرنىڭ قاتتىق خورلىنىشى سەۋەبىدىن، بىز بۇ بەتنى نامەلۇم ئىشلەتكۈچىلەرگە مۇلازىمەت قىلالمايمىز. ھەقسىز Open Food Facts ھېساباتىنى قۇرۇپ، Open Food Facts نىڭ ھەممىسىنى زىيارەت قىلىڭ."
 
 msgctxt "origin_of_ingredients"
 msgid "Origin of ingredients"
@@ -7954,7 +8071,7 @@ msgstr "كېرەكسىز تەركىبلەر"
 
 msgctxt "attribute_unwanted_ingredients_note"
 msgid "This preference is based on Open Food Facts' understanding of the ingredient list and may not be accurate, always check the product yourself."
-msgstr "بۇ مايىللىق Open Food Factsنىڭ تەركىب تىزىملىكىنى چۈشىنىشىنى ئاساس قىلغان بولۇپ ، توغرا بولماسلىقى مۇمكىن ، مەھسۇلاتنى ھەمىشە ئۆزىڭىز تەكشۈرۈپ بېقىڭ."
+msgstr "بۇ مايىللىق Open Food Facts نىڭ تەركىب تىزىملىكىنى چۈشىنىشىنى ئاساس قىلغان بولۇپ، توغرا بولماسلىقى مۇمكىن، مەھسۇلاتنى ھەمىشە ئۆزىڭىز تەكشۈرۈپ بېقىڭ."
 
 msgctxt "presence_of_unwanted_ingredients_unknown"
 msgid "Presence of unwanted ingredients unknown"
@@ -7982,7 +8099,7 @@ msgstr ""
 
 msgctxt "attribute_group_ingredients_analysis_warning"
 msgid "Those preferences are based on Open Food Facts' understanding of the ingredient list and there is always a possibility that it may not be accurate or complete, always check the product yourself."
-msgstr "بۇ ئېتىبارلار Open Food Factsنىڭ تەركىبلەر تىزىملىكىنى چۈشىنىشىنى ئاساس قىلغان بولۇپ ، ئۇنىڭ توغرا ياكى تولۇق بولماسلىقى مۇمكىن ، ھەمىشە مەھسۇلاتنى ئۆزىڭىز تەكشۈرۈپ بېقىڭ."
+msgstr "بۇ ئېتىبارلار Open Food Facts نىڭ تەركىبلەر تىزىملىكىنى چۈشىنىشىنى ئاساس قىلغان بولۇپ، ئۇنىڭ توغرا ياكى تولۇق بولماسلىقى مۇمكىن، ھەمىشە مەھسۇلاتنى ئۆزىڭىز تەكشۈرۈپ بېقىڭ."
 
 msgctxt "external_sources_empreinte_souffrance_name"
 msgid "Suffering Footprint"
@@ -8266,6 +8383,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"

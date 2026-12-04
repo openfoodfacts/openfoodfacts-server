@@ -63,7 +63,7 @@ msgstr "و مجموعة فيسبوك للمساهمين:<a href=\"https://www.fa
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "Open Beauty Facts - Open Beauty Facts"
+msgstr "البحث عن منتج في Open Beauty Facts"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -166,7 +166,7 @@ msgstr "المكونات والمواد المثيرة للحساسية والم
 
 msgctxt "search_description_opensearch_opff"
 msgid "Open Pet Food Facts product search"
-msgstr "البحث المفتوح عن منتج Open Pet Food Facts"
+msgstr "البحث عن منتجات Open Pet Food Facts"
 
 msgctxt "warning_not_complete_opff"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal Open Food Facts app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -1552,6 +1552,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "عودة"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "المهمة: "
@@ -2934,7 +2942,7 @@ msgstr "المترجمين لدينا"
 
 msgctxt "translators_lead"
 msgid "We would like to say THANK YOU to the awesome translators that make it possible to present Open Food Facts, Open Beauty Facts, and Open Pet Food Facts to you in all these different languages! <a href=\"https://translate.openfoodfacts.org/\">You can join us in this global effort: it doesn't require any technical knowledge.</a>"
-msgstr "نود أن نقول شكراً للمترجمين الرائعين الذين تمكنوا من تقديم Open Food Facts ، وOpen Beauty Facts ، وOpen Pet Food Facts لكم بجميع هذه اللغات المختلفة! <a href=\"https://translate.openfoodfacts.org/\"> يمكنك الانضمام إلينا في هذا الجهد العالمي: لا يتطلب أي معرفة تقنية. </a>"
+msgstr "نود أن نقول شكراً للمترجمين الرائعين الذين تمكنوا من تقديم Open Food Facts، وOpen Beauty Facts، وOpen Pet Food Facts لكم بجميع هذه اللغات المختلفة! <a href=\"https://translate.openfoodfacts.org/\">يمكنك الانضمام إلينا في هذا الجهد العالمي: لا يتطلب أي معرفة تقنية.</a>"
 
 msgctxt "translators_renewal_notice"
 msgid "Please note that this table is refreshed nightly and might be out of date."
@@ -3122,6 +3130,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d المنتجات مع %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "قررت هيئة سلامة الأغذية الأوروبية (EFSA) أنه لا توجد مجموعات سكانية تضم أكثر من 5٪ من الأعضاء معرضين لخطر استهلاك أكثر من المدخول اليومي المقبول لـ <tag>."
@@ -3181,6 +3193,10 @@ msgstr "50% من الناس أو أكثر"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4027,7 +4043,7 @@ msgstr "عدد المنتجات المتوافقة مع فرص التحسين"
 
 msgctxt "improvements_facet_description_1"
 msgid "This table lists possible opportunities to improve the nutritional quality, the Nutri-Score and the composition of food products."
-msgstr "يسرد هذا الجدول الفرص الممكنة لتحسين الجودة الغذائية، كما يعرض Nutri-Score Nutri-Score، وتكوين المنتجات الغذائية."
+msgstr "يسرد هذا الجدول الفرص الممكنة لتحسين الجودة الغذائية، وNutri-Score، وتكوين المنتجات الغذائية."
 
 msgctxt "improvements_facet_description_2"
 msgid "In order to get relevant results, please make sure the product data is complete (nutrition facts with values for fiber and fruits and vegetables to compute the Nutri-Score, and a precise category to compare each product to similar products)."
@@ -4227,7 +4243,7 @@ msgstr "متوسط قيمة الفئة %s"
 # Keep the %s
 msgctxt "better_nutriscore"
 msgid "The Nutri-Score can be changed from %s to %s by changing the %s value from %s to %s (%s percent difference)."
-msgstr "تتغير Nutri-Score من %s إلى %s بتغيير قيمة %s من %s إلى %s ( بفرق %s في المئة)."
+msgstr "يمكن تغيير Nutri-Score من %s إلى %s بتغيير قيمة %s من %s إلى %s (بفرق %s في المئة)."
 
 msgctxt "export_products_to_public_database_email"
 msgid "The platform for producers is still under development and we make manual checks before importing products to the public database. Please e-mail us at <a href=\"mailto:producers@openfoodfacts.org\">producers@openfoodfacts.org</a> to update the public database."
@@ -4371,7 +4387,7 @@ msgstr "استيراد التصنيفات"
 
 msgctxt "nutri_score_score_from_producer"
 msgid "Nutri-Score score from producer"
-msgstr "Nutri-Score هي نتيجة من المنتج"
+msgstr "درجة Nutri-Score من المنتج"
 
 msgctxt "nutri_score_score_calculated"
 msgid "Calculated Nutri-Score score"
@@ -4379,11 +4395,11 @@ msgstr "حساب نتيجة Nutri-Score"
 
 msgctxt "nutri_score_grade_from_producer"
 msgid "Nutri-Score grade from producer"
-msgstr "مستوى Nutri-Score من المنتج"
+msgstr "درجة Nutri-Score من المنتج"
 
 msgctxt "nutri_score_grade_calculated"
 msgid "Calculated Nutri-Score grade"
-msgstr "حساب مستوى Nutri-Score"
+msgstr "درجة Nutri-Score المحسوبة"
 
 msgctxt "scanned_code"
 msgid "Scanned code"
@@ -4608,7 +4624,7 @@ msgstr " يستخدم المنتج كود داخلي لتحديد إصدار ا�
 
 msgctxt "categories_import_note"
 msgid "Providing a category is very important to make the product easy to search for, and to compute the Nutri-Score"
-msgstr "يعد توفير فئة مهم للغاية اتسهيل البحث عن المنتج ولحساب Nutri-Score"
+msgstr "يعد توفير فئة مهماً للغاية لتسهيل البحث عن المنتج ولحساب Nutri-Score"
 
 msgctxt "labels_import_note"
 msgid "Some labels such as the organic label are used to filter and/or rank search results, so it is strongly recommended to specify them."
@@ -4628,15 +4644,15 @@ msgstr "يتم عرض تصنيف Nutri-Score من A إلى E على ملصق ا�
 
 msgctxt "nutriscore_grade_producer_import_note"
 msgid "Open Food Facts computes the Nutri-Score grade based on the information provided (nutrition facts and category). If the grade we compute is different from the grade you provide, you will get a private notification on the producers platform so that the difference can be resolved."
-msgstr "تحسب Open Food Facts Nutri-Score بناءً على المعلومات المُقدمة (الحقائق الغذائية والفئة). إذا كانت الدرجة التي نحسبها مختلفة عن الدرجة التي تُقدمها، فستتلقى إشعارًا خاصًا على منصة المُنتجين لحلّ الاختلاف."
+msgstr "تحسب Open Food Facts درجة Nutri-Score بناءً على المعلومات المُقدمة (الحقائق الغذائية والفئة). إذا كانت الدرجة التي نحسبها مختلفة عن الدرجة التي تُقدمها، فستتلقى إشعارًا خاصًا على منصة المُنتجين لحلّ الاختلاف."
 
 msgctxt "nutriscore_score_producer_note"
 msgid "Nutri-Score score (numeric value from which the A to E grade is derived)"
-msgstr "Nutri-Score (القيمة العددية التي يتم من خلالها استخلاص الدرجة من A إلى E)"
+msgstr "درجة Nutri-Score (القيمة العددية التي يتم من خلالها استخلاص الدرجة من A إلى E)"
 
 msgctxt "nutriscore_score_producer_import_note"
 msgid "Open Food Facts computes the Nutri-Score score based on the information provided (nutrition facts and category). If the score we compute is different from the score you provide, you will get a private notification on the producers platform so that the difference can be resolved."
-msgstr "تحسب Open Food Facts Nutri-Score بناءً على المعلومات المُقدمة (الحقائق الغذائية والفئة). إذا كانت الدرجة التي نحسبها مختلفة عن الدرجة التي تُقدمها، فستتلقى إشعارًا خاصًا على منصة المُنتجين لحلّ الاختلاف."
+msgstr "تحسب Open Food Facts درجة Nutri-Score بناءً على المعلومات المُقدمة (الحقائق الغذائية والفئة). إذا كانت الدرجة التي نحسبها مختلفة عن الدرجة التي تُقدمها، فستتلقى إشعارًا خاصًا على منصة المُنتجين لحلّ الاختلاف."
 
 msgctxt "mandatory_field"
 msgid "Mandatory field"
@@ -5197,7 +5213,7 @@ msgstr "التأثير البيئي"
 # Numerical score for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_score"
 msgid "Green-Score score"
-msgstr "Green-Score"
+msgstr "نتيجة Green-Score"
 
 # Letter grade from A to E for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_grade"
@@ -5432,7 +5448,7 @@ msgstr "وتوفر المنصة أيضًا تحليلًا متعمقًا للم�
 # It = the platform
 msgctxt "product_edits_by_producers_indicators"
 msgid "It computes indicators such as the Nutri-Score, NOVA, and the Green-Score, and automatically identifies suggestions to improve them (for instance all products that would get a better Nutri-Score grade with a slight composition change)."
-msgstr "يقوم بحساب المؤشرات مثل Nutri-Score و NOVA و Green-Score، ويحدد تلقائيًا الاقتراحات لتحسينها (على سبيل المثال، جميع المنتجات التي ستحصل على Nutri-Score أفضل مع تغيير طفيف في التركيب)."
+msgstr "يقوم بحساب المؤشرات مثل Nutri-Score و NOVA و Green-Score، ويحدد تلقائيًا الاقتراحات لتحسينها (على سبيل المثال، جميع المنتجات التي ستحصل على درجة Nutri-Score أفضل مع تغيير طفيف في التركيب)."
 
 msgctxt "attribute_forest_footprint_name"
 msgid "Forest Footprint"
@@ -5599,7 +5615,7 @@ msgstr "جاري حذف المستخدم. قد يستغرق هذا بضع دقا
 
 msgctxt "attribute_environmental_score_not_applicable_title"
 msgid "Green-Score not applicable"
-msgstr "Green-Score غير قابلة للتطبيق"
+msgstr "Green-Score غير قابل للتطبيق"
 
 msgctxt "attribute_environmental_score_not_applicable_description_short"
 msgid "Not applicable for the category"
@@ -5925,12 +5941,12 @@ msgstr "المعلومات المتعلقة بتغليف هذا المنتج ل�
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
 msgid "For a more precise calculation of the Green-Score, you can modify the product page and add them."
-msgstr "للحصول على حساب أكثر دقة Green-Score، يمكنك تعديل صفحة المنتج وإضافتها."
+msgstr "للحصول على حساب أكثر دقة للدرجة البيئية، يمكنك تعديل صفحة المنتج وإضافتها."
 
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
 msgid "For a more precise calculation of the Green-Score, you can edit the product page and add them."
-msgstr "للحصول على حساب أكثر دقة Green-Score، يمكنك تعديل صفحة المنتج وإضافتها."
+msgstr "للحصول على حساب أكثر دقة لـ Green-Score، يمكنك تعديل صفحة المنتج وإضافتها."
 
 msgctxt "environmental_score_final_score"
 msgid "Final score"
@@ -5974,7 +5990,7 @@ msgstr "إن التأثير الكامل للنقل إلى بلدك غير مع�
 
 msgctxt "app_banner_text"
 msgid "Scan barcodes to get the Nutri-Score, the Green-Score and more!"
-msgstr "قم بمسح الباركود للحصول على Nutri-Score و Green-Score والمزيد!"
+msgstr "قم بمسح الباركود للحصول على Nutri-Score وGreen-Score والمزيد!"
 
 msgctxt "org_gs1_product_name_is_abbreviated"
 msgid "GS1 product names for this manufacturer are abbreviated."
@@ -6121,7 +6137,7 @@ msgstr "لا نزال بحاجة إلى 120,000 يورو لإنهاء عام 202
 
 msgctxt "donation_title_2026"
 msgid "Become an Open Food Facts patron"
-msgstr "انضم إلى رعاة برنامج Open Food Facts"
+msgstr "انضم إلى رعاة Open Food Facts"
 
 msgctxt "donation_list_2026_main"
 msgid "Every month, we serve 8 million visitors, and many times that through the API. Your support is essential to:"
@@ -6129,7 +6145,7 @@ msgstr "نستقبل شهرياً 8 ملايين زائر، وأضعاف هذا 
 
 msgctxt "donation_list_2026_first"
 msgid "keep Open Food Facts open & available to all,"
-msgstr "أبقوا قسم Open Food Facts ومتاحاً للجميع"
+msgstr "أبقوا Open Food Facts مفتوحاً ومتاحاً للجميع"
 
 msgctxt "donation_list_2026_first_sub"
 msgid "support infrastructure, the website, mobile app and API with a small permanent team"
@@ -6314,6 +6330,11 @@ msgstr "يقتصر تقييم المنتجات التي تحتوي على موا
 msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "لا ينطبق Nutri-Score على فئة المنتج هذه."
+
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
@@ -6642,6 +6663,102 @@ msgstr "التحضير"
 msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "المجموع"
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "مشاركة"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -7590,7 +7707,7 @@ msgstr "تاريخ الإنشاء"
 
 msgctxt "knowledge_panels_ingredients_rare_crops_divinfood"
 msgid "Open Food Facts participates in the European project <a href=\"https://divinfood.eu/\">DIVINFOOD</a> (funded from European Union’s Horizon 2020 research and innovation programme). DIVINFOOD aims to develop food chains that value under-utilised agrobiodiversity in order to act against the decline of biodiversity and to meet the growing expectations of consumers for healthy, local products that contribute to sustainable food systems."
-msgstr "تشارك Open Food Factsة في المشروع الأوروبي <a href=\"https://divinfood.eu/\">DIVINFOOD</a> (الممول من برنامج أفق 2020 للبحث والإبداع). ويهدف برنامج DIVINFOOD إلى تطوير سلاسل غذائية قيِّمة التنوع البيولوجي الزراعي غير المستغل بالقدر الكافي من أجل التصدي لتدهور التنوع البيولوجي وتلبية توقعات المستهلكين المتزايدة في مجال الصحة والصحة. المنتجات المحلية التي تسهم في النظم الغذائية المستدامة."
+msgstr "تشارك Open Food Facts في المشروع الأوروبي <a href=\"https://divinfood.eu/\">DIVINFOOD</a> (الممول من برنامج أفق 2020 للبحث والإبداع). ويهدف برنامج DIVINFOOD إلى تطوير سلاسل غذائية قيِّمة التنوع البيولوجي الزراعي غير المستغل بالقدر الكافي من أجل التصدي لتدهور التنوع البيولوجي وتلبية توقعات المستهلكين المتزايدة في مجال الصحة والصحة. المنتجات المحلية التي تسهم في النظم الغذائية المستدامة."
 
 msgctxt "deny"
 msgid "Deny"
@@ -7850,7 +7967,7 @@ msgstr "الزراعة العضوية والتجارة العادلة"
 
 msgctxt "reset_preferences_details_food"
 msgid "Nutri-Score, Green-Score and food processing level (NOVA)"
-msgstr "Nutri-Score و Green-Score ومستوى معالجة الأغذية (NOVA)"
+msgstr "Nutri-Score وGreen-Score ومستوى معالجة الأغذية (NOVA)"
 
 msgctxt "reset_preferences_details_product"
 msgid "Good repairability"
@@ -8284,6 +8401,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"
