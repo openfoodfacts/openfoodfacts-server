@@ -166,7 +166,7 @@ $symbols_regexp = join('|', @symbols);
 	da =>
 		"produktet kan indeholde|kan også indeholde bestanddele fra|kan indeholde spor af|kan indeholde spor|eventuelle spor|kan indeholde|mulige spor",
 	de => "Kann enthalten|Kann Spuren|Spuren|Kann Anteile|Anteile|Kann auch|Kann|Enthält möglicherweise",
-	el => "Μπορεί να περιέχει ίχνη από",
+	el => "Μπορεί να περιέχει ίχνη από|Μπορεί να περιέχει|Μπορει να περιεχει",
 	es => "puede contener huellas de|puede contener trazas de|puede contener|trazas|traza",
 	et => "võib sisaldada vähesel määral|võib sisaldada|võib sisalda|osakesi",
 	fi =>
@@ -194,7 +194,7 @@ $symbols_regexp = join('|', @symbols);
 	ru =>
 		"может содержать незначительное количество|может содержать остаточные следы|может содержать следовые количества|может содержать следы|может содержать|возможно наличие незначительного количества|возможно наличие незначительных количеств|возможно наличие следовых количеств|возможно наличие следов|возможно наличие|возможно незначительное содержание|возможно незначительное количество|возможно незначительное наличие|возможно незначительное присутствие|возможно присутствие незначительного количества|возможно присутствие следов|возможно содержание|могут содержаться незначительные следы|могут содержаться следы|возможность содержания в наших продуктах следов следующих аллергенов|на предприятии|при производстве не использовались",
 	sk => "výrobok môže obsahovat|môže obsahovať stopy|môže obsahovať",
-	sl => "lahko vsebuje sledi|lahko vsebuje sledove",
+	sl => "lahko vsebuje sledi|lahko vsebuje sledove|lahko vsebujejo|lahko vsebuje",
 	sr =>
 		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|moguće je prisustvo|moguce je prisustvo|može da sadrži|može sadržati|može sadržavati",
 	sv =>
@@ -208,6 +208,7 @@ $symbols_regexp = join('|', @symbols);
 	ca => "conté",
 	cs => "obsahují",
 	da => "indeholder",
+	de => "enthält",
 	es => "contiene",
 	et => "sisaldab",
 	fr => "contient",

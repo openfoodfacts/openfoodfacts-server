@@ -547,6 +547,40 @@ my @tests = (
 			lang => "sv",
 			ingredients_text_sv => "socker, salt. Kan innehålla spår av selleri, sötmandel, kamutvete, pistaschnöt."
 		}
+	],
+	# "may contain" without "traces"
+	[
+		'sl-may-contain-without-traces',
+		{
+			lc => "sl",
+			lang => "sl",
+			ingredients_text_sl => "Sladkor, kakavovo maslo. Lahko vsebuje mleko."
+		}
+	],
+	[
+		'el-may-contain-without-traces',
+		{
+			lc => "el",
+			lang => "el",
+			ingredients_text_el => "Ζάχαρη, βούτυρο κακάο. Μπορεί να περιέχει γάλα."
+		}
+	],
+	[
+		'de-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Gewürze (enthält Senf)."
+		}
+	],
+	# a word before the "may contain" phrase
+	[
+		'cs-word-before-may-contain',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
+		}
 	]
 );
 
