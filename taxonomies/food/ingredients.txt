@@ -1080,7 +1080,7 @@ en: ferment
 az: fermentlər
 ba: Ферменттар
 be: Ферменты
-bg: закваска, закваски, българска закваска, млечнокисели култури, симбиотична закваска, стартерни млечнокисели култури, стартерна култура, стартерни култури, млечно кисели култури, млечно-киселинна култура, млечнокисела закваска
+bg: закваска, закваски, българска закваска, млечнокисели култури, симбиотична закваска, стартерни млечнокисели култури, стартерна култура, стартерни култури, млечно кисели култури, млечно-киселинна култура, млечнокисела закваска, жива закваска
 ca: ferment, ferments
 cs: Kvasnice
 da: gæret, kultur
@@ -2123,6 +2123,7 @@ als: Milcherzeugnis
 ar: منتجات الألبان
 ast: Llacteu
 be: Малочныя прадукты
+bg: млечен продукт
 br: Boued-laezh
 bs: Mliječni proizvodi
 bxr: Сагаан эдеэн
@@ -7425,6 +7426,10 @@ ecobalyse_origins_en_france_name:fr: Faisselle, 6% MG environ FR
 ecobalyse_origins_en_france_scenario:en: reference
 ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
+
+< en: cheese
+en: kashkaval, cașcaval
+bg: кашкавал
 
 # category/feta
 < en: cheese
@@ -22638,7 +22643,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Vodka
 
 # nova:en:flavouring
 en: flavouring, flavour, flavor, flavoring, aroma, flavours, flavors, flavourings, flavorings, aromas
-bg: аромат, аромати, ароматизант, ароматизанти
+bg: аромат, аромати, ароматизант, ароматизанти, ароматизатор, ароматизатори
 bs: aroma
 ca: Aromes, aroma
 cs: Aroma, aromata
@@ -25183,6 +25188,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Smoking_(cooking)
 
 < en: smoke
 en: beech wood smoke, beechwood smoke, natural beechwood smoke
+bg: пушек от букова дървесина
 cs: kouř z bukového dřeva
 de: Buchenholzrauch, Buchenrauch
 es: humo de madera de haya, Madera de haya ahumada
@@ -26026,7 +26032,7 @@ comment:en: Cruschello is the Italian name of the fine bran fraction obtained wh
 
 < en: wheat
 en: einkorn wheat, einkorn
-bg: еднозърнест лимец
+bg: еднозърнест лимец, лимец
 ca: espelta petita
 da: enkorn
 de: Einkorn
@@ -37463,7 +37469,7 @@ pl: kakao alkalizowane
 
 < en: cocoa
 en: fat reduced cocoa, reduced fat cocoa, low fat cocoa, lean cocoa
-bg: какао с намалено съдържание на мазнини, какао с намалено маслено съдържание
+bg: какао с намалено съдържание на мазнини, какао с намалено маслено съдържание, нискомаслено какао, обезмаслено какао
 ca: cacau desgreixat
 cs: kakao se sníženým obsahem tuku
 da: fedtfattig kakao
@@ -37620,7 +37626,7 @@ it: cacao crudo in polvere
 < en: fat reduced cocoa
 #en:processing: en:powder
 en: fat reduced cocoa powder, low-fat cocoa powder, low fat cocoa powder, cocoa powder with low fat content
-bg: обеэмаслено какао на прах, какао на прах с намалено маслено съдържание, нискомаслено какао на прах, какао на прах с ниска масленост
+bg: обезмаслено какао на прах, какао на прах с намалено маслено съдържание, нискомаслено какао на прах, какао на прах с ниска масленост
 ca: cacau desgreixat en pols, cacau en pols reduït en greix
 cs: Kakaový prášek se sníženým obsahem tuku
 da: fedtfattigt kakaopulver, fedtreduceret kakaopulver
@@ -40442,6 +40448,7 @@ es: masa madre natural de trigo
 < en: dehydrated sourdough
 < en: wheat sourdough
 en: dehydrated wheat sourdough, dried wheat sourdough
+bg: сух пшеничен квас
 es: masa madre deshidratada de trigo
 fi: kuivattu vehnätaikinanjuuri
 fr: levain de blé déshydraté
@@ -40472,7 +40479,7 @@ it: lievito di grano duro
 < en: rye
 < en: sourdough
 en: rye sourdough
-bg: ръжена закваска
+bg: ръжена закваска, жива ръжена закваска
 da: rugsurdej
 de: Roggensauerteig, Sauerteig dunkel
 es: masa madre de centeno
@@ -73470,6 +73477,7 @@ usda_ndb_name:en: Seeds, sunflower seed flour, partially defatted
 
 < en: sunflower seed
 en: sunflower seed paste
+bg: слънчогледов тахан
 de: Sonnenblumenkernmus
 hr: pasta od suncokretovih sjemenki
 it: pasta di semi di girasole
@@ -74249,6 +74257,7 @@ pl: ekstrakty przypraw naturalnych
 
 < en: spice
 en: spices and spices extracts
+bg: подправки и екстракти от подправки
 da: krydderi og krydderiekstrakter
 de: Gewürze und Gewürzextrakte
 es: especias y extracto de especias
@@ -97659,7 +97668,7 @@ ciqual_food_name:fr: Oeuf, poché
 
 < en: egg
 en: chicken egg
-bg: кокоши яйца
+bg: кокоши яйца, яйца от кокошки
 cs: slepičí vejce
 de: Hühnerei, Hühnereier, Hühnervollei
 es: Huevo de gallina
@@ -101916,7 +101925,7 @@ en: Sour Cream & Chive Flavour Seasoning
 
 < en: coating
 en: cocoa coating
-bg: какаова глазура
+bg: какаова глазура, какаов кувертюр
 hr: kakao preljev, kakaov preljev, kakaovog preljeva
 it: rivestimento al cacao
 lt: kakavos glaistas
@@ -101935,6 +101944,7 @@ fr: décor au cacao maigre, decor au cacao maigre, enrobage au cacao maigre
 
 < en: coating
 en: chocolate coating
+bg: кувертюр
 ca: cobertura de xocolata, cobertura de cacau
 es: cobertura de chocolate
 fr: chocolat de couverture

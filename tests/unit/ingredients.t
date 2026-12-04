@@ -2260,6 +2260,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vete gluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
 		}
 	],
+	[
+		'bg-held-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"подправки и екстракти от подправки, жива закваска, слънчогледов тахан, млечен продукт, ароматизатор, ароматизатори, лимец, пушек от букова дървесина, жива ръжена закваска, яйца от кокошки, нискомаслено какао, обезмаслено какао, сух пшеничен квас, кувертюр, какаов кувертюр, кашкавал, обезмаслено какао на прах, каротени, e472е, в6, в12, в1, в5, в9. може да съдържа следи от мляко, млечен продукт.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
