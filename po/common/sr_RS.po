@@ -63,7 +63,7 @@ msgstr "и Фејсбук група <a href=\"https://www.facebook.com/groups/O
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "Отворите претрагу производа Open Beauty Facts"
+msgstr "Претрага производа на Open Beauty Facts"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -1545,6 +1545,14 @@ msgstr ""
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "menu_discover_link"
 msgid "/discover"
+msgstr ""
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "search_country"
+msgid "Search for a country…"
 msgstr ""
 
 msgctxt "mission_"
@@ -3104,6 +3112,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr ""
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr ""
@@ -3162,6 +3174,10 @@ msgstr ""
 
 msgctxt "wikipedia"
 msgid "Wikipedia"
+msgstr ""
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
 msgstr ""
 
 msgctxt "additives_classes"
@@ -4988,7 +5004,7 @@ msgstr ""
 
 msgctxt "attribute_ecoscore_setting_note"
 msgid "The Green-Score is an environmental score from A+ to F which makes it easy to compare the impact of food products on the environment."
-msgstr "Green-Score је еколошка оцена од А+ до Ф која олакшава упоређивање утицаја прехрамбених производа на животну средину."
+msgstr "Green-Score је еколошка оцена од A+ до F која олакшава упоређивање утицаја прехрамбених производа на животну средину."
 
 # keep %s, it will be replaced by the letter A+, A, B, C, D, E or F
 msgctxt "attribute_environmental_score_grade_title"
@@ -6297,6 +6313,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr ""
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr ""
@@ -6623,6 +6644,102 @@ msgstr ""
 
 msgctxt "environmental_cost_total"
 msgid "Total"
+msgstr ""
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Дели"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
 msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
@@ -8268,6 +8385,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr ""
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr ""
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr ""
@@ -8371,3 +8492,4 @@ msgstr ""
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr ""
+

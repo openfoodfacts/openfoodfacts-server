@@ -1079,7 +1079,7 @@ msgstr "Open Products Facts"
 
 msgctxt "footer_opf_link"
 msgid "https://world.openproductsfacts.org"
-msgstr "https://world-fr.openproductsfacts.org"
+msgstr "https://world.openproductsfacts.org"
 
 # Do not translate Open Pet Food Facts
 msgctxt "footer_opff"
@@ -1088,7 +1088,7 @@ msgstr "Open Pet Food Facts"
 
 msgctxt "footer_opff_link"
 msgid "https://world.openpetfoodfacts.org"
-msgstr "https://world-fr.openpetfoodfacts.org"
+msgstr "https://world.openpetfoodfacts.org"
 
 # Do not translate Open Prices
 msgctxt "footer_op"
@@ -1554,6 +1554,14 @@ msgstr "Découvrir"
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/decouvrir"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Retour"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr "Rechercher un pays..."
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -2160,7 +2168,7 @@ msgstr "Produits"
 
 msgctxt "products_with_nutriments"
 msgid "with nutrition facts"
-msgstr "avec informations nutritionnelles"
+msgstr "avec informations<br/>nutritionnelles"
 
 msgctxt "products_you_edited"
 msgid "Products you added or edited"
@@ -3126,6 +3134,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produits avec %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "L'Autorité Européenne de Sécurité des Aliments (AESA/EFSA) a déterminé qu'aucun groupe de population a plus de 5% de membres à risque de consommer plus que la dose journalière admissible de <tag>."
@@ -3185,6 +3197,10 @@ msgstr "50% des personnes ou plus"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipédia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4213,7 +4229,7 @@ msgstr "<a href=\"\">Nous avons besoin de votre aide et de vos dons</a> pour con
 
 msgctxt "thank_you"
 msgid "Thank you!"
-msgstr "Merci !"
+msgstr "Merci&nbsp;!"
 
 msgctxt "thank_you_very_much"
 msgid "Thank you very much!"
@@ -6656,6 +6672,10 @@ msgctxt "environmental_cost_use"
 msgid "Use"
 msgstr "Utilisation"
 
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
 msgstr "Comment est calculé le coût environnemental"
@@ -8387,6 +8407,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr "Catégories associées"
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr "Pourquoi le groupe NOVA de certains produits est inconnu"
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr "Révision"
@@ -8490,3 +8514,4 @@ msgstr "Action inconnue."
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr "Une importation de photos depuis Google Drive est déjà en cours. Vous pourrez en démarrer une nouvelle une fois celle-ci terminée."
+
