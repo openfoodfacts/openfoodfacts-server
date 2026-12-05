@@ -1361,9 +1361,14 @@ sub import_tags_sources_fields (
 
 			# We should also have a last_updated_t field
 			my $last_updated_t = $imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"};
-			# Convert it to a number
+			# Convert it to an integer timestamp (blank maps to undef so default time() applies)
 			if (defined $last_updated_t) {
-				$last_updated_t += 0;
+				if ($last_updated_t eq '') {
+					$last_updated_t = undef;
+				}
+				else {
+					$last_updated_t = coerce_integer_timestamp($last_updated_t);
+				}
 			}
 
 			$log->debug(
@@ -3208,7 +3213,7 @@ sub update_export_status_for_csv_file ($args_ref) {
 		my $product_ref = retrieve_product($product_id);
 
 		if (defined $product_ref) {
-			$product_ref->{last_exported_t} = $args_ref->{exported_t};
+			$product_ref->{last_exported_t} = coerce_integer_timestamp($args_ref->{exported_t});
 			if ($product_ref->{last_exported_t} > $product_ref->{last_modified_t}) {
 				add_tag($product_ref, "states", "en:exported");
 				remove_tag($product_ref, "states", "en:to-be-exported");
@@ -3223,8 +3228,8 @@ sub update_export_status_for_csv_file ($args_ref) {
 
 			# Update the product without creating a new revision
 			my $path = product_path($product_ref);
+			make_sure_numbers_are_stored_as_numbers($product_ref);
 			store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
-			$product_ref->{code} = $product_ref->{code} . '';
 			# Use the obsolete collection if the product is obsolete
 			my $products_collection = get_products_collection({obsolete => $product_ref->{obsolete}});
 			$products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});

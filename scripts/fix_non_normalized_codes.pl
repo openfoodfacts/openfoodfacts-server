@@ -167,6 +167,7 @@ sub fix_int_barcodes_sto ($int_ids_ref, $dry_run) {
 		if (defined $product_ref) {
 			$product_ref->{_id} .= '';
 			$product_ref->{code} .= '';
+			make_sure_numbers_are_stored_as_numbers($product_ref);
 			my $path = product_path_from_id($product_ref->{code});
 			if (!$dry_run) {
 				# Silently replace values in sto (no rev)

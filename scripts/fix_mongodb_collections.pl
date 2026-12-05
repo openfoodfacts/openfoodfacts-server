@@ -24,7 +24,7 @@ use ProductOpener::PerlStandards;
 use utf8;
 
 use ProductOpener::Paths qw/%BASE_DIRS/;
-use ProductOpener::Products qw/product_iter/;
+use ProductOpener::Products qw/make_sure_numbers_are_stored_as_numbers product_iter/;
 use ProductOpener::Data qw/get_collection/;
 use ProductOpener::Store qw/retrieve_object store_object/;
 use ProductOpener::Redis qw/push_product_update_to_redis/;
@@ -135,6 +135,7 @@ while (my $path = $next->()) {
 
 		if (not any {$_ eq $expected_collection} @collection_ids) {
 			if ($do_update) {
+				make_sure_numbers_are_stored_as_numbers($product_ref);
 				$collections{$expected_collection}->insert_one($product_ref);
 				$made_change = 1;
 			}
