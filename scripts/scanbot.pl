@@ -39,8 +39,14 @@ use ProductOpener::Users qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Lang qw/:all/;
 use ProductOpener::Mail qw/:all/;
-use ProductOpener::Products
-	qw/get_source_for_site_and_org product_path product_path_from_id retrieve_product store_product/;
+use ProductOpener::Products qw(
+	get_source_for_site_and_org
+	make_sure_numbers_are_stored_as_numbers
+	product_path
+	product_path_from_id
+	retrieve_product
+	store_product
+);
 use ProductOpener::Food qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::Images qw/:all/;
@@ -523,7 +529,8 @@ foreach my $code (sort {$codes{$b}{u} <=> $codes{$a}{u} || $codes{$b}{n} <=> $co
 			}
 			else {
 				print "updating scan count for $code\n";
-				$product_ref->{last_updated_t} = time() + 0;
+				$product_ref->{last_updated_t} = int(time());
+				make_sure_numbers_are_stored_as_numbers($product_ref);
 				store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
 				get_products_collection()->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 				push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");

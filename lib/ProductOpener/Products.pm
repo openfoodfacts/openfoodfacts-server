@@ -106,6 +106,8 @@ BEGIN {
 		&product_data_is_protected
 
 		&make_sure_numbers_are_stored_as_numbers
+		&coerce_integer_timestamp
+		&normalize_product_timestamps
 		&change_product_code
 		&change_product_type
 
@@ -188,6 +190,137 @@ use GS1::SyntaxEngine::FFI::GS1Encoder;
 
 =head1 FUNCTIONS
 
+=head2 coerce_integer_timestamp ( $value )
+
+C<coerce_integer_timestamp()> converts a finite numeric timestamp scalar
+(integer, float, or numeric/scientific-notation string) to a whole-second
+signed 64-bit Perl integer (IV). Non-numeric, non-finite (for example NaN or infinity),
+out-of-range, undefined, or reference values are returned untouched.
+
+=cut
+
+sub coerce_integer_timestamp ($value) {
+	return $value if (not defined $value) or ref($value);
+
+	my $candidate = "$value";
+	$candidate =~ s/^\s+//;
+	$candidate =~ s/\s+$//;
+	return $value if $candidate !~ /\A[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\z/;
+
+	my $int_value = int($candidate);
+	# Reject values outside signed 64-bit integer range (where Perl int() falls back to an NV float).
+	return $value if sprintf("%s", $int_value) !~ /\A-?\d+\z/;
+
+	return 0 if $int_value == 0;
+	return $int_value;
+}
+
+=head2 normalize_product_timestamps ( $product_ref )
+
+C<normalize_product_timestamps()> enforces integer representation on known
+product Unix-seconds timestamp fields (both top-level and nested), without
+creating missing keys or altering non-timestamp fields.
+
+=cut
+
+sub normalize_product_timestamps ($product_ref) {
+	return if (not defined $product_ref) or (ref($product_ref) ne 'HASH');
+
+	my @top_level_timestamp_fields = qw(
+		created_t
+		last_modified_t
+		last_updated_t
+		last_image_t
+		last_checked_t
+		completed_t
+		last_exported_t
+	);
+
+	foreach my $field (@top_level_timestamp_fields) {
+		if (exists $product_ref->{$field} and defined $product_ref->{$field}) {
+			$product_ref->{$field} = coerce_integer_timestamp($product_ref->{$field});
+		}
+	}
+
+	if (defined $product_ref->{images} and ref($product_ref->{images}) eq 'HASH') {
+		if (defined $product_ref->{images}{uploaded} and ref($product_ref->{images}{uploaded}) eq 'HASH') {
+			foreach my $image_ref (values %{$product_ref->{images}{uploaded}}) {
+				if (    ref($image_ref) eq 'HASH'
+					and exists $image_ref->{uploaded_t}
+					and defined $image_ref->{uploaded_t})
+				{
+					$image_ref->{uploaded_t} = coerce_integer_timestamp($image_ref->{uploaded_t});
+				}
+			}
+		}
+
+		# Legacy schema (< 1002) stores uploaded images directly under images.<imgid>.
+		foreach my $image_key (keys %{$product_ref->{images}}) {
+			next if $image_key !~ /\A\d+\z/;
+			my $image_ref = $product_ref->{images}{$image_key};
+			if (    ref($image_ref) eq 'HASH'
+				and exists $image_ref->{uploaded_t}
+				and defined $image_ref->{uploaded_t})
+			{
+				$image_ref->{uploaded_t} = coerce_integer_timestamp($image_ref->{uploaded_t});
+			}
+		}
+	}
+
+	if (defined $product_ref->{tags_sources} and ref($product_ref->{tags_sources}) eq 'HASH') {
+		foreach my $field_sources_ref (values %{$product_ref->{tags_sources}}) {
+			next if ref($field_sources_ref) ne 'HASH';
+			foreach my $source_ref (values %{$field_sources_ref}) {
+				if (    ref($source_ref) eq 'HASH'
+					and exists $source_ref->{last_updated_t}
+					and defined $source_ref->{last_updated_t})
+				{
+					$source_ref->{last_updated_t} = coerce_integer_timestamp($source_ref->{last_updated_t});
+				}
+			}
+		}
+	}
+
+	if (    defined $product_ref->{nutrition}
+		and ref($product_ref->{nutrition}) eq 'HASH'
+		and defined $product_ref->{nutrition}{input_sets}
+		and ref($product_ref->{nutrition}{input_sets}) eq 'ARRAY')
+	{
+		foreach my $input_set_ref (@{$product_ref->{nutrition}{input_sets}}) {
+			if (    ref($input_set_ref) eq 'HASH'
+				and exists $input_set_ref->{last_updated_t}
+				and defined $input_set_ref->{last_updated_t})
+			{
+				$input_set_ref->{last_updated_t} = coerce_integer_timestamp($input_set_ref->{last_updated_t});
+			}
+		}
+	}
+
+	if (defined $product_ref->{sources} and ref($product_ref->{sources}) eq 'ARRAY') {
+		foreach my $source_ref (@{$product_ref->{sources}}) {
+			if (    ref($source_ref) eq 'HASH'
+				and exists $source_ref->{import_t}
+				and defined $source_ref->{import_t})
+			{
+				$source_ref->{import_t} = coerce_integer_timestamp($source_ref->{import_t});
+			}
+		}
+	}
+
+	if (defined $product_ref->{environmental_impact} and ref($product_ref->{environmental_impact}) eq 'HASH') {
+		foreach my $field (qw(ecobalyse_results_t ecobalyse_stale_t)) {
+			if (exists $product_ref->{environmental_impact}{$field}
+				and defined $product_ref->{environmental_impact}{$field})
+			{
+				$product_ref->{environmental_impact}{$field}
+					= coerce_integer_timestamp($product_ref->{environmental_impact}{$field});
+			}
+		}
+	}
+
+	return;
+}
+
 =head2 make_sure_numbers_are_stored_as_numbers ( PRODUCT_REF )
 
 C<make_sure_numbers_are_stored_as_numbers()> forces numbers contained in the product data to be stored
@@ -223,6 +356,8 @@ sub make_sure_numbers_are_stored_as_numbers ($product_ref) {
 			}
 		}
 	}
+
+	normalize_product_timestamps($product_ref);
 
 	# Make sure product _id and code are saved as string and not a number
 	# see bug #1077 - https://github.com/openfoodfacts/openfoodfacts-server/issues/1077
@@ -1550,7 +1685,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	# last_updated_t is the date of the last change of the product derived data (e.g. ingredient analysis, scores etc.)
 	$product_ref->{last_modified_by} = $user_id;
 	$product_ref->{last_modified_by_client} = $client_id if defined $client_id;
-	$product_ref->{last_modified_t} = time() + 0;
+	$product_ref->{last_modified_t} = int(time());
 	$product_ref->{last_updated_t} = $product_ref->{last_modified_t};
 	if (not exists $product_ref->{creator}) {
 		my $creator = $user_id;
@@ -1626,13 +1761,11 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	$product_ref->{code} .= '';
 
 	# make sure we have numbers, perl can convert numbers to string depending on the last operation done...
-	$product_ref->{last_modified_t} += 0;
-	$product_ref->{created_t} += 0;
 	$product_ref->{complete} += 0;
 	$product_ref->{popularity_key} += 0;
 	$product_ref->{rev} += 0;
 
-	# make sure nutrient values are numbers
+	# make sure nutrient values are numbers and timestamps are integers
 	make_sure_numbers_are_stored_as_numbers($product_ref);
 
 	$change_ref = $changes_ref->[-1];
@@ -2052,12 +2185,20 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 
 	if ($complete) {
 		if ((not defined $previous_ref->{complete}) or ($previous_ref->{complete} == 0)) {
-			$product_ref->{completed_t} = $product_ref->{last_modified_t} + 0;
-			$current_ref->{completed_t} = $product_ref->{last_modified_t} + 0;
+			my $completed_t
+				= defined $product_ref->{last_modified_t}
+				? coerce_integer_timestamp($product_ref->{last_modified_t})
+				: 0;
+			$product_ref->{completed_t} = $completed_t;
+			$current_ref->{completed_t} = $completed_t;
 		}
 		else {
-			$product_ref->{completed_t} = $previous_ref->{completed_t} + 0;
-			$current_ref->{completed_t} = $previous_ref->{completed_t} + 0;
+			my $completed_t
+				= defined $previous_ref->{completed_t}
+				? coerce_integer_timestamp($previous_ref->{completed_t})
+				: 0;
+			$product_ref->{completed_t} = $completed_t;
+			$current_ref->{completed_t} = $completed_t;
 		}
 	}
 	else {
@@ -2303,6 +2444,7 @@ sub replace_user_id_in_product ($product_id, $user_id, $new_user_id, $products_c
 
 	if (defined $most_recent_product_ref) {
 		if (not $most_recent_product_ref->{deleted}) {
+			make_sure_numbers_are_stored_as_numbers($most_recent_product_ref);
 			$products_collection->replace_one({"_id" => $most_recent_product_ref->{_id}},
 				$most_recent_product_ref, {upsert => 1});
 		}
@@ -2590,15 +2732,23 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 			# fix last_modified_t using the one from change_ref if it greater than the current_product_ref
 			# (patches products whose stored timestamp is inconsistent with their history)
+			if (defined $change_ref->{t}) {
+				my $change_t = coerce_integer_timestamp($change_ref->{t});
+				if (defined $change_t and $change_t =~ /\A-?\d+\z/) {
+					my $current_last_modified_t = coerce_integer_timestamp($current_product_ref->{last_modified_t});
+					if (   (not defined $current_last_modified_t)
+						or ($current_last_modified_t !~ /\A-?\d+\z/)
+						or ($change_t > $current_last_modified_t))
+					{
+						$current_product_ref->{last_modified_t} = $change_t;
+					}
 
-			if ($change_ref->{t} > $current_product_ref->{last_modified_t}) {
-				$current_product_ref->{last_modified_t} = $change_ref->{t};
-			}
+					# some very early products added in 2012 did not have created_t
 
-			# some very early products added in 2012 did not have created_t
-
-			if ((not defined $current_product_ref->{created_t}) or ($current_product_ref->{created_t} == 0)) {
-				$current_product_ref->{created_t} = $change_ref->{t};
+					if ((not defined $current_product_ref->{created_t}) or ($current_product_ref->{created_t} == 0)) {
+						$current_product_ref->{created_t} = $change_t;
+					}
+				}
 			}
 
 			# Snapshot of the state of this revision, in the same shape as %previous/%last.
@@ -2842,7 +2992,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 						if (deep_exists($current_product_ref, "images", "uploaded", $id)) {
 							if (not defined $current_product_ref->{images}{uploaded}{$id}{uploaded_t}) {
 								$current_product_ref->{images}{uploaded}{$id}{uploaded_t}
-									= $product_ref->{last_modified_t} + 0;
+									= coerce_integer_timestamp($product_ref->{last_modified_t});
 							}
 							if (not defined $current_product_ref->{images}{uploaded}{$id}{uploader}) {
 								$current_product_ref->{images}{uploaded}{$id}{uploader} = $userid;
@@ -2865,7 +3015,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 						if (   (not exists $current_product_ref->{last_image_t})
 							or ($product_ref->{last_modified_t} > $current_product_ref->{last_image_t}))
 						{
-							$current_product_ref->{last_image_t} = $product_ref->{last_modified_t};
+							$current_product_ref->{last_image_t}
+								= coerce_integer_timestamp($product_ref->{last_modified_t});
 						}
 
 					}
