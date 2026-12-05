@@ -71,7 +71,7 @@ x-backend-conf: &backend-conf
 
     # Users, products, product images and orgs files
     - users:/mnt/podata/users # .sto
-    - products:/mnt/podata/products # .sto
+    - ${PRODUCTS_DIR:-${DEPS_DIR}/products-catalog/data/products}:/mnt/podata/products # .sto
     - product_images:/opt/product-opener/html/images/products # .jpg
     - orgs:/mnt/podata/orgs # .sto
     # build-cache
@@ -211,7 +211,6 @@ volumes:
   # volumes redefined in other docker compose
   html_data:
   users:
-  products:
   product_images:
   orgs:
   export_files:

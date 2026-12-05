@@ -207,7 +207,7 @@ DOCKER_COMPOSE_INT_TEST=PRODUCT_OPENER_HOST_PORT= COMPOSE_FILE="${COMPOSE_FILE_B
 TEST_CMD ?= yath test
 
 # Space delimited list of dependant projects
-DEPS=openfoodfacts-shared-services openfoodfacts-auth
+DEPS=openfoodfacts-shared-services openfoodfacts-auth products-catalog
 # Set the DEPS_DIR if it hasn't been set already
 ifeq (${DEPS_DIR},)
 	export DEPS_DIR=${PWD}/deps
@@ -258,7 +258,7 @@ edit_etc_hosts:
 
 # we also need to clone_deps to ensure all cited docker compose files are available
 # so, in some way, it's part of creating folders
-create_folders: clone_deps
+create_folders: clone_deps migrate_products_folder
 # create some folders to avoid having them owned by root (when created by docker compose)
 	@echo "🥫 Creating folders before docker compose use them."
 	mkdir -p logs/apache2 logs/nginx debug html/data sftp || ( whoami; ls -l . ; false )
@@ -702,7 +702,6 @@ create_external_volumes: _clean_old_external_volumes
 # zfs clones hosted on Ovh3 as NFS
 	[[ -n "${PRODUCT_OPENER_FLAVOR_SHORT}" ]] || (echo "🥫 PRODUCT_OPENER_FLAVOR_SHORT is not set, can't create external volumes" && exit 1)
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/users ${COMPOSE_PROJECT_NAME}_users
-	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/${PRODUCT_OPENER_FLAVOR_SHORT}-products ${COMPOSE_PROJECT_NAME}_products
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/${PRODUCT_OPENER_FLAVOR_SHORT}-images/products ${COMPOSE_PROJECT_NAME}_product_images
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/orgs ${COMPOSE_PROJECT_NAME}_orgs
 # local data
@@ -878,6 +877,13 @@ guard-%: # guard clause for targets that require an environment variable (usuall
    		echo "Environment variable '$*' is not set"; \
    		exit 1; \
 	fi;
+
+# Move products from the old volume into the directory managed by the products-catalog service.
+# This is a one-time migration step, to be removed in the future.
+migrate_products_folder:
+	@echo "🥫 Moving products to new products-catalog folder."
+	@${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend \
+	  sh -c "cd /mnt/podata/products-old && find -maxdepth 1 -mindepth 1 -exec cp -r -t ../products {} + -exec rm -R {} +"
 
 # Dynamic unit test groups for parallel execution in CI
 # Usage: make unit_test_group TEST_GROUP=1
