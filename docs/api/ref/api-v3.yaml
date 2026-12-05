@@ -309,6 +309,15 @@ paths:
                       description: |
                         Optional instructions to select (and possibly crop) the uploaded image for specific information (e.g. front, ingredients, nutrition, packaging) for specific languages.
                       $ref: "./schemas/image_selected.yaml#/components/schemas/ImagesSelected"
+                    comment:
+                      type: string
+                      description: |
+                        Optional comment describing the photo or upload reason.
+                        Appended to the product's edit history entry (HTML tags are stripped).
+                    photo_comment:
+                      type: string
+                      description: |
+                        Alias for `comment`. Ignored if `comment` is also provided.
           application/xml:
             schema:
               type: object
