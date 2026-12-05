@@ -201,11 +201,26 @@ test('embedded COUNTRY_CURRENCIES map stays in sync with taxonomies/countries.tx
     assert.deepEqual(embedded, expected);
 });
 
-test('subdomain uk.openfoodfacts.org resolves GBP and formats tier tiles', () => {
+test('Donorbox current_country takes precedence over uk subdomain (FR -> EUR)', () => {
     const res = runDonateV2({
         hostname: 'uk.openfoodfacts.org',
         campaignData: {
             current_country: 'FR',
+            min_currencies_values: {eur: 1, usd: 1, gbp: 2},
+        },
+    });
+    assert.equal(res.widget.getAttribute('currency'), 'eur');
+    assert.equal(res.currencyChip.textContent, 'EUR');
+    assert.equal(res.payLabel.textContent, 'Pay €5 a month with');
+    assert.equal(res.otherMinNote.textContent, 'Minimum €1');
+    assert.deepEqual(res.tierLabels, ['€3', '€5', '€10', '€20']);
+    assert.equal(res.nextTextNode.nodeValue, 'Continue with card, PayPal, iDEAL or Wero');
+});
+
+test('subdomain uk.openfoodfacts.org fallback resolves GBP and formats tier tiles when current_country is absent', () => {
+    const res = runDonateV2({
+        hostname: 'uk.openfoodfacts.org',
+        campaignData: {
             min_currencies_values: {eur: 1, usd: 1, gbp: 2},
         },
     });
@@ -257,11 +272,23 @@ test('unsupported mapped currency falls back to Donorbox-supported currency', ()
     assert.equal(res.nextTextNode.nodeValue, 'Continue with card, PayPal, iDEAL or Wero');
 });
 
-test('country-language subdomain (fr-en) resolves country currency (EUR)', () => {
+test('Donorbox current_country takes precedence over country-language subdomain (fr-en with US -> USD)', () => {
     const res = runDonateV2({
         hostname: 'fr-en.openfoodfacts.org',
         campaignData: {
             current_country: 'US',
+            min_currencies_values: {eur: 1, usd: 1},
+        },
+    });
+    assert.equal(res.widget.getAttribute('currency'), 'usd');
+    assert.equal(res.currencyChip.textContent, 'USD');
+    assert.deepEqual(res.tierLabels, ['$3', '$5', '$10', '$20']);
+});
+
+test('country-language subdomain (fr-en) fallback resolves country currency (EUR) when current_country is absent', () => {
+    const res = runDonateV2({
+        hostname: 'fr-en.openfoodfacts.org',
+        campaignData: {
             min_currencies_values: {eur: 1, usd: 1},
         },
     });

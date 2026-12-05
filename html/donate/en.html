@@ -957,7 +957,7 @@
 
                 var campaign = widget.campaignData || {};
                 var supported = campaign.min_currencies_values || {};
-                var countryCode = subdomainCountry(location.hostname) || (campaign.current_country || '').toUpperCase();
+                var countryCode = (campaign.current_country || '').toUpperCase() || subdomainCountry(location.hostname);
 
                 currency = resolveCurrency(countryCode, supported);
                 currencyKnown = true;
