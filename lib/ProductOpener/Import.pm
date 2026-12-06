@@ -910,12 +910,7 @@ sub preprocess_field ($imported_product_ref, $product_ref, $field, $yes_regexp, 
 
 				# we may have comma separated values
 				foreach my $value (split(/\s*,\s*/, $imported_product_ref->{$subfield})) {
-					if (
-						exists_taxonomy_tag(
-							$field, canonicalize_taxonomy_tag($imported_product_ref->{lc}, $field, $value)
-						)
-						)
-					{
+					if (exists_taxonomy_entry($imported_product_ref->{lc}, $field, $value)) {
 						# it exists, add it to values
 						if (defined $imported_product_ref->{$field}) {
 							$imported_product_ref->{$field} .= "," . $value;
@@ -1316,6 +1311,10 @@ sub import_tags_sources_fields (
 				) if $log->is_error();
 				next;
 			}
+
+			# The "rules" source is computed by the tags rules (ProductOpener::TagsRules) on each product update,
+			# it is never imported (e.g. from the producers platform to the public platform)
+			next if $source eq "rules";
 
 			# Check the source is "packaging", "manufacturer" or starts with "label" or "database"
 			if ($source !~ /^packaging|manufacturer|label.*|database.*$/) {
