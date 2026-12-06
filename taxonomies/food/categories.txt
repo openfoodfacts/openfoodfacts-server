@@ -83,6 +83,11 @@ stopwords:de: und, mit, von
 # organic acid contributes to the total energy calculation. Only option is yes for this tag
 # ignore_energy_calculated_error:en:yes
 
+# add following tag to subcategories of NOVA group 2 categories (fats, salts, sugars, vinegars...) that are not
+# culinary ingredients (e.g. margarines, flavoured oils), so that they get no NOVA group when ingredients are missing.
+# Only option is yes for this tag
+# nova_requires_ingredients:en: yes
+
 # World Customs Organizations Harmonized System Nomenclature properties
 # e.g. for Linseed,
 # under "SECTION II VEGETABLE PRODUCTS"
@@ -52450,6 +52455,7 @@ pt: Manteiga magra
 ciqual_food_code:en: 16412
 ciqual_food_name:en: Butter spread, low-fat (average)
 ciqual_food_name:fr: Beurre ou assimilé allégé (léger ou à teneur reduite en matière grasse), doux (aliment moyen)
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Half-salted butter
@@ -52483,6 +52489,7 @@ lt: Lengvai sūdyti sviestai 60-62% riebumo
 agribalyse_food_code:en: 16411
 ciqual_food_code:en: 16411
 ciqual_food_name:en: Butter, 60-62% fat, light, lightly salted
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: sour cream butters, sour cream butter
@@ -52549,6 +52556,7 @@ fr: Beurre à 60-62% MG à teneur réduite en matière grasse doux
 agribalyse_food_code:en: 16410
 ciqual_food_code:en: 16410
 ciqual_food_name:en: Butter, 60-62% fat, light, unsalted
+nova_requires_ingredients:en: yes
 
 < en: Unsalted butters
 en: Unsalted light butter with 39-41% fat
@@ -52556,6 +52564,7 @@ fr: Beurre léger doux à 39-41% MG
 agribalyse_food_code:en: 16415
 ciqual_food_code:en: 16415
 ciqual_food_name:en: Butter, light, 39-41% fat, unsalted
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Molded butters
@@ -52595,6 +52604,7 @@ wikidata:en: Q90011418
 < en: Butters
 en: Three-quarter-fat butter
 de: Dreiviertelfettbutter
+nova_requires_ingredients:en: yes
 
 < en: Butters
 nl: Grasboters, grasboter
@@ -52648,6 +52658,7 @@ wikidata:en: Q2900324
 < en: Butters
 en: Herb butters
 nl: Kruidenboters, Knoflookboters
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Spanish butters
@@ -61171,6 +61182,7 @@ fr: Matière grasse laitière à 25% MG légère à tartiner doux
 agribalyse_food_code:en: 16712
 ciqual_food_code:en: 16712
 ciqual_food_name:en: Dairy fat 25% fat, light, spreadable, unsalted
+nova_requires_ingredients:en: yes
 
 < en: Fats
 en: Dairy fat 20% fat light spreadable unsalted
@@ -61178,6 +61190,7 @@ fr: Matière grasse laitière à 20% MG légère à tartiner doux
 agribalyse_food_code:en: 16713
 ciqual_food_code:en: 16713
 ciqual_food_name:en: Dairy fat 20% fat, light, spreadable, unsalted
+nova_requires_ingredients:en: yes
 
 < en: Animal fats
 fr: Gras de bœuf, graisse de bœuf, suif de boeuf, blanc de bœuf, matière grasse de bœuf
@@ -61354,6 +61367,7 @@ wikidata:en: Q323225
 < en: Vegetable oils
 en: Hydrogenated vegetable oil
 fr: Huiles végétales hydrogénées, huile végétale hydrogénée
+nova_requires_ingredients:en: yes
 
 < en: Hydrogenated vegetable oil
 en: Vanaspati
@@ -61531,6 +61545,7 @@ foodex2_extended_name:en: Shortening and similar baking fats
 foodex2_implicit_facets:en: F28.A0CRJ$F33.A0C55
 foodex2_old_code:en: A.01.001389
 foodex2_scope_note:en: The group includes Shortening and similar baking fats, i.e. any fat (or mixture of fats) that is solid at room temperature and used to make pastry.
+nova_requires_ingredients:en: yes
 
 < en: Vegetable fats
 en: Shelf-stable vegetable fats
@@ -61549,6 +61564,7 @@ gpc_category_name:en: Fats Edible - Vegetable/Plant (Perishable)
 < en: Vegetable fats
 en: Spreadable vegetable fats
 sv: Smörbara vegetabiliska matfetter
+nova_requires_ingredients:en: yes
 
 < en: Vegetable fats
 en: Cocoa butter
@@ -61602,6 +61618,7 @@ foodex2_implicit_facets:en: F02.A0ENG$F04.A036N$F33.A0C55
 foodex2_old_code:en: A.01.001390
 foodex2_scope_note:en: The group includes fat-based emulsion resembling in the aspect butter but normally not including significant amounts dairy fat. The fat sources are usually vegetable fats, though historically animal fats including dairy fats have been used. The basic process is emulsifying a blend of vegetable oils and fats, which can be modified using fractionation, interesterification, and/or hydrogenation. The term traditional margarine refers here to the types more solid, most often used for cooking, baking or frying.
 intake24_category_code:en: MRGN
+nova_requires_ingredients:en: yes
 pnns_group_2:en: Fats
 wikidata:en: Q4287
 
@@ -61908,6 +61925,7 @@ hr: Aromatizirana ulja
 it: Oli aromatizzati
 ja: 香味油, 調味油, 風味付けオイル, シーズニングオイル, フレーバーオイル
 nl: Gearomatiseerde oliën
+nova_requires_ingredients:en: yes
 
 < en: Flavoured oils
 en: Citrus flavoured oils
@@ -78905,6 +78923,7 @@ da: Salte med smag
 fr: Sels aromatisés
 nl: Gearomatiseerde zouten
 sv: Salter med smak
+nova_requires_ingredients:en: yes
 
 < en: Flavoured salts
 en: Celery salts, Celery salt
@@ -114570,6 +114589,7 @@ hr: Sirupi od invertnog šećera
 it: Zucchero invertito
 ja: 転化糖
 nl: Invertsuikersiroop
+nova_requires_ingredients:en: yes
 wikidata:en: Q412082
 
 < en: Sugars
@@ -114700,6 +114720,7 @@ fr: Sucres vanillinés
 hr: Vanilin šećeri
 nl: Vanillinesuiker
 pl: Cukier wanilinowy
+nova_requires_ingredients:en: yes
 wikidata:en: Q26883454
 
 < en: Food additives
@@ -123435,6 +123456,7 @@ hu: Modena balzsamecetje
 it: Aceto balsamico di Modena
 nl: Balsamico azijnen uit Modena
 pt: Vinagres balsâmicos de Modena
+nova_requires_ingredients:en: yes
 origins:en: en:italy
 protected_name_file_number:en: PGI-IT-0430, PGI-IT-0430-AM01
 protected_name_type:en: pgi
@@ -123658,12 +123680,14 @@ nl: Umeboshi azijnen
 < en: Vinegars
 en: Ponzu
 fr: Ponzu
+nova_requires_ingredients:en: yes
 
 < en: Vinegars
 fr: Vinaigres aromatisés, vinaigre aromatisé
 hu: Aromás ecetek, aromás ecet
 nl: Kruidenazijnen
 pl: Ocet aromatyzowany, ocet aromatyczny
+nova_requires_ingredients:en: yes
 
 < en: Vinegars
 en: Alcohol vinegars, spirit vinegar
