@@ -32,7 +32,6 @@ Options:
     --dry-run             Report matching candidates without modifying data (default)
     --execute             Apply soft deletion via store_product()
     --limit N             Stop after processing N matching candidates
-    --batch-size N        Accepted batch size option, must be >= 1 (default: 100)
     --batch-sleep SEC     Seconds to sleep after each successful write during --execute (default: 1)
     --min-created-t EPOCH Minimum creation timestamp (default: 1740009600 / 2025-02-20T00:00:00Z)
     --max-created-t EPOCH Maximum creation timestamp (default: 1740182399 / 2025-02-21T23:59:59Z)
@@ -318,7 +317,6 @@ sub main (@argv) {
 		dry_run => undef,
 		execute => 0,
 		limit => undef,
-		batch_size => 100,
 		batch_sleep => 1,
 		min_created_t => $DEFAULT_MIN_CREATED_T,
 		max_created_t => $DEFAULT_MAX_CREATED_T,
@@ -331,7 +329,6 @@ sub main (@argv) {
 		'dry-run!' => \$opts{dry_run},
 		'execute' => \$opts{execute},
 		'limit=i' => \$opts{limit},
-		'batch-size=i' => \$opts{batch_size},
 		'batch-sleep=i' => \$opts{batch_sleep},
 		'min-created-t=i' => \$opts{min_created_t},
 		'max-created-t=i' => \$opts{max_created_t},
@@ -346,7 +343,6 @@ Usage: remediate_menustat_undefined_products.pl [OPTIONS]
   --dry-run             Preview matching candidates without writing (default)
   --execute             Execute soft-deletion via store_product()
   --limit N             Maximum number of matched candidates to process
-  --batch-size N        Accepted batch size option, must be >= 1 (default: 100)
   --batch-sleep SEC     Seconds to sleep after each successful write during --execute (default: 1)
   --min-created-t EPOCH Minimum creation timestamp (default: 1740009600)
   --max-created-t EPOCH Maximum creation timestamp (default: 1740182399)
@@ -364,9 +360,6 @@ USAGE
 
 	if (defined $opts{limit} && $opts{limit} < 0) {
 		die("Invalid --limit: must be >= 0\n");
-	}
-	if ($opts{batch_size} < 1) {
-		die("Invalid --batch-size: must be >= 1\n");
 	}
 	if ($opts{batch_sleep} < 0) {
 		die("Invalid --batch-sleep: must be >= 0\n");

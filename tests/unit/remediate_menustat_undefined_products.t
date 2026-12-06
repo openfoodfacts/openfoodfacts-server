@@ -290,7 +290,7 @@ sub make_menustat_product (%overrides) {
 	my @slept = ();
 	my $cursor = FakeCursor->new(map {{_id => $_, code => $db{$_}{code}}} sort keys %db);
 	my $stats = ProductOpener::Scripts::RemediateMenuStat::run_remediation(
-		{execute => 1, batch_size => 2, batch_sleep => 3},
+		{execute => 1, batch_sleep => 3},
 		{
 			cursor => $cursor,
 			retrieve_fn => sub ($id) {return $db{$id};},
@@ -360,7 +360,6 @@ sub make_menustat_product (%overrides) {
 	close $help_fh;
 	is($help_rc, 0, '--help exits with 0');
 	like($help_out, qr/--batch-sleep SEC.*\(default: 1\)/, '--help advertises default batch_sleep of 1s');
-	like($help_out, qr/--batch-size N.*\(default: 100\)/, '--help preserves default batch_size of 100');
 
 	eval {ProductOpener::Scripts::RemediateMenuStat::main('--dry-run', '--execute');};
 	like($@, qr/Conflicting options/, 'conflicting --dry-run and --execute flags are rejected');
