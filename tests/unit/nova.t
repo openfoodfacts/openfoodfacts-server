@@ -50,6 +50,8 @@ my @tests = (
 	[{lc => "en", categories_tags => ["en:sugars", "en:vanillin-sugars"]}, undef],
 	[{lc => "en", categories_tags => ["en:fats", "en:spreadable-fats", "en:margarines"]}, undef],
 	[{lc => "en", categories_tags => ["en:vinegars", "en:balsamic-vinegars", "en:balsamic-vinegars-of-modena"]}, undef],
+
+	# with ingredients, those subcategories do not change the group
 	[
 		{
 			lc => "en",
