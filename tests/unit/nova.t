@@ -46,6 +46,19 @@ my @tests = (
 	[{lc => "en", categories_tags => ["en:starches"]}, 2],
 	[{lc => "en", categories_tags => ["en:honeys"]}, 2],
 
+	# but not the subcategories that are not culinary ingredients
+	[{lc => "en", categories_tags => ["en:sugars", "en:vanillin-sugars"]}, undef],
+	[{lc => "en", categories_tags => ["en:fats", "en:spreadable-fats", "en:margarines"]}, undef],
+	[{lc => "en", categories_tags => ["en:vinegars", "en:balsamic-vinegars", "en:balsamic-vinegars-of-modena"]}, undef],
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "wine vinegar, cooked grape must",
+			categories_tags => ["en:vinegars", "en:balsamic-vinegars", "en:balsamic-vinegars-of-modena"]
+		},
+		2
+	],
+
 	# products without ingredients: return only 1 for waters that are not flavoured waters
 	[{lc => "en", categories_tags => ["en:waters"]}, 1],
 	[{lc => "en", categories_tags => ["en:flavoured-waters"]}, undef],
