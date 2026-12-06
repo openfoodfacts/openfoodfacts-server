@@ -3017,6 +3017,30 @@ ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-fr-co
 	'Ingredients language mismatch: fr contains en')
 	or diag Dumper $product_ref;
 
+# "salt" is also Norwegian
+
+$product_ref = {
+	ingredients_text => 'Fløte, salt, syrekultur',
+	ingredients_lc => 'nb',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-nb-contains-en'),
+	'No ingredients language mismatch: salt in nb')
+	or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text => 'Fløte, sugar, salt',
+	ingredients_lc => 'nb',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-nb-contains-en'),
+	'Ingredients language mismatch: nb contains en')
+	or diag Dumper $product_ref;
+
 # Test is_european_product function
 
 # Test EU country (France should return 1)

@@ -1461,6 +1461,9 @@ my %ingredients_in_languages_regexps = (
 	"pt" => qr/\b(açúcar|farinha|água)\b/i,
 );
 
+# "salt" is also the word for salt in these languages
+my %salt_languages = map {$_ => 1} qw(da is nb no sv);
+
 sub check_ingredients ($product_ref) {
 
 	# spell corrected additives
@@ -1478,7 +1481,12 @@ sub check_ingredients ($product_ref) {
 
 		foreach my $lc (keys %ingredients_in_languages_regexps) {
 
-			if ($product_ref->{ingredients_text} =~ $ingredients_in_languages_regexps{$lc}) {
+			my $regexp = $ingredients_in_languages_regexps{$lc};
+			if (($lc eq "en") and ($salt_languages{$product_ref->{ingredients_lc} // ""})) {
+				$regexp = qr/\b(sugar|flour)\b/i;
+			}
+
+			if ($product_ref->{ingredients_text} =~ $regexp) {
 				$ingredients_in_languages{$lc} = 1;
 			}
 		}
