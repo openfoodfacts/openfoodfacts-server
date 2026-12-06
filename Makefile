@@ -881,7 +881,7 @@ guard-%: # guard clause for targets that require an environment variable (usuall
 
 # Move products from the old volume into the directory managed by the products-catalog service.
 # This is a one-time migration step, to be removed in the future.
-migrate_products_folder:
+migrate_products_folder: create_folders
 	@echo "🥫 Moving products to new products-catalog folder."
 	@${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend \
 	  sh -c "cd /mnt/podata/products-old && find -maxdepth 1 -mindepth 1 -exec cp -r -t ../products {} + -exec rm -R {} +"
