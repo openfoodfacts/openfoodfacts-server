@@ -2299,6 +2299,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"naatriumvesinik glutamaat, tokoferoolide segu, kaaliumfosfaadid, modifitseeritud riisitärklis, sojavalgud, tapiokitärklis, sojavalgu kontsentraat, suhkruhernes, maasikad, musta porgandi mahlakontsentraat, kohupiim, piimavalk, porgandid, tekstureeritud hernevalk, riisi valk, pärmi ekstrakt, loorberilehed, rosinad, rasvata piimapulber, rasvata piima pulber, piimhappebakter, piimhappekultuur, sojaletsitiinid, roosuhkur, maisiõli, piimavadaku pulber, sheapähkliõli, võiseemikurasv, kookoserasv, palmituumarasv, päevalillerasv, vitamiin d3.",
 		}
 	],
+	[
+		'en-india-frequent-unknown-ingredients',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Bengal gram flour (besan), split pulse moong (moong dal), split pulse bengal gram (chana dal), moth dal, vanaspati, choco chips, popping corn, schezwan pepper",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
