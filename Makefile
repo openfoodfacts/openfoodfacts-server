@@ -194,6 +194,7 @@ DOCKER_COMPOSE_TEST_BASE=WEB_RESOURCES_PATH=./web-default ROBOTOFF_URL="http://b
 	PRODUCT_OPENER_DOMAIN=openfoodfacts.localhost \
 	PRODUCT_OPENER_PORT=80 \
 	MINION_QUEUE=openfoodfacts.localhost \
+	PRODUCTS_DIR=./tests/data/products \
 	docker compose --env-file=${ENV_FILE}
 DOCKER_COMPOSE_TEST=COMPOSE_FILE="${COMPOSE_FILE_BUILD};${DEPS_DIR}/openfoodfacts-shared-services/docker-compose.yml" \
     REDIS_URL= \
@@ -261,7 +262,7 @@ edit_etc_hosts:
 create_folders: clone_deps migrate_products_folder
 # create some folders to avoid having them owned by root (when created by docker compose)
 	@echo "🥫 Creating folders before docker compose use them."
-	mkdir -p logs/apache2 logs/nginx debug html/data sftp || ( whoami; ls -l . ; false )
+	mkdir -p logs/apache2 logs/nginx debug html/data sftp tests/data/products || ( whoami; ls -l . ; false )
 
 # TODO: Figure out events => actions and implement live reload
 # live_reload:
