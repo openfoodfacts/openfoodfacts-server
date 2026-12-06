@@ -194,15 +194,15 @@ DOCKER_COMPOSE_TEST_BASE=WEB_RESOURCES_PATH=./web-default ROBOTOFF_URL="http://b
 	PRODUCT_OPENER_DOMAIN=openfoodfacts.localhost \
 	PRODUCT_OPENER_PORT=80 \
 	MINION_QUEUE=openfoodfacts.localhost \
-	PRODUCTS_DIR=./tests/data/products \
 	docker compose --env-file=${ENV_FILE}
 DOCKER_COMPOSE_TEST=COMPOSE_FILE="${COMPOSE_FILE_BUILD};${DEPS_DIR}/openfoodfacts-shared-services/docker-compose.yml" \
     REDIS_URL= \
 	${DOCKER_COMPOSE_TEST_BASE}
-# Enable Redis only for integration tests.
-# Note the integration-test.yml file contains references to the docker-compose files from shared-services and auth
+# Enable Redis and the Products Catalog only for integration tests.
+# Note the integration-test.yml file contains references to the docker-compose files from shared-services, auth and products_catalog
 DOCKER_COMPOSE_INT_TEST=PRODUCT_OPENER_HOST_PORT= COMPOSE_FILE="${COMPOSE_FILE_BUILD};docker/integration-test.yml" \
 	REDIS_URL="redis:6379" \
+	PRODUCTS_DIR=./tests/data/products \
 	${DOCKER_COMPOSE_TEST_BASE}
 
 TEST_CMD ?= yath test

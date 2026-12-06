@@ -1,5 +1,6 @@
 include:
   - ${DEPS_DIR}/openfoodfacts-shared-services/docker-compose.yml
+  - ${DEPS_DIR}/products-catalog/docker-compose.yml
 
 services:
   frontend:
@@ -32,3 +33,5 @@ services:
       keycloak:
         # Keycloak takes a while to start so need to wait until it is healthy
         condition: service_healthy
+      products-catalog:
+        condition: service_started
