@@ -198,16 +198,17 @@ DOCKER_COMPOSE_TEST_BASE=WEB_RESOURCES_PATH=./web-default ROBOTOFF_URL="http://b
 DOCKER_COMPOSE_TEST=COMPOSE_FILE="${COMPOSE_FILE_BUILD};${DEPS_DIR}/openfoodfacts-shared-services/docker-compose.yml" \
     REDIS_URL= \
 	${DOCKER_COMPOSE_TEST_BASE}
-# Enable Redis only for integration tests.
-# Note the integration-test.yml file contains references to the docker-compose files from shared-services and auth
+# Enable Redis and the Products Catalog only for integration tests.
+# Note the integration-test.yml file contains references to the docker-compose files from shared-services, auth and products_catalog
 DOCKER_COMPOSE_INT_TEST=PRODUCT_OPENER_HOST_PORT= COMPOSE_FILE="${COMPOSE_FILE_BUILD};docker/integration-test.yml" \
 	REDIS_URL="redis:6379" \
+	PRODUCTS_DIR=./tests/data/products \
 	${DOCKER_COMPOSE_TEST_BASE}
 
 TEST_CMD ?= yath test
 
 # Space delimited list of dependant projects
-DEPS=openfoodfacts-shared-services openfoodfacts-auth
+DEPS=openfoodfacts-shared-services openfoodfacts-auth products-catalog
 # Set the DEPS_DIR if it hasn't been set already
 ifeq (${DEPS_DIR},)
 	export DEPS_DIR=${PWD}/deps
@@ -261,7 +262,7 @@ edit_etc_hosts:
 create_folders: clone_deps
 # create some folders to avoid having them owned by root (when created by docker compose)
 	@echo "🥫 Creating folders before docker compose use them."
-	mkdir -p logs/apache2 logs/nginx debug html/data sftp || ( whoami; ls -l . ; false )
+	mkdir -p logs/apache2 logs/nginx debug html/data sftp tests/data/products || ( whoami; ls -l . ; false )
 
 # TODO: Figure out events => actions and implement live reload
 # live_reload:
@@ -371,7 +372,7 @@ reset_owner:
 	${DOCKER_COMPOSE_BUILD} run --rm --no-deps --user root backend chown www-data:www-data -R /opt/product-opener/ /mnt/podata /var/log/apache2 /var/log/httpd  || true
 	${DOCKER_COMPOSE_BUILD} run --rm --no-deps --user root frontend chown www-data:www-data -R /opt/product-opener/html/images/icons/dist /opt/product-opener/html/js/dist /opt/product-opener/html/css/dist
 
-init_backend: build_taxonomies build_lang
+init_backend: migrate_products_folder build_taxonomies build_lang
 
 create_mongodb_indexes:
 	@echo "🥫 Creating MongoDB indexes …"
@@ -702,7 +703,6 @@ create_external_volumes: _clean_old_external_volumes
 # zfs clones hosted on Ovh3 as NFS
 	[[ -n "${PRODUCT_OPENER_FLAVOR_SHORT}" ]] || (echo "🥫 PRODUCT_OPENER_FLAVOR_SHORT is not set, can't create external volumes" && exit 1)
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/users ${COMPOSE_PROJECT_NAME}_users
-	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/${PRODUCT_OPENER_FLAVOR_SHORT}-products ${COMPOSE_PROJECT_NAME}_products
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/${PRODUCT_OPENER_FLAVOR_SHORT}-images/products ${COMPOSE_PROJECT_NAME}_product_images
 	docker volume create --driver=local --opt type=nfs --opt o=addr=${NFS_VOLUMES_ADDRESS},rw,nolock --opt device=:${NFS_VOLUMES_BASE_PATH}/orgs ${COMPOSE_PROJECT_NAME}_orgs
 # local data
@@ -878,6 +878,13 @@ guard-%: # guard clause for targets that require an environment variable (usuall
    		echo "Environment variable '$*' is not set"; \
    		exit 1; \
 	fi;
+
+# Move products from the old volume into the directory managed by the products-catalog service.
+# This is a one-time migration step, to be removed in the future.
+migrate_products_folder:
+	@echo "🥫 Moving products to new products-catalog folder."
+	@${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend \
+	  sh -c "cd /mnt/podata/products-old && find -maxdepth 1 -mindepth 1 -exec cp -r -t ../products {} + -exec rm -R {} +"
 
 # Dynamic unit test groups for parallel execution in CI
 # Usage: make unit_test_group TEST_GROUP=1
