@@ -1467,7 +1467,7 @@ description:en: Any product which purpose it is to create a beverage which uses 
 
 < en: Beverages and beverages preparations
 en: Beverages, Drinks
-bg: Напитки
+bg: Напитки, напитка
 ca: Begudes
 cs: Nápoje, pití
 da: Drikkevarer, Drikkevare, Drikke, Drik
@@ -9318,7 +9318,7 @@ nl: Dranken op basis van ongezoete vruchtensappen
 < en: Fruit-based beverages
 < en: Juices and nectars
 en: Fruit nectars, Nectars
-bg: Плодови нектари, Нектари
+bg: Плодови нектари, Нектари, нектар
 ca: Nèctars de fruita, Nèctars
 de: Fruchtnektare, Frucht-Nektare
 es: Néctares de frutas, Néctares
@@ -10143,8 +10143,11 @@ nl: Kamille
 pl: Rumianek
 sv: Kamomillteer, Kamomill
 foodex2_code:en: A03JC
+foodex2_common_names:en: German Camomile; Scented Camomile; Scented mayweed; Camomile, Roman or Noble
 foodex2_extended_name:en: Chamomile
+foodex2_implicit_facets:en: F27.A03JC$F33.A0C1Q
 foodex2_old_code:en: A.01.000407
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the species Matricaria recutitaL. or Matricaria chamomilla recutita or Chamomilla recutita (L.) Rauschert or Chamaemelum nobile (L.) All. or Anthemis nobilis L., commonly known as German Camomile or Scented Camomile or Scented mayweed or Roman or Noble camomile or Chamomile.
 wikidata:en: Q19704254
 
 < en: Herbal teas from leaves
@@ -10571,8 +10574,11 @@ lt: Liepų arbata, Liepa, Liepų
 nl: Linde
 pl: Lipa
 foodex2_code:en: A03JH
+foodex2_common_names:en: Linden infusion flowers; Small leaved lime
 foodex2_extended_name:en: Lime infusion flowers
+foodex2_implicit_facets:en: F01.A065Q$F27.A03JH$F33.A0C1Q
 foodex2_old_code:en: A.01.000412
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the genus Tilia L. spp., commonly known as Linden infusion flowers or Small leaved lime or Lime infusion flowers.
 wikidata:en: Q127849
 
 < en: Limeflower tea
@@ -10741,8 +10747,11 @@ la: Aspalathus linearis
 nl: Rooibos
 pl: Rooibos, Czerwonokrzew
 foodex2_code:en: A03JP
+foodex2_common_names:en: Red bush tea; bush tea; South African red tea; red tea
 foodex2_extended_name:en: Rooibos
+foodex2_implicit_facets:en: F01.A066C$F27.A03JP$F33.A0C1Q
 foodex2_old_code:en: A.01.000414
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aspalathus linearis (Burm. f.) R. Dahlgren, commonly known as Red bush tea or bush tea or South African red tea or red tea or Rooibos.
 wikidata:en: Q272181
 
 < en: Herbal teas from leaves
@@ -10752,7 +10761,9 @@ es: Infusiones de hierba luisa
 fr: Infusions de verveine citronnelle, Infusions de verveine odorante
 foodex2_code:en: A03JN
 foodex2_extended_name:en: Lemon verbena infusion leaves
+foodex2_implicit_facets:en: F01.A066B$F27.A03JN$F33.A0C1Q
 foodex2_old_code:en: A.01.000404
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aloysia citriodora Palau, Lippia triphylla (L'Hér.) Kuntze or Lippia citriodora (Lam.) Kunth. L., commonly known as Lemon verbena infusion leaves.
 
 # mixes based on rooibos
 < en: Rooibos
@@ -11037,8 +11048,11 @@ pt: Chás descafeinados
 ru: Безкофеиновые чаи
 zh: 无咖啡因茶
 foodex2_code:en: A03HV
+foodex2_common_names:en: Tea leaves and stalks caffeine-free
 foodex2_extended_name:en: Tea leaves and stalks decaffeinated
+foodex2_implicit_facets:en: F10.A0CQH$F27.A16GV$F28.A07MN$F28.A0CQZ$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000406
+foodex2_scope_note:en: The group includes any type of tea leaves and stalks decaffeinated (caffeine-free).
 
 < en: Fermented drinks
 < en: Teas
@@ -11377,8 +11391,11 @@ de: Grüne oder weiße Tees
 fr: Thés verts ou blancs
 it: Tè verdi o bianchi
 foodex2_code:en: A03HT
+foodex2_common_names:en: Green tea; White tea
 foodex2_extended_name:en: Non-fermented tea leaves (green or white tea)
+foodex2_implicit_facets:en: F27.A16GV$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000405
+foodex2_scope_note:en: The group includes unfermented dry leaves from the plant classified under the species Camellia sinensis (L.) O. Kuntze L. or Thea sinensis L.
 
 < en: White teas
 en: Baihao Yinzhen teas, Baihao Yinzhen, Bai Hao Yinzhen teas, Bai Hao Yinzhen, White Hair Silver Needle
@@ -11535,6 +11552,7 @@ wikidata:en: Q25408
 # Note: en:instant-beverages is a category that changes the computation of the Nutri-Score, the canonical name should not be changed without corresponding code changes
 < en: Beverage preparations
 en: Instant beverages, Instant hot beverages
+bg: разтворими напитки
 ca: Begudes instantànies
 de: Heißgetränke zum Aufgießen
 es: Bebidas instantáneas, Bebidas para tomar calientes instantáneas
@@ -12082,6 +12100,7 @@ zh: 无咖啡因咖啡胶囊
 < en: Beverage preparations
 < en: Coffees
 en: Ground coffees
+bg: мляно кафе
 de: Filterkaffee, Gemahlene Kaffees
 es: Cafés molidos
 fi: jauhetut kahvit
@@ -14182,7 +14201,7 @@ foodex2_scope_note:en: The group includes any type of Lime blossoms infusion.
 en: Brewed lemon verbena teas
 de: Aufgebrühte Zitronenverbenentees
 fr: Infusions de verveine citronnelle préparées
-description:en: Prepared with hot water, as drunk. The dry product is in Verbena family.
+description:en: Prepared with hot water, as drunk. The dry product is in Lemon verbena teas.
 foodex2_code:en: A03LS
 foodex2_extended_name:en: Lemon verbena infusion
 foodex2_implicit_facets:en: F04.A03JN$F04.A03DK$F28.A07MK$F33.A0C1Q
@@ -38967,7 +38986,7 @@ wikidata:en: Q755372
 nl: Roze koeken
 
 en: Snacks
-bg: Закуски
+bg: Закуски, снакс
 ca: Snacks
 cs: Svačiny
 da: Snacks
@@ -41389,7 +41408,7 @@ pl: Guma do żucia
 pt: Pastilhas elásticas
 ro: Gumă de mestecat
 ru: Жевательная резинка
-sv: Tuggummin
+sv: Tuggummin, tuggummi
 agribalyse_proxy_food_code:en: 31007
 agribalyse_proxy_food_name:en: Chewing gum, with sugar
 agribalyse_proxy_food_name:fr: Chewing-gum, sucré
@@ -49424,6 +49443,7 @@ nl: Geitenkazen
 pl: Ser kozi, Sery kozie
 pt: Queijos de cabra
 ru: Сыр из козьего молока
+sv: getost
 tr: Keçi peyniri
 zh: 山羊奶酪
 agribalyse_proxy_food_code:en: 12814
@@ -51695,6 +51715,7 @@ sk: korbacky
 
 < en: cow cheeses
 en: Kashkaval, Cașcaval
+bg: кашкавал
 
 en: Fromages blancs - petit suisses and skyr
 fr: Fromages blancs - petit suisses et skyr
@@ -52965,7 +52986,7 @@ az: Süd
 ba: Һөт
 bar: Muich
 be: малако
-bg: Млека, мляко
+bg: Млека, мляко, прясно мляко
 bjn: Banyu susu
 bm: Nɔnɔ
 bn: দুধ
@@ -55982,7 +56003,7 @@ nl: Magere yoghurts naturel
 comment:en: has 0% fat
 
 en: Desserts
-bg: Десерти
+bg: Десерти, десерт
 ca: Postres
 cs: dezert
 da: Desserter
@@ -85783,6 +85804,10 @@ de: frisches Taboulé
 fr: Taboulés frais, taboulé frais
 hr: Svježi tabule
 nl: Verse taboulehs
+
+< en: Meals
+en: Polenta dishes, Polenta with side dishes
+fr: Plats à base de polenta
 
 < en: Cereal-based dishes
 en: Rice dishes
@@ -123811,7 +123836,7 @@ fr: Gaufres fourrées au caramel
 
 < en: Biscuits
 en: Wafers, waffers, wafer biscuit
-bg: Вафли
+bg: Вафли, вафла
 cs: oplatky
 de: Knusprige Waffeln
 fi: vohvelit
@@ -126436,6 +126461,7 @@ nl: Graanrepen, Mueslirepen
 pl: Batony zbożowe, Batoniki zbożowe
 pt: Barras de cereais
 ru: Мюсли-батончики
+sv: muslibar
 foodex2_code:en: A00FA
 foodex2_extended_name:en: Cereal bars mixed
 foodex2_implicit_facets:en: F04.A000L$F33.A0C3Q
@@ -126749,7 +126775,7 @@ wikidata:en: Q125947773
 < en: Laminated dough pastries
 en: Croissants
 xx: Croissants
-bg: Кроасани
+bg: Кроасани, кроасан
 fi: Kroisantit, Croissantit
 hr: Kroasani
 ja: クロワッサン
@@ -127227,6 +127253,7 @@ hr: Crêpes i galettes
 it: Crêpe e galette
 nl: Pannenkoeken en galettes
 ru: Блины
+sv: pannkakor
 zh: 可丽饼和法式咸薄饼
 
 < en: Crêpes and pancakes
@@ -127239,6 +127266,7 @@ hr: Pancakes
 it: Pancake
 ja: パンケーキ
 nl: Pancakes
+sv: amerikanska pannkakor
 foodex2_code:en: A00CL
 foodex2_extended_name:en: Pancakes
 foodex2_implicit_facets:en: F28.A0BA1$F33.A0C3Q
@@ -131060,6 +131088,7 @@ wikidata:en: Q2724885
 
 < fr: Charcuteries diverses
 en: Pâté, Paté, Pate
+bg: пастет
 de: Pasteten
 es: Paté
 fr: Pâté
@@ -131094,6 +131123,7 @@ en: Liver Pâtés, Liver Pates
 fr: Pâtés de foie
 hr: Jetrene paštete
 ro: Pate de ficat
+sv: leverpastej
 wikidata:en: Q2878697
 
 < fr: Saucisses sèches

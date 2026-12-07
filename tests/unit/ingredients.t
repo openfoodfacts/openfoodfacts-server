@@ -2055,6 +2055,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sl-oils-fats-and-starch',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"Ovsena moka 29%, rastlinska maščoba (palmina, repična), rastlinska olja (repično, sončnično), rastlinske maščobe (palma, shea), rastlinske maščobe (palmova, repična), rastlinski maščobi (kokosova, palmova), rastlinsko olje (palmino, sončnica), rastlinske maščobe (palmine koščice, oljna palma, oljna ogrščica), rastlinska olja in maščobe (palmovo, sojino, laneno), škrob (koruzni, pšenični), olje palminih koščic, maščoba palminih koščic, sol.",
+		}
+	],
+	[
 		'hr-frequent-unknown-ingredients',
 		{
 			lc => "hr",
@@ -2083,7 +2091,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "cs",
 			ingredients_text =>
-				"chilli, sóju, sóji, surový třtinový cukr, celeru, ibišek, petrželová nať, citronový koncentrát, švestky, sul, jablečný protlak, strouhaný kokos, sladká paprika, vajec, vanilkové aroma, zeleninová směs, citrónová šťáva, jedlá želatina, citrón, sezamová semínka, ředkev, pšeničná mouka hladká, bezvodý mléčný tuk, hořčici, saturejka, sezamu, škrobový sirup, extrakt z kurkumy, guma euchema, mandlová pasta, regulator kyselosti (E330). Muže obsahovat stopy mléka, celeru, hořčici.",
+				"chilli, sóju, sóji, surový třtinový cukr, ibišek, petrželová nať, citronový koncentrát, švestky, sul, jablečný protlak, strouhaný kokos, sladká paprika, vanilkové aroma, zeleninová směs, citrónová šťáva, jedlá želatina, citrón, sezamová semínka, ředkev, pšeničná mouka hladká, bezvodý mléčný tuk, saturejka, škrobový sirup, extrakt z kurkumy, guma euchema, mandlová pasta, regulator kyselosti (E330). Muže obsahovat stopy mléka, celeru, hořčici.",
 		}
 	],
 	[
@@ -2099,6 +2107,14 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "ru",
 			ingredients_text => "витамины (B6, B12), витамин d3, d3",
+		}
+	],
+	[
+		'nb-frequent-unknown-ingredients',
+		{
+			lc => "nb",
+			ingredients_text =>
+				"natriumcitrat, natriumklorid, meierismør, naturlig vaniljearoma, eplejuicekonsentrat, fullkornsspeltflak, kokosflak, hvetemaltmel, maltet hvetemel, sideflesk av svin, hvitvinseddik, gulrøtter, semolina durumhvetemel, semolina durumhvete, fjørfeekstrakt, vårløk, åkerbønner, sitrusfiber, soppekstrakt, kardemomme, melkeprotein, hvitløkspulver, naturlige aromaer, fettredusert kakao, vaniljearoma, pekannøtter, maltodextrin, melis, sakkarose, nellik, risstivelse, glykosesirup, invertsukkersirup, sirup av invertsukker, invertsirup, soyabønner, muskat, muskatnøtt, rosiner, helmelkspulver, sheaolje, valnøtter, valnøtt, tomatkonsentrat, tomatpasta, dextrose, laktase, appelsinjuice fra konsentrat, havrekli, sammalt rug, smøraroma, sitronsaft, mango, soyaprotein, gressløk, tørket løk, extra virgin olivenolje, ekstra jomfru olivenolje, soyalecithin, drue, fersken, sitronjuice fra konsentrat, naturlig appelsinaroma, konsentrert tomatpuré, knuste tomater, konsentrert smør, smørolje, svinelever, makrellfilet, rømme, kyllingfilet, kikerter, tørrgjær, mangopuré, alkohol, svisker, svinefett, grønn paprika, potetflak, dadler, sammalt rugmel, fullkornsmel av rug, smaksstoffer, havreflak, kullsyret vann, grønn pepper, salt tilsatt jod, svineprotein, chilli, eggepulver, heleggpulver, røkt paprika, konsentrert sitronjuice, sitronkonsentrat, destillert eddik, svart gulrot, byggflak, guava, havrefiber, hyllebærkonsentrat, hvetemalt, pinjekjerner, siktet rugmel, edamer, kokosnøttolje, agurker, maiskjerner, glukosefruktosesirup, naturlig sitronaroma, grønn chili, tørket hvitløk, hvitløkspuré, laurbærblad, spriteddik, palmekjernefett, kefirkultur, fullkornshvete, kyllingskinn, myseprodukt, maisgryn, bambusfiber, hydrolysert soyaprotein, galanga, rips, kyllingaroma, makadamianøtter, hyllebærjuice, kostfiber, agavesirup, erteprotein, svor, xylanase, glykose, gul løk, sulfitter, linser, tørket glukosesirup, epler, appelsinskall, hvitløksekstrakt, glukuronolakton, ferskenjuice, fullkornsmel av hvete, natriumdifosfat, dinatriumdifosfat, trikalsiumfosfat, glyserol, pektin, gummi arabicum, akasiegummi, arabisk gummi, lecitin, lecithin, antocyaner, cellulosegummi, steviolglykosid, tokoferolrik ekstrakt, natriumfosfater, gellan-gummi, gellangummi, melkesyreestere av mono- og diglyserider av fettsyrer, ammoniumklorid, polydekstrose, kaliumjodat, guargummi, vinsyre, kalsiumfosfater, kalsiumfosfat, dikaliumfosfat, beta-apokarotenal, natriumdiacetat, mononatriumglutamat, kaliumfosfater, natriumpropionat, ammoniumkarbonater, kaliumkarbonater, sorbitolsirup, natriumbicarbonat, natriumsakkarin, aspartame, acesulfame-k, amylase, invertase, briljantblå fcf, natriumbensoat, nisin, curcumin, metylcellulose, inositol, cyanokobalamin, salterstatter (E508). Kan inneholde spor av melk, pekannøtter, pekannøtt, pistasjnøtter, makadamianøtter, macadamianøtter, pistasjenøtter, peanøttolje, skalldyr, krepsdyr, bløtdyr, lupin, sulfitter, sulfitt.",
 		}
 	],
 	[
@@ -2158,6 +2174,22 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sr-and-in-lists',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"šećer, emulgatori (sojin lecitin i E476), vitamini (A i D), sredstva za dizanje testa (E503 i E500).",
+		}
+	],
+	[
+		'sr-roman-numeral-and-elided-pairs',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"meso I kategorije, svinjsko meso I kategorije, pileće meso prve kategorije, pšenične i ovsene pahuljice.",
+		}
+	],
+	[
 		'sk-oils-fats-and-traces',
 		{
 			lc => "sk",
@@ -2186,6 +2218,46 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "hr",
 			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
+		}
+	],
+	[
+		'cs-fat-and-oil-lists',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+		}
+	],
+	[
+		'lt-fat-and-oil-lists',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (saulėgrąžų, kukurūzų), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
+		}
+	],
+	[
+		'lv-fat-and-oil-lists',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
+	[
+		'bg-frequent-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"чубрица, витамин с, витамин E, пастьоризиран яйчен меланж, суха суроватка, какаова глазура, растителна мазнина палмова, растителна палмова мазнина, сирище, мая за сирене, какаов крем, слънчогледово растително масло, палмово олио, суха сладка суроватка, цикламат, цикламати, брашно пшенично тип 500, крема сирене, пивоварен ечемик, млечна суроватка, хмелов екстракт, йогурт, вафлени кори, рафинирани растителни масла, сладка суроватка, тъмен шоколад, хидролизиран растителен протеин, сух яйчен жълтък, соев протеин изолат, дрожди, сирищни ензими с животински произход, лют червен пипер, зърнени култури, млечнокисели бактерии, корнфлейкс, дрождев екстракт, сирене моцарела, сирене гауда, пшеничен белтък, млян черен пипер, текстуриран грахов белтък, брашно от щир, яйчен меланж, сух яйчен меланж, сушен яйчен меланж, витамин в6, калциев d пантотенат, витамин в1, натриев стеароил 2 лактилат, e160а, глицеролови естери на дървесни смоли, карбоксиметил целулоза, натриев изоаскорбат, натриев дифосфат, полиглицеролови естери на мастните киселини, натриев кисел пирофосфат, стевиолови гликозиди от стевия, киселинен регулатор (E331), регулатори на киселинност (E331), влагозадържащи агенти (E422), овлажнител (E422), овлажнители (E422), агент за обработка на брашно (E300), агент за обработка на брашна (E300), агенти за обработка на брашно (E300), подобрител на брашното (E300), подобрител за брашно (E300), подобрители на брашно (E300), киселини (E330), антислепващи агенти (E551), антипенители (E900), пълнители (E1200), носител (E1520), носители (E1520), втвърдители (E509), пенообразувател (E999), пенообразуватели (E999), пенител (E999), желиращи агенти (E440), глазиращи агенти (E903), опаковъчни газове (E941), пропелент (E942), пропеленти (E942), комплексообразувател (E385), подобрител на вкуса (E621), подобрители на вкуса (E621). Продуктът може да съдържа следи от соя, сусамено семе, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, орехови ядки.",
+		}
+	],
+	[
+		'sv-frequent-unknown-ingredients',
+		{
+			lc => "sv",
+			ingredients_text =>
+				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vete gluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
 		}
 	],
 );
