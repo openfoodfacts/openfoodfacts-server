@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 my $usage = <<TXT
@@ -31,7 +31,7 @@ use CGI::Carp qw(fatalsToBrowser);
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/:all/;
 use ProductOpener::Store qw/:all/;
-use ProductOpener::Index qw/:all/;
+use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::Tags qw/:all/;
 use ProductOpener::Users qw/:all/;

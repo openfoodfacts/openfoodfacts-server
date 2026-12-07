@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -55,6 +55,7 @@ use vars @EXPORT_OK;
 use ProductOpener::KnowledgePanels
 	qw(create_panel_from_json_template add_taxonomy_properties_in_target_languages_to_object);
 use ProductOpener::Tags qw(:all);
+use ProductOpener::ProductsTags qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::URL qw/format_subdomain/;
 use ProductOpener::Display qw/:all/;
@@ -186,6 +187,10 @@ sub create_ingredients_added_sugars_panel ($product_ref, $target_lc, $target_cc,
 	# Go through the ingredients structure, and check if they have the added_sugar:en:yes property
 	my @added_sugars_ingredients = get_ingredients_with_parent($product_ref->{ingredients}, "en:added-sugar");
 
+	#Remove duplicates from list of sugars
+	my %seen;
+	@added_sugars_ingredients = grep {!$seen{$_}++} @added_sugars_ingredients;
+
 	$log->debug("added sugars", {added_sugars_ingredients => \@added_sugars_ingredients})
 		if $log->is_debug();
 
@@ -195,7 +200,8 @@ sub create_ingredients_added_sugars_panel ($product_ref, $target_lc, $target_cc,
 		my $added_sugars_percent_estimate = estimate_added_sugars_percent_from_ingredients($product_ref);
 
 		# Get the % of added sugars from the nutrition facts if it is available
-		my $added_sugars_percent_nutrition_facts = deep_get($product_ref, qw(nutriments added-sugars_100g));
+		my $added_sugars_percent_nutrition_facts
+			= deep_get($product_ref, qw(nutrition aggregated_set nutrients added-sugars value));
 
 		my $panel_data_ref = {
 			ingredients_added_sugars => \@added_sugars_ingredients,
@@ -205,14 +211,14 @@ sub create_ingredients_added_sugars_panel ($product_ref, $target_lc, $target_cc,
 
 		# Get the most specific category so that we can link to the category without added sugars
 		# Skip products that are in the "en:sweeteners" category
-		if (    (defined $product_ref->{categories_hierarchy})
-			and (scalar @{$product_ref->{categories_hierarchy}} > 0)
+		if (    (defined $product_ref->{categories_tags})
+			and (scalar @{$product_ref->{categories_tags}} > 0)
 			and not(has_tag($product_ref, "categories", "en:sweeteners")))
 		{
 			my $category_id;
 
 			# Find the most specific taxonomy that exists in the categories taxonomy
-			foreach my $category_id2 (reverse @{$product_ref->{categories_hierarchy}}) {
+			foreach my $category_id2 (reverse @{$product_ref->{categories_tags}}) {
 				if (exists_taxonomy_tag("categories", $category_id2)) {
 					$category_id = $category_id2;
 					last;
@@ -360,6 +366,16 @@ sub create_additives_panel ($product_ref, $target_lc, $target_cc, $options_ref, 
 
 			if (defined $additive_description) {
 				$additive_panel_data_ref->{additive_description} = $additive_description;
+			}
+
+			$additive_panel_data_ref->{anses_additive_of_interest} = 1
+				if (get_property("additives", $additive, "anses_additives_of_interest:en") // "") eq "yes";
+
+			my $efsa_url = get_property("additives", $additive, "efsa_evaluation_url:en") // "";
+			if ($efsa_url =~ /^https?:\/\//) {
+				$additive_panel_data_ref->{efsa_evaluation_url} = $efsa_url;
+				($additive_panel_data_ref->{efsa_evaluation_year})
+					= (get_property("additives", $additive, "efsa_evaluation_date:en") // "") =~ /^(\d{4})/;
 			}
 
 			create_panel_from_json_template($additive_panel_id,
