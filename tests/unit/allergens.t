@@ -654,6 +654,33 @@ detect_allergens_from_text($nb_contains_ref);
 is($nb_contains_ref->{allergens_tags}, ["en:milk"], "nb inneholder: allergen");
 is($nb_contains_ref->{unknown_ingredients_n}, 0, "nb inneholder: no unknown ingredient");
 
+# French "contiennent" (plural of "contient", contains) is an allergen mention, not an ingredient
+# [ingredients text, expected allergens]
+my @fr_contiennent_tests = (
+	# Heinz organic tomato ketchup (8715700407760)
+	[
+		"Tomates* (180 g pour 100 g de ketchup), sucre*, vinaigre d'alcool*, sel, épices* (contiennent du _céleri_), poudre d'oignon*, poudre d'ail*. *Issus de l'agriculture biologique.",
+		["en:celery"]
+	],
+	["sel, épices (contiennent du céleri), poivre.", ["en:celery"]],
+	["sel, aromates (contiennent de la moutarde), poivre.", ["en:mustard"]],
+	["sel, biscuits (contiennent des noisettes), poivre.", ["en:nuts"]],
+	["sel, sauce (contiennent de l'oeuf), poivre.", ["en:eggs"]],
+	["Sel, épices. Contiennent du céleri et de la moutarde.", ["en:celery", "en:mustard"]],
+);
+
+foreach my $test_ref (@fr_contiennent_tests) {
+	my ($ingredients_text, $expected_allergens) = @{$test_ref};
+	my $product_ref = {lc => "fr", lang => "fr", ingredients_text_fr => $ingredients_text};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, $expected_allergens, "fr contiennent: allergens - $ingredients_text")
+		or diag Dumper $product_ref->{ingredients};
+	is($product_ref->{unknown_ingredients_n}, 0, "fr contiennent: no unknown ingredient - $ingredients_text")
+		or diag Dumper $product_ref->{ingredients};
+}
+
 # Without a "may contain" phrase in the language, an allergen is not a trace
 my $ga_ref = {lc => "ga", lang => "ga", ingredients_text_ga => "plúr, uibheacha."};
 compute_languages($ga_ref);
