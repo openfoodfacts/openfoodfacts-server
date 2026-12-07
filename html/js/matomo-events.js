@@ -52,54 +52,29 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Donation banners: which one a click or a dismissal happened in, from the
-// composed event path so a link inside the <donation-banner> shadow root counts
+// composed event path so a link inside the <donation-banner> shadow root counts.
+// The name is the banner's arm tag (utm-content) when the page set one.
 function donationBannerName(path) {
     if (path.some((node) => node.tagName === 'DONATION-BANNER' && node.hasAttribute('variant'))) {
         return null;
     }
-    if (path.some((node) => node.id === 'donation-banner-top')) {
-        return 'top';
+    const top = document.getElementById('donation-banner-top');
+    if (top && path.includes(top)) {
+        return top.querySelector('donation-banner')?.getAttribute('utm-content') || 'top';
     }
-    if (path.some((node) => node.tagName === 'DONATION-BANNER' || (node.classList && node.classList.contains('donation-banner-footer')))) {
-        return 'footer';
+    const banner = path.find((node) => node.tagName === 'DONATION-BANNER' || (node.classList && node.classList.contains('donation-banner-footer')));
+    if (banner) {
+        return (banner.getAttribute && banner.getAttribute('utm-content')) || 'footer';
     }
 
     return null;
 }
 
-// Provenance line test on product pages: the line under the title is shown on
-// half the page views, and the arm rides on every banner event and donate link
-function provenanceArm() {
-    const line = document.getElementById('provenance');
-    if (!line) {
-        return null;
-    }
-
-    return line.hidden ? 'prov:off' : 'prov:on';
-}
-
-function withProvenanceArm(name) {
-    const arm = provenanceArm();
-
-    return arm === null ? name : name + ':' + arm;
-}
-
 document.addEventListener('DOMContentLoaded', function () {
     const topBanner = document.getElementById('donation-banner-top');
     if (topBanner && getComputedStyle(topBanner).display !== 'none') {
-        trackMatomoEvent('donation', 'banner_shown', withProvenanceArm('top'));
+        trackMatomoEvent('donation', 'banner_shown', topBanner.querySelector('donation-banner')?.getAttribute('utm-content') || 'top');
     }
-
-    const arm = provenanceArm();
-    if (arm === null) {
-        return;
-    }
-    const bannerLinks = document.querySelectorAll('.donation-banner__actions-section__donate-button a[href], .donation-banner-footer__actions-section__donate-button a[href]');
-    bannerLinks.forEach(function (link) {
-        if (!link.href.includes('utm_content=')) {
-            link.href += (link.href.includes('?') ? '&' : '?') + 'utm_content=' + arm;
-        }
-    });
 });
 
 document.addEventListener('click', function (event) {
@@ -109,9 +84,9 @@ document.addEventListener('click', function (event) {
         return;
     }
     if (path.some((node) => node.id === 'hide-donate-banner')) {
-        trackMatomoEvent('donation', 'banner_dismissed', withProvenanceArm(banner));
+        trackMatomoEvent('donation', 'banner_dismissed', banner);
     } else if (path.some((node) => node.tagName === 'A' && node.href)) {
-        trackMatomoEvent('donation', 'banner_clicked', withProvenanceArm(banner));
+        trackMatomoEvent('donation', 'banner_clicked', banner);
     }
 });
 
