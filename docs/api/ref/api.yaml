@@ -65,7 +65,7 @@ paths:
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelProductInformation"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsIncluded"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsExcluded"
-        - $ref: "#/components/parameters/attribute_unwanted_ingredients_tags"
+        - $ref: "./parameters/attribute_unwanted_ingredients_tags.yaml#/components/parameters/AttributeUnwantedIngredientsTags"
         - $ref: "./parameters/blame.yaml#/components/parameters/Blame"
       responses:
         "200":
@@ -392,7 +392,7 @@ paths:
         - $ref: "./schemas/nutrition_search.yaml#/properties/nutrient_greater_than"
         - $ref: "./schemas/nutrition_search.yaml#/properties/nutrient_equal"
         - $ref: "./parameters/product_available_fields.yaml#/components/parameters/ProductAvailableFields"
-        - $ref: "#/components/parameters/attribute_unwanted_ingredients_tags"
+        - $ref: "./parameters/attribute_unwanted_ingredients_tags.yaml#/components/parameters/AttributeUnwantedIngredientsTags"
         - $ref: "#/components/parameters/sort_by"
         - $ref: "#/components/parameters/page"
         - $ref: "#/components/parameters/page_size"
@@ -660,26 +660,6 @@ components:
         * `scans_n`, `unique_scans_n` and `popularity_key` are about product popularity: number of scans on unique scans, rank of product
         * `created_t`, `last_modified_t`, are about creation and modification dates
         * `nothing`, tells not to sort at all (because if you do not provide the sort_by argument we default to sorting on popularity (for food) or last modification date)
-    attribute_unwanted_ingredients_tags:
-      schema:
-        type: string
-        example: "en:garlic,en:palm-oil"
-      in: query
-      name: attribute_unwanted_ingredients_tags
-      required: false
-      description: |
-        Comma-separated list of canonical ingredient tags to flag as unwanted/banned.
-        When specified, the API will check if the product contains any of these ingredients and return an "unwanted_ingredients" attribute in the response.
-
-        This parameter is used to personalize search results and product information based on ingredients users want to avoid.
-        Canonical tags should be in the format "language_code:ingredient_name" (e.g., "en:garlic,en:kiwi").
-
-        You can also set this as a cookie for persistent preferences across requests.
-
-        Requires API version 3.4 or higher for v3 endpoints, or v2 endpoints with attribute_groups support.
-        Available on both Open Food Facts (food) and Open Beauty Facts (cosmetics).
-
-        See the Product Attributes documentation for more details on how to use this feature and interpret the response.
     term:
       schema:
         type: string
