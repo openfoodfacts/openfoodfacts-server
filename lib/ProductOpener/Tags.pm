@@ -89,6 +89,7 @@ BEGIN {
 
 		&canonicalize_taxonomy_tag
 		&canonicalize_taxonomy_tag_or_die
+		&exists_taxonomy_entry
 		&canonicalize_taxonomy_tag_linkeddata
 		&canonicalize_taxonomy_tag_weblink
 		&canonicalize_taxonomy_tag_link
@@ -3771,6 +3772,43 @@ sub canonicalize_taxonomy_tag_or_die ($tag_lc, $tagtype, $tag) {
 		die("$tag ($tag_lc) could not be matched to an entry in the $tagtype taxonomy");
 	}
 	return $tagid;
+}
+
+=head2 exists_taxonomy_entry ($tag_lc, $tagtype, $tag)
+
+Check if a string matches an entry (name or synonym) of a taxonomy.
+
+e.g. exists_taxonomy_entry("nl", "ingredients", "tarwezemelen") returns 1
+
+=head3 Arguments
+
+=head4 $tag_lc
+
+The language of the string.
+
+=head4 $tagtype
+
+The type of the tag (e.g. categories, labels, ingredients)
+
+=head4 $tag
+
+The string that we want to match to an entry.
+
+=head3 Return value
+
+1 if the string matches an existing taxonomy entry, 0 otherwise.
+
+Words that are only listed in a "synonyms:" group (e.g. "synonyms:sv: fullkorn" for en:wholemeal)
+are not entries: 0 is returned for them.
+
+Note: we do not use the $exists_in_taxonomy_ref parameter of canonicalize_taxonomy_tag(),
+as it is set to 1 for words of "synonyms:" groups in languages other than the one of the canonical id.
+
+=cut
+
+sub exists_taxonomy_entry ($tag_lc, $tagtype, $tag) {
+
+	return exists_taxonomy_tag($tagtype, canonicalize_taxonomy_tag($tag_lc, $tagtype, $tag)) ? 1 : 0;
 }
 
 =head2 canonicalize_taxonomy_tag ($tag_lc, $tagtype, $tag, $exists_in_taxonomy_ref = undef)

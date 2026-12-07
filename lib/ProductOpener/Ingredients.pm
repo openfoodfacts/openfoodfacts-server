@@ -867,6 +867,7 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 	# include space if mandatory
 	my %ingredient_content = (
 		en => " content",
+		it => " utilizzat[aoie]",    # "Frutta utilizzata: 50 g per 100 g di prodotto finito"
 		sv => "mängd"
 	);
 	my $ingredient_content = $ingredient_content{$ingredients_lc};
@@ -1119,10 +1120,12 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 		if (   ($ingredients_lc eq "en")
 			|| ($ingredients_lc eq "fr")
 			|| ($ingredients_lc eq "da")
+			|| ($ingredients_lc eq "it")
 			|| ($ingredients_lc eq "sv"))
 		{
 			# Origin of the milk: United Kingdom
 			# Origine du Cacao: Pérou
+			# Paese di coltivazione del grano: Italia
 			# Oprindelse jalapeño chili: Peru
 			# Ursprung fullkornsrågmjöl: Sverige och Danmark
 			# Only if nothing matched above: otherwise the origin would replace the ingredient
@@ -1243,17 +1246,7 @@ sub match_ingredient_origin ($ingredients_lc, $text_ref, $matched_ingredient_ref
 
 			# keep the matched ingredient only if it is a known ingredient in the taxonomy, in order to avoid false positives
 			# e.g. "something made in France" should not be turned into ingredient "something made in" + origin "France"
-			if (
-				not(
-					exists_taxonomy_tag(
-						"ingredients",
-						canonicalize_taxonomy_tag(
-							$ingredients_lc, "ingredients", $matched_ingredient_ref->{ingredient}
-						)
-					)
-				)
-				)
-			{
+			if (not(exists_taxonomy_entry($ingredients_lc, "ingredients", $matched_ingredient_ref->{ingredient}))) {
 				$matched_ingredient_ref = {};
 			}
 			else {
@@ -1288,7 +1281,11 @@ sub match_origin_of_the_ingredient_origin ($ingredients_lc, $text_ref, $matched_
 		hu => "(?:származási (?:hely|ország))",
 		id => "(?:asal|negara asal)",
 		is => "(?:upprunaland|uppruni)",
-		it => "(?:origine|paese di (?:origine|molitura|coltivazione del grano))",
+		# "Origine del latte: Italia", "Paese di coltivazione del grano: Italia"
+		# the ingredient is captured after the article ("grano"), as for French
+		# (not "Paese di molitura": the country where the wheat was milled is not its origin)
+		it =>
+			"(?:(?:paese di )?(?:origine|coltivazione|provenienza)(?: (?:del |della |dello |dei |degli |delle |dell'|di ))?)",
 		ja => "(?:原産国(?:名)?|原産地)",
 		ko => "(?:원산지)",
 		lt => "(?:kilmės (?:šalis|valstybė)|kilmė)",
@@ -1373,15 +1370,14 @@ sub match_origin_of_the_ingredient_origin ($ingredients_lc, $text_ref, $matched_
 	# e.g. "... sel. Machin : origine France. Lait : origine UE"
 	while ($$text_ref =~ /$statement_regexp/g) {
 
-		# save the match variables before other regexps are run by exists_taxonomy_tag()
+		# save the match variables before other regexps are run by exists_taxonomy_entry()
 		my ($before, $ingredient, $origins, $origins_in_parenthesis) = ($1, $2, $3, $4);
 		my ($start, $end, $pos) = ($-[0], $+[0], pos($$text_ref));
 		my $prematch = substr($$text_ref, 0, $start);
 		my $matched_text = substr($$text_ref, $start, $end - $start);
 		my $postmatch = substr($$text_ref, $end);
 
-		my $is_origin_statement = exists_taxonomy_tag("ingredients",
-			canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $ingredient));
+		my $is_origin_statement = exists_taxonomy_entry($ingredients_lc, "ingredients", $ingredient);
 
 		# After a ;, it can be an ingredient of a list separated by ; : "Sucre; beurre : origine France; farine"
 		# It is an origin statement only if the ingredient is also in the text before it
@@ -2448,11 +2444,8 @@ Text to analyze
 											$ingredients_lc, "ingredients_processing", $words
 										)
 									)
-									or exists_taxonomy_tag(
-										"ingredients",
-										canonicalize_taxonomy_tag(
-											$ingredients_lc, "ingredients", $before_without_spaces . " " . $words
-										)
+									or exists_taxonomy_entry(
+										$ingredients_lc, "ingredients", $before_without_spaces . " " . $words
 									)
 								)
 							)
@@ -2541,17 +2534,8 @@ Text to analyze
 
 					# sel marin (France, Italie)
 					# -> if we have origins, put "origins:" before
-					if (
-						(
-							($between =~ /$separators|$and/)
-							and (
-								exists_taxonomy_tag(
-									"origins", canonicalize_taxonomy_tag($ingredients_lc, "origins", $`)
-								)
-							)
-						)
-						or ($between =~ /産|製造/)
-						)
+					if ((($between =~ /$separators|$and/) and (exists_taxonomy_entry($ingredients_lc, "origins", $`)))
+						or ($between =~ /産|製造/))
 					{
 						# prepend "origins:" in the beginning of the text, that will be reused below
 						$between = "origins:" . $between;
@@ -2575,8 +2559,7 @@ Text to analyze
 							and (
 								(
 									# The ingredient in parenthesis is in the allergens taxonomy
-									exists_taxonomy_tag("allergens",
-										canonicalize_taxonomy_tag($ingredients_lc, "allergens", $between))
+									exists_taxonomy_entry($ingredients_lc, "allergens", $between)
 									# The ingredient in parenthesis is the actual allergen, not an ingredient that contains the allergen
 									# e.g. in the allergens taxonomy, "cheese" and "parmigiano" are synonyms of "en:milk"
 									# because they contain the allergen milk
@@ -2587,11 +2570,7 @@ Text to analyze
 									)
 									# Also check that the parent ingredient is not just a label
 									# so that we don't transform "MSC (fish)" to just "MSC" with a fish allergen.
-									and (
-										not exists_taxonomy_tag(
-											"labels", canonicalize_taxonomy_tag($ingredients_lc, "labels", $before)
-										)
-									)
+									and (not exists_taxonomy_entry($ingredients_lc, "labels", $before))
 								)
 							)
 						)
@@ -3603,7 +3582,37 @@ Text to analyze
 
 							],
 
-							'it' => ['^in proporzion[ei] variabil[ei]$',],
+							'it' => [
+								'^in proporzion[ei] variabil[ei]$',
+								# Statements that producers print inside the ingredients list.
+								# Text that is not part of the list (nutrition facts, lot numbers...)
+								# is cut by %phrases_after_ingredients_list when extracted from a photo.
+								# storage: "Conservare in luogo fresco e asciutto, al riparo dalla luce"
+								'^conservare\b',
+								'^al riparo\b',
+								'^(dopo l.apertura|una volta aperto)\b',
+								'^agitare bene\b',
+								# best before / use by: "Da consumarsi preferibilmente entro il: vedi retro"
+								'^da consumar(si|e)\b',
+								# packaged in a protective atmosphere
+								'^(prodotto )?confezionato in atmosfera\b',
+								# "Paese di molitura: Italia": where the wheat was milled, not its origin.
+								# "Paese di coltivazione del grano: Italia" is an origin, see
+								# match_origin_of_the_ingredient_origin()
+								'^paese di (molitura|trasformazione|confezionamento)\b',
+								# "Prodotto nello stabilimento di Lavis (TN)": mandatory in Italy
+								'^(prodotto nello )?stabilimento (di|in)\b',
+								# "Il prodotto contiene glucosio e galattosio in conseguenza della scissione del lattosio"
+								'in conseguenza della scissione del lattosio$',
+								# "Certificato Rainforest Alliance"
+								'^certificato\b',
+								# "L'eventuale separazione dell'olio è un processo naturale"
+								'^l.eventuale separazione\b',
+								# choking warning
+								'^non adatto a bambini\b',
+								# "Le percentuali sono espresse sul prodotto finito"
+								'^(le )?percentuali (sono )?(espresse|riferite) (sul|al) prodotto finito$',
+							],
 
 							'ja' => [
 								'その他',    # etc.
@@ -4030,10 +4039,8 @@ Text to analyze
 									next if $candidate_chunk eq '';
 
 									my $candidate_recognized
-										= exists_taxonomy_tag("additives",
-										canonicalize_taxonomy_tag($ingredients_lc, "additives", $candidate_chunk))
-										|| exists_taxonomy_tag("ingredients",
-										canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $candidate_chunk));
+										= exists_taxonomy_entry($ingredients_lc, "additives", $candidate_chunk)
+										|| exists_taxonomy_entry($ingredients_lc, "ingredients", $candidate_chunk);
 
 									if ((not $candidate_recognized)
 										and defined $ingredients_processing_regexps{$ingredients_lc})
@@ -5923,7 +5930,8 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 	if (   ($ingredients_lc eq "en")
 		or ($ingredients_lc eq "hr")
 		or ($ingredients_lc eq "lt")
-		or ($ingredients_lc eq "lv"))
+		or ($ingredients_lc eq "lv")
+		or ($ingredients_lc eq "sl"))
 	{
 		# start by "with" (example: "mlijeko (s 1.0% mliječne masti)"), in which case it $b should be added after $a
 		# start by "with etc." should be added at the end of the previous ingredient
@@ -5961,7 +5969,6 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 		or ($ingredients_lc eq "pl")
 		or ($ingredients_lc eq "rs")
 		or ($ingredients_lc eq "sk")
-		or ($ingredients_lc eq "sl")
 		or ($ingredients_lc eq "sv"))
 	{
 		$a_of_b = $a . " " . $b;
@@ -6156,7 +6163,7 @@ sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
 	elsif ($lc eq 'es' || $lc eq 'pt') {$split_vitamins_list = "vitaminas"}
 	elsif ($lc eq 'fr') {$split_vitamins_list = "vitamines"}
 	elsif ($lc eq 'fi') {$split_vitamins_list = "vitamiinit"}
-	elsif ($lc eq 'hr' || $lc eq 'sl') {$split_vitamins_list = "vitamini"}
+	elsif ($lc eq 'hr' || $lc eq 'sl' || $lc eq 'sr') {$split_vitamins_list = "vitamini"}
 	elsif ($lc eq 'hu') {$split_vitamins_list = "vitaminok"}
 	elsif ($lc eq 'nl') {$split_vitamins_list = "vitaminen"}
 	elsif ($lc eq 'is') {$split_vitamins_list = "vítamín"}
@@ -6706,9 +6713,15 @@ my %phrases_after_ingredients_list = (
 		'componenti analitici',    # pet food
 		'Confezionato in atmosfera protettiva',    # Packaged in a protective atmosphere
 		'(dopo l\'apertura )?Conservare in (frigo|luogo)',
+		'Conservare (al riparo|lontano|a temperatura)',
+		'Dopo l.apertura',    # after opening
+		'Agitare bene prima',    # shake well before use
 		'consigli per la preparazione',
 		'Da consumarsi',    # best before
+		'Da consumare entro',    # use by
 		'di cui zuccheri',
+		'Energia\s*:?\s*\d+',    # start of the nutrition table: "Energia 627 kJ / 149 kcal"
+		'Lotto',    # lot number
 		'MODALITA D\'USO',
 		'MODALITA DI CONSERVAZIONE',
 		'Preparazione\:',
@@ -7146,13 +7159,183 @@ sub clean_ingredients_text ($product_ref) {
 
 sub is_compound_word_with_dash ($word_lc, $compound_word) {
 
-	if (exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($word_lc, "ingredients", $compound_word))) {
+	if (exists_taxonomy_entry($word_lc, "ingredients", $compound_word)) {
 		$compound_word =~ s/ - /-/;
 		return $compound_word;
 	}
 	else {
 		return $compound_word;
 	}
+}
+
+# Languages where compound words that share a part can be abbreviated with a dash:
+# "rogge- en tarwebloem" (shared end), "tarwekiemen en -zemelen" (shared start)
+my %languages_with_dash_abbreviated_compound_words = map {$_ => 1} qw(da de et fi is nb nl nn sv);
+
+=head2 match_letter_case ( $word, $part )
+
+Returns $part in uppercase if $word is in uppercase, in lowercase if $word is in lowercase, unchanged otherwise.
+
+Used to join parts of compound words: "MALZ" + "extraktpulver" -> "MALZEXTRAKTPULVER", "solsikke" + "LECITHIN" -> "solsikkelecithin"
+
+=cut
+
+sub match_letter_case ($word, $part) {
+	if ($word eq uc($word)) {
+		return uc($part);
+	}
+	if ($word eq lc($word)) {
+		return lc($part);
+	}
+	return $part;
+}
+
+=head2 complete_word_with_shared_end ( $ingredients_lc, $first_word, $complete_word )
+
+In "rogge- en tarwebloem", "rogge" ($first_word) shares its end with "tarwebloem" ($complete_word).
+
+Returns $first_word completed with the longest end of $complete_word that makes a known ingredient
+(e.g. "roggebloem"), or undef if there is none.
+
+=cut
+
+sub complete_word_with_shared_end ($ingredients_lc, $first_word, $complete_word) {
+	# try the longest ends first: "Weizen- und Roggenvollkornmehl" -> "Weizenvollkornmehl" rather than "Weizenmehl"
+	# the end must leave at least 1 letter of $complete_word, and be at least 3 letters long
+	for (my $start = 1; $start <= length($complete_word) - 3; $start++) {
+		my $candidate = $first_word . match_letter_case($first_word, substr($complete_word, $start));
+		# "palm- en palmpitolie": "palm" + "pitolie" gives back the complete word, it is not the shared end
+		next if lc($candidate) eq lc($complete_word);
+		if (exists_taxonomy_entry($ingredients_lc, "ingredients", $candidate)) {
+			return $candidate;
+		}
+	}
+	return;
+}
+
+=head2 complete_word_with_shared_start ( $ingredients_lc, $complete_word, $last_word )
+
+In "tarwekiemen en -zemelen", "zemelen" ($last_word) shares its start with "tarwekiemen" ($complete_word).
+
+Returns $last_word preceded by the longest start of $complete_word that makes a known ingredient
+(e.g. "tarwezemelen"), or undef if there is none.
+
+=cut
+
+sub complete_word_with_shared_start ($ingredients_lc, $complete_word, $last_word) {
+	# try the longest starts first, they must leave at least 1 letter of $complete_word, and be at least 2 letters long
+	for (my $length = length($complete_word) - 1; $length >= 2; $length--) {
+		my $start = substr($complete_word, 0, $length);
+		my $candidate = $start . match_letter_case($start, $last_word);
+		next if lc($candidate) eq lc($complete_word);
+		if (exists_taxonomy_entry($ingredients_lc, "ingredients", $candidate)) {
+			return $candidate;
+		}
+	}
+	return;
+}
+
+=head2 expand_shared_end_compound_words ( $ingredients_lc, $first_words, $and_word, $complete_word, $original )
+
+Callback for develop_dash_abbreviated_compound_words(): "rogge- , spelt- en tarwebloem" -> "roggebloem, speltbloem, tarwebloem"
+
+$first_words contains the words with a dash before $and_word, $complete_word the full word after it.
+Returns $original unchanged if the abbreviated form is itself a known ingredient
+(e.g. Estonian "lõhna- ja maitseained" for flavouring), or if one of the completed words is not a known ingredient.
+
+=cut
+
+=head2 join_expanded_compound_words ( $ingredients_lc, $complete_word, @expanded_words )
+
+Returns the expanded words separated by commas ("roggebloem, tarwebloem"),
+or only $complete_word if all the expanded words are synonyms of the same ingredient:
+Finnish "aromi- ja makuaineet" -> "makuaineet", as "aromiaineet" and "makuaineet" are both flavourings,
+and listing them separately would count 1 ingredient twice.
+
+=cut
+
+sub join_expanded_compound_words ($ingredients_lc, $complete_word, @expanded_words) {
+	my %ingredient_ids = ();
+	foreach my $expanded_word (@expanded_words) {
+		$ingredient_ids{canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $expanded_word)} = 1;
+	}
+	if (scalar(keys %ingredient_ids) == 1) {
+		return $complete_word;
+	}
+	return join(", ", @expanded_words);
+}
+
+sub expand_shared_end_compound_words ($ingredients_lc, $first_words, $and_word, $complete_word, $original) {
+	if (exists_taxonomy_entry($ingredients_lc, "ingredients", "$first_words- $and_word $complete_word")) {
+		return $original;
+	}
+	my @expanded_words = ();
+	foreach my $first_word (split(/[\s,-]+/, $first_words)) {
+		next if $first_word eq '';
+		my $expanded_word = complete_word_with_shared_end($ingredients_lc, $first_word, $complete_word);
+		if (not defined $expanded_word) {
+			return $original;
+		}
+		push @expanded_words, $expanded_word;
+	}
+	push @expanded_words, $complete_word;
+	return join_expanded_compound_words($ingredients_lc, $complete_word, @expanded_words);
+}
+
+=head2 expand_shared_start_compound_words ( $ingredients_lc, $complete_word, $last_word, $original )
+
+Callback for develop_dash_abbreviated_compound_words(): "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
+
+Returns $original unchanged if $last_word cannot be completed with the start of $complete_word to make a known ingredient.
+
+=cut
+
+sub expand_shared_start_compound_words ($ingredients_lc, $complete_word, $last_word, $original) {
+	my $expanded_word = complete_word_with_shared_start($ingredients_lc, $complete_word, $last_word);
+	if (not defined $expanded_word) {
+		return $original;
+	}
+	return join_expanded_compound_words($ingredients_lc, $complete_word, $complete_word, $expanded_word);
+}
+
+=head2 develop_dash_abbreviated_compound_words ( $ingredients_lc, $text, $and_without_spaces )
+
+In languages with compound words, two words that share a part can be abbreviated with a dash:
+
+- shared end: "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "Weizen- und Roggenmehl" -> "Weizenmehl, Roggenmehl"
+- shared start: "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen", "Weizenkeime und -kleie" -> "Weizenkeime, Weizenkleie"
+
+The split point is not known, so we try all of them and keep the first one that gives a known ingredient
+in the taxonomy. If there is none, the text is left unchanged.
+
+This is called after the dashes have been normalized (so "rogge- en" may have become "rogge - en"),
+and after develop_ingredients_categories_and_types() which handles some of those cases with the category
+(e.g. Danish "solsikke- og rapsolie" -> "olie (solsikkeolie, rapsolie)").
+
+Returns the modified $text.
+
+=cut
+
+sub develop_dash_abbreviated_compound_words ($ingredients_lc, $text, $and_without_spaces) {
+
+	return $text if not $languages_with_dash_abbreviated_compound_words{$ingredients_lc};
+
+	# mono-, di-, tri- prefixes are handled separately: "mono- en diglyceriden" must stay 1 ingredient (E471)
+	my $multi_prefix = '(?:mono|di|tri|tetra|poly)';
+
+	# shared end: "rogge- en tarwebloem", "rogge-, spelt- en tarwebloem"
+	$text =~ s/
+		(?<![\p{L}-])
+		((?:(?!$multi_prefix\b)\p{L}{2,}\s*-\s*,\s*)*(?!$multi_prefix\b)\p{L}{2,})\s*-\s*($and_without_spaces)\s+(\p{L}{3,})\b
+		/expand_shared_end_compound_words($ingredients_lc, $1, $2, $3, $&)/igex;
+
+	# shared start: "tarwekiemen en -zemelen"
+	$text =~ s/
+		(?<![\p{L}-])
+		(\p{L}{3,})\s+(?:$and_without_spaces)\s*-\s*(\p{L}{3,})\b
+		/expand_shared_start_compound_words($ingredients_lc, $1, $2, $&)/igex;
+
+	return $text;
 }
 
 # additive class + additive (e.g. "colour caramel" -> "colour : caramel"
@@ -7188,24 +7371,17 @@ sub separate_additive_class ($ingredients_lc, $additive_class, $spaces, $colon, 
 	if (
 		(
 			not(
-				exists_taxonomy_tag("ingredients",
-					canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $additive_class . " " . $after))
-				or (
-					(defined $after1)
-					and exists_taxonomy_tag(
-						"ingredients",
-						canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $additive_class . " " . $after1)
-					)
-				)
+				exists_taxonomy_entry($ingredients_lc, "ingredients", $additive_class . " " . $after)
+				or ((defined $after1)
+					and exists_taxonomy_entry($ingredients_lc, "ingredients", $additive_class . " " . $after1))
 			)
 		)
 		and (
 			# we use the ingredients taxonomy here as some additives like "soy lecithin" are currently in the ingredients taxonomy
 			# but not in the additives taxonomy
-			exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $after))
+			exists_taxonomy_entry($ingredients_lc, "ingredients", $after)
 			or ((defined $after2)
-				and
-				exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $after2)))
+				and exists_taxonomy_entry($ingredients_lc, "ingredients", $after2))
 		)
 		)
 	{
@@ -7306,6 +7482,10 @@ to the specified types in ingredients_categories_and_types.
 
 =cut
 
+# plant names in Slovenian oil and fat lists, shared by the oils and fats entries
+my @sl_oil_and_fat_plants
+	= ("kokosov oreh", "oljna ogrščica", "oljna palma", "palma", "palmina koščica", "palmine koščice", "sončnica",);
+
 my %ingredients_categories_and_types = (
 
 	en => [
@@ -7351,7 +7531,7 @@ my %ingredients_categories_and_types = (
 		{
 			categories => ["rostlinný tuk", "rostlinné tuky"],
 			types => ["bambucký", "kokosový", "olivový", "palmojádrový", "palmový", "řepkový", "slunečnicový",],
-			alternate_names => ["<type> tuk", "<type> olej"],
+			alternate_names => ["<type> tuk"],
 		},
 	],
 
@@ -7619,21 +7799,21 @@ my %ingredients_categories_and_types = (
 		{
 			categories => ["augaliniai aliejai", "augalinis aliejus", "aliejai", "aliejus",],
 			types => [
-				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
-				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
-				"sviestmedžio", "taukmedžio", "avižų",
+				"palmių branduolių", "alyvpalmių branduolių", "alyvpalmių", "palmių",
+				"kokosų", "rapsų", "saulėgrąžų", "kukurūzų",
+				"sviestmedžių", "sviestmedžio", "taukmedžio", "avižų",
 			],
-			alternate_names => ["<type> aliejus", "<type> riebalai"],
+			alternate_names => ["<type> aliejus"],
 		},
 		# fats
 		{
 			categories => ["augaliniai riebalai", "riebalai",],
 			types => [
-				"palmių branduolių", "alyvpalmių", "palmių", "kokosų",
-				"rapsų", "saulėgrąžų", "kukurūzų", "sviestmedžių",
-				"sviestmedžio", "taukmedžio",
+				"palmių branduolių", "alyvpalmių branduolių", "alyvpalmių", "palmių",
+				"kokosų", "rapsų", "saulėgrąžų", "kukurūzų",
+				"sviestmedžių", "sviestmedžio", "taukmedžio",
 			],
-			alternate_names => ["<type> riebalai", "<type> aliejus"],
+			alternate_names => ["<type> riebalai"],
 		},
 	],
 
@@ -7643,17 +7823,23 @@ my %ingredients_categories_and_types = (
 			categories => ["šķiedrvielas",],
 			types => ["kartupeļu", "ceļmalītes",],
 		},
-		# oils
+		# oils and fats
 		{
-			categories => ["augu eļļa", "augu eļļas un tauki", "augu tauki un eļļas",],
+			categories => ["augu eļļas un tauki", "augu tauki un eļļas",],
 			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
 			alternate_names => ["<type> eļļa", "<type> tauki"],
+		},
+		# oils
+		{
+			categories => ["augu eļļa",],
+			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
+			alternate_names => ["<type> eļļa"],
 		},
 		# fats
 		{
 			categories => ["augu tauki",],
 			types => ["kokosriekstu", "palmu kodolu", "palmu sēklu", "palmu", "rapšu sēklu", "rapšu", "saulespuķu",],
-			alternate_names => ["<type> tauki", "<type> eļļa"],
+			alternate_names => ["<type> tauki"],
 		},
 	],
 
@@ -7743,16 +7929,32 @@ my %ingredients_categories_and_types = (
 	],
 
 	sl => [
-		# oils
+		# oils: neuter adjectives (palmovo olje)
 		{
-			categories => ['rastlinska maščoba', 'rastlinska olja'],
-			types => ["palmina", "repična", "repično", "sončnično",],
-			alternate_names => ["<type>", "<type> olje"],
+			categories => [
+				'rastlinska olja',
+				'rastlinski olji',
+				'rastlinsko olje',
+				'rastlinska olja in maščobe',
+				'rastlinske maščobe in olja',
+			],
+			types => [
+				@sl_oil_and_fat_plants, "kokosovo", "koruzno", "laneno",
+				"palmino", "palmovo", "repično", "sojino",
+				"sončnično",
+			],
+			alternate_names => ["<type> olje"],
+		},
+		# fats: feminine adjectives (palmova maščoba)
+		{
+			categories => ['rastlinska maščoba', 'rastlinska mast', 'rastlinske maščobe', 'rastlinski maščobi',],
+			types => [@sl_oil_and_fat_plants, "karitejeva", "kokosova", "palmina", "palmova", "repična", "sojina",],
+			alternate_names => ["<type> maščoba"],
 		},
 		# starch
 		{
 			categories => ['škrob'],
-			types => ["koruza", "kukuruzni", "pšenica", "pšenični",],
+			types => ["koruzni", "pšenični",],
 		},
 	],
 
@@ -7919,6 +8121,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "lv")
 				or ($ingredients_lc eq "ru")
 				or ($ingredients_lc eq "sk")
+				or ($ingredients_lc eq "sl")
 				or ($ingredients_lc eq "sv")
 				or ($ingredients_lc eq "pl"))
 			{
@@ -8081,9 +8284,7 @@ sub is_missing_separator_between_percents ($ingredients_lc, $before, $words) {
 	my ($ingredient_before) = ($before =~ /([^,;()\[\]]*)$/);
 	return 0 if (($words =~ /^(?:$missing_separator_cocoa)$/i) and ($ingredient_before =~ /chocola|cocoa|cacao/i));
 
-	return exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $words))
-		? 1
-		: 0;
+	return exists_taxonomy_entry($ingredients_lc, "ingredients", $words);
 }
 
 =head2 preparse_ingredients_text ($ingredients_lc, $text) - normalize the ingredient list to make parsing easier
@@ -8249,6 +8450,10 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		# Ranges: "2 à 3 gousses d'ail", "2 ou 3 œufs" -> "2-3 gousses d'ail" (ranges with an hyphen are already parsed)
 		# Not after a letter, to keep "E330 ou 331"
 		$text =~ s/(?<![\w,.])(\d+(?:[,.]\d+)?)\s+(?:à|ou)\s+(\d+(?:[,.]\d+)?)(?=\s)/$1-$2/g;
+	}
+
+	if (defined $non_ingredient_statements{$ingredients_lc}) {
+		$text =~ s/\s?\b(?:$non_ingredient_statements{$ingredients_lc})\b\.?//ig;
 	}
 
 	# Remove _ underscores around allergens, e.g. "_milk_" -> "milk"
@@ -8533,16 +8738,16 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "mono - et diglycérides", "mono-et diglycérides", "di - et triphosphates", "tri - and dicalcium phosphate"
 	# -> "mono- et diglycérides", "di- et triphosphates", "tri- and dicalcium phosphate"
 	my $multi_prefix = '(?:mono|di|tri|tetra|poly)';
-	$text =~ s/\b($multi_prefix)\s?-\s?($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
+	$text =~ s/\b($multi_prefix)\s*-\s*($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
 	# same with another short word (typo, or "and" in another language), so that the dash is not a separator
 	# and we keep 1 ingredient: "mono - ti digliceride" -> "mono- ti digliceride"
-	$text =~ s/\b($multi_prefix)\s?-\s?(\p{L}{1,3})\s+(?=$multi_prefix)/$1- $2 /ig;
+	$text =~ s/\b($multi_prefix)\s*-\s*(\p{L}{1,3})\s+(?=$multi_prefix)/$1- $2 /ig;
 	# "mono et diglycérides" -> "mono- et diglycérides"
 	$text =~ s/\b($multi_prefix)\s+($and_without_spaces)\s+(?=$multi_prefix)/$1- $2 /ig;
 	# "mono-diglycérides", "mono - di-glycérides" -> "mono- et diglycérides"
 	my ($first_and) = split(/\|/, $and);
 	$first_and =~ s/^\s+|\s+$//g;
-	$text =~ s/\b(mono)\s?-\s?(?=di\s?-?\s?gl[iy]c)/$1- $first_and /ig;
+	$text =~ s/\b(mono)\s*-\s*(?=di\s?-?\s?gl[iy]c)/$1- $first_and /ig;
 	# mono-glycéride -> monoglycérides, di-potassium -> dipotassium
 	# only before words of 4+ letters, so that we do not join "and" words of other languages ("mono - und")
 	# or "di-t-butyl"
@@ -8661,6 +8866,9 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	}
 
 	$text = develop_ingredients_categories_and_types($ingredients_lc, $text);
+
+	# "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
+	$text = develop_dash_abbreviated_compound_words($ingredients_lc, $text, $and_without_spaces);
 
 	#$log->debug("vitamins regexp", { regex => "s/($vitaminsprefixregexp)(:|\(|\[| )?(($vitaminssuffixregexp)(\/| \/ | - |,|, | et | and | y ))+/" }) if $log->is_debug();
 	#$log->debug("vitamins text", { vitaminssuffixregexp => $vitaminssuffixregexp }) if $log->is_debug();
@@ -8853,7 +9061,7 @@ sub extract_additives_from_text ($product_ref) {
 	# the name stops before "and" or a quantity
 	my $name_end = qr/$and_text|\s\d/i;
 	my $is_known = sub ($name) {
-		exists_taxonomy_tag("ingredients", canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $name));
+		exists_taxonomy_entry($ingredients_lc, "ingredients", $name);
 	};
 	my $join_roman_numeral = sub ($match, $space, $before, $numeral, $tail) {
 		# the name starts after "and"
@@ -8956,11 +9164,17 @@ sub extract_additives_from_text ($product_ref) {
 			my $canon_ingredient_vitamins = canonicalize_taxonomy_tag($ingredients_lc, "vitamins", $ingredient_id_copy);
 			my $canon_ingredient_minerals = canonicalize_taxonomy_tag($ingredients_lc, "minerals", $ingredient_id_copy);
 			my $canon_ingredient_amino_acids
-				= canonicalize_taxonomy_tag($ingredients_lc, "amino_acids", $ingredient_id_copy);
+				= $loaded_taxonomies{"amino_acids"}
+				? canonicalize_taxonomy_tag($ingredients_lc, "amino_acids", $ingredient_id_copy)
+				: "";
 			my $canon_ingredient_nucleotides
-				= canonicalize_taxonomy_tag($ingredients_lc, "nucleotides", $ingredient_id_copy);
+				= $loaded_taxonomies{"nucleotides"}
+				? canonicalize_taxonomy_tag($ingredients_lc, "nucleotides", $ingredient_id_copy)
+				: "";
 			my $canon_ingredient_other_nutritional_substances
-				= canonicalize_taxonomy_tag($ingredients_lc, "other_nutritional_substances", $ingredient_id_copy);
+				= $loaded_taxonomies{"other_nutritional_substances"}
+				? canonicalize_taxonomy_tag($ingredients_lc, "other_nutritional_substances", $ingredient_id_copy)
+				: "";
 
 			$product_ref->{'additives'} .= " [ $ingredient_id_copy -> $canon_ingredient ";
 
@@ -9432,12 +9646,13 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 	my $before_allergen = "";
 	my $after_allergen = "";
 
-	my $contains_regexp = $contains_regexps{$language} || "";
 	my $may_contain_regexp = $may_contain_regexps{$language} || "";
+	my $contains_or_may_contain_regexp
+		= join('|', grep {defined} ($contains_regexps{$language}, $may_contain_regexps{$language}));
 
 	# allergen or trace?
 
-	if ($allergen =~ /\b($contains_regexp|$may_contain_regexp)\b/i) {
+	if (($contains_or_may_contain_regexp ne "") and ($allergen =~ /\b($contains_or_may_contain_regexp)\b/i)) {
 		$before_allergen .= $` . $1;
 		$allergen = $';
 	}
@@ -9454,7 +9669,7 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 		}
 	}
 
-	if (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i) {
+	if (($may_contain_regexp ne "") and (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i)) {
 		$field = "traces";
 		#print STDERR "traces (before_allergen: $before_allergen - before: $before)\n";
 	}
