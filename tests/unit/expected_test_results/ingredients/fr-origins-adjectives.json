@@ -52,7 +52,7 @@
          "is_in_taxonomy" : 1,
          "origins" : "en:italy",
          "percent_estimate" : 5.20833333333333,
-         "percent_max" : 25.0,
+         "percent_max" : 25,
          "percent_min" : 0,
          "text" : "huile d'olive",
          "vegan" : "yes",
@@ -62,7 +62,7 @@
          "id" : "fr:huile d'olive grecque",
          "is_in_taxonomy" : 0,
          "percent_estimate" : 2.60416666666666,
-         "percent_max" : 20.0,
+         "percent_max" : 20,
          "percent_min" : 0,
          "text" : "huile d'olive grecque"
       },
@@ -136,7 +136,7 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 6,
-   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
       "fr:huile d'olive grecque"
    ],

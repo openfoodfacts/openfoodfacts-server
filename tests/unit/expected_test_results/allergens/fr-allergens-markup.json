@@ -52,7 +52,7 @@
          "id" : "en:gluten",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 5.55555555555556,
-         "percent_max" : 25.0,
+         "percent_max" : 25,
          "percent_min" : 0,
          "text" : "GLUTEN",
          "vegan" : "yes",
@@ -65,7 +65,7 @@
          "id" : "en:fish",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.77777777777778,
-         "percent_max" : 20.0,
+         "percent_max" : 20,
          "percent_min" : 0,
          "text" : "poisson",
          "vegan" : "no",
@@ -182,7 +182,7 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 9,
-   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
       "en:gluten"
    ],

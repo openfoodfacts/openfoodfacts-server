@@ -834,7 +834,7 @@
       ],
       "ingredients" : [
          {
-            "ciqual_food_code" : "13050",
+            "ciqual_food_code" : "13396",
             "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
             "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
             "id" : "en:apple",
@@ -873,7 +873,7 @@
             "vegetarian" : "yes"
          },
          {
-            "ciqual_food_code" : "16129",
+            "ciqual_food_code" : "16150",
             "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
             "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
             "from_palm_oil" : "yes",
@@ -2004,7 +2004,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>apple</span></td><td style=\"padding:2px 6px\">en:apple</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">13050</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">58.3</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>milk</span></td><td style=\"padding:2px 6px\">en:milk</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">19051</td><td style=\"text-align:right;padding:2px 6px\">20.8</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>eggs</span></td><td style=\"padding:2px 6px\">en:egg</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">22000</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.4</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16129</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.2</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>curcumin</span></td><td style=\"padding:2px 6px\">en:e100</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
+                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>apple</span></td><td style=\"padding:2px 6px\">en:apple</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">13396</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">58.3</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>milk</span></td><td style=\"padding:2px 6px\">en:milk</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">19051</td><td style=\"text-align:right;padding:2px 6px\">20.8</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>eggs</span></td><td style=\"padding:2px 6px\">en:egg</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">22000</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.4</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16150</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.2</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>curcumin</span></td><td style=\"padding:2px 6px\">en:e100</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
                   }
                },
                {
@@ -2849,7 +2849,7 @@
                                  "text" : "400 kJ<br>(96 kcal)"
                               },
                               {
-                                 "text" : "~ 405.125 kJ<br>(97 kcal)"
+                                 "text" : "~ 492.469 kJ<br>(118 kcal)"
                               }
                            ]
                         },
@@ -2867,7 +2867,7 @@
                                  "text" : "8.5 g"
                               },
                               {
-                                 "text" : "~ 8.509 g"
+                                 "text" : "~ 8.55 g"
                               }
                            ]
                         },
@@ -2885,7 +2885,7 @@
                                  "text" : "5.6 g"
                               },
                               {
-                                 "text" : "~ 3.206 g"
+                                 "text" : "~ 3.184 g"
                               }
                            ]
                         },
@@ -2903,7 +2903,7 @@
                                  "text" : "10.5 g"
                               },
                               {
-                                 "text" : "~ 7.518 g"
+                                 "text" : "~ 8.135 g"
                               }
                            ]
                         },
@@ -2921,7 +2921,7 @@
                                  "text" : "12.5 g"
                               },
                               {
-                                 "text" : "~ 7.033 g"
+                                 "text" : "~ 7.721 g"
                               }
                            ]
                         },
@@ -2939,7 +2939,7 @@
                                  "text" : "2 g"
                               },
                               {
-                                 "text" : "~ 0.758 g"
+                                 "text" : "~ 1.394 g"
                               }
                            ]
                         },
@@ -2957,7 +2957,7 @@
                                  "text" : "4.5 g"
                               },
                               {
-                                 "text" : "~ 2.164 g"
+                                 "text" : "~ 2.187 g"
                               }
                            ]
                         },
@@ -2975,7 +2975,7 @@
                                  "text" : "50.2 mg"
                               },
                               {
-                                 "text" : "~ 0.056 g"
+                                 "text" : "~ 0.06 g"
                               }
                            ]
                         },
@@ -2993,7 +2993,7 @@
                                  "text" : "?"
                               },
                               {
-                                 "text" : "~ 0.022 g"
+                                 "text" : "~ 0.024 g"
                               }
                            ]
                         },
@@ -3556,57 +3556,59 @@
       },
       "nutriments_estimated" : {
          "alcohol_100g" : 0,
-         "alpha-linolenic-acid_100g" : 0.111072916666666,
-         "arachidonic-acid_100g" : 0.0125,
-         "beta-carotene_100g" : 1.1375e-05,
-         "butyric-acid_100g" : 0.0065625,
-         "calcium_100g" : 0.039796875,
-         "capric-acid_100g" : 0.00627083333333333,
-         "caproic-acid_100g" : 0.0065625,
-         "caprylic-acid_100g" : 0.0056875,
-         "chloride_100g" : 0.0208333333333333,
-         "cholesterol_100g" : 0.0419791666666667,
-         "copper_100g" : 2.63125e-05,
-         "crude-ash_100g" : 0.559583854166666,
-         "docosahexaenoic-acid_100g" : 0.009375,
-         "eicosapentaenoic-acid_100g" : 0,
-         "fructose_100g" : 3.5253125,
+         "alpha-linolenic-acid_100g" : 0.123935416666666,
+         "arachidonic-acid_100g" : 0.0175,
+         "beta-carotene_100g" : 2.95166666666667e-05,
+         "butyric-acid_100g" : 0.00635416666666667,
+         "calcium_100g" : 0.0384160416666667,
+         "capric-acid_100g" : 0.0059375,
+         "caproic-acid_100g" : 0.00552083333333333,
+         "caprylic-acid_100g" : 0.00572916666666667,
+         "chloride_100g" : 0.0266666666666667,
+         "cholesterol_100g" : 0.0391666666666667,
+         "copper_100g" : 2.59375e-05,
+         "crude-ash_100g" : 0.550833854166666,
+         "docosahexaenoic-acid_100g" : 0.00829166666666667,
+         "eicosapentaenoic-acid_100g" : 0.00277083333333333,
+         "fructose_100g" : 3.92583333333333,
          "galactose_100g" : 0,
-         "glucose_100g" : 1.92395833333333,
-         "iodine_100g" : 7.58958333333333e-06,
-         "iron_100g" : 0.000308541666666666,
-         "lactose_100g" : 1.02708333333333,
-         "lauric-acid_100g" : 0.0116458333333333,
-         "linoleic-acid_100g" : 0.9363125,
-         "magnesium_100g" : 0.008890625,
-         "maltose_100g" : 0.0078125,
-         "manganese_100g" : 2.61640625e-05,
-         "monounsaturated-fat_100g" : 2.50390625,
-         "myristic-acid_100g" : 0.0579166666666666,
-         "oleic-acid_100g" : 0.55828125,
-         "palmitic-acid_100g" : 2.72934375,
-         "pantothenic-acid_100g" : 0.000279958333333333,
-         "phosphorus_100g" : 0.11990625,
-         "phylloquinone_100g" : 7.97916666666666e-07,
-         "polyols_100g" : 0.344166666666667,
-         "polyunsaturated-fat_100g" : 1.7675625,
-         "potassium_100g" : 0.121953125,
-         "selenium_100g" : 9.58333333333333e-07,
-         "starch_100g" : 0,
-         "stearic-acid_100g" : 0.360645833333333,
-         "sucrose_100g" : 0.569479166666666,
-         "vitamin-a_100g" : 1.93291666666667e-05,
-         "vitamin-b12_100g" : 2.53125e-07,
-         "vitamin-b1_100g" : 2.57708333333333e-05,
-         "vitamin-b2_100g" : 0.000100708333333333,
-         "vitamin-b6_100g" : 4.6375e-05,
-         "vitamin-b9_100g" : 4.5625e-06,
-         "vitamin-c_100g" : 0.00260416666666667,
-         "vitamin-d_100g" : 2.11458333333333e-07,
-         "vitamin-e_100g" : 0.00185447916666666,
-         "vitamin-pp_100g" : 7.88125e-05,
-         "water_100g" : 77.465625,
-         "zinc_100g" : 0.000221875
+         "glucose_100g" : 0.852083333333333,
+         "iodine_100g" : 1.262875e-05,
+         "iron_100g" : 0.000292083333333333,
+         "lactose_100g" : 1.0375,
+         "lauric-acid_100g" : 0.0109375,
+         "linoleic-acid_100g" : 1.41383333333333,
+         "magnesium_100g" : 0.00840395833333332,
+         "maltose_100g" : 0.0583333333333333,
+         "manganese_100g" : 1.91875e-05,
+         "monounsaturated-fat_100g" : 2.49869791666666,
+         "myristic-acid_100g" : 0.0591666666666666,
+         "oleic-acid_100g" : 2.44973958333333,
+         "palmitic-acid_100g" : 2.71776041666666,
+         "pantothenic-acid_100g" : 0.000281041666666667,
+         "phosphorus_100g" : 0.118239583333333,
+         "phylloquinone_100g" : 6.8125e-07,
+         "polyols_100g" : 0.1575,
+         "polyunsaturated-fat_100g" : 1.74833333333333,
+         "potassium_100g" : 0.133244791666667,
+         "selenium_100g" : 5.940625e-06,
+         "starch_100g" : 0.09625,
+         "stearic-acid_100g" : 0.360520833333333,
+         "sucrose_100g" : 1.94416666666667,
+         "vitamin-a_100g" : 1.9335e-05,
+         "vitamin-b12_100g" : 1.96875e-07,
+         "vitamin-b1_100g" : 1.99583333333333e-05,
+         "vitamin-b2_100g" : 8.87416666666667e-05,
+         "vitamin-b6_100g" : 5.45833333333333e-05,
+         "vitamin-b9_100g" : 5.9375e-06,
+         "vitamin-c_100g" : 0.000904166666666667,
+         "vitamin-d2_100g" : 0,
+         "vitamin-d3_100g" : 0,
+         "vitamin-d_100g" : 2.08333333333333e-07,
+         "vitamin-e_100g" : 0.000846354166666664,
+         "vitamin-pp_100g" : 5.77291666666667e-05,
+         "water_100g" : 76.590625,
+         "zinc_100g" : 0.000209625
       },
       "nutriscore" : {
          "2021" : {
