@@ -1642,6 +1642,25 @@ puffed orange and caramelized unknown_fruit4.",
 				"_Sojabasis_ (Wasser, geschälte _Sojabohnen_ (10,4%)], Kokosmilch (4,3%) (Kokoscreme, Wasser), Zucker, Tricalciumcitrat, Säureregulatoren (Natriumcitrate, Citronensäure), Stabilisator (Pektine), natürliches Aroma, Meersalz, Antioxidationsmittel (stark tocopherol-tatige Extract, Fettsäureester der Ascorbinsäure), Vitamine (B12, D2), Joghurtkulturen (Str. Thermophilus, L. bulgaricus).",
 		}
 	],
+	# Frequent unknown German ingredients (2026-11 analysis of German products)
+	# traces with the plural forms of macadamia and pecan nuts
+	[
+		'de-traces-macadamia-pecan-nuts',
+		# staging 20408923
+		{
+			lc => "de",
+			ingredients_text =>
+				"Zucker, Weizenmehl. Kann Spuren von Haselnüssen, Macadamianüssen, Pecannüssen und Eiern enthalten.",
+		}
+	],
+	[
+		'de-frequent-unknown-ingredients',
+		{
+			lc => "de",
+			ingredients_text =>
+				"Brechbohnen, Pecannüssen, Macadamianüssen, Haselnüssen, stark entölter Kakao, Erdbeermark, Himbeerpüree, Himbeermark, löslicher Bohnenkaffee, Mu-Err-Pilze, Liebstockwurzel, grüne Paprika, grüne Peperoni, Weizenröstmalzmehl, natürliches Zitronenaroma mit anderen natürlichen Aromen, färbendes Konzentrat aus Karotte, färbendes Spirulinakonzentrat, färbendes Rote-Bete-Saftkonzentrat, färbender Paprikaextrakt, färbender Kurkuma-Auszug, Hähnchenfett mit Haut, Geflügelfett mit Haut, Salatmayonnaise, Süßkraut, süße Brombeerblätter, kakaohaltige Fettglasur, essbare Hülle aus Rinderkollagen, Mango-Chutney, Lollo Rosso, Lollo Bionda, Weißbrot, mildgesäuerte Butter, gekörnte Brühe, Eibisch, Bibernelle, Schlüsselblume, Frauenmantel, Schafgarbe, Aroma Chinin, Gewürzgurken, Kochschinken, Molkeneiweißkäse Ricotta, Frischkäse Doppelrahmstufe, Schnittkäse, Edelschimmelkulturen, Starterkultur, Enzyme, Tomatensoße.",
+		}
+	],
 	# Romanian: legacy cedilla forms (ş ţ) and missing diacritics
 	[
 		'ro-cedilla-and-missing-diacritics',
@@ -1813,6 +1832,199 @@ puffed orange and caramelized unknown_fruit4.",
 				"pšenična bela moka, glukozni sirup, kakavova masa, palmino olje, repično olje, jagode 12 %, maline, korenje, paradižnikov koncentrat, krompirjev škrob, modificiran škrob, maltodekstrin, jogurt, posneto mleko v prahu, piščančje meso, jedilna želatina, alkoholni kis, vinski kis, ekstrakt kvasa, kvas, karoteni, sirilo, kumarice, emulgatorja (sojini lecitini, E471), stabilizatorji (E407, E412), gostilo (E415), antioksidanta (E300, E306), konzervansa (E202, E211), sredstvi za vzhajanje (E500, E450), sredstvo za ohranjanje vlage (E422), barvila (E160a), sladili (E950, E955), vanilin sladkor.",
 		}
 	],
+	# Greek (el) - FOODTURE representative products for Greece
+	[
+		'el-mortadella',
+		# https://gr.openfoodfacts.org/product/20212780
+		{
+			lc => "el",
+			ingredients_text =>
+				"Κρέας χοιρινό 62%, νερό, άμυλο από πατάτα, αλάτι, πρωτεΐνες γάλακτος, σιρόπι γλυκόζης, ζάχαρη, μπαχαρικά, αρωματικές ύλες, σταθεροποιητές: διφωσφορικό νάτριο, τριφωσφορικό νάτριο, ρυθμιστής οξύτητας: κιτρικό οξύ, συντηρητικό: νιτρώδες νάτριο.",
+		}
+	],
+	[
+		'el-breadsticks',
+		# https://gr.openfoodfacts.org/product/5201004058379
+		{
+			lc => "el",
+			ingredients_text =>
+				"Αλεύρι σίτου, σουσάμι 21%, αλεύρι σίτου ολικής άλεσης 20%, φυτικό έλαιο (φοινικέλαιο), ζάχαρη, σιρόπι γλυκόζης, μαλτοδεξτρίνη, αλάτι, γλουτένη σίτου, αλεύρι βύνης κριθαριού, μαγιά, αρωματική ύλη.",
+		}
+	],
+	# concentrations per volume (g/l, mg/l, mg/100 ml) must not leave an orphan "l" ingredient
+	[
+		'de-extract-content-g-per-l',
+		# 7616800204086
+		{
+			lc => "de",
+			ingredients_text =>
+				"Aufguss aus Schwarztee und Hagebutten/Karkadeblüten (Extraktgehalt: 1,2 g/l), Zucker, Zitronensaft aus Konzentrat 2%.",
+		}
+	],
+	[
+		'de-mineral-water-mg-per-l',
+		# 42376132
+		{
+			lc => "de",
+			ingredients_text =>
+				"Mineralwasser mit Natrium 19,7 mg/l, Magnesium 5,9 mg/l, Calcium 40,0 mg/l, Hydrogencarbonat 194 mg/l",
+		}
+	],
+	[
+		'it-mineral-water-mg-per-l',
+		# 80418207
+		{
+			lc => "it",
+			ingredients_text => "Bicarbonati 80 mg/l, Calcio 94.2 mg/l, Cloruri 17.9 mg/l, Sodio 10 mg/L",
+		}
+	],
+	[
+		'fr-mg-per-100-ml-and-dl',
+		{
+			lc => "fr",
+			ingredients_text => "Eau, sucre, calcium 120 mg/100 ml, magnésium 5 mg/dl, sel 2 g/l, ferments 10 UFC/ml",
+		}
+	],
+	# subscript digits in vitamin names
+	[
+		'de-vitamins-subscript-digits',
+		{
+			lc => "de",
+			ingredients_text => "Zucker, Vitamine (B₁, B₂, B₆, B₁₂, C, E, D₃), Salz",
+		}
+	],
+	[
+		'es-vitamins-subscript-digits',
+		{
+			lc => "es",
+			ingredients_text => "azúcar, vitaminas (B₁, B₂, B₆, B₁₂, D₃), sal",
+		}
+	],
+	# HTML entities mangled into ",quot,"
+	[
+		'it-mangled-html-entities',
+		# 8017596115225
+		{
+			lc => "it",
+			ingredients_text =>
+				"Farina di GRANO tenero tipo ,quot,0,quot, 32%, acqua, semi di chia ,quot,Salvia hispanica,quot, (2,7%), sale ,lt,1%",
+		}
+	],
+	[
+		'en-html-entities',
+		{
+			lc => "en",
+			ingredients_text => "wheat flour type ,quot,0,quot,, water, salt &amp; pepper, sugar &lt;1%",
+		}
+	],
+	# Portuguese origins in parenthesis: "origem", "país de origem"
+	[
+		'pt-origins-in-parenthesis',
+		{
+			lc => "pt",
+			ingredients_text =>
+				"Leite (Origem: UE), carne de porco (País de origem: Portugal), azeite (origem: Espanha, Itália), açúcar (país de origem: França), amido (de origem vegetal)",
+		}
+	],
+	# "Denominação de Origem Protegida" is a label (PDO), not an origin statement
+	[
+		'pt-pdo-not-origin',
+		{
+			lc => "pt",
+			ingredients_text =>
+				"Queijo (Denominação de Origem Protegida), vinho (Denominação de Origem Controlada), leite (origem: Portugal)",
+		}
+	],
+	# Portuguese vitamins enumeration
+	[
+		'pt-vitamins',
+		{
+			lc => "pt",
+			ingredients_text => "Leite, vitaminas (B1, B2, B6, B12, C, D3), vitaminas A e E",
+		}
+	],
+	# IT - frequent unknown Italian ingredients (cereals, sugars, fats, fibres)
+	[
+		'it-cereals-sugars-fats-fibres',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Semola rimacinata di grano duro, acqua, legumi, gocce di cioccolato fondente 10%, olio di semi di girasole altoleico, palmisti, fibre alimentari, psillio, cruschello di frumento, granturco, amido di frumento deglutinato, zucchero impalpabile, melasso, zucchero grezzo di canna, lievito per panificazione, proteine vegetali idrolizzate, semola di mais",
+		}
+	],
+	# IT - frequent unknown Italian ingredients (vegetables, fruits, fish, meat)
+	[
+		'it-vegetables-fish-meat',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Lattughino verde, lattughino rosso, spinacino, cavolo nero, bieta, asparagi, barbabietola rossa, peperone rosso, cetriolo, fagioli di soia, amarena, armelline, cotenna, merluzzo, gamberetti, alga nori",
+		}
+	],
+	# IT - frequent unknown Italian ingredients (dairy, ferments, eggs)
+	[
+		'it-dairy-ferments-eggs',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Yogurt di latte intero, yogurt colato, fermenti lattici specifici vivi (Lactococcus cremoris, Leuconostoc mesenteroides), fermenti vivi, uova da galline allevate a terra, preparazione alla vaniglia, galattosio",
+		}
+	],
+	# IT - storage, best before and other statements printed inside the ingredients list
+	[
+		'it-label-statements',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Latte intero, zucchero, cacao magro (cacao: 25% min). Conservare in luogo fresco e asciutto, al riparo dalla luce. Dopo l'apertura conservare in frigorifero. Da consumarsi preferibilmente entro il: vedi retro. Confezionato in atmosfera protettiva. L'eventuale separazione dell'olio è un processo naturale. Prodotto nello stabilimento di Lavis (TN)",
+		}
+	],
+	# IT - origin of the wheat (Italian pasta labelling), the milling country is not an origin
+	[
+		'it-origin-paese-di-coltivazione',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Semola di grano duro, acqua. Paese di coltivazione del grano: Italia. Paese di molitura: Italia",
+		}
+	],
+	# IT - percentages of the finished product
+	[
+		'it-percent-sul-prodotto-finito',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Farina di mais 7% sul prodotto finito, zucchero, olio di semi di girasole 3% sul prodotto finito. Le percentuali sono espresse sul prodotto finito",
+		}
+	],
+	# IT - fruit content of jams
+	[
+		'it-frutta-utilizzata',
+		{
+			lc => "it",
+			ingredients_text =>
+				"Pesche, zucchero, gelificante: pectina, correttore di acidità: acido citrico. Frutta utilizzata: 50 g per 100 g di prodotto finito",
+		}
+	],
+	# European Portuguese (pt-PT) ingredient names: polme, alperce, sêmea, couratos, fiambre, colza...
+	[
+		'pt-european-portuguese-fruit-and-dairy',
+		# based on real ingredient lists of Portuguese products (5601312078630, 5601312504337, 7613035619425)
+		{
+			lc => "pt",
+			ingredients_text =>
+				"Polme de Pêssego (55%), Polme de Maçã (35%), polme de manga, polme de pêra, polme de morango, alperce, framboesa, kiwi, tâmaras, frutos vermelhos, sólidos lácteos reconstituídos, matéria gorda láctea anidra, concentrado de minerais do leite, lactosoro ácido, ovo líquido, albumina de ovo, bifidobactérias, ricota, queijo emmental, pepitas de chocolate, chocolate negro, coco, açúcar de coco, oligofrutose, sêmea de trigo, trigo sarraceno, farinha de trigo espelta, farinha de alfarroba, óleo de girassol alto oleico, óleos vegetais (colza, palmoleína), matéria gorda vegetal, fibra de citrinos, fibra solúvel de milho, amido de tapioca, fécula de mandioca, concentrado de cenoura negra, bagas de goji, goma base, ésteres de esteróis vegetais.",
+		}
+	],
+	[
+		'pt-european-portuguese-meat-and-vegetables',
+		# based on real ingredient lists of Portuguese products (8480000057815, 5601119007970, 5601240022088)
+		{
+			lc => "pt",
+			ingredients_text =>
+				"Perna de suíno (74%), carne de bovino, carne de vaca, frango, fiambre, entremeada de suíno, carnes separadas mecanicamente de frango, couratos, proteína de suíno, hemoglobina, feijão encarnado, feijão manteiga, massa de alho, malagueta, cravinho, ervas aromáticas, água, sal.",
+		}
+	],
 	# Frequent Czech ingredients and additive class names
 	[
 		'cs-frequent-unknown-ingredients',
@@ -1820,6 +2032,268 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "cs",
 			ingredients_text =>
 				"celozrnné ovesné vločky, kukuřičné lupínky, pšeničná sladová mouka, hrachová mouka, hrachová vláknina, citrusová vláknina, bambusová vláknina, karamelizovaný cukr, řepný cukr, kokosový cukr, javorový sirup, kakao se sníženým obsahem tuku, kakaové boby, čokoládový prášek, sezamová pasta, datlová pasta, rajčatový prášek, meruňkové pyré, jahodové pyré, višně, květák, ledový salát, černá mrkev, koncentrát z mrkve, kuřecí maso, bramborová bílkovina, bramborové vločky, mák, dýňová semínka, zeleninový vývar, pramenitá voda, himalájská sůl, jedlá sůl s jódem, řepkový lecitin, lékořicový extrakt, kypřící látky (uhličitany draselné), konzervanty (E202), nosič (E1520), balicí plyny (E941).",
+		}
+	],
+	[
+		'sk-frequent-unknown-ingredients',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"pitná voda, soľ, cibuľa, zemiaky, mrkva, jahody, cuketa, datle, cícer, okara, múka pšeničná, múka sójová, zemiakový škrob, pšeničný škrob, rastlinné oleje, kokosový olej, rastlinné tuky, kokosový tuk, sušené odtučnené mlieko, mliečna bielkovina, hrachová bielkovina, odtučnený kakaový prášok, trstinový cukor, fruktóza, droždie, kvasničný extrakt, kvasný ocot liehový, koreniny, byliny, kurkuma, biele korenie, sušený cesnak, cesnak, koreň petržlenu, zelerové semeno, karamelový sirup, maltodextrín, prírodná minerálna voda, ryžové vločky, ľanové semienko, kvasný ocot vínny, kvasnicový extrakt, namočený cícer, horčičné semeno, petržlenová vňať, prírodná aróma, arómy, jogurtová kultúra, enzým laktáza, poleva, kyseliny (kyselina citrónová), regulátory kyslosti (citrany sodné), emulgátory (E471), stabilizátory (guma guar, xantánová guma), zahusťovadlá (metylcelulóza), antioxidanty (E300, E306), konzervačné látky (E202, disiričitan draselný), kypriace látky (uhličitany amónne), farbivá (karotény, amoniakový sulfitový karamel), protihrudkové činidlo (E551), zvýrazňovače chuti (E621), želírujúce látky (E440), polevové činidlá (E903), nosič (E1520), baliace plyny (E941), zvlhčovadlá (E422).",
+		}
+	],
+	[
+		'sl-ingredients-and-traces',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"izvirska voda, fižol 38 %, pražena čebula, polnomastno mleko, lešnikova pasta, breskov sok, izvleček črnega čaja, koncentrirani izvleček pomaranče, kokošja maščoba, kokošje meso, rižev škrob, grahova moka, jajčni rumenjak, naravna aroma vanilije, pektini, natrijevi citrati, kalcijevi citrati. Lahko vsebuje sledi mleka, jajc, glutena, pšenice, rakov, rib, arašidov, oreškov, oreščkov, lešnikov, mandljev, listne zelene, gorčičnega semena, sezamovih semen, volčji bob, volčjega boba in sezama.",
+		}
+	],
+	[
+		'lv-oils-fibres-and-traces',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"cukurs, augu eļļas (rapšu, rapšu sēklu, palmu, kokosriekstu), augu tauki (palmu, palmu kodolu, palmu sēklu), šķiedrvielas (kartupeļu, ceļmalītes), augu eļļas un tauki (saulespuķu, kokosriekstu), sāls. Var saturēt olas un sojas daļiņas.",
+		}
+	],
+	[
+		'lt-oils-fats-and-traces',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"visų grūdo dalių kvietiniai miltai, cukrus, augaliniai aliejai (palmių, rapsų, saulėgrąžų), augaliniai riebalai (palmių branduolių, palmių, sviestmedžio), riebalai (kokosų), aliejai (rapsų, kukurūzų), palmių ir rapsų aliejus, druska. Gali turėti sojų pupelių ir kitų riešutų pėdsakų.",
+		}
+	],
+	[
+		'cs-oils-and-fats',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"cukr, rostlinné tuky (palmový, palmojádrový, bambucký), rostlinné oleje (řepkový, slunečnicový), rostlinný olej (kokosový), rostlinný tuk: palmový, rostlinný tuk (řepkový), sůl",
+		}
+	],
+	[
+		'cs-frequent-unknown-ingredients-3',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"texturovaná hrachová bílkovina, mlékařská kultura, mlékařské kultury, sýrařské kultury, mlékárenské kultury, mléčné kultury, sušený vaječný bílek, přírodní citronové aroma, ječná mouka sladová, mouka pšeničná sladová, xylanáza, dýňové semínko, startovací kultury, salát lollo bionda, bazalkové pesto, petržel hladkolistá, rýžová krupice, chilli koření, bílá cibule, nové koření celé, výtažek z bezového květu, fruktózový sirup, máselný tuk, hovězí maso, sirup z karamelizovaného cukru, pohanková mouka, citronová tráva, celozrnný oves, koncentrát ze spiruliny, žampiony, syrovátkový výrobek, červené fazole, škrob kukuřičný, cibule červená, kamenná sůl, sůl kamenná, drcená rajčata, banány, maltózový sirup, citronový olej, rajský protlak, rostlinný olej palmový, meduňka, koncentrát šťávy z černé mrkve, mrkvová šťáva, paprika zelená, rýžové vločky, bramborový protein, fosforečnany draselné, přírodní extrakt s vysokým obsahem tokoferolů, fosforečnany vápenaté, alginát sodný, citronan sodný, vinan draselný, extrakt z papriky, betakaroten, pyrofosforečnan železitý. Může obsahovat stopy mléka, ořechy, ořechů, mandlí, lískových ořechů, suché skořápkové plody, kešu ořechů, lepku, obiloviny obsahující lepek, pšenici, ryb, korýšů, lupiny, oxidu siřičitého, siřičitanů, sezamových semen.",
+		}
+	],
+	[
+		'lt-frequent-unknown-ingredients',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"natūrali kvapioji medžiaga, varškė, joduotoji druska, kukurūzų kruopos, ruginiai miltai, augalinis aliejus, kiaulienos baltymai, mažesnio riebumo kakavos milteliai, sumažinto riebumo kakavos milteliai, jūros druska, kmynai, gliukozės ir fruktozės sirupas, pieno rūgšties bakterijų kultūros, pieno rūgšties bakterijos, invertuotas cukraus sirupas, kokosų riebalai, agurkai, spirito actas, razinos, fermentai, jautiena, šokolado gabaliukai, kviečių krakmolas, juodieji pipirai, apyniai, avietės, bananai, juodoji ceilono arbata, pomidorai, kefyrinis raugas, liesas pienas, mangai, obuolių tyrė, jogurtinių bakterijų kultūros, jogurto bakterijų kultūros, jogurto bakterijos, linų sėmenys, braškės, juodieji serbentai, natūrali vanilės kvapioji medžiaga, skrebučiai, sūrio milteliai, cukraus sirupas, gliukuronolaktonas, kiaulienos nugarinė, kukurūzų dribsniai, laktazės fermentas, mikrobiologinės kilmės fermentas, pomidorų milteliai, vyšnios, česnakas, oligofruktozė, saulėgrąžų sėklos, garstyčių sėklos, kvapioji rūkymo medžiaga, sojos baltymų izoliatas, sausas gliukozės sirupas, svogūnas, raudonos paprikos, raudonėliai, čiobreliai, kvapieji pipirai, kalendros, dašis, bazilikai, manų kruopų, saldžiųjų išrūgų milteliai, ementalio sūrio, vištų kiaušinių milteliai, kokoso aliejus, kiaulienos kumpis, sojų baltymų hidrolizatas, ryžiai, saldžiosios paprikos, palmių branduolių aliejus, palmių branduolių riebalai, alyvpalmių riebalai, sviestmedžių riebalai, sviestmedžio riebalai, taukmedžio riebalai, sviestmedžių aliejus, sviestmedžio aliejus, taukmedžio aliejus, avižų aliejus, natrio citratai, karotenai, difosfatai, pektinai, karminas, citrinos rūgštis, guaro guma, natrio sacharinas, taurinas, stabilizatoriai (E407), rūgštingumą reguliuojančios medžiagos (E331), konservantai (E200), dažikliai (E100), tirštikliai (E415), tešlos kildymo medžiagos (E500), antioksidantai (E306), saldikliai (E420), aromato ir skonio stiprikliai (E621), pakeistų savybių krakmolas (E1422), pagalbinė medžiaga (E1520), pagalbinės medžiagos (E1520), glazūros medžiaga (E903), glazūros medžiagos (E903), įpakavimo dujos (E941), propelentas (E942), propelentai (E942), izoliuojanti medžiaga (E385), izoliuojančios medžiagos (E385), rūgštys (E330), drėgmę išlaikančios medžiagos (E422). Gali turėti pieno, sojų pupelių, sezamo sėklų.",
+		}
+	],
+	[
+		'sl-oils-fats-and-starch',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"Ovsena moka 29%, rastlinska maščoba (palmina, repična), rastlinska olja (repično, sončnično), rastlinske maščobe (palma, shea), rastlinske maščobe (palmova, repična), rastlinski maščobi (kokosova, palmova), rastlinsko olje (palmino, sončnica), rastlinske maščobe (palmine koščice, oljna palma, oljna ogrščica), rastlinska olja in maščobe (palmovo, sojino, laneno), škrob (koruzni, pšenični), olje palminih koščic, maščoba palminih koščic, sol.",
+		}
+	],
+	[
+		'hr-frequent-unknown-ingredients',
+		{
+			lc => "hr",
+			ingredients_text =>
+				"pšenično brašno T 850, pšenične bjelančevine, tapiokin škrob, dijetalna vlakna, vlakna cikorije, suncokretove sjemenke, integralne zobene pahuljice, pšenične klice, proteini graška, mliječni protein, sir mascarpone, zrnati sir, atlantski losos, životinjsko sirilo, kvaščevi ekstrakti, limunova kora, mladi luk, bijeli grah, aroma vanilina, natrijev alginat, eritritol, karminska kiselina, kolin klorid, vitamin A palmitat, željezo, kromov klorid, crni slanutak, zeleni grah, sok crvene naranče, ječmena krupica, pileća koža, zrna soje, zaštitne kulture, sredstvo za obradu brašna (E300), sredstva za želiranje (E440), tvar za rahljenje tijesta (E500), sekvestrant (E385), nosač (E1520), plinovi za pakiranje (E941).",
+		}
+	],
+	[
+		'et-frequent-unknown-ingredients',
+		{
+			lc => "et",
+			ingredients_text =>
+				"maitsetaimed, ürdid, sinepipulber, jodeeritud sool, joogivesi, suhkrusiirup, õunapüree, piimašokolaad, rukkijahu, hernevalk, meresool, rukkilinnasejahu, veiniäädikas, cayenne'i pipar, cayenne pipar, ensüümid, invertsuhkrusiirup, kartulihelbed, linnaseekstrakt, peedisuhkur, sidrunimahl, marineeritud kurk, mikrobioloogiline laap, modifitseeritud kartulitärklis, munakollasepulber, taimne kiud, täielikult hüdrogeenitud kookosõli, õunamahla kontsentraat, chia seemned, hernekiud, juustupulber, kanepijahu, kanepiseemned, kirsipüree, köögiviljad, küpsised, nisulinnasejahu, peedipulber, punapeet, puuviljapektiin, rabarberimahl, rafineeritud rapsiõli, rasvatu piim, riivsai, sealihavalk, sheaõli, suitsuaroom, toorjuust, tsitruskiud, täielikult hüdrogeenitud päevalilleõli, vaarikad, broileriliha, glükoosisiirupi pulber, loomne valk, apelsinimahl kontsentreeritud mahlast, hirveliha, kodujuust, kõvanisujahu, kaerapõhi, maasikamahl, pruun suhkur, rukkitäisterajahu, valge peakapsas, viinamarjamahl kontsentreeritud mahlast, kuivatatud sibul, piiritusäädikas, sealiha, broileri rinnafilee, hibiskus, seapekk, tainas, rukkipüülijahu, koorejäätis, vitamiin c, mononaatriumglutamaat, naatriumisoaskorbaat, trifosfaat, dekstriin, difosfaadid, guargummi, stabilisaatorid (E407), emulgaatorid (E471), värvaine (E160a), toiduvärvid (E150c), värvained (E100), antioksüdandid (E306), happed (E330), maitsetugevdajad (E621), maitsetugevdaja (E631), paakumisvastased ained (E551), vahutamisvastased ained (E900), kandeaine (E1520), kandeained (E1518), mahuained (E1200), emulgeerivad soolad (E339), tardained (E509), vahustusained (E999), želeerivad ained (E440), tarret andvad ained (E406), glaseerained (E903), niiskusesäilitajad (E422), modifitseeritud tärklised (E1422), pakendusgaas (E941), pakendusgaasid (E938), propellendid (E942), sekvestrandid (E385), magusained (E950), konservant (E202), konservandid (E211), jahu parendajad (E300).",
+		}
+	],
+	[
+		'sr-frequent-unknown-ingredients',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"aroma, pšenično brašno, obrano mleko u prahu, surutka u prahu, suncokretovo ulje, biljna mast, biljno ulje, palmino ulje, maltodekstrin, kakao masa, laktoza, crni luk, punomasno mleko u prahu, krompirov skrob, ekstrakt kvasca, prirodna aroma, kokosovo ulje, mleko, morska so, senf, beli luk u prahu, svinjsko meso, koncentrat paradajza, pirinčano brašno, pšenični skrob, seme susama, lešnik, kikiriki, med, kurkuma, čokolada, pekarski kvasac, prezle, instant kafa, jogurtna kultura, maslinovo ulje, pšenični griz, kukuruz, ražano brašno, vinsko sirće, sušeni crni luk, mrkva, ruzmarin, šećer u prahu, beli pasulj, suvo grožđe, cimet, grašak, jodirana so, tunjevina, crni čaj, sojino ulje, mleveni crni biber, pšenično brašno t500, kakao prah sa redukovanim sadržajem kakao maslaca, mononatrijum glutaminat, natrijum hidrogenkarbonat, askorbinska kiselina, guar guma, karagenan, ksantan guma, natrijum nitrit, aspartam, difosfati, sorbitol, natrijum benzoat, kalcijum karbonat, sukraloza, kalcijum propionat, želatin, riboflavini, karoteni, vitamini, tiamin, kalcijum d pantotenat, taurin, emulgator (E471), emulgatori (E322), konzervans (E202), konzervansi (E211), antioksidans (E300), stabilizator (E407), stabilizatori (E412), zgušnjivač (E415), zgušnjivači (E410), sredstvo za dizanje testa (E500), sredstva za dizanje testa (E503), pojačivač arome (E621), pojačivač ukusa (E631), boje (E150d), modifikovani skrob (E1422), zaslađivač (E951), zaslađivači (E955), sredstvo za želiranje (E440), humektant (E422), regulatori kiselosti (E330), sredstvo protiv zgrudnjavanja (E551), sredstvo za tretiranje brašna (E300), sredstvo za glaziranje (E903), učvršćivač (E509). može sadržati tragove jezgrastog voća, lešnika, mleka, slačice, glutena, susama, sezama, lupine, soju.",
+		}
+	],
+	[
+		'cs-frequent-unknown-ingredients-2',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"chilli, sóju, sóji, surový třtinový cukr, ibišek, petrželová nať, citronový koncentrát, švestky, sul, jablečný protlak, strouhaný kokos, sladká paprika, vanilkové aroma, zeleninová směs, citrónová šťáva, jedlá želatina, citrón, sezamová semínka, ředkev, pšeničná mouka hladká, bezvodý mléčný tuk, saturejka, škrobový sirup, extrakt z kurkumy, guma euchema, mandlová pasta, regulator kyselosti (E330). Muže obsahovat stopy mléka, celeru, hořčici.",
+		}
+	],
+	[
+		'ru-frequent-unknown-ingredients',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"концентрат сывороточного белка, концентрат сывороточных белков, концентрат молочного белка, злаки, пищевые волокна, клетчатка, соль морская пищевая, экстракты пряностей, сухари панировочные, масло рапсовое, мука пшеничная хлебопекарная, молокосвертывающий ферментный препарат микробного происхождения, молокосвёртывающий ферментный препарат микробного происхождения, сливки нормализованные, нормализованные сливки, сливки из коровьего молока, изолят соевого белка, глютен пшеничный, шпик, мука кукурузная, закваска молочнокислых микроорганизмов, закваска мезофильных и термофильных молочнокислых микроорганизмов, закваска молочнокислых культур, экстракт дрожжей, изомальтоолигосахарид, белок соевый, шкурка свиная, клубни топинамбура, картофель свежий, инвертный сироп, сок лимона, сок лимона прямого отжима, вода питьевая подготовленная, питьевая вода, мука соевая, пшеничная клетчатка, клетчатка пшеничная, шоколад молочный, ароматизатор пищевой, ароматизаторы пищевые, ароматизатор, ароматизаторы, вкусоароматические вещества, чеснок сушеный, водорастворимые волокна кукурузы, овощи сушеные, сок лимона концентрированный, концентрированный сок лимона, филе куриное, масло кокосовое рафинированное, гороховый белок, белок гороховый, мука миндальная, сыворотка молочная, сырный порошок, сухой яичный белок, филе куриной грудки, морковь столовая свежая, ферментный препарат животного происхождения, огурцы свежие, масло ши, имбирь молотый, сироп глюкозный, белок молочный, моллюски, казеинат натрия, масло оливковое, пшеничный белок, зелень укропа, укроп свежий, семена горчицы, ароматизатор горчица, мясо птицы механической обвалки, мякоть кокоса, желток яичный, крупа гречневая, масло пальмовое рафинированное дезодорированное, маринад, печенье, текстурированный растительный белок, нитритная соль, растительные волокна, мясо куриное, чеснок молотый, чеснок сушёный молотый, лук зеленый, петрушка свежая, соус соевый, сок яблочный концентрированный, чабер, крахмал тапиоковый, темный шоколад, соя бобы, масло растительное рафинированное дезодорированное, уксус спиртовой, пюре из яблок, белок животный, коньяк, стружка кокосовая, морковь сушеная, сок яблочный, сахар молочный пищевой, сухой глюкозный сироп, хлопья картофельные, меланж яичный жидкий пастеризованный, молоко коровье цельное, орех мускатный, уксус рисовый, концентрированный сок черной моркови, экстракт ячменного солода, персиковое пюре, масло подсолнечное рафинированное высокоолеиновое, мальтодекстрин картофельный, сок ананаса концентрированный, курага, пюре из манго, сок апельсиновый, альфа токоферол, ацесульфам калия, цитраты натрия, трифосфаты, трикальций фосфат, стевиолгликозиды, стевия, эритрит, токоферолы, ацетаты натрия, полифосфат натрия, геллановая камедь, йодат калия, сахаринат натрия, тары камедь, камедь тары, диоксид кремния аморфный, диацетат натрия, агент антислеживающий e536, аскорбилпальмитат, агар агар, полидекстрозы, полидекстроза, камедь целлюлозы, эфиры полиглицерина и взаимоэтерифицированных рициноловых кислот, цитрат натрия 3 замещённый, глюконо дельта лактон, изомальт, гуанилат натрия, кислота аскорбиновая, эфиры глицерина и смоляных кислот, витамины, в6, витамин в6, витамин в12, в12, витамин с, витамин d3, d3, витамин в1, в1, витамин е, l карнитина l тартрат, агент антислеживающий (E551), антислеживающий агент (E551), носитель (E1520), глазирователь (E903). Может содержать следы кешью, глютена, пшеницы, злаков, ракообразных, яиц, яичных продуктов, рыбы, арахиса, сои, сою, молока, молочных продуктов, молочного белка, орехов, фундука, миндаля, грецкого ореха, пекана, ядер орехов, сельдерея, горчицы, кунжута, семян кунжута, диоксид серы, моллюсков.",
+		}
+	],
+	[
+		'ru-vitamins-list',
+		{
+			lc => "ru",
+			ingredients_text => "витамины (B6, B12), витамин d3, d3",
+		}
+	],
+	[
+		'nb-frequent-unknown-ingredients',
+		{
+			lc => "nb",
+			ingredients_text =>
+				"natriumcitrat, natriumklorid, meierismør, naturlig vaniljearoma, eplejuicekonsentrat, fullkornsspeltflak, kokosflak, hvetemaltmel, maltet hvetemel, sideflesk av svin, hvitvinseddik, gulrøtter, semolina durumhvetemel, semolina durumhvete, fjørfeekstrakt, vårløk, åkerbønner, sitrusfiber, soppekstrakt, kardemomme, melkeprotein, hvitløkspulver, naturlige aromaer, fettredusert kakao, vaniljearoma, pekannøtter, maltodextrin, melis, sakkarose, nellik, risstivelse, glykosesirup, invertsukkersirup, sirup av invertsukker, invertsirup, soyabønner, muskat, muskatnøtt, rosiner, helmelkspulver, sheaolje, valnøtter, valnøtt, tomatkonsentrat, tomatpasta, dextrose, laktase, appelsinjuice fra konsentrat, havrekli, sammalt rug, smøraroma, sitronsaft, mango, soyaprotein, gressløk, tørket løk, extra virgin olivenolje, ekstra jomfru olivenolje, soyalecithin, drue, fersken, sitronjuice fra konsentrat, naturlig appelsinaroma, konsentrert tomatpuré, knuste tomater, konsentrert smør, smørolje, svinelever, makrellfilet, rømme, kyllingfilet, kikerter, tørrgjær, mangopuré, alkohol, svisker, svinefett, grønn paprika, potetflak, dadler, sammalt rugmel, fullkornsmel av rug, smaksstoffer, havreflak, kullsyret vann, grønn pepper, salt tilsatt jod, svineprotein, chilli, eggepulver, heleggpulver, røkt paprika, konsentrert sitronjuice, sitronkonsentrat, destillert eddik, svart gulrot, byggflak, guava, havrefiber, hyllebærkonsentrat, hvetemalt, pinjekjerner, siktet rugmel, edamer, kokosnøttolje, agurker, maiskjerner, glukosefruktosesirup, naturlig sitronaroma, grønn chili, tørket hvitløk, hvitløkspuré, laurbærblad, spriteddik, palmekjernefett, kefirkultur, fullkornshvete, kyllingskinn, myseprodukt, maisgryn, bambusfiber, hydrolysert soyaprotein, galanga, rips, kyllingaroma, makadamianøtter, hyllebærjuice, kostfiber, agavesirup, erteprotein, svor, xylanase, glykose, gul løk, sulfitter, linser, tørket glukosesirup, epler, appelsinskall, hvitløksekstrakt, glukuronolakton, ferskenjuice, fullkornsmel av hvete, natriumdifosfat, dinatriumdifosfat, trikalsiumfosfat, glyserol, pektin, gummi arabicum, akasiegummi, arabisk gummi, lecitin, lecithin, antocyaner, cellulosegummi, steviolglykosid, tokoferolrik ekstrakt, natriumfosfater, gellan-gummi, gellangummi, melkesyreestere av mono- og diglyserider av fettsyrer, ammoniumklorid, polydekstrose, kaliumjodat, guargummi, vinsyre, kalsiumfosfater, kalsiumfosfat, dikaliumfosfat, beta-apokarotenal, natriumdiacetat, mononatriumglutamat, kaliumfosfater, natriumpropionat, ammoniumkarbonater, kaliumkarbonater, sorbitolsirup, natriumbicarbonat, natriumsakkarin, aspartame, acesulfame-k, amylase, invertase, briljantblå fcf, natriumbensoat, nisin, curcumin, metylcellulose, inositol, cyanokobalamin, salterstatter (E508). Kan inneholde spor av melk, pekannøtter, pekannøtt, pistasjnøtter, makadamianøtter, macadamianøtter, pistasjenøtter, peanøttolje, skalldyr, krepsdyr, bløtdyr, lupin, sulfitter, sulfitt.",
+		}
+	],
+	[
+		'ru-sugar-statement',
+		{
+			lc => "ru",
+			ingredients_text =>
+				"Творог (молоко нормализованное, закваска), масло сливочное, сыр, сливки, сметана, сахар. Содержат сахара природного (естественного) происхождения.",
+		}
+	],
+	[
+		'sv-recognise-origin-odlat-i',
+		{
+			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
+			lc => "sv",
+			ingredients_text => "Mjöl av _vete_* och _durumvete_**, vatten. *Odlat i: Lettland. **Odlat i: EU/icke EU.",
+		}
+	],
+	[
+		'et-dash-before-and-is-not-a-separator',
+		{
+			lc => "et",
+			ingredients_text =>
+				"vesi, happesuse regulaator - sidrunhape, looduslik lõhna - ja maitseaine, looduslikud lõhna- ja maitseained, lõhna- ja maitseaine - vanilliin.",
+		}
+	],
+	[
+		'lv-frequent-unknown-ingredients',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"kakao masa, saldais krējums, vanilīns, šokolāde, lauru lapas, sinepju pulveris, maizes raugs, pārtikas ražošanas sāls, vārāmā sāls, dzērvenes, garšaugi, ābolu biezenis, želatīns, pārtikas želatīns, kefīrs, kokosriekstu ella, rafinēta rapšu eļļa, ķiploku pulveris, ķirbju sēklas, citronu sulas koncentrāts, olu pulveris, bietes, rabarberi, siera pulveris, tomāti, zemeņu biezenis, dabīgs minerālūdens, ierauga kultūra, palmu ella, sausie sīpoli, kaltēti sīpoli, grauzdēti zemesrieksti, kviešu iesala milti, olu dzeltenuma pulveris, tomātu biezenis, apelsīnu sula, augu ella, augu eļļa, baltie galviņkāposti, emulgators sojas lecitīni, ferments laktāze, fruktozes glikozes sīrups, glikuronolaktons, kakao pulveris ar samazinātu tauku saturu, krustnagliņas, margarīns, melno burkānu koncentrāts, mencu aknas, nātrija ciklamāts, pastinaks, pūdercukurs, rīsu ciete, smaržīgie pipari, teksturēts zirņu proteīns, zemenes, zirnīši, čili, auzu pārslas pilngraudu, kviešu ieraugs, kviešu olbaltumvielas, rudzu pārslas, sojas olbaltumviela, sviests saldkrējuma, acerolas milti, aromatizētājs vanilīns, cāļa ādas, vistu ādas, cūku tauki, iebiezināts piens ar cukuru, mehāniski atdalīta cāļa gaļa, melno burkānu sulas koncentrāts, pelēkie zirņi, rudzu ieraugs, rudzu iesala milti, skumbrijas scomber scombrus, ābolu sulas koncentrāts, dabīga ābolu sula, miežu putraimi, vaniļas cukurs, mandeļu skaidiņas, apelsīnu miziņa, rīsu proteīns, sarkanie asie pipari, citrons, avene, vistas krūtiņas fileja, selerijas sakne, cieto kviešu mannas putraimi, vistas gaļa, cūkgaļas olbaltumvielas, pākšu pupiņas, sēņu pulveris, sojas pupiņu milti, pektīns, nātrija citrāti, dzeramā soda, kalcija citrāts, karotīni, rozmarīna ekstrakts, trinātrija citrāts, karmīns, vitamīns b12, krāsvielas (E100), pārtikas krāsviela (E100), pārtikas krāsvielas (E100), biezinātāji (E415), stabilizators (E407), antioksidanti (E306), maizes uzlabotājs (E300), modificētā ciete (E1422), modificētās cietes (E1422), nesējviela (E1520), nesējvielas (E1520), skābes (E330), pretsalipes vielas (E551), putu dzēsēji (E900), apjoma palielinātāji (E1200), cietinātāji (E509), putu veidotāji (E999), recinātāji (E440), glazētājvielas (E903), mitrumuzturētāji (E422), aizsarggāze (E941), aizsarggāzes (E941), propelenti (E942), irdinātāji (E500), sekvestranti (E385), miltu apstrādes līdzekļi (E300). Var saturēt piena, riekstu, riekstus, citus riekstus, citu riekstu, citu riekstu daļiņas, mandeļu, zemesriekstu, zemesriekstus, olu, olu daļiņas, pienu, piena daļiņas, seleriju, sinepju, lupīnu, soju, sojas produktu, sojas daļiņas, sezama sēklu, sezama sēklu daļiņas, kviešu daļiņas.",
+		}
+	],
+	[
+		'fi-frequent-unknown-ingredients',
+		{
+			lc => "fi",
+			ingredients_text =>
+				"silava, salaattisekoitus, kuorittu soijapapu, vadelmahillo, e322 soijalesitiini, entsyymit, vihreä papu, kevätsipuli, oligofruktoosikuitu, suippokaali, e322 auringonkukkalesitiini, jääsalaatti, chilitahna, glukoosifruktoosisiirappi, savupaprika, sushiriisi, granola, kananmunan keltuainen, omenaviinietikka, hiilihappopitoinen vesi, poltettu sokeri, siipikarjanrasva, linssiproteiini, rasvaton maito jauheesta, puristettu kookospähkinä, ksantaani, rasvahappojen monoglyseridi, rasvahappojen monoglyseridit, rasvahappojen diglyseridi, rasvahappojen diglyseridit, pyridoksiini, happamuudensaatoaine (E331), sailontaaine (E200), kantaja-aineet (E1520), kantaja-aine (E1520), kiillotusaineet (E903), kiillotusaine (E903), jauhon käsittelyaineet (E300), jauhon käsittelyaine (E300), aromivahventeet (E621), antioksidantit (E306), elintarvikevärit (E100), sakeutusaine (E415), sakeutusaineet (E415). Saattaa sisältää maito, spelttivehnä, spelttivehnää, kamut-vehnä, kamut-vehnää, muuta gluteenia sisältävää viljaa, soijan.",
+		}
+	],
+	[
+		'sl-processing-and-frequent-unknown-ingredients',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"durum pšenica, olivno olje, kumin, grahov škrob, sušena čebula, sušeni česen, luščine svetlega trpotca, sirilo mikrobnega izvora, aromi, alkohol, žafranika, kokosov oreh, redkev, pšenični slad, robide, popečeni kruhki, ječmenov zdrob, zgoščeni sok rdeče pese, višnjev sok, zgoščeni sok črnega korena, breskve, sladka smetana, čebula, pasterizirano mleko, fermentirana smetana, sušeno korenje, dehidrirana čebula, popolnoma hidrogenirana kokosova maščoba, hidrogenirano palmino olje, rehidrirano posneto mleko, olupljeni mandlji, pražena kava, mleta kava, kuhana čičerika, sterilizirana smetana, liofilizirane maline, nariban kokos, homogenizirano mleko. lahko vsebuje sledi mleka, lupinasto sadje, lupinastega sadja, pistacije.",
+		}
+	],
+	[
+		'sr-frequent-unknown-ingredients-round-2',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"suncokretovo, suncokretovo biljno ulje, kokosovo, palmina, palmino, lešnici, kukuruzni maltodekstrin, začin, repičino, uljane repice, ekstrakt paprike, kukuruzno brašno, kakao buter, čokolada u prahu, kaša jagode, slatka pavlaka, heljdino brašno, pirinač, koncentrisani sok limuna, proteini mleka, acerola u prahu, jabuka, kokosova, kvaščev ekstrakt, lan, čili u prahu, starter kultura, modifikovani krompirov skrob, vlakna graška, pileće kožice, jagode, hidrolizovani biljni protein, palmin olein, belance u prahu, koncentrovani sok od jabuke, suncokretova, maltozni sirup, sojini proteini, smeđi šećer, cvekla, prirodna aroma limuna, potpuno hidrogenizovana palmina mast, kafa, seme lana, sok od breskve, krastavac, pileće meso, kukuruz šećerac, alkoholno sirće, alkohol, kanola ulje, crni biber, jestivi želatin, crveni pasulj, potpuno hidrogenizovano palmino ulje koštice, spanać, kajsija, estri mono- i diacetilvinske kiseline i mono- i diglicerida masnih kiselina, mono- i diacetil estri vinske kiseline mono i diglicerida masnih kiselina, mono i diacetil estri vinske kiseline, l-askorbinska kiselina, silicijum dioksid, lecitini, karamel amonijačni, jabučna kiselina, natrijum-acetati, pektini, poliglicerolpoliricinoleat, amonijum-karbonati, natrijum-fosfati, natrijum-eritorbat, kalcijum hlorid, dl-α-tokoferilacetat, dl-alfa-tokoferil-acetat, kiselina (E330), kiseline (E330).",
+		}
+	],
+	[
+		'sr-and-in-lists',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"šećer, emulgatori (sojin lecitin i E476), vitamini (A i D), sredstva za dizanje testa (E503 i E500).",
+		}
+	],
+	[
+		'sr-roman-numeral-and-elided-pairs',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"meso I kategorije, svinjsko meso I kategorije, pileće meso prve kategorije, pšenične i ovsene pahuljice.",
+		}
+	],
+	[
+		'sk-oils-fats-and-traces',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"cukor, rastlinné tuky (palmový, palmojadrový), rastlinné oleje (repkový, slnečnicový, v rôznych pomeroch), rastlinný olej (kukuričný), rastlinný tuk (kokosový), soľ. Môže obsahovať stopy arašidov, sezam a iné orechy.",
+		}
+	],
+	[
+		'sk-frequent-unknown-ingredients-round-2',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"izoglukózový sirup, červená paprika, pšeničná bielkovina, ražná múka, tekvicové semená, jahodové pyré, lesné jahody, glukózo-fruktózový sirup, sójové lecitíny, lieskovooriešková pasta, vanilkový extrakt, sója, dymová aróma, kukuričná krupica, maslový tuk, mikrobiálne syridlo, citrusová vláknina, jedlá morská soľ, sušená sladká srvátka, čili, extra panenský olivový olej, ryžový škrob, invertný cukrový sirup, sirup z invertného cukru, lieskovce, cibuľový prášok, kokos, celozrnné ovsené vločky, odtučnená sójová múka, muškátový orech, červená repa, rastlinný olej slnečnicový, zmes korenín, hrachová vláknina, kokosový krém, mlieko sušené odtučnené, sušené mlieko odtučnené, paradajkový koncentrát, kukurica, jablká, sušený glukózový sirup, koncentrát citrónovej šťavy, pohánková múka, alkohol, koreninové extrakty, kakaový prášok so zníženým obsahom tuku, koncentrát spiruliny, kvasnice, odtučnené mlieko, rímska rasca, kakaová pasta, melasa z trstinového cukru, paradajková šťava, celozrnná jačmenná múka, celozrnná ražná múka, extrakt z jačmenného sladu, kardamóm, sirup z karamelizovaného cukru, koncentrát z čiernej mrkvy, citrónová šťava, karamelizovaný cukor, hrachový bielkovinový izolát, pšeničný bulgur, prírodný paprikový extrakt, hroznový cukor, čierna ríbezľa, ibištek, palmojadrový olej, palmojadrový tuk, kukuričný olej, ľanový olej, sójový olej, tokoferolový extrakt, pektíny, invertáza, octany sodné, sorbitoly, fosforečnany sodné, askorbylpalmitát. Môže obsahovať mlieko, orechov, škrupinové plody, lieskové orechy, sezam, semená sezamu, pšenicu, obilniny obsahujúce glutén, lepku.",
+		}
+	],
+	[
+		'hr-frequent-unknown-ingredients-round-2',
+		{
+			lc => "hr",
+			ingredients_text =>
+				"bha, kalijevi tartrati, magnezijeve soli masnih kiselina, visoko fruktozni sirup, integralne ječmene pahuljice, vino marsala, brašno pšeničnog slada, integralno pirovo brašno, ljuti feferon, teksturirane bjelančevine graška, integralne pšenične pahuljice, jalapeño papričice, mliječne kulture, bobice bazge.",
+		}
+	],
+	[
+		'hr-yeast-extract',
+		{
+			lc => "hr",
+			ingredients_text => "voda, sol, kvaščevi ekstrakti, šećer, ekstrakt kvasca, suncokretovo ulje.",
+		}
+	],
+	[
+		'cs-fat-and-oil-lists',
+		{
+			lc => "cs",
+			ingredients_text =>
+				"rostlinné tuky (slunečnicový, řepkový, palmový), rostlinné tuky (palmový, olivový), rostlinné oleje (slunečnicový, řepkový, olivový), sůl",
+		}
+	],
+	[
+		'lt-fat-and-oil-lists',
+		{
+			lc => "lt",
+			ingredients_text =>
+				"augaliniai riebalai (saulėgrąžų, rapsų, palmių), augaliniai riebalai (saulėgrąžų, kukurūzų), augaliniai riebalai (alyvpalmių, alyvpalmių branduolių), augaliniai aliejai (alyvpalmių branduolių), augaliniai aliejai (saulėgrąžų, rapsų, kukurūzų), druska",
+		}
+	],
+	[
+		'lv-fat-and-oil-lists',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
+	[
+		'bg-frequent-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"чубрица, витамин с, витамин E, пастьоризиран яйчен меланж, суха суроватка, какаова глазура, растителна мазнина палмова, растителна палмова мазнина, сирище, мая за сирене, какаов крем, слънчогледово растително масло, палмово олио, суха сладка суроватка, цикламат, цикламати, брашно пшенично тип 500, крема сирене, пивоварен ечемик, млечна суроватка, хмелов екстракт, йогурт, вафлени кори, рафинирани растителни масла, сладка суроватка, тъмен шоколад, хидролизиран растителен протеин, сух яйчен жълтък, соев протеин изолат, дрожди, сирищни ензими с животински произход, лют червен пипер, зърнени култури, млечнокисели бактерии, корнфлейкс, дрождев екстракт, сирене моцарела, сирене гауда, пшеничен белтък, млян черен пипер, текстуриран грахов белтък, брашно от щир, яйчен меланж, сух яйчен меланж, сушен яйчен меланж, витамин в6, калциев d пантотенат, витамин в1, натриев стеароил 2 лактилат, e160а, глицеролови естери на дървесни смоли, карбоксиметил целулоза, натриев изоаскорбат, натриев дифосфат, полиглицеролови естери на мастните киселини, натриев кисел пирофосфат, стевиолови гликозиди от стевия, киселинен регулатор (E331), регулатори на киселинност (E331), влагозадържащи агенти (E422), овлажнител (E422), овлажнители (E422), агент за обработка на брашно (E300), агент за обработка на брашна (E300), агенти за обработка на брашно (E300), подобрител на брашното (E300), подобрител за брашно (E300), подобрители на брашно (E300), киселини (E330), антислепващи агенти (E551), антипенители (E900), пълнители (E1200), носител (E1520), носители (E1520), втвърдители (E509), пенообразувател (E999), пенообразуватели (E999), пенител (E999), желиращи агенти (E440), глазиращи агенти (E903), опаковъчни газове (E941), пропелент (E942), пропеленти (E942), комплексообразувател (E385), подобрител на вкуса (E621), подобрители на вкуса (E621). Продуктът може да съдържа следи от соя, сусамено семе, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, орехови ядки.",
+		}
+	],
+	[
+		'sv-frequent-unknown-ingredients',
+		{
+			lc => "sv",
+			ingredients_text =>
+				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vete gluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
 		}
 	],
 );
@@ -1865,9 +2339,7 @@ foreach my $test (
 	['pl', 'witamina E 105 mg', '105 mg', 0.105],
 	['el', 'βιταμίνη E 105 mg', '105 mg', 0.105],
 	['ru', 'витамин E 105 мг', '105 мг', 0.105],
-	# The Cyrillic spelling is not yet a vitamin E synonym: preserve the dose
-	# without inventing either an additive or a taxonomy match.
-	['ru', 'витамин е 105 мг', '105 мг', 0.105, 'ru:витамин е', 0],
+	['ru', 'витамин е 105 мг', '105 мг', 0.105],
 	)
 {
 	my ($lc, $text, $quantity, $quantity_g, $id, $known) = @$test;
@@ -2102,5 +2574,24 @@ extract_ingredients_from_text($origin_statement);
 my @origin_statement_texts = map {$_->{text}} flatten_ingredients($origin_statement->{ingredients});
 ok((grep {$_ eq 'Viande et gras de porc'} @origin_statement_texts), 'origin statement keeps "viande et gras de porc"');
 is([grep {/Union/i} @origin_statement_texts], [], 'origin statement does not create an ingredient from an origin');
+
+# Single-ingredient synonyms and entries, each one checked on its own
+foreach my $case (
+	['en', 'Chrysanthemum', 'en:chrysanthemum'],
+	['en', 'Lemon Myrtle', 'en:lemon-myrtle'],
+	['en', 'food vinegar', 'en:table-vinegar'],
+	['de', 'Leinsamenmehl', 'en:flax-flour'],
+	['de', 'Hopfenauszüge', 'en:hop-extract'],
+	['fr', 'jus de cerises à base de jus concentré', 'en:cherry-juice-from-concentrated-cherry-juice'],
+	['pl', 'syrop z buraków cukrowych', 'en:sugar-beet-syrup'],
+	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
+	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
+	)
+{
+	my ($lc, $text, $id) = @$case;
+	my $product_ref = {lc => $lc, ingredients_text => $text};
+	extract_ingredients_from_text($product_ref);
+	is([map {[$_->{id}, $_->{is_in_taxonomy}]} @{$product_ref->{ingredients}}], [[$id, 1]], "$lc: $text");
+}
 
 done_testing();

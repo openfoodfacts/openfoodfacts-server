@@ -310,6 +310,7 @@ paths:
                     selected:
                       description: |
                         Optional instructions to select (and possibly crop) the uploaded image for specific information (e.g. front, ingredients, nutrition, packaging) for specific languages.
+                        Note: `null` values at the language level are not accepted on this endpoint; to unselect an image, use `PATCH /api/v3/product/{code}`.
                       $ref: "./schemas/image_selected.yaml#/components/schemas/ImagesSelected"
           application/xml:
             schema:
@@ -649,6 +650,12 @@ paths:
 
         NOVA groups:
         - Unknown NOVA group (on request): why the NOVA group of some products is unknown
+
+        Packager codes:
+        - Packager name and address, with a link to its location on OpenStreetMap
+
+        Additives:
+        - Additive facts: description, functions and their purpose, vegan and vegetarian status, and a link to its EFSA evaluation
   /api/v3/product_revert:
     parameters: []
     post:
@@ -706,6 +713,8 @@ paths:
         `https://provider.example.com/off/v1/knowledge-panel/$code?lang=$lc&country=$cc`
 
         The frontend percent-encodes the variable values when substituting them into the URL.
+      parameters:
+        - $ref: "./parameters/lc.yaml#/components/parameters/Lc"
       responses:
         "200":
           description: OK
