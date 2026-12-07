@@ -37,15 +37,28 @@ updates:
     ignore:
       - dependency-name: "jquery"
         versions: [ ">= 3.0.0" ]  # https://github.com/openfoodfacts/openfoodfacts-server/pull/11109
+      - dependency-name: "@openfoodfacts/openfoodfacts-webcomponents"  # Updated on its own daily schedule below
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 1
+    allow:
+      - dependency-name: "@openfoodfacts/openfoodfacts-webcomponents"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 300
+    groups:
+      all-actions:
+        patterns:
+          - "*"
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "daily"
     open-pull-requests-limit: 300
   - package-ecosystem: "pip"
     directory: "/scripts/packager-codes/non-eu/"

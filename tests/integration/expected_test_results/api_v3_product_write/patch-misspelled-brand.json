@@ -1,0 +1,27 @@
+{
+   "errors" : [],
+   "product" : {
+      "brands" : "Marks & Spencers, Some other brand",
+      "brands_tags" : [
+         "xx:marks-spencers",
+         "xx:Some other brand"
+      ],
+      "brands_tags_en" : [
+         "Marks & Spencers",
+         "Some other brand"
+      ],
+      "tags_sources" : {
+         "brands" : {
+            "packaging" : {
+               "last_updated_t" : null,
+               "tags" : [
+                  "xx:marks-spencers",
+                  "xx:Some other brand"
+               ]
+            }
+         }
+      }
+   },
+   "status" : "success",
+   "warnings" : []
+}
