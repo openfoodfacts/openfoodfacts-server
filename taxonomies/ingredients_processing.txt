@@ -50,7 +50,7 @@ nl: rauw, rauwe
 nn: rå, rått, råe
 pl: surowy, surowa, surowe
 pt: cru, crus
-ro: crud
+ro: crud, crudă, cruzi, crude
 ru: сырое
 sv: rå, rått, råa
 tr: çiğ
@@ -77,6 +77,7 @@ nl: verse, vers
 nn: fersk, ferskt, ferske
 pl: świeży, świeża, świeże
 pt: fresco, fresca, frescos, frescas
+ro: proaspăt, proaspătă, proaspeți, proaspete
 sv: färsk, färskt, färska
 uk: свіжий, свіжа, свіже, свіжі
 wikidata:en: Q11574949
@@ -200,7 +201,7 @@ uk: фільтрат
 description:en: result of a filtration
 wikidata:en: Q28951388
 
-en: non-homogenized
+en: non-homogenized, non-homogenised
 bg: нехомогенизиран, нехомогенизирано
 ca: no homogeneïtzat
 da: uhomogeniseret
@@ -359,8 +360,9 @@ de: feinst zerkleinert
 de: überwiegend feinst zerkleinert
 
 < en: cut
-en: sliced
+en: sliced, in slices
 ca: llàmina, llaminat, rodanxes, rodanxes de, en rodanxes
+da: skivet, skivede, i skiver
 de: gehobelt, gehobelte, in scheiben geschnitten
 es: lamina, laminada, laminado, laminadas, laminados, rodajas
 fr: tranché, tranchée, tranchés, tranchées, en lamelles, en tranches, en lanières, en rondelles, tranches de, lamelles de, lanières de, rondelle de, rondelles de, tranches d', lamelles d', lanières d', rondelles d'
@@ -370,6 +372,7 @@ it: a fette, in fette, affettato, affettata, affettati, affettate
 ja: スライス, 薄切り
 nl: schijfjes
 pt: laminado, laminada, laminados, laminadas, em lâminas, em lâmina, em rodela, em rodelas, rodela de, rodelas de
+ro: feliat, feliată, feliați, feliate, felii
 sv: skivad, skivade, skivat
 
 < en: cut
@@ -390,6 +393,7 @@ nl: gehakt, gehakte
 nn: hakkede
 pl: siekany, siekana, siekane, szatkowany, szatkowana, szatkowane
 pt: picado, picada, picados, picadas
+ro: tocat, tocată, tocați, tocate
 sv: hackad, hackat, hackade
 uk: рублений, рублена, рублене, рублені
 # nl:parse:gehakte_$
@@ -400,7 +404,7 @@ wikidata:en: Q104439353
 < en: chopped
 en: finely chopped
 da: finhakket, finhakkede
-fr: finement hachées, finement hachée, finement hachés
+fr: finement hachées, finement hachée, finement hachés, finement haché, haché finement, hachée finement, hachés finement, hachées finement, ciselé, ciselée, ciselés, ciselées
 sv: finhackad, finhackat, finhackade
 wikidata:en: Q26883106
 
@@ -426,11 +430,12 @@ ca: a daus, a dauets
 de: würfel, gewürfelt, gewürfelte, in würfel geschnitten, in würfel
 es: en cubitos, encuadritos, en dados, a dados
 fi: kuutioitu, kuutioidut
-fr: en dés, en cubes, en julienne, cubes de, dés de, cubes d', dès d'
+fr: en dés, en cubes, en julienne, cubes de, dés de, cubes d', dès d', coupé en dés, coupée en dés, coupés en dés, coupées en dés, coupé en cubes, coupée en cubes, coupés en cubes, coupées en cubes
 hu: kockázott, kockázva, kockára vágva, kockára vágott
 it: dadi, dado, a dadi, a dadini, in dadi, in dadini
 nl: blokjes, in blokjes, blokje
 pl: pokrojony w kostkę, pokrojone w kostkę, pokrojona w kostkę, krojony w kostkę, krojone w kostkę, krojona w kostkę
+ro: cuburi, tăiat cubulețe, tăiată cubulețe, tăiate cubulețe, cubulețe
 sv: tärnad, tärnat, tärnade
 
 < en: ground
@@ -448,7 +453,7 @@ en: crushed, crushing
 bg: натрошенo, натрошен, натрошена, натрошени
 es: aplastada, aplastado, aplastadas, aplastados, triturado, triturada, triturados, trituradas
 fi: murskattu, murskatut
-fr: concassé, concassée, concassés, concassées, broyé, broyée, broyés, broyées, broyage
+fr: concassé, concassée, concassés, concassées, broyé, broyée, broyés, broyées, broyage, écrasé, écrasée, écrasés, écrasées, pilé, pilée, pilés, pilées
 hr: izdrobljeno, smrvljeno
 hu: zúzott, összetörve, összetört
 nl: gebroken
@@ -479,6 +484,7 @@ en: grated
 bg: настърган, настъргано, настъргана, настъргани
 ca: ratllat
 cs: strouhaný
+da: revet, raspet
 de: gerieben, geriebener, geriebene, geriebenes, geraspelt, geraspelte, geraspelter, geraspeltes, gerebelt
 es: rallada, rallado, ralladas, rallados, rayada, rayado, rayadas, rayados
 fi: raastettu, raastetut
@@ -492,12 +498,18 @@ lt: tarkuotų, tarkuoti, tarkuotos
 nl: geraspt, geraspte
 pl: tarty, tarta, tarte
 pt: ralado, ralada, ralados, raladas
+ro: ras, rasă, rasi, rase
+sl: nariban, naribana, naribano, naribani, naribane
 sv: riven, rivet, rivna
 uk: тертий, терта, терте, терті
 # nl:parse:geraspte_$
 # fi:parse:raastettu $, $raaste
 # sv:parse:riven $
 # en:wiktionary:grated
+
+< en: grated
+en: freshly grated
+fr: fraîchement râpé, fraîchement râpée, fraîchement râpés, fraîchement râpées, fraichement rapé, fraichement rapée, fraichement rapés, fraichement rapées, fraîchement rapé, fraîchement rapée, fraichement râpé, fraichement râpée
 
 en: rubbed
 description:en: Generally herbs, dried then rubbed against each other and the stems/stalks discarded
@@ -521,6 +533,7 @@ ja: 粒状
 nl: granulaat
 pl: granulat, granulat z, granulowany, granulowana, granulowane
 pt: granulado, granulada, granulados, granuladas
+ro: granulat, granulată, granulați, granulate, granule
 sv: granulat, granulerad, granulerat, granulerade
 uk: гранульований, гранульована, гранульоване, гранульовані, гранули
 # da:parse:$granulat
@@ -543,8 +556,9 @@ lt: malta, maltos, malti
 nl: gemalen
 pl: mielony, mielone, mielona, mielonego, mielonej, mielonych, zmielony, zmielone, zmielona, zmielonego, zmielonej, zmielonych
 pt: moído, moída, moídos, moídas
+ro: măcinat, măcinată, măcinați, măcinate
 ru: дробленое
-sl: mleti
+sl: mleti, mlet, mleta, mleto, mlete
 sv: malen, mald, malet, malt, malna, malda
 uk: мелений, мелена, мелене, мелені, дроблений, дроблена, дроблене, дроблені
 description:en: To reduce to smaller pieces by crushing with lateral motion.
@@ -556,6 +570,7 @@ wikidata:en: Q26882416
 en: finely ground
 cs: jemně mleté, jemně mletá, jemně mletý
 de: fein gemahlen, fein gemahlene, fein gemahlener, fein gemahlenes
+fr: finement moulu, finement moulue, finement moulus, finement moulues
 hr: fino mljeveno
 hu: finomra őrölt
 pl: drobno mielona, drobno mielone, drobno mielony
@@ -571,6 +586,8 @@ sv: grovmalen, grovmald, grovmalet, grovmalt, grovmalna, grovmalda
 < en: ground
 en: freshly ground
 de: frischgemahlen, frischgemahlene, frischgemahlener, frischgemahlenes
+# "poivre du moulin" (pepper from the mill) means freshly ground pepper in recipes
+fr: fraîchement moulu, fraîchement moulue, fraîchement moulus, fraîchement moulues, fraichement moulu, fraichement moulue, fraichement moulus, fraichement moulues, du moulin, au moulin
 hu: frissen őrölt
 
 < en: ground
@@ -609,6 +626,7 @@ nb: puré
 nl: puree
 pl: przecier, przeciery, przecier z, przeciery z, piure z, przetarty, przetarta, przetarte, puree, puree z
 pt: puré, em puré, puré de, puré da
+ro: piure, piure de, pasat, pasată, pasate
 sk: pyré
 sv: puré, puread, pureat, pureade
 uk: пюре
@@ -672,7 +690,7 @@ nb: hel
 nl: volle
 pl: całe, w całości, cała, cały, pelne, pełne
 pt: inteiro, inteira, inteiros, inteiras, integral, entero, enteiro, gordo
-ro: integral
+ro: integral, integrală, integrali, integrale
 ru: цельное
 sq: gjithë
 sv: hel, hela
@@ -696,7 +714,7 @@ bg: наполовина
 ca: meitat, meitats, meitats de
 cs: půlený, půlená, půlené
 de: halbiert, halbierte, halbierter, halbiertes, halbe
-fr: demi
+fr: demi, coupé en deux, coupée en deux, coupés en deux, coupées en deux, en deux, coupé en 2, coupée en 2, coupés en 2, coupées en 2
 hr: polovice
 pl: połówki
 pt: metade, metades
@@ -766,6 +784,7 @@ ja: フレーク
 nl: vlokken
 pl: płatki, grys, wiórki
 pt: floco, flocos, em floco, em flocos, floco de, flocos de
+ro: fulgi, fulgi de
 sv: flingor, flakes
 uk: пластівці
 
@@ -807,7 +826,7 @@ eo: pulvoro, pulvorigita
 es: en polvo, polvo de
 et: pulber
 fa: پودر
-fi: jauhe, jauhetta
+fi: jauhe, jauhetta, jauheesta
 fr: en poudre, poudre de, poudre d', semoule de, semoule d', semoule, en semoule, poudre, à base de poudre de, poudres de
 he: אבקה, אבקת
 hi: चूर्ण, पाउडर
@@ -968,7 +987,7 @@ de: ungeschält, ungeschälte, ungeschälter, ungeschältes
 sv: med skal, oskalad, oskalat, oskalade
 
 < en: peeled or shelled
-en: peeled, hulled
+en: peeled, hulled, husked, dehulled
 bg: обелен, обелено, обелена, обелени, белен, белена, белено, белени, грухана
 ca: sense pell
 da: skrællet, skrællede, uden skræl
@@ -982,6 +1001,8 @@ it: pelato, pelati, pelata, pelate
 nl: gepeld, gepelde
 pl: obrany, obrana, obrane
 pt: pelado, pelada, pelados, peladas, sem pele, sem peles
+ro: decojit, decojită, decojiți, decojite, curățat, curățată, curățate
+sl: oluščen, oluščena, oluščeno, oluščeni, oluščene, olupljen, olupljena, olupljeno, olupljeni, olupljene
 uk: чищений, чищена, чищене, чищені
 description:en: With the outermost layer or skin removed
 wikidata:en: Q23022934
@@ -1028,6 +1049,7 @@ hu: magozott, kimagozott, magtalanított
 it: denocciolato, denocciolati, denocciolata, denocciolate
 nl: ontpit, ontpitte
 pl: drylowany, drylowana, drylowane, bez pestek
+ro: fără sâmburi, fără sâmbure
 #pt:sem caroço, sem caroco
 sv: urkärnad, urkärnat, urkärnade
 uk: без кісточки, без кісточок
@@ -1253,7 +1275,7 @@ mk: концентриран, концентрирана
 nl: concentraten, concentraat, geconcentreerd, geconcentreerde
 pl: koncentrat, koncentraty, koncentrat z, skoncentrowany, skoncentrowana, skoncentrowane, zagęszczony, zagęszczone, zagęszczona, zagęszczonych, zagęszczonego, zagęszczonej, koncentraty z
 pt: concentrado, concentrada, concentrados, concentradas, concentrado de, concentrados de, concentratos
-ro: concentrat de
+ro: concentrat de, concentrat, concentrată, concentrați, concentrate
 ru: концентрированный
 sl: zgoščeni
 sr: Концентрат
@@ -1349,21 +1371,28 @@ lt: iš koncentrato
 nl: uit concentraat, van concentraat, op basis van concentraat
 pl: z koncentratu, z zagęszczonego, z zagęszczonych, z koncentratu z
 pt: a partir de concentrado, à base de concentrado
-ro: din concentrat
+ro: din concentrat, obținut din concentrat, obținută din concentrat
 sk: z koncentrátu
 sv: från koncentrat, delvis från koncentrat
 uk: з концентрату
 zh: 浓缩还原
 description:en: Water has been added to concentrate
 
+en: not from concentrate
+da: ikke fra koncentrat, ikke fra koncentrater
+sv: inte från koncentrat
+
 en: from comminute
 description:en: A comminute is a puree that is derived from whole citrus fruits.
+
+en: comminuted, comminute
+description:en: Made into a comminute: a puree derived from whole citrus fruits.
 
 #description:en: Dehydration by artificial or natural processes
 # anhydrous: No water, dehydrated: Water removed, dried: Less water.
 en: dried, dry
 ar: مجف
-bg: изсушен, изсушено, изсушена, изсушени, сушен, сушено, сушена, сушени, сухо
+bg: изсушен, изсушено, изсушена, изсушени, сушен, сушено, сушена, сушени, сухо, суха
 ca: dessecat, dessecade, dessecades, dessecats
 co: secchi
 cs: sušené, sušená, sušenná, sušený, suseny
@@ -1385,9 +1414,10 @@ nl: gedroogd, gedroogde
 nn: tørket
 pl: suszony, suszona, suszone, suszonych, suszonej, suszonego, susz z, susz, suszu
 pt: seco, seca, secos, secas
-ro: uscate, uscată
+ro: uscate, uscată, uscat, uscați
 ru: сушеный, Сушеное, сушёная, сушёный, сухое, из сухого, из сухого молока
 sk: sušené
+sl: sušen, sušena, sušeno, sušeni, sušene
 sr: sušeno
 sv: torkad, torkat, torkade
 th: ตาก, ออบแห้ง
@@ -1401,7 +1431,7 @@ fr: semi séché, semi-séchée, semi-séchés, semi-séchées, mi-séché, mi-s
 nl: halfgedroogd, halfgedroogde
 pl: podsuszany, podsuszana, podsuszane
 pt: semi-seco, semi-seca, semi-secos, semi-secas
-sv: semitorkad, semitorkat, semitorkade
+sv: halvtorkad, halvtorkat, halvtorkade, semitorkad, semitorkat, semitorkade
 zh: 半干制
 
 # <en:dried
@@ -1414,9 +1444,11 @@ hr: liofilizirane, liofiliziran, liofilizirana, liofilizirani, liofiliziranih, l
 hu: fagyasztva szárított
 it: liofilizzata, liofilizzate, liofilizzato, liofilizzati
 nb: frysetørkede
-nl: gevriesdroogde
+nl: gevriesdroogde, geviesdroogd
 pl: liofilizowane, liofilizowana, liofilizowany, liofilizowanej
 pt: liofilizado, liofilizados, liofilizada, liofilizadas
+ro: liofilizat, liofilizată, liofilizați, liofilizate
+sl: liofiliziran, liofilizirana, liofilizirano, liofilizirani, liofilizirane
 sv: frystorkad, frystorkat, frystorkade
 zh: 冻干
 
@@ -1531,7 +1563,8 @@ nb: dehydrerte, dehydrert
 nl: gedehydrateerde
 pl: odwodniony, odwodnione, odwodniona
 pt: desidratado, desidratada, desidratados, desidratadas
-ro: deshidratată
+ro: deshidratată, deshidratat, deshidratați, deshidratate
+sl: dehidriran, dehidrirana, dehidrirano, dehidrirani, dehidrirane
 sv: dehydrerat, dehydrerad, dehydrerade
 uk: дегідратований, зневоднений, зневоднена, зневоднене, зневоднені, дегідратована, дегідратоване, дегідратовані, дегідрований, дегідрована, дегідроване, дегідровані
 
@@ -1566,6 +1599,7 @@ nb: rehydrerte, rehydrert
 nl: gerehydrateerde
 pl: uwodnione, uwodniony, uwodniona
 pt: reidratado, reidratada, reidratados, reidratadas
+sl: rehidriran, rehidrirana, rehidrirano, rehidrirani, rehidrirane
 sv: rehydrerat, rehydrerad, rehydrerade
 uk: регідратований, регідратована, регідратоване, регідратовані, регідрований, регідрована, регідроване, регідровані
 
@@ -1628,6 +1662,7 @@ lt: regeneruotas
 nl: gereconstitueerde
 pl: odtworzony, odtworzone, odtworzona, odtworzonego, odtworzonej, odtworzonych
 pt: reconstituído, reconstituída, reconstituídos, reconstituídas
+ro: reconstituit, reconstituită, reconstituiți, reconstituite
 ru: восстановленное
 sv: rekonstituerad, rekonstituerat, rekonstituerade
 uk: відновлений, відновлена, відновлене, відновлені
@@ -1701,6 +1736,7 @@ nb: ekstrudert, ekstruderte
 nl: geëxtrudeerd
 pl: wytłoczony, wytłoczona, wytłoczone, wytłoczeni
 pt: extrudido, extrudida, extrudidos, extrudidas
+ro: extrudat, extrudată, extrudați, extrudate
 sv: extruderad, extruderade
 zh: 挤压
 
@@ -1714,6 +1750,7 @@ ca: premsat
 da: presset, pressede
 de: abgepresste
 es: espremido de, prensado, prensada
+fi: puristettu
 fr: pressé, pressée, pressées
 hr: prešano, ekspeler, pogača
 hu: préselt, sajtolt
@@ -1883,7 +1920,7 @@ nb: kondensert
 nl: gecondenseerde
 pl: skondensowane
 pt: condensada, condensado
-ro: condensat
+ro: condensat, condensată
 ru: сгущенное, сгущённое
 sl: kondenzirano
 sv: kondenserad, kondenserat, kondenserade
@@ -1930,7 +1967,7 @@ ms: skim
 nl: mager, magere, ontvet, ontvette, tapte, onder, afgeroomde, vetvrije
 pl: odtłuszczone, chude, o obniżonej zawartości tłuszczu, odtłuszczony, odtłuszczona, odtłuszczonego
 pt: magro, desnatado, desengordurado, desengordurada
-ro: degresat
+ro: degresat, degresată, degresați, degresate
 ru: обезжиренноё, и обезжиренноё, обезжиренный, обезжиренное, безжиренное, и обезжиренное
 sk: odstredené
 sl: posneto
@@ -1955,7 +1992,7 @@ it: semi-magro, parzialmente scremato, semiscremato
 nl: halfvolle, gedeeltelijk afgeroomde
 pl: częściowo odtłuszczone, częściowo odtłuszczony, częściowo odtłuszczona, częściowo odtłuszczonego, półtłusty, półtłuste
 pt: meio gordo, parcialmente desengordurado, parcialmente desengordurada, parcialmente desnatado
-ro: demidegresat
+ro: demidegresat, parțial degresat, parțial degresată, semidegresat, semidegresată
 
 #######################################################################
 #
@@ -1981,7 +2018,7 @@ nb: frosne
 nl: diepgevroren
 pl: mrożony, mrożona, mrożone
 pt: congelado, congelada, congelados, congeladas, ultracongelado, ultracongelada, ultracongelados, ultracongeladas
-ro: congelat
+ro: congelat, congelată, congelați, congelate
 sv: fryst, frossad
 uk: морожений, морожена, морожене, морожені, заморожене, заморожена, заморожений, заморожені
 wikidata:en: Q11838314
@@ -2033,6 +2070,8 @@ lt: sterilizuotas
 nl: gesteriliseerd, gesteriliseerde
 pl: sterylizowane
 pt: esterilizado, esterilizada, esterilizados, esterilizadas
+ro: sterilizat, sterilizată, sterilizați, sterilizate
+sl: steriliziran, sterilizirana, sterilizirano, sterilizirani, sterilizirane
 sv: steriliserad, steriliserat, steriliserade
 uk: стерилізований, стерилізована, стерилізоване, стерилізовані
 description:en: Sterilization (or sterilisation) refers to any process that removes, kills, or deactivates all forms of life and other biological agents present in or on a specific surface, object, or fluid. Sterilization can be achieved through various means, including heat, chemicals, irradiation, high pressure, and filtration.
@@ -2060,8 +2099,9 @@ nb: pasteurisert
 nl: gepasteuriseerd, gepasteuriseerde
 pl: pasteryzowana, pasteryzowane, pasteryzowany, pasteryzowanego, pasteryzowanej
 pt: pasteurizado, pasteurizados, pasteurizada, pasteurizadas
-ro: pasteurizat, pasteurizata
+ro: pasteurizat, pasteurizata, pasteurizată, pasteurizați, pasteurizate
 ru: пастеризованные, Пастеризованное
+sl: pasteriziran, pasterizirana, pasterizirano, pasterizirani, pasterizirane
 sr: pasterizovana
 sv: pastöriserad, pastöriserat, pastöriserade
 tr: pastörize
@@ -2069,18 +2109,18 @@ uk: пастеризований, пастеризована, пастеризо
 
 #pasteurisation of 15s under 72–74 °C
 < en: pasteurised
-en: low-pasteurized
+en: low-pasteurized, low-pasteurised
 sv: lågpastöriserad, lågpastöriserat, lågpastöriserade
 
 #pasteurisation of 5s under 80 °C
 < en: pasteurised
-en: high-pasteurized
+en: high-pasteurized, high-pasteurised
 sv: högpastöriserad, högpastöriserat, högpastöriserade
 
 < en: heat treated
 < en: pasteurised
 < en: sterilized
-en: UHT, UHT pasteurised, UHT sterilised, ultra heat treated
+en: UHT, UHT pasteurised, UHT pasteurized, UHT sterilised, UHT sterilized, ultra heat treated
 xx: UHT
 bg: UHT, UHT пастьоризирано, обработена с изключително висока температура
 ca: UHT, esterilitzada UHT
@@ -2092,6 +2132,7 @@ hr: UHT, uht pasterizirano, uht sterilizirano, trajno
 hu: UHT, pasztőrözött UHT
 it: UHT, pastorizzato UHT, UHT sterilizzato, uht verhit
 nl: UHT, UHT-gesteriliseerde
+ro: ultrapasteurizat, ultrapasteurizată, ultrapasteurizate, UHT
 sv: UHT, UHT-behandlad
 wikidata:en: Q1562464
 
@@ -2169,12 +2210,10 @@ zh: 焯水
 en: thermally processed
 hr: termički obrađena
 
-#description:en: General term covering a number of heat treatments carried out under specific conditions to influence the nutritional value or the structure of the material
-en: cooked, boiled
+en: cooked
 ar: مطبوخ
 bg: сготвено, сготвена, сготвен, сготвени, варено, варена, варен, варени
 cs: vařená
-da: kogte
 de: gekocht, gekochte, gekochter, gekochtes
 es: cocido, cocida, cocidos, cocidas
 fi: paistettu, keitetty, keitetyt, kypsennetty, kypsennetyt
@@ -2190,10 +2229,23 @@ nl: gekookt, gekookte
 nn: kogte
 pl: gotowana, gotowany, gotowane, gotowanej, gotowanego, gotowanych, ugotowana, ugotowany, ugotowane, ugotowanej, ugotowanego, ugotowanych
 pt: cozido, cozida, cozidos, cozidas
-ro: fiert
-sv: kokt, kokta
+ro: gătit, gătită, gătiți, gătite
+sl: kuhan, kuhana, kuhano, kuhani, kuhane
 uk: відварений, відварена, відварене, відварені, варений, варена, варене, варені
 zh: 熟制
+description:en: General term covering a number of heat treatments carried out under specific conditions to influence the nutritional value or the structure of the material
+ecobalyse_transformation:en: e297d2a0-1945-4f48-838f-fbbb4a6cde72
+ecobalyse_transformation_name:en: Cooking
+ecobalyse_transformation_name:fr: Cuisson
+wikidata:en: Q104439289
+
+< en: cooked
+en: boiled
+da: kogt, kogte
+ro: fiert, fiartă, fierți, fierte
+sv: kokt, kokta
+description:en: Boiling is the method of cooking food in boiling water or other water-based liquids such as stock or milk. (Wikipedia)
+wikidata:en: Q20074315
 
 en: distilled
 bg: дестилация, дестилиран
@@ -2251,13 +2303,14 @@ it: caramellato, caramellata, caramellati, caramellate
 nl: gekarameliseerde, gekaramelliseerde
 pl: karmelizowany, karmelizowana, karmelizowane, karmelizowanego, karmelizowanej, karmelizowanych
 pt: caramelizado, caramelizada, caramelizados, caramelizadas
+ro: caramelizat, caramelizată, caramelizați, caramelizate
 sv: karamelliserad, karamelliserat, karamelliserade
 uk: карамелізований, карамелізована, карамелізоване, карамелізовані
 zh: 焦糖化
 
 #en:pregelatinisation
 en: puffed, inflated
-da: puffede, poppede
+da: puffet, puffede, poppede
 de: gepufft, gepuffte, gepuffter, gepufftes, gepoppt, gepoppte, gepoppter
 es: hinchado, hinchada, hinchados, hinchadas, inflado, inflada, inflados, infladas
 fr: soufflé, soufflée, soufflés, soufflées
@@ -2266,6 +2319,7 @@ hu: puffasztott, felfújt
 it: soffiato, soffiati, soffiata, soffiate
 nl: gepoft, gepofte
 pl: dmuchany, dmuchane, dmuchana, preparowany, preparowana, preparowane, ekspandowany, ekspandowane, ekspandowana
+ro: expandat, expandată, expandați, expandate, expandat crocant
 se: puffat
 sv: puffat, puffad, puffade, krisp
 zh: 膨化
@@ -2304,6 +2358,7 @@ nb: stekt
 nl: gefrituurd, gefrituurde
 pl: smażony, smażona, smażone
 pt: frito, frita, fritos, fritas
+ro: prăjit în ulei, prăjită în ulei, prăjite în ulei
 sv: friterad, friterat, friterade, stekt
 uk: смажений, смажена, смажене, смажені, обсмажений, обсмажена, обсмажене, обсмажені, засмажений, засмажена, засмажене, засмажені
 zh: 油炸
@@ -2323,8 +2378,9 @@ fr: rôti, rôtie, rôtis, rôties, torréfié, torréfiée, torréfiés, torré
 hu: pörkölt
 it: arrostito, arrostita, arrostiti, arrostite
 ja: ロースト
-nl: gebraden
+nl: gebraden, gebakken
 pt: assado, assada, assados, assadas
+ro: prăjit, prăjită, prăjiți, prăjite, copt, coaptă, copți, coapte, copt la cuptor
 sk: pražené
 sv: rostad, rostat, rostade, bakad
 uk: печений, печена, печене, печені, запечений, запечена, запечене, запечені
@@ -2362,7 +2418,8 @@ nb: ristet, ristede
 nl: geroosterd, geroosterde, getoaste, gebrand
 pl: prażony, prażone, prażona, prażonego, prażonej, prażonych
 pt: tostado, tostada, tostados, tostadas, torrado, torrada, torrados, torradas
-sl: praženi
+ro: rumenit, rumenită, rumeniți, rumenite
+sl: praženi, pražen, pražena, praženo, pražene
 zh: 焙烤
 comment:en: In the actual translations on products, there is not always a difference between toasted and roasted
 description:en: To lightly cook by browning via direct exposure to a fire or other heat source.
@@ -2393,6 +2450,7 @@ it: grigliato, grigliata, grigliati, grigliate
 nl: gegrild, gegrilde
 pl: grillowany. grillowana
 pt: grelhado, grelhada, grelhados, grelhadas
+ro: la grătar, grătar
 sv: grillad, grillat, grillade
 
 < en: grilled
@@ -2415,6 +2473,46 @@ pl: topiony, topiona, topione
 pt: fundido, fundida, fundidos, fundidas
 sv: smält, smälta, smälta
 
+# Temperature and state of ingredients, mostly found in cooking recipes ("eau tiède", "beurre ramolli")
+en: lukewarm
+fr: tiède, tièdes, tiédi, tiédie, tiédis, tiédies
+
+en: cold
+fr: froid, froide, froids, froides
+
+# "glacé" / "iced" is too ambiguous to be a processing, false positives include:
+# - candied: marrons glacés, cerises glacées, écorces d'orange glacées, fruits glacés
+# - frozen desserts: nougat glacé, soufflé glacé, parfait glacé, bûche glacée
+# - drinks: thé glacé, café glacé, iced tea, iced coffee
+# - glazed: oignons glacés, carottes glacées, corn flakes glacés au sucre
+# - with icing: iced biscuits, iced buns
+# "eau glacée" (ice water) is an ingredient instead
+#en: ice-cold, ice cold
+#fr: glacé, glacée, glacés, glacées
+
+# breakfast cereals: "corn flakes glacés au sucre"
+en: sugar-coated, sugar coated, sugar iced, sugar frosted, frosted
+fr: glacé au sucre, glacée au sucre, glacés au sucre, glacées au sucre, enrobé de sucre, enrobée de sucre, enrobés de sucre, enrobées de sucre
+
+en: hot
+fr: chaud, chaude, chauds, chaudes
+
+< en: hot
+en: boiling
+fr: bouillant, bouillante, bouillants, bouillantes
+
+en: softened
+fr: ramolli, ramollie, ramollis, ramollies, mou, mous, pommade, en pommade
+
+en: stale
+fr: rassis, rassise, rassises
+
+en: crumbled
+fr: émietté, émiettée, émiettés, émiettées
+
+en: beaten
+fr: battu, battue, battus, battues
+
 #######################################################################
 #
 #                A D D I T I O N   P R O C E S S E S
@@ -2434,6 +2532,7 @@ hr: obogačena
 nl: verrijkt, verrijkte, verrijkt, verrijkte
 pl: wzbogacany, wzbogacana, wzbogacane, wzbogacanej, wzbogacanego, wzbogacanych, fortyfikowany, fortyfikowana, fortyfikowane
 pt: enriquecido, enriquecida, enriquecidos, enriquecidas, enriquecido com, enriquecida com, enriquecidos com, enriquecidas com, enriquecido em, enriquecida em, enriquecidos em, enriquecidas em
+ro: îmbogățit, îmbogățită, îmbogățiți, îmbogățite
 sv: berikad, berikat, berikade
 
 < en: enriched
@@ -2447,6 +2546,7 @@ es: fortificado, fortificada, fortificados, fortificadas
 fr: fortifié, fortifiée, fortifiés, fortifiées
 it: fortificato, fortificata, fortificati, fortificate
 pt: fortificado, fortificada, fortificados, fortificadas
+ro: fortificat, fortificată, fortificate
 uk: збагачений, збагачена, збагачене, збагачені
 
 # <en:condensed
@@ -2503,6 +2603,7 @@ it: salato, salata, salate, salati
 nl: gezouten
 pl: solony, solona, solone, solonego, solonej, solonych, słony, słone, słona
 pt: salgado, salgada, salgados, salgadas, com sal
+ro: sărat, sărată, sărați, sărate
 sv: saltad, saltat, saltade
 uk: солоний, солона, солоне, солоні, солений, солена, солене, солені, засолений, засолена, засолене, засолені
 
@@ -2566,7 +2667,7 @@ it: senza sale, non salato
 nl: ongezouten
 pl: bez soli, niesolone
 pt: sem sal, não salgado
-ro: nesărat
+ro: nesărat, nesărată, nesărați, nesărate
 sv: osaltad, osaltat, osaltade
 uk: несолений, несолена, несолене, несолені, несолоний, несолона, несолоне, несолоні
 
@@ -2590,7 +2691,7 @@ nb: søt
 nl: gezoet, gezoete
 pl: słodzony, słodzona, słodzone, słodzonych, słodzonej, słodzonego
 pt: adoçado, adoçada, adoçados, adoçadas, adocicado, adocicada, adocicados, adocicadas
-ro: indulcit, îndulcite
+ro: indulcit, îndulcite, îndulcit, îndulcită, îndulciți
 sl: sladkano
 sv: sötad, söt, sötade
 th: หวาน
@@ -2650,6 +2751,7 @@ ja: 甘露煮
 nl: gekonfijt, gekonfijte
 pl: kandyzowany, kandyzowana, kandyzowane, kandyzowanych, kandyzowanego, kandyzowanej
 pt: confitado, confitada, confitados, confitadas
+ro: confiat, confiată, confiați, confiate, zaharisit, zaharisite
 sv: kanderad, kanderat, kanderade
 
 #< en:candied
@@ -2664,7 +2766,7 @@ ro: semi confiat, semi confiata, semi confiați, semi confiate
 sv: halv kanderad, halv kanderade, halv kanderade, halv kanderade
 
 #en:crystallized
-en: crystallized
+en: crystallized, crystallised
 bg: кристализиран, кристализирана, кристализирани, кристализирани
 ca: cristal·litzat, cristal·litzada, cristal·litzats, cristal·litzades
 es: cristalizado, cristalizada, cristalizados, cristalizadas
@@ -2721,18 +2823,16 @@ de: ungeschwefelt, ungeschwefelte
 pt: sem sulfitos
 
 # for milk, adjustment of fat content to a desired value either by adding fat-rich product or by fat-poor product
-en: standardized
+en: standardized, standardised
 bg: стандартизирано
 fr: standardisé, standardisée, standardisés, standardisées
 hr: standardizirano
+ro: standardizat, standardizată, standardizați, standardizate, normalizat, normalizată
 uk: стандартизований, стандартизована, стандартизоване, стандартизовані
 
 < en: standardized
-en: normalized
+en: normalized, normalised
 uk: нормалізований, нормалізоване, нормалізована, нормалізовані
-
-en: seasoned, with seasoning, with liquid seasoning
-de: gewürzter, gewuerzter, gewürzter, gewuerzter, flüssig gewürzt
 
 #######################################################################
 #
@@ -2770,6 +2870,10 @@ en: washed
 sv: tvättad, tvättat, tvättade
 wikidata:en: Q134401232
 
+en: polished
+sv: polerad, polerat, polerade
+wikidata:en: Q1054722
+
 en: bleached
 de: gebleicht, gebleichte, gebleichter, gebleichtes, gebleichten, gebleichtem
 hu: fehérített
@@ -2792,6 +2896,7 @@ it: maltato, maltata, maltati, maltate
 nl: gemout, gemoute
 pl: słodowana, słodowany, słodowane
 pt: maltado, maltada
+ro: malțificat, malțificată
 sv: mältad, mältat, mältade
 uk: солодовий, солодова, солодове, солодові
 #nl:falsePositive:moutmeel
@@ -2805,7 +2910,7 @@ pl: niesłodowana, niesłodowany, niesłodowane
 pt: não maltado, não maltada, sem malte
 sv: icke mältad, icke mältat, inte mältade
 
-en: deodorized
+en: deodorized, deodorised
 ca: desodoritzat
 de: desodoriert, desodorierte, desodoriertes, desodorierter, desodorierten, desodoriertem
 es: desodorizado, desodorizada, desodorizados, desodorizadas
@@ -2817,7 +2922,7 @@ pt: desodorizado, desodorizada, desodorizados, desodorizadas
 ro: deodorizat
 uk: деодорований, деодорована, деодороване, деодоровані
 
-en: non-deodorized
+en: non-deodorized, non-deodorised
 de: nicht desodoriert, nicht desodorierte, nicht desodorierten, nicht desodoriertes
 es: no desodorizado, no desodorizada, no desodorizados, no desodorizadas
 fr: non-désodorisée
@@ -2832,7 +2937,7 @@ en: rbst-free
 
 #en:deionized
 
-en: nixtamalized
+en: nixtamalized, nixtamalised
 de: nixtamalisiert, nixtamalisierte, nixtamalisiertes, nixtamalisierten
 es: nixtamalizado, nixtamalizada
 fr: nixtamalisé, nixtamalisée, nixtamalisés, nixtamalisées
@@ -2879,6 +2984,7 @@ hr: rafinirano, djelomično rafinirano
 nb: raffinert, raffinerte
 nl: geraffineerd, geraffineerde
 nn: raffinert, raffinerte
+ro: rafinat, rafinată, rafinați, rafinate
 sv: raffinerad, raffinerat, raffinerade
 uk: рафінований, рафінована, рафіноване, рафіновані
 description:en: complete or partial removal of impurities in sugars, oils, fats and other natural materials by chemical/physical treatment
@@ -2894,7 +3000,7 @@ pt: refinado fisicamente, refinada fisicamente, refinados fisicamente, refinadas
 #en:Desugared, partially desugared
 #fr:Dessucré, partiellement dessucré
 #hr:bez šećera, sa smanjenom količinom šećera
-en: Homogenized
+en: Homogenized, homogenised
 bg: Хомогенизирано, хомогенизиран, хомогенизирана
 ca: homogeneïtzat
 de: homogenisiert, homogenisierte, homogenisierter, homogenisiertes, homogenisierten, homogenisiertem
@@ -2905,7 +3011,8 @@ it: omogeneizzato
 nl: gehomogeniseerd
 pl: homogenizowany
 pt: homogeneizado
-ro: omogenizat
+ro: omogenizat, omogenizată, omogenizați, omogenizate
+sl: homogeniziran, homogenizirana, homogenizirano, homogenizirani, homogenizirane
 uk: гомогенізований, гомогенізована, гомогенізоване, гомогенізовані
 wikidata:en: Q1165158
 wikipedia:en: https://en.wikipedia.org/wiki/Homogenization_(chemistry)
@@ -2971,7 +3078,9 @@ ja: 発酵
 nl: gefermenteerd, gefermenteerde
 pl: fermentowany, fermentowana, fermentowane, kiszony, kiszona, kiszone, kiszonych, kiszonego, kiszonej
 pt: fermentado, fermentada, fermentados, fermentadas
-sv: fermenterat, fermenterad, fermenterade
+ro: fermentat, fermentată, fermentați, fermentate
+sl: fermentiran, fermentirana, fermentirano, fermentirani, fermentirane
+sv: fermenterad, fermenterat, fermenterade, syrad, syrat, syrade
 uk: ферментований, ферментована, ферментоване, ферментовані, квашений, квашена, квашене, квашені
 wikidata:en: Q6950796
 
@@ -3010,6 +3119,7 @@ it: marinato, marinata, marinati, marinate
 nl: gemarineerd, gemarineerde
 pl: marynowany, marynowana, marynowane, marynowanych, marynowanej, marynowanych
 pt: marinado, marinada, marinados, marinadas
+ro: marinat, marinată, marinați, marinate
 sv: marinerad, marinerat, marinerade
 tr: marine, marine edilmiş
 uk: маринований, маринована, мариноване, мариновані
@@ -3039,6 +3149,7 @@ it: sottaceto, sott'aceto
 ja: 塩漬
 pl: konserwowa, konserwowy, konserwowe
 pt: en escabeche, en vinagre, avinagrado, avinagrada
+ro: murat, murată, murați, murate
 sv: picklad, inlagd, picklat, picklade, inlagt, inlagda
 wikidata:en: Q1361741
 
@@ -3057,9 +3168,15 @@ wikidata:en: Q29560
 
 de: ungepökelt
 
+en: seasoned, with seasoning, with liquid seasoning
+de: gewürzter, gewuerzter, gewürzter, gewuerzter, flüssig gewürzt
+fr: assaisonné, assaisonnée, assaisonnés, assaisonnées
+wikidata:en: Q773108
+
 en: flavoured, flavored
 bg: ароматизирано, ароматизиран, ароматизирани
 ca: aromatitzada
+da: smagsat, smagsatte, med smag
 de: aromatisiert, aromatisierte, aromatisierter, aromatisiertes, aromatisierten, aromatisiertem
 es: sabour, saboreado, saboreada
 fr: aromatisé, aromatisée, aromatisées
@@ -3070,7 +3187,10 @@ ja: 調味
 nl: gearomatiseerd, gearomatiseerde
 pl: aromatyzowany, aromatyzowana, aromatyzowane, przyprawiony, przyprawiona, przyprawione, smakowy, smakowe, smakowa
 pt: aromatizado, aromatizada, aromatizados, aromatizadas
+ro: condimentat
+sv: smaksatt, smaksatta, med smak
 uk: ароматизований, ароматизована, ароматизоване, ароматизовані
+wikidata:en: Q142212669
 
 en: unflavoured, unflavoured
 bg: без аромат, без аромат
@@ -3106,6 +3226,7 @@ ja: 燻製, 薫製, くん製, スモーク
 nl: gerookt, gerookte
 pl: wędzony, wędzona, wędzone, wędzonych, wędzonego, wędzonej
 pt: fumado, fumada, fumados, fumadas, defumado, defumada, defumados, defumadas
+ro: afumat, afumată, afumați, afumate
 sv: rökt, rökta
 uk: копчений, копчена, копчене, копчені
 #en:false-positive:en:sweet smoked paprike
@@ -3349,10 +3470,16 @@ it: non idrogenato, non idrogenati
 nl: niet gehydrogeneerd, niet gehydrogeneerde
 pl: nieuwodorniony, nieutwardzony, nieutwardzone
 pt: nâo hidrogenada
-ro: nehidrogenate, nehidrogenat
+ro: nehidrogenate, nehidrogenat, nehidrogenată, nehidrogenați
 sv: ohärdad, ohärdat, ohärdade, icke-hydrogenerad, icke-hydrogenerat, icke-hydrogenerade
 
-en: hydrolysed, hydrolized
+en: autolysed, autolyzed
+de: autolysiert, autolysierte, autolysierter, autolysiertes
+fr: autolysé, autolysée, autolysés, autolysées
+description:en: Broken down by the organism's own enzymes, e.g. autolysed yeast
+
+# note: both hydrolised and hydrolysed are used in British English
+en: hydrolysed, hydrolized, hydrolised
 de: hydrolisiert, hydrolisierte, hydrolisierten, hydrolisiertem, hydrolisierter, hydrolisiertes
 fr: hydrolisé, hydrolisée, hydrolisés, hydrolisées
 hr: hidrolizat, hidrolizirane, hidrolizirano, hidrolizirani
@@ -3361,7 +3488,7 @@ lv: hidrolizēts, hidrolizēta, hidrolizēti
 nl: gehydrolyseerd, gehydrolyseerde
 pl: hydrolizat, hydrolizowane
 pt: hidrolisada
-ro: hidrolizat, hidrolizate
+ro: hidrolizat, hidrolizate, hidrolizată, hidrolizați
 sk: hydrolyzovaný, hydrolyzovaná, hydrolyzované
 sv: hydrolyserat, hydrolyserad, hydrolyserade
 uk: гідролізований, гідролізована, гідролізоване, гідролізовані
@@ -3382,6 +3509,8 @@ hu: hidrogénezett
 it: idrogenato, idrogenati, idrogenata, idrogenate
 nl: Gehydrogeneerde
 pl: uwodorniony, uwodorniona, uwodornione, utwardzony, utwardzone, utwardzona
+ro: hidrogenat, hidrogenată, hidrogenați, hidrogenate
+sl: hidrogeniran, hidrogenirana, hidrogenirano, hidrogenirani, hidrogenirane
 sv: härdad, härdat, härdade
 uk: гідрогенований, гідрогенована, гідрогеноване, гідрогеновані
 description:en: Transformation of unsaturated glycerides into saturated glycerides (of oils and fats)
@@ -3401,6 +3530,8 @@ hr: potpuno hidrogenirana, potpuno hidrogenirane, potpuno hidrogenirano, potpuno
 nb: fullherdet
 nl: geheel gehard, geheel geharde, volledig gehydrogeneerde
 pl: całkowicie uwodorniony, całkowicie uwodorniona, całkowicie uwodornione, całkowicie utwardzony, całkowicie utwardzona, całkowicie utwardzone
+ro: total hidrogenat, total hidrogenată, total hidrogenate, complet hidrogenat, complet hidrogenată, complet hidrogenate
+sl: popolnoma hidrogeniran, popolnoma hidrogenirana, popolnoma hidrogenirano, popolnoma hidrogenirani, popolnoma hidrogenirane
 sv: fullhärdad, fullhärdat, fullhärdade
 nova:en: 4
 
@@ -3419,7 +3550,7 @@ it: parzialmente idrogenato, parzialmente idrogenati
 nl: gedeeltelijk gehydrogeneerd, gedeeltelijk gehydrogeneerde, gedeeltelijk geharde
 pl: częściowo uwodorniony, częściowo uwodorniona, częściowo uwodornione, częściowo utwardzony, częściowo utwardzona, częściowo utwardzone
 pt: parcialmente hidrogenada
-ro: parțial hidrogenate
+ro: parțial hidrogenate, parțial hidrogenat, parțial hidrogenată, parțial hidrogenați
 sv: delvis härdad, delvis härdat, delvis härdade
 nova:en: 4
 
@@ -3539,4 +3670,7 @@ en: preserved
 en: canned, appertised, appertized
 fr: conserve, en conserve, boite, boîte, boite de conserve, boîte de conserve, en boite, en boîte, en boite de conserve, en boîte de conserve, appertisé, appertisée, appertisés, appertisées
 uk: консервований, консервована, консервоване, консервовані
+ecobalyse_transformation:en: b797d2cc-1ecb-4fa0-b049-48b44a88e283
+ecobalyse_transformation_name:en: Canning
+ecobalyse_transformation_name:fr: Mise en conserve
 
