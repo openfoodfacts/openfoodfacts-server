@@ -10,7 +10,7 @@ ARG CACHE_BUST=""
 ######################
 # Base modperl image stage
 ######################
-FROM debian:trixie-slim AS modperl
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS modperl
 
 ARG CACHE_BUST
 
@@ -308,7 +308,10 @@ RUN \
     done && \
     # logs dir
     mkdir -p /var/log/apache2/ && \
-    chown www-data:www-data -R /var/log
+    chown www-data:www-data -R /var/log && \
+    # cache dir in the HOME of www-data (/var/www), used by GLib and fontconfig (e.g. ssconvert for Excel imports)
+    mkdir -p /var/www/.cache && \
+    chown www-data:www-data /var/www/.cache
 
 EXPOSE 80
 COPY ./docker/docker-entrypoint.sh /
