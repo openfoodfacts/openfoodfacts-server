@@ -608,7 +608,8 @@
       setBannerCookie('donation_done', 1, 365);
       removeBanners();
     } else if (action === 'minimize') {
-      showBar(event.target.getAttribute('news-id'));
+      // after the other listeners, so matomo-events.js still reads the sheet's or panel's tag
+      setTimeout(() => showBar(event.target.getAttribute('news-id')));
     }
   });
 
