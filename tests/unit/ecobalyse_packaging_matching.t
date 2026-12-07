@@ -11,7 +11,7 @@ use ProductOpener::EnvironmentalImpact qw/get_ecobalyse_packaging_entry/;
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
-# Load taxonomies so that is_a() and get_taxonomy_tag_level() work
+# Load taxonomies so that is_a() and get_taxonomy_tag_depth() work
 ProductOpener::Tags::init_taxonomies(0);
 
 # Each test case: [ $testid, $product_json ]
@@ -131,6 +131,32 @@ my @tests = (
 			"categories_tags": ["en:biscuits"],
 			"packagings": [],
 			"product_quantity": 250
+		}'
+	],
+
+	# Muesli in a plastic bag, with the real categories_tags (including all parents):
+	# Ecobalyse has a plastic bag entry for en:mueslis and another one for the broader en:cereals-and-their-products,
+	# the most specific category (en:mueslis) must win
+	[
+		'pkg_mueslis_bag_real_categories',
+		'{
+			"categories_tags": ["en:plant-based-foods-and-beverages", "en:plant-based-foods", "en:breakfasts",
+				"en:cereals-and-potatoes", "en:cereals-and-their-products", "en:breakfast-cereals", "en:mueslis"],
+			"packagings": [
+				{"material": "en:plastic", "shape": "en:bag", "quantity_per_unit": 500}
+			],
+			"product_quantity": 500
+		}'
+	],
+
+	# Same muesli without packaging data: only the category specificity decides, en:mueslis must win
+	[
+		'pkg_mueslis_no_packaging_real_categories',
+		'{
+			"categories_tags": ["en:plant-based-foods-and-beverages", "en:plant-based-foods", "en:breakfasts",
+				"en:cereals-and-potatoes", "en:cereals-and-their-products", "en:breakfast-cereals", "en:mueslis"],
+			"packagings": [],
+			"product_quantity": 500
 		}'
 	],
 );
