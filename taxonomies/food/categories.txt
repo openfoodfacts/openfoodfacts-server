@@ -10143,8 +10143,11 @@ nl: Kamille
 pl: Rumianek
 sv: Kamomillteer, Kamomill
 foodex2_code:en: A03JC
+foodex2_common_names:en: German Camomile; Scented Camomile; Scented mayweed; Camomile, Roman or Noble
 foodex2_extended_name:en: Chamomile
+foodex2_implicit_facets:en: F27.A03JC$F33.A0C1Q
 foodex2_old_code:en: A.01.000407
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the species Matricaria recutitaL. or Matricaria chamomilla recutita or Chamomilla recutita (L.) Rauschert or Chamaemelum nobile (L.) All. or Anthemis nobilis L., commonly known as German Camomile or Scented Camomile or Scented mayweed or Roman or Noble camomile or Chamomile.
 wikidata:en: Q19704254
 
 < en: Herbal teas from leaves
@@ -10571,8 +10574,11 @@ lt: Liepų arbata, Liepa, Liepų
 nl: Linde
 pl: Lipa
 foodex2_code:en: A03JH
+foodex2_common_names:en: Linden infusion flowers; Small leaved lime
 foodex2_extended_name:en: Lime infusion flowers
+foodex2_implicit_facets:en: F01.A065Q$F27.A03JH$F33.A0C1Q
 foodex2_old_code:en: A.01.000412
+foodex2_scope_note:en: Infusion materials from flowers of the plant classified under the genus Tilia L. spp., commonly known as Linden infusion flowers or Small leaved lime or Lime infusion flowers.
 wikidata:en: Q127849
 
 < en: Limeflower tea
@@ -10741,8 +10747,11 @@ la: Aspalathus linearis
 nl: Rooibos
 pl: Rooibos, Czerwonokrzew
 foodex2_code:en: A03JP
+foodex2_common_names:en: Red bush tea; bush tea; South African red tea; red tea
 foodex2_extended_name:en: Rooibos
+foodex2_implicit_facets:en: F01.A066C$F27.A03JP$F33.A0C1Q
 foodex2_old_code:en: A.01.000414
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aspalathus linearis (Burm. f.) R. Dahlgren, commonly known as Red bush tea or bush tea or South African red tea or red tea or Rooibos.
 wikidata:en: Q272181
 
 < en: Herbal teas from leaves
@@ -10752,7 +10761,9 @@ es: Infusiones de hierba luisa
 fr: Infusions de verveine citronnelle, Infusions de verveine odorante
 foodex2_code:en: A03JN
 foodex2_extended_name:en: Lemon verbena infusion leaves
+foodex2_implicit_facets:en: F01.A066B$F27.A03JN$F33.A0C1Q
 foodex2_old_code:en: A.01.000404
+foodex2_scope_note:en: Infusion materials from leaves and herbs of the plant classified under the species Aloysia citriodora Palau, Lippia triphylla (L'Hér.) Kuntze or Lippia citriodora (Lam.) Kunth. L., commonly known as Lemon verbena infusion leaves.
 
 # mixes based on rooibos
 < en: Rooibos
@@ -11037,8 +11048,11 @@ pt: Chás descafeinados
 ru: Безкофеиновые чаи
 zh: 无咖啡因茶
 foodex2_code:en: A03HV
+foodex2_common_names:en: Tea leaves and stalks caffeine-free
 foodex2_extended_name:en: Tea leaves and stalks decaffeinated
+foodex2_implicit_facets:en: F10.A0CQH$F27.A16GV$F28.A07MN$F28.A0CQZ$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000406
+foodex2_scope_note:en: The group includes any type of tea leaves and stalks decaffeinated (caffeine-free).
 
 < en: Fermented drinks
 < en: Teas
@@ -11377,8 +11391,11 @@ de: Grüne oder weiße Tees
 fr: Thés verts ou blancs
 it: Tè verdi o bianchi
 foodex2_code:en: A03HT
+foodex2_common_names:en: Green tea; White tea
 foodex2_extended_name:en: Non-fermented tea leaves (green or white tea)
+foodex2_implicit_facets:en: F27.A16GV$F28.A07KG$F33.A0C1Q
 foodex2_old_code:en: A.01.000405
+foodex2_scope_note:en: The group includes unfermented dry leaves from the plant classified under the species Camellia sinensis (L.) O. Kuntze L. or Thea sinensis L.
 
 < en: White teas
 en: Baihao Yinzhen teas, Baihao Yinzhen, Bai Hao Yinzhen teas, Bai Hao Yinzhen, White Hair Silver Needle
@@ -14184,7 +14201,7 @@ foodex2_scope_note:en: The group includes any type of Lime blossoms infusion.
 en: Brewed lemon verbena teas
 de: Aufgebrühte Zitronenverbenentees
 fr: Infusions de verveine citronnelle préparées
-description:en: Prepared with hot water, as drunk. The dry product is in Verbena family.
+description:en: Prepared with hot water, as drunk. The dry product is in Lemon verbena teas.
 foodex2_code:en: A03LS
 foodex2_extended_name:en: Lemon verbena infusion
 foodex2_implicit_facets:en: F04.A03JN$F04.A03DK$F28.A07MK$F33.A0C1Q
@@ -34790,18 +34807,32 @@ hr: Pohane bami pljeskavice
 nl: Bamischijven
 
 < en: Breaded products
-en: Kroketten
-fr: Croquettes hollandaises
+en: Croquettes, Kroketten
+es: Croquetas
+fr: Croquettes
 nl: Kroketten
+wikidata:en: Q70125
 
+< en: Croquettes
 < en: Meat alternatives
 en: Vegetarian kroketten, Vegetarian croquettes
 nl: Vegetarische kroketten
 
+< en: Croquettes
+en: Ham croquettes
+es: Croquetas de jamón
+fr: Croquettes au jambon
+
+# don't put under breaded chicken, croquettes are composed of hacked meat in sauce
+< en: Croquettes
+en: Chicken croquettes
+es: Croquetas de pollo
+fr: Croquettes au poulet
+
+< en: Croquettes
 < en: Frozen foods
-< en: Kroketten
 en: Frozen kroketten
-fr: Croquettes hollandaises surgelées
+fr: Croquettes surgelées
 
 < en: Cereals and their products
 en: Breads
@@ -43417,6 +43448,8 @@ en: Mixed seeds, Seed mixes
 fr: Mélanges de graines
 nl: Zaadmengsels
 sales_format:en: weight, package
+wco_hs_code:en: 1207.99
+wco_hs_heading:en: 12.07
 
 < en: seeds
 en: Chia, Dried chia seeds, chia seeds
@@ -43666,9 +43699,15 @@ es: Lino marrón molido
 hr: Mljevene sjemenke smeđeg lana
 nl: Gemalen bruin lijnzaad
 
-< en: seeds
+< en: Seeds
 en: Hemp seeds
 fr: Graines de chanvre
+hr: Sjemenke konoplje
+lt: Kanapių sėklos
+nl: Hennepzaden
+pl: Nasiona konopi
+wco_hs_code:en: 1207.99
+wco_hs_heading:en: 12.07
 
 < en: Cereal grains
 en: Freekeh
@@ -44490,7 +44529,7 @@ ciqual_food_code:en: 9390
 ciqual_food_name:en: Rye, whole, raw
 ciqual_food_name:fr: Seigle entier, cru
 
-< en: Cereal grains
+< en: Seeds
 en: Sesame, raw sesame, sesame seeds
 bg: Сусам, сусамово семе
 da: Sesamfrø
@@ -45072,6 +45111,7 @@ pnns_group_2:en: Appetizers
 wikidata:en: Q7132009
 
 < en: Breaded cheeses
+< en: Croquettes
 < en: Salty snacks
 en: Cheese croquettes
 bg: Крокети със сирене
@@ -45080,6 +45120,7 @@ hr: Kroketi od sira
 lt: Sūrio kroketai
 nl: Kaaskroketten
 
+< en: Croquettes
 < en: Salty snacks
 < en: Shrimp preparations
 fr: Croquettes aux crevettes
@@ -58057,6 +58098,8 @@ en: Raw nuts or seeds, Unprocessed unshelled nuts or seeds
 gpc_category_code:en: 10000008
 gpc_category_description:en: Definition: Includes any products that can be described/observed as any variety of nuts and seeds that has not gone through any further manufacturing processes, such as reformed, cooked or dried, however these products can be coated, in sauce, stuffed or filled. Products include nuts and seeds sold on their own or a combination of both. Definition Excludes: Excludes products such as Prepared and Processed Nuts and Seeds, Fruit and Nuts and/or Seeds Mixes.
 gpc_category_name:en: Nuts/Seeds - Unprepared/Unprocessed (In Shell)
+wco_hs_code:en: 1207.99
+wco_hs_heading:en: 12.07
 
 < en: Nuts
 < en: Seeds
@@ -58064,6 +58107,8 @@ en: Prepared unshelled nuts or seeds
 gpc_category_code:en: 10000235
 gpc_category_description:en: Definition: Includes any products that can be described/observed as any variety of fresh nuts and seeds that has gone through further manufacturing processes, such as reformed or cooked, however these products can also be coated, in sauce, stuffed or filled. Products include nuts and seeds sold on their own or a combination of both. Definition Excludes: Excludes products such as Unprepared and Unprocessed Nuts and Seeds, Fruit and Nuts and/or Seeds Mixes.
 gpc_category_name:en: Nuts/Seeds - Prepared/Processed (In Shell)
+wco_hs_code:en: 2008.19
+wco_hs_heading:en: 20.08
 
 < en: Nuts and their products
 en: Nuts, Fruit nuts
@@ -58166,6 +58211,8 @@ zh: 带壳坚果
 < en: Seeds
 en: Shelled seeds
 nl: Zaden (gepeld), Gepelde zaden
+wco_hs_code:en: 1207.99
+wco_hs_heading:en: 12.07
 
 < en: Shelled nuts
 < en: Shelled seeds
@@ -59686,6 +59733,8 @@ sv: Rena jordnötssmör med bitar, 100% jordnötssmör med bitar
 en: Flavoured peanut butters
 nl: Gearomatiseerde pindkazen, Pindakazen (gearomatiseerd)
 comment:en: Peanut butters with added ingredients, like spices, peppers, etc.
+wco_hs_code:en: 2008.11
+wco_hs_heading:en: 20.08
 
 < en: Nut butters
 en: Pistachio butters
@@ -66499,6 +66548,8 @@ it: Farine di lino
 lt: Linų sėmenų miltai
 nl: Lijnzaadmelen
 pt: Farinhas de linhaça, farinha de linhaça
+wco_hs_code:en: 1204.00
+wco_hs_heading:en: 12.04
 
 < en: Cereal flours
 en: Gluten flours
@@ -67208,6 +67259,14 @@ hr: Kukuruzni griz za palentu
 it: Semolino di mais per polenta
 nl: Polentamaïsgriesmelen
 
+< en: Corn semolinas for polenta
+en: Plain corn semolinas for polenta
+fr: Semoules de maïs pour polenta nature
+
+< en: Corn semolinas for polenta
+en: Seasoned corn semolinas for polenta
+fr: Semoules de maïs pour polenta assaisonnées
+
 < en: Cereals and their products
 en: Cooked polentas, Ready-to-eat polentas
 de: Fertige Polenta
@@ -67590,6 +67649,8 @@ foodex2_implicit_facets:en: F27.A015K$F28.A0C6N$F33.A0C4J
 foodex2_old_code:en: A.01.000451
 foodex2_scope_note:en: The group includes any type of Sesame paste (Tahini) (Sesamus indicum).
 google_product_taxonomy_id:en: 4692
+wco_hs_code:en: 2008.19
+wco_hs_heading:en: 20.08
 wikidata:en: Q383389
 
 < en: Tahini
@@ -79584,13 +79645,6 @@ fr: Hémérocalle séchée, Fleurs d'hémérocalle séchées
 < en: Aromatic herbs
 en: Dried lily buds
 fr: Lys séchés, Fleurs de lys séchées
-
-< en: Seeds
-en: Hemp seeds
-hr: Sjemenke konoplje
-lt: Kanapių sėklos
-nl: Hennepzaden
-pl: Nasiona konopi
 
 < en: Seeds
 en: Fox nuts, Makhana, Gorgon nuts
@@ -93564,9 +93618,9 @@ ciqual_food_name:fr: Viande des Grisons
 wikidata:en: Q390726
 
 < en: Beef preparations
-< en: Kroketten
+< en: Croquettes
 nl: Rundvleeskroketten
-fr: Croquettes hollandaises au bœuf
+fr: Croquettes au bœuf
 
 < en: Prepared meats
 it: Bresaloa Equina
@@ -108610,10 +108664,19 @@ ciqual_food_name:fr: Surimi, fourré au fromage
 en: Frozen surimi
 fr: Surimi surgelé, surimis surgelés
 
+# don't put under breaded fish, the flesh is hacked and mixed with sauce in fish croquettes
+< en: Croquettes
 < en: Fish preparations
-en: Fried fish croquette, Fried fish fritter, Fried fish nuggets
-fr: Croquettes de poisson frites, beignet de poisson frit, nuggets de poisson frit
+en: Fish croquettes, Fried fish croquette, Fried fish fritter
+fr: Croquettes de poisson frites, beignet de poisson frit
 hr: Kroketi od pržene ribe
+agribalyse_food_code:en: 26028
+ciqual_food_code:en: 26028
+ciqual_food_name:en: Fish, croquette, fritter or nuggets, fried
+
+< en: Breaded fish
+en: Fish nuggets, Fried fish nuggets
+fr: Nuggets de poisson, nuggets de poisson frit
 nl: Gefrituurde visnuggets
 agribalyse_food_code:en: 26028
 ciqual_food_code:en: 26028
@@ -113840,6 +113903,8 @@ fr: Purées de graines de potiron
 hr: Maslaci od sjemenki bundeve
 nl: Pompoenzaadpuree
 pt: Manteigas de sementes de abóbora
+wco_hs_code:en: 2008.19
+wco_hs_heading:en: 20.08
 
 < en: Oilseed purees
 < en: Sunflower seeds and their products
@@ -113849,6 +113914,8 @@ fr: Purées de graines de tournesol
 hr: Maslaci od sjemenki suncokreta
 nl: Zonnebloemzaadpuree
 pt: Manteigas de sementes de girassol
+wco_hs_code:en: 2008.19
+wco_hs_heading:en: 20.08
 
 < en: Plant-based spreads
 en: Sweet bean paste
@@ -127264,6 +127331,12 @@ sv: Danska äppelskivor, Danska munkar, Danska æbleskiver
 wikidata:en: Q5395567
 
 < en: Crêpes and pancakes
+en: Baghrir
+xx: Baghrir
+fr: Baghrir, crêpes mille trous
+wikidata:en: Q2879043
+
+< en: Crêpes and pancakes
 en: Poffertjes
 xx: Poffertjes
 nl: Poffertjes
@@ -129552,10 +129625,16 @@ da: Kartoffelboller
 sv: Potatisbullar
 wikidata:en: Q106491332
 
+< en: Croquettes
 < en: Potato preparations
 en: Potato croquettes
+fr: Croquettes de pomme de terre
 sv: Potatiskroketter
 wikidata:en: Q31843329
+
+< en: Potato preparations
+en: Potato waffles
+fr: Gaufres de pomme de terre
 
 < en: Potato preparations
 < fr: Purées
