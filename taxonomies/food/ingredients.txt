@@ -16536,7 +16536,6 @@ it: olio di anacardi
 
 < en: cocoa
 < en: vegetable fat
-< en: cocoa paste
 en: cocoa butter, cacao butter, cocoa fat
 ar: زبدة الكاكاو
 bg: какаово масло
@@ -16596,7 +16595,7 @@ description:en: COCOA BUTTER is a pale-yellow, edible vegetable fat extracted fr
 ecobalyse_alias:en: cocoa-butter-fr-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: FRUITS A COQUES
-ecobalyse_default_origin:en: 
+ecobalyse_default_origin:en:
 ecobalyse_id:en: 0ea5f5a0-51d9-41da-9ac4-cb60f3ddb86c
 ecobalyse_name:fr: Beurre de cacao par défaut (2025)
 ecobalyse_origins_en_europe_and_maghreb_alias:en: cocoa-butter-eu-2025
@@ -37452,13 +37451,11 @@ vegetarian:en: yes
 wikidata:en: Q45912917
 
 < en: cocoa
-< en: cocoa paste
 en: raw cocoa
 fr: cacao cru
 # 20@2019-06-09
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa processed with alkali, alkalized cocoa
 de: Kakao mit Alkalisalzen versetzt
 es: Cacao procesado con álcali
@@ -37468,7 +37465,6 @@ it: Cacao trattato con agenti alcalinizzanti
 pl: kakao alkalizowane
 
 < en: cocoa
-< en: cocoa paste
 en: fat reduced cocoa, reduced fat cocoa, low fat cocoa, lean cocoa
 bg: какао с намалено съдържание на мазнини, какао с намалено маслено съдържание
 ca: cacau desgreixat
@@ -37499,7 +37495,6 @@ fr: cacao fortement dégraissé
 hr: kakao sa smanjenim udjelom masti
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa paste, cocoa mass, chocolate liquor
 bg: какаова маса, какао маса
 bs: kakao masa
@@ -37542,13 +37537,14 @@ ciqual_proxy_food_name:fr: Beurre de cacao
 ecobalyse_proxy_alias:en: cocoa-bean-non-eu
 ecobalyse_proxy_category:en: fruits_and_vegetables
 ecobalyse_proxy_crop_group:en: ARBORICULTURE
-ecobalyse_proxy_default_origin:en: 
+ecobalyse_proxy_default_origin:en:
 ecobalyse_proxy_id:en: 35d0ffc8-3043-5012-86f3-4401ab37c5cf
 ecobalyse_proxy_name:fr: Fève de cacao HORS UE
 ecobalyse_proxy_scenario:en: import
 ecobalyse_proxy_transport_cooling:en: always
 wikidata:en: Q1721876
 
+< en: cocoa paste
 en: cocoa paste processed with alkali, alkalized cocoa paste
 de: Kakaopaste mit Alkalisalzen versetzt
 es: Pasta de cacao procesada con álcali.
@@ -37557,7 +37553,6 @@ hr: kakao pasta obrađena alkalijom
 it: pasta di cacao lavorata con alcali
 
 < en: cocoa
-< en: cocoa paste
 #en:processing:en:powder
 en: cocoa powder
 ar: مسحوق الكاكاو
@@ -37605,7 +37600,7 @@ ciqual_food_name:fr: Cacao, non sucré, poudre soluble
 ecobalyse_alias:en: cocoa-powder-non-ue-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: FRUITS A COQUES
-ecobalyse_default_origin:en: 
+ecobalyse_default_origin:en:
 ecobalyse_id:en: 3d7f808b-77c5-4207-968d-feea6dfd9496
 ecobalyse_name:fr: Poudre de cacao par défaut (2025)
 ecobalyse_origins_en_europe_and_maghreb_alias:en: cocoa-powder-ue-2025
@@ -37683,7 +37678,6 @@ sr: kakao prah sa redukovanim sadržajem kakao maslaca
 sv: kakaopulver med reducerad kakaosmörhalt
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa solids
 el: στερεά κακάο, στερεά συστατικά κακάο
 fr: cacao sec
@@ -37692,6 +37686,7 @@ it: cacao solido
 wikipedia:en: https://en.wikipedia.org/wiki/Cocoa_solids
 
 < en: cocoa butter
+< en: cocoa paste
 en: cocoa mass and cocoa butter
 de: Kakaomasse und Kakaobutter
 es: pasta de cacao y manteca de cacao
@@ -37708,7 +37703,6 @@ hr: organska kakao masa i organski kakao maslac
 it: massa di cacao biologica e burro di cacao biologico
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa extract
 bg: екстракт от какао
 de: Kakao-Extrakt
@@ -37718,7 +37712,6 @@ it: estratto di cacao
 nl: cacao-extract
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa bean, cocoa beans, cacao bean
 af: Kakaoboon
 bg: какаови зърна
@@ -37747,7 +37740,7 @@ zh: 可可豆
 ecobalyse_alias:en: cocoa-bean-non-eu
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: ARBORICULTURE
-ecobalyse_default_origin:en: 
+ecobalyse_default_origin:en:
 ecobalyse_id:en: 35d0ffc8-3043-5012-86f3-4401ab37c5cf
 ecobalyse_name:fr: Fève de cacao HORS UE
 ecobalyse_scenario:en: import
@@ -37789,7 +37782,6 @@ nl: gekaramelliseerde schilfers van cacaobonen
 # usage:es:pepitas de cacao caramelizadas (cacao, azúcar)
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa fiber
 af: Kakaovezel
 bg: какаови фибри
@@ -37813,7 +37805,6 @@ uk: какао-волокна
 zh: 可可纤维
 
 < en: cocoa
-< en: cocoa paste
 en: cocoa shell nibs
 sv: kakaoskalsbitar
 
@@ -101859,7 +101850,6 @@ wikipedia:en: https://en.wikipedia.org/wiki/Speculaas
 
 < en: biscuit
 < en: cocoa
-< en: cocoa paste
 en: cocoa biscuit
 hr: keks od kakaa, kakov keksa, kakao keksi
 it: biscotto al cacao
