@@ -31,7 +31,7 @@ The script is run by C<generate-doc.yml>
 
 =cut
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Pod::Simple::HTMLBatch;
@@ -43,7 +43,7 @@ generate_perl_html_doc_from_pod.pl scans the Perl source code of Product Opener
 for documentation in POD format to generate documentation in HTML files.
 Usage:
 
-checkbot.pl target_directory
+generate_perl_html_doc_from_pod.pl target_directory
 
 TXT
 	;

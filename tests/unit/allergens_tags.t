@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -11,6 +11,7 @@ use Log::Any::Adapter 'TAP';
 #use Log::Any::Adapter 'TAP', filter => "none";
 
 use ProductOpener::Tags qw/:all/;
+use ProductOpener::ProductsTags qw/:all/;
 use ProductOpener::Ingredients qw/detect_allergens_from_text extract_ingredients_from_text/;
 use ProductOpener::Products qw/compute_languages/;
 
@@ -112,6 +113,34 @@ my @tests = (
 		{lc => "fr", ingredients_text => "Traces possibles : céleri", traces => "Lait, Gluten"},
 		[], ["en:celery", "en:gluten", "en:milk"]
 	],
+
+	# Issue 14345: Czech name "lepek" in ingredients text should emit canonical en:gluten in traces_tags, not en:lepek
+	[
+		{
+			lc => "en",
+			ingredients_text => "cukr. Může obsahovat lepek.",
+			traces => "gluten",
+		},
+		[],
+		["en:gluten"]
+	],
+	[
+		{
+			lc => "cs",
+			ingredients_text => "cukr. Může obsahovat lepek.",
+			traces => "gluten",
+		},
+		[],
+		["en:gluten"]
+	],
+	[
+		{
+			lc => "cs",
+			ingredients_text => "cukr. Může obsahovat lepek.",
+		},
+		[],
+		["en:gluten"]
+	],
 	[
 		{
 			lc => "fr",
@@ -190,9 +219,8 @@ my @tests = (
 			lc => "ja",
 			ingredients_text => "香料 (ラッカセイ, 種実類,魚)"
 		},
-		# This seems incorrect: peanuts, nuts, fish should be allergens, not traces
-		["en:fish", "en:peanuts",],    # allergens
-		["en:fish", "en:nuts", "en:peanuts",],    # traces
+		["en:fish", "en:nuts", "en:peanuts",],    # allergens
+		[],    # traces
 	],
 	# Japanese allergens are in parenthesis with specific words
 	[
@@ -229,8 +257,17 @@ my @tests = (
 			allergens => "gluten, monkfish",
 			traces => "white lupin, strange ingredient, grey shrimp",
 		},
-		['en:eggs', 'en:gluten', 'en:milk', 'en:fish'],
-		['en:crustaceans', 'en:strange-ingredient', "en:lupin"],
+		['en:eggs', 'en:fish', 'en:gluten', 'en:milk'],
+		['en:crustaceans', "en:lupin", 'en:strange ingredient',],
+	],
+	[
+		{
+			lc => "ru",
+			ingredients_text => "сахар",
+			traces => "ржи, ячменя, овса, фисташек, сезама, диоксида серы, сульфитов, люпина",
+		},
+		[],
+		['en:gluten', 'en:lupin', 'en:nuts', 'en:sesame-seeds', 'en:sulphur-dioxide-and-sulphites'],
 	],
 
 );
@@ -242,6 +279,15 @@ foreach my $test_ref (@tests) {
 	my $expected_traces_tags = $test_ref->[2];
 
 	$product_ref->{"ingredients_text_" . $product_ref->{lc}} = $product_ref->{ingredients_text};
+
+	# If we have "allergens" or "traces" values, write them to the corresponding tags
+	# traces need to be first, as allergens might add traces
+	foreach my $field ("traces", "allergens") {
+		my $value = $product_ref->{$field};
+		if (defined $value) {
+			set_field_input_tags_for_source($product_ref, $product_ref->{lc}, $field, "packaging", $value);
+		}
+	}
 
 	compute_languages($product_ref);
 	extract_ingredients_from_text($product_ref);

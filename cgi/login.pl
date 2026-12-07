@@ -31,7 +31,8 @@ use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param/;
 use ProductOpener::Users qw/$User_id check_password_hash retrieve_user/;
 use ProductOpener::Lang qw/lang/;
-use ProductOpener::Auth qw/password_signin access_to_protected_resource get_oidc_implementation_level/;
+use ProductOpener::Auth
+	qw/is_allowed_return_url password_signin access_to_protected_resource get_oidc_implementation_level/;
 
 use Apache2::Const -compile => qw(OK :http);
 use CGI qw/:cgi :form escapeHTML/;
@@ -44,7 +45,12 @@ my $request_ref = ProductOpener::Display::init_request();
 $log->info('start') if $log->is_info();
 
 my $r = shift;
+# The redirect parameter is copied into a Location header below, so check that it is one of our
+# own urls before it is used for anything
 my $redirect = single_param('redirect');
+if (not is_allowed_return_url($redirect)) {
+	$redirect = undef;
+}
 
 if (get_oidc_implementation_level() < 2) {
 	# Keep legacy method until we are using Keycloak for all backchannel user verification
@@ -52,7 +58,7 @@ if (get_oidc_implementation_level() < 2) {
 	my $template_data_ref = {};
 	$template_data_ref->{redirect} = $redirect;
 	if (defined $User_id) {
-		my $loc = $redirect || $formatted_subdomain . "/cgi/session.pl";
+		my $loc = $redirect || $request_ref->{formatted_subdomain} . "/cgi/session.pl";
 		$r->headers_out->set(Location => $loc);
 		$r->err_headers_out->add('Set-Cookie' => $request_ref->{cookie});
 		$r->status(302);
@@ -103,7 +109,7 @@ if (get_oidc_implementation_level() < 2) {
 	display_page($request_ref);
 }
 else {
-	my $loc = $redirect || $formatted_subdomain . "/cgi/session.pl";
+	my $loc = $redirect || $request_ref->{formatted_subdomain} . "/cgi/session.pl";
 	my $status_code = Apache2::Const::HTTP_BAD_REQUEST;
 	my $final_status_set = 0;
 	if (defined $User_id) {

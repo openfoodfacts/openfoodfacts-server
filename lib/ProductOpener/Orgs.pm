@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -224,7 +224,7 @@ Identifier for the org (without the "org-" prefix), or org name.
 
 =head4 $country_code
 
-Optional country code. Will default to request country if not supplied.
+Optional country code. Will default to "world" if not supplied.
 
 =head3 Return values
 
@@ -232,7 +232,7 @@ This function returns a hash ref for the org.
 
 =cut
 
-sub create_org ($creator, $org_id_or_name, $country_code = undef) {
+sub create_org ($creator, $org_id_or_name, $country_code = "world") {
 
 	my $org_id = get_string_id_for_lang("no_language", $org_id_or_name);
 
@@ -250,7 +250,7 @@ sub create_org ($creator, $org_id_or_name, $country_code = undef) {
 		admins => {},
 		members => {},
 		main_contact => undef,
-		country => $country_code // $country,
+		country => $country_code,
 	};
 
 	store_org($org_ref);
@@ -381,8 +381,16 @@ sub add_user_to_org ($org_id_or_ref, $user_id, $groups_ref) {
 		}
 	}
 
-	# sync CRM
-	if ($org_ref->{valid_org} eq 'accepted') {
+	# Sync the CRM, but not for a user who only asked to join: they are in the pending group until
+	# an org admin accepts them, and syncing there wrote the requester into the org's CRM company
+	# record before any org admin had approved them. Accepting a pending user goes through
+	# add_user_to_org() with the members group, which still syncs.
+	if (
+		($org_ref->{valid_org} eq 'accepted')
+		and (  (is_user_in_org_group($org_ref, $user_id, "members"))
+			or (is_user_in_org_group($org_ref, $user_id, "admins")))
+		)
+	{
 		#11867: Move to a job if not an admin
 		add_user_to_company($user_id, $org_ref->{crm_org_id});
 	}
@@ -442,10 +450,10 @@ sub is_user_in_org_group ($org_id_or_ref, $user_id, $group_id) {
 		and (defined $org_ref->{$group_id})
 		and (defined $org_ref->{$group_id}{$user_id}))
 	{
-		return 1;
+		return builtin::true();
 	}
 	else {
-		return 0;
+		return builtin::false();
 	}
 }
 

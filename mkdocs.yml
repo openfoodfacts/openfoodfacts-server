@@ -16,6 +16,7 @@ site_dir: gh_pages
 # for available extensions
 theme:
   name: material
+  custom_dir: overrides
   features:
     - content.action.edit
   logo: https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg
@@ -34,6 +35,8 @@ theme:
         
 markdown_extensions:
   - footnotes
+  # support !!! note style admonition blocks
+  - admonition
   # support tables
   - tables
   # this one allow to have two space indentation counts as nested list, as in github/vscode

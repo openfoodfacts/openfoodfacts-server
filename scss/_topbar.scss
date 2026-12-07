@@ -48,8 +48,12 @@
       & li.back h5 a:hover {
         text-decoration: none;
       }
+      & li.back h5 > a {
+        display: flex;
+        align-items: center;
+      }
       & li.back h5 > a::before {
-        display: block;
+        display: inline-block;
         // there's no generic/fallback font which exist for icon font, so I used 'fantasy'
         font-family: "Material Icons", fantasy;
         content: "\e5c4";
@@ -121,11 +125,17 @@
       color: $primary-color;
     }
   }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: $white !important;
+    }
   .select2-container--default .select2-selection--multiple,
   .select2-container--default .select2-selection--single {
     background-color: transparent;
     border: 0px solid #aaa;
     color: $white;
+  .select2-selection__clear {
+    display: none !important; 
+  }
     .select2-selection__placeholder,
     .select2-selection__arrow,
     .select2-selection__arrow b,
