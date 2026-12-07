@@ -858,7 +858,7 @@ sub execute_request ($test_ref, $ua) {
 	my $final_url = $response->request->uri;
 	if ($url ne $final_url) {
 		my $case_desc = defined $test_case ? " in test case '$test_case'" : "";
-		my $msg       = "[APITest] Warning$case_desc: redirects are not supported by APITest.pm!";
+		my $msg = "[APITest] Warning$case_desc: redirects are not supported by APITest.pm!";
 		diag("$msg (requested '$url', redirected to '$final_url')");
 	}
 
