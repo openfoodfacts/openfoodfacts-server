@@ -72,7 +72,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
     widget.shadowRoot = shadowRoot;
     widget.campaignData = campaignData;
 
-    const slot = makeElement();
+    const recurringSet = makeElement();
     const toggleButtons = [
         makeElement({'data-interval': '1 M'}),
         makeElement({'data-interval': '1 Y'}),
@@ -84,6 +84,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         makeTierButton(10),
         makeTierButton(20),
     ];
+    for (const btn of tierButtons) {
+        btn.parentNode = recurringSet;
+    }
     const otherInput = makeElement();
     const otherMinNote = makeElement({}, 'Minimum {amount}');
     const currencyChip = makeElement({}, 'EUR');
@@ -100,22 +103,17 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
     const hideAskButton = makeElement();
     const hideAskNote = makeElement();
 
-    const v1 = {
-        hidden: false,
-        querySelector(sel) {
-            return sel === 'dbox-widget' ? widget : null;
-        },
-    };
     const v2 = {
-        hidden: true,
         querySelector(sel) {
-            if (sel === '.donate-slot') return slot;
+            if (sel === 'dbox-widget') return widget;
+            if (sel === '.donate-tiers[data-tier-set="recurring"]') return recurringSet;
             if (sel === '.donate-other-input') return otherInput;
             if (sel === '.donate-other-min') return otherMinNote;
             if (sel === '.donate-cur') return currencyChip;
             if (sel === '.donate-pay-label') return payLabel;
             if (sel === '.donate-hide-ask') return hideAskButton;
             if (sel === '.donate-hide-ask-note') return hideAskNote;
+            if (sel === '.donate-next-note' || sel === '.donate-fine-cancel') return makeElement();
             const m = sel.match(/^\.donate-next-tpl\[data-currency="([^"]+)"\]$/);
             if (m) return nextTemplates[m[1]] || null;
             return null;
@@ -124,6 +122,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
             if (sel === '.donate-iv-btn') return toggleButtons;
             if (sel === '.donate-tier') return tierButtons;
             if (sel === '.donate-pay-tpl') return payTplEls;
+            if (sel === '.donate-tiers') return [recurringSet];
             return [];
         },
     };
@@ -138,6 +137,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         String,
         Date,
         isFinite,
+        fetch: () => new Promise(() => {}),
+        performance: {now: () => 0},
+        _paq: {push() {}},
         setTimeout: () => 1,
         clearTimeout: () => {},
         MutationObserver: class {
@@ -156,7 +158,6 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         document: {
             cookie: '',
             getElementById(id) {
-                if (id === 'donate-v1') return v1;
                 if (id === 'donate-v2') return v2;
                 return null;
             },
