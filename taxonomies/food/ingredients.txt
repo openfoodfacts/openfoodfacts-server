@@ -749,7 +749,6 @@ vegetarian:en: no
 
 < en:fish
 en: pike
-fr: brochet
 agribalyse_proxy_food_code:en: 27005
 agribalyse_proxy_food_name:fr: Perche, rôtie/cuite au four
 
@@ -758,10 +757,6 @@ en: skate, ray
 fr: raie
 agribalyse_proxy_food_code:en: 26052
 agribalyse_proxy_food_name:fr: Raie, crue
-fr: gélatine non porcine
-de: schweinefreie Gelatine
-es: gelatina no porcina
-it: gelatina non suina
 
 < en: gelatin
 < en: poultry
@@ -1043,12 +1038,6 @@ en: frozen french fries, frozen chips
 fr: frites de pomme de terre surgelées, frites surgelées
 agribalyse_proxy_food_code:en: 4044
 agribalyse_proxy_food_name:fr: Frites de pommes de terre, surgelées, pour cuisson rôtie/ au four
-bg: пшеничен декстрин
-es: dextrina de trigo
-fi: vehnädekstriini
-fr: dextrine de blé
-it: destrina di grano
-nl: tarwedextrine
 
 < en: E1400
 en: corn dextrin
@@ -1063,7 +1052,7 @@ it: Destrina di mais
 nl: maïsdextrine
 < en:corn
 en: polenta, cornmeal polenta
-fr: polenta, semoule de maïs
+fr: polenta
 agribalyse_proxy_food_code:en: 9614
 agribalyse_proxy_food_name:fr: Polenta ou semoule de maïs, précuite, sèche
 
@@ -2612,7 +2601,7 @@ fr: beurre salé d'Isigny
 
 < en: butter
 en: Charentes butter PDO
-de: Charentes-Poitou Butter g.U. , Butter Charentes-Poitou g.U.
+de: Charentes-Poitou Butter g.U., Butter Charentes-Poitou g.U.
 fr: Beurre Charentes-Poitou AOP, Beurre des Charentes
 hr: charentes maslac ZOI
 it: burro di Charentes DOP
@@ -4249,14 +4238,14 @@ it: yogurt di latte pastorizzato con grassi del latte
 
 < en: yogurt from pasteurized milk with milk fat
 en: solid yogurt made from pasteurized milk with 3.2% milk fat
-fr: yaourt ferme au lait pasteurisé à 3,2% de matières grasses
-hr: čvrsti jogurt od pasterizi̇ranog mlijeka s 3,2% mlijećne masti
+fr: yaourt ferme au lait pasteurisé à 3, 2% de matières grasses
+hr: čvrsti jogurt od pasterizi̇ranog mlijeka s 3, 2% mlijećne masti
 
 < en: yogurt from pasteurized milk with milk fat
 en: yogurt from pasteurized milk with 3 5 milk fat
-fr: yaourt au lait pasteurisé à 3,5% de matières grasses
+fr: yaourt au lait pasteurisé à 3, 5% de matières grasses
 hr: jogurt od pasteriziranog mlijeka s 3 5 mliječne masti
-it: yogurt di latte pastorizzato con 3,5 grassi del latte
+it: yogurt di latte pastorizzato con 3, 5 grassi del latte
 
 < en: yogurt
 fr: yogourt partiellement écrémé
@@ -15608,7 +15597,6 @@ en: cooked brown rice, cooked whole grain rice
 fr: riz complet cuit
 agribalyse_proxy_food_code:en: 9103
 agribalyse_proxy_food_name:fr: Riz complet, cuit, non salé
-fr: amidons modifiés de maïs et de pomme de terre
 
 < en: potato starch
 < en: starch
@@ -31836,7 +31824,7 @@ ifct_food_name:en: Maize, tender, sweet
 
 < en:sweetcorn
 en: corn on the cob
-fr: maïs doux en épis, maïs en épi, épis de maïs
+fr: maïs doux en épis, maïs en épi
 agribalyse_proxy_food_code:en: 20049
 agribalyse_proxy_food_name:fr: Maïs doux, en épis, cuit
 
@@ -33960,44 +33948,6 @@ en: toffee, toffees
 fr: caramel mou, caramels mous
 agribalyse_proxy_food_code:en: 31081
 agribalyse_proxy_food_name:fr: Bonbon au caramel, mou
-ar: سكر بني
-az: Qəhvəyi şəkər
-bg: кафява захар
-ca: sucre morè
-cs: Hnědý cukr
-da: farin, brun farin, farinsukker
-de: Brauner Zucker, Farinzucker
-el: καστανή ζάχαρη
-eo: Bruna sukero
-es: azúcar morena, azúcar moreno
-et: pruun suhkur
-eu: azukre beltz
-fa: شکر سرخ
-fi: fariinisokeri, ruskea sokeri
-fr: vergeoise, cassonade, sucre roux
-gl: azucre moreno
-he: סוכר חום
-hr: smeđi šećer
-hu: barna cukor
-hy: շագանակագույն շաքար
-id: Gula cokelat
-is: Púðursykur
-it: zucchero bruno
-ko: 흑설탕
-ml: ബ്രൗൺ ഷുഗർ
-ms: Gula perang
-nb: brunt sukker
-nl: basterdsuiker
-pl: Brązowy cukier, cukier brązowy
-pt: açúcar mascavo
-ro: Zahar brun
-ru: Коричневый сахар
-sr: smeđi šećer
-sv: farinsocker
-te: షాడబ చక్కెర
-th: น้ำตาลแดง
-uk: Коричневий цукор
-zh: 紅糖
 agribalyse_food_code:en: 31017
 # en-ca:Brown sugar
 # en-gb:Brown sugar
@@ -37027,14 +36977,6 @@ en: dried chickpeas, dry chickpeas
 fr: pois chiches secs, pois chiche sec
 agribalyse_proxy_food_code:en: 20516
 agribalyse_proxy_food_name:fr: Pois chiche, sec
-en: sunflower protein
-da: solsikkeprotein
-de: Sonnenblumeneiweiß, Sonnenblumenprotein, Eiweißpulver aus Sonnenblumenkernen
-fr: protéine de tournesol
-hr: suncokretovih bjelančevina, suncokretove bjelančevine, proteini suncokreta
-it: proteine di girasole
-pl: białko słonecznika, białko słonecznikowe, białka słonecznika
-ro: proteină de floarea-soarelui
 
 < en: rice protein
 < en: sunflower protein
@@ -37664,7 +37606,7 @@ nova:en: 4
 
 < en: whey protein
 en: whey protein isolate, whey isolate
-de: Molkenprotein-Isolat , Whey Protein Isolat, Whey Isolat, Molkenproteinisolat
+de: Molkenprotein-Isolat, Whey Protein Isolat, Whey Isolat, Molkenproteinisolat
 es: Proteína de suero aislada
 fi: heraproteiini-isolaatti
 fr: Isolat de protéine de lactosérum
@@ -49721,14 +49663,6 @@ agribalyse_food_code:en: 13013
 ciqual_food_name:en: Fig, dried
 ciqual_food_name:fr: Figue, sèche
 # 325 in 10 @2021-09-14
-en: cactus fig
-de: Kaktusfeigen
-es: higo chumbo
-fi: kaktusviikuna
-fr: figue de Barbarie
-hr: kaktus smokva
-it: Fico d'India
-nl: cactusvijg
 agribalyse_proxy_food_code:en: 13063
 agribalyse_proxy_food_name:fr: Figue de Barbarie, pulpe et graines, crue
 
@@ -57243,25 +57177,6 @@ en: frozen broccoli
 fr: brocoli surgelé, brocolis surgelés
 agribalyse_proxy_food_code:en: 20204
 agribalyse_proxy_food_name:fr: Brocoli, surgelé, cru
-en: cauliflower
-bg: карфиол
-cs: květák
-da: blomkål
-de: Blumenkohl
-es: coliflor
-fi: kukkakaali
-fr: chou-fleur, choux-fleur, choux-fleurs
-hr: karfiol
-it: cavolfiore, cavolfiori
-ja: カリフラワー
-lv: ziedkāposti
-nl: bloemkool
-pl: kalafior
-pt: Couve flor
-ru: цветная капуста, капуста цветная
-sv: blomkål
-te: గోబీ పుష్పం
-zh: 花椰菜
 # weight value based (rounded) on https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/nutrition-information-raw-vegetables
 average_weight_per_unit:en: 600
 carbon_footprint_fr_foodges_ingredient:fr: Chou-Fleur
@@ -62233,10 +62148,6 @@ ciqual_food_code:en: 20046
 agribalyse_food_code:en: 20046
 ciqual_food_name:en: Salsify, cooked
 ciqual_food_name:fr: Salsifis, cuit
-en: salsify juice concentrate
-hr: koncentriani sok crnog korijena, ugośćeni sok crnog korijena
-it: concentrato di succo di scorzonera
-sl: zgoščeni sok črnega korena
 
 < en: root vegetable
 en: vegetable oyster
@@ -64071,13 +63982,6 @@ en: cooked beetroot, cooked beet
 fr: betterave rouge cuite, betteraves rouges cuites
 agribalyse_proxy_food_code:en: 20003
 agribalyse_proxy_food_name:fr: Betterave rouge, cuite
-en: Konjac
-de: Konjak
-fr: Konjac
-hr: konjak
-ja: こんにゃく
-pl: Konjac, Konjak
-ro: konjac
 description:en: Konjac is a common name of the East and Southeast Asian plant Amorphophallus konjac (syn. A. rivieri), which has an edible corm (bulbo-tuber).
 wikidata:en: Q674443
 
@@ -66236,8 +66140,8 @@ agribalyse_proxy_food_code:en: 20048
 agribalyse_proxy_food_name:fr: Tomate, pelée, appertisée, égouttée
 
 < en:tomato
-en: tomato coulis, tomato passata
-fr: coulis de tomate, passata de tomate
+en: tomato coulis
+fr: passata de tomate
 agribalyse_proxy_food_code:en: 20260
 agribalyse_proxy_food_name:fr: Tomate, coulis, appertisé (purée de tomates mi-réduite à 11%)
 
@@ -70740,7 +70644,7 @@ agribalyse_proxy_food_name:fr: Lentille corail, cuite
 
 < en:lentils
 en: blonde lentils, blonde lentil
-fr: lentilles blondes, lentille blonde
+fr: lentille blonde
 agribalyse_proxy_food_code:en: 20586
 agribalyse_proxy_food_name:fr: Lentille blonde, sèche
 
@@ -84473,14 +84377,6 @@ en: agar-agar, agar
 fr: agar-agar, agar
 agribalyse_proxy_food_code:en: 11084
 agribalyse_proxy_food_name:fr: Agar (algue), cru
-en: algae concentrate
-de: Algenkonzentrat
-es: concentrado de algas
-fi: levätiiviste
-fr: concentré d'algues
-hr: koncentrat algi
-it: concentrato di alghe
-nl: algenconcentraat
 # färbendes Lebensmittel:Saflorkonzentrat, Algenkonzentrat
 
 < en: seaweed
@@ -88409,7 +88305,7 @@ sl: Brancin
 sv: Havsabborre
 tr: Bayağı levrek
 uk: Лаврак
-zh: 	歐洲鱸
+zh: 歐洲鱸
 description:en: The European bass (Dicentrarchus labrax) is a primarily ocean-going fish native to the waters off Europe's western and southern and Africa's northern coasts.
 description:de: Der Europäische Wolfsbarsch oder auch Seebarsch (Dicentrarchus labrax) ist ein Fisch aus der Familie der Wolfsbarsche.
 description:es: La lubina, lobina, róbalo, robalo5 o robaliza (Dicentrarchus labrax) es una especie de pez perciforme de la familia Moronidae.
@@ -88855,7 +88751,7 @@ fi: perunkummeli
 fr: Merlu du Pacifique sud, Merlu blanc du Chili
 hr: pacifički pišmolj
 it: Nasello del Pacifico Meridionale
-la: Merluccius gayi, Merluccius gayi gayi , Merlucius gayigay
+la: Merluccius gayi, Merluccius gayi gayi, Merlucius gayigay
 pl: morszczuk chilijski
 ru: Чилийско-перуанская мерлуза
 sv: Chilensk kummel
@@ -92112,7 +92008,7 @@ it: estratto di molluschi
 en: mollusc, molluscs, mollusks, mollusk
 af: Weekdiere
 am: ዛጎል ለበስ
-ar: رخويات , بلح البحر
+ar: رخويات, بلح البحر
 az: Molyusklar
 ba: Моллюскылар
 be: малюскі
@@ -99702,13 +99598,6 @@ ciqual_food_code:en: 22009
 agribalyse_food_code:en: 22009
 ciqual_food_name:en: Egg yolk, cooked
 ciqual_food_name:fr: Oeuf, jaune (jaune d'oeuf), cuit
-en: free range egg yolk
-de: Eigelb aus Freilandhaltung
-fi: ulkomunankeltuainen
-fr: Jaune d’œuf de poules élevées en liberté
-hr: žumanjak jaja slobodnog uzgoja
-it: tuorlo d'uovo di galline allevate a terra
-nl: scharreleigeel, vrije-uitloopeigeel, vrije uitloop eigeel, vrije uitloopEIgeel
 
 < en: egg yolk
 en: chicken egg yolk
@@ -101221,19 +101110,15 @@ agribalyse_proxy_food_name:fr: Khatfa feuille de brick, préemballée
 
 < en:dough
 en: pizza dough base
-fr: pâte à pizza
 agribalyse_proxy_food_code:en: 23402
 agribalyse_proxy_food_name:fr: Pâte à pizza fine, crue
 
 < en:dough
-en: filo pastry, phyllo pastry, filo dough, phyllo dough
-fr: pâte filo, pâte phyllo
 agribalyse_proxy_food_code:en: 23445
 agribalyse_proxy_food_name:fr: Pâte phyllo ou Pâte filo, crue
 
 < en:dough
 en: shortcrust pastry, shortcrust pie crust
-fr: pâte brisée
 agribalyse_proxy_food_code:en: 23414
 agribalyse_proxy_food_name:fr: Pâte brisée, pur beurre, crue
 
@@ -102006,18 +101891,6 @@ en: rice vermicelli, rice noodle vermicelli
 fr: vermicelle de riz
 agribalyse_proxy_food_code:en: 9900
 agribalyse_proxy_food_name:fr: Vermicelle de riz, sèche
-en: shortcrust dough
-da: mørdej
-de: Mürbeteig
-es: masa quebrada
-fi: murotaikina
-fr: pâte brisée
-hr: prhko tijesto
-it: pasta frolla
-nl: kruimeldeeg
-nn: mørdeig
-pt: massa quebrada
-sv: pajdeg
 ciqual_food_code:en: 23410
 agribalyse_food_code:en: 23410
 ciqual_food_name:en: Short crust pastry, raw
@@ -105572,15 +105445,6 @@ en: cherry jam, cherry confiture
 fr: confiture de cerises, confiture de cerise
 agribalyse_proxy_food_code:en: 31038
 agribalyse_proxy_food_name:fr: Confiture de cerise (extra ou classique)
-en: strawberry jam, strawberry maramalade
-bg: конфитюр от ягоди
-ca: melmelada de maduixa
-de: Erdbeerkonfitüre, Erdbeer-Konfitüre
-es: mermelada de fresa
-fr: Confiture de fraises
-hr: pripavak jagoda
-it: confettura di fragole, marmellata di fragole
-pl: dżem truskawkowy
 ciqual_food_code:en: 31024
 ciqual_food_name:en: Jam, strawberry
 
@@ -106631,7 +106495,7 @@ it: salsa remoulade
 ja: レムラード・ソース
 ko: 레물라드
 nb: remulade
-nl: remouladesaus , remoulade
+nl: remouladesaus, remoulade
 oc: Remolada
 pa: ਰੇਮੂਲਾਦ
 pl: remulada
@@ -107941,4 +107805,3 @@ wikidata:en: Q223081
 
 < en: hydroxymethylbutyrate
 en: calcium beta-hydroxy beta-methyl butyrate
-
