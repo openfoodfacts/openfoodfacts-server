@@ -525,6 +525,14 @@
                "unit" : "g",
                "value" : 1.29
             },
+            "beta-carotene" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 1.3e-05
+            },
             "calcium" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -635,6 +643,14 @@
                "unit" : "%",
                "value" : 55
             },
+            "iodine" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 3.3e-06
+            },
             "iron" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -723,6 +739,14 @@
                "unit" : "g",
                "value" : 0.704
             },
+            "phylloquinone" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 4.7e-05
+            },
             "polyols" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -769,6 +793,14 @@
                "unit" : "g",
                "value" : 0
             },
+            "selenium" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 8.8e-06
+            },
             "sodium" : {
                "source" : "packaging",
                "source_index" : 0,
@@ -807,6 +839,14 @@
                "unit" : "g",
                "value" : 1.5
             },
+            "vitamin-a" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 1.08e-06
+            },
             "vitamin-b1" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -814,6 +854,14 @@
                "source_per" : "100g",
                "unit" : "g",
                "value" : 0.00087
+            },
+            "vitamin-b12" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "vitamin-b2" : {
                "modifier" : "~",
@@ -839,13 +887,29 @@
                "unit" : "g",
                "value" : 0.006
             },
-            "vitamin-e" : {
+            "vitamin-d" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00085
+               "value" : 0
+            },
+            "vitamin-d2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d3" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "vitamin-pp" : {
                "modifier" : "~",
@@ -908,7 +972,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -932,6 +996,12 @@
                   "unit" : "g",
                   "value" : 1.29,
                   "value_string" : "1.29"
+               },
+               "beta-carotene" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 1.3e-05,
+                  "value_string" : "1.3e-05"
                },
                "calcium" : {
                   "modifier" : "~",
@@ -1019,6 +1089,12 @@
                   "value" : 55,
                   "value_string" : "55"
                },
+               "iodine" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 3.3e-06,
+                  "value_string" : "3.3e-06"
+               },
                "iron" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1085,6 +1161,12 @@
                   "value" : 0.704,
                   "value_string" : "0.704"
                },
+               "phylloquinone" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 4.7e-05,
+                  "value_string" : "4.7e-05"
+               },
                "polyols" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1122,6 +1204,12 @@
                   "value" : 2.88,
                   "value_string" : "2.88"
                },
+               "selenium" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 8.8e-06,
+                  "value_string" : "8.8e-06"
+               },
                "sodium" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1153,11 +1241,23 @@
                   "value" : 7.33,
                   "value_string" : "7.33"
                },
+               "vitamin-a" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 1.08e-06,
+                  "value_string" : "1.08e-06"
+               },
                "vitamin-b1" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.00087,
                   "value_string" : "0.00087"
+               },
+               "vitamin-b12" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "vitamin-b2" : {
                   "modifier" : "~",
@@ -1177,11 +1277,23 @@
                   "value" : 0.006,
                   "value_string" : "0.006"
                },
-               "vitamin-e" : {
+               "vitamin-d" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00085,
-                  "value_string" : "0.00085"
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "vitamin-pp" : {
                   "modifier" : "~",
@@ -1203,7 +1315,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

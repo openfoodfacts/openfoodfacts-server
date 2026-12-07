@@ -291,7 +291,7 @@
             "fiber" : 8.37,
             "fiber_points" : 5,
             "fiber_value" : 8.37,
-            "fruits_vegetables_nuts_colza_walnut_olive_oils" : 0,
+            "fruits_vegetables_nuts_colza_walnut_olive_oils" : "0",
             "fruits_vegetables_nuts_colza_walnut_olive_oils_points" : 0,
             "fruits_vegetables_nuts_colza_walnut_olive_oils_value" : 0,
             "is_beverage" : 0,
@@ -308,7 +308,7 @@
             "saturated_fat" : 0,
             "saturated_fat_points" : 0,
             "saturated_fat_value" : 0,
-            "sodium" : 10.0,
+            "sodium" : 10,
             "sodium_points" : 0,
             "sodium_value" : 10,
             "sugars" : 1.5,
@@ -536,7 +536,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0
+               "value" : 1.17e-05
             },
             "butyric-acid" : {
                "modifier" : "~",
@@ -608,7 +608,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00149703
+               "value" : 0.00149553
             },
             "crude-ash" : {
                "modifier" : "~",
@@ -696,14 +696,6 @@
                "unit" : "%",
                "value" : 90
             },
-            "galactose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
-            },
             "glucose" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -718,7 +710,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 1.86e-05
+               "value" : 2.157e-05
             },
             "iron" : {
                "modifier" : "~",
@@ -726,7 +718,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0141356
+               "value" : 0.0141327
             },
             "lactose" : {
                "modifier" : "~",
@@ -774,7 +766,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0022692738
+               "value" : 0.0022680738
             },
             "monounsaturated-fat" : {
                "modifier" : "~",
@@ -822,7 +814,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.63368
+               "value" : 0.6336
             },
             "phylloquinone" : {
                "modifier" : "~",
@@ -830,7 +822,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0
+               "value" : 4.23e-05
             },
             "polyols" : {
                "modifier" : "~",
@@ -884,7 +876,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 5e-08
+               "value" : 7.92e-06
             },
             "sodium" : {
                "source" : "packaging",
@@ -930,7 +922,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0
+               "value" : 9.72e-07
             },
             "vitamin-b1" : {
                "modifier" : "~",
@@ -964,14 +956,6 @@
                "unit" : "g",
                "value" : 0.000342
             },
-            "vitamin-b9" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
-            },
             "vitamin-c" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -988,13 +972,21 @@
                "unit" : "g",
                "value" : 0
             },
-            "vitamin-e" : {
+            "vitamin-d2" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.000765
+               "value" : 0
+            },
+            "vitamin-d3" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "vitamin-pp" : {
                "modifier" : "~",
@@ -1018,7 +1010,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00440287
+               "value" : 0.00440199
             }
          },
          "per" : "100g",
@@ -1057,7 +1049,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1091,8 +1083,8 @@
                "beta-carotene" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
+                  "value" : 1.17e-05,
+                  "value_string" : "1.17e-05"
                },
                "butyric-acid" : {
                   "modifier" : "~",
@@ -1145,8 +1137,8 @@
                "copper" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00149703,
-                  "value_string" : "0.00149703"
+                  "value" : 0.00149553,
+                  "value_string" : "0.00149553"
                },
                "crude-ash" : {
                   "modifier" : "~",
@@ -1216,12 +1208,6 @@
                   "value" : 90,
                   "value_string" : "90"
                },
-               "galactose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
                "glucose" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1231,14 +1217,14 @@
                "iodine" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 1.86e-05,
-                  "value_string" : "1.86e-05"
+                  "value" : 2.157e-05,
+                  "value_string" : "2.157e-05"
                },
                "iron" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0141356,
-                  "value_string" : "0.0141356"
+                  "value" : 0.0141327,
+                  "value_string" : "0.0141327"
                },
                "lactose" : {
                   "modifier" : "~",
@@ -1273,8 +1259,8 @@
                "manganese" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0022692738,
-                  "value_string" : "0.0022692738"
+                  "value" : 0.0022680738,
+                  "value_string" : "0.0022680738"
                },
                "monounsaturated-fat" : {
                   "modifier" : "~",
@@ -1309,14 +1295,14 @@
                "phosphorus" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.63368,
-                  "value_string" : "0.63368"
+                  "value" : 0.6336,
+                  "value_string" : "0.6336"
                },
                "phylloquinone" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
+                  "value" : 4.23e-05,
+                  "value_string" : "4.23e-05"
                },
                "polyols" : {
                   "modifier" : "~",
@@ -1358,8 +1344,8 @@
                "selenium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 5e-08,
-                  "value_string" : "5e-08"
+                  "value" : 7.92e-06,
+                  "value_string" : "7.92e-06"
                },
                "sodium" : {
                   "modifier" : "~",
@@ -1395,8 +1381,8 @@
                "vitamin-a" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
+                  "value" : 9.72e-07,
+                  "value_string" : "9.72e-07"
                },
                "vitamin-b1" : {
                   "modifier" : "~",
@@ -1422,12 +1408,6 @@
                   "value" : 0.000342,
                   "value_string" : "0.000342"
                },
-               "vitamin-b9" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
                "vitamin-c" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1440,11 +1420,17 @@
                   "value" : 0,
                   "value_string" : "0"
                },
-               "vitamin-e" : {
+               "vitamin-d2" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.000765,
-                  "value_string" : "0.000765"
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "vitamin-pp" : {
                   "modifier" : "~",
@@ -1461,12 +1447,12 @@
                "zinc" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00440287,
-                  "value_string" : "0.00440287"
+                  "value" : 0.00440199,
+                  "value_string" : "0.00440199"
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

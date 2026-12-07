@@ -467,7 +467,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00129
+               "value" : 0.001285
             },
             "capric-acid" : {
                "modifier" : "~",
@@ -632,7 +632,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0
+               "value" : 8e-07
             },
             "iron" : {
                "modifier" : "~",
@@ -768,7 +768,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00041
+               "value" : 0.000405
             },
             "proteins" : {
                "source" : "packaging",
@@ -878,14 +878,6 @@
                "unit" : "g",
                "value" : 0
             },
-            "vitamin-b9" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
-            },
             "vitamin-c" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -902,13 +894,21 @@
                "unit" : "g",
                "value" : 0
             },
-            "vitamin-e" : {
+            "vitamin-d2" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0277
+               "value" : 0
+            },
+            "vitamin-d3" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "vitamin-pp" : {
                "modifier" : "~",
@@ -975,7 +975,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1021,8 +1021,8 @@
                "calcium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00129,
-                  "value_string" : "0.00129"
+                  "value" : 0.001285,
+                  "value_string" : "0.001285"
                },
                "capric-acid" : {
                   "modifier" : "~",
@@ -1149,8 +1149,8 @@
                "iodine" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
+                  "value" : 8e-07,
+                  "value_string" : "8e-07"
                },
                "iron" : {
                   "modifier" : "~",
@@ -1251,8 +1251,8 @@
                "potassium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00041,
-                  "value_string" : "0.00041"
+                  "value" : 0.000405,
+                  "value_string" : "0.000405"
                },
                "proteins" : {
                   "modifier" : "~",
@@ -1263,9 +1263,9 @@
                "salt" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0,
-                  "value_computed" : 0.0014,
-                  "value_string" : "0"
+                  "value" : 0.0013875,
+                  "value_computed" : 0.0013875,
+                  "value_string" : "0.0013875"
                },
                "saturated-fat" : {
                   "modifier" : "~",
@@ -1282,9 +1282,9 @@
                "sodium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00056,
-                  "value_computed" : 0,
-                  "value_string" : "0.00056"
+                  "value" : 0.000555,
+                  "value_computed" : 0.000555,
+                  "value_string" : "0.000555"
                },
                "starch" : {
                   "modifier" : "~",
@@ -1340,12 +1340,6 @@
                   "value" : 0,
                   "value_string" : "0"
                },
-               "vitamin-b9" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
                "vitamin-c" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1358,11 +1352,17 @@
                   "value" : 0,
                   "value_string" : "0"
                },
-               "vitamin-e" : {
+               "vitamin-d2" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0277,
-                  "value_string" : "0.0277"
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "vitamin-pp" : {
                   "modifier" : "~",
@@ -1384,7 +1384,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : 100,
+            "per_quantity" : "100",
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",
