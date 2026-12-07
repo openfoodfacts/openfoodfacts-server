@@ -318,7 +318,7 @@
     }
   });
 
-  widget.addEventListener('dbox:campaign-loaded', function () {
+  function onCampaignLoaded() {
     formReady = true;
     track('form_ready', '', Math.round(window.performance.now() / 100) / 10);
     if (!widget.shadowRoot) {
@@ -355,7 +355,14 @@
     if (nextButton && nextTemplate && nextButton.firstChild && nextButton.firstChild.nodeType === 3) {
       nextButton.firstChild.nodeValue = nextTemplate.textContent;
     }
-  }, { once: true });
+  }
+
+  // The Donorbox module loads async and can finish before this script runs
+  if (widget.campaignData) {
+    onCampaignLoaded();
+  } else {
+    widget.addEventListener('dbox:campaign-loaded', onCampaignLoaded, { once: true });
+  }
 
   hideAskButton.addEventListener('click', function () {
     setDonateCookie('donation_done', 1, 365);

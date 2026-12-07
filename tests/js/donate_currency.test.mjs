@@ -54,7 +54,7 @@ function makeTierButton(amount, popular = false) {
     return btn;
 }
 
-function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
+function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false}) {
     const nextTextNode = {nodeType: 3, nodeValue: 'Next'};
     const nextButton = {firstChild: nextTextNode};
     const shadowRoot = {
@@ -70,7 +70,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
     const widget = makeElement();
     widget.dataset = {};
     widget.shadowRoot = shadowRoot;
-    widget.campaignData = campaignData;
+    if (loadedBeforeScript) {
+        widget.campaignData = campaignData;
+    }
 
     const recurringSet = makeElement();
     const toggleButtons = [
@@ -171,7 +173,10 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
 
     sandbox.window = sandbox;
     vm.runInNewContext(donateScript, sandbox, {filename: 'html/js/donate.js'});
-    widget.dispatch('dbox:campaign-loaded');
+    if (!loadedBeforeScript) {
+        widget.campaignData = campaignData;
+        widget.dispatch('dbox:campaign-loaded');
+    }
 
     return {
         widget,
@@ -217,6 +222,20 @@ test('Donorbox current_country takes precedence over uk subdomain (FR -> EUR)', 
     assert.equal(res.payLabel.textContent, 'Pay €5 a month with');
     assert.equal(res.otherMinNote.textContent, 'Minimum €1');
     assert.deepEqual(res.tierLabels, ['€3', '€5', '€10', '€20']);
+    assert.equal(res.nextTextNode.nodeValue, 'Continue with card, PayPal, iDEAL or Wero');
+});
+
+test('form already loaded before the page script runs still gets currency and next-button text', () => {
+    const res = runDonateV2({
+        hostname: 'uk.openfoodfacts.org',
+        campaignData: {
+            current_country: 'FR',
+            min_currencies_values: {eur: 1, usd: 1, gbp: 2},
+        },
+        loadedBeforeScript: true,
+    });
+    assert.equal(res.widget.getAttribute('currency'), 'eur');
+    assert.equal(res.currencyChip.textContent, 'EUR');
     assert.equal(res.nextTextNode.nodeValue, 'Continue with card, PayPal, iDEAL or Wero');
 });
 
