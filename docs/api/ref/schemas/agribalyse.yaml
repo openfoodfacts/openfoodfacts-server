@@ -11,37 +11,37 @@ properties:
     example: "13100"
   co2_agriculture:
     type: number
-    format: double
+    format: float
     description: CO2 equivalent emissions from the agricultural production stage, in kg CO2 eq / kg of product.
     example: 0.5
   co2_consumption:
-    type: integer # TODO: Change from integer to number for consistency, as CO2 can be fractional.
-    format: double
+    type: number
+    format: float
     description: CO2 equivalent emissions from the consumption stage (e.g., cooking), in kg CO2 eq / kg of product.
     example: 0.1
   co2_distribution:
     type: number
-    format: double
+    format: float
     description: CO2 equivalent emissions from the distribution stage, in kg CO2 eq / kg of product.
     example: 0.2
   co2_packaging:
     type: number
-    format: double
+    format: float
     description: CO2 equivalent emissions from the packaging (production and disposal), in kg CO2 eq / kg of product.
     example: 0.3
   co2_processing:
     type: number
-    format: double
+    format: float
     description: CO2 equivalent emissions from the food processing stage, in kg CO2 eq / kg of product.
     example: 0.4
   co2_total:
     type: number
-    format: double
+    format: float
     description: Total CO2 equivalent emissions across all life cycle stages, in kg CO2 eq / kg of product. This should ideally be the sum of the other co2_* fields.
     example: 1.5
   co2_transportation:
     type: number
-    format: double
+    format: float
     description: CO2 equivalent emissions from the transportation stage (excluding distribution to consumer, which is in co2_distribution), in kg CO2 eq / kg of product.
     example: 0.25
   code:
@@ -54,41 +54,41 @@ properties:
     example: "2.1 (P:2, TiR:3, GR:1.5, TeR:2)"
   ef_agriculture:
     type: number
-    format: double
+    format: float
     description: Contribution of the agricultural production stage to the overall single environmental footprint score. Units depend on the EF method (e.g., mPt).
     example: 150
   ef_consumption:
-    type: integer # TODO: Change from integer to number for consistency.
-    format: double
+    type: number
+    format: float
     description: Contribution of the consumption stage to the overall single environmental footprint score.
     example: 30
   ef_distribution:
     type: number
-    format: double
+    format: float
     description: Contribution of the distribution stage to the overall single environmental footprint score.
     example: 60
   ef_packaging:
     type: number
-    format: double
+    format: float
     description: Contribution of the packaging to the overall single environmental footprint score.
     example: 90
   ef_processing:
     type: number
-    format: double
+    format: float
     description: Contribution of the food processing stage to the overall single environmental footprint score.
     example: 120
   ef_total:
     type: number
-    format: double
-    description: The overall single environmental footprint (EF) score for the product, aggregating multiple environmental impacts. This should ideally be the sum of the other ef_* fields. Units depend on the EF method (e.g., mPt - milliPoints).
+    format: float
+    description: The overall single environmental footprint (EF) score for the product category, aggregating multiple environmental impacts. This should ideally be the sum of the other ef_* fields. Units depend on the EF method (e.g., mPt - milliPoints).
     example: 470
   ef_transportation:
     type: number
-    format: double
+    format: float
     description: Contribution of the transportation stage to the overall single environmental footprint score.
     example: 70
   is_beverage:
-    type: integer 
+    type: integer
     description: Indicates if the product is a beverage (1 for true, 0 for false). This can be important for functional unit considerations (e.g., per kg vs. per L).
     example: 0
     enum:
@@ -99,7 +99,7 @@ properties:
     description: |
       The English name of the food product.
       This can be returned in many other languages
-      like name_fr (for french), etc.
+      like name_fr (for French), etc.
     example: "Cooked ham, superior quality, no rind, no nitrite salts"
   name_fr: # Added an example for another language as hinted
     type: string
