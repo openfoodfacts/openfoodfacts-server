@@ -424,7 +424,7 @@ sub _is_match_allowlisted ($matched_word, $full_norm_text, $lc = 'en', $country_
 
 	# 'rape' in culinary contexts (French râpé, Spanish monkfish, Italian beets, English rapeseed)
 	if ($matched_word =~ /^rap(?:e|es|ee|ees)$/) {
-		if ($text =~ /[âàèé]/i) {
+		if ($full_norm_text =~ /[âàèé]/i) {
 			return 1;
 		}
 		my $lc_low = lc($lc // '');
@@ -696,14 +696,6 @@ sub check_forbidden_words ($product_ref) {
 		next unless defined $val && $val ne '';
 		my $field_lc = ($field =~ /_([a-z]{2,3})$/) ? $1 : $main_lc;
 		next if $seen_brand_texts{"$field_lc:$val"}++;
-		if (contains_forbidden_words($val, $field_lc, $countries, $code)) {
-			$has_forbidden_brands = 1;
-			last;
-		}
-	}
-		my $val = $product_ref->{$field};
-		next unless defined $val && $val ne '';
-		my $field_lc = ($field =~ /_([a-z]{2,3})$/) ? $1 : $main_lc;
 		if (contains_forbidden_words($val, $field_lc, $countries, $code)) {
 			$has_forbidden_brands = 1;
 			last;

@@ -65,12 +65,15 @@ def normalize_term(s: str) -> str:
 def load_allowlist_patterns(allowlist_path: Path) -> Set[str]:
     """Load exclusion patterns from the allowlist to prevent importing false positives."""
     excluded: Set[str] = set()
-    if not allowlist_path.is_file():
+    if ".." in allowlist_path.parts:
+        raise ValueError(f"Unsafe path traversal in allowlist path: {allowlist_path}")
+    safe_allow = allowlist_path.resolve()
+    if not safe_allow.is_file():
         return excluded
 
     current_section = None
     try:
-        with open(allowlist_path, "r", encoding="utf-8") as f:
+        with safe_allow.open("r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith("#"):
@@ -204,8 +207,11 @@ def main() -> int:
         return 1
 
     # Write output file
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
+    if ".." in output_path.parts:
+        raise ValueError(f"Unsafe path traversal in output path: {output_path}")
+    safe_output = output_path.resolve()
+    safe_output.parent.mkdir(parents=True, exist_ok=True)
+    with safe_output.open("w", encoding="utf-8") as f:
         f.write("# ==============================================================================\n")
         f.write("# Open Food Facts - Forbidden Words (Automatically Compiled)\n")
         f.write(f"# Source: {args.source_url_template}\n")

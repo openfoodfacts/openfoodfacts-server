@@ -118,9 +118,13 @@ def load_forbidden_words(conf_path: Optional[str] = None) -> Dict[str, List[str]
             if env_conf.is_file():
                 target_path = str(env_conf)
 
-    if target_path and os.path.isfile(target_path):
-        try:
-            with open(target_path, "r", encoding="utf-8") as f:
+    if target_path:
+        safe_path = Path(target_path).resolve()
+        if ".." in Path(target_path).parts:
+            raise ValueError(f"Unsafe path traversal in config path: {target_path}")
+        if safe_path.is_file():
+            try:
+                with safe_path.open("r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line or line.startswith("#"):
@@ -163,10 +167,14 @@ def load_allowlist(allowlist_path: Optional[str] = None) -> Tuple[Set[str], Set[
             if env_allow.is_file():
                 target = str(env_allow)
 
-    if target and os.path.isfile(target):
-        try:
-            current_section = None
-            with open(target, "r", encoding="utf-8") as f:
+    if target:
+        safe_allow = Path(target).resolve()
+        if ".." in Path(target).parts:
+            raise ValueError(f"Unsafe path traversal in allowlist path: {target}")
+        if safe_allow.is_file():
+            try:
+                current_section = None
+                with safe_allow.open("r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line or line.startswith("#"):
@@ -862,7 +870,10 @@ def main() -> int:
         "matched_text_snippet", "countries_tags"
     ]
 
-    out_file = open(args.output, "w", encoding="utf-8", newline="")
+    if ".." in Path(args.output).parts:
+        raise ValueError(f"Unsafe path traversal in output path: {args.output}")
+    out_path = Path(args.output).resolve()
+    out_file = out_path.open("w", encoding="utf-8", newline="")
     writer = csv.DictWriter(out_file, fieldnames=out_headers)
     writer.writeheader()
     out_file.flush()
