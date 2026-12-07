@@ -247,7 +247,7 @@ if (    (not defined single_param('json'))
 	and (not defined single_param('jqm_loadmore'))
 	and (not defined single_param('xml'))
 	and (not defined single_param('rss'))
-	and ($search_terms =~ /^(\d{4,24}|(?:[\^(\N{U+001D}\N{U+241D}]|https?:\/\/).+)$/))
+	and ($search_terms =~ /^(\d{4,40}|(?:[\^(\N{U+001D}\N{U+241D}]|https?:\/\/).+)$/))
 {
 
 	my $code = normalize_code($search_terms);
@@ -389,13 +389,16 @@ if ($action eq 'display') {
 		if ((not defined $tags_fields{$field}) and (lang($field) ne '')) {
 			$label = lc(lang($field));
 		}
+		elsif (lang($field) ne '') {
+			# Use the same wording as the product edit form
+			$label = lang($field);
+		}
+		elsif ($field eq 'creator') {
+			$label = ucfirst(lang("users_p"));
+		}
 		else {
-			if ($field eq 'creator') {
-				$label = lang("users_p");
-			}
-			else {
-				$label = lang($field . "_p");
-			}
+			# No edit form string for this criterion: use the plural form, capitalized
+			$label = ucfirst(lang($field . "_p"));
 		}
 		push(
 			@tags_fields_options,
