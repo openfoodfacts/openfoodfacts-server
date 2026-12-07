@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Donation banners: which one a click or a dismissal happened in, from the
 // composed event path so a link inside the <donation-banner> shadow root counts.
-// The name is the banner's arm tag (utm-content) when the page set one.
+// Named by the banner's utm-content when set.
 function donationBannerName(path) {
     if (path.some((node) => node.tagName === 'DONATION-BANNER' && node.hasAttribute('variant'))) {
         return null;

@@ -530,9 +530,9 @@
   }
 
   function showBar(id) {
-    const bars = parseInt(getBannerCookie('donation_bar_n'), 10) || 0;
+    const bars = parseInt(getBannerCookie('donation_bar_n_c4'), 10) || 0;
     if (bars < 10) {
-      setBannerCookie('donation_bar_n', bars + 1, 30);
+      setBannerCookie('donation_bar_n_c4', bars + 1, 30);
       showTop('classic-bar', 'top:bar:C4:b', id);
     } else {
       bannerID.remove();
@@ -543,14 +543,14 @@
   // three times in 30 days, the bar on the other page views.
   function sheetOrBar(id) {
     const surface = Foundation.utils.is_small_only() ? 'sheet' : 'panel';
-    const sheets = parseInt(getBannerCookie('donation_sheet_n'), 10) || 0;
-    if (getBannerCookie('donation_sheet') === '' && sheets < 3) {
+    const sheets = parseInt(getBannerCookie('donation_sheet_n_c4'), 10) || 0;
+    if (getBannerCookie('donation_sheet_c4') === '' && sheets < 3) {
       whenEngaged(function (trigger) {
         if (!bannerID.isConnected) {
           return;
         }
-        setBannerCookie('donation_sheet', 1, 7);
-        setBannerCookie('donation_sheet_n', sheets + 1, 30);
+        setBannerCookie('donation_sheet_c4', 1, 7);
+        setBannerCookie('donation_sheet_n_c4', sheets + 1, 30);
         showTop('classic-' + surface, 'top:' + surface + ':C4:b:' + trigger, id);
       });
     } else {
