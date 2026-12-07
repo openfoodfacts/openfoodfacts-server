@@ -221,9 +221,31 @@ is(exists_taxonomy_tag("additives", "en:n"), '');
 is(exists_taxonomy_tag("additives", "en:no"), '');
 is(exists_taxonomy_tag("additives", "en:e330"), 1);
 
+# exists_taxonomy_entry() matches names and synonyms of entries
+is(exists_taxonomy_entry("nl", "ingredients", "tarwezemelen"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "Tarwezemelen"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "palmpitolie"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "not an ingredient"), 0);
+is(exists_taxonomy_entry("nl", "not a taxonomy", "tarwezemelen"), 0);
+# words of a "synonyms:" group are not entries (synonyms:sv: fullkorn for en:wholemeal)
+is(exists_taxonomy_entry("sv", "ingredients", "fullkorn"), 0);
+
 is(get_inherited_property("ingredients", "en:milk", "vegetarian:en"), "yes");
 is(get_property("ingredients", "en:milk", "vegan:en"), "no");
 is(get_inherited_property("ingredients", "en:milk", "vegan:en"), "no");
+
+is(get_inherited_property("ingredients", "en:rabbit", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:rabbit", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:game-animal", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:game-animal", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:krill", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:krill", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:poultry-fond", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:poultry-fond", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:fish-stock", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:fish-stock", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:meat-stock", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:meat-stock", "vegetarian:en"), "no");
 
 is(display_taxonomy_tag("en", "ingredients_analysis", "en:non-vegan"), "Non-vegan");
 
