@@ -59,7 +59,7 @@ ar: E100, كركومين
 bg: E100, куркумин
 bs: E100, kurkumin
 ca: E100, curcumina
-cs: E100, kurkumin
+cs: E100, kurkumin, extrakt z kurkumy
 da: E100, curcumin, gurkemejeekstrakt
 de: E100, Kurkumin, Kurkumaextrakt
 el: E100, κουρκουμινη
@@ -80,7 +80,7 @@ ko: E100, 커큐민
 lt: E100, kurkuminas
 lv: E100, kurkumīns, kurkuma ekstrakts
 mt: E100, kurkumina
-nb: E100, kurkumin
+nb: E100, kurkumin, curcumin
 nl: E100, curcumine, kurkuma extract, kurkuma-extract
 nl_be: E100, curcumine
 pl: E100, kurkumina, ekstrakt z kurkumy, ekstrakt kurkumy, barwiący wyciąg z kurkumy, wyciąg z kurkumy
@@ -89,6 +89,7 @@ ro: E100, curcumină
 ru: E100, куркумины
 sk: E100, kurkumín
 sl: E100, kurkumin
+sr: E100, kurkumin
 sv: E100, kurkumin, gurkmejaextrakt
 ta: E100, குர்க்குமின்
 th: E100, เคอร์คูมิน
@@ -167,6 +168,8 @@ wikidata:en: Q376061
 en: E101, Riboflavins, riboflavin color
 xx: E101, 3a825
 hr: E101, Riboflavini
+sr: E101, riboflavini
+sv: E101, riboflaviner
 additives_classes:en: en:colour
 comment:en: E101 and E101(i) are generally the same thing, but E101(ii) means we need a parent, so using this as the concept of the vitamin/riboflavins, and E101(i) as "riboflavin" specifically.
 e_number:en: 101
@@ -326,7 +329,7 @@ sh: E102, Tartrazin
 si: E102, ටාට්‍රසින්
 sk: E102, Tartrazín
 sl: E102, Tartrazin
-sr: Tartrazin
+sr: E102, Tartrazin
 sv: E102, Tartrazin, E 102, Tartrasin
 tr: E102, Tartrazin
 uk: E102, Тартразин
@@ -567,7 +570,7 @@ eu: E120, Gorrimin
 fi: E120, Karmiinit, Kokkiniili, karmiinihappo, Karmiini, Karmiinia, Karmiineja, Kokkiniiliä, karmiinihappoa, CI 75470
 fr: E120, Acide carminique, carmin, carmins, Rouge cochenille, cochenille, Carmine, Crimson Lake, Cochineal, Natural Red 4, C.I. 75470, Rouge naturel CI n°4, 1260-17-9, carmin de cochenille
 he: E120, קרמין
-hr: E120, karmin
+hr: E120, karmin, karminska kiselina
 hu: E120, Kosnil, kárminsav, kárminok, Kárminvörös
 hy: E120, Կարմին
 ia: E120, carmin
@@ -575,8 +578,8 @@ io: E120, Karmino
 it: E120, Cocciniglia, acido carminico, vari tipi di carminio, C22H20O13
 ja: E120, コチニール色素, コチニール, カルミン酸色素
 ky: E120, Кармин
-lt: E120, Košenilis, karmino rūgštis, karminai
-lv: E120, Košenils, karmīnskābe, karmīni
+lt: E120, Košenilis, karmino rūgštis, karminai, karminas
+lv: E120, Košenils, karmīnskābe, karmīni, karmīns
 mk: E120, кармин
 mt: E120, Kuċċinilja, aċidu karminiku, karminji
 nb: E120, karmin, karminer
@@ -585,12 +588,13 @@ nl_be: E120, Cochenille, karmijnzuur, karmijn
 nn: E120, karmin, karminar
 oc: E120, Carmin
 pl: E120, Koszenila, kwas karminowy, karminy, Koszelina, Karmina, karmin
-pt: E120, Cochonilha, ácido carmínico, carminas
+pt: E120, Cochonilha, ácido carmínico, carminas, carmim
 ro: E120, Coșenilă, acid carminic, carmine, Acidului carminic, carmin, carmină
 ru: E120, Кошениль, карминовая кислота, кармин, кармины
 sh: E120, Carmine
 sk: E120, Košenila, kyselina karmínová, karmíny
 sl: E120, Košenilja, karminska kislina, karmini, karmin
+sr: E120, karminska kiselina
 sv: E120, Karmin, karminsyra, E 120
 th: E120, ชาดลิ้นจี่
 tr: E120, Karmin
@@ -1048,7 +1052,7 @@ ja: E133, ブリリアントブルーFCF
 lt: E133, Briliantinis mėlinasis FCF, Briliantinis mėlynasis FCF
 lv: E133, Briljantzilais FCF
 mt: E133, Blu brillanti FCF
-nb: E133, briljantblà FCF
+nb: E133, briljantblå FCF
 nl: E133, Briljantblauw FCF, Briljantblauw
 pl: E133, Błękit brylantowy FCF, Błękit brylantowy
 pt: E133, Azul brilhante FCF
@@ -1369,7 +1373,7 @@ pt: E141(ii), Complexos cúpricos de clorofilinas
 ro: E141(ii), Complexe de cupru ale clorofilinelor
 sk: E141(ii), Meďnaté komplexy chlorofylínov
 sl: E141(ii), Bakrovi kompleksi klorofilinov, natrijev bakrov klorofilin, kalijev bakrov klorofilin
-sv: E141(ii), Kopparkomplex av klorofylliner, natriumkopparklorofyllin
+sv: E141(ii), Kopparkomplex av klorofylliner, natriumkopparklorofyllin, klorofyllinkopparkomplex
 additives_classes:en: en:colour
 anses_additives_of_interest:en: yes
 # nl_be:E141(ii), Kopercomplexen van chlorofylinen, Natriumkoperchlorofyline, kaliumkoperchlorofyline
@@ -1511,7 +1515,7 @@ ro: E150, Carmel, caramel, caramel colorant
 ru: E150, карамель
 sk: E150, Karamel
 sl: E150, Karamel
-sr: E150, Karamela
+sr: E150, Karamela, karamel
 sv: E150, E150 food additive
 ta: E150, கேரமல்
 th: E150, คาราเมล
@@ -1582,6 +1586,7 @@ ro: E150a, Caramel simplu
 ru: E150a, карамельный краситель
 sk: E150a, Obyčajný karamel
 sl: E150a, Navaden karamel
+sr: E150a, karamel obični
 sv: E150a, Sockerkulör
 tt: E150a, кәрәмил буягычы
 vi: E150a, Màu caramel
@@ -1671,6 +1676,7 @@ ro: E150c, Caramel amoniacal
 ru: E150c, Сахарный колер III, карамельный колер
 sk: E150c, Amoniakový karamel
 sl: E150c, Amonijev karamel
+sr: E150c, karamel amonijačni
 sv: E150c, ammoniakprocessen
 additives_classes:en: en:colour
 anses_additives_of_interest:en: yes
@@ -1712,8 +1718,9 @@ pl: E150d, Karmel amoniakalno-siarczynowy
 pt: E150d, Caramelo sulfítico de amónia
 ro: E150d, Caramel cu sulfit de amoniu, caramel amoniacal-sulfitic, caramel cu sulfit amoniacal
 ru: E150d, карамель сульфата аммиака, сахарный колер IV, краситель сахарный-колер, краситель сахарный колер
-sk: E150d, Amoniak-sulfitový karamel
+sk: E150d, Amoniak-sulfitový karamel, amoniakový sulfitový karamel
 sl: E150d, Amonijev sulfitni karamel
+sr: E150d, karamel amonijačno sulfitni
 sv: E150d, ammoniaksulfitprocessen, sockerkulör E150d
 tr: E150d, Sülfit amonyak karamel
 additives_classes:en: en:colour
@@ -1983,7 +1990,7 @@ wikidata:en: Q191907
 #comment:en: E160a are mixed carotenes and E160b the beta-variants (put those there)
 en: E160a, carotene, carotene color
 xx: E160a
-bg: E160a, Каротин
+bg: E160a, Каротин, e160а
 ca: E160a, Carotè
 cs: E160a, karoteny, karoten
 da: E160a, Karotin, Karoten, Caroten
@@ -1997,8 +2004,8 @@ hr: E160a, karoten, bojilo karoteni, karoteni
 hu: E160a, Karotinok
 it: E160a, Carotene, Carotina, Caroteni
 ja: E160a, カロチン, カロテン, カロテン色素
-lt: E160a, Karotinas
-lv: E160a, E160a food additive
+lt: E160a, Karotinas, karotenai
+lv: E160a, E160a food additive, karotīni
 mt: E160a, E160a food additive
 nb: E160a, Karotener
 nl: E160a, caroteen, Carotenen
@@ -2006,8 +2013,9 @@ pl: E160a, karoteny, karoten
 pt: E160a, Caroteno
 ro: E160a, Caroten, caroteni, carotene, caroteni amestecați
 ru: E160a, каротины, e160а
-sk: E160a, Karotén
+sk: E160a, Karotén, karotény
 sl: E160a, E160a food additive
+sr: E160a, karoteni
 sv: E160a, Karoten, Karotener, Karotin, Alfakaroten
 tr: E160a, karoten, karotenler
 additives_classes:en: en:colour
@@ -2025,7 +2033,7 @@ wikidata:en: Q190156
 en: E160a(i), Beta-carotene, b-carotene, beta-carotene color
 xx: E160a(i)
 bg: E160a(i), Бета-каротин
-cs: E160a(i), Beta-karoten
+cs: E160a(i), Beta-karoten, betakaroten
 da: E160a(i), Beta-caroten, Betacaroten
 de: E160a(i), Beta-Carotin, Betacarotin
 el: E160a(i), Β-καροτενιο
@@ -2047,6 +2055,7 @@ pt: E160a(i), Beta-caroteno
 ro: E160a(i), Beta-caroten, betacaroten
 sk: E160a(i), Beta-karotén
 sl: E160a(i), Beta karoten
+sr: E160a(i), beta karoten
 sv: E160a(i), betakaroten, beta-karoten, B-karoten
 uk: E160a(i), бета-каротин
 additives_classes:en: en:colour
@@ -2259,7 +2268,7 @@ it: E160b(ii), norbissina
 lt: E160b(ii), norbiksinas
 lv: E160b(ii), norbiksīns
 mt: E160b(ii), norbiksin
-nl: E160b(ii), annatto norbixine, annatto norbixin, norbixin
+nl: E160b(ii), annatto norbixine, annatto norbixin, norbixin, natuurlijke kleurstof annatto
 pl: E160b(ii), norbiksyna, annato norbiksyna
 pt: E160b(ii), norbixina
 ro: E160b(ii), norbixină (i)
@@ -2281,7 +2290,7 @@ en: E160c, Paprika extract, capsanthin, capsorubin, Paprika oleoresin, oleoresin
 xx: E160c
 bg: E160c, Паприка екстракт, капсантин, капсорубин
 ca: E160c, Capsantina
-cs: E160c, Paprikový extrakt, kapsanthin, kapsorubin, Capsanthin
+cs: E160c, Paprikový extrakt, kapsanthin, kapsorubin, Capsanthin, extrakt z papriky
 da: E160c, Paprikaekstrakt (capsanthin og capsorubin), Paprikaekstrakt, Capsanthin, Capsorubin
 de: E160c, Paprikaextrakt (Capsanthin und Capsorubin), Capsanthin, E 160c, Capsorubin
 el: E160c, Εκχυλισμα παπρικας, καψανθινη, καψορουμπινη
@@ -2305,6 +2314,7 @@ ro: E160c, Extract de ardei roșu, capsantină, capsorubină, extract de boia, o
 ru: E160c, Экстракт паприки, капсантин, капсорубин
 sk: E160c, Paprikový extrakt, kapsantín, kapsorubín
 sl: E160c, Izvleček paprike, kapsantin, kapsorubin
+sr: E160c, kapsantin, kapsorubin
 sv: E160c, Paprikaoleoresin, kapsantin, kapsorubin, Paprikaextrakt
 tr: E160c, Paprika ekstraktı
 additives_classes:en: en:colour
@@ -2393,6 +2403,7 @@ it: E160e, Beta-apo-8′-carotenale (c30)
 lt: E160e, Beta-apo-8′-karotenalis (c30), Beta apo-8'-karotenalis
 lv: E160e, Βeta-apo-8′-karotenāls (c30)
 mt: E160e, Beta-apo-8′-karotenal (c30)
+nb: E160e, beta-apokarotenal
 nl: E160e, Beta-apo-8'-carotenal (c30), Apocarotenal
 nl_be: E160e, Beta-apo-8'-carotenal (c30), Apocarotenal
 pl: E160e, Beta-apo-8′-karotenal (c30), β-apo-8′-karotenal, beta-apo-8-karotenal
@@ -2979,7 +2990,7 @@ ml: E163, ആൻതോസയാനിൻ
 mn: E163, Anthocyanin
 ms: E163, Antosianin
 mt: E163, Antocijanini
-nb: E163, Antocyaniner, Antocyanin
+nb: E163, Antocyaniner, Antocyanin, antocyaner
 nl: E163, Anthocyanen, Anthocyaan
 pl: E163, Antocyjany, Antocyjan
 pt: E163, Antocianinas, Antocianina
@@ -3569,7 +3580,7 @@ sh: E170(i), Kalcijum karbonat
 si: E170(i), කැල්සියම් කාබනේට්
 sk: E170(i), Uhličitan vápenatý, CI pigment biely 18
 sl: E170(i), Kalcijev karbonat, CI Pigment White 18
-sr: E170(i), калцијум карбонат
+sr: E170(i), калцијум карбонат, kalcijum karbonat
 sv: E170(i), Kalciumkarbonat, CI Pigment White 18
 ta: E170(i), கால்சியம் கார்பனேட்
 th: E170(i), แคลเซียมคาร์บอเนต
@@ -4402,7 +4413,7 @@ it: E211, Benzoato di sodio, C6H5COONa
 lt: E211, Natrio benzoatas
 lv: E211, Nātrija benzoāts
 mt: E211, Benżoat tas-sodju
-nb: E211, Natriumbenzoat
+nb: E211, Natriumbenzoat, natriumbensoat
 nl: E211, Natriumbenzoaat
 pl: E211, Benzoesan sodu
 pt: E211, Benzoato de sódio
@@ -4411,7 +4422,7 @@ ru: E211, Бензоат натрия, консервант бензоат на�
 sh: E211, Natrijum-benzoat
 sk: E211, Benzoan sodný
 sl: E211, Natrijev benzoat
-sr: E211, натријум-бензоат
+sr: E211, натријум-бензоат, natrijum benzoat
 sv: E211, Natriumbensoat
 tr: E211, Sodyum Benzoat
 vi: E211, natri benzoat
@@ -4755,7 +4766,7 @@ ru: E220, серный диоксид, диоксид серы
 sh: Sumpor dioksid
 sk: E220, Oxid siričitý, Oxid siričitý
 sl: E220, Žveplov dioksid, žveplov dioksid
-sr: сумпор-диоксид
+sr: E220, сумпор-диоксид
 su: Walirang dioksida
 sv: E220, Svaveldioxid, Svaveldioxid
 ta: கந்தக டைஆக்சைடு
@@ -5000,7 +5011,7 @@ pt: E224, Metabissulfito de potássio
 ro: E224, Metabisulfit de potasiu
 ru: E224, Пиросульфит калия, дисульфит калия
 sh: E224, Kalijum metabisulfit
-sk: E224
+sk: E224, disiričitan draselný
 sl: E224, Kalijev metabisulfit
 sr: E224, Kalijum metabisulfit
 sv: E224, Kaliumdisulfit, Kaliumpyrosulfit
@@ -5331,6 +5342,7 @@ lv: E234, Nisin
 mk: E234, Нисин
 ms: E234, Nisin
 mt: E234, Nisin
+nb: E234, nisin
 nl: E234, Nisine
 nn: E234, Nisin
 no: E234, Nisin
@@ -5816,7 +5828,7 @@ ru: E250, Нитрит натрия, Натрия нитрит, Натрий а�
 sh: E250, Natrijum nitrit
 sk: E250, Dusitan sodný
 sl: E250, Natrijev nitrit
-sr: E250, натријум нитрит
+sr: E250, натријум нитрит, natrijum nitrit
 sv: E250, Natriumnitrit
 tr: E250, Sodyum nitrit
 uk: E250, Нітрит натрію
@@ -5956,7 +5968,7 @@ bn: E252, পটাসিয়াম নাইট্রেট
 bs: E252, Kalij-nitrat
 ca: E252, Nitrat de potassi, Nitrat potàssic
 cs: E252, Dusičnan draselný, Salnytr, Sanitr, Ledek draselný, Salnitr, Draselný ledek, Sanytr
-da: E252, Kaliumnitrat, KNO3, Kalisalpeter
+da: E252, Kaliumnitrat, KNO3, Kalisalpeter, E252 syntetisk, Kaliumnitrat syntetisk, syntetisk Kaliumnitrat
 de: E252, Kaliumnitrat, Kalisalpeter, Kaliumsalpeter, Salpeter
 el: E252, Νιτρικο καλιο
 eo: E252, kalia nitrato
@@ -6103,7 +6115,7 @@ sh: E260, Sirćetna kiselina
 si: E260, ඇසිටික් අම්ලය
 sk: E260, Kyselina octová, Kyselina octová, Kyselina etánová
 sl: E260, Ocetna kislina, ocetna kislina
-sr: E260, сирћетна киселина
+sr: E260, сирћетна киселина, sirćetna kiselina
 su: E260, Asam asétat
 sv: E260, Ättiksyra, Ättiksyra, Ätiksyra, CH3COOH, Isättika, E 260, Ättikssyra, Etansyra
 ta: E260, அசிட்டிக் காடி
@@ -6134,7 +6146,7 @@ vegetarian:en: yes
 wikidata:en: Q47512
 wikipedia:en: https://en.wikipedia.org/wiki/Acetic_acid
 
-en: E261, Potassium acetate
+en: E261, Potassium acetates, potassium acetate
 xx: E261
 ar: E261, أسيتات البوتاسيوم
 bg: E261, Калиев ацетат, Калиеви ацетати
@@ -6149,7 +6161,7 @@ es: E261, Acetato potásico, Acetato de potasio, Etanoato de potasio, E 261
 et: E261, Kaaliumatsetaat
 fa: E261, پتاسیم استات
 fi: E261, Kaliumasetaatti, E 261, Kaliumasetaattia
-fr: E261, Acétates de potassium, Acétate de potassium, Diacétate de potassium, 127-08-2, E-261, E261(i)
+fr: E261, Acétates de potassium, Acétate de potassium, Diacétate de potassium, 127-08-2, E-261
 hr: E261, kalijevi acetati
 hu: E261, Kálium-acetát
 id: E261, Kalium asetat
@@ -6159,7 +6171,7 @@ lt: E261, Kalio acetatas
 lv: E261, Kālija acetāts
 mt: E261, Aċetat tal-potassju
 nb: E261, Kaliumacetat
-nl: E261, Kaliumacetaat, CH3COOK
+nl: E261, Kaliumacetaten, Kaliumacetaat, CH3COOK
 pl: E261, Octan potasu
 pt: E261, Acetato de potássio, Etanoato de potássio
 ro: E261, Acetat de potasiu
@@ -6167,7 +6179,7 @@ ru: E261, ацетат калия
 sh: E261, Kalijum acetat
 sk: E261, Octan draselný
 sl: E261, Kalijev acetat
-sr: Kalijum acetat
+sr: E261, Kalijum acetat
 sv: E261, Kaliumacetat
 ta: E261, பொட்டாசியம் அசிட்டேட்டு
 tr: E261, Potasyum asetat
@@ -6216,8 +6228,10 @@ nl: E262, natriumacetaten
 pl: E262, Octany sodu, Octan sodowy
 pt: E262, acetatos de sódio
 ro: acetați de sodiu
-ru: E262, ацетат натрия
-sl: E262, Natrijev acetats
+ru: E262, ацетат натрия, ацетаты натрия
+sk: E262, octany sodné
+sl: E262, Natrijev acetats, natrijevi acetati
+sr: E262, natrijum-acetati
 sv: E262, Natriumacetater
 additives_classes:en: en:preservative, en:sequestrant
 e_number:en: 262
@@ -6303,10 +6317,12 @@ ja: E262(ii), 二酢酸ナトリウム
 lt: E262(ii), Natrio diacetatas
 lv: E262(ii), Nātrija diacetāts
 mt: E262(ii), Diaċetat tas-sodju
+nb: E262(ii), natriumdiacetat
 nl: E262(ii), Natriumdiacetaat
 pl: E262(ii), Dioctan sodu
 pt: E262(ii), Diacetato de sódio
 ro: E262(ii), Diacetat de sodiu
+ru: E262(ii), диацетат натрия
 sh: E262(ii), Natrijum diacetat
 sk: E262(ii), Dioctan sodný (kyslý octan sodný)
 sl: E262(ii), Natrijev diacetat
@@ -6479,8 +6495,8 @@ de: E267, Gepufferter Essig
 fr: E267, Vinaigre tamponné
 hr: E267, Puferirani ocat
 it: E267, Aceto tamponato
-nl: Gebufferde azijn, gebufferd azijn
-ro: oțet tamponat
+nl: E267, Gebufferde azijn, gebufferd azijn
+ro: E267, oțet tamponat
 e_number:en: 267
 vegan:en: yes
 vegetarian:en: yes
@@ -6536,7 +6552,7 @@ sh: E270, Mliječna kiselina
 sk: E270, Kyselina mliečna
 sl: E270, Mlečna kislina, Laktat
 sq: E270, Acidi Laktik
-sr: E270, млијечна киселина
+sr: E270, млијечна киселина, mlečna kiselina
 su: E270, Asam laktat
 sv: E270, Mjölksyra, Laktat, 2-hydroxipropansyra, E 270
 ta: E270, லாக்டிக் அமிலம்
@@ -6634,6 +6650,7 @@ ja: E281, プロピオン酸ナトリウム, プロピオン酸Na, プロピオ�
 lt: E281, Natrio propionatas, Natrio propionatas
 lv: E281, Nātrija propionāts, Nātrija propionāts
 mt: E281, Propjonat tas-sodju, Propjonat tas-sodju
+nb: E281, natriumpropionat
 nl: E281, Natriumpropionaat, Natriumpropionaat
 pl: E281, Propionian sodu, Propionian sodu
 pt: E281, Propionato de sódio, Propionato de sódio
@@ -6700,6 +6717,7 @@ ru: E282, Пропионат кальция
 sh: E282, Kalcijum propanoat
 sk: E282, Propionan vápenatý
 sl: E282, Kalcijev propionat
+sr: E282, kalcijum propionat
 sv: E282, Kalciumpropionat
 zh: E282, 丙酸钙
 additives_classes:en: en:preservative
@@ -7015,7 +7033,7 @@ ru: E296, яблочная кислота
 sh: E296, Malinska kiselina
 sk: E296, Kyselina jablčná
 sl: E296, Jabolčna kislina
-sr: E296, Malinska kiselina
+sr: E296, Malinska kiselina, jabučna kiselina
 sv: E296, Äppelsyra, Malat, Äpplesyra
 ta: E296, மேலிக் அமிலம்
 th: E296, กรดมาลิก
@@ -7097,9 +7115,10 @@ nl: E300, Ascorbinezuur
 pl: E300, Kwas askorbinowy, kwas l-askorbinowy, kwas askorbowy
 pt: E300, Ácido ascórbico, ácido l-ascórbico, Ascorbato
 ro: E300, Acid ascorbic, acid l-ascorbic
-ru: E300, Аскорбиновая кислота, Аскорбат, Асковит, Асвитол, Цитравит, Аскорбинка
+ru: E300, Аскорбиновая кислота, Аскорбат, Асковит, Асвитол, Цитравит, Аскорбинка, кислота аскорбиновая
 sk: E300, Kyselina askorbová, kyselina l-askorbová
 sl: E300, Askorbinska kislina, l-askorbinska kislina
+sr: E300, askorbinska kiselina, l-askorbinska kiselina
 sv: E300, Askorbinsyra, l-askorbinsyra, Hexuronsyra, Askorbat, Askobinsyror, Askorbin
 additives_classes:en: en:antioxidant, en:sequestrant
 default_additive_class:en: en:vitamin
@@ -7276,7 +7295,7 @@ ro: Esteri ai acizilor grași ai acidului ascorbic
 ru: Эфиры жирных кислот аскорбиновой кислоты
 sk: Estery mastných kyselín kyseliny askorbovej
 sl: Estri maščobnih kislin askorbinske kisline
-sr: Естри масних киселина аскорбинске киселине
+sr: E304, Естри масних киселина аскорбинске киселине
 sv: fettsyraestrar av askorbinsyra, askorbinsyraestrar av fettsyror
 th: เอสเทอร์ของกรดไขมันของกรดแอสคอร์บิก
 tr: Askorbik asidin yağ asidi esterleri
@@ -7317,8 +7336,9 @@ nl: E304(i), Ascorbylpalmitaat
 pl: E304(i), Palmitynian askorbylu
 pt: E304(i), Palmitato de ascorbilo
 ro: E304(i), Palmitat de ascorbil
+ru: E304(i), аскорбилпальмитат
 sh: E304(i), Askorbil palmitat
-sk: E304(i), Askorbyl-palmitan
+sk: E304(i), Askorbyl-palmitan, askorbylpalmitát
 sl: E304(i), Askorbil palmitat
 sr: E304(i), Askorbil palmitat
 sv: E304(i), Askorbylpalmitat
@@ -7377,7 +7397,7 @@ en: E306, Tocopherol-rich extract, Tocopherols, natural tocopherols, mixed tocop
 xx: E306, 1b306i, 1b306ii, 1b306
 bg: E306, Токоферол-обогатен екстракт
 ca: E306, Extracte ric en tocoferols
-cs: E306, Extrakt s vysokým obsahem tokoferolů
+cs: E306, Extrakt s vysokým obsahem tokoferolů, přírodní extrakt s vysokým obsahem tokoferolů
 da: E306, Tocopherolrig ekstrakt
 de: E306, Stark tocopherolhaltige Extrakte, Tocopherol-haltige Extrakte, stark tocopherolhaltiger Extrakt
 el: E306, Εκχυλισμα πλουσιο σε τοκοφερολες
@@ -7391,12 +7411,13 @@ it: E306, Estratto ricco in tocoferolo, estratto ricco in tocoferoli, estratto r
 lt: E306, Tokoferolių koncentruotas ekstraktas
 lv: E306, Tokoferola ekstrakts
 mt: E306, Esratt rikk fit-tokoferol
+nb: E306, tokoferolrik ekstrakt
 nl: E306, Tocoferolrijk extract, tocoferolrijke extract
 pl: E306, Mieszanina tokoferoli
 pt: E306, Extracto rico em tocoferóis
 ro: E306, Extract bogat în tocoferol
-ru: E306, концентрат смеси токоферолов, концентрат смеси
-sk: E306, Extrakt s vysokým obsahom tokoferolu
+ru: E306, концентрат смеси токоферолов, концентрат смеси, токоферолы
+sk: E306, Extrakt s vysokým obsahom tokoferolu, tokoferolový extrakt
 sl: E306, Izvleček, bogat s tokoferolom
 sv: E306, Tokoferolrika extrakt, Tocopherol-extrakt
 e_number:en: 306
@@ -7627,6 +7648,7 @@ nl: E307, Alfa-tocoferol
 pl: E307, Alfa-tokoferol
 pt: E307, Alfa-tocoferol
 ro: E307, Alfa-tocoferol
+ru: E307, альфа токоферол
 sk: E307, Alfa-tokoferol
 sl: E307, Alfa tokoferol
 sv: E307, Alfa-tokoferol
@@ -7852,15 +7874,15 @@ wikidata:en: Q424531
 en: E316, sodium erythorbate
 xx: E316
 ar: E316, إيريثوربات صوديوم
-bg: E316, Натриев ериторбат, натриев еритробат
+bg: E316, Натриев ериторбат, натриев еритробат, натриев изоаскорбат
 ca: E316, Eritorbat de sodi, eritorbat sòdic
 cs: E316, Erythorban sodný
 da: E316, Natriumerythorbat
 de: E316, Natriumisoascorbat, Natriumerythorbat
 el: E316, Ερυθορβικο νατριο
 eo: E316, Natria eritorbato
-es: E316, eritorbato sódico, isoascorbate de sodio
-et: E316, Naatriumerütorbaat
+es: E316, eritorbato sódico, isoascorbate de sodio, isoascorbato de sodio, isoascorbato sódico
+et: E316, Naatriumerütorbaat, naatriumisoaskorbaat
 fa: E316, سدیم اریتوربات
 fi: E316, Natriumerytorbaatti, Natriumerytorbaattia
 fr: E316, érythorbate de sodium, isoascorbate de sodium
@@ -7879,7 +7901,7 @@ ru: E316, Эриторбат натрия, изоаскорбат натрия
 sh: E316, Natrijum erithorbat
 sk: E316, Erytorban sodný, izoaskorban sodný
 sl: E316, Natrijev eritorbat
-sr: E316, Natrijum erithorbat
+sr: E316, Natrijum erithorbat, natrijum-eritorbat
 sv: E316, natriumisoaskorbat
 zh: E316, 异抗坏血酸钠
 additives_classes:en: en:antioxidant
@@ -7993,7 +8015,7 @@ es: E320, Butilhidroxianisol, 3-t-butil-4-hidroxianisol, BHA, E 320, Hidroxibuti
 et: E320, Butüülhüdroksüanisool (bha)
 fi: E320, Butyylihydroksianisoli (bha), BHA
 fr: E320, Butylhydroxyanisol, BHA, 3-tert-butyl-4-hydroxyanisole, Hydroxyanisol butyle, Hydroxyanisole butylé, 2BHA, 2-tertiobutyl-4-hydroxyanisole, 25013-16-5, 2-BHA, 3-tertiobutyl-4-hydroxyanisole, 8003-24-5, 3BHA, Butylated hydroxyanisole, 9009-68-1, C11H16O2, 3-BHA
-hr: E320, butil hidroksiansol
+hr: E320, butil hidroksiansol, bha
 hu: E320, Butilezett hidroxi-anizol (bha), 3-terc-Butil-4-hidroxi-anizol, Butil-hidroxi-anizol
 it: E320, Butilidrossianisolo (bha), 3-ter-butil-4-idrossianisolo, Butilidrossianisolo, 3-t-butil-4-idrossianisolo, Idrossianisolo butilato, C11H16O2, Butil-4-idrossianisolo, 2-t-butil-4-idrossianisolo
 lt: E320, Butilintas hidroksianizolas (bha), Butilhidroksianizolis
@@ -8080,6 +8102,7 @@ ro: E322, Lecitine, Fosfatide
 ru: E322, Лецитины, е322, соевый лецитин-e322
 sk: E322, Lecitíny, Fosfatidy
 sl: E322, Lecitini, fosfatidi
+sr: E322, lecitini
 sv: E322, Lecitiner, Fosfatider
 additives_classes:en: en:antioxidant, en:emulsifier
 comment:en: Put the plural form in E322 and the specific singular forms as i and ii. Any origin soy or sunflower can be added to the ingredients.
@@ -8118,6 +8141,7 @@ it: E322(i), Lecitina
 ja: E322(i), レシチン
 ko: E322(i), 레시틴
 ms: E322(i), Lesitin
+nb: E322(i), lecitin, lecithin
 nl: E322(i), Lecithine
 pl: E322(i), lecytyna
 pt: E322(i), lecitina
@@ -8125,7 +8149,7 @@ ro: E322(i), Lecitină
 ru: E322(i), Лецитин
 sh: E322(i), Lecitin
 sl: E322(i), Lecitin
-sr: E322(i), Лецитин
+sr: E322(i), Лецитин, lecitin
 su: E322(i), Lésitin
 sv: E322(i), Lecitin
 th: E322(i), เลซิทิน
@@ -8524,7 +8548,7 @@ kk: E330, Лимон қышқылы
 ko: E330, 시트르산
 ky: E330, Лимон кислотасы
 lb: E330, Zitrounesaier
-lt: E330, Citrinų rūgštis
+lt: E330, Citrinų rūgštis, citrinos rūgštis
 lv: E330, Citronskābe, Citrāti
 mk: E330, лимонска киселина
 ml: E330, സിട്രിക് ആസിഡ്
@@ -8600,7 +8624,7 @@ en: E331, Sodium citrates
 xx: E331
 bg: E331, натриеви цитрати
 ca: E331, Citrats de sodi
-cs: E331, Citronany sodné
+cs: E331, Citronany sodné, citronan sodný
 da: E331, Natriumcitrater
 de: E331, Natriumcitrate, Natriumcitraten
 es: E331, Citratos de sodio
@@ -8610,15 +8634,18 @@ fr: E331, Citrates de sodium
 hr: E331, natrijevi citrati, regulator kiselosti natrijevi citrati
 hu: E331, nátrium-citrátok
 it: E331, Citrati di sodio
-lt: E331, natrio citratas
-lv: E331, nātrija citrāts
+lt: E331, natrio citratas, natrio citratai
+lv: E331, nātrija citrāts, nātrija citrāti
 mt: E331, ċitrat tas-sodju
 nb: E331, natriumsitrater
 nl: E331, Natriumcitraten
 nn: E331, natriumsitrat
 pl: E331, cytryniany sodu
 ro: citrați de sodiu
-ru: E331, Натрия гидроцетрат
+ru: E331, Натрия гидроцетрат, цитраты натрия
+sk: citrany sodné
+sl: natrijevi citrati
+sr: E331, natrijum citrati
 sv: E331, Natriumcitrater
 additives_classes:en: en:emulsifier, en:sequestrant, en:stabiliser
 e_number:en: 331
@@ -8705,12 +8732,14 @@ hr: E331(iii), trinatrijev citrat
 hu: E331(iii), Trinátrium-citrát
 it: E331(iii), Citrato trisodico
 ja: E331(iii), クエン酸三ナトリウム
+lv: trinātrija citrāts
 nb: E331(iii), Trinatriumsitrat
 nl: E331(iii), trinatriumcitraat
 pl: E331(iii), Cytrynian trisodowy
 pt: E331(iii), Citrato trissódico
 ro: citrat trisodic, citrat trisodic dihidrat
-ru: E331(iii), цитрат натрия 3-замещенный, цитрат натрия 3 замещенный
+ru: E331(iii), цитрат натрия 3-замещенный, цитрат натрия 3 замещенный, цитрат натрия 3 замещённый
+sr: E331(iii), trinatrijum citrat
 sv: E331(iii), Trinatriumcitrat, Trinatriumcitrater
 e_number:en: 331
 # Other sodium citrates are not in the additives list in Japan https://www.ffcr.or.jp/tenka/list/post-11.html
@@ -8847,6 +8876,7 @@ fr: E333, Citrates de calcium, Citrate de calcium
 hr: E333, kalcijevi citrati
 hu: E333, Kalcium-citrátok, Kalcium-citrát
 it: E333, Citrato di calcio, calcio citrato
+lv: kalcija citrāts
 nb: E333, kalsiumsitrat, kalsiumsitrater
 nl: E333, Calciumcitraten
 nn: E333, kalsiumsitrat
@@ -8854,6 +8884,7 @@ pl: E333, Cytryniany wapnia, cytrynian wapnia
 pt: E333, Citrato de cálcio
 ru: E333, Цитрат кальция
 sk: E333, Citrát trivápenatý
+sl: kalcijevi citrati
 sv: E333, Kalciumcitrater
 additives_classes:en: en:sequestrant, en:stabiliser
 e_number:en: 333
@@ -8993,6 +9024,7 @@ mk: E334, Винска киселина
 ml: E334, ടാർട്ടാറിക് അമ്ലം
 mt: E334, L(+)-aċidu tartariku, aċidu tartariku
 my: E334, တာတာရစ် အက်ဆစ်
+nb: E334, vinsyre
 nl: E334, L(+)-wijnsteenzuur, wijnsteenzuur, L-Wijnsteenzuur, L-2\,3-dihydroxybutaandizuur, Wijnsteenzuur, Druivenzuur
 pl: E334, Kwas winowy l(+), kwas winowy, Kwas winny, Winiany
 pt: E334, Ácido l(+)-tartárico, ácido tartárico, Tartarato
@@ -9122,12 +9154,13 @@ wikidata:en: Q17997701
 en: E336, Potassium tartrates
 xx: E336
 ca: E336, Tartrat de potassi
-cs: E336, Vinany draselné
+cs: E336, Vinany draselné, vinan draselný
 de: E336, Kaliumtartrate
 eo: E336, Kalia tartrato
 es: E336, tartratos de potasio
 fi: E336, kaliumtartraatit, Kaliumtartraatti, Kaliumtartraattia
 fr: E336, Tartrates de potassium, Tartrate de potassium, argol
+hr: E336, kalijevi tartrati
 hu: E336, Kálium-tartarát
 it: E336, tartrati di potassio, Tartrato di potassio
 nl: E336, Kaliumtartraten
@@ -9295,7 +9328,7 @@ ro: E338, Acid fosforic, Acid ortofosforic
 sh: E338, Fosfatna kiselina
 sk: E338, Kyselina fosforečná, Kyselina trihydrogenfosforečná
 sl: E338, Fosforjeva (v) kislina, ortofosforjeva kislina, Fosforna kislina, H3PO4
-sr: E338, фосфорна киселина
+sr: E338, фосфорна киселина, fosforna kiselina
 sv: E338, Fosforsyra, Ortofosforsyra, E 338
 ta: E338, பாசுபாரிக் காடி
 te: E338, ఫాస్పారిక్ ఆమ్లం
@@ -9349,21 +9382,23 @@ et: E339, Naatriumfosfaat
 fa: E339, سدیم فسفات
 fi: E339, Natriumfosfaatit, Natriumfosfaatti, Natriumfosfaattia
 fr: E339, phosphates de sodium, Orthophosphates de sodium, Orthophosphate de sodium, Phosphate de sodium
-hr: E339, natrijevi fosfati
+hr: E339, natrijevi fosfati, natrijev fosfat
 hu: E339, Nátrium-foszfátok, nátrium-foszfát
 it: E339, fosfati di sodio, Fosfato di sodio
 ja: E339, リン酸塩
 lt: E339, Natrio fosfatas
 lv: E339, Nātrija fosfāts
 mt: E339, Fosfat tas-sodju
+nb: E339, natriumfosfater
 nl: E339, natriumfosfaten, Natriumorthofosfaten, Natriumfosfaat
 nn: E339, natriumfosfat
 pl: E339, Fosforan sodu, fosforany sodu
 pt: E339, fosfatos de sódio, Fosfato de sódio
 ro: E339, Fosfat de sodiu, fosfați de sodiu
 ru: E339, Натрия фосфаты, Фосфат натрия, Ортофосфат натрия
-sk: E339, Fosforečnan sodný
-sl: E339, natrijev fosfat
+sk: E339, Fosforečnan sodný, fosforečnany sodné
+sl: E339, natrijev fosfat, natrijevi fosfati
+sr: E339, natrijum-fosfati
 sv: E339, Natriumfosfater, Natriumfosfat
 vi: E339, Natri phosphat
 zh: E339, 磷酸钠
@@ -9515,6 +9550,7 @@ en: E340, Potassium phosphates, potassium phosphate, E 340, E-340
 xx: E340
 bg: E340, Калиеви фосфати
 ca: E340, Fosfat de potassi, fosfats de potassi
+cs: E340, fosforečnany draselné
 de: E340, Kaliumphosphat, Kaliumphosphate
 es: E340, Fosfatos de potasio, Fosfato de potasio, Fosfato potásico
 fi: E340, Kaliumfosfaatti, Kaliumfosfaattia, kaliumfosfaatit
@@ -9526,6 +9562,7 @@ lt: E340, Kalio fosfatai
 lv: E340, Kālija fosfāti, kālija fosfāts
 ms: E340, Kalium Fosfat
 mt: E340, Fosfati tal-potassju, fosfat tal-potassju
+nb: E340, kaliumfosfater
 nl: E340, Kaliumorthofosfaten
 pl: E340, Fosforan potasu, fosforany potasu, dodatek do żywności E340
 pt: E340, Fosfato de potássio, Fosfatos de potássio, fosfato de potácio, fosfatos de potácio
@@ -9606,6 +9643,7 @@ ja: E340(ii), リン酸水素二カリウム
 lt: E340(ii), Dikalio fosfatas, Dikalio monofosfatas, antrinis kalio fosfatas, dikalio ortofosfatas
 lv: E340(ii), Dikālija fosfāts, Dikālija monofosfāts, Otrējais kālija fosfāts, Dikālija ortofosfāts
 mt: E340(ii), Fosfat dipotassiku, Monofosfat dipotassiku, Fosfat tal-potassju sekondarju, Ortofosfat dipotassiku
+nb: E340(ii), dikaliumfosfat
 nl: E340(ii), Dikaliumfosfaat, Dikaliummonofosfaat, secundair kaliumfosfaat, dikaliumorthofosfaat
 pl: E340(ii), Fosforan dipotasowy, Monofosforan dipotasowy, drugorzędowy fosforan potasu, ortofosforan dipotasowy
 pt: E340(ii), Fosfato dipotássico, Monofosfato dipotássico, fosfato secundário de potássio, ortofosfato dipotássico, fosfato dipotéssico
@@ -9675,7 +9713,7 @@ en: E341, Calcium phosphates, calcium phosphate, calcium phosphates, E 341, E-34
 xx: E341
 bg: E341, Калциеви фосфати, калциев фосфат, калциеви фосфати
 ca: E341, Fosfat de calci, Fosfats de calci, Fosfat càlcic, fosfat calcic
-cs: E341, CaPO4
+cs: E341, CaPO4, fosforečnany vápenaté
 da: E341, Kalciumfosfater, kalciumfosfat
 de: E341, Calciumphosphate, Calciumsalze der Orthophosphorsäure, Calciumorthophosphate, E 341
 el: E341, Φωσφορικά ασβέστια, φωσφορικό ασβέστιο
@@ -9683,12 +9721,13 @@ es: E341, Fosfatos de calcio, Fosfato de calcio, Fosfato cálcico, Sales Cálcic
 et: E341, Kaltsiumfosfaadid, kaltsiumfosfaat
 fi: E341, Kalsiumfosfaatit, kalsiumfosfaatit, kalsiumfosfaatti, Kalsiumfosfaattia, kalsiumfosfaatteja
 fr: E341, Phosphates de calcium, Orthophosphates de calcium, phosphates de calcium
-hr: E341, kalcijevi fosfati
+hr: E341, kalcijevi fosfati, kalcijev fosfat
 hu: E341, Kalcium-foszfátok, kalcium-foszfát, kalcium-foszfátok
 it: E341, Fosfati di calcio, Fosfato di calcio
 lt: E341, Kalcio fosfatai, kalcio fosfatas
 lv: E341, Kalcija fosfāti, kalcija fosfāts
 mt: E341, Fosfat tal-kalċju, fosfat tal-kalċju
+nb: E341, kalsiumfosfater, kalsiumfosfat
 nl: E341, Calciumfosfaten, Calciumorthofosfaten, calciumfosfaat
 pl: E341, Fosforan wapnia, Fosforany wapnia
 pt: E341, Fosfatos de cálcio, Fosfato de cálcio
@@ -9831,12 +9870,13 @@ ky: E341(iii), Кальций фосфаты
 lt: E341(iii), Trikalcio fosfatas
 lv: E341(iii), Trikalcija fosfāts
 mt: E341(iii), Fosfat trikalċiku
+nb: E341(iii), trikalsiumfosfat
 nl: E341(iii), Tricalciumfosfaat
 nn: E341(iii), trikalsiumfosfat
 pl: E341(iii), Fosforan trójwapniowy
 pt: E341(iii), Fosfato tricálcico
 ro: E341(iii), Fosfat tricalcic, Fosfat de calciu tribazic, Ortofosfat de calciu, Monofosfat hidroxi pentacalcic
-ru: E341(iii), e341iii
+ru: E341(iii), e341iii, трикальций фосфат
 sh: E341(iii), Trikalcijum fosfat
 sk: E341(iii), Fosforečnan trivápenatý
 sl: E341(iii), Trikalcijev fosfat
@@ -11086,14 +11126,15 @@ hr: E392, antioksidans ekstrakt ružmarina
 hu: E392, Rozmaringkivonatok
 it: E392, Estratti di rosmarino, estratto di rosmarino
 lt: E392, Rozmarinų ekstraktai
-lv: E392, Ekstrakti no rozmarīna
+lv: E392, Ekstrakti no rozmarīna, rozmarīna ekstrakts
 mt: E392, Estratti tar-rosmarin
-nl: E392, Extracten van rozemarijn, rozemarijnextract
+nl: E392, Extracten van rozemarijn, rozemarijnextract, rozemarijnextracten
 pl: E392, Ekstrakty z rozmarynu, wyciągi z rozmarynu, ekstrakty rozmarynu, ekstrakt rozmarynu, ekstrakt z rozmarynu, wyciąg z rozmarynu
 pt: E392, Extractos de rosmaninho
 ro: E392, Extracte de rozmarin, extract de rozmarin
 sk: E392, Extrakty z rozmarínu
 sl: E392, Izvlečki rožmarina
+sr: E392, ekstrakt ruzmarina, ekstrakti ruzmarina
 sv: E392, Extrakt av rosmarin, rosmarinextrakt
 description:en: Derived from Rosmarinus officinalis, a Mediterranean evergreen shrub cultivated widely across Europe, North Africa, and increasingly in Asia and the Americas. The extract is produced by drying rosemary leaves and processing them through solvent or CO₂ extraction to isolate concentrated compounds, primarily carnosic acid and rosmarinic acid. It carries a robust, herbaceous flavor with piney, slightly peppery, and mildly bitter notes. Commonly used as a natural antioxidant and preservative in processed meats, oils, snacks, and sauces, it helps extend shelf life by slowing oxidation. Nutritionally, rosemary extract contains trace polyphenols and antioxidant compounds, though it's typically used in amounts too small to contribute meaningfully to daily nutrient intake.
 e_number:en: 392
@@ -11155,7 +11196,7 @@ xx: E401
 ar: E401, ألجينات الصوديوم
 bg: E401, Натриев алгинат
 ca: E401, Alginat de sodi, alginat sòdic
-cs: E401, Alginan sodný
+cs: E401, Alginan sodný, alginát sodný
 da: E401, Natriumalginat
 de: E401, Natriumalginat
 el: E401, Αλγινικο νατριο
@@ -11163,7 +11204,7 @@ es: E401, alginato sódico, alginato de sodio
 et: E401, Naatriumalginaat
 fi: E401, natriumalginaatti, natriumalginaattia
 fr: E401, alginate de sodium
-hr: E401
+hr: E401, natrijev alginat
 hu: E401, Nátrium-alginát
 it: E401, alginato di sodio, sodio alginato
 ja: E401, アルギン酸ナトリウム, アルギン酸Na, アルギン酸Ｎａ
@@ -11178,6 +11219,7 @@ ro: E401, alginat de sodiu
 ru: E401, альгинат натрия
 sk: E401, Alginát sodný
 sl: E401, Natrijev alginat
+sr: E401, natrijum alginat
 sv: E401, natriumalginat
 uk: E401, Альгінат натрію
 additives_classes:en: en:carrier, en:emulsifier, en:humectant, en:sequestrant, en:stabiliser, en:thickener
@@ -11376,7 +11418,7 @@ pa: E406, ਐਗਾਰ
 pl: E406, Agar, Geloza, agar japoński, karuk bengalski, cejloński, chiński lub japoński, Agar-agar
 pt: E406, Agar, Ágar-ágar, Agarófita, Agarose
 ro: E406, Agar, Agar-agar, Geloză
-ru: E406, Агар, стабилизатор-агар, стабилизатор агар
+ru: E406, Агар, стабилизатор-агар, стабилизатор агар, агар агар
 sh: E406, Agar
 sk: E406, Agar
 sl: E406, Agar
@@ -11463,6 +11505,7 @@ ro: E407, Caragenan, carrageenan, caragenani
 ru: E407, Каррагинан и его соли, Каррагинан, Ирландский мох, Карраген
 sk: E407, Karagénan, Karagén
 sl: E407, Karagenan
+sr: E407, karagenan
 sv: E407, Karragenan
 sw: E407, Karragenan
 ta: E407, கராகீனன்
@@ -11500,7 +11543,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Carrageenan
 en: E407a, Processed eucheuma seaweed
 xx: E407a
 bg: E407a, Обработени eucheuma водорасли
-cs: E407a, Guma eucheuma / afinát řasy eucheuma, Zpracovaná řasa eucheuma
+cs: E407a, Guma eucheuma / afinát řasy eucheuma, Zpracovaná řasa eucheuma, guma euchema
 da: E407a, Forarbejdet eucheuma-tang
 de: E407a, Verarbeitete Euchema-Algen
 el: E407a, Τροποποιημενα φυκη eucheuma
@@ -11588,15 +11631,18 @@ ro: E410, Gumă din semințe de carruba, Gumă din semințe de roșcov, gumă de
 ru: E410, Камедь рожкового дерева
 sk: E410, Karobová guma, Guma z karobových bôbov
 sl: E410, Gumi iz zrn rožičevca
+sr: E410, guma iz semena rogača
 uk: E410, Камедь рожкового дерева
 zh: E410, 刺槐豆膠
 # synchronised with wikidata 22-08-2020
 additives_classes:en: en:emulsifier, en:stabiliser, en:thickener
+description:en: Locust bean gum (E410), also called carob gum, is a plant-derived hydrocolloid obtained from the endosperm of carob tree (Ceratonia siliqua) seeds, cultivated mainly around the Mediterranean, notably in Spain, Portugal, Italy, Morocco, and Turkey. Production involves removing the seed husk, separating the endosperm, milling it into a fine powder, and sometimes purifying it with alcohol. It is odorless and neutral in taste. Used worldwide as a thickener, stabilizer, and gelling agent, it appears in ice cream, cheeses, sauces, bakery fillings, and pet food. Nutritionally, it is almost entirely galactomannan soluble fiber, with negligible calories, protein, or fat at typical use levels.
 e_number:en: 410
 efsa_evaluation:en: Re‐evaluation of locust bean gum (E 410) as a food additive
 efsa_evaluation_adi_established:en: en:no
 efsa_evaluation_date:en: 2017/01/20
 efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2017.4646
+nova:en: 4
 organic_eu:en: authorized
 vegan:en: yes
 vegetarian:en: yes
@@ -11622,23 +11668,24 @@ da: E412, Guargummi
 de: E412, Guarkernmehl, Cyamopsis-Gummi, Guaran, Guakernmehl, Guarkernmehl
 el: E412, Κομμι γκουαρ, Κόμμι κυάμοψης
 es: E412, Goma guar, Goma de guar, Goma de Cyamopsis, Goma de jaguar, Harina de guar
-et: E412, Guarkummi
+et: E412, Guarkummi, guargummi
 fi: E412, Guarkumi, Cyamopsiskumi, Guarkumia, Cyamopsiskumia, guarjauho
 fr: E412, Gomme de guar, gomme guar, gommes de guar, gomme de jaguar, Gomme cyamopsis, Farine de guar, CAS 9000-30-0, Farine Galligum de Guar, GALLIGUM G, Gyamopsis Tetragonolobus, farine de graines de guar, guar, farine de graine de guar, farine de guar
 hr: E412, guar guma
 hu: E412, Guargumi, Gum cyamopsis, guarenyv, guargyanta, guarmézga, guarliszt, guar liszt
 it: E412, Gomma di guar, Farina di semi di guar, Gomma cyamopsis, Guarano, Farina di guar
-lt: E412, Pupenių derva, Cyamopsis derva, Pupenių lipai
+lt: E412, Pupenių derva, Cyamopsis derva, Pupenių lipai, guaro guma
 lv: E412, Guāra sveķi, Ciamopsis sveķi
 mt: E412, Gomma tal-guar, Gomma cyamopsis
-nb: E412, Guarkjernemel
+nb: E412, Guarkjernemel, guargummi
 nl: E412, Guarpitmeel, Cyamopsisgom, Guargom
 pl: E412, Guma guar, Guma cyamopsis
 pt: E412, Goma de guar, Goma de cyamopsis, Goma guar
 ro: E412, Gumă de guar, Gumă de Cyamopsis
 ru: E412, Гуаровая камедь, Гуаран
-sk: E412, Guarová guma, Guma cyamopsis
+sk: E412, Guarová guma, Guma cyamopsis, guma guar
 sl: E412, Guar gumi, guma cyamopsis
+sr: E412, guar guma
 sv: E412, Guarkärnmjöl, Guargummi, Guarmjöl, Guarkärnsmjöl
 tr: E412, Guar zamkı, Guar gam, Guar gum, Guar gamı
 additives_classes:en: en:emulsifier, en:stabiliser, en:thickener
@@ -11727,7 +11774,7 @@ ko: E414, 아라비아검
 lt: E414, Akacijų derva (gumiarabikas), Gumiarabikas, Akacijų derva, tirštiklis akacijų derva
 lv: E414, Akācijas sveķi
 mt: E414, Gomma tal-akaċja
-nb: E414, gummi arabikum
+nb: E414, gummi arabikum, gummi arabicum, akasiegummi, arabisk gummi
 nl: E414, Arabische gom
 oc: E414, Goma arabica
 pl: E414, Guma akacjowa, Guma arabska
@@ -11735,8 +11782,9 @@ pt: E414, Goma arábica, Goma-arábica
 ro: E414, Gumă arabică, gumă de acacia
 ru: E414, Гуммиарабик
 sk: E414, Arabská guma
-sl: E414, Akacijeva guma
-sv: E414, gummi arabicum, akaciagummi, gummiarabikum
+sl: E414, Akacijeva guma, gumi arabikum
+sr: E414, akacija guma
+sv: E414, gummi arabicum, akaciagummi, gummiarabikum, arabiskt gummi
 tr: E414, Arap zamkı
 uk: E414, Гуміарабік
 uz: E414, Aqoqiyo
@@ -11774,10 +11822,10 @@ cs: E415, Xanthan, Xanthanová guma, Xantan
 da: E415, xanthangummi, xanthan-gummi
 de: E415, Xanthan, Xanthangummi, E 415, Xantan
 el: E415, Ξανθανικο κομμι, uc
-es: E415, Goma xantana, Xantano, Xantana, goma de xantano, goma xantica, E 415
+es: E415, Goma xantana, Xantano, Xantana, goma de xantano, goma xántica, goma xantan, E 415
 et: E415, Ksantaankummi, Ksantaan
 fa: E415, صمغ زانتان
-fi: E415, Ksantaanikumi, Ksantaanikumia
+fi: E415, Ksantaanikumi, Ksantaanikumia, ksantaani
 fr: E415, Gomme xanthane, gomme de xanthane, gomme de maïs, gommes xanthane, gommes de xanthane, Xanthane, CAS 11138-66-2, Xanthan gum, goma xantana, xantano, Gummi xanthanum, Xanthomonas gum, 11138-66-2, C35H49O29
 gl: E415, Xantano
 he: E415, קסנטן גאם
@@ -11797,8 +11845,9 @@ pl: E415, Guma ksantanowa
 pt: E415, Goma xantana, goma xanthano
 ro: E415, Gumă de xantan, gumă xantan
 ru: E415, Ксантановая камедь, Ксантан, Е415
-sk: E415, Xantánová živica
+sk: E415, Xantánová živica, xantánová guma
 sl: E415, Ksantan gumi
+sr: E415, ksantan guma
 sv: E415, Xantangummi, Xantan, Xanthangummi
 tr: E415, Ksantan zamkı, Ksantan gam, Ksantan gum, Ksantan gamı
 zh: E415, 黄原胶
@@ -11868,7 +11917,7 @@ el: E417, Κομμι ταρα
 es: E417, Goma tara
 et: E417, Tarakummi
 fi: E417, Tarakumi, Tarakumia
-fr: E417, Gomme tara, caroube du pérou, CAS 39300-88-4, Tara gum
+fr: E417, Gomme tara, caroube du pérou, CAS 39300-88-4, Tara gum, tara
 hr: E417
 hu: E417, Taramagliszt, Taramag liszt
 it: E417, Gomma di tara
@@ -11879,6 +11928,7 @@ nl: E417, Taragom
 pl: E417, Guma tara
 pt: E417, Goma de tara
 ro: E417, Gumă tara
+ru: E417, камедь тары, тары камедь
 sk: E417, Guma tara
 sl: E417, Tara gumi
 sv: E417, Taragummi, Tarakärnmjöl
@@ -11915,10 +11965,12 @@ ja: E418, ゲランガム
 lt: E418, Gelano derva
 lv: E418, Želena sveķi
 mt: E418, Gomma ġellan
+nb: E418, gellan-gummi, gellangummi
 nl: E418, Gellangom
 pl: E418, Guma gellan
 pt: E418, Goma gelana
 ro: E418, Gumă gellan
+ru: E418, геллановая камедь
 sk: E418, Guma gellan
 sl: E418, Gelanski gumi
 sv: E418, Gellangummi
@@ -12022,8 +12074,9 @@ pl: E420, Sorbitole, Sorbitol
 pt: E420, Sorbitol, sorbitóis
 ro: E420, Sorbitol, sorbitoli
 ru: E420, Сорбит, сорбитовый сироп, Сорбитол, Глюцит
-sk: E420, Sorbitol
-sl: E420, Sorbitol
+sk: E420, Sorbitol, sorbitoly
+sl: E420, Sorbitol, sorbitoli
+sr: E420, sorbitol
 sv: E420, Sorbitol, D-sorbitol, D-glukitol, Sorbitoler
 tr: E420, Sorbitol, Sorbitol şurubu
 additives_classes:en: en:humectant, en:sequestrant, en:stabiliser, en:sweetener, en:thickener
@@ -12079,6 +12132,7 @@ it: E420(ii), sciroppo di sorbitolo
 lt: E420(ii), sorbitolio sirupas
 lv: E420(ii), Sorbīta sīrups
 mt: E420(ii), ġulepp tas-sorbitol
+nb: E420(ii), sorbitolsirup
 nl: E420(ii), Sorbitolstroop
 pl: E420(ii), Syrop sorbitolowy
 pt: E420(ii), xarope de sorbitol
@@ -12196,7 +12250,7 @@ ml: E422, ഗ്ലിസറിൻ
 ms: E422, Gliserol
 mt: E422, Gliċerol, Gliċerin
 my: E422, ဂလစ်ဆရင်း
-nb: E422, Glycerol
+nb: E422, Glycerol, glyserol
 ne: E422, ग्लिसेरोल
 nl: E422, Glycerol, glycerine
 nn: E422, glyserol
@@ -12208,7 +12262,7 @@ ru: E422, глицерин
 sh: E422, Glicerol
 sk: E422, Glycerol, Glycerín
 sl: E422, Glicerol, glicerin
-sr: E422, глицерол
+sr: E422, глицерол, glicerol
 su: Gliserol
 sv: E422, Glycerol, Propantriol, glycerin
 ta: E422, கிளிசரால்
@@ -12475,7 +12529,7 @@ ru: E428, желатин, пищевой желатин
 sk: E428, Želatína
 sl: E428, Želatina
 sq: E428, xhelatinë
-sr: E428, Желатин
+sr: E428, Желатин, želatin
 sv: E428, gelatin
 th: E428, เจลาติน
 tr: E428, Jelatin
@@ -12863,9 +12917,9 @@ ja: E440, ペクチン
 kk: E440, Пектин
 ko: E440, 펙틴
 ky: E440, Пектиндер
-lt: E440, Pektinas
-lv: E440, pektīnvielas
-nb: E440, Pektiner
+lt: E440, Pektinas, pektinai
+lv: E440, pektīnvielas, pektīns
+nb: E440, Pektiner, pektin
 nl: E440, Pectine, pectines, pectinen
 nn: E440, pektin
 pl: E440, Pektyny, Pektyna
@@ -12873,9 +12927,9 @@ pt: E440, Pectina, pectinas
 ro: E440, Pectină, pectina, pectine
 ru: E440, Пектин, Пектиновые вещества, Пектиновое вещество, Пектины
 sh: E440, Pektin
-sk: E440, Pektín
-sl: E440, Pektin
-sr: E440, пектин
+sk: E440, Pektín, pektíny
+sl: E440, Pektin, pektini
+sr: E440, пектин, pektin, pektini
 sv: E440, Pektiner, Pektin
 ta: E440, பெக்டின்
 th: E440, เพกทิน
@@ -13093,7 +13147,7 @@ wikidata:en: Q410537
 
 en: E445, Glycerol esters of wood rosin, Glycerol ester of wood rosin, glyceryl abietate, ester gum
 xx: E445
-bg: E445, Глицеролови естери на дървесна смола
+bg: E445, Глицеролови естери на дървесна смола, глицеролови естери на дървесни смоли
 ca: E445, Èster glicèrid de la colofònia de fusta
 cs: E445, Glycerolestery dřevných pryskyřic
 da: E445, Glycerolestere af fyrreharpiks
@@ -13115,8 +13169,9 @@ nl: E445, Glycerolesters van houthars
 pl: E445, Estry glicerolu i żywicy roślinnej
 pt: E445, Ésteres de glicerol da colofónia
 ro: E445, Esteri glicerinici ai colofoniului din lemn, Esteri glicerici ai răşinilor din lemn, Esteri glicerici ai răşinilor de lemn
+ru: E445, эфиры глицерина и смоляных кислот
 sk: E445, Glycerolestery živíc z dreva
-sl: E445, Glicerolni estri lesne smole
+sl: E445, Glicerolni estri lesne smole, glicerolni estri lesnih smol
 sv: E445, Glycerolestrar av trähartser
 additives_classes:en: en:emulsifier, en:stabiliser
 e_number:en: 445
@@ -13401,7 +13456,7 @@ ru: пирофосфат магния
 sk: pyrofosforečnan horečnatý
 sl: magnezijev pirofosfat
 sq: pirofosfat magnezi
-sr: магнезијум пирофосфат
+sr: E546, магнезијум пирофосфат
 sv: magnesiumpyrofosfat
 tr: magnezyum pirofosfat
 uk: пірофосфат магнію
@@ -13471,7 +13526,7 @@ en: E450, Diphosphates, Pyrophosphate, diphosphate, E-450, e 450, e450 stabilize
 xx: E450
 ar: E450, ثنائي الفوسفات
 az: E450, Difosfat
-bg: E450, Дифосфат, дифосфати, стабилизатор E450
+bg: E450, Дифосфат, дифосфати, стабилизатор E450, натриев дифосфат
 ca: E450, Difosfat
 cs: E450, Difosfát, difosforečnany
 da: E450, diphosphater
@@ -13479,7 +13534,7 @@ de: E450, Diphosphate, Diphosphat, Stabilisator E450
 el: E450, Διφωσφορικά άλατα
 eo: E450, Du fosfato
 es: E450, Difosfatos, Difosfato, Pirofosfato, estabilizante e450
-et: E450, Difosfaat
+et: E450, Difosfaat, difosfaadid
 fa: E450, دی فسفات, پیروفسفات
 fi: E450, Difosfaatit, Pyrofosfaatti, Difosfaatteja, Pyrofosfaattia
 fr: E450, Diphosphates, Sels métalliques de diphosphates, Pyrophosphates, Diphosphate, Pyrophosphate, dipolyphosphate, stabilisant e450
@@ -13492,19 +13547,19 @@ id: E450, Difosfat
 it: E450, Pirofosfato, difosfati, stabilizzante e450
 ja: E450, 二リン酸塩, ピロリン酸塩
 ko: E450, 디포스페이트
-lt: E450, Difosfatas, emulsiklis difosfatai, stabilizatorius e450, stabilizatoriai e450
+lt: E450, Difosfatas, emulsiklis difosfatai, stabilizatorius e450, stabilizatoriai e450, difosfatai
 lv: E450, Difosfāts
 mk: E450, Дифосфати
 mt: E450, Difosfat
 nb: E450, Difosfater, Difosfat
-nl: E450, difosfaat, Pyrofosfaat, stabilisator e450
+nl: E450, difosfaat, Pyrofosfaat, stabilisator e450, difosfaten
 pl: E450, Difosforany, Pirofosforany, difosforan
 pt: E450, Pirofosfato, difosfato, estabilizante e450
 ro: E450, difosfați, difosfat de sodiu, pirofosfat de sodiu
 ru: E450, Пирофосфаты, Пирофосфат, двузамещенный пирофосфат натрия, трехзамещенный пирофосфат натрия, тетранатрийпирофосфат, двузамещенный пирофосфат калия, тетракалийдифосфат, дикальцийпирофосфат, кальцийдигидропирофосфат
 sk: E450, Difosfáty, difosforečnany
 sl: E450, Difosfati
-sr: E450, Дифосфати
+sr: E450, Дифосфати, difosfati
 sv: E450, Difosfater, Pyrofosfat
 th: E450, ไดฟอสเฟต
 tr: E450, Difosfat
@@ -13529,7 +13584,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pyrophosphate
 en: E450(i), Disodium diphosphate, Sodium Acid Pyrophosphate, sapp, disodium dihydrogen pyrophosphate, disodium pyrophosphate, sodium acid pyrophosphate, disodium diphosphate, disodium dihydrogen diphosphate
 xx: E450(i)
 ar: E450(i), بيروفوسفات ثنائي الصوديوم
-bg: E450(i), Динатриев дифосфат
+bg: E450(i), Динатриев дифосфат, натриев кисел пирофосфат
 ca: E450(i), difosfat de disodi
 cs: E450(i)diphosphate-disodique, Dihydrogendifosforečnan disodný
 da: E450(i), Dinatriumdiphosphat
@@ -13547,6 +13602,7 @@ ja: E450(i), ピロリン酸ナトリウム, ピロリン酸Na, ピロリン酸�
 lt: E450(i), Dinatrio difosfatas
 lv: E450(i), Dinātrija difosfāts
 mt: E450(i), Difosfat disodiku, Difosfat didroġenat disodiku, Pirofosfat didroġenat disodiku, Pirofosfat tal-aċidu tas-sodju
+nb: E450(i), natriumdifosfat, dinatriumdifosfat
 nl: E450(i), Dinatriumdifosfaat, zuurnatriumpyrofosfaat
 pl: E450(i), Difosforan disodowy, Difosforan diwodoro-disodowy, pirofosforan diwodoro-disodowy, kwaśny pirofosforan sodu
 pt: E450(i), Difosfato dissódico
@@ -13555,7 +13611,7 @@ ru: E450(i), дигидропирофосфат натрия
 sh: E450(i), Dinatrijum pirofosfat
 sk: E450(i), Difosforečnan disodný
 sl: E450(i), Dinatrijev difosfat
-sr: E450(i), Dinatrijum pirofosfat
+sr: E450(i), Dinatrijum pirofosfat, dinatrijum difosfat
 sv: E450(i), Dinatriumdifosfat, Dinatriumdivätedifosfat, dinatriumdivätepyrofosfat, natriumpyrofosfatsyra
 vi: E450(i), Natri đihiđropyrophotphat
 zh: E450(i), 酸式焦磷酸钠
@@ -13840,7 +13896,7 @@ da: E451, Triphosphater, Triphosphat
 de: E451, Tripolyphosphat, Triphosphate
 el: E451, Τριφωσφορικο, Τριπολυφωσφορικό
 es: E451, Tripolifosfatos, trifosfatos
-et: E451, Trifosfaadid
+et: E451, Trifosfaadid, trifosfaat
 fi: E451, Trifosfaatit, Trifosfaatteja
 fr: E451, Triphosphates, Tripolyphosphates
 hr: E451, trifosfati, tripolifosfati, trifosfat, trifosfat pojačivač okusa
@@ -13857,10 +13913,10 @@ nl: E451, Trifosfaten, Trifosfaat
 pl: E451, Trifosforany, Trifosforan
 pt: E451, Trifosfatos, trifosfato, polifosfatos, tripolifosfato
 ro: E451, trifosfați, trifosfați de sodiu
-ru: E451, Tрифосфаты
+ru: E451, Tрифосфаты, трифосфаты
 sk: E451, Trifosforečnany
 sl: E451, Trifosfati
-sr: E451, Трифосфати
+sr: E451, Трифосфати, trifosfati
 sv: E451, Trifosfater, Trifosfat
 th: E451, ไตรฟอสเฟต
 tr: E451, Trifosfatlar
@@ -14027,6 +14083,7 @@ nl: E452(i), Natriumpolyfosfaat
 pl: E452(i), Polifosforan sodu
 pt: E452(i), Sodium polyphosphate, polifosfato de sódio
 ro: E452(i), Polifosfat de sodiu
+ru: E452(i), полифосфат натрия
 sk: E452(i), Polyfosforečnan sodný
 sl: E452(i), Natrijev polifosfat
 sv: E452(i), Natriumpolyfosfat
@@ -14363,7 +14420,7 @@ bg: E460, Целулоза
 bn: E460, সেলুলোজ
 bs: E460, Celuloza
 ca: E460, Cel·lulosa, cellulosa
-cs: E460, Celulóza
+cs: E460, Celulóza, celulosa
 cy: E460, Seliwlos
 da: E460, Cellulose
 de: E460, Cellulose
@@ -14467,6 +14524,7 @@ pt: E460(i), Celulose microcristalina
 ro: E460(i), Celuloză microcristalină
 sk: E460(i), Mikrokryštalická celulóza
 sl: E460(i), Mikrokristalna celuloza
+sr: E460(i), mikrokristalna celuloza
 sv: E460(i), Mikrokristallin cellulosa
 additives_classes:en: en:carrier, en:emulsifier, en:humectant, en:stabiliser, en:thickener
 anses_additives_of_interest:en: yes
@@ -14507,7 +14565,7 @@ xx: E461
 ar: E461, ميثيل السليولوز
 bg: E461, Метил целулоза
 ca: E461, Metilcel·lulosa, metilcellulosa
-cs: E461, Methylcelulóza, metylcelulóza
+cs: E461, Methylcelulóza, metylcelulóza, methylcelulosa
 da: E461, methylcellulose
 de: E461, Methylcellulose
 el: E461, Μεθυλοκυτταρινη
@@ -14515,7 +14573,7 @@ es: E461, Metilcelulosa
 et: E461, Metüültselluloos
 fa: E461, متیل سلولز
 fi: E461, Metyyliselluloosa, Metyyliselluloosaa
-fr: E461, méthylcellulose
+fr: E461, méthylcellulose, méthyl-cellulose
 ga: E461, ceallalós carbocsaimeitile
 hr: E461, metilceluloza, metil celuloza
 hu: E461, Metil-cellulóz
@@ -14524,12 +14582,13 @@ ja: E461, メチルセルロース
 lt: E461, Metilceliuliozė
 lv: E461, Metilceluloze
 mt: E461, Ċelluloża metilika
+nb: E461, metylcellulose
 nl: E461, Methylcellulose
 pl: E461, Metyloceluloza
 pt: E461, Metilcelulose
 ro: E461, Metilceluloză
 ru: E461, метилцеллюлоза
-sk: E461, Metyloceluloza
+sk: E461, Metyloceluloza, metylcelulóza
 sl: E461, Metilceluloza
 sv: E461, Metylcellulosa
 uk: E461, Метилцелюлоза
@@ -14627,7 +14686,7 @@ fr: E464, Hydroxypropylméthylcellulose, Hypromellose, Hydroxypropyl methyl cell
 hr: E464, hidroksipropil metil celuloza, hidroksipropilmetilirana celuloza
 hu: E464, Hidroxi-propil-metil-cellulóz, Hidroxipropil-metilcellulóz
 id: E464, Hydroxypropyl methylcellulose
-it: E464, Idrossipropilmetilcellulosa
+it: E464, Idrossipropilmetilcellulosa, idrossi-propil-metilcellulosa, idrossi propil metil cellulosa
 ja: E464, ヒプロメロース
 ko: E464, 하이프로멜로스
 lt: E464, Hidroksipropilmetilceliuliozė
@@ -14696,7 +14755,7 @@ wikidata:en: Q18579463
 en: E466, Sodium carboxy methyl cellulose, sodium carboxymethylcellulose, carboxy methyl cellulose, Carboxymethylcellulose, cellulose gum, carboxymethyl cellulose, CMC, NaCMC
 xx: E466
 ar: E466, كربوكسي ميثيل السليولوز
-bg: E466, Натриева карбокси метил целулоза, карбокси метил целулоза, целулозна гума, CMC, NaCMC
+bg: E466, Натриева карбокси метил целулоза, карбокси метил целулоза, целулозна гума, CMC, NaCMC, карбоксиметил целулоза
 ca: E466, Carboximetil cel·lulosa sòdica, Carboximetil cel·lulosa, Carboximetilcellulosa sòdica
 cs: E466, Sodná sůl karboxymethylcelulosy, karboxymethylcelulosa, celulosová guma, CMC, NaCMC, Karboxymethylcelulóza, Karboxymetylcelulóza, Karboxymetylcelulosa, E 466
 da: E466, Natriumcarboxymethylcellulose, carboxymethylcellulose, Cellulosegummi
@@ -14706,21 +14765,23 @@ es: E466, Carboximetilcelulosa sódica, carboximetil celulosa de sodio, carboxim
 et: E466, Naatriumkarboksümetüültselluloos, Karboksümetüültselluloos
 fa: E466, کربوکسی متیل سلولز
 fi: E466, Karboksimetyyliselluloosa, Natriumkarboksimetyyliselluloosa, CMC, selluloosakumi, Karboksimetyyliselluloosaa, Natriumkarboksimetyyliselluloosaa, selluloosakumia
-fr: E466, Carboxyméthylcellulose, Gomme cellulosique, CMC sodique, CMC, Carboxyméthylcellulose sodique, Carboxyméthylcellulose de sodium, Carboxyméthyl-cellulose sodique, Gomme de cellulose, Gommes de cellulose, épaississant 466, NaCMC, Carboxyméthyl cellulose, Carmellose sodique, Carboxyle méthyle cellulose
-hr: E466, karboksi metil celuloza, celulozna guma, natrij karboksimetil celuloza, natrijeva karboksi metil celuloza
+fr: E466, Carboxyméthylcellulose, Gomme cellulosique, CMC sodique, CMC, Carboxyméthylcellulose sodique, Carboxyméthylcellulose de sodium, Carboxyméthyl-cellulose sodique, Gomme de cellulose, Gommes de cellulose, épaississant 466, NaCMC, Carboxyméthyl cellulose, Carmellose sodique, Carboxyle méthyle cellulose, carboxy méthyl cellulose
+hr: E466, karboksi metil celuloza, celulozna guma, natrij karboksimetil celuloza, natrijeva karboksi metil celuloza, natrijeva karboksimetil celuloza
 hu: E466, Nátrium-karboxi-metil-cellulóz, karboxi-metil-cellulóz, cellulózgumi, CMC, NaCMC, Karboximetil-cellulóz
 it: E466, Carbossimetilcellulosa sodica, carbossimetilcellulosa, gomma di cellulosa, CMC, NaCMC
 ja: E466, カルボキシメチルセルロース
 lt: E466, Natrio karboksimetilceliuliozė, karboksimetilceliuliozė, celiuliozės derva, CMC, NaCMC
 lv: E466, Nātrija karboksimetilceluloze, karboksimetilceluloze, celulozes sveķi, CMC, NaCMC
 mt: E466, Ċelluloża karbossimetilika tas-sodju, ċelluloża karbossimetilika, gomma taċ-ċelluloża, CMC, NaCMC
+nb: E466, cellulosegummi
 nl: E466, Natriumcarboxymethylcellulose, carboxymethylcellulose, cellulosegom, natriumcarboxylmethylcellulose
 pl: E466, Sól sodowa karboksymetylocelulozy, karboksymetyloceluloza, guma celulozowa, CMC, NaCMC
 pt: E466, Carboximetilcelulose de sódio, carboximetilcelulose, goma de celulose, CMC, NaCMC
 ro: E466, Carboximetilceluloză de sodiu, carboximetilceluloză, gumă de celuloză, CMC, NaCMC, carboximetilceluloză sodică
-ru: E466, Карбоксиметилцеллюлоза
+ru: E466, Карбоксиметилцеллюлоза, камедь целлюлозы
 sk: E466, Sodná soľ karboxymetylcelulózy, karboxymetylcelulóza, celulózová guma, CMC, NaCMC
 sl: E466, Natrijeva karboksimetil celuloza, karboksimetil celuloza, celulozni gumi, CMC, NaCMC
+sr: E466, celulozna guma
 sv: E466, Karboximetylcellulosa, natriumkarboximetylcellulosa, cellulosagummi, CMC, NaCMC
 uk: E466, Карбоксиметилцелюлоза
 zh: E466, 羧甲基纖維素
@@ -15058,7 +15119,7 @@ es: E470b, Sales magnésicas de ácidos grasos, sales de magnesio de ácidos gra
 et: E470b, Rasvhapete magneesiumisoolad
 fi: E470b, Rasvahappojen magnesiumsuolat, Rasvahappojen magnesiumsuoloja
 fr: E470b, Sels de magnésium d'acides gras, Sel de magnésium d'acides gras
-hr: E470b, magn soli masnih kiselina
+hr: E470b, magn soli masnih kiselina, magnezijeve soli masnih kiselina
 hu: E470b, Zsírsavak magnéziumsói
 it: E470b, Sali di magnesio degli acidi grassi
 lt: E470b, Magnesium salts of fatty acids
@@ -15089,7 +15150,7 @@ de: E471, Mono- und Diglyceride von Speisefettsäuren, Glycerylmonostearat, Glyc
 el: E471, Μονο- και διγλυκεριδια λιπαρων οξεων, Μονοστεατικό γλυκερύλιο, μονοπαλμιτικό γλυκερύλιο, μονοελαϊκό γλυκερύλιο, μονοστεατίνη, μονοπαλμιτίνη
 es: E471, mono- y diglicéridos de ácidos grasos, Monoglicéridos y diglicéridos de ácidos grasos, Mono y diglicéridos de ácidos grasos, mono y diglicéridos de los ácidos grasos, Monodiglicéridos de ácidos grasos, Monoestearato de glicerilo, monopalmitato de glicerilo, monooleato de glicerilo, monoestearina, monopalmitina, monooleína
 et: E471, Rasvhapete mono- ja diglütseriidid, Glütserüülmonostearaat, glütserüülmonopalmitaat, glütserüülmonooleaat, monosteariin, monopalmitiin
-fi: E471, Rasvahappojen mono- ja diglyseridit, Glyseryylimonostearaatti, Glyseryylimonopalmitaatti, Glyseryylimono-oleaatti, Monosteariini, Monopalmitiini, Mono-oleiini
+fi: E471, Rasvahappojen mono- ja diglyseridit, Glyseryylimonostearaatti, Glyseryylimonopalmitaatti, Glyseryylimono-oleaatti, Monosteariini, Monopalmitiini, Mono-oleiini, rasvahappojen monoglyseridi, rasvahappojen monoglyseridit, rasvahappojen diglyseridi, rasvahappojen diglyseridit
 fr: E471, Mono- et diglycérides d'acides gras, Mono- et diglycérides, Mono- et diglycérides d'acides gras alimentaires, Monoglycérides et diglycérides d'acides gras, Mono et diglycérides d'acides gras, Monostéarate de glycérine, Monopalmitate de glycérine, Monooléate de glycérine, Monostéarine, monopalmitine, monooléine, Mono and diglycerides of fatty acids, glyceryl monostearate, glyceryl distearate , Monostéarine
 hr: E471, mono- i digliceridi masnih kiselina, mono - i digliceridi masnih kiselina, emuglator e471, monogliceridi i digliceridi masnih kiselina, monogliceridi i digliceridi masnih kiselina e471, mono- i diglicerida masnih kiselina, mono - i diglicerida masnih kiselina
 hu: E471, Zsírsavak mono- és digliceridjei, Gliceril-monosztearát, Gliceril-monopalmitát, Gliceril-monooleát, Monosztearin, monopalmitin, monoolein
@@ -15102,11 +15163,11 @@ nl: E471, Mono- en diglyceriden van vetzuren, Glycerylmonostearaat, glycerylmono
 nn: E471, mono- och diglycerider av fettsyror
 pl: E471, Mono- i diglicerydy kwasów tłuszczowych, monopalmitynian glicerolu, monooleinian glicerolu, monostearynian, monopalmitynian, monooleinian, glicerydy kwasów tłuszczowych
 pt: E471, Mono e diglicéridos de ácidos gordos, mono e diglicerídeos de ácidos gordos, Monoestearato de glicerilo, monopalmitato de glicerilo, monooleato de glicerilo, Monoestearina, monopalmitina, monooleína
-ro: E471, Mono- și digliceride ale acizilor grași, Monostearat de gliceril, Monopalmitat de gliceril, Monooleat de gliceril, Monostearină, Monopalmitină, Monooleină, monogliceride și digliceride ale acizilor grași, mono și digliceridele acizilor grași
+ro: E471, Mono- și digliceride ale acizilor grași, Monostearat de gliceril, Monopalmitat de gliceril, Monooleat de gliceril, Monostearină, Monopalmitină, Monooleină, monogliceride și digliceride ale acizilor grași, mono și digliceridele acizilor grași, monogliceride şi digliceride ale acizilor grasi
 ru: E471, Моно- и диглицериды жирных кислот, моно - и диглицериды жирных кислот, моно-и диглицериды жирных кислот, диглицериды жирных кислот, и диглицериды жирных кислот
 sk: E471, Mono- a diglyceridy mastných kyselín, Glycerylmonostearát, glycerilmonopalmitát, glycerylmonooleát, monostearín, monopalmitín, monooleín
 sl: E471, Mono- in digliceridi maščobnih kislin, gliceril monostearat, gliceril monopalmitat, gliceril monooleat, monostearin, monopalmitin, monoolein
-sr: E471, mono- i digleciridi masnih kiselina
+sr: E471, mono- i digleciridi masnih kiselina, monoi digliceridi masnih kiselina, mono i digliceridi masnih kiselina
 sv: E471, mono- och diglycerider av fettsyror, mono- och diglycerider av fett, mono- o diglycerider av fettsyror, glycerylmonostearat, glycerylmonopalmitat, glycerylmonooleat, monostearin, monopalmitin, monoolein
 th: โมโน- และไดกลีเซอไรด์ของกรดไขมัน
 additives_classes:en: en:emulsifier, en:stabiliser
@@ -15119,7 +15180,7 @@ wikidata:en: Q416711
 wikipedia:en: https://en.wikipedia.org/wiki/Mono-_and_diglycerides_of_fatty_acids
 
 < en: E471
-en: mono- and diglycerides of vegetable fatty acids
+en: mono- and diglycerides of vegetable fatty acids, vegetable origin E471
 sv: mono- och diglycerider av vegetabiliska fettsyror, E471 av vegetabiliskt fett, mono- och diglycerider av vegetabilisk fett, mono o diglycerider av fettsyror (vegetabilisk)
 vegan:en: maybe
 vegetarian:en: yes
@@ -15222,6 +15283,7 @@ ja: E472b, グリセリン乳酸脂肪酸エステル
 lt: E472b, Riebalų rūgščių mono- ir digliceridų pieno rūgšties esteriai
 lv: E472b, Taukskābju mono- un diglicerīdu pienskābes esteri
 mt: E472b, Esteri tal-aċidi lattiċi tal-mono- u d-digliċeridi tal-aċidi grassi
+nb: E472b, melkesyreestere av mono- og diglyserider av fettsyrer
 nl: E472b, Mono- en diglyceriden van vetzuren veresterd met melkzuur
 nn: E472b, Melkesyreester av mono- og diglyserider av næringsfettsyrer
 pl: E472b, Mono- i diglicerydy kwasów tłuszczowych estryfikowane kwasem mlekowym
@@ -15329,7 +15391,7 @@ et: E472e, Rasvhapete mono- ja diglütseriidide estrid mono- ja diatsetüülviin
 fi: E472e, Rasvahappojen mono- ja diglyseridien mono- ja diasetyyliviinihappoesterit, Rasvahappojen mono- ja diglyseridien mono- ja diasetyyliviinihappoestereitä, emulgointiaine e472e
 fr: E472e, Ester Monoacéthyltartrique de mono- et diglycérides d'acides gras, Esters monoacétyltartriques et diacétyltartriques des mono- et diglycérides d'acides gras, esters monoacétyltartrique et diacétyltartrique des mono- et diglycérides d'acides gras, DATEM, émulsifiant e472e, Esters mono- et diacétyltartriques de mono- et diglycérides, esters mono- et diacétyltartriques des mono- et diglycérides d'acides gras
 gl: E472e, Éster monoacetiltártrico de mono- e diglicéridos de ácidos graxos
-hr: E472e, monoglicerid
+hr: E472e, monoglicerid, mono i diacetilni esteri vinske kiseline mono i diglicerida masnih kiselina
 hu: E472e, Zsírsavak mono- és digliceridjeinek mono- és diacetil-borkősav-észterei
 it: E472e, Esteri mono- e diacetiltartarici di mono- e digliceridi degli acidi grassi, emulsionante E472e
 ja: E472e, グリセリンジアセチル酒石酸脂肪酸エステル
@@ -15344,8 +15406,8 @@ pt: E472e, Ésteres mono e diacetiltartáricos de mono e diglicéridos de ácido
 ro: E472e, Esteri ai acizilor mono- și diacetiltartric cu mono- și digliceridele acizilor grași
 ru: E472e, Эфиры глицерина диацетилвинной и жирных кислот
 sk: E472e, Estery mono- a diglyceridov mastných kyselín s kyselinou mono- a diacetylvínnou
-sl: E472e, E472e food additive
-sr: E472e, Моно- и диацетил тартаратни естери моно- и диглицерида масних киселина
+sl: E472e, E472e food additive, tartratni mono- in diacetilestri mono- in digliceridov maščobnih kislin
+sr: E472e, Моно- и диацетил тартаратни естери моно- и диглицерида масних киселина, estri mono- i diacetilvinske kiseline i mono- i diglicerida masnih kiselina, mono- i diacetil estri vinske kiseline mono i diglicerida masnih kiselina, mono i diacetil estri vinske kiseline
 sv: E472e, Mono- och diglyceriders mono- och diacetylvinsyraestrar, Diglyceriders diacetylvinsyraestrar, Mono- och diglyceriders diacetylvinsyraestrar, Monoglyceriders monoacetylvinsyraestrar
 tr: E472e, diasetiltartarik asit esters of mono- ve diglycerides of fatty asits
 uk: E472e, Естери гліцерину та діацетилвинної і жирних кислот
@@ -15542,7 +15604,7 @@ wikidata:en: Q18608931
 # origin:en:pork:en:maybe
 en: E475, Polyglycerol esters of fatty acids, Polyglycerol fatty acid esters
 xx: E475
-bg: E475, Полиглицеролови естери на мастни киселини
+bg: E475, Полиглицеролови естери на мастни киселини, полиглицеролови естери на мастните киселини
 ca: E475, Èster poliglicèrid d'àcids grassos
 cs: E475, Estery polyglycerolu s mastnými kyselinami
 da: E475, Polyglycerolestere af fedtsyrer
@@ -15566,6 +15628,7 @@ ro: E475, Esteri poliglicerici ai acizilor grași
 ru: E475, Полиглицериновые эфиры жирных кислот, e475, эфиры полиглицерина и жирных кислот, полиглицерина и жирных кислот эфиры
 sk: E475, Estery polyglycerolu s mastnými kyselinami
 sl: E475, Poliglicerolni estri maščobnih kislin
+sr: E475, poliglicerolni estri masnih kiselina
 sv: E475, Polyglycerolestrar av fettsyror
 additives_classes:en: en:emulsifier, en:stabiliser
 anses_additives_of_interest:en: yes
@@ -15583,7 +15646,7 @@ ar: E476, بولي غليسيرول بولي ريسينوليات
 bg: E476, Полиглицерол полирицинолеат, PGPR
 bs: E476, Poliglicerol poliricinoleat
 ca: E476, Poliricinoleat de poligliceril
-cs: E476, Polyglycerolpolyricinoleát
+cs: E476, Polyglycerolpolyricinoleát, polyglycerylpolyricinoleát
 da: E476, Polyglycerolpolyricinoleat
 de: E476, Polyglycerin-Polyricinoleat, PGPR
 el: E476, Πολυγλυκεριδια του πολυρικινελαϊκου οξεος
@@ -15603,11 +15666,11 @@ nl: E476, Polyglycerolpolyricinoleaat
 pl: E476, Polirycynooleinian poliglicerolu
 pt: E476, Polirricinoleato de poliglicerol
 ro: E476, Poliricinoleat de poliglicerol, poliricinoleat de poliglicerină
-ru: E476, Полиглицерол полирицинолеат
+ru: E476, Полиглицерол полирицинолеат, эфиры полиглицерина и взаимоэтерифицированных рициноловых кислот
 sh: E476, Poliglicerol poliricinoleat
 sk: E476, Polyglycerolpolyricínoleát
 sl: E476, Poliglicerol poliricinoleat
-sr: E476, Poliglicerol poliricinoleat
+sr: E476, Poliglicerol poliricinoleat, poliglicerolpoliricinoleat
 sv: E476, Polyglycerolpolyricinoleat
 additives_classes:en: en:emulsifier
 # sr-el:E476, Poliglicerol poliricinoleat
@@ -15716,7 +15779,7 @@ vegetarian:en: maybe
 
 en: E481, Sodium stearoyl-2-lactylate, Sodium stearoyl lactylate
 xx: E481
-bg: E481, Натриев стераоил-2-лактилат, Натриев стеароил лактилат
+bg: E481, Натриев стераоил-2-лактилат, Натриев стеароил лактилат, натриев стеароил 2 лактилат
 ca: E481, Estearoïl-2-lactilat de sodi, estearoïl-2-lactilat sòdic
 cs: E481, Stearoyl-2-mléčnan sodný, Stearoyllaktylát sodný
 da: E481, Natriumstearoyllactylat, Natriumstearoyllactylat
@@ -16115,7 +16178,7 @@ efsa_evaluation_date:en: 2017-05-05
 efsa_evaluation_exposure_95th_greater_than_adi:en: en:adults, elderly, adolescent, children, en:toddlers, infants
 efsa_evaluation_exposure_mean_greater_than_adi:en: en:children, en:toddlers
 efsa_evaluation_overexposure_risk:en: en:high
-efsa_evaluation_url:en: hhttps://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
+efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
 vegan:en: maybe
 vegetarian:en: maybe
 wikidata:en: Q907898
@@ -16157,7 +16220,7 @@ efsa_evaluation_date:en: 2017-05-05
 efsa_evaluation_exposure_95th_greater_than_adi:en: en:adults, elderly, adolescent, children, en:toddlers, infants
 efsa_evaluation_exposure_mean_greater_than_adi:en: en:children, en:toddlers
 efsa_evaluation_overexposure_risk:en: en:high
-efsa_evaluation_url:en: hhttps://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
+efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
 vegan:en: maybe
 vegetarian:en: maybe
 wikidata:en: Q1416224
@@ -16195,7 +16258,7 @@ efsa_evaluation_date:en: 2017-05-05
 efsa_evaluation_exposure_95th_greater_than_adi:en: en:adults, elderly, adolescent, children, en:toddlers, infants
 efsa_evaluation_exposure_mean_greater_than_adi:en: en:children, en:toddlers
 efsa_evaluation_overexposure_risk:en: en:high
-efsa_evaluation_url:en: hhttps://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
+efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
 vegan:en: maybe
 vegetarian:en: maybe
 wikidata:en: Q15427856
@@ -16233,7 +16296,7 @@ efsa_evaluation_date:en: 2017-05-05
 efsa_evaluation_exposure_95th_greater_than_adi:en: en:adults, elderly, adolescent, children, en:toddlers, infants
 efsa_evaluation_exposure_mean_greater_than_adi:en: en:children, en:toddlers
 efsa_evaluation_overexposure_risk:en: en:high
-efsa_evaluation_url:en: hhttps://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
+efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
 vegan:en: maybe
 vegetarian:en: maybe
 wikidata:en: Q18944664
@@ -16271,7 +16334,7 @@ efsa_evaluation_date:en: 2017-05-05
 efsa_evaluation_exposure_95th_greater_than_adi:en: en:adults, elderly, adolescent, children, en:toddlers, infants
 efsa_evaluation_exposure_mean_greater_than_adi:en: en:children, en:toddlers
 efsa_evaluation_overexposure_risk:en: en:high
-efsa_evaluation_url:en: hhttps://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
+efsa_evaluation_url:en: https://efsa.onlinelibrary.wiley.com/doi/epdf/10.2903/j.efsa.2017.4788
 from_palm_oil:en: maybe
 vegan:en: maybe
 vegetarian:en: maybe
@@ -16344,6 +16407,7 @@ ro: E500, Carbonati de sodiu, carbonați de sodiu
 ru: E500, Карбонаты натрия
 sk: E500, Uhličitany sodné
 sl: E500, Natrijevi karbonati
+sr: E500, natrijum karbonati
 sv: E500, natriumkarbonater
 tr: E500
 additives_classes:en: en:stabiliser, en:thickener
@@ -16477,10 +16541,10 @@ kk: E500(ii), Ас содасы
 kn: E500(ii), ಸೋಡಿಯಂ ಬೈ ಕಾರ್ಬೋನೇಟ್
 ko: E500(ii), 탄산 수소 나트륨
 lt: E500(ii), Natrio hidrokarbonatas, Natrio hidrokarbonatas, natrio rūgštusis karbonatas, sodos bikarbonatas
-lv: E500(ii), Nātrija hidrogēnkarbonāts, Nātrija bikarbonāts, nātrija skābais karbonāts, nātrija bikarbonāts
+lv: E500(ii), Nātrija hidrogēnkarbonāts, Nātrija bikarbonāts, nātrija skābais karbonāts, nātrija bikarbonāts, dzeramā soda
 ml: E500(ii), സോഡിയം ബൈകാർബണേറ്റ്
 mt: E500(ii), Karbonat idroġenat tas-sodju, Bikarbonat tas-sodju, karbonat tal-aċidu tas-sodju, Bikarbonat tas-soda
-nb: E500(ii), Natriumbikarbonat, Natriumhydrogenkarbonat
+nb: E500(ii), Natriumbikarbonat, Natriumhydrogenkarbonat, natriumbicarbonat
 nl: E500(ii), Natriumwaterstofcarbonaat, Natriumbicarbonaat, zuur natriumcarbonaat, dubbelkoolzure soda
 nn: E500(ii), natriumvätekarbonat, natriumhydrogenkarbonat
 oc: E500(ii), Idrogenocarbonat de sòdi
@@ -16496,7 +16560,7 @@ sk: E500(ii), Hydrogenuhličitan sodný, Hydrogenuhličitan sodný, bikarbonát 
 sl: E500(ii), Natrijev hidrogenkarbonat, natrijev bikarbonat, kisli natrijev karbonat, soda bikarbona
 so: E500(ii), Saadiyom bicarbonate
 sq: E500(ii), Bikarbonati i natriumit
-sr: E500(ii), натријум хидрогенкарбонат
+sr: E500(ii), натријум хидрогенкарбонат, natrijum hidrogenkarbonat, natrijum bikarbonat
 sv: E500(ii), Natriumvätekarbonat, Natriumbikarbonat, surt natriumkarbonat, bikarbonat av soda, bikarbonat
 sw: E500(ii), Magadi
 ta: E500(ii), சமையல் சோடா
@@ -16581,6 +16645,7 @@ en: E501, Potassium carbonates
 xx: E501
 bg: E501, калиеви карбонати
 ca: E501, carbonats de potassi
+cs: E501, uhličitany draselné
 da: E501, kaliumkarbonater, kaliumcarbonater
 de: E501, Kaliumcarbonate, Kaliumcarbonaten
 el: E501, ανθρακικά άλατα καλίου
@@ -16593,6 +16658,7 @@ hu: E501, Kálium-karbonátok
 it: E501, Carbonati di potassio
 lt: E501, kalio karbonatai
 mt: E501, karbonati tal-potassju
+nb: E501, kaliumkarbonater
 nl: E501, Kaliumcarbonaten
 pl: E501, Węglany potasu
 pt: E501, Carbonatos de potássio
@@ -16789,13 +16855,15 @@ it: E503, Carbonati d'ammonio, carbonati di ammonio
 lt: E503, Amonio karbonatai
 lv: E503, Amonija karbonāti
 mt: E503, Karbonati tal-ammonju
+nb: E503, ammoniumkarbonater
 nl: E503, Ammoniumcarbonaten
 pl: E503, węglany amonu
 pt: E503, Carbonatos de amónio
 ro: E503, Carbonați de amoniu
 ru: E503, Карбонаты аммония
-sk: E503, Amoniakové uhličitany
+sk: E503, Amoniakové uhličitany, uhličitany amónne
 sl: E503, Amonijevi karbonati
+sr: E503, amonijum-karbonati
 sv: E503, Ammoniumkarbonater
 description:en: Also known as "hartshorn" or baker's ammonia, this mineral salt was historically produced by heating animal horn, and is now made synthetically by reacting ammonia with carbon dioxide. It has a sharp, ammonia-like smell and salty, alkaline taste that fully dissipates during baking. Traditionally used in home baking for thin, crisp goods like gingerbread and speculaas, it remains far more prevalent industrially, valued for its low cost, stability, and moisture-free leavening—ideal for high-speed cracker and cookie production. Nutritionally inert, it serves purely as a leavening agent, contributing no calories or nutrients to the final product.
 e_number:en: 503
@@ -16859,7 +16927,7 @@ wikidata:en: Q204873
 wikipedia:en: https://en.wikipedia.org/wiki/Ammonium_carbonate
 
 < en: E503
-en: E503(ii), Ammonium hydrogen carbonate, Baker's ammonia, Sal volatile, Salt of hartshorn, Ammonium bicarbonate
+en: E503(ii), Ammonium hydrogen carbonate, Baker's ammonia, Sal volatile, Salt of hartshorn, Ammonium bicarbonate, ammonium acid carbonate
 xx: E503(ii)
 ar: E503(ii), بيكربونات الأمونيوم
 bg: E503(ii), Амониев хидроген карбонат, Амониев бикарбонат, Амониев хидрогенкарбонат
@@ -16896,7 +16964,7 @@ ru: E503(ii), гидрокарбонат аммония
 sh: E503(ii), Amonijum bikarbonat
 sk: E503(ii), Hydrogenuhličitan amónny
 sl: E503(ii), Amonijev hidrogenkarbonat
-sr: E503(ii), Amonijum bikarbonat, aditiv sredstvo za dizanje testa E503ii
+sr: E503(ii), Amonijum bikarbonat, aditiv sredstvo za dizanje testa E503ii, amonijum hidrogenkarbonat
 sv: E503(ii), ammoniumvätekarbonat, hjorthornssalt
 te: E503(ii), అమ్మోనియం బైకార్బొనేట్
 th: E503(ii), แอมโมเนียมไบคาร์บอเนต
@@ -17181,7 +17249,7 @@ ru: E509, Хлорид кальция, CaCl2, Хлористый кальций,
 sh: E509, Kalcijum hlorid
 sk: E509, Chlorid vápenatý
 sl: E509, Kalcijev klorid
-sr: E509, калцијум хлорид
+sr: E509, калцијум хлорид, kalcijum hlorid
 sv: E509, Kalciumklorid
 ta: E509, கல்சியம் குளோரைட்டு
 te: E509, కాల్సియం క్లోరైడ్
@@ -17256,7 +17324,7 @@ lv: E510, amonija hlorīds
 ml: E510, navasaram
 ms: E510, Amonium klorida
 my: E510, ဇဝက်သာ
-nb: E510, Salmiakk
+nb: E510, Salmiakk, ammoniumklorid
 nl: E510, Ammoniumchloride, salmiakzout
 nn: E510, ammoniumklorid
 pa: E510, ਨਸਾਦਰ
@@ -18339,7 +18407,7 @@ nl: E536, Kaliumhexacyanoferraat(ii), Kaliumhexacyanoferraat, geel bloedloogzout
 pl: E536, Żelazocyjanek potasu, Żółty prusydek potasu, Heksacyjanożelazian(II) potasu, E-536, Sól żółta
 pt: E536, Ferrocianeto de potássio, Prussianato amarelo de potassa
 ro: E536, Ferocianură de potasiu, Prusiat galben de potasiu
-ru: E536, ферроцианид калия
+ru: E536, ферроцианид калия, агент антислеживающий e536
 sk: E536, Ferokyanid draselný, Žltá krvná soľ, Hexakyanoželeznatan draselný, Hexakyanidoželeznatan draselný
 sl: E536, Kalijev ferocianid, Yellow prussiate of potash
 sv: E536, Kaliumferrocyanid, Gult blodlutsalt, E 536
@@ -18481,11 +18549,11 @@ ps: E551, سليكان ډای اکسايډ
 pt: E551, Dióxido de silício
 qu: E551, Ullaya
 ro: E551, Dioxid de siliciu, Silice
-ru: E551, диоксид кремния, агент антислеживающий E551
+ru: E551, диоксид кремния, агент антислеживающий E551, диоксид кремния аморфный
 sh: E551, Silicijum dioksid
 sk: E551, Oxid kremičitý, Kremeň
 sl: E551, Silicijev dioksid, silikagel
-sr: E551, силицијум диоксид, sredstvo protiv zgrudnjavanja E551
+sr: E551, силицијум диоксид, sredstvo protiv zgrudnjavanja E551, silicijum dioksid
 sv: E551, Kiseldioxid, Kvarts, klumpförebyggande medel E551, silikondioxid
 ta: E551, சிலிக்கா
 th: E551, ซิลิกอนไดออกไซด์
@@ -19232,6 +19300,7 @@ nl: E575, Glucono-delta-lacton, Gluconolacton, GDL, D-gluconzuur-delta-lacton
 pl: E575, Lakton kwasu glukonowego, Glukonolakton
 pt: E575, Glucono-delta-lactona
 ro: E575, Glucono-delta-lactonă, Gluconolactonă, GDL, Acid D-gluconic delta-lactonă
+ru: E575, глюконо дельта лактон
 sh: E575, Glukonolakton
 sk: E575, Glukóno-delta-laktón
 sl: E575, Glukonodelta lakton
@@ -19566,7 +19635,7 @@ de: E621, Mononatriumglutamat, Natriumglutamat
 el: E621, Οξινο γλουταμινικο νατριο, Γλουταμινικό νάτριο
 eo: E621, ununatria L-glutamato
 es: E621, Glutamato monosódico, Glutamato de monosodio, Glutamato de sodio, Glutamato
-et: E621, Naatriumvesinikglutamaat
+et: E621, Naatriumvesinikglutamaat, mononaatriumglutamaat
 fa: E621, مونوسدیم گلوتامات
 fi: E621, Mononatriumglutamaatti, Natriumglutamaatti, Mononatriumglutamaattia, Natriumglutamaattia
 fr: E621, Glutamate monosodique, glutamate de sodium, monoglutamate de sodium, monosodium glutamate, sodium glutamate, GMS, C5H8NNaO4, 6106-04-3, 142-47-2, Glutamate
@@ -19586,7 +19655,7 @@ mr: E621, मोनोसोडियम ग्लुटामेट
 ms: E621, Monosodium glutamat
 mt: E621, Glutamat monosodiku, Glutamat tas-sodju
 my: E621, အချိုမှုန့်
-nb: E621, Natriumglutamat
+nb: E621, Natriumglutamat, mononatriumglutamat
 nl: E621, Mononatriumglutamaat, Natriumglutamaat, Vetsin, Ve tsin, smaakversterker E621
 nn: E621, natriumglutamat
 pl: E621, Glutaminian monosodowy, Glutaminian sodu
@@ -19598,7 +19667,7 @@ sh: E621, Mononatrijum glutamat
 si: E621, මොනොසෝඩියම් ග්ලූටමේට්
 sk: E621, Glutaman sodný, Glutaman sodný
 sl: E621, Mononatrijev glutamat, natrijev glutamat, mononatrijevgluamat
-sr: E621, Mononatrijum glutamat
+sr: E621, Mononatrijum glutamat, mononatrijum glutaminat
 su: E621, Monosodium glutamat
 sv: E621, Mononatriumglutamat, Natriumglutamat, Monosodiumglutamat, Smaksalt, Weijing
 ta: E621, மோனோ சோடியம் குளூட்டாமேட்
@@ -19851,7 +19920,7 @@ nl: E627, Natriumguanylaat, Natriumguanylaat
 pl: E627, Guanylan disodowy, Guanylan sodu, guanozyno-5′-monofosforan disodu
 pt: E627, Guanilato dissódico, Guanilato de sódio
 ro: E627, Guanilat disodic, Guanilat de sodiu
-ru: E627, e627, Двунатриевый гуанилат
+ru: E627, e627, Двунатриевый гуанилат, гуанилат натрия
 sh: E627, Dinatrijum guanilat
 sk: E627, Guanylan disodný, Guanylan sodný
 sl: E627, Dinatrijev gvanilat, natrijev gvanilat
@@ -20115,6 +20184,7 @@ ro: E635, 5'-ribonucleotidă disodică, 5'-ribonucleotide disodice, ribonucleoti
 ru: E635, e635, 5-рибонуклеотиды натрия 2-замещенные, 2-замещенный 5'-гуанилат натрия, 5 гуанилат натрия 2 замещенный
 sk: E635, 5'-ribonukleotid disodný
 sl: E635, Dinatrijev 5'-ribonukleotid
+sr: E635, dinatrijum 5' ribonukleotidi
 sv: E635, Dinatrium-5'-ribonukleotider, dinatrium-5'-ribonuk-leider
 e_number:en: 635
 vegan:en: maybe
@@ -20409,7 +20479,7 @@ nl: E641, leucine
 nn: E641, Leusin
 oc: E641, Leucina
 pl: E641, L-leucyna
-pt: E641, Leucina
+pt: E641, Leucina, L-leucina
 ro: E641, Leucină
 ru: E641, лейцин
 sh: E641, Leucin
@@ -21868,11 +21938,12 @@ ja: E917, ヨウ素酸カリウム
 lt: E917, kalio jodatas
 lv: E917, kālija jodāts
 mt: E917, jodat tal-potassju
+nb: E917, kaliumjodat
 nl: E917, Kaliumjodaat
 pl: E917, Jodan potasu, Jodan-V potasu
 pt: E917, Iodato de potássio
 ro: E917, Iodat de potasiu
-ru: E917, иодат калия
+ru: E917, иодат калия, йодат калия
 sh: E917, Kalijum jodat
 sk: E917, jodičnan draselný
 sl: E917, kalijev jodat
@@ -23279,12 +23350,12 @@ ja: E950, アセスルファムカリウム, アセスルファムK, アセス�
 lt: E950, Acesulfamas k, Acesulfamo kalis
 lv: E950, Acesulfāms k, Acesulfamkālijs
 mt: E950, Aċesulfam k, Aċesulfam tal-potassju
-nb: E950, Acesulfam K
+nb: E950, Acesulfam K, acesulfame-k
 nl: E950, Acesulfaam-k, Acesulfaam-kalium
 pl: E950, Acesulfam k, Acesulfam potasu
 pt: E950, Acessulfame k, Acessulfame de potássio, Acesulfame-K
 ro: E950, Acesulfam k, Acesulfam de potasiu
-ru: E950, ацесульфам
+ru: E950, ацесульфам, ацесульфам калия
 sh: E950, Kalijum acesulfam
 sk: E950, Acesulfám k, Acesulfám draselný
 sl: E950, Acesulfam k, acesulfam K, Kalijev acesulfam
@@ -23338,7 +23409,7 @@ lt: E951, Aspartamas
 lv: E951, Aspartāms
 ms: E951, Aspartam
 mt: E951, Aspartam
-nb: E951, Aspartam
+nb: E951, Aspartam, aspartame
 nl: E951, Aspartaam
 nn: E951, aspartam
 pl: E951, Aspartam, NutraSweet
@@ -23348,7 +23419,7 @@ ru: E951, аспартам
 sh: E951, Aspartam
 sk: E951, Aspartám
 sl: E951, Aspartam
-sr: E951, аспартам
+sr: E951, аспартам, aspartam
 sv: E951, Aspartam, NutraSweet
 ta: E951, அஸ்பார்ட்டம்
 th: E951, แอสปาร์แตม
@@ -23477,7 +23548,7 @@ nl: E953, Isomalt
 pl: E953, Isomalt, Izomalt
 pt: E953, Isomalte
 ro: E953, Izomalt, isomalt
-ru: E953, изомальтит
+ru: E953, изомальтит, изомальт
 sh: E953, Izomalt
 sk: E953, Izomalt
 sl: E953, Izomalt
@@ -23530,17 +23601,17 @@ it: E954, Saccarina e suoi sali na k e ca, saccarina, saccarina di sodio
 ja: E954, サッカリン
 ko: E954, 사카린
 ky: E954, сахарин
-lt: E954, Sacharinas ir jo na k ir ca druskos, sacharinas
+lt: E954, Sacharinas ir jo na k ir ca druskos, sacharinas, natrio sacharinas
 lv: E954, Saccharin and its na. k and ca salts, saccharin
 mi: E954, āwenewene
 mk: E954, сахарин
 mt: E954, Saccharin and its na. k and ca salts, saccharin
-nb: E954, sakkarin
+nb: E954, sakkarin, natriumsakkarin
 nl: E954, Sacharine en het natrium- kalium- en calciumzout daarvan, Sacharine, Saccharine
 pl: E954, Sacharyna i jej sole: sodowa potasowa i wapniowa, sacharyna, Sacharynian sodu, sacharyny
 pt: E954, Sacarina e seus sais de sódio potássio e cálcio, sacarina
 ro: E954, Saccharin and its na. k and ca salts, zaharină, zaharine, zaharinat de sodiu, zaharină sodică
-ru: E954, сахарин, Натрия сахаринат
+ru: E954, сахарин, Натрия сахаринат, сахаринат натрия
 sh: E954, saharin
 sk: E954, Sacharín a jeho soli na k a ca, sacharín
 sl: E954, Saharin in njegove natrijeve kalijeve in kalcijeve soli, saharin
@@ -23624,6 +23695,7 @@ ro: E955, Sucraloză
 ru: E955, Сукралоза, подсластитель-сукралоза, подсластитель сукралоза
 sk: E955, Sukralóza
 sl: E955, Sukraloza
+sr: E955, sukraloza
 sv: E955, Sukralos, Sucralose, E 955, Splenda
 th: E955, ซูคราโลส
 additives_classes:en: en:sweetener
@@ -23826,7 +23898,7 @@ wikidata:en: Q424595
 # description:en:Neohesperidin dihydrochalcone, sometimes abbreviated to neohesperidin DC or simply NHDC, is an artificial sweetener derived from citrus.
 wikipedia:en: https://en.wikipedia.org/wiki/Neohesperidin_dihydrochalcone
 
-en: E960, Steviol glycosides, Steviol glycoside, stevia rebaudiana extract, stevia leaf extract, steviol
+en: E960, Steviol glycosides, Steviol glycoside, stevia rebaudiana extract, stevia leaf extract, steviol, stevia
 xx: E960
 bg: E960, Стевиол гликозиди, листа от стевия, листа стевия, растителен екстракт на стевия
 ca: E960, Glicòsid d'esteviol, Glicòsids d'esteviol
@@ -23845,11 +23917,12 @@ ja: E960, ステビア
 lt: E960, Steviolio glikozidai
 lv: E960, Steviolglikozīdi
 mt: E960, Glikosidi tal-istevjol
-nb: E960, Steviolglykosider
+nb: E960, Steviolglykosider, steviolglykosid
 nl: E960, Steviolglycosiden, Steviolglycoside, extract van Stevia Rebaudiana, glycosylstevioside
 pl: E960, Glikozydy stewiolowe, ekstrakt ze Stevii Rebaudiana
-pt: E960, Glicósidos de esteviol
+pt: E960, Glicósidos de esteviol, glicosídeos de esteviol
 ro: E960, Glicozide steviolice, glicozide steviol, glicozide derivate din steviol, glicozide de steviol
+ru: E960, стевиолгликозиды, стевия
 sk: E960, Glykozidy steviolu synonymá
 sl: E960, Steviol glikozidi
 sr: E960, steviol glikozidi
@@ -23879,7 +23952,7 @@ en: E960a, Steviol glycosides from Stevia
 xx: E960a
 ar: E960a, جليكوسيدات ستيفيول من ستيفيا
 az: E960a, Steviyadan Steviol qlikozidləri
-bg: E960a, Стевиол гликозиди от Стевия
+bg: E960a, Стевиол гликозиди от Стевия, стевиолови гликозиди от стевия
 ca: E960a, Glicòsids d'esteviol procedents d'estèvia
 cs: E960a, Steviol glykosidy ze Stévie
 da: E960a, Steviolglycosider fra Stevia
@@ -24183,7 +24256,7 @@ sh: E965, Maltitol
 si: E965, මෝල්ටිටෝල්
 sk: E965, Maltitol
 sl: E965, Maltitol
-sr: E965, Малтитол
+sr: E965, Малтитол, maltitol
 sv: E965, maltitol, maltitoler
 ta: E965, maltitol
 uk: E965, Мальтитол
@@ -24396,6 +24469,7 @@ fr: E968, Érythritol, Méso-érythritol, tétrahydroxybutane
 ga: E968, eiritríotól
 he: E968, אריתריטול
 hi: E968, इरिथ्रोटोल
+hr: E968, eritritol
 hu: E968, Eritrit, mezo-Eritrit, Eritritol
 it: E968, Eritritolo, Meso-eritritolo, tetraidrossibutano
 ja: E968, エリトリトール
@@ -24408,6 +24482,7 @@ nl: E968, Erytritol, Meso-erytritol, tetrahydroxybutaan
 pl: E968, Ertytrytol, Mezo-erytrytol, tetrahydroksybutan, Erytrytol, Erytryt, Erytritol
 pt: E968, Eritritol, Meso-eritritol, tetra-hidroxibutano
 ro: E968, Eritritol, Mezo-eritritol, Tetrahidroxibutan
+ru: E968, эритрит, эритритол, мезо-эритрит
 sh: E968, Eritritol
 sk: E968, erytritol, Mezo-erytritol, tetrahydroxybután
 sl: E968, Eritritol, mezo-eritritol, tetrahidroksibutan
@@ -24633,6 +24708,7 @@ it: E1100, Amilasi
 lt: E1100
 lv: E1100, amilāze
 mt: E1100
+nb: E1100, amylase
 nl: E1100, Amylase, alfa-amylase
 nn: E1100, amylase
 pl: E1100, Amylazy
@@ -24826,13 +24902,14 @@ ja: E1103, サッカラーゼ
 lt: E1103, Invertazė
 lv: E1103, Invertāze
 mt: E1103, Invertażi
+nb: E1103, invertase
 nl: E1103, Invertase
 nn: E1103, invertase
 pl: E1103, Inwertaza, Fruktozydaza, Sacharaza
 pt: E1103, Invertase, Beta-frutofuranosidase
 ro: E1103, Invertază
 ru: E1103, Инвертаза
-sk: E1103, Inertáza
+sk: E1103, Inertáza, invertáza
 sl: E1103, Invertaza
 sv: E1103, Invertas
 uk: E1103, Інвертаза
@@ -25011,11 +25088,12 @@ it: E1200, Polidestrosio
 lt: E1200, Polidekstrozė
 lv: E1200, Polidekstroze
 mt: E1200, Polidestrożju
-nb: E1200, Polydextrose
+nb: E1200, Polydextrose, polydekstrose
 nl: E1200, Polydextrose
 pl: E1200, Polidekstroza
 pt: E1200, Polidextrose
 ro: E1200, Polidextroză
+ru: E1200, полидекстроза, полидекстрозы
 sk: E1200, Polydextróza
 sl: E1200, Polidekstroza
 sv: E1200, Polydextros
@@ -25244,7 +25322,7 @@ vi: E1210, Carbomer
 zh: E1210, 卡波姆
 e_number:en: 1210
 
-en: E1400, Dextrin
+en: E1400, Dextrin, dextrine
 xx: E1400
 ar: E1400, دكسترين
 be: E1400, Дэкстрын
@@ -25256,6 +25334,7 @@ da: E1400, dekstrin, dextrin
 de: E1400, Dextrine, Weizendextrin, Dextrin, Stärkegummi
 el: E1400, Δεξτρίνες
 es: E1400, Dextrina
+et: dekstriin
 eu: E1400, Destrina
 fa: E1400, دکسترین
 fi: E1400, Dekstriini, Dekstriiniä
@@ -25884,6 +25963,7 @@ ro: E1442, Fosfat de diamidon hidroxipropilic
 ru: E1442, дикрахмалфосфат оксипропилированный
 sk: E1442, Hydroxypropyl diškrobfosfát
 sl: E1442, Hidroksipropil diškrobni fosfat
+sr: E1442, hidroksipropildiskrobfosfat
 sv: E1442, Hydroxipropyldistärkelsefosfat
 additives_classes:en: en:emulsifier, en:stabiliser, en:thickener
 e_number:en: 1442
@@ -26455,12 +26535,6 @@ sv: metylsulfonylmetan
 wikidata:en: Q423842
 wikipedia:en: https://en.wikipedia.org/wiki/Methylsulfonylmethane
 
-en: hydroxymethylbutyrate, HMB
-xx: hydroxymethylbutyrate, HMB
-wikidata:en: Q223081
-
-< en: hydroxymethylbutyrate
-en: calcium beta-hydroxy beta-methyl butyrate
 
 # Japanese additives can be listed only with their type (e.g. amino acids), without the specific additive name
 
@@ -26613,4 +26687,8 @@ ru: карбонаты аммония и натрия
 sk: uhličitany amónne a sodné
 sl: amonijevi in natrijevi karbonati
 sv: ammonium- och natriumkarbonater
+
+< en: E450(i)
+< en: E451(i)
+ro: difosfaţi şi trifosfați de sodiu
 

@@ -204,20 +204,161 @@ def check_image_exists(img_ref):
 
     return False
 
-def extract_placeholders(text):
-    c_style = re.findall(r'%[0-9]*\$?[sd]', text)
-    html_tags = re.findall(r'</?[a-zA-Z0-9]+[^>]*>', text)
-    brackets = re.findall(r'\{[^}]+\}|%\([^)]+\)s', text)
-    return sorted(c_style + html_tags + brackets)
+def validate_placeholders_and_html(po_file, msgid, msgstr):
+    issues = []
 
-def check_po_files():
+    # 1. Check printf specifiers, e.g. %s, %d, %i, %u, %f, and positional %1$s, %2$d, etc.
+    # Supports width/precision/length (e.g. %02d, %.2f, %ld) but deliberately NOT
+    # printf flags (-, +, space, #, 0, ') to avoid matching literal percentages
+    # in prose such as "5% of members" or "100% free" ("% o", "% f").
+    # %% is an escaped percent, not a placeholder.
+    PRINTF_RE = re.compile(
+        r"%%|%((?:[0-9]+\$)?)(?:\*|[0-9]+)?(?:\.(?:\*|[0-9]+))?"
+        r"(?:hh|h|l|ll|j|z|t|L)?([diuoxXfFeEgGaAcCs])"
+    )
+
+    def extract_printf(text):
+        found = []
+        for m in PRINTF_RE.finditer(text):
+            if m.group(0) == "%%":
+                continue
+            found.append(m.group(0))
+        return found
+
+    def parse_pf(f):
+        m = PRINTF_RE.fullmatch(f)
+        t = m.group(2).lower()
+        if t == "i":
+            t = "d"
+        pos = int(m.group(1)[:-1]) if m.group(1) else None
+        return pos, t
+
+    id_pf_raw = extract_printf(msgid)
+    str_pf_raw = extract_printf(msgstr)
+
+    if id_pf_raw or str_pf_raw:
+        id_pf = [parse_pf(f) for f in id_pf_raw]
+        str_pf = [parse_pf(f) for f in str_pf_raw]
+
+        if any(pos is not None for pos, t in str_pf):
+            valid = True
+            for pos, t in str_pf:
+                if pos is None or pos < 1 or pos > len(id_pf):
+                    valid = False
+                    break
+                if t != id_pf[pos - 1][1]:
+                    valid = False
+                    break
+            if not valid or sorted(p for p, _ in str_pf) != list(range(1, len(id_pf) + 1)):
+                issues.append(f"- **Printf placeholder mismatch** in `{po_file}`: Expected `{id_pf_raw}`, found `{str_pf_raw}` in `{msgstr}`")
+        else:
+            if sorted([t for _, t in id_pf]) != sorted([t for _, t in str_pf]):
+                issues.append(f"- **Printf placeholder mismatch** in `{po_file}`: Expected `{id_pf_raw}`, found `{str_pf_raw}` in `{msgstr}`")
+
+    # 2. Check template variables and brackets ({count}, %(name)s, <NAME>, <USERID>, <tag>, <SITE>, <site_name>)
+    var_pattern = r"\{[^}]+\}|%\([^)]+\)s|<NAME>|<USERID>|<tag>|<SITE>|<site_name>"
+    id_vars = re.findall(var_pattern, msgid)
+    str_vars = re.findall(var_pattern, msgstr)
+    if sorted(id_vars) != sorted(str_vars):
+        issues.append(f"- **Template variable mismatch** in `{po_file}`: Expected `{id_vars}`, found `{str_vars}` in `{msgstr}`")
+
+    # 3. Check HTML tags
+    clean_id = re.sub(var_pattern, "", msgid)
+    clean_str = re.sub(var_pattern, "", msgstr)
+
+    malformed = re.findall(r"</\s+[a-zA-Z0-9]+[^>]*>", clean_str)
+    if malformed:
+        issues.append(f"- **Malformed HTML closing tag** in `{po_file}`: found `{malformed}` in `{msgstr}`")
+
+    def parse_tags(text):
+        tags = []
+        for m in re.finditer(r"</?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", text):
+            full = m.group(0)
+            name = m.group(1).lower()
+            if name in ("br", "hr", "img") or full.rstrip().endswith("/>"):
+                tags.append(("void", name))
+            elif full.startswith("</"):
+                tags.append(("close", name))
+            else:
+                tags.append(("open", name))
+        return tags
+
+    def check_nesting(tags):
+        stack = []
+        for kind, name in tags:
+            if kind == "void":
+                continue
+            if kind == "open":
+                stack.append(name)
+            elif not stack:
+                return f"stray closing `</{name}>` with no matching open tag"
+            elif stack[-1] == name:
+                stack.pop()
+            else:
+                return f"expected `</{stack[-1]}>` but found `</{name}>` (mismatched nesting, open stack `{stack}`)"
+        if stack:
+            return f"unclosed tags `{stack}`"
+        return None
+
+    id_tags = parse_tags(clean_id)
+    str_tags = parse_tags(clean_str)
+
+    # Stack-based nesting validation on the translation (catches <p><b></p></b> etc.)
+    nesting_error = check_nesting(str_tags)
+    if nesting_error:
+        str_opens = sorted([name for kind, name in str_tags if kind == "open"])
+        str_closes = sorted([name for kind, name in str_tags if kind == "close"])
+        if str_opens != str_closes:
+            issues.append(f"- **Unclosed HTML tag** in `{po_file}`: opened `{str_opens}`, closed `{str_closes}` in `{msgstr}`")
+        else:
+            issues.append(f"- **Mismatched HTML nesting** in `{po_file}`: {nesting_error} in `{msgstr}`")
+
+    # Check structural tags. Core layout/link tags require parity; sub/sup only
+    # flag DROPPED tags (translations may legitimately upgrade plain "CO2" to
+    # "CO<sub>2</sub>"). English ordinal suffixes (5<sup>th</sup>) are exempt:
+    # languages may drop or rewrite them (5., 5e, ...).
+    structural_tags = {"a", "p", "b", "i", "strong", "em", "div", "span",
+                       "table", "tr", "td", "th", "ul", "ol", "li", "sub", "sup"}
+    core_tags = structural_tags - {"sub", "sup"}
+    id_struct = sorted([name for kind, name in id_tags if name in structural_tags])
+    str_struct = sorted([name for kind, name in str_tags if name in structural_tags])
+    if re.search(r"<sup>\s*(?:th|st|nd|rd)\s*</sup>", clean_id, flags=re.IGNORECASE):
+        id_struct = [n for n in id_struct if n != "sup"]
+        str_struct = [n for n in str_struct if n != "sup"]
+    id_core = sorted([n for n in id_struct if n in core_tags])
+    str_core = sorted([n for n in str_struct if n in core_tags])
+    if id_core != str_core:
+        issues.append(f"- **Structural HTML tag mismatch** in `{po_file}`: Expected `{id_core}`, found `{str_core}` in `{msgstr}`")
+    else:
+        from collections import Counter
+        missing = list((Counter(n for n in id_struct if n in ("sub", "sup")) - Counter(n for n in str_struct if n in ("sub", "sup"))).elements())
+        if missing:
+            issues.append(f"- **Structural HTML tag mismatch** in `{po_file}`: Missing `{sorted(missing)}` (expected `{sorted(id_struct)}`, found `{sorted(str_struct)}`) in `{msgstr}`")
+
+    # Check void tags (br, hr, img): flag dropped tags; extra tags are harmless.
+    for void_name in ("br", "hr", "img"):
+        id_count = sum(1 for kind, name in id_tags if name == void_name)
+        str_count = sum(1 for kind, name in str_tags if name == void_name)
+        if str_count < id_count:
+            issues.append(f"- **Void tag (<{void_name}>) mismatch** in `{po_file}`: Expected `{id_count}` <{void_name}>, found `{str_count}` in `{msgstr}`")
+
+    return issues
+
+def check_po_files(po_files=None):
     brand_issues = []
     url_issues = []
     image_issues = []
     placeholder_issues = []
     badge_issues = []
     
-    for po_file in glob.glob("po/**/*.po", recursive=True):
+    if po_files is None:
+        target_files = [f for f in sys.argv[1:] if f.endswith('.po') and not f.endswith('en.po')]
+        if target_files:
+            po_files = target_files
+        else:
+            po_files = glob.glob("po/**/*.po", recursive=True)
+
+    for po_file in po_files:
         if 'en.po' in po_file: continue
         locale = os.path.basename(po_file).replace(".po", "")
         url_locale = locale.split("_")[0].lower()
@@ -269,11 +410,8 @@ def check_po_files():
                     if len(msgstr) > 0:
                         brand_issues.append(f"- **{brand}** in `{po_file}`: translated as `{msgstr}` (should not be translated)")
             
-            # Check placeholders
-            id_placeholders = extract_placeholders(msgid)
-            str_placeholders = extract_placeholders(msgstr)
-            if id_placeholders != str_placeholders:
-                placeholder_issues.append(f"- **Placeholder mismatch** in `{po_file}`: Expected `{id_placeholders}`, found `{str_placeholders}` in `{msgstr}`")
+            # Check placeholders and HTML tags
+            placeholder_issues.extend(validate_placeholders_and_html(po_file, msgid, msgstr))
             
             # Check URL consistency
             msgid_urls = re.findall(r'https?://[^\s\"\'>]+', msgid)
@@ -318,6 +456,9 @@ def check_po_files():
 
 def check_html_files():
     brand_issues = []
+    placeholder_issues = []
+    asset_issues = []
+
     for html_file in glob.glob("html/donate/*.html"):
         if 'en.html' in html_file: continue
         
@@ -326,8 +467,30 @@ def check_html_files():
             
         if "Open Food Facts" not in content:
             brand_issues.append(f"- **Open Food Facts** in `{html_file}`: Brand name seems to be missing or translated entirely.")
+
+    for html_file in glob.glob("html/donate/thanks/*.html"):
+        with open(html_file, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        if "Open Food Facts" not in content:
+            brand_issues.append(f"- **Open Food Facts** in `{html_file}`: Brand name seems to be missing or translated entirely.")
+
+        # Check required placeholders for Donorbox personalizations
+        for ph in ("{name}", "{amount}", "{lookups}"):
+            if ph not in content:
+                placeholder_issues.append(f"- **Missing placeholder `{ph}`** in `{html_file}`: dynamic thank-you personalization broken.")
+
+        # Check factorized CSS/JS and no inline styles
+        if '<style' in content:
+            asset_issues.append(f"- **Inline `<style>` found** in `{html_file}`: styles should be factorized in `/css/donate-thanks.css`.")
+
+        if '/css/donate-thanks.css' not in content:
+            asset_issues.append(f"- **Missing stylesheet link** `/css/donate-thanks.css` in `{html_file}`.")
+
+        if '/js/donate-thanks.js' not in content:
+            asset_issues.append(f"- **Missing script link** `/js/donate-thanks.js` in `{html_file}`.")
             
-    return brand_issues
+    return brand_issues, placeholder_issues, asset_issues
 
 def check_tags_facets():
     issues = []
@@ -360,18 +523,29 @@ def main():
     print("")
     
     brand_issues, url_issues, image_issues, placeholder_issues, badge_issues = check_po_files()
-    html_brand_issues = check_html_files()
+    html_brand_issues, html_placeholder_issues, html_asset_issues = check_html_files()
     facet_issues = check_tags_facets()
     
     brand_issues.extend(html_brand_issues)
+    placeholder_issues.extend(html_placeholder_issues)
     
-    total_issues = len(brand_issues) + len(url_issues) + len(image_issues) + len(placeholder_issues) + len(facet_issues) + len(badge_issues)
+    total_issues = (
+        len(brand_issues) + len(url_issues) + len(image_issues) +
+        len(placeholder_issues) + len(facet_issues) + len(badge_issues) +
+        len(html_asset_issues)
+    )
     
     if total_issues == 0:
         print("### ✅ No Issues Found")
         print("All translations look good!")
         sys.exit(0)
         
+    if html_asset_issues:
+        print("### ⚠️ CSS / JS Asset Factorization Issues")
+        print(f"Found {len(html_asset_issues)} issues:")
+        for issue in html_asset_issues[:50]: print(issue)
+        if len(html_asset_issues) > 50: print(f"...and {len(html_asset_issues) - 50} more issues.\n")
+
     if facet_issues:
         print("### ⚠️ Invalid Facet URLs")
         print(f"Found {len(facet_issues)} issues:")

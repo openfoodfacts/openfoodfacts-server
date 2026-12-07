@@ -27,11 +27,8 @@ jobs:
         run: |
           scripts/check-translations.sh
 
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
-      
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.x'
       
@@ -51,6 +48,7 @@ jobs:
       
       - name: Create or update comment
         uses: peter-evans/create-or-update-comment@v5.0.0
+        continue-on-error: true
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
