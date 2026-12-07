@@ -34807,18 +34807,32 @@ hr: Pohane bami pljeskavice
 nl: Bamischijven
 
 < en: Breaded products
-en: Kroketten
-fr: Croquettes hollandaises
+en: Croquettes, Kroketten
+es: Croquetas
+fr: Croquettes
 nl: Kroketten
+wikidata:en: Q70125
 
+< en: Croquettes
 < en: Meat alternatives
 en: Vegetarian kroketten, Vegetarian croquettes
 nl: Vegetarische kroketten
 
+< en: Croquettes
+en: Ham croquettes
+es: Croquetas de jamón
+fr: Croquettes au jambon
+
+# don't put under breaded chicken, croquettes are composed of hacked meat in sauce
+< en: Croquettes
+en: Chicken croquettes
+es: Croquetas de pollo
+fr: Croquettes au poulet
+
+< en: Croquettes
 < en: Frozen foods
-< en: Kroketten
 en: Frozen kroketten
-fr: Croquettes hollandaises surgelées
+fr: Croquettes surgelées
 
 < en: Cereals and their products
 en: Breads
@@ -45097,6 +45111,7 @@ pnns_group_2:en: Appetizers
 wikidata:en: Q7132009
 
 < en: Breaded cheeses
+< en: Croquettes
 < en: Salty snacks
 en: Cheese croquettes
 bg: Крокети със сирене
@@ -45105,6 +45120,7 @@ hr: Kroketi od sira
 lt: Sūrio kroketai
 nl: Kaaskroketten
 
+< en: Croquettes
 < en: Salty snacks
 < en: Shrimp preparations
 fr: Croquettes aux crevettes
@@ -93594,9 +93610,9 @@ ciqual_food_name:fr: Viande des Grisons
 wikidata:en: Q390726
 
 < en: Beef preparations
-< en: Kroketten
+< en: Croquettes
 nl: Rundvleeskroketten
-fr: Croquettes hollandaises au bœuf
+fr: Croquettes au bœuf
 
 < en: Prepared meats
 it: Bresaloa Equina
@@ -108640,10 +108656,19 @@ ciqual_food_name:fr: Surimi, fourré au fromage
 en: Frozen surimi
 fr: Surimi surgelé, surimis surgelés
 
+# don't put under breaded fish, the flesh is hacked and mixed with sauce in fish croquettes
+< en: Croquettes
 < en: Fish preparations
-en: Fried fish croquette, Fried fish fritter, Fried fish nuggets
-fr: Croquettes de poisson frites, beignet de poisson frit, nuggets de poisson frit
+en: Fish croquettes, Fried fish croquette, Fried fish fritter
+fr: Croquettes de poisson frites, beignet de poisson frit
 hr: Kroketi od pržene ribe
+agribalyse_food_code:en: 26028
+ciqual_food_code:en: 26028
+ciqual_food_name:en: Fish, croquette, fritter or nuggets, fried
+
+< en: Breaded fish
+en: Fish nuggets, Fried fish nuggets
+fr: Nuggets de poisson, nuggets de poisson frit
 nl: Gefrituurde visnuggets
 agribalyse_food_code:en: 26028
 ciqual_food_code:en: 26028
@@ -129592,8 +129617,10 @@ da: Kartoffelboller
 sv: Potatisbullar
 wikidata:en: Q106491332
 
+< en: Croquettes
 < en: Potato preparations
 en: Potato croquettes
+fr: Croquettes de pomme de terre
 sv: Potatiskroketter
 wikidata:en: Q31843329
 
