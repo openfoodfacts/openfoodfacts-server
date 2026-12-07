@@ -463,11 +463,7 @@ foreach my $test_ref (@uploaded_images_misc_tags_tests) {
 
 # Test product_titleid and product_url length capping
 is(product_titleid({code => '7290098414916'}), '', 'empty product name and brand yields empty titleid');
-is(
-	product_url({code => '7290098414916'}),
-	'/product/7290098414916',
-	'product_url omits slug when titleid is empty'
-);
+is(product_url({code => '7290098414916'}), '/product/7290098414916', 'product_url omits slug when titleid is empty');
 is(
 	product_titleid({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
 	'nutella-ferrero',

@@ -3048,7 +3048,7 @@ my $MAX_PRODUCT_TITLEID_LENGTH = 200;
 
 sub product_titleid ($ref) {
 	my $full_name = product_name_brand($ref);
-	my $titleid   = get_string_id_for_lang($lc, $full_name);
+	my $titleid = get_string_id_for_lang($lc, $full_name);
 
 	if (length($titleid) > $MAX_PRODUCT_TITLEID_LENGTH) {
 		$titleid = substr($titleid, 0, $MAX_PRODUCT_TITLEID_LENGTH);
