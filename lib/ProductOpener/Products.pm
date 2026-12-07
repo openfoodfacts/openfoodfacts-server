@@ -1930,9 +1930,9 @@ sub reconcile_phantom_selected_images ($product_ref) {
 					my $sizes = $info->{sizes} // {};
 
 					$product_ref->{images}{uploaded}{$imgid} = {
-						uploader   => $uploader,
+						uploader => $uploader,
 						uploaded_t => $mtime,
-						sizes      => $sizes,
+						sizes => $sizes,
 					};
 					if (!defined $product_ref->{max_imgid} || $imgid > $product_ref->{max_imgid}) {
 						$product_ref->{max_imgid} = $imgid;

@@ -29,7 +29,8 @@ use ProductOpener::Store qw(retrieve_object store_object);
 use ProductOpener::Display qw(get_product_history_revisions);
 
 my $help;
-my $dry_run = 1; # Default is dry-run for safety
+# Default is dry-run for safety
+my $dry_run = 1;
 my $apply;
 my $barcode_filter;
 my $mode = 'all'; # 'failed-moves', 'orphans', 'phantoms', 'all'

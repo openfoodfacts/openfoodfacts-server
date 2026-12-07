@@ -15,7 +15,7 @@ use ProductOpener::Products qw/
 	product_path
 	product_path_from_id
 	store_product
-/;
+	/;
 use ProductOpener::Store qw/store_object retrieve_object/;
 
 # Set up isolated temp base dirs
