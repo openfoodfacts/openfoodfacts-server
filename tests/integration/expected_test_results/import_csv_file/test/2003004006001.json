@@ -2,8 +2,10 @@
    "_id" : "2003004006001",
    "_keywords" : [
       "au",
+      "base",
       "biscuit",
       "chocolat",
+      "de",
       "et",
       "fr",
       "gateaux",
@@ -34,6 +36,7 @@
       "en:sweet-snacks",
       "en:biscuits-and-cakes",
       "en:cakes",
+      "en:chocolate-based-cakes",
       "en:chocolate-cakes"
    ],
    "checkers_tags" : [],
@@ -551,6 +554,10 @@
       "en:sugary-snacks",
       "en:biscuits-and-cakes"
    ],
+   "forest_footprint_2026" : {
+      "grade" : "unknown",
+      "summary" : "missing_ingredients"
+   },
    "id" : "2003004006001",
    "images" : {
       "selected" : {
@@ -591,6 +598,7 @@
       "en:environmental-score-missing-data-labels",
       "en:environmental-score-missing-data-origins",
       "en:environmental-score-missing-data-warning",
+      "en:forest-footprint-unknown",
       "en:nutrients-not-estimated-from-ingredients-no-ingredients",
       "en:nutriscore-missing-fiber",
       "en:nutriscore-missing-nutrition-data",
@@ -610,6 +618,7 @@
       "en:packagings-with-all-weights",
       "en:packagings-with-all-weights-complete",
       "en:packagings-with-weights",
+      "en:storage-conditions-not-set",
       "en:main-countries-new-product"
    ],
    "nova_group_debug" : "no nova group when the product does not have ingredients",

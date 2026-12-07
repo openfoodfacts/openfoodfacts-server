@@ -20,12 +20,12 @@ server {
 	# Product Opener needs a root domain + a wildcard for all subdomains
 	server_name pro.openfoodfacts.org *.pro.openfoodfacts.org;
 
+	# environmental cost label rendered with njs (must be before productopener-server.include)
+	# needs the libnginx-mod-http-js package, see conf/nginx/njs/README.md
+	include snippets/environmental-cost-label.include;
+
 	# product opener common directives
 	include snippets/productopener-server.include;
-
-	# enable larger uploads on this platform
-	client_max_body_size 400M;
-	client_body_timeout 1200s;
-	client_header_timeout 1200s;
+	include snippets/productopener-uploads-large.include;
 
 }

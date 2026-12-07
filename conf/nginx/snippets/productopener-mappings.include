@@ -40,6 +40,18 @@ map $nginx_container $apache_port_base {
     "docker" "80";  # port in docker compose
 }
 
+# ensuring redirect of images to the right server, that is the one starting with images
+# but for the images.openfoodfacts.org server
+map $remote_addr--$host==$po_request_uri $po_needs_images_redirect {
+        default 0;
+        # match will happen in order of appearance
+        "~*^217.182.132.133--" 0; # images server can fallback to app server
+        "~*^151.115.132.13--" 0; # images server can fallback to app server
+        "~*--images\." 0;  # exclude url with right domain name
+        "~*==/images/products/.+" 1;  # redirect the other that points to images
+}
+
+
 # CORS handling ----------------------
 
 # Extract main domain from host header for CORS
@@ -65,23 +77,11 @@ map $http_origin_main_domain!!$http_host_main_domain $valid_cors_origin {
 }
 
 # Determine if credentials are allowed based on origin validity
-map $valid_cors_origin $allow_credentials_origin {
+# Note: we allow this for any uri,
+# because apps might want to authenticate just to avoid rate limits
+map $valid_cors_origin $allow_credentials {
 	default "";
 	~. "true";
-}
-
-# Determine if credentials are allowed based on uri
-map $po_request_uri $allow_credentials_uri {
-    default "";
-    /cgi/auth.pl "true";
-    /cgi/product_image_move.pl "true";
-    ~^/api/.*/current-user "true";
-}
-
-# compile credentials allowed based on origin and uri
-map "$allow_credentials_origin:$allow_credentials_uri" $allow_credentials {
-    default "";
-    true:true "true";
 }
 
 # Determine the CORS origin to send

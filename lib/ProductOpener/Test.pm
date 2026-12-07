@@ -441,7 +441,12 @@ sub compare_to_expected_results ($object_ref, $expected_results_file, $update_ex
 				$title = $test_ref->{desc} // $test_ref->{test_case} // $test_ref->{id};
 				$title = undef unless $title;
 			}
-			is($object_ref, $expected_object_ref, $title) or diag(Dumper($test_ref), Dumper($object_ref));
+			# Normalize both objects through JSON round-trip for consistent boolean types
+			# (JSON::PP::Boolean vs Cpanel::JSON::XS::Boolean mismatch)
+			my $normalized_object_ref = $json->decode($json->encode($object_ref));
+			my $normalized_expected_object_ref = $json->decode($json->encode($expected_object_ref));
+			is($normalized_object_ref, $normalized_expected_object_ref, $title)
+				or diag(Dumper($test_ref), Dumper($object_ref));
 		}
 		else {
 			fail("could not load $expected_results_file");
@@ -645,7 +650,11 @@ sub compare_array_to_expected_results ($array_ref, $expected_results_dir, $updat
 
 			local $/;    #Enable 'slurp' mode
 			my $expected_product_ref = $json->decode(<$expected_result>);
-			is($product_ref, $expected_product_ref, "$test_name - $code") or diag Dumper($product_ref);
+			# Normalize both objects through JSON round-trip for consistent boolean types
+			my $normalized_product_ref = $json->decode($json->encode($product_ref));
+			my $normalized_expected_product_ref = $json->decode($json->encode($expected_product_ref));
+			is($normalized_product_ref, $normalized_expected_product_ref, "$test_name - $code")
+				or diag Dumper($product_ref);
 		}
 		else {
 			diag Dumper($product_ref);
@@ -1130,8 +1139,8 @@ sub _delete_user_from_keycloak ($user) {
 		confess('Could not get token to manage users with keycloak_users_endpoint');
 	}
 
-	my $keycloak_users_endpoint = ProductOpener::Keycloak->new()->{users_endpoint};
-	my $delete_user_request = HTTP::Request->new(DELETE => $keycloak_users_endpoint . '/' . $user->{id});
+	my $keycloak_user_endpoint = ProductOpener::Keycloak->new()->get_user_endpoint($user);
+	my $delete_user_request = HTTP::Request->new(DELETE => $keycloak_user_endpoint);
 	$delete_user_request->header('Authorization' => $token->{token_type} . ' ' . $token->{access_token});
 	my $delete_user_response = LWP::UserAgent->new->request($delete_user_request);
 	unless ($delete_user_response->is_success) {
