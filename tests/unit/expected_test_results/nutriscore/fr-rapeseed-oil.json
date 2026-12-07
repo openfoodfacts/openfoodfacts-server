@@ -435,7 +435,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 7.54
+               "value" : 7.83
             },
             "arachidonic-acid" : {
                "modifier" : "~",
@@ -531,7 +531,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 5.4e-05
+               "value" : 0.0034
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -656,7 +656,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.12
+               "value" : 0
             },
             "linoleic-acid" : {
                "modifier" : "~",
@@ -664,7 +664,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 19.4
+               "value" : 18.6
             },
             "magnesium" : {
                "modifier" : "~",
@@ -704,7 +704,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.072
+               "value" : 0
             },
             "oleic-acid" : {
                "modifier" : "~",
@@ -975,7 +975,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -997,8 +997,8 @@
                "alpha-linolenic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 7.54,
-                  "value_string" : "7.54"
+                  "value" : 7.83,
+                  "value_string" : "7.83"
                },
                "arachidonic-acid" : {
                   "modifier" : "~",
@@ -1069,8 +1069,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 5.4e-05,
-                  "value_string" : "5.4e-05"
+                  "value" : 0.0034,
+                  "value_string" : "0.0034"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1167,14 +1167,14 @@
                "lauric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.12,
-                  "value_string" : "0.12"
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "linoleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 19.4,
-                  "value_string" : "19.4"
+                  "value" : 18.6,
+                  "value_string" : "18.6"
                },
                "magnesium" : {
                   "modifier" : "~",
@@ -1203,8 +1203,8 @@
                "myristic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.072,
-                  "value_string" : "0.072"
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "oleic-acid" : {
                   "modifier" : "~",
@@ -1384,7 +1384,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

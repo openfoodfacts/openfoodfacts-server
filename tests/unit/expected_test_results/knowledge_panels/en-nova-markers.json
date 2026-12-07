@@ -86,20 +86,12 @@
       "en:food-groups-2-unknown",
       "en:food-groups-3-unknown",
       "en:nutrition-salt-does-not-match-sodium",
-      "en:nutrition-energy-value-in-kj-does-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kj-may-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kcal-does-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kcal-may-not-match-value-computed-from-other-nutrients",
       "en:environmental-score-origins-of-ingredients-origins-are-100-percent-unknown",
       "en:environmental-score-packaging-packaging-data-missing",
       "en:environmental-score-production-system-no-label"
    ],
    "data_quality_warnings_tags" : [
       "en:nutrition-salt-does-not-match-sodium",
-      "en:nutrition-energy-value-in-kj-does-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kj-may-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kcal-does-not-match-value-computed-from-other-nutrients",
-      "en:nutrition-energy-value-in-kcal-may-not-match-value-computed-from-other-nutrients",
       "en:environmental-score-origins-of-ingredients-origins-are-100-percent-unknown",
       "en:environmental-score-packaging-packaging-data-missing",
       "en:environmental-score-production-system-no-label"
@@ -1640,7 +1632,7 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 872.333 kJ<br>(206 kcal)"
+                              "text" : "~ 1,681.812 kJ<br>(402 kcal)"
                            }
                         ]
                      },
@@ -1805,10 +1797,10 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 872.333 kJ<br>(206 kcal)"
+                              "text" : "~ 1,681.812 kJ<br>(402 kcal)"
                            },
                            {
-                              "text" : "~ 872.333 kJ<br>(206 kcal)"
+                              "text" : "~ 1,681.812 kJ<br>(402 kcal)"
                            }
                         ]
                      },
@@ -2234,7 +2226,7 @@
       "2021" : {
          "category_available" : 0,
          "data" : {
-            "energy" : 872.333333333333,
+            "energy" : 1681.8125,
             "fiber" : 4.00836805555556,
             "fruits_vegetables_nuts_colza_walnut_olive_oils" : 0,
             "is_beverage" : 0,
@@ -2256,7 +2248,7 @@
       "2023" : {
          "category_available" : 0,
          "data" : {
-            "energy" : 872.333333333333,
+            "energy" : 1681.8125,
             "fiber" : 4.00836805555556,
             "fruits_vegetables_legumes" : 0,
             "is_beverage" : 0,
@@ -2409,7 +2401,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 8.50190975694445
+               "value" : 10.1241319791667
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -2433,7 +2425,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kJ",
-               "value" : 872.333333333333,
+               "value" : 1681.8125,
                "value_computed" : 1677.02961805556
             },
             "energy-kcal" : {
@@ -2442,7 +2434,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kcal",
-               "value" : 205.888888888889,
+               "value" : 401.701388888889,
                "value_computed" : 400.848333333334
             },
             "energy-kj" : {
@@ -2451,7 +2443,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kJ",
-               "value" : 872.333333333333,
+               "value" : 1681.8125,
                "value_computed" : 1677.02961805556
             },
             "fat" : {
@@ -2580,7 +2572,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 1.86732638888889
+               "value" : 1.8484375
             },
             "myristic-acid" : {
                "modifier" : "~",
@@ -2644,7 +2636,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 9.83461805555556
+               "value" : 9.81572916666667
             },
             "potassium" : {
                "modifier" : "~",
@@ -2918,8 +2910,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 8.50190975694445,
-                  "value_string" : "8.50190975694445"
+                  "value" : 10.1241319791667,
+                  "value_string" : "10.1241319791667"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -2936,22 +2928,22 @@
                "energy" : {
                   "modifier" : "~",
                   "unit" : "kJ",
-                  "value" : 872.333333333333,
-                  "value_string" : "872.333333333333"
+                  "value" : 1681.8125,
+                  "value_string" : "1681.8125"
                },
                "energy-kcal" : {
                   "modifier" : "~",
                   "unit" : "kcal",
-                  "value" : 205.888888888889,
+                  "value" : 401.701388888889,
                   "value_computed" : 400.848333333334,
-                  "value_string" : "205.888888888889"
+                  "value_string" : "401.701388888889"
                },
                "energy-kj" : {
                   "modifier" : "~",
                   "unit" : "kJ",
-                  "value" : 872.333333333333,
+                  "value" : 1681.8125,
                   "value_computed" : 1677.02961805556,
-                  "value_string" : "872.333333333333"
+                  "value_string" : "1681.8125"
                },
                "fat" : {
                   "modifier" : "~",
@@ -3046,8 +3038,8 @@
                "monounsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 1.86732638888889,
-                  "value_string" : "1.86732638888889"
+                  "value" : 1.8484375,
+                  "value_string" : "1.8484375"
                },
                "myristic-acid" : {
                   "modifier" : "~",
@@ -3094,8 +3086,8 @@
                "polyunsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 9.83461805555556,
-                  "value_string" : "9.83461805555556"
+                  "value" : 9.81572916666667,
+                  "value_string" : "9.81572916666667"
                },
                "potassium" : {
                   "modifier" : "~",

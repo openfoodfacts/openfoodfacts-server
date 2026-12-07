@@ -47,7 +47,7 @@
          "id" : "en:potato",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 6.16071428571428,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "zemiaky",
          "vegan" : "yes",
@@ -60,7 +60,7 @@
          "id" : "en:carrot",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 3.08035714285714,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "mrkva",
          "vegan" : "yes",
@@ -125,7 +125,7 @@
          "id" : "en:okara",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.0962611607142847,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "okara",
          "vegan" : "yes",
@@ -145,7 +145,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20900",
+         "ciqual_food_code" : "20915",
          "ecobalyse_id" : "944cef1a-ccb7-4776-a5f8-a38a78071b7a",
          "ecobalyse_name" : "Farine de soja Origine Inconnue",
          "id" : "en:soya-flour",
@@ -255,7 +255,7 @@
          "id" : "en:milk-proteins",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 9.40050397559844e-05,
-         "percent_max" : 5,
+         "percent_max" : 5.0,
          "percent_min" : 0,
          "text" : "mliečna bielkovina",
          "vegan" : "no",
@@ -313,7 +313,7 @@
          "id" : "en:yeast",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.93765749148633e-06,
-         "percent_max" : 4,
+         "percent_max" : 4.0,
          "percent_min" : 0,
          "text" : "droždie",
          "vegan" : "yes",
@@ -430,6 +430,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "20055",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery-seed",
@@ -660,7 +661,7 @@
          "additive_class" : "en:stabiliser",
          "id" : "en:e415",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 0,
+         "percent_estimate" : 0.0,
          "percent_max" : 1.81818181818182,
          "percent_min" : 0,
          "text" : "xantánová guma",
@@ -1064,7 +1065,6 @@
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
       "en:caramel-syrup",
-      "en:celery-seed",
       "en:coating",
       "en:e150d",
       "en:e1520",
@@ -1096,7 +1096,7 @@
       "en:vegetable-fat",
       "en:yogurt-culture"
    ],
-   "ingredients_without_ciqual_codes_n" : 32,
+   "ingredients_without_ciqual_codes_n" : 31,
    "ingredients_without_ecobalyse_ids" : [
       "en:caramel-syrup",
       "en:coating",

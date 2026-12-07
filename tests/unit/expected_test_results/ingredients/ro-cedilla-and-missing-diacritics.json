@@ -45,7 +45,7 @@
          "id" : "en:sunflower-lecithin",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 5.46875,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "lecitina din floarea soarelui",
          "vegan" : "yes",
@@ -57,7 +57,7 @@
          "id" : "en:e471",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.734375,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "mono- și digliceride ale acizilor grași",
          "vegan" : "maybe",
@@ -86,6 +86,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "20055",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery",
@@ -159,15 +160,14 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 8,
-   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
    "ingredients_without_ciqual_codes" : [
-      "en:celery",
       "en:e202",
       "en:e211",
       "en:e471",
       "en:sunflower-lecithin"
    ],
-   "ingredients_without_ciqual_codes_n" : 5,
+   "ingredients_without_ciqual_codes_n" : 4,
    "ingredients_without_ecobalyse_ids" : [
       "en:e202",
       "en:e211",

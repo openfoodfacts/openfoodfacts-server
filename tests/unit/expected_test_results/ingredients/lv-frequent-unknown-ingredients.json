@@ -43,7 +43,7 @@
          "id" : "en:chocolate",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 6.201171875,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "šokolāde",
          "vegan" : "maybe",
@@ -56,7 +56,7 @@
          "id" : "en:bay-leaf",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 3.1005859375,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "lauru lapas",
          "vegan" : "yes",
@@ -119,7 +119,7 @@
          "id" : "en:cranberry",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.096893310546875,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "dzērvenes",
          "vegan" : "yes",
@@ -139,7 +139,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "13050",
+         "ciqual_food_code" : "13396",
          "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
          "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
          "id" : "en:apple-puree",
@@ -241,7 +241,7 @@
          "id" : "en:concentrated-lemon-juice",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 9.46223735809326e-05,
-         "percent_max" : 5,
+         "percent_max" : 5.0,
          "percent_min" : 0,
          "text" : "citronu sulas koncentrāts",
          "vegan" : "yes",
@@ -299,13 +299,13 @@
          "vegetarian" : "maybe"
       },
       {
-         "ciqual_food_code" : "20047",
+         "ciqual_food_code" : "20385",
          "ecobalyse_id" : "a96c560e-7959-4698-b533-23f922bb62b9",
          "ecobalyse_name" : "Tomate sous serre chauffée par défaut",
          "id" : "en:tomato",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.95694917440414e-06,
-         "percent_max" : 4,
+         "percent_max" : 4.0,
          "percent_min" : 0,
          "text" : "tomāti",
          "vegan" : "yes",
@@ -348,7 +348,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "16129",
+         "ciqual_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -560,7 +560,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_proxy_food_code" : "16737",
+         "ciqual_proxy_food_code" : "16601",
          "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
          "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
          "id" : "en:margarine",
@@ -613,7 +613,7 @@
          "id" : "en:parsnip",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 8.5265128291212e-14,
-         "percent_max" : 2,
+         "percent_max" : 2.0,
          "percent_min" : 0,
          "text" : "pastinaks",
          "vegan" : "yes",
@@ -672,7 +672,7 @@
          "ecobalyse_name" : "Fraise FR",
          "id" : "en:strawberry",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 0,
+         "percent_estimate" : 0.0,
          "percent_max" : 1.85185185185185,
          "percent_min" : 0,
          "text" : "zemenes",
@@ -705,7 +705,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "9311",
+         "ciqual_food_code" : "32140",
          "ecobalyse_id" : "d8198264-e84f-51c9-9d54-1908734fe17f",
          "ecobalyse_name" : "Avoine HORS UE",
          "id" : "en:whole-grain-oat-flakes",
@@ -1134,7 +1134,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20900",
+         "ciqual_food_code" : "20915",
          "ecobalyse_id" : "944cef1a-ccb7-4776-a5f8-a38a78071b7a",
          "ecobalyse_name" : "Farine de soja Origine Inconnue",
          "id" : "en:soya-flour",

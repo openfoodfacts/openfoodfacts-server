@@ -672,7 +672,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.1134
+               "value" : 0.0462
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -1116,7 +1116,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1210,8 +1210,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.1134,
-                  "value_string" : "0.1134"
+                  "value" : 0.0462,
+                  "value_string" : "0.0462"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1525,7 +1525,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

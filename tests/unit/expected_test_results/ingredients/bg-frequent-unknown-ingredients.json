@@ -41,7 +41,7 @@
          "id" : "en:whole-liquid-pasteurised-egg",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 6.17732558139535,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "пастьоризиран яйчен меланж",
          "vegan" : "no",
@@ -53,7 +53,7 @@
          "id" : "en:whey-powder",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 3.08866279069768,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "суха суроватка",
          "vegan" : "no",
@@ -70,7 +70,7 @@
          "vegetarian" : "maybe"
       },
       {
-         "ciqual_proxy_food_code" : "16129",
+         "ciqual_proxy_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -84,7 +84,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_proxy_food_code" : "16129",
+         "ciqual_proxy_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -111,7 +111,7 @@
          "id" : "en:rennet",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.0965207122092977,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "мая за сирене",
          "vegan" : "maybe",
@@ -142,7 +142,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "16129",
+         "ciqual_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -231,7 +231,7 @@
          "id" : "en:whey",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 9.42585080139224e-05,
-         "percent_max" : 5,
+         "percent_max" : 5.0,
          "percent_min" : 0,
          "text" : "млечна суроватка",
          "vegan" : "no",
@@ -284,7 +284,7 @@
          "id" : "en:sweet-whey",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.94557837321463e-06,
-         "percent_max" : 4,
+         "percent_max" : 4.0,
          "percent_min" : 0,
          "text" : "сладка суроватка",
          "vegan" : "no",
@@ -616,7 +616,7 @@
       {
          "id" : "en:e475",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 0,
+         "percent_estimate" : 0.0,
          "percent_max" : 1.81818181818182,
          "percent_min" : 0,
          "text" : "полиглицеролови естери на мастните киселини",

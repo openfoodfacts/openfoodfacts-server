@@ -4038,6 +4038,9 @@ zh: 乳糖
 # ckb:لاکتۆز
 # sco:Lactose
 # yue:乳醣
+ciqual_proxy_food_code:en: 31016
+ciqual_proxy_food_name:en: Sugar, white
+ciqual_proxy_food_name:fr: Sucre blanc
 vegan:en: no
 vegetarian:en: yes
 wikipedia:en: https://en.wikipedia.org/wiki/Lactose
@@ -6707,17 +6710,17 @@ en: Cantal Salers
 fr: Cantal Salers
 hr: cantal salers
 it: cantal Salers
-ciqual_food_code:en: 12723
-ciqual_food_name:en: Cantal, Salers or Laguiole cheese, from cow's milk
-ciqual_food_name:fr: Cantal, Salers ou Laguiole
+ciqual_food_code:en: 12724
+ciqual_food_name:en: Cantal cheese, from cow's milk
+ciqual_food_name:fr: Cantal
 
 < en: cheese
 en: Laguiole cheese from cow's milk
 fr: Laguiole
 hr: laguiole sir od kravljeg mlijeka
-ciqual_food_code:en: 12723
-ciqual_food_name:en: Cantal, Salers or Laguiole cheese, from cow's milk
-ciqual_food_name:fr: Cantal, Salers ou Laguiole
+ciqual_proxy_food_code:en: 12724
+ciqual_proxy_food_name:en: Cantal cheese, from cow's milk
+ciqual_proxy_food_name:fr: Cantal
 
 < en: cheese
 en: Chaource cheese
@@ -9128,9 +9131,9 @@ fr: tome fraîche, tomme fraîche, tome fraîche de l'Aubrac
 < en: tomme
 en: tomme de Savoie, tomme de Savoie IGP
 xx: tomme de Savoie, tomme de Savoie IGP
-ciqual_food_code:en: 12759
-ciqual_food_name:en: Tomme cheese, from mountain or Savoy
-ciqual_food_name:fr: Tomme ou tome de montagne ou de Savoie
+ciqual_food_code:en: 12771
+ciqual_food_name:en: Tomme cheese, from cow's milk, from Savoy
+ciqual_food_name:fr: Tomme ou tome de Savoie
 description:en: Tomme de Savoie is an upland variety of Tomme cheese, specifically, one from Savoy in the French Alps.
 description:de: Der Tomme de Savoie ist ein französischer Käse aus nicht pasteurisierter Kuhmilch.
 description:es: Tomme de Savoie es un queso francés con indicación geográfica protegida.
@@ -10659,6 +10662,9 @@ sv: nötkött
 zh: 牛
 agribalyse_proxy_food_code:en: 6231
 agribalyse_proxy_food_name:fr: Boeuf, à bourguignon ou pot-au-feu, cru
+ciqual_proxy_food_code:en: 6101
+ciqual_proxy_food_name:en: Beef, braised
+ciqual_proxy_food_name:fr: Boeuf braisé
 ecobalyse_alias:en: beef-without-bone-feedlot
 ecobalyse_category:en: red_meats
 ecobalyse_default_origin:en:
@@ -12803,6 +12809,9 @@ tr: domuz
 zh: 猪
 agribalyse_proxy_food_code:en: 28001
 agribalyse_proxy_food_name:fr: Porc, épaule, crue
+ciqual_proxy_food_code:en: 28205
+ciqual_proxy_food_name:en: Pork, meat, cooked (average)
+ciqual_proxy_food_name:fr: Porc, viande, cuite (aliment moyen)
 ecobalyse_alias:en: pork-fr-bbc-2025
 ecobalyse_category:en: red_meats
 ecobalyse_default_origin:en: FR
@@ -13107,8 +13116,6 @@ zu: Couenne
 # vec:Couenne
 # vls:Couenne
 # yue:豬皮
-ciqual_food_code:en: 28478
-ciqual_food_name:en: Pork, rind, raw
 comment:en: Product translations can be wrong. The wikidata page translations often refers to disambiguations. Are these translations any good?
 description:en: Pork rind is the culinary term for the skin of a pig.
 wikidata:en: Q3695900
@@ -13801,9 +13808,9 @@ pt: lombo
 ru: корейка
 zh: 猪里脊
 # ingredient/pork-loin 93 products in 5 languages @2019-08-17
-ciqual_food_code:en: 28003
-ciqual_food_name:en: Pork loin, raw
-ciqual_food_name:fr: Porc, longe, crue
+ciqual_proxy_food_code:en: 28104
+ciqual_proxy_food_name:en: Pork, rack, raw
+ciqual_proxy_food_name:fr: Porc, carré cru
 description:en: Pork loin is a cut of meat from a pig, created from the tissue along the dorsal side of the rib cage.
 description:es: El lomo de cerdo es cada una de las dos piezas de la carne del cerdo que están junto al espinazo y bajo las costillas del animal.
 wikidata:en: Q7230136
@@ -13814,18 +13821,18 @@ en: raw pork loin
 fr: longue de porc crue
 hr: sirovi lungić
 it: lombo di maiale crudo
-ciqual_food_code:en: 28003
-ciqual_food_name:en: Pork loin, raw
-ciqual_food_name:fr: Porc, longe, crue
+ciqual_proxy_food_code:en: 28104
+ciqual_proxy_food_name:en: Pork, rack, raw
+ciqual_proxy_food_name:fr: Porc, carré cru
 
 < en: pork loin
 en: Cooked pork loin
 fr: Longe de porc cuite
 hr: kuhani lungić
 it: lombo di maiale cotto
-ciqual_food_code:en: 28007
-ciqual_food_name:en: Pork loin, cooked
-ciqual_food_name:fr: Porc, longe, cuite
+ciqual_proxy_food_code:en: 28105
+ciqual_proxy_food_name:en: Pork, rack, cooked
+ciqual_proxy_food_name:fr: Porc, carré cuit
 
 < en: pork loin
 fr: longe de porc traitée en salaison
@@ -13836,9 +13843,9 @@ fr: jarret de porc, jarrets de porc, jambonneau de porc, jambonneau
 hr: svinjska koljenica
 it: stinco di maiale
 pl: golonka wieprzowa
-ciqual_food_code:en: 28004
-ciqual_food_name:en: Pork, knuckle or shank, raw
-ciqual_food_name:fr: Porc, jarret, cru
+ciqual_proxy_food_code:en: 28474
+ciqual_proxy_food_name:en: Pork, knuckle oh ham, without rind, fat and bone, raw
+ciqual_proxy_food_name:fr: Porc, jambonneau arrière, découenné, dégraisssé, désossé, cru
 
 < en: Pork knuckle
 fr: jarret de porc désossé, jarrets de porc désossés
@@ -14069,9 +14076,9 @@ pl: Polędwiczka
 sv: ytterfilé av gris, fläskfilé
 vi: Nạc thăn
 zh: 豬柳
-ciqual_food_code:en: 28201
-ciqual_food_name:en: Pork tenderloin, lean, raw
-ciqual_food_name:fr: Porc, filet, maigre, cru
+ciqual_food_code:en: 28204
+ciqual_food_name:en: Pork, filet mignon, raw
+ciqual_food_name:fr: Porc, filet mignon cru
 description:en: Pork tenderloin, also called pork fillet, pork steak[1] or Gentleman's Cut, is a long thin cut of pork.
 description:nl: Varkenshaas is de meest malse spier van het varken, die zich in de rug van een varken bevindt. Het is een schuin toelopend stukje vlees.
 wikidata:en: Q17045135
@@ -14082,9 +14089,9 @@ en: raw lean pork tenderloin
 fr: filet de porc cru
 hr: sirovi nemasni svinjski file
 it: filetto di maiale magro crudo
-ciqual_food_code:en: 28201
-ciqual_food_name:en: Pork tenderloin, lean, raw
-ciqual_food_name:fr: Porc, filet, maigre, cru
+ciqual_food_code:en: 28204
+ciqual_food_name:en: Pork, filet mignon, raw
+ciqual_food_name:fr: Porc, filet mignon cru
 
 < en: pork meat
 en: pork cutlet
@@ -16922,8 +16929,9 @@ ru: Пальмовое масло и жир
 sv: Palmolja och fett
 tr: palmiye yağı ve yağ
 uk: Пальмова олія і жири
-ciqual_proxy_food_code:en: 16129
-ciqual_proxy_food_name:en: Palm oil
+ciqual_proxy_food_code:en: 16150
+ciqual_proxy_food_name:en: Palm oil, refined
+ciqual_proxy_food_name:fr: Huile de palme, raffinée
 density_g_per_ml:en: 0.89
 description:en: PALM OIL is an edible vegetable oil derived from the mesocarp (reddish pulp) of the fruit of the oil palms
 from_palm_oil:en: yes
@@ -17030,8 +17038,9 @@ tt: Пальма мае
 uk: Пальмова олія
 vi: Dầu cọ
 zh: 棕榈油
-ciqual_food_code:en: 16129
-ciqual_food_name:en: Palm oil
+ciqual_food_code:en: 16150
+ciqual_food_name:en: Palm oil, refined
+ciqual_food_name:fr: Huile de palme, raffinée
 ecobalyse_proxy_alias:en: refined-palm-oil-non-ue-2025
 ecobalyse_proxy_category:en: other_food_items
 ecobalyse_proxy_crop_group:en: AUTRES CULTURES INDUSTRIELLES
@@ -18888,8 +18897,9 @@ it: olio di semi di cartamo
 nl: saffloerolie
 pl: olej z krokosza barwierskiego
 ro: ulei de șofrănel
-ciqual_food_code:en: 17126
-ciqual_food_name:en: Safflower oil
+ciqual_proxy_food_code:en: 17440
+ciqual_proxy_food_name:en: Sunflower oil
+ciqual_proxy_food_name:fr: Huile de tournesol
 from_palm_oil:en: no
 wikidata:en: Q16642513
 
@@ -25289,8 +25299,9 @@ hr: mekinje
 hu: korpa
 nl: zemelen
 pl: otręby
-ciqual_food_code:en: 9647
-ciqual_food_name:en: Bran -average-
+ciqual_proxy_food_code:en: 9621
+ciqual_proxy_food_name:en: Wheat bran
+ciqual_proxy_food_name:fr: Son de blé
 
 < en: bran
 en: bran flour
@@ -25803,8 +25814,6 @@ fr: Blé germé
 hr: proklijala pšenica
 it: germogli di grano, grano in germogli
 pl: kiełki pszenicy
-ciqual_food_code:en: 9011
-ciqual_food_name:en: Wheat sprouted, raw
 usda_fdc_code:en: 169725
 usda_ndb_code:en: 20087
 usda_ndb_name:en: Wheat, sprouted
@@ -25873,9 +25882,9 @@ sl: pšenični polnozrnati, polnozrnata pšenica
 sr: integralna pšenična
 sv: fullkornsvete, fullkorn av vete
 zh: 全麥小麥
-ciqual_food_code:en: 9010
-ciqual_food_name:en: Wheat, whole, raw
-ciqual_food_name:fr: Blé tendre entier ou froment, cru
+ciqual_proxy_food_code:en: 9060
+ciqual_proxy_food_name:en: Durum wheat, wholewheat, raw
+ciqual_proxy_food_name:fr: Blé dur complet, cru
 #3105 in 23 @2021-10-22
 
 < en: whole wheat
@@ -28374,9 +28383,9 @@ zh: 大燕麥片
 # en-gb:rolled oats
 # pt-br:flocos de aveia
 # szl:hawerfloki
-ciqual_food_code:en: 9311
-ciqual_food_name:en: Oatmeal flakes
-ciqual_food_name:fr: Flocon d'avoine
+ciqual_food_code:en: 32140
+ciqual_food_name:en: Oat flakes
+ciqual_food_name:fr: Flocons d'avoine
 description:en: Rolled oats are whole oat groats that have been steamed and pressed flat with large rollers, a processing method developed in the late 1800s to shorten cooking time while keeping the grain mostly intact. They have a mild, slightly sweet, nutty flavor with a soft, chewy texture that holds its shape better than instant oats, making them the classic choice for traditional oatmeal, granola, and baking. Like other oats, they're naturally gluten-free (if uncontaminated) and rich in beta-glucan fiber for heart health, plus protein, manganese, and iron, though their nutrition is nearly identical to whole oats since minimal processing preserves the bran and germ.
 wikidata:en: Q1208221
 wikipedia:en: https://en.wikipedia.org/wiki/Rolled_oats
@@ -28458,9 +28467,9 @@ ru: овсяная мука, мука овсяная
 sk: ovsená múka
 sl: ovsena moka
 sv: havremjöl
-ciqual_proxy_food_code:en: 9311
-ciqual_proxy_food_name:en: Oatmeal flakes
-ciqual_proxy_food_name:fr: Flocon d'avoine
+ciqual_proxy_food_code:en: 32140
+ciqual_proxy_food_name:en: Oat flakes
+ciqual_proxy_food_name:fr: Flocons d'avoine
 ecobalyse_alias:en: oat-flour-default
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: AUTRES CEREALES
@@ -29238,9 +29247,9 @@ zh: 斯佩耳特小麦
 # sco:spelt
 # yue:古麥
 allergens:en: en:gluten
-ciqual_food_proxy_code:en: 9001
-ciqual_food_proxy_name:en: Spelt, raw
-ciqual_food_proxy_name:fr: Épeautre, cru
+ciqual_food_code:en: 9001
+ciqual_food_name:en: Spelt, raw
+ciqual_food_name:fr: Épeautre, cru
 description:en: Spelt is an ancient wheat variety that originated in the Near East and was widely cultivated across Europe, particularly Germany and Switzerland, from the Bronze Age until being largely displaced by modern wheat. It has a mild, slightly sweet, nutty flavor with a tender yet chewy texture, used much like wheat in bread, pasta, and baked goods, often prized for its more digestible protein structure. Spelt does contain gluten and offers a good source of fiber, protein, manganese, and B vitamins, along with more zinc and iron than common wheat.
 ecobalyse_alias:en: spelt-default
 ecobalyse_category:en: cereals
@@ -30685,9 +30694,9 @@ sr: sojino brašno
 sv: sojamjöl, sojabönsmjöl, mjöl av sojabönor
 tr: soya unu
 allergens:en: en:soybeans
-ciqual_food_code:en: 20900
-ciqual_food_name:en: Soya flour
-ciqual_food_name:fr: Farine de soja
+ciqual_food_code:en: 20915
+ciqual_food_name:en: Soya flour, wholegrain
+ciqual_food_name:fr: Farine de soja complète
 ecobalyse_alias:en: soy-flour-default
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: AUTRES OLEAGINEUX
@@ -31279,9 +31288,9 @@ zh: 玉米
 # yue:粟米
 carbon_footprint_fr_foodges_ingredient:fr: Maïs
 carbon_footprint_fr_foodges_value:fr: 0.7
-ciqual_food_code:en: 9200
-ciqual_food_name:en: Corn or maize grain, raw
-ciqual_food_name:fr: Maïs entier, cru
+ciqual_proxy_food_code:en: 9545
+ciqual_proxy_food_name:en: Maize/corn flour
+ciqual_proxy_food_name:fr: Farine de maïs
 comment:en: On ingredient lists it is known as corn (english/american issue?). Some translations refer to the latin name of the plant.
 description:en: Corn flour comes from maize, a grain domesticated in southern Mexico around 9,000 years ago and later becoming a dietary cornerstone across the Americas, from Mexican tortillas to Southern U.S. cornbread. It has a mild, slightly sweet, distinctly corn flavor with a fine, slightly gritty texture that lends baked goods a tender crumb and golden color. Naturally gluten-free, corn flour offers decent fiber and is a good source of B vitamins and antioxidants like lutein and zeaxanthin, though its protein is incomplete and lower in quality compared to grains like quinoa.
 ecobalyse_alias:en: corn-default
@@ -31516,8 +31525,9 @@ ru: крупа кукурузная
 sk: kukuričná krupic, kukuričná krupica
 sl: koruzni zdrob
 sv: majsgryn
-ciqual_food_code:en: 9616
-ciqual_food_name:en: Polenta or maize semolina, dry
+ciqual_food_code:en: 9614
+ciqual_food_name:en: Polenta or maize/corn semolina, pre-cooked, raw
+ciqual_food_name:fr: Polenta ou semoule de maïs, précuite, à cuire
 #ciqual_food_code:en: 9615
 #ciqual_food_name:en: Polenta or maize semolina, cooked, unsalted
 #ciqual_food_name:fr: Polenta ou semoule de maïs, cuite, non salée
@@ -39773,8 +39783,6 @@ sk: pšeničny gluten
 sl: pšenični gluten
 sr: pšenični gluten
 sv: vetegluten, vete gluten
-ciqual_proxy_food_code:en: 48052
-ciqual_proxy_food_name:en: Vital wheat gluten
 ecobalyse_proxy_alias:en: soft-wheat-default
 ecobalyse_proxy_category:en: cereals
 ecobalyse_proxy_crop_group:en: BLE TENDRE
@@ -40744,6 +40752,9 @@ it: frullato di frutta
 nl: fruitpuree
 pl: przetarte owoce, przeciery owocowe
 sv: fruktpuré
+ciqual_food_code:en: 13214
+ciqual_food_name:en: Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)
+ciqual_food_name:fr: Purée de fruits, tout type de fruits, type "compote sans sucres ajoutés", sans précision sur le rayon (aliment moyen)
 ecobalyse_alias:en: fruit-puree-2025
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: VERGERS
@@ -43693,9 +43704,9 @@ average_weight_per_unit_large:en: 240
 #carbon_footprint_fr_foodges_value:fr:0.3
 carbon_footprint_fr_foodges_ingredient:fr: Pomme amérique du Sud
 carbon_footprint_fr_foodges_value:fr: 1.3
-ciqual_food_code:en: 13050
-ciqual_food_name:en: Apple, pulp, raw
-ciqual_food_name:fr: Pomme, pulpe, crue
+ciqual_food_code:en: 13396
+ciqual_food_name:en: Apple, flesh without skin, raw (average)
+ciqual_food_name:fr: Pomme, chair sans peau, crue (aliment moyen)
 ecobalyse_alias:en: apple-pulp-raw-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: VERGERS
@@ -44051,9 +44062,9 @@ hr: pulpa jabuke
 it: polpa di mele
 ja: りんごパルプ
 nl: appelpuree
-ciqual_food_code:en: 13050
-ciqual_food_name:en: Apple, pulp, raw
-ciqual_food_name:fr: Pomme, pulpe, crue
+ciqual_food_code:en: 13396
+ciqual_food_name:en: Apple, flesh without skin, raw (average)
+ciqual_food_name:fr: Pomme, chair sans peau, crue (aliment moyen)
 
 # This can be a compound ingredient
 
@@ -44609,9 +44620,9 @@ zh: 克里曼丁红橘
 # mrj:Клементин
 # pcd:Clémintine
 # udm:Клементин
-ciqual_food_code:en: 13082
-ciqual_food_name:en: Clementine, pulp, raw
-ciqual_food_name:fr: Clémentine, pulpe, crue
+ciqual_food_code:en: 13024
+ciqual_food_name:en: Clementine or Mandarin orange, flesh without skin, without seeds, raw
+ciqual_food_name:fr: Clémentine ou mandarine, chair sans peau, sans pépins, crue
 ciqual_food_process:en: en:pulp, en:raw
 ecobalyse_alias:en: clementine-default
 ecobalyse_category:en: fruits_and_vegetables
@@ -46020,9 +46031,9 @@ pl: olej mandarynkowy
 < en: mandarin
 en: mandarin pulp
 it: polpa di mandarino
-ciqual_food_code:en: 13090
-ciqual_food_name:en: Mandarin, pulp, raw
-ciqual_food_name:fr: Mandarine, pulpe, crue
+ciqual_food_code:en: 13024
+ciqual_food_name:en: Clementine or Mandarin orange, flesh without skin, without seeds, raw
+ciqual_food_name:fr: Clémentine ou mandarine, chair sans peau, sans pépins, crue
 # 1133 in 6 languages @2021-10-05
 
 < en: fruit juice
@@ -49270,8 +49281,9 @@ sq: Goji
 sv: Gojibär
 te: గోజీ
 vi: Củ khởi
-ciqual_proxy_food_code:en: 13138
+ciqual_proxy_food_code:en: 13183
 ciqual_proxy_food_name:en: Goji berry, dried
+ciqual_proxy_food_name:fr: Baie de goji, séchée
 usda_ndb_proxy_code:en: 9110
 usda_ndb_proxy_name:en: Goji berries, dried
 wikidata:en: Q2617260
@@ -49284,8 +49296,9 @@ fi: kuivatut goji-marjat
 fr: baies de goji séchées
 hr: sušene goji bobice
 it: bacche di goji essiccate
-ciqual_food_code:en: 13138
+ciqual_food_code:en: 13183
 ciqual_food_name:en: Goji berry, dried
+ciqual_food_name:fr: Baie de goji, séchée
 usda_fdc_code:en: 173032
 usda_ndb_code:en: 9110
 usda_ndb_name:en: Goji berries, dried
@@ -49779,7 +49792,7 @@ zh: 荔枝
 ciqual_food_code:en: 13023
 ciqual_food_name:en: Lychee, pulp, raw
 ciqual_food_name:fr: Litchi, pulpe, cru
-ciqual_food_processe:en: en:pulp, en:raw
+ciqual_food_process:en: en:pulp, en:raw
 description:en: LYCHEE is the sole member of the genus Litchi in the soapberry family, Sapindaceae.
 ecobalyse_alias:en: lychee-fr
 ecobalyse_category:en: fruits_and_vegetables
@@ -50402,9 +50415,9 @@ zh: 桃駁李
 agribalyse_proxy_food_code:en: 13030
 # weight value based (rounded) on https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/raw-fruits-poster-text-version-accessible-version
 average_weight_per_unit:en: 140
-ciqual_food_code:en: 13030
-ciqual_food_name:en: Nectarine, pulp and peel, raw
-ciqual_food_name:fr: Nectarine ou brugnon, pulpe et peau, crue
+ciqual_food_code:en: 13399
+ciqual_food_name:en: Nectarine, flesh and skin, pitted, raw (average)
+ciqual_food_name:fr: Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)
 ecobalyse_alias:en: nectarine-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: VERGERS
@@ -52474,9 +52487,9 @@ zh: 葡萄
 # yue:提子
 carbon_footprint_fr_foodges_ingredient:fr: Raisin
 carbon_footprint_fr_foodges_value:fr: 0.8
-ciqual_food_code:en: 13112
-ciqual_food_name:en: Grape, raw
-ciqual_food_name:fr: Raisin, cru
+ciqual_food_code:en: 13395
+ciqual_food_name:en: Grape, raw (average)
+ciqual_food_name:fr: Raisin cru (aliment moyen)
 description:en: A grape is a fruit, botanically a berry, of the deciduous woody vines of the flowering plant genus Vitis.
 ecobalyse_alias:en: grape-default
 ecobalyse_category:en: fruits_and_vegetables
@@ -54161,9 +54174,9 @@ zh: 酸豆
 # yue:羅望子
 # zh-hant:羅望子
 # zh-tw:羅望子
-ciqual_food_code:en: 13079
-ciqual_food_name:en: Tamarind, immature fruit, pulp, raw
-ciqual_food_name:fr: Tamarin, fruit immature, pulpe, cru
+ciqual_food_code:en: 13080
+ciqual_food_name:en: Tamarind, mature fruit, flesh without skin, with seeds, raw
+ciqual_food_name:fr: Tamarin, fruit mûr, chair sans peau, avec pépins, cru
 ecobalyse_alias:en: tamarind-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMINEUSES A GRAIN
@@ -55634,9 +55647,9 @@ en: spinach puree
 bg: пюре от спанак
 fr: purée d'épinards
 it: purea di spinaci
-ciqual_food_code:en: 20285
-ciqual_food_name:en: Spinach, puree
-ciqual_food_name:fr: Épinard, purée
+ciqual_proxy_food_code:en: 20083
+ciqual_proxy_food_name:en: Spinach, frozen, raw
+ciqual_proxy_food_name:fr: Epinard, haché ou purée ou en branches, surgelé, cru
 
 < en: amaranth
 < en: spinach
@@ -57722,8 +57735,8 @@ agribalyse_proxy_food_name:fr: Céleri branche, cru
 allergens:en: en:celery
 carbon_footprint_fr_foodges_ingredient:fr: Céleri
 carbon_footprint_fr_foodges_value:fr: 0.8
-ciqual_proxy_proxy_food_code:en: 20055
-ciqual_proxy_proxy_food_name:fr: Céleri-rave, cru
+ciqual_proxy_food_code:en: 20055
+ciqual_proxy_food_name:fr: Céleri-rave, cru
 description:en: CELERY (Apium graveolens) is a marshland plant in the family Apiaceae that has been cultivated as a vegetable since antiquity.
 ecobalyse_alias:en: celery-default
 ecobalyse_category:en: fruits_and_vegetables
@@ -63608,9 +63621,9 @@ wikipedia:en: https://en.wikipedia.org/wiki/Parsnip
 en: Cooked parsnip
 fr: Panais cuit
 it: pastinaca cotta
-ciqual_food_code:en: 20133
-ciqual_food_name:en: Parsnip, cooked
-ciqual_food_name:fr: Panais, cuit
+ciqual_proxy_food_code:en: 20325
+ciqual_proxy_food_name:en: Parsnip, braised
+ciqual_proxy_food_name:fr: Panais, cuit à l'étouffée
 
 < en: parsnip
 de: Pastinakenpulver
@@ -65295,9 +65308,9 @@ average_weight_per_unit:en: 150
 # zh-tw:番茄
 carbon_footprint_fr_foodges_ingredient:fr: Tomate destinée à l'industrie
 carbon_footprint_fr_foodges_value:fr: 0.5
-ciqual_food_code:en: 20047
-ciqual_food_name:en: Tomato, raw
-ciqual_food_name:fr: Tomate, crue
+ciqual_food_code:en: 20385
+ciqual_food_name:en: Tomato, raw (average)
+ciqual_food_name:fr: Tomate sans précision, crue (aliment moyen)
 ecobalyse_alias:en: tomato-heated-greenhouse-fr
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
@@ -67454,9 +67467,9 @@ vi: dâu ngu
 zh: 棉豆
 #ban:kara, kekara
 #ilo:patani
-ciqual_food_code:en: 20126
+ciqual_food_code:en: 20529
 ciqual_food_name:en: Lima bean, raw
-ciqual_food_name:fr: Haricot de Lima, cru
+ciqual_food_name:fr: Haricot de Lima ou pois savon ou pois du Cap ou pois souche, cru
 description:en: Phaseolus lunatus, commonly known as the LIMA BEAN, butter bean, sieva bean, Double Bean or Madagascar bean, is a legume grown for its edible seeds or beans
 ecobalyse_alias:en: lima-bean-default
 ecobalyse_category:en: legumes
@@ -69409,8 +69422,9 @@ te: split peas
 #ciqual_food_code:en: 20506
 #ciqual_food_name:en: Split pea, cooked
 #ciqual_food_name:fr: Pois cassé, cuit
-ciqual_proxy_food_code:en: 20504
-ciqual_proxy_food_name:en: Split pea, raw
+ciqual_proxy_food_code:en: 20359
+ciqual_proxy_food_name:en: Lentil, dried (average)
+ciqual_proxy_food_name:fr: Lentille, sèche (aliment moyen)
 comment:en: this are the split variant of the whole dried peas.
 description:en: Split peas are dried, peeled, and halved seeds of Pisum sativum, a legume cultivated for millennia across Europe, Central Asia, and the Indian subcontinent. Available in yellow and green varieties, they have an earthy, slightly sweet, nutty flavor that deepens with cooking. Widely used worldwide — in Dutch erwtensoep, Indian dal, British pease pudding, Middle Eastern stews, and American split pea soup — they cook down to a soft, creamy texture without pre-soaking, unlike whole dried peas. Nutritionally, split peas are dense in protein, complex carbohydrates, dietary fiber, iron, potassium, and B vitamins, with negligible fat content.
 ecobalyse_alias:en: split-pea-default
@@ -69615,9 +69629,9 @@ carbon_footprint_fr_foodges_ingredient:fr: Lentilles vertes
 carbon_footprint_fr_foodges_value:fr: 0.3
 #ciqual_proxy_food_code:en: 20505
 #ciqual_proxy_food_name:fr: Lentille, bouillie/cuite à l'eau
-ciqual_proxy_food_code:en: 20504
-ciqual_proxy_food_name:en: Lentil, dried
-ciqual_proxy_food_name:fr: Lentille, sèche
+ciqual_proxy_food_code:en: 20359
+ciqual_proxy_food_name:en: Lentil, dried (average)
+ciqual_proxy_food_name:fr: Lentille, sèche (aliment moyen)
 description:en: Originating in the Fertile Crescent over 8,000 years ago, lentils spread across the Mediterranean, Middle East, South Asia, and beyond, becoming a dietary cornerstone worldwide. Known as "dal" in South Asia, they come in many varieties—red, green, brown, black, yellow—each with subtly different flavor, from mild and sweet to earthy. Quick-cooking and hulling-friendly, lentils are simmered into soups, stews, curries, and purées across cuisines, from Indian dal tadka to French lentille du Puy salads and Middle Eastern mujadara. Nutritionally, they're a powerhouse of plant protein, fiber, iron, and folate, making them a global staple for sustainable, affordable nutrition.
 ecobalyse_alias:en: lentil-default
 ecobalyse_category:en: legumes
@@ -69666,9 +69680,9 @@ fr: Lentilles sèches
 hr: sušena leća
 it: Lenticchie secche
 pt: Lentilhas secas
-ciqual_food_code:en: 20504
-ciqual_food_name:en: Lentil, dried
-ciqual_food_name:fr: Lentille, sèche
+ciqual_food_code:en: 20359
+ciqual_food_name:en: Lentil, dried (average)
+ciqual_food_name:fr: Lentille, sèche (aliment moyen)
 eurocode_2_group_2:en: 7.10
 eurocode_2_group_3:en: 7.10.25
 
@@ -71820,9 +71834,9 @@ zh: 胡桃木, 核桃仁, 核桃
 carbon_footprint_fr_foodges_ingredient:fr: Noix entières
 carbon_footprint_fr_foodges_value:fr: 1.3
 # ingredient/walnut 5074 in 27 @2021-08-22
-ciqual_proxy_food_code:en: 15023
-ciqual_proxy_food_name:en: Walnut, fresh
-ciqual_proxy_food_name:fr: Noix, fraîche
+ciqual_proxy_food_code:en: 15005
+ciqual_proxy_food_name:en: Walnut, kernel, dried
+ciqual_proxy_food_name:fr: Noix, cerneau, séchée
 description:en: A walnut is the nut of any tree of the genus Juglans. After full ripening for its edible seed when the shell has been discarded, it is used as a garnish or a snack.
 description:es: Una nuez es el fruto de cualquier árbol del género Juglans. Después de la maduración completa de su semilla comestible cuando se ha desechado la cáscara, se usa como guarnición o snack.
 description:fr: La noix est un fruit comestible à coque. Elle est produite par les noyers, arbres du genre Juglans L.
@@ -71868,9 +71882,6 @@ xx: Juglans nigra
 en: fresh walnut
 fr: noix fraîche, noix sèche
 it: noce fresca
-ciqual_food_code:en: 15023
-ciqual_food_name:en: Walnut, fresh
-ciqual_food_name:fr: Noix, fraîche
 
 < en: walnut
 en: walnut kernel, walnuts shelled, Nntural shelled walnuts
@@ -73544,9 +73555,9 @@ uz: galampiri
 # pt-br:pimenta
 # sgs:Pėpėrā
 ciqual_proxy_food_code:en: 11015
-ciqual_proxy_name:en: Black pepper, powder
-ciqual_proxy_name:fr: Poivre noir, poudre
-ciqual_proxy_process:en: en:powder
+ciqual_proxy_food_name:en: Black pepper, powder
+ciqual_proxy_food_name:fr: Poivre noir, poudre
+ciqual_proxy_food_process:en: en:powder
 comment:en: Non-black/white/green peppers are also children of this.
 description:en: Peppercorns and the ground pepper derived from them may be described simply as pepper, or more precisely as black pepper (cooked and dried unripe fruit), green pepper (dried unripe fruit), and white pepper (ripe fruit seeds).
 ecobalyse_proxy_alias:en: black-pepper-default
@@ -73704,9 +73715,9 @@ fr: poivre gris
 hr: sivi papar
 it: pepe grigio
 nl: grijze peper
-ciqual_food_code:en: 11020
-ciqual_food_name:en: Grey pepper, powder
-ciqual_food_name:fr: Poivre gris, poudre
+ciqual_proxy_food_code:en: 11015
+ciqual_proxy_food_name:en: Black pepper, powder
+ciqual_proxy_food_name:fr: Poivre noir, poudre
 # 98 in 1 language @2021-09-21
 
 #processing:en: en:ground
@@ -82093,9 +82104,9 @@ sv: te-extrakt
 en: Brewed oolong tea without sugar
 fr: Thé oolong infusé non sucré
 it: tè oolong preparato senza zucchero
-ciqual_food_code:en: 18156
-ciqual_food_name:en: Oolong tea, brewed, without sugar
-ciqual_food_name:fr: Thé oolong, infusé, non sucré
+ciqual_proxy_food_code:en: 18020
+ciqual_proxy_food_name:en: Tea, brewed, no added sugars
+ciqual_proxy_food_name:fr: Thé infusé, sans sucres ajoutés
 
 # description:en:Black tea, called hóngchá (红茶) or red tea in China, is a type of tea that is more oxidized than oolong, green, and white teas. Black tea is generally stronger in flavour than the less oxidized teas. All four types are made from leaves of the shrub (or small tree) Camellia sinensis.
 
@@ -83161,8 +83172,9 @@ zh: 藻類
 # war:Alga
 # wuu:藻
 # yue:藻
-ciqual_proxy_food_code:en: 20984
-ciqual_proxy_food_name:en: Wakame (Undaria pinnatifida), dried or dehydrated
+ciqual_proxy_food_code:en: 20999
+ciqual_proxy_food_name:en: Atlantic wakame (Alaria esculenta), dried or dehydrated
+ciqual_proxy_food_name:fr: Wakamé atlantique (Alaria esculenta), séché ou déshydraté
 nutriscore_fruits_vegetables_nuts:en: yes
 usda_fdc_code:en: 170496
 usda_ndb_code:en: 11669
@@ -83826,9 +83838,9 @@ th: วะกะเมะ
 vi: Tảo bẹ Undaria
 zh: 海帶芽
 # yue:裙帶菜
-ciqual_food_code:en: 20984
-ciqual_food_name:en: Wakame (Undaria pinnatifida), dried or dehydrated
-ciqual_food_name:fr: Wakamé (Undaria pinnatifida), séchée ou déshydratée
+ciqual_proxy_food_code:en: 20999
+ciqual_proxy_food_name:en: Atlantic wakame (Alaria esculenta), dried or dehydrated
+ciqual_proxy_food_name:fr: Wakamé atlantique (Alaria esculenta), séché ou déshydraté
 description:en: Wakame (ワカメ), UNDARIA PINNATIFIDA, is a species of edible seaweed, a type of marine algae, and a sea vegetable.
 eurocode_2_group_3:en: 8.55.40
 wikidata:en: Q864682
@@ -87005,9 +87017,9 @@ sv: Djuphavskungsfisk
 zh: 尖吻平鮋
 carbon_footprint_fr_foodges_ingredient:fr: Bar ou dorade d'élevage (filet)
 carbon_footprint_fr_foodges_value:fr: 12
-ciqual_food_code:en: 26132
-ciqual_food_name:en: Golden redfish, raw
-ciqual_food_name:fr: Grand sébaste, ou dorade sébaste, ou daurade sébaste, cru
+ciqual_proxy_food_code:en: 26210
+ciqual_proxy_food_name:en: Golden redfish, raw
+ciqual_proxy_food_name:fr: Sébaste du nord ou grand sébaste, ou dorade sébaste, ou daurade sébaste, crue
 wikidata:en: Q1700062
 wikipedia:en: https://en.wikipedia.org/wiki/Deepwater_redfish
 #TODO check proxy
@@ -87016,9 +87028,9 @@ wikipedia:en: https://en.wikipedia.org/wiki/Deepwater_redfish
 en: Raw golden redfish
 fr: Grand sébaste cru, Dorade sébaste cru, Daurade sébaste cru
 it: pesce rosso dorato crudo
-ciqual_food_code:en: 26132
+ciqual_food_code:en: 26210
 ciqual_food_name:en: Golden redfish, raw
-ciqual_food_name:fr: Grand sébaste, ou dorade sébaste, ou daurade sébaste, cru
+ciqual_food_name:fr: Sébaste du nord ou grand sébaste, ou dorade sébaste, ou daurade sébaste, crue
 
 < en: fish
 fr: Sébaste du nord crue, Dorade sébaste crue, Daurade sébaste crue
@@ -93224,9 +93236,9 @@ fr: Crevettes entières crues
 en: pink shrimps, pink schrimp
 fr: crevette rose, crevettes roses
 it: gamberetti rosa
-ciqual_food_code:en: 10059
-ciqual_food_name:en: deep water pink shrimp, raw
-ciqual_food_name:fr: Crevette rose, crue
+ciqual_proxy_food_code:en: 10021
+ciqual_proxy_food_name:en: Shrimp or prawn, raw
+ciqual_proxy_food_name:fr: Crevette, crue
 
 #description:en: Penaeidae is a family of marine crustacean in the suborder Dendrobranchiata, which are often referred to as penaeid shrimp or penaeid prawns.
 
@@ -96702,11 +96714,9 @@ de: Enten-Kaumagen, Enten-Kaumägen
 fr: gésier de canard
 hr: pačji želudac
 it: ventriglio d'anatra
-#ciqual_food_code:en: 40700
-#ciqual_food_name:en: Gizzard, chicken, raw
-#ciqual_food_name:fr: Gésier, poulet, cru
-ciqual_food_code:en: 40702
-ciqual_food_name:en: Gizzard, duck, raw
+ciqual_proxy_food_code:en: 40700
+ciqual_proxy_food_name:en: Gizzard, chicken, raw
+ciqual_proxy_food_name:fr: Gésier, poulet, cru
 #46 in 2 @2021-09-12
 
 #< en: compound
@@ -99749,9 +99759,9 @@ zh: 布里歐
 brioche:es: Brioche, pan de yema, bollo, bollo de leche o suizo, es un tipo de dulce de origen francés, hecho a base de una pasta con huevos, levadura, leche, mantequilla y azúcar.
 carbon_footprint_fr_foodges_ingredient:fr: Viennoiseries Brioche industrielle préemballée
 carbon_footprint_fr_foodges_value:fr: 2.9
-ciqual_food_code:en: 7741
-ciqual_food_name:en: Brioche
-ciqual_food_name:fr: Brioche, sans précision
+ciqual_food_code:en: 7746
+ciqual_food_name:en: Brioche (average)
+ciqual_food_name:fr: Brioche, sans précision (aliment moyen)
 description:en: Brioche is a bread of French origin that is similar to a highly enriched pastry, and whose high egg and butter content give it a rich and tender crumb.
 description:de: Die Brioche (Apostelkuchen) werden aus mittelschweren Hefefeinteigen hergestellt.
 description:fr: La brioche est une pâtisserie, à pâte levée et assez aérée, contenant du beurre et des œufs.
@@ -99873,9 +99883,9 @@ hr: tijesto za pizzu
 it: impasto per pizza
 nl: pizzadeeg
 sv: pizzadeg
-ciqual_food_code:en: 23403
-ciqual_food_name:en: Pizza pastry base
-ciqual_food_name:fr: Préparation pour pâte à pizza
+ciqual_food_code:en: 37001
+ciqual_food_name:en: Pizza dough, prepacked, raw
+ciqual_food_name:fr: Pâte à pizza, préemballée, crue
 
 #<en:compound
 < en: pizza dough
@@ -102434,9 +102444,9 @@ sv: krutong, krutonger
 tr: kruton
 uk: грінки
 zh: 麵包丁
-ciqual_food_code:en: 7430
-ciqual_food_name:en: Croutons
-ciqual_food_name:fr: Croûtons
+ciqual_food_code:en: 7432
+ciqual_food_name:en: Croutons, plain, prepacked
+ciqual_food_name:fr: Croûton nature, préemballé
 description:en: A CROUTON is a piece of sautéed or rebaked bread, often cubed and seasoned, that is used to add texture and flavor to salads as an accompaniment to soups and stews, or eaten as a snack food.
 description:de: Croûtons sind kleine Würfel von geröstetem oder in Fett gebratenem Brot.
 description:es: Los croûtons son pequeñas porciones de pan tostado o ligeramente frito o salteado en aceite o mantequilla.
@@ -102820,9 +102830,9 @@ uk: Нуга
 vi: Kẹo Hạnh Phúc
 zh: 牛轧糖
 # nougat (cane sugar , hazelnuts 33%, cocoa mass, cocoa butter)
-ciqual_food_code:en: 31033
-ciqual_food_name:en: Nougat
-ciqual_food_name:fr: Nougat ou touron
+ciqual_proxy_food_code:en: 31127
+ciqual_proxy_food_name:en: Nougat, soft
+ciqual_proxy_food_name:fr: Nougat tendre
 # nan:Nougat
 # sco:nougat
 # sr-ec:Нугат
@@ -105820,8 +105830,9 @@ zh: 植物牛油
 # yue:人造牛油
 carbon_footprint_fr_foodges_ingredient:fr: Margarine
 carbon_footprint_fr_foodges_value:fr: 2.7
-ciqual_proxy_food_code:en: 16737
-ciqual_proxy_food_name:en: Vegetable fat -margarine type-, spreadable, 50-63% fat, light, unsalted, rich in omega 3
+ciqual_proxy_food_code:en: 16601
+ciqual_proxy_food_name:en: Spreadable fat, fat % unknown, unsalted (average)
+ciqual_proxy_food_name:fr: Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, standard (aliment moyen)
 description:en: MARGARINE is a spread used for flavoring, baking, and cooking. Margarine is made mainly of refined vegetable oil and water.
 description:de: Margarine, Kunstbutter oder Oleomargarin ist ein industriell hergestelltes Streichfett. Sie dient als Ersatz für Butter und Schmalz.
 description:es: Margarina es un término genérico para denominar distintos tipos de grasas usadas en sustitución de la mantequilla.
@@ -105886,45 +105897,45 @@ en: 50-63% unsalted vegetable fat high in omega 3
 #(margarine type)
 fr: Matière grasse végétale allégée à 50-63% riche en oméga 3
 #(type margarine doux)
-ciqual_food_code:en: 16737
-ciqual_food_name:en: Vegetable fat, spreadable, 50-63% fat, light, unsalted, rich in omega 3 (margarine type)
-ciqual_food_name:fr: Matière grasse végétale (type margarine) à 50-63% MG, allégée, doux, riche en oméga 3
+ciqual_food_code:en: 16596
+ciqual_food_name:en: Spreadable fat > 41% fat and <= 62% fat, unsalted, rich in omega 3
+ciqual_food_name:fr: Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, riche en oméga 3
 
 < en: vegetable margarine
 en: 50-63% unsalted vegetable fat with plant sterols esters
 #(margarine type)
 fr: Matière grasse végétale allégée à 50-63% aux esters de stérol végétal
 #(type margarine doux)
-ciqual_food_code:en: 16739
-ciqual_food_name:en: Vegetable fat (margarine type), spreadable, 50-63% fat, light, unsalted, with plant sterols esters
-ciqual_food_name:fr: Matière grasse végétale (type margarine) à 50-63% MG, allégée, doux, aux esters de stérol végétal
+ciqual_food_code:en: 16595
+ciqual_food_name:en: Spreadable fat > 41% fat and <= 62% fat, unsalted, with plant sterols
+ciqual_food_name:fr: Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, aux stérols végétaux
 
 < en: vegetable margarine
 en: 50-63% unsalted vegetable fat
 #(margarine type)
 fr: Matière grasse végétale allégée à 50-63%
 #(type margarine doux)
-ciqual_food_code:en: 16741
-ciqual_food_name:en: Vegetable fat (margarine type), spreadable, 50-63% fat, light, unsalted
-ciqual_food_name:fr: Matière grasse végétale (type margarine) à 50-63% MG, allégée, doux
+ciqual_food_code:en: 16591
+ciqual_food_name:en: Spreadable fat > 41% fat and <= 62% fat, unsalted, standard
+ciqual_food_name:fr: Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, standard
 
 < en: vegetable margarine
 en: 70% unsalted vegetable fat
 #(margarine type)
 fr: Matière grasse végétale à 70%
 #(type margarine doux)
-ciqual_food_code:en: 16616
-ciqual_food_name:en: Vegetable fat (margarine type), 70% fat, unsalted
-ciqual_food_name:fr: Matière grasse végétale (type margarine) à 70% MG, doux
+ciqual_proxy_food_code:en: 16590
+ciqual_proxy_food_name:en: Spreadable fat > 62% fat, unsalted, standard
+ciqual_proxy_food_name:fr: Matière grasse tartinable à teneur en MG > 62%, doux, standard
 
 < en: vegetable margarine
 en: 80% unsalted vegetable fat
 #(margarine type)
 fr: Matière grasse végétale à 80%
 #(type margarine doux)
-ciqual_food_code:en: 16615
-ciqual_food_name:en: Vegetable fat (margarine type), 80% fat, unsalted
-ciqual_food_name:fr: Matière grasse végétale ou margarine, 80% MG, doux
+ciqual_proxy_food_code:en: 16590
+ciqual_proxy_food_name:en: Spreadable fat > 62% fat, unsalted, standard
+ciqual_proxy_food_name:fr: Matière grasse tartinable à teneur en MG > 62%, doux, standard
 
 #process:en:non-hydrogenated
 #<en:vegetable margarine

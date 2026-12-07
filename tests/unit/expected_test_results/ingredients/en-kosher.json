@@ -30,6 +30,7 @@
          "vegetarian" : "maybe"
       },
       {
+         "ciqual_proxy_food_code" : "6101",
          "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
          "ecobalyse_name" : "Viande de boeuf sans os par défaut",
          "id" : "en:beef-gelatin",
@@ -84,11 +85,9 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 3,
-   "ingredients_with_unspecified_percent_sum" : 100,
-   "ingredients_without_ciqual_codes" : [
-      "en:beef-gelatin"
-   ],
-   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
    "ingredients_without_ecobalyse_ids" : [],
    "ingredients_without_ecobalyse_ids_n" : 0,
    "known_ingredients_n" : 3,

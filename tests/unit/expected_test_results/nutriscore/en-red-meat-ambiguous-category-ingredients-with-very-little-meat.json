@@ -632,7 +632,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0496966666666667
+               "value" : 0.0480816666666667
             },
             "arachidonic-acid" : {
                "modifier" : "~",
@@ -640,7 +640,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0676104166666667
+               "value" : 0.0783770833333333
             },
             "beta-carotene" : {
                "modifier" : "~",
@@ -728,7 +728,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 2.88662708333333
+               "value" : 2.93034541666666
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -736,7 +736,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0514604166666667
+               "value" : 0.0315420833333333
             },
             "eicosapentaenoic-acid" : {
                "modifier" : "~",
@@ -862,7 +862,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.993366666666667
+               "value" : 0.99875
             },
             "magnesium" : {
                "modifier" : "~",
@@ -910,7 +910,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 2.0087625
+               "value" : 1.9441625
             },
             "palmitic-acid" : {
                "modifier" : "~",
@@ -1169,7 +1169,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1191,14 +1191,14 @@
                "alpha-linolenic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0496966666666667,
-                  "value_string" : "0.0496966666666667"
+                  "value" : 0.0480816666666667,
+                  "value_string" : "0.0480816666666667"
                },
                "arachidonic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0676104166666667,
-                  "value_string" : "0.0676104166666667"
+                  "value" : 0.0783770833333333,
+                  "value_string" : "0.0783770833333333"
                },
                "beta-carotene" : {
                   "modifier" : "~",
@@ -1263,14 +1263,14 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 2.88662708333333,
-                  "value_string" : "2.88662708333333"
+                  "value" : 2.93034541666666,
+                  "value_string" : "2.93034541666666"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0514604166666667,
-                  "value_string" : "0.0514604166666667"
+                  "value" : 0.0315420833333333,
+                  "value_string" : "0.0315420833333333"
                },
                "eicosapentaenoic-acid" : {
                   "modifier" : "~",
@@ -1367,8 +1367,8 @@
                "linoleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.993366666666667,
-                  "value_string" : "0.993366666666667"
+                  "value" : 0.99875,
+                  "value_string" : "0.99875"
                },
                "magnesium" : {
                   "modifier" : "~",
@@ -1403,8 +1403,8 @@
                "oleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 2.0087625,
-                  "value_string" : "2.0087625"
+                  "value" : 1.9441625,
+                  "value_string" : "1.9441625"
                },
                "palmitic-acid" : {
                   "modifier" : "~",
@@ -1578,7 +1578,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

@@ -584,7 +584,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.622
+               "value" : 0.5884
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -749,7 +749,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.858
+               "value" : 1.14
             },
             "myristic-acid" : {
                "modifier" : "~",
@@ -813,7 +813,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.222
+               "value" : 0.294
             },
             "potassium" : {
                "modifier" : "~",
@@ -1028,7 +1028,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1116,8 +1116,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.622,
-                  "value_string" : "0.622"
+                  "value" : 0.5884,
+                  "value_string" : "0.5884"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1244,8 +1244,8 @@
                "monounsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.858,
-                  "value_string" : "0.858"
+                  "value" : 1.14,
+                  "value_string" : "1.14"
                },
                "myristic-acid" : {
                   "modifier" : "~",
@@ -1292,8 +1292,8 @@
                "polyunsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.222,
-                  "value_string" : "0.222"
+                  "value" : 0.294,
+                  "value_string" : "0.294"
                },
                "potassium" : {
                   "modifier" : "~",
@@ -1431,7 +1431,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

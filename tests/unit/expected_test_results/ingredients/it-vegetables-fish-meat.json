@@ -47,7 +47,7 @@
          "id" : "en:lacinato-kale",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 5.859375,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "cavolo nero",
          "vegan" : "yes",
@@ -60,7 +60,7 @@
          "id" : "en:chard",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.9296875,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "bieta",
          "vegan" : "yes",
@@ -125,7 +125,7 @@
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.091552734375,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "fagioli di soia",
          "vegan" : "yes",
@@ -155,7 +155,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "28478",
+         "ciqual_proxy_food_code" : "28205",
          "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
          "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
          "id" : "en:pork-rind",
@@ -301,7 +301,7 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 16,
-   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
    "ingredients_without_ciqual_codes" : [
       "en:apricot-kernel"
    ],

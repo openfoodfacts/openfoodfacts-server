@@ -31,7 +31,7 @@
                "vegetarian" : "yes"
             },
             {
-               "ciqual_proxy_food_code" : "16129",
+               "ciqual_proxy_food_code" : "16150",
                "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
                "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
                "from_palm_oil" : "yes",
@@ -58,7 +58,7 @@
          "id" : "en:vegetable-fat",
          "ingredients" : [
             {
-               "ciqual_proxy_food_code" : "16129",
+               "ciqual_proxy_food_code" : "16150",
                "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
                "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
                "from_palm_oil" : "yes",
@@ -215,7 +215,7 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 9,
-   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
    "ingredients_without_ciqual_codes" : [
       "en:sunflower-fat",
       "en:vegetable-fat"

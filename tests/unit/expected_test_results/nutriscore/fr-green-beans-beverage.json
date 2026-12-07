@@ -618,7 +618,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.1504
+               "value" : 0.0812
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -783,7 +783,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00085
+               "value" : 0.001
             },
             "myristic-acid" : {
                "modifier" : "~",
@@ -807,7 +807,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0051
+               "value" : 0.0042
             },
             "pantothenic-acid" : {
                "modifier" : "~",
@@ -908,7 +908,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00085
+               "value" : 0.0008
             },
             "sucrose" : {
                "modifier" : "~",
@@ -1062,7 +1062,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1156,8 +1156,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.1504,
-                  "value_string" : "0.1504"
+                  "value" : 0.0812,
+                  "value_string" : "0.0812"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1284,8 +1284,8 @@
                "monounsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00085,
-                  "value_string" : "0.00085"
+                  "value" : 0.001,
+                  "value_string" : "0.001"
                },
                "myristic-acid" : {
                   "modifier" : "~",
@@ -1302,8 +1302,8 @@
                "palmitic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0051,
-                  "value_string" : "0.0051"
+                  "value" : 0.0042,
+                  "value_string" : "0.0042"
                },
                "pantothenic-acid" : {
                   "modifier" : "~",
@@ -1382,8 +1382,8 @@
                "stearic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00085,
-                  "value_string" : "0.00085"
+                  "value" : 0.0008,
+                  "value_string" : "0.0008"
                },
                "sucrose" : {
                   "modifier" : "~",
@@ -1471,7 +1471,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

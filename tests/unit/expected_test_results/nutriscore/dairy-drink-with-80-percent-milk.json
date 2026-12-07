@@ -499,7 +499,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00112
+               "value" : 0.000512
             },
             "arachidonic-acid" : {
                "modifier" : "~",
@@ -523,7 +523,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0052
+               "value" : 0.0032
             },
             "calcium" : {
                "modifier" : "~",
@@ -539,7 +539,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00408
+               "value" : 0.0016
             },
             "caproic-acid" : {
                "modifier" : "~",
@@ -547,7 +547,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0052
+               "value" : 0
             },
             "caprylic-acid" : {
                "modifier" : "~",
@@ -555,7 +555,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00184
+               "value" : 0.0008
             },
             "carbohydrates" : {
                "modifier" : "~",
@@ -595,7 +595,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.5888
+               "value" : 0.6048
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -720,7 +720,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00472
+               "value" : 0.0008
             },
             "linoleic-acid" : {
                "modifier" : "~",
@@ -728,7 +728,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00344
+               "value" : 0.00192
             },
             "magnesium" : {
                "modifier" : "~",
@@ -760,7 +760,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0368
+               "value" : 0.0168
             },
             "myristic-acid" : {
                "modifier" : "~",
@@ -768,7 +768,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0128
+               "value" : 0.0064
             },
             "oleic-acid" : {
                "modifier" : "~",
@@ -776,7 +776,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0368
+               "value" : 0.0168
             },
             "palmitic-acid" : {
                "modifier" : "~",
@@ -784,7 +784,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0376
+               "value" : 0.02
             },
             "pantothenic-acid" : {
                "modifier" : "~",
@@ -824,7 +824,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00456
+               "value" : 0.0024
             },
             "potassium" : {
                "modifier" : "~",
@@ -885,7 +885,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0144
+               "value" : 0.0072
             },
             "sucrose" : {
                "modifier" : "~",
@@ -1039,7 +1039,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "packaging"
@@ -1061,8 +1061,8 @@
                "alpha-linolenic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00112,
-                  "value_string" : "0.00112"
+                  "value" : 0.000512,
+                  "value_string" : "0.000512"
                },
                "arachidonic-acid" : {
                   "modifier" : "~",
@@ -1079,8 +1079,8 @@
                "butyric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0052,
-                  "value_string" : "0.0052"
+                  "value" : 0.0032,
+                  "value_string" : "0.0032"
                },
                "calcium" : {
                   "modifier" : "~",
@@ -1091,20 +1091,20 @@
                "capric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00408,
-                  "value_string" : "0.00408"
+                  "value" : 0.0016,
+                  "value_string" : "0.0016"
                },
                "caproic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0052,
-                  "value_string" : "0.0052"
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "caprylic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00184,
-                  "value_string" : "0.00184"
+                  "value" : 0.0008,
+                  "value_string" : "0.0008"
                },
                "carbohydrates" : {
                   "modifier" : "~",
@@ -1133,8 +1133,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.5888,
-                  "value_string" : "0.5888"
+                  "value" : 0.6048,
+                  "value_string" : "0.6048"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1231,14 +1231,14 @@
                "lauric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00472,
-                  "value_string" : "0.00472"
+                  "value" : 0.0008,
+                  "value_string" : "0.0008"
                },
                "linoleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00344,
-                  "value_string" : "0.00344"
+                  "value" : 0.00192,
+                  "value_string" : "0.00192"
                },
                "magnesium" : {
                   "modifier" : "~",
@@ -1261,26 +1261,26 @@
                "monounsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0368,
-                  "value_string" : "0.0368"
+                  "value" : 0.0168,
+                  "value_string" : "0.0168"
                },
                "myristic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0128,
-                  "value_string" : "0.0128"
+                  "value" : 0.0064,
+                  "value_string" : "0.0064"
                },
                "oleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0368,
-                  "value_string" : "0.0368"
+                  "value" : 0.0168,
+                  "value_string" : "0.0168"
                },
                "palmitic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0376,
-                  "value_string" : "0.0376"
+                  "value" : 0.02,
+                  "value_string" : "0.02"
                },
                "pantothenic-acid" : {
                   "modifier" : "~",
@@ -1309,8 +1309,8 @@
                "polyunsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00456,
-                  "value_string" : "0.00456"
+                  "value" : 0.0024,
+                  "value_string" : "0.0024"
                },
                "potassium" : {
                   "modifier" : "~",
@@ -1359,8 +1359,8 @@
                "stearic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0144,
-                  "value_string" : "0.0144"
+                  "value" : 0.0072,
+                  "value_string" : "0.0072"
                },
                "sucrose" : {
                   "modifier" : "~",
@@ -1448,7 +1448,7 @@
                }
             },
             "per" : "100g",
-            "per_quantity" : "100",
+            "per_quantity" : 100,
             "per_unit" : "g",
             "preparation" : "as_sold",
             "source" : "estimate",

@@ -60,7 +60,7 @@
          "id" : "en:egg-yolk",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 5.72916666666667,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "Egg yolk",
          "vegan" : "no",
@@ -73,7 +73,7 @@
          "id" : "en:egg-white",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.86458333333334,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "Egg white",
          "vegan" : "no",
@@ -138,13 +138,14 @@
          "id" : "en:sour-cream",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.0895182291666714,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "Sour cream",
          "vegan" : "no",
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "20055",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery",
@@ -243,10 +244,8 @@
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 12,
    "ingredients_with_unspecified_percent_sum" : 100,
-   "ingredients_without_ciqual_codes" : [
-      "en:celery"
-   ],
-   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
    "ingredients_without_ecobalyse_ids" : [
       "en:soya-lecithin"
    ],

@@ -180,6 +180,7 @@
                "vegetarian" : "yes"
             },
             {
+               "ciqual_proxy_food_code" : "31016",
                "id" : "en:lactose",
                "is_in_taxonomy" : 1,
                "percent_estimate" : 0,
@@ -188,6 +189,7 @@
                "vegetarian" : "yes"
             },
             {
+               "ciqual_proxy_food_code" : "28205",
                "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
                "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
                "id" : "en:pork-stock",
@@ -521,12 +523,10 @@
       "en:e579",
       "en:ferment",
       "en:filling",
-      "en:lactose",
       "en:natural-flavouring",
-      "en:pork-stock",
       "fr:chiffonnade de jambon cuit standard"
    ],
-   "ingredients_without_ciqual_codes_n" : 12,
+   "ingredients_without_ciqual_codes_n" : 10,
    "ingredients_without_ecobalyse_ids" : [
       "en:baker-s-yeast",
       "en:dough",

@@ -2,7 +2,7 @@
    "estimate_ingredients_percent_service" : "product_opener",
    "ingredients" : [
       {
-         "ciqual_food_code" : "20047",
+         "ciqual_food_code" : "20385",
          "ecobalyse_id" : "85641d75-149d-4863-a1a8-463e71a85fc2",
          "ecobalyse_name" : "Tomate UE",
          "id" : "en:tomato",
@@ -30,7 +30,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "13050",
+         "ciqual_food_code" : "13396",
          "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
          "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
          "id" : "en:apple",
@@ -52,7 +52,7 @@
          "is_in_taxonomy" : 1,
          "origins" : "en:italy",
          "percent_estimate" : 5.20833333333333,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "huile d'olive",
          "vegan" : "yes",
@@ -62,7 +62,7 @@
          "id" : "fr:huile d'olive grecque",
          "is_in_taxonomy" : 0,
          "percent_estimate" : 2.60416666666666,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "huile d'olive grecque"
       },
@@ -136,7 +136,7 @@
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 6,
-   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
    "ingredients_without_ciqual_codes" : [
       "fr:huile d'olive grecque"
    ],

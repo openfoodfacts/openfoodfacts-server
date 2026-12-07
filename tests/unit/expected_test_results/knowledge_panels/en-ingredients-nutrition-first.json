@@ -664,7 +664,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "16129",
+         "ciqual_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -1730,7 +1730,7 @@
             {
                "element_type" : "text",
                "text_element" : {
-                  "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>wheat flour</span></td><td style=\"padding:2px 6px\">en:wheat-flour</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">9410</td><td style=\"text-align:right;padding:2px 6px\">60.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>sugar</span></td><td style=\"padding:2px 6px\">en:sugar</td><td style=\"padding:2px 6px\">maybe</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">31016</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16129</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>hazelnuts</span></td><td style=\"padding:2px 6px\">en:hazelnut</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">15004</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
+                  "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>wheat flour</span></td><td style=\"padding:2px 6px\">en:wheat-flour</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">9410</td><td style=\"text-align:right;padding:2px 6px\">60.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>sugar</span></td><td style=\"padding:2px 6px\">en:sugar</td><td style=\"padding:2px 6px\">maybe</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">31016</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16150</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>hazelnuts</span></td><td style=\"padding:2px 6px\">en:hazelnut</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">15004</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.0</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
                }
             },
             {
@@ -2183,7 +2183,7 @@
          "size" : "small",
          "title_element" : {
             "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/points-negative-5-10.svg",
-            "subtitle" : "5/10 points (1702kJ)",
+            "subtitle" : "5/10 points (1862.5kJ)",
             "title" : "Energy"
          },
          "topics" : [
@@ -2431,7 +2431,7 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 1,702 kJ<br>(405 kcal)"
+                              "text" : "~ 1,862.5 kJ<br>(444 kcal)"
                            }
                         ]
                      },
@@ -2596,10 +2596,10 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 1,702 kJ<br>(405 kcal)"
+                              "text" : "~ 1,862.5 kJ<br>(444 kcal)"
                            },
                            {
-                              "text" : "~ 1,702 kJ<br>(405 kcal)"
+                              "text" : "~ 1,862.5 kJ<br>(444 kcal)"
                            }
                         ]
                      },
@@ -3049,9 +3049,9 @@
       "2021" : {
          "category_available" : 1,
          "data" : {
-            "energy" : 1702,
+            "energy" : 1862.5,
             "energy_points" : 5,
-            "energy_value" : 1702,
+            "energy_value" : 1862.5,
             "fiber" : 4.66,
             "fiber_points" : 4,
             "fiber_value" : 4.66,
@@ -3097,7 +3097,7 @@
                      "points" : 5,
                      "points_max" : 10,
                      "unit" : "kJ",
-                     "value" : 1702
+                     "value" : 1862.5
                   },
                   {
                      "id" : "sugars",
@@ -3177,7 +3177,7 @@
                "points" : 5,
                "points_max" : 10,
                "unit" : "kJ",
-               "value" : 1702
+               "value" : 1862.5
             },
             {
                "id" : "sugars",
@@ -3268,7 +3268,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.239
+               "value" : 0.259
             },
             "arachidonic-acid" : {
                "modifier" : "~",
@@ -3388,7 +3388,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kJ",
-               "value" : 1702,
+               "value" : 1862.5,
                "value_computed" : 1861.583
             },
             "energy-kcal" : {
@@ -3397,7 +3397,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kcal",
-               "value" : 404.9,
+               "value" : 443.85,
                "value_computed" : 443.831
             },
             "energy-kj" : {
@@ -3406,7 +3406,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "kJ",
-               "value" : 1702,
+               "value" : 1862.5,
                "value_computed" : 1861.583
             },
             "fat" : {
@@ -3471,7 +3471,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 7.1e-06
+               "value" : 6.56e-06
             },
             "iron" : {
                "modifier" : "~",
@@ -3503,7 +3503,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 2.2795
+               "value" : 3.1895
             },
             "magnesium" : {
                "modifier" : "~",
@@ -3527,7 +3527,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.001486335
+               "value" : 0.00148626
             },
             "monounsaturated-fat" : {
                "modifier" : "~",
@@ -3551,7 +3551,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 2.6775
+               "value" : 6.3375
             },
             "palmitic-acid" : {
                "modifier" : "~",
@@ -3583,7 +3583,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 1.06e-06
+               "value" : 2.6e-07
             },
             "polyols" : {
                "modifier" : "~",
@@ -3640,7 +3640,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 8.25e-06
+               "value" : 7.5e-06
             },
             "sodium" : {
                "modifier" : "~",
@@ -3801,8 +3801,8 @@
                "alpha-linolenic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.239,
-                  "value_string" : "0.239"
+                  "value" : 0.259,
+                  "value_string" : "0.259"
                },
                "arachidonic-acid" : {
                   "modifier" : "~",
@@ -3891,22 +3891,22 @@
                "energy" : {
                   "modifier" : "~",
                   "unit" : "kJ",
-                  "value" : 1702,
-                  "value_string" : "1702"
+                  "value" : 1862.5,
+                  "value_string" : "1862.5"
                },
                "energy-kcal" : {
                   "modifier" : "~",
                   "unit" : "kcal",
-                  "value" : 404.9,
+                  "value" : 443.85,
                   "value_computed" : 443.831,
-                  "value_string" : "404.9"
+                  "value_string" : "443.85"
                },
                "energy-kj" : {
                   "modifier" : "~",
                   "unit" : "kJ",
-                  "value" : 1702,
+                  "value" : 1862.5,
                   "value_computed" : 1861.583,
-                  "value_string" : "1702"
+                  "value_string" : "1862.5"
                },
                "fat" : {
                   "modifier" : "~",
@@ -3953,8 +3953,8 @@
                "iodine" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 7.1e-06,
-                  "value_string" : "7.1e-06"
+                  "value" : 6.56e-06,
+                  "value_string" : "6.56e-06"
                },
                "iron" : {
                   "modifier" : "~",
@@ -3977,8 +3977,8 @@
                "linoleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 2.2795,
-                  "value_string" : "2.2795"
+                  "value" : 3.1895,
+                  "value_string" : "3.1895"
                },
                "magnesium" : {
                   "modifier" : "~",
@@ -3995,8 +3995,8 @@
                "manganese" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.001486335,
-                  "value_string" : "0.001486335"
+                  "value" : 0.00148626,
+                  "value_string" : "0.00148626"
                },
                "monounsaturated-fat" : {
                   "modifier" : "~",
@@ -4013,8 +4013,8 @@
                "oleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 2.6775,
-                  "value_string" : "2.6775"
+                  "value" : 6.3375,
+                  "value_string" : "6.3375"
                },
                "palmitic-acid" : {
                   "modifier" : "~",
@@ -4037,8 +4037,8 @@
                "phylloquinone" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 1.06e-06,
-                  "value_string" : "1.06e-06"
+                  "value" : 2.6e-07,
+                  "value_string" : "2.6e-07"
                },
                "polyols" : {
                   "modifier" : "~",
@@ -4080,8 +4080,8 @@
                "selenium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 8.25e-06,
-                  "value_string" : "8.25e-06"
+                  "value" : 7.5e-06,
+                  "value_string" : "7.5e-06"
                },
                "sodium" : {
                   "modifier" : "~",

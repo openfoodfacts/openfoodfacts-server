@@ -38,13 +38,13 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "9616",
+         "ciqual_food_code" : "9614",
          "ecobalyse_id" : "11fd6550-211b-5c84-8424-5331b1cb3ca6",
          "ecobalyse_name" : "Maïs Origine Inconnue",
          "id" : "en:cornmeal",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 6.19517543859649,
-         "percent_max" : 25,
+         "percent_max" : 25.0,
          "percent_min" : 0,
          "text" : "kukurūzų kruopos",
          "vegan" : "yes",
@@ -57,7 +57,7 @@
          "id" : "en:rye-flour",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 3.09758771929825,
-         "percent_max" : 20,
+         "percent_max" : 20.0,
          "percent_min" : 0,
          "text" : "ruginiai miltai",
          "vegan" : "yes",
@@ -120,7 +120,7 @@
          "id" : "en:sea-salt",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 0.0967996162280684,
-         "percent_max" : 10,
+         "percent_max" : 10.0,
          "percent_min" : 0,
          "text" : "jūros druska",
          "vegan" : "yes",
@@ -240,13 +240,14 @@
          "id" : "en:enzyme",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 9.45308752235974e-05,
-         "percent_max" : 5,
+         "percent_max" : 5.0,
          "percent_min" : 0,
          "text" : "fermentai",
          "vegan" : "maybe",
          "vegetarian" : "maybe"
       },
       {
+         "ciqual_proxy_food_code" : "6101",
          "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
          "ecobalyse_name" : "Viande de boeuf sans os par défaut",
          "id" : "en:beef",
@@ -301,7 +302,7 @@
          "id" : "en:hops",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 2.95408985095946e-06,
-         "percent_max" : 4,
+         "percent_max" : 4.0,
          "percent_min" : 0,
          "text" : "apyniai",
          "vegan" : "yes",
@@ -347,7 +348,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20047",
+         "ciqual_food_code" : "20385",
          "ecobalyse_id" : "a96c560e-7959-4698-b533-23f922bb62b9",
          "ecobalyse_name" : "Tomate sous serre chauffée par défaut",
          "id" : "en:tomato",
@@ -396,7 +397,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "13050",
+         "ciqual_food_code" : "13396",
          "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
          "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
          "id" : "en:apple-puree",
@@ -488,7 +489,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "7430",
+         "ciqual_food_code" : "7432",
          "id" : "en:crouton",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 4.50768311566208e-11,
@@ -531,7 +532,7 @@
          "text" : "gliukuronolaktonas"
       },
       {
-         "ciqual_food_code" : "28003",
+         "ciqual_proxy_food_code" : "28104",
          "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
          "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
          "id" : "en:pork-loin",
@@ -572,7 +573,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20047",
+         "ciqual_food_code" : "20385",
          "ecobalyse_id" : "a96c560e-7959-4698-b533-23f922bb62b9",
          "ecobalyse_name" : "Tomate sous serre chauffée par défaut",
          "id" : "en:tomato-powder",
@@ -649,7 +650,7 @@
       {
          "id" : "en:smoke-flavouring",
          "is_in_taxonomy" : 1,
-         "percent_estimate" : 0,
+         "percent_estimate" : 0.0,
          "percent_max" : 1.81818181818182,
          "percent_min" : 0,
          "text" : "kvapioji rūkymo medžiaga",
@@ -924,7 +925,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_proxy_food_code" : "16129",
+         "ciqual_proxy_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -1696,7 +1697,6 @@
    "ingredients_with_unspecified_percent_n" : 114,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
-      "en:beef",
       "en:corn-flakes",
       "en:e100",
       "en:e120",
@@ -1738,7 +1738,7 @@
       "en:taurine",
       "en:yogurt-culture"
    ],
-   "ingredients_without_ciqual_codes_n" : 41,
+   "ingredients_without_ciqual_codes_n" : 40,
    "ingredients_without_ecobalyse_ids" : [
       "en:allspice",
       "en:caraway",
