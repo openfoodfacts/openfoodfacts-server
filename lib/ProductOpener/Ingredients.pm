@@ -8776,7 +8776,8 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	# "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
 	if (defined $variable_proportions{$ingredients_lc}) {
-		$text =~ s/\s*\b(?:$variable_proportions{$ingredients_lc})\b\s*/ /ig;
+		# (?<!\s): start only at the beginning of a whitespace run, else a long run of spaces is scanned quadratically
+		$text =~ s/(?<!\s)\s*\b(?:$variable_proportions{$ingredients_lc})\b\s*/ /ig;
 	}
 
 	# "including" introduces sub-ingredients of the preceding ingredient. Without brackets, only the first item is nested:
@@ -8785,7 +8786,9 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	if (defined $including{$ingredients_lc}) {
 		my $including = $including{$ingredients_lc};
 		$text =~ s/\(\s*\b(?:$including)(?:\s+|(?<=\.))/(/ig;
-		$text =~ s/(?<=[\p{L}_])\s+\b(?:$including)\s+([^,;:()\[\]]+?)(?=\s*(?:[,;:)\]]|\.\s|\.?$))/ ($1)/ig;
+		# \s++, {1,200} and (?<!\s) bound the backtracking, else a long "a sh   ... (" text takes super-linear time
+		my $item_end = qr/(?<!\s)(?=\s*(?:[,;:)\]]|\.\s|\.?$))/;
+		$text =~ s/(?<=[\p{L}_])\s+\b(?:$including)\s++([^,;:()\[\]]{1,200}?)$item_end/ ($1)/ig;
 	}
 
 	# mono-, di-, tri-, tetra- and poly- prefixes followed by "and" and another prefix:
