@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -17,12 +17,33 @@ use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
 my @tests = (
+	# Spanish sodium isoascorbate and sodium citrate (issue #8138; "citrato de sodio" is a minerals synonym, so not added here)
+	[
+		'es-isoascorbato-de-sodio',
+		{
+			lc => "es",
+			ingredients_text => "Agua, antioxidante: isoascorbato de sodio."
+		}
+	],
+
 	# Spanish vitamins test
 	[
 		'es-vitamins',
 		{
 			lc => "es",
 			ingredients_text => "Agua, vitaminas (B1, C y E), Vitamina B2"
+		}
+	],
+
+	# emphasis underscores are allergen markup ("_lait_"): the ingredients
+	# text cleaning must keep them in the stored text, and they must not
+	# create junk additive tags
+	[
+		'fr-emphasis-underscores',
+		{
+			lc => "fr",
+			ingredients_text => "farine, _sucre_, sel",
+			ingredients_text_fr => "farine, _sucre_, sel"
 		}
 	],
 
@@ -588,7 +609,24 @@ my @tests = (
 			ingredients_text =>
 				"Farine de BLE, sucre, chocolat au lait 13% (sucre, beurre de cacao, pâte de cacao, LAIT écrémé en poudre, LACTOSE, matière grasse LAITIERE anhydre, LACTOSERUM en poudre, émulsifiant : lécithines de tournesol), chocolat blanc 8% (sucre, beurre de cacao, LAIT entier en poudre, émulsifiant : lécithines de tournesol), BEURRE pâtissier, chocolat noir 6% (pâte de cacao, sucre, beurre de cacao, matière grasse LAITIERE, émulsifiant : lécithines de tournesol), blancs d'OEUFS, fourrage à la purée de framboise 3.5% (sirop de glucose- fructose, stabilisant : glycérol, purée et brisures de framboise, purée de framboise concentrée, purée de pomme, BEURRE, arômes, acidifiant : acide citrique, gélifiant : pectines de fruits, correcteur d'acidité : citrates de sodium, jus concentré de sureau), huile de tournesol, OEUFS entiers, AMANDES 1.3%, poudre de NOIX DE CAJOU 1.2%, sucre de canne roux, NOISETTES, poudre de florentin 0.6% (sucre, sirop de glucose, BEURRE, émulsifiant : lécithines de SOJA, poudre de LAIT écrémé), sirop de sucre inverti et partiellement inverti, grains de riz soufflés 0.5% (farine de riz, gluten de BLE, malt de BLE, saccharose, sel, dextrose), nougatine 0.4% (sucre, AMANDES et NOISETTES torréfiées), éclat de caramel 0.4% (sucre, sirop de glucose, CREME et BEURRE caramélisés), farine de SEIGLE, sel, poudres à lever : carbonates de sodium - carbonates d'ammonium- diphosphates- tartrates de potassium, amidon de BLE, poudre de LAIT écrémé, extrait de malt d'ORGE, noix de coco 0.1%, arômes, jaune d'OEUF en poudre, fécule de pomme de terre, farine d'ORGE, amidon de maïs, colorants : caramel ordinaire et curcumine, LACTOSERUM en poudre et protéines de LAIT, cannelle en poudre, émulsifiant : lécithines de tournesol, antioxydant : acide ascorbique. Traces éventuelles de graines de sésame et autres fruits à coques."
 		}
-	]
+	],
+
+	# Saffron should be recognized as an additive only if there is a color additive class first
+	[
+		'fr-saffron-additive',
+		{
+			lc => "fr",
+			ingredients_text => "Sucre, colorant : safran, arôme naturel de vanille"
+		}
+	],
+	# Saffron should not be recognized as an additive if there is no color additive class first
+	[
+		'fr-saffron-not-additive',
+		{
+			lc => "fr",
+			ingredients_text => "Blé dur, oeufs, safran, sel"
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {

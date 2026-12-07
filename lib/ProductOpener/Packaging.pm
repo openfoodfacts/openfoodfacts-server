@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -53,6 +53,7 @@ BEGIN {
 		&aggregate_packaging_by_parent_materials
 		&load_categories_packagings_materials_stats
 		&get_parent_material
+		&should_display_legacy_packaging
 
 		%packaging_taxonomies
 	);    # symbols to export on request
@@ -65,7 +66,8 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
 use ProductOpener::Images qw/extract_text_from_image/;
 use ProductOpener::Tags qw/:all/;
-use ProductOpener::Store qw/get_fileid get_string_id_for_lang retrieve_json/;
+use ProductOpener::ProductsTags qw/:all/;
+use ProductOpener::Store qw/get_fileid get_string_id_for_lang retrieve_config/;
 use ProductOpener::API qw/add_warning/;
 use ProductOpener::Numbers qw/convert_string_to_number/;
 use ProductOpener::Units qw/normalize_quantity/;
@@ -79,19 +81,19 @@ my $categories_packagings_materials_stats_ref;
 
 sub load_categories_packagings_materials_stats() {
 	if (not defined $categories_packagings_materials_stats_ref) {
-		my $file = "$BASE_DIRS{PRIVATE_DATA}/categories_stats/categories_packagings_materials_stats.all.popular.json";
+		my $file = "$BASE_DIRS{PRIVATE_DATA}/categories_stats/categories_packagings_materials_stats.all.popular";
 		# In dev environments, we provide a sample stats file in the data-default directory
 		# so that we can run tests with meaningful and unchanging data
 		if (!-e $file) {
 			my $default_file
-				= "$BASE_DIRS{PRIVATE_DATA}-default/categories_stats/categories_packagings_materials_stats.all.popular.json";
+				= "$BASE_DIRS{PRIVATE_DATA}-default/categories_stats/categories_packagings_materials_stats.all.popular";
 			$log->debug("local packaging stats file does not exist, will use default",
 				{file => $file, default_file => $default_file})
 				if $log->is_debug();
 			$file = $default_file;
 		}
 		$log->debug("loading packagings materials stats", {file => $file}) if $log->is_debug();
-		$categories_packagings_materials_stats_ref = retrieve_json($file);
+		$categories_packagings_materials_stats_ref = retrieve_config($file);
 		if (not defined $categories_packagings_materials_stats_ref) {
 			$log->debug("unable to load packagings materials stats", {file => $file}) if $log->is_debug();
 		}
@@ -142,10 +144,6 @@ sub init_packaging_taxonomies_regexps() {
 
 		$packaging_taxonomies_regexps{$taxonomy}
 			= generate_regexps_matching_taxonomy_entries($taxonomy, "list_of_regexps", {});
-
-		$log->debug("init_packaging_taxonomies_regexps - result",
-			{taxonomy => $taxonomy, packaging_taxonomies_regexps => $packaging_taxonomies_regexps{$taxonomy}})
-			if $log->is_debug();
 	}
 
 	return;
@@ -417,8 +415,13 @@ sub get_checked_and_taxonomized_packaging_component_data ($tags_lc, $input_packa
 			}
 		);
 	}
-	# Require a positive and non zero number of units
-	elsif (($input_packaging_ref->{number_of_units} =~ /^\d+$/) and ($input_packaging_ref->{number_of_units} > 0)) {
+	# Require a positive integer no greater than 10000.
+	# Larger values overflow to a float on serialization (e.g. 9.22e+18 in JSON),
+	# which breaks integer fields in exports.
+	elsif ( ($input_packaging_ref->{number_of_units} =~ /^\d+$/)
+		and ($input_packaging_ref->{number_of_units} > 0)
+		and ($input_packaging_ref->{number_of_units} <= 10000))
+	{
 		$packaging_ref->{number_of_units} = $input_packaging_ref->{number_of_units} + 0;
 		$has_data = 1;
 	}
@@ -1138,6 +1141,21 @@ sub analyze_and_combine_packaging_data ($product_ref, $response_ref) {
 		{packagings => $product_ref->{packagings}, response => $response_ref})
 		if $log->is_debug();
 	return;
+}
+
+=head2 should_display_legacy_packaging($product_ref, $is_moderator = 0)
+
+Check if the legacy deprecated packaging input field should be displayed in the product edit form.
+It is displayed if the user is a moderator, or if the product contains legacy packaging text
+or legacy packaging tags.
+
+=cut
+
+sub should_display_legacy_packaging ($product_ref, $is_moderator = 0) {
+	return 1 if $is_moderator;
+	return 1 if ((defined $product_ref->{packaging}) && ($product_ref->{packaging} ne ''));
+	return 1 if ((defined $product_ref->{packaging_tags}) && (@{$product_ref->{packaging_tags}} > 0));
+	return 0;
 }
 
 1;

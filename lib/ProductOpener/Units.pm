@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -18,9 +18,11 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+=encoding UTF-8
+
 =head1 NAME
 
-ProductOpener::Units - functions to convert units
+ProductOpener::Units - functions to convert or otherwise handle units
 
 =head1 DESCRIPTION
 
@@ -41,14 +43,19 @@ BEGIN {
 
 		&unit_to_kcal
 
+		&unit_to_kj
+
 		&unit_to_mmoll
 		&mmoll_to_unit
 
+		&parse_serving_size
 		&normalize_serving_size
 		&normalize_quantity
 		&extract_standard_unit
+		&get_standard_unit
 		&normalize_product_quantity_and_serving_size
 
+		&get_unit_symbol
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
 }
@@ -56,7 +63,8 @@ BEGIN {
 use vars @EXPORT_OK;
 
 use ProductOpener::Numbers qw/$number_regexp convert_string_to_number/;
-use ProductOpener::Tags qw/%translations_to get_all_taxonomy_entries get_property get_taxonomy_tag_synonyms/;
+use ProductOpener::Tags
+	qw/%translations_to get_all_taxonomy_entries get_property get_taxonomy_tag_synonyms display_taxonomy_tag/;
 use ProductOpener::Text qw/regexp_escape/;
 
 =head1 FUNCTIONS
@@ -78,6 +86,23 @@ sub unit_to_kcal ($value, $unit) {
 	return $value + 0;    # + 0 to make sure the value is treated as number
 }
 
+=head2 unit_to_kj($value, $unit)
+
+Converts <xx><unit> into <xx> kJ.
+
+=cut
+
+sub unit_to_kj ($value, $unit) {
+	$unit = lc($unit);
+
+	(not defined $value) and return $value;
+
+	($unit eq 'kcal') and return int($value * 4.184);
+
+	# return value without modification if it's already in kj
+	return $value + 0;    # + 0 to make sure the value is treated as number
+}
+
 =head2 init_units_names()
 
 Create a map of all synonyms in all languages in the units taxonomy to an internal standard unit and conversion factor
@@ -88,6 +113,8 @@ Also create a regexp matching all names.
 my %units = ();
 my %units_names = ();
 my $units_regexp;
+# Same without household measures (spoons, glasses, cups...), so that mass and volume units win when both are present
+my $units_regexp_without_household_measures;
 
 sub init_units_names() {
 
@@ -96,11 +123,17 @@ sub init_units_names() {
 		my $standard_unit = get_property("units", $tagid, "standard_unit:en");
 		my $conversion_factor = get_property("units", $tagid, "conversion_factor:en");
 		my $symbol = get_property("units", $tagid, "symbol:en");
+		my $household_measure = get_property("units", $tagid, "household_measure:en");
+
+		# Count units used in recipes (packet, bunch...) cannot be converted to g or ml,
+		# so we do not use them to parse product quantities like "10 sachets"
+		next if (($standard_unit // '') eq 'count');
 
 		$units{$tagid} = {
 			standard_unit => $standard_unit,
 			conversion_factor => $conversion_factor,
 			symbol => $symbol,
+			household_measure => (($household_measure // '') eq 'yes'),
 		};
 
 		# If there is a symbol, add it to the unit names
@@ -122,11 +155,11 @@ sub init_units_names() {
 	# Construct a regexp that match all unit names
 	# We want to match the longest strings first
 
-	$units_regexp = join(
-		'|', map {regexp_escape($_)}
-			sort {(length $b <=> length $a) || ($a cmp $b)}
-			keys %units_names
-	);
+	my @sorted_units_names = sort {(length $b <=> length $a) || ($a cmp $b)} keys %units_names;
+
+	$units_regexp = join('|', map {regexp_escape($_)} @sorted_units_names);
+	$units_regexp_without_household_measures
+		= join('|', map {regexp_escape($_)} grep {not $units{$units_names{$_}}{household_measure}} @sorted_units_names);
 
 	return;
 }
@@ -233,35 +266,34 @@ parse_quantity_unit(2kg)                returns (2, undef, kg)
 
 Returns (undef, undef, undef) if no quantity was detected.
 
+Household measures (spoons, glasses, cups...) are used only if there is no mass or volume unit:
+parse_quantity_unit(1 glass jar 450 g) returns (450, undef, g)
+
 =cut
 
 sub parse_quantity_unit ($quantity, $standard_unit_bool = undef) {
 
-	my $q = undef;
-	my $m = undef;
-	my $u = undef;
+	return (undef, undef, undef) if not defined $quantity;
 
-	# 12 pots x125 g
-	# 6 bouteilles de 33 cl
-	# 6 bricks de 1 l
-	# 10 unités, 170 g
-	# 4 bouteilles en verre de 20cl
-	if (defined $quantity) {
+	foreach my $regexp ($units_regexp_without_household_measures, $units_regexp) {
+
+		# 12 pots x125 g
+		# 6 bouteilles de 33 cl
+		# 6 bricks de 1 l
+		# 10 unités, 170 g
+		# 4 bouteilles en verre de 20cl
 		if ($quantity
-			=~ /(?<number>\d+)(\s(\p{Letter}| )+)?(\s)?( de | of |x|\*)(\s)?(?<quantity>$number_regexp)(\s)?(?<unit>$units_regexp)\b/i
+			=~ /(?<number>\d+)(\s(\p{Letter}| )+)?(\s)?( de | of |x|\*)(\s)?(?<quantity>$number_regexp)(\s)?(?<unit>$regexp)\b/i
 			)
 		{
-			$m = $+{number};
-			$q = lc($+{quantity});
-			$u = $+{unit};
+			return (lc($+{quantity}), $+{number}, $+{unit});
 		}
-		elsif ($quantity =~ /(?<quantity>$number_regexp)(\s)?(?<unit>$units_regexp)\s*\b/i) {
-			$q = lc($+{quantity});
-			$u = $+{unit};
+		elsif ($quantity =~ /(?<quantity>$number_regexp)(\s)?(?<unit>$regexp)\s*\b/i) {
+			return (lc($+{quantity}), undef, $+{unit});
 		}
 	}
 
-	return ($q, $m, $u);
+	return (undef, undef, undef);
 }
 
 =head2 normalize_quantity($quantity)
@@ -305,9 +337,35 @@ Returns undef if no unit was detected.
 
 sub extract_standard_unit ($quantity_field) {
 
-	my $standard_unit = undef;
-
 	my (undef, undef, $unit) = parse_quantity_unit($quantity_field);
+
+	my $standard_unit = get_standard_unit($unit);
+
+	return $standard_unit;
+}
+
+=head2 get_standard_unit ($unit)
+
+Converts the given unit to its corresponding standard unit.
+
+e.g. "kg" -> "g"
+	 "l"  -> "ml"
+
+=head3 Parameters
+
+=head4 $unit
+
+Unit to convert.
+
+=head3 Return values
+
+Standard unit corresponding to the given unit.
+
+=cut
+
+sub get_standard_unit ($unit) {
+
+	my $standard_unit = undef;
 
 	if (defined $unit) {
 
@@ -319,8 +377,32 @@ sub extract_standard_unit ($quantity_field) {
 			$standard_unit = $units{$unit_id}{standard_unit};    # standard_unit can be undefined
 		}
 	}
-
 	return $standard_unit;
+}
+
+=head2 parse_serving_size($serving)
+
+Returns the quantity and the unit (as written) of the serving. Eg.:
+parse_serving_size(1 barquette de 40g) returns (40, "g")
+parse_serving_size(2 tbsp (32 g)) returns (32, "g")
+
+The last quantity with an unit is used. Household measures (spoons, glasses, cups...) are used only if there
+is no mass or volume unit, so that both "2 tbsp (32 g)" and "6 g (1 c. à soupe)" give a quantity in g.
+
+=cut
+
+sub parse_serving_size ($serving) {
+
+	return if not defined $serving;
+
+	foreach my $regexp ($units_regexp_without_household_measures, $units_regexp) {
+		# Regex captures any <number>( )?<unit-identifier> group, but leaves allowances for a preceding
+		# token to allow for patterns like "One bag (32g)", "1 small bottle (180ml)" etc
+		if ($serving =~ /^(.*[ \(])?(?<quantity>$number_regexp)( )?(?<unit>$regexp)\b/i) {
+			return (convert_string_to_number($+{quantity}), $+{unit});
+		}
+	}
+	return;
 }
 
 =head2 normalize_serving_size($serving)
@@ -333,16 +415,11 @@ normalize_serving_size(2.5kg)->returns 2500
 
 sub normalize_serving_size ($serving) {
 
-	# Regex captures any <number>( )?<unit-identifier> group, but leaves allowances for a preceding
-	# token to allow for patterns like "One bag (32g)", "1 small bottle (180ml)" etc
-	if ((defined $serving) and ($serving =~ /^(.*[ \(])?(?<quantity>$number_regexp)( )?(?<unit>$units_regexp)\b/i)) {
-		my $q = $+{quantity};
-		my $u = $+{unit};
-		$q = convert_string_to_number($q);
+	my ($q, $u) = parse_serving_size($serving);
 
-		return unit_to_g($q, $u);
-	}
-	return;
+	return if not defined $q;
+
+	return unit_to_g($q, $u);
 }
 
 =head2 normalize_product_quantity_and_serving_size ($product_ref)
@@ -375,7 +452,10 @@ sub normalize_product_quantity_and_serving_size ($product_ref) {
 	if ((defined $product_ref->{serving_size}) and ($product_ref->{serving_size} ne "")) {
 		$product_ref->{serving_quantity} = normalize_serving_size($product_ref->{serving_size});
 
-		my $serving_quantity_unit = extract_standard_unit($product_ref->{serving_size});
+		# Use the same quantity as serving_quantity: "2 tbsp (32 g)" -> g, not ml
+		my (undef, $serving_unit) = parse_serving_size($product_ref->{serving_size});
+		my $serving_quantity_unit = get_standard_unit($serving_unit)
+			// extract_standard_unit($product_ref->{serving_size});
 		if (defined $serving_quantity_unit) {
 			$product_ref->{serving_quantity_unit} = $serving_quantity_unit;
 		}
@@ -387,6 +467,48 @@ sub normalize_product_quantity_and_serving_size ($product_ref) {
 			and delete $product_ref->{serving_size};
 	}
 
+	return;
+}
+
+=head2 get_unit_symbol ($unit)
+
+Gets the symbol for the given unit.
+
+e.g. "percent" -> "%"
+     "g"       -> "g"
+
+=head3 Parameters
+
+=head4 $unit
+
+Unit to get symbol of.
+
+=head3 Return values
+
+The symbol used to represent the given unit.
+Returns undef if the unit isn't recognised.
+
+=cut
+
+sub get_unit_symbol ($unit) {
+	if (defined $unit) {
+		$unit =~ s/^\s+|\s+$//g;
+		if ($unit eq '') {
+			return $unit;
+		}
+		$unit = lc($unit);
+		# search in the map of all synonyms in all languages ($units_names)
+		my $unit_id = $units_names{$unit};    # $unit_id can be undefined
+		if (defined $unit_id) {
+			if (defined $units{$unit_id}{symbol}) {
+				return $units{$unit_id}{symbol};
+			}
+			else {
+				# if no symbol is specifically defined, return the first language agnostic synonym
+				return display_taxonomy_tag('xx', 'units', $unit_id);
+			}
+		}
+	}
 	return;
 }
 

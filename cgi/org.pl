@@ -26,13 +26,13 @@ use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Store qw/get_fileid/;
-use ProductOpener::Index qw/:all/;
+use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param/;
 use ProductOpener::Users qw/:all/;
 use ProductOpener::Lang qw/$lc %Lang lang/;
 use ProductOpener::Orgs qw/:all/;
-use ProductOpener::Tags qw/canonicalize_tag_link/;
+use ProductOpener::Tags qw/canonicalize_tag_link country_to_cc/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::CRM qw/get_company_url/;
 
@@ -386,8 +386,23 @@ elsif ($action eq 'process') {
 	}
 	elsif (is_user_in_org_group($org_ref, $User_id, "admins") or $request_ref->{admin} or $User{pro_moderator}) {
 		if ($type eq 'user_delete') {
-			remove_user_by_org_admin(single_param('orgid'), single_param('user_id'));
-			$template_data_ref->{result} = lang("edit_org_result");
+			my $user_to_remove = remove_tags_and_quote(single_param('user_id'));
+			# Check that the user is in the organization, like change_main_contact does:
+			# being an admin of an organization must not give the right to remove an account
+			# that belongs to another organization
+			if (    (not is_user_in_org_group($org_ref, $user_to_remove, 'admins'))
+				and (not is_user_in_org_group($org_ref, $user_to_remove, 'members'))
+				and (not is_user_in_org_group($org_ref, $user_to_remove, 'pending')))
+			{
+				$log->warn("user_delete - the user is not in the organization",
+					{org_id => $orgid, user_id => $user_to_remove, User_id => $User_id})
+					if $log->is_warn();
+				$template_data_ref->{result} = lang('error_unknown_member');
+			}
+			else {
+				remove_user_by_org_admin($orgid, $user_to_remove);
+				$template_data_ref->{result} = lang("edit_org_result");
+			}
 		}
 		elsif ($type eq 'add_users') {
 			my $email_list = remove_tags_and_quote(single_param('email_list'));
@@ -472,6 +487,7 @@ foreach my $member_id (sort keys %{$org_ref->{members}}) {
 		$user_is_admin{$member_id} = 0;
 	}
 	my $member_user_ref = retrieve_user($member_id);
+	$member_user_ref->{user_cc} = country_to_cc($member_user_ref->{country});
 	push @org_members, $member_user_ref;
 }
 $template_data_ref->{org_members} = \@org_members;

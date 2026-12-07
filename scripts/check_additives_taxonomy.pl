@@ -1,8 +1,10 @@
 #!/usr/bin/perl
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 
 use Data::Dumper;
+
+#11872 Use PO Storable
 
 use Storable qw(lock_store lock_nstore lock_retrieve);
 

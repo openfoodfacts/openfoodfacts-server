@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2024 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -62,20 +62,27 @@ BEGIN {
 		&init_user
 
 		&is_admin_user
+		&can_delete_product
+		&can_delete_image
 		&create_password_hash
 		&check_password_hash
 		&retrieve_user
-		&retrieve_userids
-		&retrieve_user_by_email
+		&retrieve_user_preferences
+		&retrieve_user_preference_ids
+		&retrieve_user_preferences_by_email
 		&store_user
-		&store_user_session
+		&store_user_preferences
 		&remove_user_by_org_admin
 		&add_users_to_org_by_admin
 		&is_suspicious_name
-		&is_email_has_off_account
+		&retrieve_user_by_email
 
 		&check_session
 		&open_user_session
+		&update_user_session_tokens
+		&remove_user_session
+		&remove_all_user_sessions
+		&is_stale_user_session
 
 		&generate_token
 
@@ -96,15 +103,16 @@ use ProductOpener::Lang qw/$lc  %Lang lang/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param request_param/;
 use ProductOpener::Orgs
-	qw/add_user_to_org create_org remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
+	qw/add_user_to_org create_org is_user_in_org_group remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
 use ProductOpener::Products qw/find_and_replace_user_id_in_products/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::Brevo qw/add_contact_to_list/;
 use ProductOpener::CRM qw/update_contact_last_login/;
 use ProductOpener::Auth qw/:all/;
-use ProductOpener::Keycloak qw/:all/;
+use ProductOpener::Keycloak;
 use ProductOpener::URL qw/:all/;
-use ProductOpener::Minion qw/queue_job/;
+use ProductOpener::Minion qw/queue_job write_minion_log/;
+use ProductOpener::Tags qw/display_taxonomy_tag_name country_to_cc cc_to_country/;
 
 use CGI qw/:cgi :form escapeHTML/;
 use Encode;
@@ -213,13 +221,20 @@ Takes in the $user_ref of the user to be deleted
 
 #11866: Can delete this when we fully implement Keycloak
 sub delete_user ($user_ref) {
-	my $args_ref = {
-		userid => get_string_id_for_lang("no_language", $user_ref->{userid}),
-		email => $user_ref->{email},
-	};
+	if (get_oidc_implementation_level() < 2) {
+		# If Keycloak is not the source of truth then delete from PO first
+		my $args_ref = {
+			userid => get_string_id_for_lang("no_language", $user_ref->{userid}),
+			email => $user_ref->{email},
+		};
 
-	queue_job(delete_user => [$args_ref] => {queue => $server_options{minion_local_queue}});
-
+		queue_job(delete_user => [$args_ref] => {queue => $server_options{minion_local_queue}});
+	}
+	else {
+		# Delete from Keycloak. This will trigger a Redis event that will then queue the delete_user_task in Minion
+		my $keycloak = ProductOpener::Keycloak->new();
+		$keycloak->delete_user($user_ref->{userid});
+	}
 	return;
 }
 
@@ -241,29 +256,14 @@ sub welcome_user_task ($job, $args_ref) {
 
 	my $job_id = $job->{id};
 
-	my $log_message = "welcome_user_task - job: $job_id started - args: " . encode_json($args_ref) . "\n";
-	open(my $minion_log, ">>", "$BASE_DIRS{LOGS}/minion.log");
-	print $minion_log $log_message;
-	close($minion_log);
-
-	print STDERR $log_message;
+	write_minion_log("welcome_user_task - job: $job_id started - args: " . encode_json($args_ref));
 
 	my $userid = $args_ref->{userid};
-	my $keycloak = ProductOpener::Keycloak->new();
-	my $user_ref = $keycloak->find_user_by_username($userid);
+	my $user_ref = retrieve_user($userid);
 
-	# Fetch the HTML mail template corresponding to the user language, english is the
-	# default if the translation is not available
-	my $language = $user_ref->{attributes}->{locale}[0];
-	my $email_content = get_html_email_content("user_welcome.html", $language);
-	my $user_name = $user_ref->{attributes}->{name}[0] || $userid;
-	$user_ref->{name} = $user_name;
+	send_welcome_emails($user_ref);
 
-	# Replace placeholders by user values
-	$email_content =~ s/\{\{USERID\}\}/$userid/g;
-	$email_content =~ s/\{\{NAME\}\}/$user_name/g;
-	send_html_email($user_ref, lang("add_user_email_subject"), $email_content);
-
+	write_minion_log("welcome_user_task - job: $job_id done");
 	$job->finish("done");
 
 	return;
@@ -285,27 +285,22 @@ sub subscribe_user_newsletter_task ($job, $args_ref) {
 
 	my $job_id = $job->{id};
 
-	my $log_message = "subscribe_user_newsletter_task - job: $job_id started - args: " . encode_json($args_ref) . "\n";
-	open(my $minion_log, ">>", "$BASE_DIRS{LOGS}/minion.log");
-	print $minion_log $log_message;
-	close($minion_log);
-
-	print STDERR $log_message;
+	write_minion_log("subscribe_user_newsletter_task - job: $job_id started - args: " . encode_json($args_ref));
 
 	my $userid = $args_ref->{userid};
-	my $keycloak = ProductOpener::Keycloak->new();
-	my $user_ref = $keycloak->find_user_by_username($userid);
+	my $user_ref = retrieve_user($userid);
 	if (not(defined $user_ref)) {
 		$job->fail({errors => ['User with id ' . $userid . ' not found in Keycloak.']});
 		return;
 	}
-
 	add_contact_to_list(
-		$user_ref->{email}, $user_ref->{username},
-		$user_ref->{attributes}->{country},
-		$user_ref->{attributes}->{preferred_language}
+		$user_ref->{email}, $user_ref->{userid},
+		display_taxonomy_tag_name("en", "countries", $user_ref->{country}),
+		$user_ref->{preferred_language},
+		$user_ref->{name}
 	);
 
+	write_minion_log("subscribe_user_newsletter_task - job: $job_id done");
 	$job->finish("done");
 
 	return;
@@ -326,12 +321,7 @@ sub process_user_requested_org_task ($job, $args_ref) {
 
 	my $job_id = $job->{id};
 
-	my $log_message = "process_user_requested_org_task - job: $job_id started - args: " . encode_json($args_ref) . "\n";
-	open(my $minion_log, ">>", "$BASE_DIRS{LOGS}/minion.log");
-	print $minion_log $log_message;
-	close($minion_log);
-
-	print STDERR $log_message;
+	write_minion_log("process_user_requested_org_task - job: $job_id started - args: " . encode_json($args_ref));
 
 	my $userid = $args_ref->{userid};
 	my $user_ref = retrieve_user($userid);
@@ -342,6 +332,7 @@ sub process_user_requested_org_task ($job, $args_ref) {
 
 	process_user_requested_org($user_ref, {});
 
+	write_minion_log("process_user_requested_org_task - job: $job_id done");
 	$job->finish("done");
 
 	return;
@@ -363,16 +354,11 @@ sub delete_user_task ($job, $args_ref) {
 
 	my $job_id = $job->{id};
 
-	my $log_message = "delete_user_task - job: $job_id started - args: " . encode_json($args_ref) . "\n";
-	open(my $minion_log, ">>", "$BASE_DIRS{LOGS}/minion.log");
-	print $minion_log $log_message;
-	close($minion_log);
-
-	print STDERR $log_message;
+	write_minion_log("delete_user_task - job: $job_id started - args: " . encode_json($args_ref));
 
 	my $userid = $args_ref->{userid};
 	my $new_userid;
-	if (get_oidc_implementation_level() < 4) {
+	if (get_oidc_implementation_level() < 2) {
 		# Use the legacy method until we have moved to processing events from Keycloak
 		# Suffix is a combination of seconds since epoch plus a 16 bit random number
 		$new_userid = "anonymous-" . lc(encode_base32(pack('LS', time(), rand(65536))));
@@ -387,11 +373,12 @@ sub delete_user_task ($job, $args_ref) {
 	# Remove the user
 	# Note that all flavours will do this, so only one will actually delete the user file
 	# The others should just silently continue
-	remove_user($args_ref);
+	remove_user_preferences($args_ref);
 
 	#  re-assign product edits to anonymous-[random number]
 	find_and_replace_user_id_in_products($userid, $new_userid);
 
+	write_minion_log("delete_user_task - job: $job_id done");
 	$job->finish("done");
 
 	return;
@@ -416,6 +403,68 @@ sub is_admin_user ($user_id) {
 	# %admin is defined in Config.pm
 	# admins can change permissions for all users
 	return ((%admins) and (defined $user_id) and (exists $admins{$user_id}));
+}
+
+=head2 can_delete_product ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id)
+
+Checks if the current user (%User) has permission to delete a product page,
+or to delete or move images of a product (see can_delete_image()).
+
+Admins and moderators can always delete.
+
+On the producers platform (private products), pro moderators can delete,
+and so can members of an organization (the owner is "org-<org_id>"), for products
+of their organization. Users without an organization cannot delete.
+
+=head3 Parameters
+
+=head4 Product object $product_ref (optional)
+
+If passed, members of an organization can only delete it if it is owned by their organization.
+
+=head4 String user ID $user_id (optional, defaults to $User_id)
+
+=head4 String owner ID $owner_id (optional, defaults to $Owner_id)
+
+=head3 Return values
+
+1 if the user can delete the product, 0 otherwise.
+
+=cut
+
+sub can_delete_product ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id) {
+
+	# Admins and moderators can always delete
+	if ((is_admin_user($user_id)) or ($User{moderator})) {
+		return 1;
+	}
+
+	# On the producers platform: pro moderators and members of an organization can delete
+	if ($server_options{private_products}) {
+		if ($User{pro_moderator}) {
+			return 1;
+		}
+		if ((defined $owner_id) and ($owner_id =~ /^org-/)) {
+			if ((defined $product_ref) and (defined $product_ref->{owner}) and ($product_ref->{owner} ne $owner_id)) {
+				return 0;
+			}
+			return 1;
+		}
+	}
+
+	return 0;
+}
+
+=head2 can_delete_image ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id)
+
+Checks if the current user (%User) has permission to delete or move uploaded images of a product.
+
+The rules are the same as for deleting the product itself, see can_delete_product().
+
+=cut
+
+sub can_delete_image ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id) {
+	return can_delete_product($product_ref, $user_id, $owner_id);
 }
 
 =head2 check_user_org($user_ref, $new_org)
@@ -502,45 +551,55 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 	# Assigning 'userid' to 0 -- if userid is not defined
 	$user_ref->{userid} = remove_tags_and_quote(single_param('userid'));
 
+	my $spam_reason;
 	# Allow for sending the 'name' & 'email' as a form parameter instead of a HTTP header, as web based apps may not be able to change the header sent by the browser
-	$user_ref->{name} = remove_tags_and_quote(decode utf8 => single_param('name'));
+	if (defined single_param('name')) {
+		$user_ref->{name} = remove_tags_and_quote(decode utf8 => single_param('name'));
 
-	# Check for spam
-	my $is_spam = undef;
-	# e.g. name with "Lydia want to meet you! Click here:" + an url or + a .com / .ru
-	if (is_suspicious_name($user_ref->{name})) {
-		$is_spam = 1;
+		# Check for spam
+		# e.g. name with "Lydia want to meet you! Click here:" + an url or + a .com / .ru
+		if (is_suspicious_name($user_ref->{name})) {
+			$spam_reason = "name";
+		}
 	}
+
 	# check for spam, that may have filled the honeypot faxnumber field
-	if (single_param('faxnumber') ne "") {
-		$is_spam = 1;
+	my $faxnumber = single_param('faxnumber');
+	if ((defined $faxnumber) and ($faxnumber ne "")) {
+		$spam_reason = "faxnumber";
 	}
-	if ($is_spam) {
+
+	# Spam bots that register accounts with random names send newsletter=1
+	# (the web form and the apps send "on")
+	if (($type eq 'add') and ((single_param('newsletter') // '') eq '1')) {
+		$spam_reason = "newsletter";
+	}
+
+	if (defined $spam_reason) {
 		# log the ip
 		open(my $log, ">>", "$BASE_DIRS{LOGS}/user_spam.log");
-		print $log remote_addr() . "\t" . time() . "\t" . $user_ref->{userid} . "\t" . $user_ref->{name} . "\n";
+		print $log remote_addr() . "\t"
+			. time() . "\t"
+			. $user_ref->{userid} . "\t"
+			. ($user_ref->{name} // '') . "\t"
+			. $spam_reason . "\n";
 		close($log);
-		# bail out, return 200 status code
-		display_error_and_exit($request_ref, "", 200);
+		# We do not create or update the account, but we pretend that we did,
+		# so that spammers do not notice and do not change their requests
+		$request_ref->{is_spam} = 1;
 	}
 
 	my $email = remove_tags_and_quote(decode utf8 => single_param('email'));
 
 	$log->debug("check_user_form", {type => $type, user_ref => $user_ref, email => $email}) if $log->is_debug();
 
-	if ((defined $email) and ($email ne '') and ($user_ref->{email} ne $email)) {
+	if ((defined $email) and ($email ne '') and (($user_ref->{email} // '') ne $email)) {
 
 		# check that the email is not already used
 		my $user_id_from_mail;
-		if (get_oidc_implementation_level() < 2) {
-			# Use legacy method until Keycloak is fully synced
-			my $existing_user = retrieve_user_by_email($email);
-			if (defined $existing_user) {
-				$user_id_from_mail = $existing_user->{userid};
-			}
-		}
-		else {
-			$user_id_from_mail = is_email_has_off_account($email);
+		my $existing_user = retrieve_user_by_email($email);
+		if (defined $existing_user) {
+			$user_id_from_mail = $existing_user->{userid};
 		}
 		if ((defined $user_id_from_mail) and ($user_id_from_mail ne $user_ref->{userid})) {
 			# email is already associated with an OFF account
@@ -556,12 +615,13 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 	}
 
 	# Country and preferred language
-	if (get_oidc_implementation_level() < 5) {
-		# Show additional fields until Keycloak is managing user registration
-		$user_ref->{preferred_language} = remove_tags_and_quote(single_param("preferred_language"));
-		$user_ref->{country} = remove_tags_and_quote(single_param("country"));
+	# Still allow these to be sent for legacy API support, but don't update if supplied by the preferences form
+	# Which we deduce by the absence of a name field
+	if (defined single_param('name')) {
+		$user_ref->{preferred_language}
+			= remove_tags_and_quote(single_param('preferred_language')) || $request_ref->{lc};
+		$user_ref->{country} = remove_tags_and_quote(single_param('country')) || $request_ref->{country};
 	}
-
 	# Is there a checkbox to make a professional account
 	if (defined single_param("pro_checkbox")) {
 
@@ -595,8 +655,6 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 		$user_ref->{newsletter} = remove_tags_and_quote(single_param('newsletter'));
 		$user_ref->{discussion} = remove_tags_and_quote(single_param('discussion'));
 		$user_ref->{ip} = remote_addr();
-		$user_ref->{initial_lc} = $lc;
-		$user_ref->{initial_cc} = $request_ref->{cc};
 		$user_ref->{initial_user_agent} = user_agent();
 	}
 
@@ -627,20 +685,20 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 	$user_ref->{display_barcode} = !!remove_tags_and_quote(single_param("display_barcode"));
 	$user_ref->{edit_link} = !!remove_tags_and_quote(single_param("edit_link"));
 
-	# Check input parameters, redisplay if necessary
-
-	if (length($user_ref->{name}) < 2) {
-		push @{$errors_ref}, $Lang{error_no_name}{$lc};
-	}
-	elsif (length($user_ref->{name}) > 60) {
-		push @{$errors_ref}, $Lang{error_name_too_long}{$lc};
-	}
-
 	if (get_oidc_implementation_level() < 5) {
+		# Check input parameters, redisplay if necessary. Delegate all validation to Keycloak from level 5
+		if (length($user_ref->{name}) < 2) {
+			push @{$errors_ref}, $Lang{error_no_name}{$lc};
+		}
+		elsif (length($user_ref->{name}) > 60) {
+			push @{$errors_ref}, $Lang{error_name_too_long}{$lc};
+		}
+
 		# Show additional fields until Keycloak is managing user registration
 		my $address;
 		eval {$address = Email::Valid->address(-address => $user_ref->{email}, -mxcheck => 1);};
 		$address = 0 if $@;
+		$log->debug("check_user_form - address", {mail => $user_ref->{email}, address => $address}) if $log->is_debug();
 		if (not $address) {
 			push @{$errors_ref}, $Lang{error_invalid_email}{$lc};
 		}
@@ -654,7 +712,7 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 		if (length($user_ref->{userid}) < 2) {
 			push @{$errors_ref}, $Lang{error_no_username}{$lc};
 		}
-		elsif (user_exists($user_ref->{userid})) {
+		elsif (user_preferences_exists($user_ref->{userid})) {
 			push @{$errors_ref}, $Lang{error_username_not_available}{$lc};
 		}
 		elsif ($user_ref->{userid} !~ /^[a-z0-9]+[a-z0-9\-]*[a-z0-9]+$/) {
@@ -665,13 +723,13 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 		}
 
 		if (get_oidc_implementation_level() < 5 and length(decode utf8 => single_param('password')) < 6) {
-			# Password validation will move to Keycloak once it is managing user registration
+			# Password validation will move to Keycloak once it is managing account management
 			push @{$errors_ref}, $Lang{error_invalid_password}{$lc};
 		}
 	}
 
 	if (get_oidc_implementation_level() < 5) {
-		# Password validation will move to Keycloak once it is managing user registration
+		# Password validation will move to Keycloak once it is managing account management
 		if (param('password') ne single_param('confirm_password')) {
 			push @{$errors_ref}, $Lang{error_different_passwords}{$lc};
 		}
@@ -704,12 +762,14 @@ the request object
 
 sub notify_user_requested_org ($user_ref, $org_created, $request_ref) {
 
+	$log->debug("notify_user_requested_org", {user_ref => $user_ref, org_created => $org_created}) if $log->is_debug();
+
 	# the template for the email, we will build it gradually
 	my $template_data_ref = {
 		userid => $user_ref->{userid},
 		user => $user_ref,
 		requested_org => $user_ref->{requested_org_id},
-		cc => $request_ref->{cc},
+		cc => country_to_cc($user_ref->{country}) // $request_ref->{cc},
 	};
 
 	# construct first part of the mail about new pro account
@@ -757,7 +817,7 @@ sub notify_user_requested_org ($user_ref, $org_created, $request_ref) {
 		my $subject = $1;
 		my $body = $';
 		$body =~ s/^\n+//;
-		send_email_to_producers_admin($subject, $body);
+		send_email_to_producers_admin($subject, $body, $user_ref->{email});
 	}
 	else {
 		send_email_to_producers_admin("Error - broken template: emails/user_new_pro_account_admin_notification.tt.html",
@@ -787,14 +847,25 @@ sub process_user_requested_org ($user_ref, $request_ref) {
 
 	if (not(defined $requested_org_ref)) {
 		# The requested org does not exist, create it
-		my $org_ref = create_org($userid, $user_ref->{requested_org});
+		my $org_ref = create_org($userid, $user_ref->{requested_org}, $user_ref->{country});
+
+		# The following is also done in init_user, but with Keycloak the org won't exist at the time the session is initially created
+		$org_ref->{last_logged_member} = $userid;
+		$org_ref->{last_logged_member_t} = time();
+
 		add_user_to_org($org_ref, $userid, ["admins", "members"]);
 
+		if (get_oidc_implementation_level() > 1) {
+			# Re-load the user if we are processing a Keycloak event as the above may have taken some time
+			$user_ref = retrieve_user($userid);
+		}
 		$user_ref->{org} = $user_ref->{requested_org_id};
 		$user_ref->{org_id} = get_string_id_for_lang("no_language", $user_ref->{org});
 
 		delete $user_ref->{requested_org};
 		delete $user_ref->{requested_org_id};
+
+		store_user_preferences($user_ref);
 
 		$org_created = 1;
 	}
@@ -840,7 +911,10 @@ sub process_user_form ($type, $user_ref, $request_ref) {
 	$log->debug("process_user_form", {type => $type, user_ref => $user_ref}) if $log->is_debug();
 
 	# Professional account with a requested org (existing or new)
-	process_user_requested_org($user_ref, $request_ref);
+	if (get_oidc_implementation_level() < 2) {
+		# Keycloak will trigger this via Redis once it is the source of truth
+		process_user_requested_org($user_ref, $request_ref);
+	}
 
 	# save user
 	store_user($user_ref);
@@ -853,41 +927,19 @@ sub process_user_form ($type, $user_ref, $request_ref) {
 		param("user_id", $userid);
 		init_user($request_ref);
 
-		if (get_oidc_implementation_level() < 4) {
-			# These fields will move to Keycloak once it is managing user registration
+		if (get_oidc_implementation_level() < 2) {
+			# Send welcome emails until Keycloak becomes the source of truth
+			$error = send_welcome_emails($user_ref);
 
-			# Fetch the HTML mail template corresponding to the user language, english is the
-			# default if the translation is not available
-			my $language = $user_ref->{preferred_language} || $user_ref->{initial_lc};
-			my $email_content = get_html_email_content("user_welcome.html", $language);
-			my $user_name = $user_ref->{name};
-			# Replace placeholders by user values
-			$email_content =~ s/\{\{USERID\}\}/$userid/g;
-			$email_content =~ s/\{\{NAME\}\}/$user_name/g;
-			$error = send_html_email($user_ref, lang("add_user_email_subject"), $email_content);
-
-			my $admin_mail_body = <<EMAIL
-
-Bonjour,
-
-Inscription d'un utilisateur :
-
-name: $user_ref->{name}
-email: $user_ref->{email}
-x: https://x.com/$user_ref->{x}
-newsletter: $user_ref->{newsletter}
-discussion: $user_ref->{discussion}
-lc: $user_ref->{initial_lc}
-cc: $user_ref->{initial_cc}
-
-EMAIL
-				;
-			$error += send_email_to_admin("Inscription de $userid", $admin_mail_body);
-		}
-		# Check if the user subscribed to the newsletter
-		if ($user_ref->{newsletter}) {
-			add_contact_to_list($user_ref->{email}, $user_ref->{user_id}, $user_ref->{country},
-				$user_ref->{preferred_language});
+			# Check if the user subscribed to the newsletter
+			if ($user_ref->{newsletter}) {
+				add_contact_to_list(
+					$user_ref->{email}, $user_ref->{userid},
+					display_taxonomy_tag_name("en", "countries", $user_ref->{country}),
+					$user_ref->{preferred_language},
+					$user_ref->{name}
+				);
+			}
 		}
 
 		return $error;
@@ -895,6 +947,23 @@ EMAIL
 	else {
 		return;
 	}
+}
+
+sub send_welcome_emails($user_ref) {
+	# Fetch the HTML mail template corresponding to the user language, english is the
+	# default if the translation is not available
+
+	my $userid = $user_ref->{userid};
+	my $language = $user_ref->{preferred_language};
+	my $user_cc = country_to_cc($user_ref->{country});
+	my $email_content = get_html_email_content("user_welcome.html", $language);
+	my $user_name = $user_ref->{name} || $userid;
+	# Replace placeholders by user values
+	$email_content =~ s/\{\{USERID\}\}/$userid/g;
+	$email_content =~ s/\{\{NAME\}\}/$user_name/g;
+	my $error = send_html_email($user_ref, lang("add_user_email_subject"), $email_content);
+
+	return $error;
 }
 
 =head2 check_edit_owner($user_ref, $errors_ref)
@@ -940,7 +1009,7 @@ sub check_edit_owner ($user_ref, $errors_ref, $ownerid = undef) {
 		my $userid = $';
 		# Add check that organization exists when we add org profiles
 
-		if (!user_exists($userid)) {
+		if (!user_preferences_exists($userid)) {
 			push @{$errors_ref}, sprintf($Lang{error_user_does_not_exist}{$lc}, $userid);
 		}
 		else {
@@ -1017,7 +1086,7 @@ sub remove_old_sessions ($user_ref) {
 	my $max_session = 10;
 
 	# Check if we need to delete the oldest session
-	# delete $user_ref->{'user_session'};
+	# delete $user_ref->{'user_sessions'};
 	if ((scalar keys %{$user_ref->{'user_sessions'}}) >= $max_session) {
 		my %user_session_stored = %{$user_ref->{'user_sessions'}};
 
@@ -1031,6 +1100,131 @@ sub remove_old_sessions ($user_ref) {
 		}
 	}
 	return;
+}
+
+=head2 remove_user_session ($user_id, $user_session)
+
+Delete a session from the user data, so that it can no longer be used to authenticate.
+
+A session was only removed when there were more than 10 of them, so a session that was signed out
+(or that was invalidated by a credential change) stayed valid until the account opened 10 more of
+them.
+
+Does nothing if the user or the session is not known.
+
+=head3 Arguments
+
+=head4 String $user_id - the user the session belongs to
+
+=head4 String $user_session - the session to delete
+
+=head3 Return value
+
+1 if the session was found and deleted, 0 otherwise
+
+=cut
+
+sub remove_user_session ($user_id, $user_session) {
+
+	if ((not defined $user_id) or (not defined $user_session)) {
+		return 0;
+	}
+
+	my $user_ref = retrieve_user_preferences($user_id);
+
+	if (not defined $user_ref) {
+		$log->info("cannot remove the session of a user that does not exist", {user_id => $user_id})
+			if $log->is_info();
+		return 0;
+	}
+
+	if (not defined $user_ref->{'user_sessions'}{$user_session}) {
+		return 0;
+	}
+
+	delete $user_ref->{'user_sessions'}{$user_session};
+	store_user_preferences($user_ref);
+
+	$log->info("session removed", {user_id => $user_id}) if $log->is_info();
+
+	return 1;
+}
+
+=head2 remove_all_user_sessions ($user_id)
+
+Delete every session of a user, so that none of them can authenticate any more. Called after a
+credential change, so that a session obtained with the old credentials is not usable any more.
+
+=head3 Arguments
+
+=head4 String $user_id - the user whose sessions are deleted
+
+=head3 Return value
+
+The number of sessions that were deleted
+
+=cut
+
+sub remove_all_user_sessions ($user_id) {
+
+	if (not defined $user_id) {
+		return 0;
+	}
+
+	my $user_ref = retrieve_user_preferences($user_id);
+
+	if (not defined $user_ref) {
+		return 0;
+	}
+
+	my $removed = scalar keys %{$user_ref->{'user_sessions'} // {}};
+
+	$user_ref->{'user_sessions'} = {};
+	store_user_preferences($user_ref);
+
+	$log->info("all the sessions of the user were removed", {user_id => $user_id, removed => $removed})
+		if $log->is_info();
+
+	return $removed;
+}
+
+=head2 is_stale_user_session ($session_ref)
+
+Returns 1 if the session is older than the maximum session lifetime.
+
+A session that is stored forever can be replayed forever: nothing deleted it when the user signed
+out, and nothing shortened its life, so the cookie of a stolen session stayed valid for as long as
+the account did not open 10 other sessions. Refusing a session older than the configured maximum
+bounds that, and also discards the stale entries that are already stored.
+
+A session stored without a timestamp is not considered stale: it was written before the timestamp
+was recorded, and refusing it would sign out the users we cannot reason about.
+
+=head3 Arguments
+
+=head4 Hash ref $session_ref - the stored session, as found in $user_ref->{user_sessions}
+
+=head3 Return value
+
+1 if the session is older than the maximum session lifetime, 0 otherwise
+
+=cut
+
+sub is_stale_user_session ($session_ref) {
+
+	my $max_lifetime = $options{user_session_max_lifetime};
+
+	if ((not defined $max_lifetime) or (not defined $session_ref) or (not defined $session_ref->{time})) {
+		return 0;
+	}
+
+	if ((time() - $session_ref->{time}) > $max_lifetime) {
+		$log->info("session is older than the maximum session lifetime", {age => time() - $session_ref->{time}})
+			if $log->is_info();
+		return 1;
+	}
+
+	return 0;
 }
 
 =head2 generate_session_cookie($user_id, $user_session)
@@ -1137,7 +1331,7 @@ sub open_user_session ($user_ref, $refresh_token, $refresh_expires_at, $access_t
 	$user_ref->{last_login_t} = time();
 
 	# Store user data
-	store_user_session($user_ref);
+	store_user_preferences($user_ref);
 
 	$log->debug("session initialized and user info stored") if $log->is_debug();
 
@@ -1146,7 +1340,37 @@ sub open_user_session ($user_ref, $refresh_token, $refresh_expires_at, $access_t
 	return $user_session;
 }
 
-sub retrieve_user ($user_id) {
+=head2 update_user_session_tokens($user_ref, $user_session, $refresh_token, $refresh_expires_at, $access_token, $access_expires_at)
+
+Update OIDC tokens stored for an existing Product Opener session and persist them.
+Needed after a refresh so rotated refresh tokens stay usable on the next request.
+
+=cut
+
+sub update_user_session_tokens ($user_ref, $user_session, $refresh_token, $refresh_expires_at, $access_token,
+	$access_expires_at)
+{
+	if ((not defined $user_ref) or (not defined $user_session)) {
+		return 0;
+	}
+
+	my $session_ref = $user_ref->{'user_sessions'}{$user_session};
+	if (not defined $session_ref) {
+		return 0;
+	}
+
+	$session_ref->{refresh_token} = $refresh_token;
+	$session_ref->{refresh_expires_at} = $refresh_expires_at;
+	$session_ref->{access_token} = $access_token;
+	$session_ref->{access_expires_at} = $access_expires_at;
+	store_user_preferences($user_ref);
+
+	return 1;
+}
+
+# This just fetches the local data about the user, e.g. sessions. It should not be used if you need access to data
+# that comes from Keycloak, like email, name, locale and country
+sub retrieve_user_preferences ($user_id) {
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $user_id) . ".sto";
 	my $user_ref;
 	if (-e $user_file) {
@@ -1154,17 +1378,54 @@ sub retrieve_user ($user_id) {
 		if (not defined $user_ref) {
 			$log->info("could not load user", {user_id => $user_id}) if $log->is_info();
 		}
+		else {
+			# Migrate initial_lc and initial_cc if present
+			$user_ref->{preferred_language} //= $user_ref->{initial_lc};
+			$user_ref->{country} //= cc_to_country($user_ref->{initial_cc});
+			delete $user_ref->{initial_lc};
+			delete $user_ref->{initial_cc};
+		}
 	}
 	return $user_ref;
 }
 
-sub user_exists ($user_id) {
+# This fetches the data from Keycloak and merges it into the local data
+# This might take some time so should only be used if you really need all the user information
+sub retrieve_user ($user_id) {
+	my $user_ref = retrieve_user_preferences($user_id);
+	my $keycloak_user_ref;
+	if (get_oidc_implementation_level() > 1) {
+		# Fetch the user from Keycloak once it has become the source of truth
+		# Do this before fetching the local preferences as it can take a while
+		my $keycloak = ProductOpener::Keycloak->new();
+		$keycloak_user_ref = $keycloak->find_user_by_username($user_id);
+
+		# encrypted_password is write only for OIDC Level 2 and above
+		if ($user_ref) {
+			delete $user_ref->{encrypted_password};
+		}
+	}
+	if ($keycloak_user_ref) {
+		$user_ref //= {};
+		$user_ref->{email} = $keycloak_user_ref->{email};
+		$user_ref->{userid} = $keycloak_user_ref->{userid};
+		$user_ref->{name} = $keycloak_user_ref->{name};
+		$user_ref->{preferred_language} = $keycloak_user_ref->{preferred_language};
+		$user_ref->{country} = $keycloak_user_ref->{country};
+
+		# Don't set requested_org and newsletter here as they are only relevant the first time a user registers
+	}
+
+	return $user_ref;
+}
+
+sub user_preferences_exists ($user_id) {
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $user_id) . ".sto";
 	return (-e $user_file);
 }
 
 #11866: Can remove after migration to Keycloak
-sub retrieve_user_by_email($email) {
+sub retrieve_user_preferences_by_email($email) {
 	my $user_ref;
 	my $emails_ref = retrieve("$BASE_DIRS{USERS}/users_emails.sto");
 	if (not defined $emails_ref->{$email}) {
@@ -1172,29 +1433,35 @@ sub retrieve_user_by_email($email) {
 		$email = lc $email;
 	}
 	if (defined $emails_ref->{$email}) {
-		$user_ref = retrieve_user($emails_ref->{$email}[0]);
+		$user_ref = retrieve_user_preferences($emails_ref->{$email}[0]);
 	}
 	return $user_ref;
 }
 
 # store user information that is not reflected in Keycloak
-sub store_user_session ($user_ref) {
+sub store_user_preferences ($user_ref) {
+	my $user_preferences = {%$user_ref};
+	if (get_oidc_implementation_level() > 2) {
+		# Make a shallow clone and delete the PII from the user data once Keycloak has become the master source
+		delete $user_preferences->{email};
+		delete $user_preferences->{name};
+		delete $user_preferences->{country};
+		delete $user_preferences->{preferred_language};
+		delete $user_preferences->{initial_lc};
+		delete $user_preferences->{initial_cc};
+	}
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $user_ref->{userid}) . ".sto";
-	store($user_file, $user_ref);
+	store($user_file, $user_preferences);
 
 	return;
 }
 
+# Store user information that should ultimately be stored in Keycloak
+# There should be nothing calling this once we have fully migrated.
 sub store_user ($user_ref) {
 	my $oidc_implementation_level = get_oidc_implementation_level();
-	if ($oidc_implementation_level < 5) {
-		# We are still using legacy code for registration
-
-		if ($oidc_implementation_level > 0) {
-			# Sync the user with Keycloak
-			my $keycloak = ProductOpener::Keycloak->new();
-			$keycloak->create_or_update_user($user_ref);
-		}
+	if ($oidc_implementation_level < 2) {
+		# We are still using legacy data structures as the source of truth
 
 		my $userid = $user_ref->{userid};
 
@@ -1211,9 +1478,13 @@ sub store_user ($user_ref) {
 		}
 		store("$BASE_DIRS{USERS}/users_emails.sto", $emails_ref);
 	}
-
-	# save user
-	store_user_session($user_ref);
+	# save user preferences before we call Keycloak so that session information is saved before Redis can kick in
+	store_user_preferences($user_ref);
+	if ($oidc_implementation_level > 0) {
+		# Sync the user with Keycloak
+		my $keycloak = ProductOpener::Keycloak->new();
+		$keycloak->create_or_update_user($user_ref);
+	}
 
 	return;
 }
@@ -1223,12 +1494,9 @@ sub _find_user_by_email_in_keycloak($email) {
 	return $keycloak->find_user_by_email($email);
 }
 
-=head2 _get_or_create_account_by_mail ($email)
+=head2 _get_account_by_mail ($email)
 
 Tries to get a user based on their mail address from Keycloak.
-
-If the account is available in Keycloak, but does not exist
-as a `user.sto` file, yet, it will be created.
 
 =head3 Arguments
 
@@ -1236,50 +1504,24 @@ as a `user.sto` file, yet, it will be created.
 
 Mail address of the user
 
-=head4 boolean $require_verified_email
-
-If true, the email must be verified before proceeding.
-
 =head3 Return values
 
 User's user ID
 
 =cut
 
-sub _get_or_create_account_by_mail ($email, $require_verified_email = 0) {
+sub _get_account_by_mail ($email) {
 
-	my $user = _find_user_by_email_in_keycloak($email);
-	unless (defined $user) {
+	my $user_ref = _find_user_by_email_in_keycloak($email);
+	unless (defined $user_ref) {
 		return;    # Email is not known in Keycloak
-	}
-
-	my $user_id = $user->{preferred_username};
-	my $user_ref = retrieve_user($user_id);
-	unless ($user_ref) {
-		if ($require_verified_email and (not($user->{emailVerified} eq $JSON::PP::true))) {
-			$log->info('User not found, and user email is not verified. Not creating new account in OFF.',
-				{user => $user->{email}})
-				if $log->is_info();
-			return;
-		}
-
-		# Initialize user based on Keycloak data
-		$log->info('User not found. Creating based on Keycloak data', {user_id => $user_id, keycloak_user => $user})
-			if $log->is_info();
-		$user_ref = {
-			userid => $user->{username},
-			name => $user->{name} // $user->{username}
-		};
-
-		$user_ref->{email} = $user->{email};
-		store_user($user_ref);
 	}
 
 	return $user_ref->{userid};
 }
 
-# This does the actual user deletion
-sub remove_user ($user_ref) {
+# Delete the PO specific user preferences
+sub remove_user_preferences ($user_ref) {
 	my $userid = $user_ref->{userid};
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $userid) . ".sto";
 
@@ -1287,30 +1529,32 @@ sub remove_user ($user_ref) {
 	unlink($user_file);
 
 	# Remove the e-mail
-	my $emails_file = "$BASE_DIRS{USERS}/users_emails.sto";
-	if (-e $emails_file) {
-		my $emails_ref = retrieve($emails_file);
-		my $email = $user_ref->{email};
+	my $oidc_implementation_level = get_oidc_implementation_level();
+	if ($oidc_implementation_level < 2) {
+		# Need to update user_emails until Keycloak becomes the source of truth
+		my $emails_file = "$BASE_DIRS{USERS}/users_emails.sto";
+		if (-e $emails_file) {
+			my $emails_ref = retrieve($emails_file);
+			my $email = $user_ref->{email};
 
-		if ((defined $email) and ($email =~ /\@/)) {
-			if (defined $emails_ref->{$email}) {
-				delete $emails_ref->{$email};
-				store($emails_file, $emails_ref);
+			if ((defined $email) and ($email =~ /\@/)) {
+				if (defined $emails_ref->{$email}) {
+					delete $emails_ref->{$email};
+					store($emails_file, $emails_ref);
+				}
 			}
 		}
-	}
-
-	my $oidc_implementation_level = get_oidc_implementation_level();
-	if ($oidc_implementation_level > 0 and $oidc_implementation_level < 5) {
-		# Keep Keycloak in sync until it is managing user registration
-		my $keycloak = ProductOpener::Keycloak->new();
-		$keycloak->delete_user($userid);
+		if ($oidc_implementation_level == 1) {
+			# Keep Keycloak in sync until it has become the source of truth
+			my $keycloak = ProductOpener::Keycloak->new();
+			$keycloak->delete_user($userid);
+		}
 	}
 
 	return;
 }
 
-sub retrieve_userids() {
+sub retrieve_user_preference_ids() {
 	my @userids = ();
 	opendir DH, $BASE_DIRS{USERS} or die "Couldn't open the users directory: $!";
 	my @files = sort(readdir(DH));
@@ -1328,40 +1572,67 @@ sub retrieve_userids() {
 	return @userids;
 }
 
-sub is_email_has_off_account ($email) {
+sub retrieve_user_by_email ($email) {
 	if (get_oidc_implementation_level() < 2) {
 		# Use legacy search until Keycloak is fully synced
-		my $user_ref = retrieve_user_by_email($email);
-		return $user_ref->{userid} if defined $user_ref;
-
-		return;    # Email is not associated with an OFF account
+		my $user_ref = retrieve_user_preferences_by_email($email);
+		return $user_ref;
 	}
 	else {
-		my $user = _find_user_by_email_in_keycloak($email);
-		unless (defined $user) {
+		my $keycloak_user = _find_user_by_email_in_keycloak($email);
+		unless (defined $keycloak_user) {
 			return;    # Email is not known in Keycloak
 		}
 
-		my $user_id = $user->{preferred_username};
+		my $user_id = $keycloak_user->{userid};
 		my $user_ref = retrieve_user($user_id);
 		unless ($user_ref) {
 			$log->info('User not found', {user_id => $user_id}) if $log->is_info();
 			return;    # Email is not associated with an OFF account
 		}
 
-		return $user_ref->{userid};
+		return $user_ref;
 	}
 }
 
 sub remove_user_by_org_admin ($orgid, $user_id) {
+
 	my $groups_ref = ['admins', 'members', 'pending'];
+
+	# $orgid can be an org id string or an org hashref (see process_user_requested_org()).
+	# Normalize to a comparable org id string.
+	my $target_org_id = ref $orgid eq 'HASH' ? $orgid->{org_id} : $orgid;
+	$target_org_id = get_string_id_for_lang('no_language', $target_org_id) if defined $target_org_id;
+
+	# Only accounts that are in the organization can be removed from it: an admin of an
+	# organization must not be able to strip the organization of an account that belongs to
+	# another one
+	my $is_in_org = builtin::false();
+	foreach my $group_id (@{$groups_ref}) {
+		$is_in_org = builtin::true() if is_user_in_org_group($orgid, $user_id, $group_id);
+	}
+	if (not $is_in_org) {
+		$log->warn('remove_user_by_org_admin - the user is not in the organization',
+			{org_id => $target_org_id, user_id => $user_id})
+			if $log->is_warn();
+		return;
+	}
+
 	remove_user_from_org($orgid, $user_id, $groups_ref);
 
-	# Reset the 'org' field of the user
-	my $user_ref = retrieve_user($user_id);
-	delete $user_ref->{org};
-	delete $user_ref->{org_id};
-	store_user($user_ref);
+	# Only clear the primary org fields if they point at the organization being removed from:
+	# a user pending in A who is a member of B must keep org_id B.
+	my $user_ref = retrieve_user_preferences($user_id);
+	return if not defined $user_ref;
+	if (    defined $user_ref->{org_id}
+		and defined $target_org_id
+		and $user_ref->{org_id} eq $target_org_id)
+	{
+		delete $user_ref->{org};
+		delete $user_ref->{org_id};
+		store_user_preferences($user_ref);
+	}
+
 	return;
 }
 
@@ -1376,10 +1647,10 @@ sub add_users_to_org_by_admin ($org_id, $email_list) {
 	foreach my $email (@emails) {
 
 		# Check if the email is associated with an OpenFoodFacts account
-		my $user_id = is_email_has_off_account($email);
-		if (defined $user_id) {
+		my $user_ref = retrieve_user_by_email($email);
+		if (defined $user_ref) {
 			# Add the user to the organization
-			add_user_to_org($org_id, $user_id, ["members"]);
+			add_user_to_org($org_id, $user_ref->{userid}, ["members"]);
 			push @emails_added, $email;
 		}
 		else {
@@ -1397,7 +1668,26 @@ sub add_users_to_org_by_admin ($org_id, $email_list) {
 	return $email_ref;
 }
 
-sub init_user ($request_ref) {
+=head2 _is_explicit_session_login_request($request_ref)
+
+True when the current CGI script is an explicit login endpoint that should open a lasting
+Product Opener / Keycloak session (auth.pl, login.pl, or session.pl).
+
+Other scripts that accept user_id+password (legacy mobile / API password auth) must only
+authenticate the current request.
+
+=cut
+
+sub _is_explicit_session_login_request ($request_ref) {
+	my $script_name = $request_ref->{script_name} // '';
+	return (
+			   ($script_name eq '/cgi/auth.pl')
+			or ($script_name eq '/cgi/login.pl')
+			or ($script_name eq '/cgi/session.pl')
+	) ? 1 : 0;
+}
+
+sub init_user ($request_ref, $r = undef) {
 
 	my $user_id = undef;
 	my $user_ref = undef;
@@ -1405,12 +1695,33 @@ sub init_user ($request_ref) {
 
 	$User_id = undef;
 	$Org_id = undef;
+	$Owner_id = undef;
 	%User = ();
 	%Org = ();
+
+	# Note we allow an OAuth token for all oidc_implementation_levels
+	if ($r) {
+		my $signed_in_oidc = process_auth_header($request_ref, $r);
+		if ($signed_in_oidc < 0) {
+			# We were sent a bad bearer token
+			return "invalid_token";
+		}
+	}
 
 	# Remove persistent cookie if user is logging out
 	if ((defined request_param($request_ref, 'length')) and (request_param($request_ref, 'length') eq 'logout')) {
 		$log->debug("user logout") if $log->is_debug();
+
+		# Expiring the cookie is not enough: the session is still stored server side, so the same
+		# cookie would authenticate again. Read it before we drop it, and delete it.
+		if (defined cookie($cookie_name)) {
+			my %logout_cookie = cookie($cookie_name);
+			remove_user_session($logout_cookie{'user_id'}, $logout_cookie{'user_session'});
+		}
+		elsif (defined single_param('user_session')) {
+			remove_user_session(single_param('user_id'), single_param('user_session'));
+		}
+
 		my $session = {};
 		$request_ref->{cookie} = cookie(
 			-name => $cookie_name,
@@ -1448,7 +1759,7 @@ sub init_user ($request_ref) {
 				$user_id = undef;
 				$log->info('bad user') if $log->is_info();
 				# Trigger an error
-				return ($Lang{error_bad_login_password}{$lc});
+				return "error_bad_login_password";
 			}
 		}
 	}
@@ -1462,16 +1773,16 @@ sub init_user ($request_ref) {
 		$user_id = remove_tags_and_quote(request_param($request_ref, 'user_id'));
 
 		if ($user_id =~ /\@/) {
-			if (get_oidc_implementation_level() < 5) {
-				# Validate user information until registration has moved to Keycloak
+			if (get_oidc_implementation_level() < 2) {
+				# Validate user information from legacy files until Keycloak is fully synced
 				$log->info("got email while initializing user", {email => $user_id}) if $log->is_info();
-				$user_ref = retrieve_user_by_email($user_id);
+				$user_ref = retrieve_user_preferences_by_email($user_id);
 
 				if (not defined $user_ref) {
 					$user_id = undef;
 					$log->info("Unknown user e-mail", {email => $user_id}) if $log->is_info();
 					# Trigger an error
-					return ($Lang{error_bad_login_password}{$lc});
+					return "error_bad_login_password";
 				}
 				else {
 					$user_id = $user_ref->{userid};
@@ -1482,10 +1793,10 @@ sub init_user ($request_ref) {
 			else {
 				# Once registration has moved to Keycloak we are just storing user preferences
 				# but still want to validate the user
-				$user_id = _get_or_create_account_by_mail($user_id);
+				$user_id = _get_account_by_mail($user_id);
 				# Trigger an error
 				unless (defined $user_id) {
-					return ($Lang{error_bad_login_password}{$lc});
+					return "error_bad_login_password";
 				}
 			}
 		}
@@ -1496,16 +1807,16 @@ sub init_user ($request_ref) {
 
 		# If the user exists
 		if (defined $user_id) {
-			if (not defined $user_ref) {
-				$user_ref = retrieve_user($user_id);
-			}
+			if (get_oidc_implementation_level() < 2) {
+				# Use legacy password checking until back-channel authentication has moved to Keycloak
+				if (not defined $user_ref) {
+					$user_ref = retrieve_user($user_id);
+				}
 
-			if (defined $user_ref) {
-				$user_id = $user_ref->{'userid'};
-				$log->context->{user_id} = $user_id;
+				if (defined $user_ref) {
+					$user_id = $user_ref->{'userid'};
+					$log->context->{user_id} = $user_id;
 
-				if (get_oidc_implementation_level() < 2) {
-					# Use legacy password checking until back-channel authentication has moved to Keycloak
 					my $hash_is_correct = check_password_hash(encode_utf8(request_param($request_ref, 'password')),
 						$user_ref->{'encrypted_password'});
 					# We don't have the right password
@@ -1516,7 +1827,7 @@ sub init_user ($request_ref) {
 							{encrypted_password => $user_ref->{'encrypted_password'}}
 						) if $log->is_info();
 						# Trigger an error
-						return ($Lang{error_bad_login_password}{$lc});
+						return "error_bad_login_password";
 					}
 					# We have the right login/password
 					elsif (
@@ -1532,38 +1843,60 @@ sub init_user ($request_ref) {
 					}
 				}
 				else {
-					my (
-						$oidc_user_id, $refresh_token, $refresh_expires_at,
-						$access_token, $access_expires_at, $id_token
-						)
-						= password_signin($user_id, encode_utf8(request_param($request_ref, 'password')), $request_ref);
-					# We don't have the right password
-					if (not $oidc_user_id) {
-						$user_id = undef;
-						$log->info('bad password - input does not match stored hash') if $log->is_info();
-						# Trigger an error
-						return ($Lang{error_bad_login_password}{$lc});
-					}
-					# We have the right login/password
-					elsif (
-						not defined request_param($request_ref, 'no_log')
-						)    # no need to store sessions for internal requests
-					{
-						$user_id = $oidc_user_id;
-
-						$log->info("correct password for user provided") if $log->is_info();
-
-						open_user_session($user_ref, $refresh_token, $refresh_expires_at,
-							$access_token, $access_expires_at, $id_token, $request_ref);
-						update_external_login_time($user_ref);
-					}
+					$user_id = undef;
+					$log->info("bad user") if $log->is_info();
+					# Trigger an error
+					return "error_bad_login_password";
 				}
 			}
 			else {
-				$user_id = undef;
-				$log->info("bad user") if $log->is_info();
-				# Trigger an error
-				return ($Lang{error_bad_login_password}{$lc});
+				# Explicit login endpoints (auth.pl / login.pl / session.pl) may create a lasting
+				# session with offline_access. Per-request API auth with user_id+password must not
+				# (#15091).
+				my $persist_session = _is_explicit_session_login_request($request_ref)
+					&& (not defined request_param($request_ref, 'no_log'));
+
+				my (
+					$keycloak_user_ref, $refresh_token, $refresh_expires_at,
+					$access_token, $access_expires_at, $id_token
+					)
+					= password_signin($user_id, encode_utf8(request_param($request_ref, 'password')),
+					$request_ref, $persist_session);
+				$user_ref = $keycloak_user_ref;
+
+				# We don't have the right password
+				if (not $user_ref) {
+					$user_id = undef;
+					$log->info('bad password - input does not match stored hash') if $log->is_info();
+					# Trigger an error
+					return "error_bad_login_password";
+				}
+
+				$user_id = $user_ref->{userid};
+
+				if ($persist_session) {
+					$log->info("creating OIDC session") if $log->is_info();
+					open_user_session($user_ref, $refresh_token, $refresh_expires_at,
+						$access_token, $access_expires_at, $id_token, $request_ref);
+					update_external_login_time($user_ref);
+				}
+				else {
+					# Authenticate this request only: no Product Opener session cookie, and revoke
+					# the Keycloak session created by the password grant so Device Activity is clean.
+					# Revocation is best-effort (same as sign-out): retry once on failure, then continue
+					# the request so a transient IdP outage does not reject a valid password.
+					$log->info("password authenticated without persisting session") if $log->is_info();
+					if ($refresh_token) {
+						my $revoked = revoke_token($refresh_token, 'refresh_token');
+						if (not $revoked) {
+							$revoked = revoke_token($refresh_token, 'refresh_token');
+						}
+						if (not $revoked) {
+							$log->warn('failed to revoke Keycloak session after password API auth; continuing request')
+								if $log->is_warn();
+						}
+					}
+				}
 			}
 		}
 	}
@@ -1596,25 +1929,15 @@ sub init_user ($request_ref) {
 					{
 						user_id => $user_id,
 						user_session => $user_session,
-						stock_session => $user_ref->{'user_sessions'},
 						stock_ip => $user_ref->{'user_last_ip'},
 						current_ip => remote_addr()
 					}
 				) if $log->is_debug();
 
-				# Try to keep sessions opened for users with dynamic IPs
-				my $short_ip = sub ($) {
-					my $ip = shift;
-					# Remove the last two bytes
-					$ip =~ s/(\.\d+){2}$//;
-					return $ip;
-				};
-
 				if (   (not defined $user_ref->{'user_sessions'})
 					or (not defined $user_session)
-					or (not defined $user_ref->{'user_sessions'}{$user_session}))
-					# disable the restriction of sessions by ip address (issue 6842 57E0 C2C7 F629 E4CE 5605 42)
-					#	or (not is_ip_known_or_whitelisted($user_ref, $user_session, remote_addr(), $short_ip)))
+					or (not defined $user_ref->{'user_sessions'}{$user_session})
+					or (is_stale_user_session($user_ref->{'user_sessions'}{$user_session})))
 				{
 					$log->debug("no matching session for user") if $log->is_debug();
 					$user_id = undef;
@@ -1636,6 +1959,7 @@ sub init_user ($request_ref) {
 
 					if (get_oidc_implementation_level() >= 2) {
 						# Add Keycloak information to the session if we are using Keycloak for back-channel authentication
+						#12279 TODO: We should probably remove the access_token, etc. from the user.sto file as it contains PII
 						my $session_ref = $user_ref->{'user_sessions'}{$user_session};
 						$request_ref->{access_token} = $session_ref->{access_token} if $session_ref->{access_token};
 						$request_ref->{access_expires_at} = $session_ref->{access_expires_at}
@@ -1644,6 +1968,45 @@ sub init_user ($request_ref) {
 						$request_ref->{refresh_expires_at} = $session_ref->{refresh_expires_at}
 							if $session_ref->{refresh_expires_at};
 						$request_ref->{id_token} = $session_ref->{id_token} if $session_ref->{id_token};
+
+						# Keep PO sessions in sync with Keycloak Device Activity:
+						# refresh expired access tokens; if refresh fails the IdP session is gone.
+						if (    (defined $request_ref->{access_expires_at})
+							and ($request_ref->{access_expires_at} < time)
+							and (defined $request_ref->{refresh_token}))
+						{
+							my ($new_refresh_token, $new_refresh_expires_at, $new_access_token, $new_access_expires_at)
+								= ProductOpener::Auth::refresh_access_token($request_ref->{refresh_token});
+							if ($new_access_token) {
+								update_user_session_tokens($user_ref, $user_session,
+									$new_refresh_token, $new_refresh_expires_at,
+									$new_access_token, $new_access_expires_at);
+								$request_ref->{refresh_token} = $new_refresh_token;
+								$request_ref->{refresh_expires_at} = $new_refresh_expires_at;
+								$request_ref->{access_token} = $new_access_token;
+								$request_ref->{access_expires_at} = $new_access_expires_at;
+							}
+							else {
+								$log->info('OIDC refresh failed; signing user out locally', {user_id => $user_id})
+									if $log->is_info();
+								remove_user_session($user_id, $user_session);
+								$user_id = undef;
+								$user_ref = undef;
+								delete $request_ref->{access_token};
+								delete $request_ref->{access_expires_at};
+								delete $request_ref->{refresh_token};
+								delete $request_ref->{refresh_expires_at};
+								delete $request_ref->{id_token};
+								my $session = {};
+								$request_ref->{cookie} = cookie(
+									-name => $cookie_name,
+									-expires => '-1d',
+									-value => $session,
+									-path => '/',
+									-domain => "$cookie_domain"
+								);
+							}
+						}
 					}
 				}
 			}
@@ -1753,33 +2116,6 @@ sub set_owner_id ($request_ref) {
 	return;
 }
 
-=head2 is_ip_known_or_whitelisted ()
-
-This sub introduces a server option to whitelist IPs for all cookies.
-
-=cut
-
-sub is_ip_known_or_whitelisted ($user_ref, $user_session, $ip, $shorten_ip) {
-
-	my $short_ip = $shorten_ip->($ip);
-
-	if (    (defined $user_ref->{'user_sessions'}{$user_session}{'ip'})
-		and ($shorten_ip->($user_ref->{'user_sessions'}{$user_session}{'ip'}) eq $short_ip))
-	{
-		return 1;
-	}
-
-	if (defined $server_options{ip_whitelist_session_cookie}) {
-		foreach (@{$server_options{ip_whitelist_session_cookie}}) {
-			if ($_ eq $ip) {
-				return 1;
-			}
-		}
-	}
-
-	return 0;
-}
-
 sub check_session ($user_id, $user_session) {
 
 	$log->debug("checking session", {user_id => $user_id, users_session => $user_session}) if $log->is_debug();
@@ -1803,6 +2139,7 @@ sub check_session ($user_id, $user_session) {
 			   (not defined $user_ref->{'user_sessions'})
 			or (not defined $user_session)
 			or (not defined $user_ref->{'user_sessions'}{$user_session})
+			or (is_stale_user_session($user_ref->{'user_sessions'}{$user_session}))
 			# or (not defined $user_ref->{'user_sessions'}{$user_session}{'ip'})
 			# or (($short_ip->($user_ref->{'user_sessions'}{$user_session}{'ip'}) ne ($short_ip->(remote_addr())))
 
@@ -1835,6 +2172,88 @@ sub check_session ($user_id, $user_session) {
 sub update_external_login_time ($user_ref) {
 	update_contact_last_login($user_ref);
 	update_last_logged_in_member($user_ref);
+	return;
+}
+
+=head2 process_auth_header ( $request_ref, $r )
+
+Using the Authorization HTTP header, check if we have a valid user.
+
+=head3 Parameters
+
+=head4 $request_ref (input)
+
+Reference to the request object.
+
+=head4 $r (input)
+
+Reference to the Apache2 request object
+
+=head3 Return value
+
+1 if the user has been signed in, -1 if the Bearer token was invalid, 0 otherwise.
+
+=cut
+
+sub process_auth_header ($request_ref, $r) {
+	my $token = _read_auth_header($request_ref, $r);
+	unless ($token) {
+		return 0;
+	}
+
+	my $access_token;
+	# verify token using JWKS (see Auth.pm)
+	eval {$access_token = verify_access_token($token);};
+	my $error = $@;
+	if ($error) {
+		$log->info('Access token invalid', {token => $token}) if $log->is_info();
+	}
+
+	unless ($access_token) {
+		return -1;
+	}
+
+	$request_ref->{access_token} = $token;
+	my $user_ref = retrieve_user_using_token($access_token, $request_ref);
+	unless (defined $user_ref) {
+		$log->info('User not found and not created') if $log->is_info();
+		return -1;
+	}
+	my $user_id = $user_ref->{userid};
+	$log->debug('user_id found', {user_id => $user_id}) if $log->is_debug();
+
+	$request_ref->{oidc_user_id} = $user_id;
+
+	return 1;
+}
+
+=head2 _read_auth_header ( $request_ref, $r )
+
+Using the Authorization HTTP header, check if it looks like a 
+Bearer token, and if it does, copy it to the request_ref
+
+=head3 Parameters
+
+=head4 $request_ref (input)
+
+Reference to the request object.
+
+=head4 $r (input)
+
+Reference to the Apache2 request object
+
+=head3 Return value
+
+None
+
+=cut
+
+sub _read_auth_header ($request_ref, $r) {
+	my $authorization = $r->headers_in->{Authorization};
+	if ((defined $authorization) and ($authorization =~ /^Bearer (?<token>.+)$/)) {
+		return $+{token};
+	}
+
 	return;
 }
 

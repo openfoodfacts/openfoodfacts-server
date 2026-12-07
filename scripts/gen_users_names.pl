@@ -20,7 +20,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use CGI::Carp qw(fatalsToBrowser);
@@ -28,12 +28,12 @@ use CGI::Carp qw(fatalsToBrowser);
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/:all/;
 use ProductOpener::Store qw/:all/;
-use ProductOpener::Users qw/retrieve_user retrieve_userids/;
+use ProductOpener::Users qw/retrieve_user retrieve_user_preference_ids/;
 
 my @userids;
 
 if (scalar $#userids < 0) {
-	@userids = retrieve_userids();
+	@userids = retrieve_user_preference_ids();
 }
 
 foreach my $userid (@userids) {

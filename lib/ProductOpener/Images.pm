@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2025 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -118,6 +118,7 @@ BEGIN {
 
 		&display_image
 
+		&select_ocr_engine
 		&extract_text_from_image
 		&send_image_to_cloud_vision
 
@@ -133,7 +134,7 @@ BEGIN {
 
 use vars @EXPORT_OK;
 
-use ProductOpener::Store qw/get_string_id_for_lang retrieve store/;
+use ProductOpener::Store qw/get_string_id_for_lang store_object retrieve_object/;
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
 use ProductOpener::Products qw/:all/;
@@ -151,7 +152,7 @@ use ProductOpener::Lang qw/$lc  %Lang lang/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param create_user_agent/;
 use ProductOpener::URL qw/format_subdomain/;
-use ProductOpener::Users qw/%User/;
+use ProductOpener::Users qw/%User can_delete_image/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::ProductSchemaChanges;    # needed for convert_schema_1001_to_1002_refactor_images_object()
 use ProductOpener::Booleans qw/normalize_boolean/;
@@ -170,11 +171,11 @@ use boolean;
 
 =head1 SUPPORTED IMAGE TYPES
 
-gif, jpeg, jpf, png, heic
+gif, jpeg, jpf, png, heic, heif
 
 =cut
 
-my $supported_extensions = "gif|jpeg|jpg|png|heic";
+my $supported_extensions = "gif|jpeg|jpg|png|heic|heif";
 
 =head2 VALID IMAGE TYPES
 
@@ -278,7 +279,9 @@ HTML
 		$html .= <<HTML;
 	<label for="$id">$label (<span class="tab_language">$language</span>)</label>
 $note
-<div class=\"select_crop\" id=\"$id\"></div>
+<div class=\"select_crop\" id=\"$id\">
+<image-editor></image-editor>
+</div>
 <hr class="floatclear" />
 HTML
 	}
@@ -362,11 +365,17 @@ sub display_select_crop_init ($object_ref) {
 
 	my $images_json = JSON::MaybeXS->new->encode(\@images);
 
+	# The image editor web component reads the uploaded images and the image path
+	# from window.imageEditorConfig (it cannot have attributes: the select_crop
+	# markup is cloned when a language tab is added).
 	return <<HTML
 
-	\$([]).selectcrop('init_images', $images_json);
-	\$(".select_crop").selectcrop('init', {img_path : "//images.$server_domain/images/products/$path/"});
-	\$(".select_crop").selectcrop('show');
+	window.imageEditorConfig = { images: $images_json, img_path: "//images.$server_domain/images/products/$path/" };
+	if (window.imageFieldUI) {
+		window.imageFieldUI.setImages(window.imageEditorConfig.images);
+		window.imageFieldUI.init(\$(".select_crop"), { img_path : window.imageEditorConfig.img_path });
+		window.imageFieldUI.show(\$(".select_crop"));
+	}
 
 HTML
 		;
@@ -437,9 +446,18 @@ sub scan_code ($file) {
 		$decoder->set_formats("DataMatrix|QRCode|MicroQRCode|DataBar|DataBarExpanded");
 
 		my $imager = Imager->new();
-		$imager->read(file => $file)
-			or die "Cannot read $file: ", $imager->errstr;
-		my @results = $decoder->decode($imager);
+		# Imager may not support some formats that ImageMagick can read (e.g. HEIC
+		# if Imager::File::HEIF is not installed), so fall back to a PNG conversion
+		if (not $imager->read(file => $file)) {
+			my $read_error = $imager->errstr;
+			my $png_blob = $magick->[0] ? $magick->ImageToBlob(magick => 'png') : undef;
+			if (not(defined $png_blob and $imager->read(data => $png_blob, type => 'png'))) {
+				$log->warn("cannot read file with Imager to scan barcode", {error => $read_error})
+					if $log->is_warn();
+				$imager = undef;
+			}
+		}
+		my @results = defined $imager ? $decoder->decode($imager) : ();
 		# extract results
 		foreach my $result (@results) {
 			if (not($result->is_valid())) {
@@ -821,8 +839,8 @@ sub generate_resized_images ($path, $filename, $image_source, $sizes_ref, @sizes
 			last;
 		}
 		else {
-			$log->info("jpeg written", {path => "jpeg:$path/$filename.$max.jpg"})
-				if $log->is_info();
+			$log->debug("jpeg written", {path => "jpeg:$path/$filename.$max.jpg"})
+				if $log->is_debug();
 		}
 
 		$sizes_ref->{$max} = {w => $img->Get('width'), h => $img->Get('height')};
@@ -885,7 +903,7 @@ sub process_image_upload ($product_ref, $imagefield, $user_id, $time, $comment, 
 
 	# debug message passed back to apps in case of an error
 
-	$$debug_string_ref = "product_id: $product_ref->{id} - user_id: $user_id - imagefield: $imagefield";
+	$$debug_string_ref = "product_id: $product_ref->{id} - user_id: " . ($user_id // '') . " - imagefield: $imagefield";
 
 	my $filehandle;
 
@@ -986,7 +1004,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 	my $file = undef;
 
 	# Check if we have already received this image before
-	my $images_ref = retrieve("$BASE_DIRS{PRODUCTS}/$path/images.sto");
+	my $images_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/images");
 	defined $images_ref or $images_ref = {};
 
 	my $file_size = -s $filehandle;
@@ -1013,7 +1031,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 			$extension eq 'jpeg' and $extension = 'jpg';
 		}
 
-		my $filename = get_string_id_for_lang("no_language", remote_addr() . '_' . $`);
+		my $filename = get_string_id_for_lang("no_language", remote_addr() . '_' . ($` // ''));
 
 		$imgid = ($product_ref->{max_imgid} || 0) + 1;
 
@@ -1096,7 +1114,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 			if $log->is_debug();
 		for (my $i = 0; $i < $imgid; $i++) {
 
-			# We did not store original files sizes in images.sto and original files in [imgid].[extension].orig before July 2020,
+			# We did not store original files sizes in images.json and original files in [imgid].[extension].orig before July 2020,
 			# but we stored original PNG files before they were converted to JPG in [imgid].png
 			# We compare both the sizes of the original files and the converted files
 
@@ -1146,7 +1164,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 							return -3;
 						}
 						# else {
-						# 	print STDERR "missing image $i in product.sto, keeping image $imgid\n";
+						# 	print STDERR "missing image $i in product, keeping image $imgid\n";
 						# }
 					}
 				}
@@ -1190,14 +1208,13 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 				}
 			);
 
-			if ($imgid > $product_ref->{max_imgid}) {
+			if ((not defined $product_ref->{max_imgid}) or ($imgid > $product_ref->{max_imgid})) {
 				$product_ref->{max_imgid} = $imgid;
 			}
 			my $store_comment = "new image $imgid";
 			if ((defined $comment) and ($comment ne '')) {
 				$store_comment .= ' - ' . $comment;
 			}
-
 			$log->debug("storing product", {product_id => $product_id}) if $log->is_debug();
 			store_product($user_id, $product_ref, $store_comment);
 
@@ -1212,7 +1229,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 
 			# Save the image file size so that we can skip the image before processing it if it is uploaded again
 			$images_ref->{$size_orig} = $imgid;
-			store("$BASE_DIRS{PRODUCTS}/$path/images.sto", $images_ref);
+			store_object("$BASE_DIRS{PRODUCTS}/$path/images", $images_ref);
 		}
 		else {
 			# Could not read image
@@ -1233,7 +1250,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 		$imgid = -2;
 	}
 
-	$log->info("upload processed", {imgid => $imgid}) if $log->is_info();
+	$log->debug("upload processed", {imgid => $imgid}) if $log->is_debug();
 
 	${$imgid_ref} = $imgid;
 
@@ -1379,9 +1396,26 @@ The owner id of the product from which the image is moved.
 
 The function returns an error message if there was an error, or undef if the operation was successful.
 
+=head3 Notes
+
+Moving or trashing an uploaded image is a moderator action (or, on the producers platform,
+an action of members of the organization that owns the product), so the function refuses to run
+for any other principal, even if a caller forgets to check that itself. The same
+can_delete_image() check is used on the API v3 route.
+
 =cut
 
 sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
+
+	# Deleting or relocating another contributor's uploaded image is a moderator action:
+	# do not rely on the caller having checked that.
+	if (not can_delete_image(undef, $user_id, $ownerid)) {
+		$log->warn(
+			"process_image_move - user does not have permission to move or delete images",
+			{user_id => $user_id, code => $code, imgids => $imgids, move_to => $move_to}
+		) if $log->is_warn();
+		return "error - no permission";
+	}
 
 	# move images only to trash or another valid barcode (number)
 	if (($move_to ne 'trash') and (not is_valid_code($move_to))) {
@@ -1398,6 +1432,21 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 
 	my $product_ref = retrieve_product($product_id);
 	defined $product_ref->{images} or $product_ref->{images} = {};
+
+	# New product to which the images are moved
+	my $move_to_product_ref;
+
+	if ($move_to ne "trash") {
+		# Retrieve the product to which the images are moved
+		$move_to_product_ref = retrieve_product($move_to_id);
+
+		if (not $move_to_product_ref) {
+			$log->info("move_to product code does not exist yet, creating product", {code => $move_to_id});
+			$move_to_product_ref = init_product($user_id, $ownerid, $move_to_id, "en:world");
+			$move_to_product_ref->{lc} = $lc;
+			store_product($user_id, $move_to_product_ref, "Creating product (image move)");
+		}
+	}
 
 	# iterate on each images
 
@@ -1418,7 +1467,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 
 			if ($move_to ne "trash") {
 				$ok = process_image_upload(
-					$move_to_id,
+					$move_to_product_ref,
 					"$BASE_DIRS{PRODUCTS_IMAGES}/$path/$imgid.jpg",
 					$product_ref->{images}{uploaded}{$imgid}{uploader},
 					$product_ref->{images}{uploaded}{$imgid}{uploaded_t},
@@ -1440,7 +1489,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 					);
 				}
 				else {
-					$log->info(
+					$log->debug(
 						"moved image to other product",
 						{
 							source_path => "$BASE_DIRS{PRODUCTS_IMAGES}/$path/$imgid.jpg",
@@ -1454,7 +1503,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 				}
 			}
 			else {
-				$log->info(
+				$log->debug(
 					"moved image to trash",
 					{
 						source_path => "$BASE_DIRS{PRODUCTS_IMAGES}/$path/$imgid.jpg",
@@ -1619,6 +1668,7 @@ Select and possibly crop an uploaded image to represent the front, ingredients, 
  1: crop done
 -1: image not found
 -2: image cannot be read
+-3: no stored dimensions for the requested coordinates_image_size
 
 =cut
 
@@ -1657,7 +1707,7 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 	# There was an issue saving coordinates_image_size for some products
 	# if any coordinate is above the $crop_size, then assume it was on the full size
 
-	if (($coordinates_image_size eq 'full') and (($x2 > $crop_size) or ($y2 > $crop_size))) {
+	if (($coordinates_image_size ne 'full') and (($x2 > $crop_size) or ($y2 > $crop_size))) {
 		$coordinates_image_size = "full";
 		$log->debug(
 			"process_image_crop - coordinates_image_size not set or set to crop_size and x2 or y2 greater than crop_size, setting to full",
@@ -1721,6 +1771,21 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 	my $oh = $source->Get('height');
 	my $w = $product_ref->{images}{uploaded}{$imgid}{sizes}{$coordinates_image_size}{w};
 	my $h = $product_ref->{images}{uploaded}{$imgid}{sizes}{$coordinates_image_size}{h};
+
+	# Check that stored dimensions exist for the requested coordinates_image_size
+	if (!$w || !$h) {
+		$log->error(
+			"missing or zero image dimensions for coordinates_image_size",
+			{
+				product_id => $product_id,
+				imgid => $imgid,
+				coordinates_image_size => $coordinates_image_size,
+				w => $w,
+				h => $h
+			}
+		) if $log->is_error();
+		return -3;
+	}
 
 	if (($angle % 180) == 90) {
 		my $z = $w;
@@ -1917,7 +1982,7 @@ sub process_image_unselect ($product_ref, $image_type, $image_lc) {
 	local $log->context->{image_type} = $image_type;
 	local $log->context->{image_lc} = $image_lc;
 
-	$log->info("unselecting image") if $log->is_info();
+	$log->debug("unselecting image") if $log->is_debug();
 
 	if (deep_exists($product_ref, "images", "selected", $image_type, $image_lc)) {
 		delete $product_ref->{images}{selected}{$image_type}{$image_lc};
@@ -2085,7 +2150,7 @@ sub add_images_urls_to_product ($product_ref, $target_lc, $specific_image_type =
 		# e.g. when we get partial product data from MongoDB or off-query
 		# when reading a full product with retrieve_product(), the conversion should already have been done
 		# try to convert it to the new schema
-		if (not defined $product_ref->{images}{uploaded} and not defined $product_ref->{images}{selected}) {
+		if ((not defined $product_ref->{images}{uploaded}) and (not defined $product_ref->{images}{selected})) {
 			ProductOpener::ProductSchemaChanges::convert_schema_1001_to_1002_refactor_images_object($product_ref);
 		}
 
@@ -2251,9 +2316,9 @@ sub display_image ($product_ref, $image_type, $target_lc, $size) {
 	if (defined $image_url) {
 
 		my $alt
-			= remove_tags_and_quote($product_ref->{product_name}) . ' - '
+			= remove_tags_and_quote($product_ref->{product_name} || '') . ' - '
 			. lang($image_type . '_alt') . ' - '
-			. $image_lc;
+			. ($image_lc || '');
 
 		my $template_data_ref = {
 			'alt' => $alt,
@@ -2267,6 +2332,9 @@ sub display_image ($product_ref, $image_type, $target_lc, $size) {
 
 		if (defined $image_ref->{sizes}{$size2}) {
 			$template_data_ref->{srcset} = get_image_url($product_ref, $image_ref, $size2);
+		}
+		else {
+			$template_data_ref->{srcset} = '';
 		}
 
 		$html .= <<HTML
@@ -2347,6 +2415,53 @@ sub compute_orientation_from_cloud_vision_annotations ($annotations_ref) {
 	return;
 }
 
+=head2 select_ocr_engine ($requested_ocr_engine)
+
+Select the OCR engine to use based on the requested OCR engine and the available engines.
+
+If the requested OCR engine is not available, we return the first available one.
+
+=head3 Arguments
+
+=head4 $requested_ocr_engine
+
+Either 'tesseract' or 'google_cloud_vision'.
+
+=head3 Return values
+
+- 'google_cloud_vision' if Google Cloud Vision API key is available
+- 'tesseract' if Tesseract OCR is available
+- undef if no OCR engine is available
+
+=cut
+
+sub select_ocr_engine($requested_ocr_engine) {
+
+	my $ocr_engine;
+
+	if ($requested_ocr_engine eq 'tesseract') {
+		$ocr_engine = 'tesseract' if $ProductOpener::Config::tesseract_ocr_available;
+	}
+	elsif ($requested_ocr_engine eq 'google_cloud_vision') {
+		$ocr_engine = 'google_cloud_vision' if $ProductOpener::Config::google_cloud_vision_api_key;
+	}
+
+	# Default to google cloud vision if available, otherwise tesseract if available, otherwise return undef
+	if (not defined $ocr_engine) {
+		if ($ProductOpener::Config::google_cloud_vision_api_key) {
+			$ocr_engine = 'google_cloud_vision';
+		}
+		elsif ($ProductOpener::Config::tesseract_ocr_available) {
+			$ocr_engine = 'tesseract';
+		}
+	}
+
+	$log->debug("select_ocr_engine", {requested_ocr_engine => $requested_ocr_engine, ocr_engine => $ocr_engine})
+		if $log->is_debug();
+
+	return $ocr_engine;
+}
+
 =head2 extract_text_from_image( $product_ref, $id, $field, $ocr_engine, $results_ref )
 
 Perform OCR for a specific image (either a source image, or a selected image) and return the results.
@@ -2371,9 +2486,10 @@ If $id is a field name, the last selected image for that field is used.
 Field to update in the product object.
 e.g. ingredients_text_from_image, nutrition_text_from_image, packaging_text_from_image
 
-=head4 OCR engine $ocr_engine
+=head4 Requested OCR engine $requested_ocr_engine
 
-Either "tesseract" or "google_cloud_vision"
+Either "tesseract" or "google_cloud_vision".
+Note: if the requested OCR engine is not available, we will select the first available one.
 
 =head4 Results reference $results_ref
 
@@ -2381,9 +2497,17 @@ A hash reference to store the results.
 
 =cut
 
-sub extract_text_from_image ($product_ref, $image_type, $image_lc, $field, $ocr_engine, $results_ref) {
+sub extract_text_from_image ($product_ref, $image_type, $image_lc, $field, $requested_ocr_engine, $results_ref) {
 
 	delete $product_ref->{$field};
+
+	my $ocr_engine = select_ocr_engine($requested_ocr_engine);
+
+	# Return if the OCR engine is undef
+	if (not defined $ocr_engine) {
+		$results_ref->{error} = "no OCR engine available";
+		return;
+	}
 
 	my $path = product_path($product_ref);
 	$results_ref->{status} = 1;    # 1 = nok, 0 = ok
@@ -2487,10 +2611,11 @@ sub extract_text_from_image ($product_ref, $image_type, $image_lc, $field, $ocr_
 	# DOCUMENT_TEXT_DETECTION does not bring significant advantages
 	# See https://github.com/openfoodfacts/openfoodfacts-server/issues/9723
 	{type => 'TEXT_DETECTION'},
-	{type => 'LOGO_DETECTION'},
-	{type => 'LABEL_DETECTION'},
-	{type => 'SAFE_SEARCH_DETECTION'},
-	{type => 'FACE_DETECTION'},
+	# Disable other Cloud Vision temporarily to save credits
+	# {type => 'LOGO_DETECTION'},
+	# {type => 'LABEL_DETECTION'},
+	# {type => 'SAFE_SEARCH_DETECTION'},
+	# {type => 'FACE_DETECTION'},
 );
 
 @CLOUD_VISION_FEATURES_TEXT = ({type => 'TEXT_DETECTION'});
@@ -2527,6 +2652,34 @@ sub send_image_to_cloud_vision ($image_path, $json_file, $features_ref, $gv_logs
 	my $url
 		= $ProductOpener::Config::google_cloud_vision_api_url . "?key="
 		. $ProductOpener::Config::google_cloud_vision_api_key;
+
+	# If we already have a CloudVision result JSON file that is less than 1 month old, we return it
+	# instead of sending the image to the API. This is in particular useful for integration tests
+	# that make the same request multiple times.
+
+	if (-e $json_file) {
+		my $mtime = (stat($json_file))[9];
+		my $age = time() - $mtime;
+		if ($age < 30 * 24 * 60 * 60) {    # less than 30 days old
+			print($gv_logs "CV:getting existing cached JSON file for $url\n");
+			$log->debug("using cached cloud vision result", {path => $json_file, age => $age}) if $log->is_debug();
+			open(my $IN, "<:raw", $json_file) or die "Could not read $json_file: $!\n";
+			# use an eval block to catch errors in the JSON decoding in case the file is corrupted
+			my $response;
+			eval {
+				my $gzip_handle = IO::Uncompress::Gunzip->new($IN)
+					or die "Cannot create gzip filehandle: $GzipError\n";
+				my $json_response = do {local $/; <$gzip_handle>};
+				$gzip_handle->close;
+				close $IN;
+				$response = decode_json($json_response);
+			};
+			if (defined $response) {
+				return $response;
+			}
+		}
+	}
+
 	print($gv_logs "CV:sending to $url\n");
 
 	my $ua = create_user_agent();
@@ -2553,12 +2706,12 @@ sub send_image_to_cloud_vision ($image_path, $json_file, $features_ref, $gv_logs
 	$request->content($json);
 
 	my $cloud_vision_response = $ua->request($request);
-	# $log->info("google cloud vision response", { json_response => $cloud_vision_response->decoded_content, api_token => $ProductOpener::Config::google_cloud_vision_api_key });
+	# $log->debug("google cloud vision response", { json_response => $cloud_vision_response->decoded_content, api_token => $ProductOpener::Config::google_cloud_vision_api_key });
 
 	my $cloudvision_ref = undef;
 	if ($cloud_vision_response->is_success) {
 
-		$log->info("request to google cloud vision was successful for $image_path") if $log->is_info();
+		$log->debug("request to google cloud vision was successful for $image_path") if $log->is_debug();
 
 		my $json_response = $cloud_vision_response->decoded_content(charset => 'UTF-8');
 
@@ -2567,7 +2720,7 @@ sub send_image_to_cloud_vision ($image_path, $json_file, $features_ref, $gv_logs
 		# Adding creation timestamp, to know when the OCR has been generated
 		$cloudvision_ref->{created_at} = time();
 
-		$log->info("saving google cloud vision json response to file", {path => $json_file}) if $log->is_info();
+		$log->debug("saving google cloud vision json response to file", {path => $json_file}) if $log->is_debug();
 
 		if (open(my $OUT, ">:raw", $json_file)) {
 			my $gzip_handle = IO::Compress::Gzip->new($OUT)

@@ -26,8 +26,8 @@ use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
-use ProductOpener::Store qw/retrieve/;
-use ProductOpener::Index qw/:all/;
+use ProductOpener::Store qw/retrieve_object/;
+use ProductOpener::Texts qw/:all/;
 use ProductOpener::Lang qw/lang/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::Tags qw/canonicalize_tag_link/;
@@ -36,6 +36,7 @@ use ProductOpener::Images qw/:all/;
 use ProductOpener::Products qw/:all/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::HTTP qw/single_param/;
+use ProductOpener::ConfigEnv qw/$nutripatrol_url/;
 
 use CGI qw/:cgi :form escapeHTML/;
 use URI::Escape::XS;
@@ -112,7 +113,7 @@ if (not(defined $image_ref)) {
 }
 
 my $imagetext;
-if ($id =~ /^(.*)_(.*)$/) {
+if ((defined $id) and ($id =~ /^(.*)_(.*)$/)) {
 	$imagetext = lang($1 . '_alt');
 }
 else {
@@ -120,7 +121,7 @@ else {
 }
 
 my $path = product_path_from_id($product_id);
-my $alt = remove_tags_and_quote($product_ref->{product_name}) . ' - ' . $imagetext;
+my $alt = remove_tags_and_quote($product_ref->{product_name}) . ' - ' . ($imagetext // '');
 
 my $display_image_url;
 my $full_image_url;
@@ -147,7 +148,7 @@ if ((defined $original_id) and (defined $product_ref->{images}{uploaded}{$origin
 }
 
 if (defined $image_ref->{rev}) {
-	my $changes_ref = retrieve("$BASE_DIRS{PRODUCTS}/$path/changes.sto");
+	my $changes_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/changes");
 	if (not defined $changes_ref) {
 		$changes_ref = [];
 	}
@@ -168,8 +169,11 @@ if (defined $image_ref->{rev}) {
 	}
 }
 
-my $photographer_link
-	= "<a href=\"" . canonicalize_tag_link("photographers", $photographer) . "\" rel=\"author\">$photographer</a>";
+my $photographer_link = "";
+if (defined $photographer) {
+	$photographer_link
+		= "<a href=\"" . canonicalize_tag_link("photographers", $photographer) . "\" rel=\"author\">$photographer</a>";
+}
 my $editor_link;
 if (defined $editor) {
 	$editor_link
@@ -214,6 +218,7 @@ $template_data_ref->{original_link} = $original_link;
 $template_data_ref->{attribution} = $attribution;
 $template_data_ref->{original_id} = $original_id;
 $template_data_ref->{code} = $code;
+$template_data_ref->{nutripatrol_url} = $nutripatrol_url;
 
 my $html;
 process_template('web/pages/product/includes/product_image.tt.html', $template_data_ref, \$html) or $html = '';

@@ -1,7 +1,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2025 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -46,14 +46,18 @@ BEGIN {
 		&password_signin
 		&verify_access_token
 		&verify_id_token
-		&get_user_id_using_token
+		&retrieve_user_using_token
 		&get_token_using_client_credentials
 		&get_token_using_password_credentials
 		&get_azp
 		&write_auth_deprecated_headers
 		&start_signout
+		&is_allowed_return_url
+		&checked_return_url
 		&get_oidc_implementation_level
 		&get_oidc_configuration
+		&refresh_access_token
+		&revoke_token
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
 }
@@ -61,10 +65,12 @@ BEGIN {
 use vars @EXPORT_OK;
 
 use ProductOpener::Config qw/:all/;
-use ProductOpener::Display qw/$subdomain $formatted_subdomain display_error_and_exit/;
+use ProductOpener::Cache qw/generate_cache_key safe_cache_get safe_cache_set/;
+use ProductOpener::Display qw/display_error_and_exit/;
 use ProductOpener::HTTP qw/single_param redirect_to_url/;
 use ProductOpener::URL qw/get_cookie_domain format_subdomain/;
-use ProductOpener::Users qw/$User_id retrieve_user store_user_session generate_token init_user open_user_session/;
+use ProductOpener::Users
+	qw/$User_id retrieve_user store_user_preferences generate_token init_user open_user_session update_user_session_tokens/;
 use ProductOpener::Lang qw/$lc lang/;
 
 use OIDC::Lite;
@@ -84,6 +90,7 @@ use LWP::UserAgent;
 use LWP::UserAgent::Plugin 'Retry';
 use HTTP::Request;
 use URI::Escape::XS qw/uri_escape/;
+use HTML::Entities;
 
 # Initialize some constants
 
@@ -96,6 +103,7 @@ my $signout_callback_uri = format_subdomain('world') . '/cgi/oidc_signout_callba
 my $client = undef;
 my $oidc_configuration = undef;
 my $jwks = undef;
+my $oidc_metadata_cache_ttl = 2 * 60 * 60;
 
 =head2 start_authorize($request_ref)
 
@@ -111,14 +119,89 @@ None
 
 =cut
 
+=head2 is_allowed_return_url ($url)
+
+Returns 1 if $url is a url of the site we serve, and can therefore be redirected to after a sign in
+or a sign out.
+
+A return url comes from a request parameter, a cookie or a Referer header, so it has to be checked
+before it is used as a redirect target: an open redirect on the sign in flow is enough to phish a
+user, and to have the browser leak the tokens of the sign in to the site the attacker chose.
+
+The check is an exact match of the host against the expected one but excluding the language subdomain.
+A prefix match is not enough:
+without an end anchor, a url like https://world.openfoodfacts.org.evil.example/ passes a test for
+the https://world.openfoodfacts.org prefix, and the userinfo part of a url
+(https://world.openfoodfacts.org@evil.example/) makes the prefix match while the host is another
+one. Comparing the parsed host also takes care of both, and of a port.
+
+=head3 Arguments
+
+=head4 String $url - the url to check
+
+=head3 Return value
+
+1 if the url is one of ours, 0 otherwise
+
+=cut
+
+sub is_allowed_return_url ($url) {
+
+	if (not defined $url) {
+		return !!0;
+	}
+
+	my $uri = URI->new($url);
+
+	if (not defined $uri->scheme) {
+		return !!0;
+	}
+
+	if ($uri->scheme !~ /^https?$/i) {
+		return !!0;
+	}
+
+	my $host = $uri->host;
+
+	if ((not defined $host) or ($host eq "")) {
+		return !!0;
+	}
+
+	# Strip language subdomain from the host
+	$host =~ s/^[^.]*\.//;
+	my $expected_host = lc($server_domain);
+
+	if (lc($host) ne $expected_host) {
+		$log->info("not redirecting to a url that is not ours",
+			{url => $url, host => $host, expected_host => $expected_host})
+			if $log->is_info();
+		return !!0;
+	}
+
+	return !!1;
+}
+
+=head2 checked_return_url ($url, $request_ref)
+
+Returns $url if it is one of ours (see is_allowed_return_url()), or the home page of the subdomain
+otherwise.
+
+=cut
+
+sub checked_return_url ($url, $request_ref) {
+	if (is_allowed_return_url($url)) {
+		return $url;
+	}
+
+	return $request_ref->{formatted_subdomain};
+}
+
 sub start_authorize ($request_ref) {
 	# random private token to identify the sign-in process
 	my $nonce = generate_token(64);
 	my $return_url = $request_ref->{return_url};
-	if (   (not $return_url)
-		or (not($return_url =~ /^https?:\/\/$subdomain\.$server_domain/)))
-	{
-		$return_url = $formatted_subdomain;
+	if (not is_allowed_return_url($return_url)) {
+		$return_url = $request_ref->{formatted_subdomain};
 	}
 
 	# get main OIDC client (keycloak)
@@ -154,7 +237,7 @@ The return URL after successful authentication.
 
 sub signin_callback ($request_ref) {
 	if (not(defined cookie($cookie_name))) {
-		display_error_and_exit(lang('oidc_signin_no_cookie'), 400);
+		display_error_and_exit($request_ref, lang('oidc_signin_no_cookie'), 400);
 		return;
 	}
 
@@ -167,7 +250,7 @@ sub signin_callback ($request_ref) {
 			start_authorize($request_ref);
 		}
 		else {
-			display_error_and_exit($request_ref, $error, 500);
+			display_error_and_exit($request_ref, encode_entities($error), 500);
 		}
 
 		return;
@@ -180,14 +263,15 @@ sub signin_callback ($request_ref) {
 		code => $code,
 		redirect_uri => $callback_uri,
 	) or display_error_and_exit($request_ref, $current_client->errstr, 500);
-	$log->info('got access token during callback', {access_token => $access_token}) if $log->is_info();
 
 	my %cookie_ref = cookie($cookie_name);
 	# verify we are in the right sign-in process, thanks to the randomly generated token
 	my $nonce = $cookie_ref{'nonce'};
-	if (not($state eq $nonce)) {
-		$log->info('unexpected nonce', {nonce => $nonce, expected_nonce => $state}) if $log->is_info();
-		display_error_and_exit($request_ref, 'Invalid Nonce during OIDC login', 500);
+	my ($state_is_valid, $error_message, $error_status) = _validate_oidc_state_and_nonce($state, $nonce, 'login');
+	if (not $state_is_valid) {
+		$log->info('invalid OIDC callback state', {nonce => $nonce, expected_nonce => $state, context => 'login'})
+			if $log->is_info();
+		display_error_and_exit($request_ref, $error_message, $error_status);
 	}
 
 	# validation against JWKS
@@ -197,17 +281,12 @@ sub signin_callback ($request_ref) {
 		display_error_and_exit($request_ref, 'Authentication error', 401);
 	}
 
-	my $user_id = get_user_id_using_token($id_token, $request_ref);
-	unless (defined $user_id) {
+	my $user_ref = retrieve_user_using_token($id_token, $request_ref);
+	unless (defined $user_ref) {
 		$log->info('User not found and not created') if $log->is_info();
-		display_error_and_exit($request_ref, 'Internal error', 500);
+		display_error_and_exit($request_ref, 'Authentication error', 401);
 	}
-
-	my $user_ref = retrieve_user($user_id);
-	unless ($user_ref) {
-		$log->info('User not found', {user_id => $user_id}) if $log->is_info();
-		display_error_and_exit($request_ref, 'Internal error', 500);
-	}
+	my $user_id = $user_ref->{userid};
 
 	$log->debug('user found', {user_ref => $user_ref}) if $log->is_debug();
 	my $user_session = open_user_session(
@@ -223,10 +302,34 @@ sub signin_callback ($request_ref) {
 	param('user_session', $user_session);
 	init_user($request_ref);
 
-	return $cookie_ref{'return_url'};
+	# The cookie is written from a request parameter: check it again here, so that a cookie that
+	# was stored before the url was validated cannot redirect to another site either
+	return checked_return_url($cookie_ref{'return_url'}, $request_ref);
 }
 
-=head2 password_signin($username, $password, $request_ref)
+=head2 _validate_oidc_state_and_nonce($state, $nonce, $context)
+
+Validate OIDC state and nonce values before comparing them.
+
+=cut
+
+sub _validate_oidc_state_and_nonce ($state, $nonce, $context = 'login') {
+	if ((not defined $state) or ($state eq '')) {
+		return (0, "Missing OIDC state during $context", 400);
+	}
+
+	if ((not defined $nonce) or ($nonce eq '')) {
+		return (0, "Missing OIDC nonce during $context", 400);
+	}
+
+	if ($state ne $nonce) {
+		return (0, "Invalid Nonce during OIDC $context", 500);
+	}
+
+	return (1, undef, undef);
+}
+
+=head2 password_signin($username, $password, $request_ref, $persistent = 1)
 
 Signs in the user with a username and password, and returns the user's ID, refresh token, refresh token expiration time, access token, and access token expiration time.
 
@@ -238,19 +341,26 @@ We support this to enable passing user and password in the request json. This is
 
 =head4 The password for password-based authentication. $password
 
+=head4 Request object $request_ref
+
+=head4 Boolean $persistent
+
+If true (default), request offline_access so the session can be refreshed. Set to false for
+per-request API password authentication that must not leave a lasting Device Activity session.
+
 =head3 Return Values
 
-A list containing the user's ID, refresh token, refresh token expiration time, access token, access token expiration time, and the ID token
+A list containing the user ref, refresh token, refresh token expiration time, access token, access token expiration time, and the ID token
 
 =cut
 
-sub password_signin ($username, $password, $request_ref) {
+sub password_signin ($username, $password, $request_ref, $persistent = 1) {
 	unless ($username and $password) {
 		return;
 	}
 
 	my $time = time;
-	my $access_token = get_token_using_password_credentials($username, $password);
+	my $access_token = get_token_using_password_credentials($username, $password, $persistent);
 	unless ($access_token) {
 		return;
 	}
@@ -261,21 +371,24 @@ sub password_signin ($username, $password, $request_ref) {
 		return;
 	}
 
-	my $user_id = get_user_id_using_token($id_token, $request_ref);
+	my $user_ref = retrieve_user_using_token($id_token, $request_ref);
+	my $user_id = $user_ref->{userid};
+
 	$log->debug('user_id found', {user_id => $user_id}) if $log->is_debug();
 	return (
-		$user_id,
+		$user_ref,
 		$access_token->{refresh_token},
 		# use absolute time instead of relative time
 		$time + $access_token->{refresh_expires_in},
 		$access_token->{access_token},
 		# use absolute time instead of relative time
 		$time + $access_token->{expires_in},
-		$id_token
+		# return the raw JWT string (not the decoded token), as it is needed as id_token_hint at sign-out
+		$access_token->{id_token}
 	);
 }
 
-=head2 get_user_id_using_token ($id_token, , $request_ref, $require_verified_email)
+=head2 retrieve_user_using_token ($id_token, , $request_ref, $require_verified_email)
 
 Extract the user id from the OIDC identification token (which contains an email).
 
@@ -295,11 +408,11 @@ If true, the email must be verified before proceeding.
 
 =head3 Return Value
 
-The userid as a string
+The user hash
 
 =cut
 
-sub get_user_id_using_token ($id_token, $request_ref, $require_verified_email = 0) {
+sub retrieve_user_using_token ($id_token, $request_ref, $require_verified_email = 0) {
 	if ($require_verified_email and (not($id_token->{'email_verified'} eq $JSON::PP::true))) {
 		$log->info('User email is not verified.', {email => $id_token->{'email'}}) if $log->is_info();
 		return;
@@ -309,25 +422,19 @@ sub get_user_id_using_token ($id_token, $request_ref, $require_verified_email = 
 	my $user_ref = retrieve_user($user_id);
 	unless ($user_ref) {
 		$log->info('User not found', {user_id => $user_id}) if $log->is_info();
-		$user_ref = {userid => $user_id};
+		return;
 	}
-
-	# Update duplicated information from Keycloak
-	$user_ref->{name} = $id_token->{'name'} // $user_id;
-	$user_ref->{email} = $id_token->{'email'};
 
 	# Make sure initial information is set (user may have been created by Redis)
 	defined $user_ref->{registered_t} or $user_ref->{registered_t} = time();
 	defined $user_ref->{last_login_t} or $user_ref->{last_login_t} = time();
 	defined $user_ref->{ip} or $user_ref->{ip} = remote_addr();
-	defined $user_ref->{initial_lc} or $user_ref->{initial_lc} = $lc;
-	defined $user_ref->{initial_cc} or $user_ref->{initial_cc} = $request_ref->{cc};
 	defined $user_ref->{initial_user_agent} or $user_ref->{initial_user_agent} = user_agent();
 
 	# Don't use store_user here as will sync the user back to keycloak
-	store_user_session($user_ref);
+	store_user_preferences($user_ref);
 
-	return $user_ref->{userid};
+	return $user_ref;
 }
 
 =head2 refresh_access_token ($id_token)
@@ -349,12 +456,19 @@ A list containing the user's ID, new refresh token, refresh token expiration tim
 =cut
 
 sub refresh_access_token ($refresh_token) {
+	unless ($refresh_token) {
+		return;
+	}
+
 	my $time = time;
 	my $current_client = _get_client();
-	my $access_token = $current_client->refresh_access_token(refresh_token => $refresh_token,)
-		or die $current_client->errstr;
+	my $access_token = $current_client->refresh_access_token(refresh_token => $refresh_token);
+	unless ($access_token) {
+		# Expected when the Keycloak session was signed out (e.g. Device Activity)
+		$log->info('Could not refresh access token', {error => $current_client->errstr}) if $log->is_info();
+		return;
+	}
 
-	$log->info('refreshed access token', {access_token => $access_token}) if $log->is_info();
 	return (
 		$access_token->{refresh_token}, $time + $access_token->{refresh_expires_in},
 		$access_token->{access_token}, $time + $access_token->{expires_in}
@@ -401,6 +515,24 @@ sub access_to_protected_resource ($request_ref) {
 			start_authorize($request_ref);
 			return;
 		}
+
+		# Persist rotated tokens; Keycloak refresh tokens are single-use when rotated
+		$request_ref->{refresh_token} = $refresh_token;
+		$request_ref->{refresh_expires_at} = $refresh_expires_at;
+		$request_ref->{access_token} = $access_token;
+		$request_ref->{access_expires_at} = $access_expires_at;
+		if (defined cookie('session')) {
+			my %session = cookie('session');
+			if ($User_id and $session{'user_session'}) {
+				my $user_ref = retrieve_user($User_id);
+				if (defined $user_ref) {
+					update_user_session_tokens(
+						$user_ref, $session{'user_session'}, $refresh_token,
+						$refresh_expires_at, $access_token, $access_expires_at
+					);
+				}
+			}
+		}
 	}
 
 	# ID Token validation
@@ -408,7 +540,50 @@ sub access_to_protected_resource ($request_ref) {
 
 	$log->info('request is ok', $request_ref) if $log->is_info();
 
+	# Already logged in. Redirect to the requested url, if it is one of ours
+	if (is_allowed_return_url($request_ref->{return_url})) {
+		redirect_to_url($request_ref, 302, $request_ref->{return_url});
+	}
 	return;
+}
+
+=head2 revoke_token ($token, $token_type_hint)
+
+Best-effort revocation of an OIDC token (typically the refresh token) at the IdP.
+Used on Product Opener sign-out so Keycloak Device Activity no longer lists the session.
+
+=cut
+
+sub revoke_token ($token, $token_type_hint = 'refresh_token') {
+	unless ($token) {
+		return;
+	}
+
+	my $oidc_configuration_ref = get_oidc_configuration();
+	my $revocation_endpoint = $oidc_configuration_ref ? $oidc_configuration_ref->{revocation_endpoint} : undef;
+	unless ($revocation_endpoint) {
+		$log->info('OIDC revocation_endpoint not available') if $log->is_info();
+		return;
+	}
+
+	my $token_request = HTTP::Request->new(POST => $revocation_endpoint);
+	$token_request->header('Content-Type' => 'application/x-www-form-urlencoded');
+	$token_request->content('client_id='
+			. uri_escape($oidc_options{client_id})
+			. '&client_secret='
+			. uri_escape($oidc_options{client_secret})
+			. '&token='
+			. uri_escape($token)
+			. '&token_type_hint='
+			. uri_escape($token_type_hint));
+	my $token_response = LWP::UserAgent::Plugin->new->request($token_request);
+	unless ($token_response->is_success) {
+		$log->info('token revocation failed', {status => $token_response->code, content => $token_response->content})
+			if $log->is_info();
+		return;
+	}
+
+	return 1;
 }
 
 =head2 start_signout($request_ref)
@@ -428,15 +603,12 @@ None
 sub start_signout ($request_ref) {
 	# compute return_url, so that after sign out, user will be redirected to the home page
 	my $return_url = single_param('return_url');
-	die $return_url if defined $return_url;
-	if (   (not $return_url)
-		or (not($return_url =~ /^https?:\/\/$subdomain\.$server_domain/sxm)))
-	{
-		$return_url = $formatted_subdomain;
+	if (not is_allowed_return_url($return_url)) {
+		$return_url = $request_ref->{formatted_subdomain};
 	}
 
 	my $id_token = $request_ref->{id_token};
-	unless ($User_id and $id_token) {
+	unless ($User_id) {
 		# user is not authenticated, nothing to do; sign-out is already done, redirect to home page
 		param('length', 'logout');
 		init_user($request_ref);
@@ -446,15 +618,23 @@ sub start_signout ($request_ref) {
 
 	get_oidc_configuration();
 
+	# Revoke the refresh/offline token so Device Activity drops this client session.
+	# end_session alone can clear the browser SSO session while leaving offline sessions listed.
+	if ($request_ref->{refresh_token}) {
+		revoke_token($request_ref->{refresh_token}, 'refresh_token');
+	}
+
 	# random private token to identify the sign-out process
 	my $nonce = generate_token(64);
 	my $end_session_endpoint = $oidc_configuration->{end_session_endpoint};
-	my $redirect_url
-		= $end_session_endpoint
-		. '?post_logout_redirect_uri='
-		. uri_escape($signout_callback_uri)
-		. '&id_token_hint='
-		. uri_escape($id_token)
+	my $redirect_url = $end_session_endpoint . '?post_logout_redirect_uri=' . uri_escape($signout_callback_uri) . (
+		# sessions opened through password_signin used to store the decoded id token (a hash ref)
+		# instead of the JWT string: in that case, identify the client with client_id instead
+		not $id_token
+			or ref($id_token)
+		? '&client_id=' . uri_escape($oidc_options{client_id})
+		: '&id_token_hint=' . uri_escape($id_token)
+		)
 		. '&state='
 		. uri_escape($nonce);
 
@@ -482,25 +662,29 @@ The return URL after successful sign-out.
 sub signout_callback ($request_ref) {
 	# no cookie, nothing to do
 	unless (defined cookie($cookie_name)) {
-		return $formatted_subdomain;
+		return $request_ref->{formatted_subdomain};
 	}
 
 	# ensure we are in the right process thanks to private random token
 	my $state = single_param('state');
 	my %cookie_ref = cookie($cookie_name);
 	my $nonce = $cookie_ref{'nonce'};
-	if (not($state eq $nonce)) {
-		$log->info('unexpected nonce', {nonce => $nonce, expected_nonce => $state}) if $log->is_info();
-		display_error_and_exit($request_ref, 'Invalid Nonce during OIDC logout', 500);
+	my ($state_is_valid, $error_message, $error_status) = _validate_oidc_state_and_nonce($state, $nonce, 'logout');
+	if (not $state_is_valid) {
+		$log->info('invalid OIDC callback state', {nonce => $nonce, expected_nonce => $state, context => 'logout'})
+			if $log->is_info();
+		display_error_and_exit($request_ref, $error_message, $error_status);
 	}
 
 	param('length', 'logout');
 	init_user($request_ref);
 
-	return $cookie_ref{'return_url'};
+	# The cookie is written from a request parameter: check it again here, so that a cookie that
+	# was stored before the url was validated cannot redirect to another site either
+	return checked_return_url($cookie_ref{'return_url'}, $request_ref);
 }
 
-=head2 get_token_using_password_credentials($username, $password)
+=head2 get_token_using_password_credentials($username, $password, $persistent = 1)
 
 Gets a token for the user.
 
@@ -514,14 +698,23 @@ and Client Secret.
 
 =head4 Password given at sign-in $password
 
+=head4 Boolean $persistent
+
+If true (default), include the offline_access scope. Set to false for one-shot API
+authentication that should not create a lasting offline session.
+
 =head3 Return values
 
 Open ID Access token, or undefined if sign-in wasn't successful.
 
 =cut
 
-sub get_token_using_password_credentials ($username, $password) {
+sub get_token_using_password_credentials ($username, $password, $persistent = 1) {
 	get_oidc_configuration();
+
+	# Default to offline_access for interactive / explicit login callers. Per-request API
+	# password auth opts out so Keycloak Device Activity is not filled with offline sessions.
+	my $scope = $persistent ? 'openid%20profile%20offline_access' : 'openid%20profile';
 
 	# Build a request and emit it using our app specific key
 	# to authenticate user
@@ -535,7 +728,8 @@ sub get_token_using_password_credentials ($username, $password) {
 			. uri_escape($username)
 			. '&password='
 			. uri_escape($password)
-			. "&scope=openid%20profile%20offline_access");
+			. '&scope='
+			. $scope);
 
 	my $token_response = LWP::UserAgent::Plugin->new->request($token_request);
 	unless ($token_response->is_success) {
@@ -545,7 +739,6 @@ sub get_token_using_password_credentials ($username, $password) {
 	}
 
 	my $access_token = decode_json($token_response->content);
-	$log->info('got access token from password credentials', {access_token => $access_token}) if $log->is_info();
 	return $access_token;
 }
 
@@ -583,7 +776,6 @@ sub get_token_using_client_credentials () {
 	}
 
 	my $access_token = decode_json($token_response->content);
-	$log->info('got access token client credentials', {access_token => $access_token}) if $log->is_info();
 	return $access_token;
 }
 
@@ -635,9 +827,23 @@ Returns: The verified access token or undefined if verification fails.
 sub verify_access_token ($access_token_string) {
 	get_oidc_configuration();
 
-	my $access_token_verified = decode_jwt(token => $access_token_string, kid_keys => $jwks);
-	$log->debug('access_token found', {access_token => $access_token_string, access_token => $access_token_verified})
-		if $log->is_debug();
+	# Bind the token to this relying party: signature alone is not sufficient, because every client
+	# in the realm is signed by the same JWKS keys.
+	# Note: decode_jwt throws on signature / iss / alg failure, so trap it
+	# to honor the documented undef-on-failure contract.
+	my $access_token_verified = eval {
+		decode_jwt(
+			token => $access_token_string,
+			kid_keys => $jwks,
+			verify_iss => $oidc_configuration->{issuer},
+			accepted_alg => ['RS256'],
+		);
+	};
+	if (my $error = $@) {
+		chomp $error;
+		$log->info('Access token verification failed', {error => $error}) if $log->is_info();
+		return;
+	}
 	unless ($access_token_verified) {
 		return;
 	}
@@ -782,23 +988,36 @@ None.
 =cut
 
 sub get_oidc_configuration () {
-	if (!$jwks) {
-		my $discovery_endpoint = $oidc_options{oidc_discovery_url};
+	if ($oidc_configuration and $jwks) {
+		return $oidc_configuration;
+	}
 
-		$log->info('Original OIDC configuration', {discovery_endpoint => $discovery_endpoint})
-			if $log->is_info();
+	my $discovery_endpoint = $oidc_options{oidc_discovery_url};
 
+	$log->info('Original OIDC configuration', {discovery_endpoint => $discovery_endpoint}) if $log->is_info();
+
+	my $oidc_cache_key = generate_cache_key("oidc_configuration", {discovery_endpoint => $discovery_endpoint});
+
+	if (!$oidc_configuration) {
+		$oidc_configuration = safe_cache_get($oidc_cache_key);
+	}
+
+	if (!$oidc_configuration) {
 		my $discovery_request = HTTP::Request->new(GET => $discovery_endpoint);
 		my $discovery_response = LWP::UserAgent::Plugin->new->request($discovery_request);
-		unless ($discovery_response->is_success) {
-			$log->info('Unable to load OIDC data from IdP', {response => $discovery_response->content})
-				if $log->is_info();
+		if ($discovery_response->is_success) {
+			$oidc_configuration = decode_json($discovery_response->content);
+			safe_cache_set($oidc_cache_key, $oidc_configuration, $oidc_metadata_cache_ttl);
+		}
+		else {
+			$log->error('Unable to load OIDC data from IdP',
+				{discovery_endpoint => $discovery_endpoint, response => $discovery_response->content})
+				if $log->is_error();
 			return;
 		}
+	}
 
-		$oidc_configuration = decode_json($discovery_response->content);
-		# $log->info('got discovery document', {discovery => $oidc_configuration}) if $log->is_info();
-
+	if (!$jwks) {
 		_load_jwks_configuration_to_oidc_options($oidc_configuration->{jwks_uri});
 	}
 
@@ -823,15 +1042,23 @@ None.
 =cut
 
 sub _load_jwks_configuration_to_oidc_options ($jwks_uri) {
+	my $jwks_cache_key = generate_cache_key("oidc_jwks", {jwks_uri => $jwks_uri});
+
+	$jwks = safe_cache_get($jwks_cache_key);
+	if ($jwks) {
+		return;
+	}
+
 	my $jwks_request = HTTP::Request->new(GET => $jwks_uri);
 	my $jwks_response = LWP::UserAgent::Plugin->new->request($jwks_request);
 	unless ($jwks_response->is_success) {
-		$log->info('Unable to load JWKS from IdP', {response => $jwks_response->content}) if $log->is_info();
+		$log->error('Unable to load JWKS from IdP', {response => $jwks_response->content}) if $log->is_error();
 		return;
 	}
 
 	$jwks = decode_json($jwks_response->content);
-	$log->info('got JWKS', {jwks => $jwks}) if $log->is_info();
+	safe_cache_set($jwks_cache_key, $jwks, $oidc_metadata_cache_ttl);
+
 	return;
 }
 
@@ -866,10 +1093,10 @@ Returns the current Keycloak implementation level
 
 0 = Not available
 1 = Use legacy Authentication and Registration but keep users in sync
-2 = Users are fully synced. Use Keycloak for back-channel authentication but use legacy login and Registration forms
-3 = [DELETED. This won't work as the Keycloak login forms will direct to the Keycloak registration forms] Use Keycloak backend and front end for all authentication. Legacy Registration forms
-4 = Respond to Keycloak events for user registration / deletion tasks (welcome email, etc.)
-5 = Fully implemented, including Keycloak registration forms
+2 = Users are fully synced. Use Keycloak as the primary source of truth for user data and authentication but use legacy login and Registration forms. Respond to Keycloak events for user registration / deletion tasks (welcome email, etc.)
+3 = Use Keycloak backend and front end for all authentication. Use new Keycloak registration forms but legacy account management forms
+4 = [MOVED TO STEP 2] 
+5 = Fully implemented, including Keycloak account management forms
 
 =cut
 
