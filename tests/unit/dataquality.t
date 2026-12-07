@@ -7,6 +7,7 @@ use Data::Dumper;
 $Data::Dumper::Terse = 1;
 
 use ProductOpener::DataQuality qw/check_quality/;
+use ProductOpener::ForbiddenWords qw/set_forbidden_words init_forbidden_words/;
 use ProductOpener::Config qw(%options %server_options);
 use ProductOpener::ProductsTags qw/has_tag/;
 
@@ -206,20 +207,34 @@ check_quality_and_test_product_has_quality_tag(
 );
 
 # forbidden-words checks
+set_forbidden_words({fr => ['sexe', 'amour', 'pipi', 'caca', 'bite', 'cul', 'gazi', 'merde', 'connard']});
 check_quality_and_test_product_has_quality_tag(
-	{product_type => 'food', code => '3000000000000', product_name => 'sexe amour pipi caca bite cul gazi', lang => 'fr'},
+	{
+		product_type => 'food',
+		code => '3000000000000',
+		product_name => 'sexe amour pipi caca bite cul gazi',
+		lang => 'fr'
+	},
 	'en:product-name-contains-forbidden-words',
-	'product name with forbidden words has product-name-contains-forbidden-words tag', 1
+	'product name with forbidden words has product-name-contains-forbidden-words tag',
+	1
 );
 check_quality_and_test_product_has_quality_tag(
-	{product_type => 'food', code => '3000000000000', product_name => 'sexe amour pipi caca bite cul gazi', lang => 'fr'},
+	{
+		product_type => 'food',
+		code => '3000000000000',
+		product_name => 'sexe amour pipi caca bite cul gazi',
+		lang => 'fr'
+	},
 	'en:forbidden-words-warnings',
-	'product with forbidden words in name has parent forbidden-words-warnings tag', 1
+	'product with forbidden words in name has parent forbidden-words-warnings tag',
+	1
 );
 check_quality_and_test_product_has_quality_tag(
 	{product_type => 'food', code => '3000000000000', ingredients_text => 'Farine, sucre, merde, sel', lang => 'fr'},
 	'en:ingredients-contain-forbidden-words',
-	'product ingredients with forbidden words has ingredients-contain-forbidden-words tag', 1
+	'product ingredients with forbidden words has ingredients-contain-forbidden-words tag',
+	1
 );
 check_quality_and_test_product_has_quality_tag(
 	{product_type => 'food', code => '3000000000000', brands => 'Connard', lang => 'fr'},
@@ -231,6 +246,7 @@ check_quality_and_test_product_has_quality_tag(
 	'en:product-name-contains-forbidden-words',
 	'legitimate product name Chocolate Bites does not have forbidden words tag', 0
 );
+init_forbidden_words();
 
 # Products can be reclassified before being moved to the destination server.
 # Food checks require a food product and food server; common checks remain enabled.
