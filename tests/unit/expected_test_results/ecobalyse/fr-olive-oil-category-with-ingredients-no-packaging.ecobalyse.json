@@ -1,77 +1,29 @@
 {
-   "results" : {
-      "distribution" : {
-         "total" : {
-            "ecs" : 1.89898
-         },
-         "transports" : {
-            "air" : 0,
-            "impacts" : {
-               "ecs" : 10.942
-            },
-            "road" : 600,
-            "roadCooled" : 0,
-            "sea" : 0,
-            "seaCooled" : 0
-         }
-      },
-      "packaging" : {
-         "ecs" : 38.66
-      },
-      "perKg" : {
-         "ecs" : 603.592
-      },
-      "preparation" : {
-         "ecs" : 0
-      },
-      "preparedMass" : 0.75,
-      "recipe" : {
-         "ingredientsTotal" : {
+   "complements" : {},
+   "composition" : [
+      {
+         "complements" : {},
+         "mass" : 0.75,
+         "name" : "Huile d'olive vierge extra",
+         "score" : {
+            "complements" : 0,
             "ecs" : 370.35
-         },
-         "total" : {
-            "ecs" : 401.193
-         },
-         "totalBonusImpact" : {
-            "cropDiversity" : 0,
-            "hedges" : 0,
-            "permanentPasture" : 0,
-            "plotSize" : 0
-         },
-         "transform" : {
-            "ecs" : 0
-         },
-         "transports" : {
-            "air" : 0,
-            "impacts" : {
-               "ecs" : 30.8427
-            },
-            "road" : 2660,
-            "roadCooled" : 0,
-            "sea" : 0,
-            "seaCooled" : 0
          }
-      },
-      "scoring" : {
-         "all" : 603.592,
-         "biodiversity" : 318.867,
-         "climate" : 37.8656,
-         "health" : 51.6007,
-         "resources" : 195.294
-      },
-      "total" : {
-         "ecs" : 452.694
-      },
-      "totalMass" : 1.1796,
-      "transports" : {
-         "air" : 0,
-         "impacts" : {
-            "ecs" : 41.7847
-         },
-         "road" : 3260,
-         "roadCooled" : 0,
-         "sea" : 0,
-         "seaCooled" : 0
       }
+   ],
+   "productMass" : 0.75,
+   "score" : {
+      "complements" : 0,
+      "ecs" : 531.406
+   },
+   "stages" : {
+      "assembly" : 0,
+      "distribution" : 1.46981,
+      "endOfLife" : 0,
+      "materials" : 370.35,
+      "packaging" : 38.67,
+      "transform" : 0,
+      "transports" : 120.917,
+      "usage" : 0
    }
 }

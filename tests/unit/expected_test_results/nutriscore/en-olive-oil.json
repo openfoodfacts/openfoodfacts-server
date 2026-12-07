@@ -51,6 +51,7 @@
             }
          ],
          "ingredients_coverage_percent" : 100,
+         "ingredients_total_mass" : 100,
          "packaging_skip_reason" : "unknown_product_quantity",
          "reference_quantity" : 100,
          "reference_quantity_source" : "default",
@@ -58,16 +59,31 @@
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "f1b219e6-7a77-429b-b372-461e3ad0d3bd",
-                  "mass" : 100
+                  "elements" : [
+                     {
+                        "amount" : 0.1,
+                        "material" : {
+                           "id" : "f1b219e6-7a77-429b-b372-461e3ad0d3bd"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "olive oil",
+                  "quantity" : 1
                }
-            ]
+            ],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
-      }
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "food_groups" : "en:fats",
@@ -84,8 +100,8 @@
    "ingredients" : [
       {
          "ciqual_food_code" : "17001",
-         "ecobalyse_proxy_id" : "f1b219e6-7a77-429b-b372-461e3ad0d3bd",
-         "ecobalyse_proxy_name" : "Huile d'olive UE -2025-",
+         "ecobalyse_id" : "f1b219e6-7a77-429b-b372-461e3ad0d3bd",
+         "ecobalyse_name" : "Huile d'olive UE -2025-",
          "from_palm_oil" : "no",
          "id" : "en:olive-oil",
          "is_in_taxonomy" : 1,
@@ -146,7 +162,7 @@
       "en:nutriscore-2021-c-2023-b",
       "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
-      "en:ecobalyse-api-skipped",
+      "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a",
       "en:nutrition-data-per-100g"
@@ -197,7 +213,9 @@
             "is_fat" : 1,
             "is_water" : 0,
             "negative_points" : 12,
+            "negative_points_max" : 0,
             "positive_points" : 5,
+            "positive_points_max" : 0,
             "proteins" : 0,
             "proteins_points" : 0,
             "proteins_value" : 0,

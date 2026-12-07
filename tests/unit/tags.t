@@ -221,9 +221,31 @@ is(exists_taxonomy_tag("additives", "en:n"), '');
 is(exists_taxonomy_tag("additives", "en:no"), '');
 is(exists_taxonomy_tag("additives", "en:e330"), 1);
 
+# exists_taxonomy_entry() matches names and synonyms of entries
+is(exists_taxonomy_entry("nl", "ingredients", "tarwezemelen"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "Tarwezemelen"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "palmpitolie"), 1);
+is(exists_taxonomy_entry("nl", "ingredients", "not an ingredient"), 0);
+is(exists_taxonomy_entry("nl", "not a taxonomy", "tarwezemelen"), 0);
+# words of a "synonyms:" group are not entries (synonyms:sv: fullkorn for en:wholemeal)
+is(exists_taxonomy_entry("sv", "ingredients", "fullkorn"), 0);
+
 is(get_inherited_property("ingredients", "en:milk", "vegetarian:en"), "yes");
 is(get_property("ingredients", "en:milk", "vegan:en"), "no");
 is(get_inherited_property("ingredients", "en:milk", "vegan:en"), "no");
+
+is(get_inherited_property("ingredients", "en:rabbit", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:rabbit", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:game-animal", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:game-animal", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:krill", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:krill", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:poultry-fond", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:poultry-fond", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:fish-stock", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:fish-stock", "vegetarian:en"), "no");
+is(get_inherited_property("ingredients", "en:meat-stock", "vegan:en"), "no");
+is(get_inherited_property("ingredients", "en:meat-stock", "vegetarian:en"), "no");
 
 is(display_taxonomy_tag("en", "ingredients_analysis", "en:non-vegan"), "Non-vegan");
 
@@ -667,5 +689,28 @@ foreach my $test (
 	my $id = canonicalize_taxonomy_tag('fr', 'ingredients', $text, \$exists);
 	is([$id, $exists], [$expected, $known], "code and name consistency: $text");
 }
+
+# get_taxonomy_tag_depth(): length of the longest chain of parents to a root entry (higher is more specific)
+# get_taxonomy_tag_level(): length of the longest chain of children to a leaf (higher is broader)
+foreach my $test (
+	# root entry
+	['en:plant-based-foods-and-beverages', 1],
+	['en:breakfasts', 1],
+	# en:plant-based-foods-and-beverages > en:plant-based-foods > en:cereals-and-potatoes > en:cereals-and-their-products
+	['en:cereals-and-their-products', 4],
+	# 2 direct parents: en:breakfasts (depth 1) and en:cereals-and-their-products (depth 4),
+	# the depth is the longest chain + 1, not the number of ancestors (5)
+	['en:breakfast-cereals', 5],
+	['en:mueslis', 6],
+	# not in the taxonomy
+	['en:not-a-category-in-the-taxonomy', 0],
+	)
+{
+	my ($tagid, $expected_depth) = @$test;
+	is(get_taxonomy_tag_depth('categories', $tagid), $expected_depth, "get_taxonomy_tag_depth: $tagid");
+}
+
+ok(get_taxonomy_tag_level('categories', 'en:plant-based-foods') > get_taxonomy_tag_level('categories', 'en:mueslis'),
+	"get_taxonomy_tag_level: broader categories have a higher level");
 
 done_testing();

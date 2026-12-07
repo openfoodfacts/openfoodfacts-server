@@ -892,6 +892,15 @@ Nomenclature1 codes:
 
 Of note chestnuts are excluded from the category."
 
+Nuts and seeds are identified only through the wco_hs_heading:en and wco_hs_code:en properties
+of the categories taxonomy. We do not use the en:seeds category: in the taxonomy it is a botanical
+category that also contains cereal grains (HS chapter 10) and legume seeds / pulses (HS 07.13),
+which are not part of the fats, oils, nuts and seeds category.
+
+The Santé publique France Nutri-Score FAQ also includes products made of > 50% nuts or seeds
+(e.g. tahini, seed butters: HS 2008.19) and flours or powders of qualifying nuts and seeds.
+The corresponding categories carry the matching HS codes in the taxonomy.
+
 =cut
 
 sub is_fat_oil_nuts_seeds_for_nutrition_score ($product_ref) {
@@ -900,8 +909,7 @@ sub is_fat_oil_nuts_seeds_for_nutrition_score ($product_ref) {
 		return 0;
 	}
 	elsif (has_tag($product_ref, "categories", "en:fats")
-		or has_tag($product_ref, "categories", "en:creams")
-		or has_tag($product_ref, "categories", "en:seeds"))
+		or has_tag($product_ref, "categories", "en:creams"))
 	{
 		return 1;
 	}
@@ -915,7 +923,7 @@ sub is_fat_oil_nuts_seeds_for_nutrition_score ($product_ref) {
 				($hs_heading eq "08.01") or ($hs_heading eq "08.02")    # nuts
 				or ((defined $hs_code) and (($hs_code eq "2008.11") or ($hs_code eq "2008.19")))    # processed nuts
 				or ($hs_heading eq "12.02")    # peanuts
-				or ($hs_heading eq "12.04") or ($hs_heading eq "12.06") or ($hs_heading eq "12.07")    # nuts
+				or ($hs_heading eq "12.04") or ($hs_heading eq "12.06") or ($hs_heading eq "12.07")    # seeds
 				)
 
 			{
@@ -2221,6 +2229,19 @@ sub compare_nutrients ($a_ref, $b_ref) {
 
 }
 
+# Some ingredients are also additives (e.g. "modified starch" is both the ingredient en:modified-starch
+# and the additive en:e14xx). Use the same key for both, so that they are counted as a single NOVA marker.
+sub get_nova_marker_key ($tagtype, $tagid) {
+	if ($tagtype eq "ingredients") {
+		my $additive_id
+			= canonicalize_taxonomy_tag("en", "additives", display_taxonomy_tag("en", "ingredients", $tagid));
+		if (exists_taxonomy_tag("additives", $additive_id)) {
+			return "additives:" . $additive_id;
+		}
+	}
+	return $tagtype . ':' . $tagid;
+}
+
 sub compute_nova_group ($product_ref) {
 
 	# compute Nova group
@@ -2338,10 +2359,12 @@ sub compute_nova_group ($product_ref) {
 			{
 				$product_ref->{nova_group} = $nova_group;
 				defined $nova_groups_markers{$nova_group} or $nova_groups_markers{$nova_group} = [];
-				# Make sure we don't record the same marker twice (e.g. once from Config.pm, and once from ingredients taxonomy)
-				if (not exists $seen_markers{$tagtype . ':' . $tagid}) {
+				# Make sure we don't record the same marker twice (e.g. once from Config.pm, and once from ingredients taxonomy,
+				# or once as an ingredient and once as an additive)
+				my $marker_key = get_nova_marker_key($tagtype, $tagid);
+				if (not exists $seen_markers{$marker_key}) {
 					push @{$nova_groups_markers{$nova_group}}, [$tagtype, $tagid];
-					$seen_markers{$tagtype . ':' . $tagid} = 1;
+					$seen_markers{$marker_key} = 1;
 				}
 			}
 		}
