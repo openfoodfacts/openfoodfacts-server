@@ -1178,7 +1178,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 
 		# Check the image is big enough so that we do not get thumbnails from other sites
 		if (
-			(not $skip_min_size)
+				(not $skip_min_size)
 			and (($source->Get('width') < 640) and ($source->Get('height') < 160))
 			and (  (not defined $options{users_who_can_upload_small_images})
 				or (not defined $options{users_who_can_upload_small_images}{$user_id}))
@@ -1205,7 +1205,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 					$product_ref->{images} //= {};
 					$product_ref->{images}{uploaded} //= {};
 					my $latest_uploaded = $latest_product_ref->{images}{uploaded};
-					my $cur_uploaded    = $product_ref->{images}{uploaded};
+					my $cur_uploaded = $product_ref->{images}{uploaded};
 					foreach my $other_imgid (keys %{$latest_uploaded}) {
 						$cur_uploaded->{$other_imgid} //= $latest_uploaded->{$other_imgid};
 					}
@@ -1213,7 +1213,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 				if (defined $latest_product_ref->{images}{selected}) {
 					$product_ref->{images}{selected} //= {};
 					my $latest_selected = $latest_product_ref->{images}{selected};
-					my $cur_selected    = $product_ref->{images}{selected};
+					my $cur_selected = $product_ref->{images}{selected};
 					foreach my $type (keys %{$latest_selected}) {
 						foreach my $image_lc (keys %{$latest_selected->{$type}}) {
 							$cur_selected->{$type}{$image_lc} //= $latest_selected->{$type}{$image_lc};
@@ -1221,7 +1221,9 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 					}
 				}
 				my $latest_max = $latest_product_ref->{max_imgid};
-				if (defined $latest_max && (!defined $product_ref->{max_imgid} || $latest_max > $product_ref->{max_imgid})) {
+				if (defined $latest_max
+					&& (!defined $product_ref->{max_imgid} || $latest_max > $product_ref->{max_imgid}))
+				{
 					$product_ref->{max_imgid} = $latest_max;
 				}
 				my $latest_rev = $latest_product_ref->{rev};
@@ -1512,7 +1514,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 					"image moved from product $code on $server_domain by $user_id -- uploader: $product_ref->{images}{uploaded}{$imgid}{uploader} - time: $product_ref->{images}{uploaded}{$imgid}{uploaded_t}",
 					\$new_imgid,
 					\$debug,
-					1  # skip_min_size: existing images being moved between products have already been validated
+					1    # skip_min_size: existing images being moved between products have already been validated
 				);
 				if ($ok < 0) {
 					$log->error(
@@ -1790,16 +1792,15 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 		if (-e $source_path) {
 			my $mtime = (stat($source_path))[9] // time();
 			$product_ref->{images}{uploaded}{$imgid} = {
-				uploader   => $user_id,
+				uploader => $user_id,
 				uploaded_t => $mtime,
-				sizes      => {},
+				sizes => {},
 			};
 			if (!defined $product_ref->{max_imgid} || $imgid > $product_ref->{max_imgid}) {
 				$product_ref->{max_imgid} = $imgid;
 			}
 			$log->info(
-				"process_image_crop: auto-recovered missing uploaded image $imgid from disk for product $product_id"
-			);
+				"process_image_crop: auto-recovered missing uploaded image $imgid from disk for product $product_id");
 		}
 		else {
 			$log->error("image not found", {product_id => $product_id, imgid => $imgid}) if $log->is_error();
