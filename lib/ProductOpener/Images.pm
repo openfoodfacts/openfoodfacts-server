@@ -1175,7 +1175,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 
 		# Check the image is big enough so that we do not get thumbnails from other sites
 		if (
-			(not $skip_min_size)
+				(not $skip_min_size)
 			and (($source->Get('width') < 640) and ($source->Get('height') < 160))
 			and (  (not defined $options{users_who_can_upload_small_images})
 				or (not defined $options{users_who_can_upload_small_images}{$user_id}))
@@ -1477,7 +1477,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 					"image moved from product $code on $server_domain by $user_id -- uploader: $product_ref->{images}{uploaded}{$imgid}{uploader} - time: $product_ref->{images}{uploaded}{$imgid}{uploaded_t}",
 					\$new_imgid,
 					\$debug,
-					1  # skip_min_size: existing images being moved between products have already been validated
+					1    # skip_min_size: existing images being moved between products have already been validated
 				);
 				if ($ok < 0) {
 					$log->error(
