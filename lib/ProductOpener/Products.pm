@@ -102,6 +102,7 @@ BEGIN {
 
 		&process_product_edit_rules
 		&preprocess_product_field
+		&add_teams_to_product
 		&product_data_is_protected
 
 		&make_sure_numbers_are_stored_as_numbers
@@ -115,6 +116,7 @@ BEGIN {
 		&analyze_and_enrich_product_data
 
 		&is_owner_field
+		&get_source_for_site_and_org
 
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
@@ -124,7 +126,7 @@ use vars @EXPORT_OK;
 
 use ProductOpener::ProductSchemaChanges qw/$current_schema_version convert_product_schema/;
 use ProductOpener::Store
-	qw/get_string_id_for_lang get_url_id_for_lang retrieve_object store_object object_exists object_path_exists move_object remove_object link_object object_iter/;
+	qw/get_string_id_for_lang retrieve_object store_object object_exists object_path_exists move_object remove_object link_object object_iter encode_canonical_json/;
 use ProductOpener::Config qw/:all/;
 use ProductOpener::ConfigEnv qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
@@ -132,6 +134,7 @@ use ProductOpener::Users qw/$Org_id $Owner_id $User_id %User init_user/;
 use ProductOpener::Orgs qw/retrieve_org/;
 use ProductOpener::Lang qw/$lc %tag_type_singular lang/;
 use ProductOpener::Tags qw/:all/;
+use ProductOpener::ProductsTags qw/:all/;
 use ProductOpener::Mail qw/send_email/;
 use ProductOpener::URL qw(format_subdomain get_owner_pretty_path);
 use ProductOpener::Data qw/execute_query get_products_collection get_recent_changes_collection/;
@@ -144,10 +147,12 @@ use ProductOpener::Units qw/normalize_product_quantity_and_serving_size/;
 use ProductOpener::Slack qw/send_slack_message/;
 use ProductOpener::Nutrition
 	qw/has_non_estimated_nutrition_data get_nutrition_data_as_key_values_pairs has_no_nutrition_data_on_packaging/;
+use ProductOpener::ProductsFeatures qw/feature_enabled/;
 
 # needed by analyze_and_enrich_product_data()
 # may be moved to another module at some point
 use ProductOpener::Packaging qw/analyze_and_combine_packaging_data/;
+use ProductOpener::StorageConditions qw/set_storage_conditions/;
 use ProductOpener::DataQuality qw/check_quality/;
 use ProductOpener::TaxonomiesEnhancer qw/check_ingredients_between_languages/;
 
@@ -159,6 +164,7 @@ use ProductOpener::BeautyProducts qw/specific_processes_for_beauty_product/;
 use CGI qw/:cgi :form escapeHTML/;
 use Encode;
 use JSON;
+use Cpanel::JSON::XS ();
 use Log::Any qw($log);
 use Data::DeepAccess qw(deep_exists deep_get);
 
@@ -170,8 +176,14 @@ use ProductOpener::GeoIP;
 use Algorithm::CheckDigits;
 my $ean_check = CheckDigits('ean');
 
-use Scalar::Util qw(looks_like_number);
+use Scalar::Util qw(blessed looks_like_number);
 
+# FFI::Platypus XS boot creates globals that trigger "Name used only once: possible typo"
+# warnings in scripts run with "perl -w" (global $^W), so load it with $^W off (see #15130)
+BEGIN {
+	local $^W = 0;
+	require GS1::SyntaxEngine::FFI::GS1Encoder;
+}
 use GS1::SyntaxEngine::FFI::GS1Encoder;
 
 =head1 FUNCTIONS
@@ -220,6 +232,180 @@ sub make_sure_numbers_are_stored_as_numbers ($product_ref) {
 	$product_ref->{code} = "$product_ref->{code}";
 
 	return;
+}
+
+# Changes to these fields should not trigger a new revision.
+# Add new fields here if they turn out to be safe to ignore for this check.
+my @ignored_fields_for_revision_check = (
+	"created_by_client", "entry_dates_tags",
+	"interface_version_created", "interface_version_modified",
+	"last_check_dates_tags", "last_edit_dates_tags",
+	"last_modified_by", "last_modified_by_client",
+	"last_modified_t", "last_updated_t",
+	"rev", "editors_tags",
+	"last_editor", "_keywords",
+	"allergens_from_user", "allergens_lc",
+	"categories", "categories_lc",
+	"countries", "countries_lc",
+	"labels", "labels_lc",
+	"origins", "origins_lc",
+	"traces", "traces_from_user",
+	"traces_lc"
+);
+
+# Some fields have nested keys we want to ignore for the revision check, e.g. the "last_updated_t" field in the "tags_sources" field.
+my %ignored_keys = ("last_updated_t" => 1,);
+
+# Make a clean copy before comparing products.
+sub _normalize_product_for_comparison ($value, $normalization_failed_ref) {
+
+	if (ref($value) eq 'HASH') {
+		# Walk through nested hashes so the same clean up happens everywhere.
+		my %normalized_hash = ();
+		foreach my $key (keys %{$value}) {
+			next if defined $ignored_keys{$key};
+			$normalized_hash{$key}
+				= _normalize_product_for_comparison($value->{$key}, $normalization_failed_ref);
+		}
+		return \%normalized_hash;
+	}
+	elsif (ref($value) eq 'ARRAY') {
+		# Changing the order can still change the meaning.
+		my @normalized_array = ();
+		foreach my $element (@{$value}) {
+			push @normalized_array, _normalize_product_for_comparison($element, $normalization_failed_ref);
+		}
+		return \@normalized_array;
+	}
+	elsif (blessed($value)) {
+		# Turn booleans into plain 1 and 0.
+		if (Cpanel::JSON::XS::is_bool($value) or (ref($value) eq 'boolean')) {
+			return $value ? "1" : "0";
+		}
+
+		# For other objects, keep the value. If JSON cannot encode it, the save will not be skipped.
+		return $value;
+	}
+	elsif (ref($value)) {
+		# If we do not know how to compare this value, keep the save.
+		${$normalization_failed_ref} = 1;
+		return;
+	}
+
+	if (defined $value) {
+		# Turn values into text so type flags do not look like product changes.
+		# Keep real text differences like "03" vs "3".
+		my $normalized_scalar = "$value";
+		$normalized_scalar =~ s/^\s+//;
+		$normalized_scalar =~ s/\s+$//;
+		return $normalized_scalar;
+	}
+
+	return $value;
+}
+
+=head2 prepare_product_for_comparison ( $product_ref )
+
+Build a product copy used for equality checks.
+
+=cut
+
+sub prepare_product_for_comparison ($product_ref) {
+
+	if ((not defined $product_ref) or (ref($product_ref) ne 'HASH')) {
+		# If we cannot compare this product safely, return an empty payload and keep the save.
+		return {};
+	}
+
+	# Drop fields that should not create a revision.
+	my %prepared_product = %{$product_ref};
+	foreach my $field (@ignored_fields_for_revision_check) {
+		delete $prepared_product{$field};
+	}
+
+	my $normalization_failed = 0;
+	my $normalized_product_ref = _normalize_product_for_comparison(\%prepared_product, \$normalization_failed);
+
+	# If normalization fails, keep the save.
+	if ($normalization_failed) {
+		return {};
+	}
+
+	return $normalized_product_ref;
+}
+
+# Turn the prepared product into JSON before comparing it.
+sub _serialize_prepared_product_for_comparison ($prepared_product_ref) {
+
+	# If nothing is left to compare, keep the save.
+	if (not keys %{$prepared_product_ref}) {
+		return;
+	}
+
+	# This encoder includes indentation, which is not really needed here, but checks showed the overhead is negligible.
+	my $comparison_json = eval {encode_canonical_json($prepared_product_ref, 1)};
+	my $serialization_failed = ($@ or (not defined $comparison_json));
+
+	# If JSON encoding fails, keep the save.
+	if ($serialization_failed) {
+		return;
+	}
+
+	return $comparison_json;
+}
+
+# Check if two products should count as the same revision.
+sub _products_are_equivalent_for_revision ($current_product_ref, $latest_product_ref) {
+
+	my $current_prepared_ref = prepare_product_for_comparison($current_product_ref);
+	my $latest_prepared_ref = prepare_product_for_comparison($latest_product_ref);
+
+	# If either side cannot be prepared, keep the save.
+	if ((not keys %{$current_prepared_ref}) or (not keys %{$latest_prepared_ref})) {
+		return 0;
+	}
+
+	my $current_comparison_json = _serialize_prepared_product_for_comparison($current_prepared_ref);
+	my $latest_comparison_json = _serialize_prepared_product_for_comparison($latest_prepared_ref);
+
+	# If either side cannot be turned into JSON, keep the save.
+	if ((not defined $current_comparison_json) or (not defined $latest_comparison_json)) {
+		return 0;
+	}
+
+	return ($current_comparison_json eq $latest_comparison_json);
+}
+
+# After a skipped save, put the stored product back into the product ref.
+sub _restore_product_state_from_latest_product ($product_ref, $latest_product_ref) {
+
+	my $restore_failed = (ref($latest_product_ref) ne 'HASH');
+
+	# If we cannot reuse the stored product safely, keep the save.
+	if ($restore_failed) {
+		return 0;
+	}
+
+	%{$product_ref} = %{$latest_product_ref};
+	return 1;
+}
+
+=head2 serialize_product_for_comparison ( $product_ref )
+
+Serialize a predictable representation of a product for comparison.
+Returns an empty string if the product cannot be prepared or serialized safely.
+
+=cut
+
+sub serialize_product_for_comparison ($product_ref) {
+
+	my $prepared_product_ref = prepare_product_for_comparison($product_ref);
+	my $comparison_json = _serialize_prepared_product_for_comparison($prepared_product_ref);
+	if (not defined $comparison_json) {
+		return '';
+	}
+
+	return $comparison_json;
 }
 
 =head2 assign_new_code ( )
@@ -854,16 +1040,10 @@ sub init_product ($userid, $orgid, $code, $countryid, $client_id = undef) {
 
 	if ((defined $country) and ($country !~ /^world$/i)) {
 		if ($country !~ /a1|a2|o1/i) {
-			$product_ref->{countries} = "en:" . $country;
-			my $field = 'countries';
-			if (defined $taxonomy_fields{$field}) {
-				$product_ref->{$field . "_hierarchy"}
-					= [gen_tags_hierarchy_taxonomy($lc, $field, $product_ref->{$field})];
-				$product_ref->{$field . "_tags"} = [];
-				foreach my $tag (@{$product_ref->{$field . "_hierarchy"}}) {
-					push @{$product_ref->{$field . "_tags"}}, get_taxonomyid("en", $tag);
-				}
-			}
+
+			my $source = get_source_for_site_and_org($orgid);
+			set_field_input_tags_for_source($product_ref, "en", "countries", $source, $country);
+
 			# if lc is not defined or is set to en, set lc to main language of country
 			if (    ($lc eq 'en')
 				and (defined $country_languages{lc($country)})
@@ -980,7 +1160,12 @@ sub change_product_code ($product_ref, $new_code) {
 	}
 	else {
 		# check that the new code is available
-		if (object_exists("$BASE_DIRS{PRODUCTS}/" . product_path_from_id($new_code) . "/product")) {
+		# On the pro platform, product_id includes the owner prefix (e.g. org-xxx/code)
+		# Use the product owner instead of the current Owner_id, which can differ for moderators
+		# or when editing products from another organization. Fallback to Owner_id if needed.
+		my $product_owner_id = $product_ref->{owner} // $Owner_id;
+		my $new_product_id = product_id_for_owner($product_owner_id, $new_code);
+		if (object_exists("$BASE_DIRS{PRODUCTS}/" . product_path_from_id($new_product_id) . "/product")) {
 			$log->warn("cannot change product code, because the new code already exists",
 				{code => $code, new_code => $new_code})
 				if $log->is_warn();
@@ -1117,8 +1302,17 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	my $code = $product_ref->{code};
 	my $product_id = $product_ref->{_id};
 	my $path = product_path($product_ref);
-	my $rev = $product_ref->{rev};
+	my $rev = $product_ref->{rev} // 0;
 	my $action = "updated";
+
+	# Structural moves still need persistence side effects:
+	# - old_code: can move product directories and delete the old Mongo document.
+	# - server or old_product_type: can remove the product from its previous collection.
+	# Do not skip the save in those cases.
+	my $has_structural_move
+		= defined $product_ref->{old_code}
+		|| defined $product_ref->{old_product_type}
+		|| defined $product_ref->{server};
 
 	# Update product schema version
 	$product_ref->{schema_version} = $current_schema_version;
@@ -1139,7 +1333,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	# we save the product on the corresponding server but we don't need to move an existing product
 	if (defined $product_ref->{server}) {
 		my $new_server = $product_ref->{server};
-		# Update the product_type from the server
+		# Update the product_type from the server
 		if (defined $options{flavors_product_types}{$new_server}) {
 			my $error = change_product_type($product_ref, $options{flavors_product_types}{$new_server});
 			# Log if we have an error
@@ -1255,7 +1449,10 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 					}
 				);
 			}
-			$product_ref->{_id} = $product_ref->{code} . '';    # treat id as string;
+			# On the pro platform, the _id includes the owner prefix (e.g. org-xxx/code)
+			my $product_owner_id = $product_ref->{owner} // $Owner_id;
+			$product_ref->{_id}
+				= product_id_for_owner($product_owner_id, $product_ref->{code}) . '';    # treat id as string;
 		}
 
 		if (object_path_exists("$BASE_DIRS{PRODUCTS}/$path")) {
@@ -1311,7 +1508,10 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 				}
 			);
 
-			$product_ref->{_id} = $product_ref->{code} . '';    # treat id as string;
+			# On the pro platform, the _id includes the owner prefix (e.g. org-xxx/code)
+			my $product_owner_id = $product_ref->{owner} // $Owner_id;
+			$product_ref->{_id}
+				= product_id_for_owner($product_owner_id, $product_ref->{code}) . '';    # treat id as string;
 
 		}
 
@@ -1436,14 +1636,33 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	make_sure_numbers_are_stored_as_numbers($product_ref);
 
 	$change_ref = $changes_ref->[-1];
-	my $diffs = $change_ref->{diffs};
-	my %diffs = %{$diffs};
-	if ((!$diffs) or (!keys %diffs)) {
-		$log->info("changes not stored because of empty diff", {change_ref => $change_ref}) if $log->is_info();
-		# 2019/09/12 - this was deployed today, but it causes changes not to be saved
-		# compute_product_history_and_completeness() was not written to make sure that it sees all changes
-		# keeping the log and disabling the "return 0" so that all changes are saved
-		#return 0;
+
+	# First writes and structural moves always use a regular save.
+	my $is_existing_product = ($rev > 1);
+	my $can_skip_save = ($is_existing_product and (not $has_structural_move));
+	my $should_skip_save = 0;
+
+	if ($can_skip_save) {
+		my $latest_product_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/product");
+		my $has_latest_stored_product = (ref($latest_product_ref) eq 'HASH');
+		my $matches_latest_stored_product = 0;
+
+		if ($has_latest_stored_product) {
+			# Compare against the persisted product before deciding to skip.
+			$matches_latest_stored_product = _products_are_equivalent_for_revision($product_ref, $latest_product_ref);
+		}
+
+		if ($matches_latest_stored_product) {
+			# Put the persisted state back before returning from a skipped save.
+			$should_skip_save = _restore_product_state_from_latest_product($product_ref, $latest_product_ref);
+		}
+	}
+
+	if ($should_skip_save) {
+		$log->info("store_product - skipped no-op save after product comparison",
+			{code => $code, product_id => $product_id})
+			if $log->is_info();
+		return 1;    # Legacy callers treat store_product() as a success check.
 	}
 
 	# First store the product data in a .json file on disk
@@ -1480,6 +1699,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	}
 
 	# Publish information about update on Redis stream
+	my $diffs = $change_ref->{diffs} // {};
 	$log->debug("push_product_update_to_redis",
 		{code => $code, product_id => $product_id, action => $action, comment => $comment, diffs => $diffs})
 		if $log->is_debug();
@@ -1623,13 +1843,43 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 	my @states_tags = ();
 
 	# Images
+	my $uploaded_images_n
+		= defined $current_ref->{uploaded_images} ? scalar keys %{$current_ref->{uploaded_images}} : 0;
+
+	# Add misc tags for ranges of uploaded images. Unlike states tags, misc tags are
+	# searchable but are not displayed in the product page footer.
+	if (defined $product_ref->{misc_tags}) {
+		$product_ref->{misc_tags}
+			= [grep {$_ !~ /^en:number-of-uploaded-images-/} @{$product_ref->{misc_tags}}];
+	}
+
+	if ($uploaded_images_n > 0) {
+		if ($uploaded_images_n <= 3) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-1-to-3");
+		}
+		elsif ($uploaded_images_n <= 6) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-4-to-6");
+		}
+		elsif ($uploaded_images_n <= 10) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-7-to-10");
+		}
+		elsif ($uploaded_images_n <= 50) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-11-to-50");
+		}
+		elsif ($uploaded_images_n <= 100) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-51-to-100");
+		}
+		else {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-more-than-100");
+		}
+	}
 
 	my $complete = 1;
 	my $notempty = 0;
 	my $step = 1.0 / 10.0;    # Currently, we check for 10 items.
 	my $completeness = 0.0;
 
-	if (scalar keys %{$current_ref->{uploaded_images}} < 1) {
+	if ($uploaded_images_n < 1) {
 		push @states_tags, "en:photos-to-be-uploaded";
 		$complete = 0;
 	}
@@ -1638,11 +1888,18 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 		my $half_step = $step * 0.5;
 		$completeness += $half_step;
 
-		my $image_step = $half_step * (1.0 / 4.0);
+		# Product types for which the nutrition feature is disabled (e.g. beauty products)
+		# do not need a nutrition photo
+		my @image_types = qw(front ingredients nutrition packaging);
+		if (not feature_enabled("nutrition", $product_ref)) {
+			@image_types = grep {$_ ne "nutrition"} @image_types;
+		}
+
+		my $image_step = $half_step * (1.0 / scalar @image_types);
 
 		my $images_completeness = 0;
 
-		foreach my $imagetype (qw(front ingredients nutrition packaging)) {
+		foreach my $imagetype (@image_types) {
 
 			if (defined $current_ref->{selected_images}{$imagetype . "_" . $lc}) {
 				$images_completeness += $image_step;
@@ -1676,7 +1933,17 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 	my @needed_fields = qw(product_name quantity packaging brands categories origins);
 	my $all_fields = 1;
 	foreach my $field (@needed_fields) {
-		if ((not defined $product_ref->{$field}) or ($product_ref->{$field} eq '')) {
+		if (
+			(
+					($tags_fields{$field})
+				and
+				((not defined $product_ref->{$field . "_tags"}) or (scalar @{$product_ref->{$field . "_tags"}} == 0))
+			)
+
+			or (    (not $tags_fields{$field})
+				and ((not defined $product_ref->{$field}) or ($product_ref->{$field} eq '')))
+			)
+		{
 			$all_fields = 0;
 			push @states_tags, "en:" . get_string_id_for_lang("en", $field) . "-to-be-completed";
 		}
@@ -1727,14 +1994,18 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 		$complete = 0;
 	}
 
-	if ((has_no_nutrition_data_on_packaging($product_ref)) or (has_non_estimated_nutrition_data($product_ref))) {
-		push @states_tags, "en:nutrition-facts-completed";
-		$notempty++;
-		$completeness += $step;
-	}
-	else {
-		push @states_tags, "en:nutrition-facts-to-be-completed";
-		$complete = 0;
+	# Product types for which the nutrition feature is disabled (e.g. beauty products)
+	# do not need nutrition facts
+	if (feature_enabled("nutrition", $product_ref)) {
+		if ((has_no_nutrition_data_on_packaging($product_ref)) or (has_non_estimated_nutrition_data($product_ref))) {
+			push @states_tags, "en:nutrition-facts-completed";
+			$notempty++;
+			$completeness += $step;
+		}
+		else {
+			push @states_tags, "en:nutrition-facts-to-be-completed";
+			$complete = 0;
+		}
 	}
 
 	if ($complete) {
@@ -1794,19 +2065,9 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 		delete $current_ref->{completed_t};
 	}
 
-	$product_ref->{states} = join(', ', reverse @states_tags);
-	$product_ref->{"states_hierarchy"} = [reverse @states_tags];
 	$product_ref->{"states_tags"} = [reverse @states_tags];
+	$product_ref->{states} = join(', ', @{$product_ref->{"states_tags"}});
 
-	#my $field = "states";
-	#
-	#$product_ref->{$field . "_hierarchy" } = [ gen_tags_hierarchy_taxonomy($lc, $field, $product_ref->{$field}) ];
-	#$product_ref->{$field . "_tags" } = [];
-	#foreach my $tag (@{$product_ref->{$field . "_hierarchy" }}) {
-	#		push @{$product_ref->{$field . "_tags" }}, get_taxonomyid($tag);
-	#}
-
-	# old name
 	delete $product_ref->{status};
 	delete $product_ref->{status_tags};
 
@@ -2040,9 +2301,13 @@ sub replace_user_id_in_product ($product_id, $user_id, $new_user_id, $products_c
 		$most_recent_product_ref = $product_ref;
 	}
 
-	if ((defined $most_recent_product_ref) and (not $most_recent_product_ref->{deleted})) {
-		$products_collection->replace_one({"_id" => $most_recent_product_ref->{_id}},
-			$most_recent_product_ref, {upsert => 1});
+	if (defined $most_recent_product_ref) {
+		if (not $most_recent_product_ref->{deleted}) {
+			$products_collection->replace_one({"_id" => $most_recent_product_ref->{_id}},
+				$most_recent_product_ref, {upsert => 1});
+		}
+		# Always push the update to Redis, even if the product was deleted, so that the change is reflected in off-query
+		push_product_update_to_redis($most_recent_product_ref, $changes_ref->[-1], "reprocessed");
 	}
 
 	store_object("$BASE_DIRS{PRODUCTS}/$path/changes", $changes_ref);
@@ -2135,6 +2400,80 @@ sub record_user_edit_type ($users_ref, $user_type, $user_id) {
 	return;
 }
 
+=head2 compute_product_history_and_completeness ( $current_product_ref, $changes_ref, $blame_ref )
+
+Replay the full edit history of a product,
+revision by revision, in order to derive aggregated metadata.
+
+It is called when a product is saved (save_product_data / Store.pm)
+
+and, on demand, when the API or the web page is asked for C<blame> information.
+
+=head3 Parameters
+
+=head4 $current_product_ref
+
+Reference to the current (latest) product. B<This object is modified in place.>
+
+=head4 $changes_ref
+
+Array reference of change records (the product's C<changes> file).
+Each record (C<userid>, C<t>, C<rev>, ...)
+is also B<modified in place>:
+C<diffs> is added,
+and occasionally C<userid> is rewritten (image attribution).
+
+=head4 $blame_ref
+
+Hash reference, B<fully populated by this function> (reset at the start):
+for each group of data
+(C<uploaded_images>, C<selected_images>, C<fields>, C<nutrition>, C<packagings>),
+maps an item id to the last change that touched it
+(C<userid>, C<t>, C<rev>, C<value>, and the C<previous_*> counterpart).
+
+=head3 What is computed
+
+=over
+
+=item * C<*_dates_tags>
+
+date tags (YYYY-MM-DD, YYYY-MM, YYYY).
+
+=item * Per-change C<diffs>:
+
+groups (images, fields, nutrition, packagings) x ids flagged as
+C<add>, C<delete> or C<change> compared to the previous revision.
+
+=item * C<images.uploaded.{id}.uploaded_t> / C<uploader>:
+
+backfilled from history when missing,
+made consistent through image moves,
+C<unknown> uploader replaced by C<openfoodfacts-contributors>.
+
+=item * C<last_image_t>, C<last_editor>
+
+fixups of late/invalid C<created_t> and C<last_modified_t>.
+
+=item * User contribution lists:
+
+C<editors_tags>, C<photographers_tags>, C<informers_tags>,
+C<correctors_tags>, C<checkers_tags>, C<weighers_tags>.
+
+
+=item * Completeness
+
+via compute_completeness_and_missing_tags()
+
+=back
+
+=head3 Notes
+
+If C<$changes_ref> is undef,
+the function resets C<$blame_ref>
+and returns immediately.
+
+=cut
+
 sub compute_product_history_and_completeness ($current_product_ref, $changes_ref, $blame_ref) {
 
 	my $code = $current_product_ref->{code};
@@ -2144,12 +2483,18 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	$log->debug("compute_product_history_and_completeness", {code => $code, product_id => $product_id})
 		if $log->is_debug();
 
-	# Keep track of the last user who modified each field
+	# Keep track of the last user who modified each field.
+	# We reset the caller-provided structure: it is an output parameter filled below.
+	# The rest of the product is modified in place in $current_product_ref.
 	%{$blame_ref} = ();
 
+	# Without a change history there is nothing to replay: only the date tags just below
+	# are computed, and the user lists, diffs, blame and final completeness are skipped.
 	return if not defined $changes_ref;
 
 	# Populate the entry_dates_tags field
+	# A product is never "created" without at least one change, but created_t may be 0
+	# (very old products); it gets fixed from the change history inside the loop below.
 
 	$current_product_ref->{entry_dates_tags} = [];
 	my $created_t = $current_product_ref->{created_t} + 0;
@@ -2165,11 +2510,13 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 	my $last_modified_t = $current_product_ref->{last_modified_t} + 0;
 	($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime($last_modified_t + 0);
+	# One date tag per granularity (day, month, year) so that products can be faceted by period.
 	$current_product_ref->{last_edit_dates_tags} = [];
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d-%02d-%02d", $year + 1900, $mon + 1, $mday);
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d-%02d", $year + 1900, $mon + 1);
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d", $year + 1900);
 
+	# Check dates are only set for products that have been checked at least once.
 	if (defined $current_product_ref->{last_checked_t}) {
 		my $last_checked_t = $current_product_ref->{last_checked_t} + 0;
 		($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime($last_checked_t + 0);
@@ -2183,6 +2530,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	}
 
 	# Read all previous versions to see which fields have been added or edited
+	# $fields: top-level fields compared revision by revision.
+	# Language-specific versions (e.g. product_name_fr) are added dynamically inside the loop.
 
 	my @fields = (
 		'product_type', 'code', 'lang', 'product_name', 'generic_name',
@@ -2191,13 +2540,21 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		'serving_size', 'allergens', 'traces', 'ingredients_text'
 	);
 
+	# %previous: comparable snapshot of the previous revision
+	# %current:  comparable snapshot of the revision being processed
+	# %last:     snapshot of the penultimate revision (used to keep completed_t stable)
+	# Each snapshot has the same shape: the four groups diffed below, so that a generic
+	# comparison loop can walk them. Values are strings, so "eq" is a valid comparison.
 	my %previous = (uploaded_images => {}, selected_images => {}, fields => {}, packagings => {});
 	my %last = %previous;
 	my %current;
 
 	# Create a structure that will contain lists of users that have modified the product
 	# in different ways (editors, photographers etc.)
-	my $users_ref;
+	# Keys are taken from %users_tags_fields (editors, photographers, informers, checkers,
+	# correctors, weighers);
+	# each entry keeps an ordered, de-duplicated list.
+	my $users_ref = {};
 
 	foreach my $user_type (keys %users_tags_fields) {
 		$users_ref->{$user_type} = {
@@ -2208,8 +2565,10 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 	my $revs = 0;
 
+	# All users (any role) that contributed to the product, used to build editors_tags.
 	my %changed_by = ();
 
+	# Replay the history: one iteration per change record, in chronological order.
 	foreach my $change_ref (@{$changes_ref}) {
 		$revs++;
 		my $rev = $change_ref->{rev};
@@ -2220,6 +2579,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		my $product_ref = retrieve_product($product_id, 1, $rev);
 
 		# if not found, we may be be updating the product, with the latest rev not set yet
+		# In that case the in-memory current product stands in for the stored revision.
 		if ((not defined $product_ref) or ($rev == $current_product_ref->{rev})) {
 			$product_ref = $current_product_ref;
 			$log->debug("specified product revision was not found, using current product ref", {revision => $rev})
@@ -2229,6 +2589,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		if (defined $product_ref) {
 
 			# fix last_modified_t using the one from change_ref if it greater than the current_product_ref
+			# (patches products whose stored timestamp is inconsistent with their history)
 
 			if ($change_ref->{t} > $current_product_ref->{last_modified_t}) {
 				$current_product_ref->{last_modified_t} = $change_ref->{t};
@@ -2240,6 +2601,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				$current_product_ref->{created_t} = $change_ref->{t};
 			}
 
+			# Snapshot of the state of this revision, in the same shape as %previous/%last.
 			%current = (
 				rev => $rev,
 				lc => $product_ref->{lc},
@@ -2259,14 +2621,17 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 			if (defined $product_ref->{images}) {
 
-				# Uploaded images
+				# Uploaded images: only the set of uploaded image ids is compared (add/delete),
+				# so we store presence flags.
 				if (defined $product_ref->{images}{uploaded}) {
 					foreach my $imgid (sort keys %{$product_ref->{images}{uploaded}}) {
 						$current{uploaded_images}{$imgid} = 1;
 					}
 				}
 
-				# Selected images
+				# Selected images: for each image type (front, ingredients...) and language,
+				# we store a signature of the selected image (imgid, rev, geometry) so that
+				# re-selecting the same image or regenerating it at another size is detected.
 				if (defined $product_ref->{images}{selected}) {
 					foreach my $image_type (sort keys %{$product_ref->{images}{selected}}) {
 						foreach my $image_lc (sort keys %{$product_ref->{images}{selected}{$image_type}}) {
@@ -2280,7 +2645,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
-			# Regular text fields
+			# Regular text fields: trimmed so that whitespace-only edits are not reported as changes.
 
 			foreach my $field (@fields) {
 				$current{fields}{$field} = $product_ref->{$field};
@@ -2290,7 +2655,9 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
-			# Language specific fields
+			# Language specific fields: only the languages present in this revision are recorded.
+			# Variants are compared separately from the base field (e.g. product_name vs product_name_fr).
+			# Image fields are skipped because they are already covered by selected_images.
 			if (defined $product_ref->{languages_codes}) {
 				$current{languages_codes} = [keys %{$product_ref->{languages_codes}}];
 				foreach my $language_code (@{$current{languages_codes}}) {
@@ -2305,13 +2672,15 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 			}
 
 			# Nutrition data
-			# Record changes for all nutrition input sets
+			# Record changes for all nutrition input sets, flattened into "key => scalar" pairs
+			# so that each nutrient/preparation/per combination is diffed independently.
 			$current{nutrition} = get_nutrition_data_as_key_values_pairs($product_ref);
 
 			# Packagings components
 			if (defined $product_ref->{packagings}) {
 				# To check if packaging data (shape, materials etc.) and packaging weights have changed
 				# we compute a scalar serialization for them so that it's easy to see if they have changed
+				# They are diffed under the ids "data" and "weights_measured".
 				my $packagings_data_signature = "";
 				my $packagings_weights_signature = "";
 				foreach my $packagings_ref (@{$product_ref->{packagings}}) {
@@ -2335,6 +2704,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
+			# Check state, compared separately (not part of the four groups) to detect checkers.
 			$current{checked} = $product_ref->{checked};
 			$current{last_checked_t} = $product_ref->{last_checked_t};
 		}
@@ -2343,22 +2713,28 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 		my %diffs = ();
 
+		# The change user may be an app UUID rather than an OFF user id (see get_change_userid_or_uuid).
 		my $userid = get_change_userid_or_uuid($change_ref);
 
 		$changed_by{$userid} = 1;
 
+		# A change of last_checked_t means the product was checked: attribute it to the last checker.
 		if (    (defined $current{last_checked_t})
 			and ((not defined $previous{last_checked_t}) or ($previous{last_checked_t} != $current{last_checked_t})))
 		{
 			record_user_edit_type($users_ref, "checkers", $product_ref->{last_checker});
 		}
 
+		# Generic diff: for each group, compare the current snapshot to the previous one.
+		# The same loop fills $diffs (what changed) and $blame_ref (who/when/which value).
 		foreach my $group ('uploaded_images', 'selected_images', 'fields', 'nutrition', 'packagings') {
 
 			defined $blame_ref->{$group} or $blame_ref->{$group} = {};
 
 			my @ids;
 
+			# For "fields", always compare both the base field names and the language variants
+			# of languages seen in either revision (needed to detect additions/deletions of a language).
 			if ($group eq 'fields') {
 				@ids = @fields;
 
@@ -2391,6 +2767,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				@ids = ("data", "weights_measured");
 			}
 			else {
+				# Union of ids present in the current or previous snapshot (each id once),
+				# so that both additions and deletions are detected.
 				my $uniq = sub {
 					my %seen;
 					grep {!$seen{$_}++} @_;
@@ -2400,6 +2778,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 			foreach my $id (@ids) {
 
+				# Classify the difference between previous and current revision:
+				# empty/undefined is treated as "absent".
 				my $diff = undef;
 
 				if (    ((not defined $previous{$group}{$id}) or ($previous{$group}{$id} eq ''))
@@ -2431,8 +2811,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 				if (defined $diff) {
 
-					# Assign blame
-
+					# Assign blame: remember the current change as the latest one for this item,
+					# keeping the previous attribution in previous_* (only one level of history).
 					if (defined $blame_ref->{$group}{$id}) {
 						$blame_ref->{$group}{$id} = {
 							previous_userid => $blame_ref->{$group}{$id}{userid},
@@ -2512,17 +2892,25 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 			}
 		}
 
+		# Store the computed differences on the change record itself (persisted in the changes file).
 		$change_ref->{diffs} = dclone(\%diffs);
 
+		# last_editor is updated for each revision, so we end with the editor of the latest change
+		# (note: may have been rewritten to the image uploader just above for image moves).
 		$current_product_ref->{last_editor} = $change_ref->{userid};
 
+		# Compute completeness at this revision for the in-memory (possibly not yet saved) product,
+		# using this revision as "current".
 		compute_completeness_and_missing_tags($product_ref, \%current, \%previous);
 
+		# Advance the comparison window: %last tracks completed_t continuity, %previous is
+		# what the next revision is diffed against.
 		%last = %{dclone(\%previous)};
 		%previous = %{dclone(\%current)};
 	}
 
 	# Populate the last_image_date_tags field
+	# (set by the loop above whenever a new uploaded image is seen; removed if there is none).
 
 	if ((exists $current_product_ref->{last_image_t}) and ($current_product_ref->{last_image_t} > 0)) {
 		$current_product_ref->{last_image_dates_tags} = [];
@@ -2536,6 +2924,9 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		delete $current_product_ref->{last_image_dates_tags};
 	}
 
+	# Aggregate the user lists computed during the replay on the product.
+	# editors_tags: everyone who made any change (sorted);
+	# the other lists keep chronological order of first contribution.
 	$current_product_ref->{editors_tags} = [sort keys %changed_by];
 
 	$current_product_ref->{photographers_tags} = $users_ref->{photographers}{list};
@@ -2544,6 +2935,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	$current_product_ref->{checkers_tags} = $users_ref->{checkers}{list};
 	$current_product_ref->{weighers_tags} = $users_ref->{weighers}{list};
 
+	# Final completeness for the saved product itself (not just the last revision snapshot).
 	compute_completeness_and_missing_tags($current_product_ref, \%current, \%last);
 
 	$log->debug("compute_product_history_and_completeness - done", {code => $code, product_id => $product_id})
@@ -2675,7 +3067,7 @@ sub product_url ($code_or_ref) {
 	my $titleid = '';
 	if (defined $ref) {
 		my $full_name = product_name_brand($ref);
-		$titleid = get_url_id_for_lang($product_lc, $full_name);
+		$titleid = get_string_id_for_lang($lc, $full_name);
 		if ($titleid ne '') {
 			$titleid = '/' . $titleid;
 		}
@@ -2740,6 +3132,16 @@ sub product_action_url ($code, $action = "edit_product") {
 	return $url // "";
 }
 
+=head2 compute_keywords ( $product_ref )
+
+Computes the keywords for a product, based on the product name, generic name, brands, categories, origins and labels.
+Keywords are used for search in API v1 and v2.
+Only the main language of the product is indexed.
+
+This should be replaced with the Search-a-licious project using ElasticSearch.
+
+=cut
+
 sub compute_keywords ($product_ref) {
 
 	my @string_fields = qw(product_name generic_name);
@@ -2749,17 +3151,26 @@ sub compute_keywords ($product_ref) {
 
 	my $product_lc = $product_ref->{lc} || $lc;
 
-	foreach my $field (@string_fields, @tag_fields) {
+	my @text_values = ();
+	foreach my $field (@string_fields) {
 		if (defined $product_ref->{$field}) {
-			foreach my $tag (split(/,|'|’|\s/, $product_ref->{$field})) {
-				if (($field eq 'categories') or ($field eq 'labels') or ($field eq 'origins')) {
-					$tag =~ s/^\w\w://;
-				}
+			push @text_values, $product_ref->{$field};
+		}
+	}
 
-				my $tagid = get_string_id_for_lang($product_lc, $tag);
-				if (length($tagid) >= 2) {
-					$keywords{normalize_search_terms($tagid)} = 1;
-				}
+	foreach my $field (@tag_fields) {
+		if (defined $product_ref->{$field . "_tags"}) {
+			push @text_values,
+				join(",", map {display_taxonomy_tag($product_lc, $field, $_)} @{$product_ref->{$field . "_tags"}});
+		}
+	}
+
+	foreach my $value (@text_values) {
+
+		foreach my $word (split(/,|'|’|\s/, $value)) {
+			my $wordid = get_string_id_for_lang($product_lc, $word);
+			if (length($wordid) >= 2) {
+				$keywords{normalize_search_terms($wordid)} = 1;
 			}
 		}
 	}
@@ -2773,6 +3184,8 @@ sub compute_codes ($product_ref) {
 
 	my $code = $product_ref->{code};
 
+	return if not defined $code;
+
 	my @codes = ();
 
 	push @codes, "code-" . length($code);
@@ -2785,7 +3198,7 @@ sub compute_codes ($product_ref) {
 		if (retrieve_product('0' . $code)) {
 			push @codes, "conflict-with-ean-13";
 		}
-		elsif (retrieve_product('0' . $code), 1) {
+		elsif (retrieve_product('0' . $code, 1)) {
 			push @codes, "conflict-with-deleted-ean-13";
 		}
 	}
@@ -3394,27 +3807,49 @@ $product_ref
 sub add_user_teams ($product_ref) {
 
 	if (defined $User_id) {
-
-		for (my $i = 1; $i <= 3; $i++) {
-
-			my $added_teams = 0;
-
-			if (defined $User{"team_" . $i}) {
-
-				my $teamid = get_string_id_for_lang("no_language", $User{"team_" . $i});
-				if ($teamid ne "") {
-					add_tag($product_ref, "teams", $teamid);
-					$added_teams++;
-				}
-			}
-
-			if ($added_teams) {
-				$product_ref->{teams} = join(',', @{$product_ref->{teams_tags}});
-			}
-		}
+		add_teams_to_product($product_ref, map {$User{"team_" . $_}} (1 .. 3));
 	}
 
 	return;
+}
+
+=head2 add_teams_to_product ( $product_ref, @teams )
+
+Add one or more teams to the teams_tags array of a product, and update the teams field accordingly.
+Existing teams are kept.
+
+=head3 Parameters
+
+=head4 $product_ref
+
+=head4 @teams
+
+List of team names (undefined or empty values are ignored)
+
+=head3 Return value
+
+Number of teams added.
+
+=cut
+
+sub add_teams_to_product ($product_ref, @teams) {
+
+	my $added_teams = 0;
+	my $valid_teams = 0;
+
+	foreach my $team (grep {defined} @teams) {
+		my $teamid = get_string_id_for_lang("no_language", $team);
+		if ($teamid ne "") {
+			$added_teams += add_tag($product_ref, "teams", $teamid);
+			$valid_teams++;
+		}
+	}
+
+	if ($valid_teams) {
+		$product_ref->{teams} = join(',', @{$product_ref->{teams_tags}});
+	}
+
+	return $added_teams;
 }
 
 =head2 product_data_is_protected ( $product_ref )
@@ -3514,6 +3949,8 @@ sub analyze_and_enrich_product_data ($product_ref, $response_ref) {
 	# We need packaging analysis before calling the Environmental-Score for food products
 	analyze_and_combine_packaging_data($product_ref, $response_ref);
 
+	set_storage_conditions($product_ref);
+
 	compute_languages($product_ref);    # need languages for allergens detection and cleaning ingredients
 
 	# change the product type of non-food categorized products (issue #11094)
@@ -3585,9 +4022,60 @@ Provides default exclusions so people don't forget to apply them
 sub product_iter(
 	$base_path = $BASE_DIRS{PRODUCTS},
 	$name_pattern = qr/product$/i,
-	$exclude_path_pattern = qr/^(conflicting|invalid)-codes$/,
+	$exclude_path_pattern = qr/^(conflicting|invalid|other-flavors)-codes$/,
 	$skip_until_path = undef,
 	)
 {
 	return object_iter($base_path, $name_pattern, $exclude_path_pattern, $skip_until_path);
+}
+
+=head2 get_source_for_site_and_org ( $org_id = undef )
+
+Returns the default source of data (e.g. nutrition, tags) for the current site and organization.
+Data entered on the site will have this source.
+
+=head3 Arguments
+
+=head4 $org_id
+
+Organization id, if not provided, we try to get it from the global variable $Org_id
+
+=head3 Return values
+
+- "packaging" for the public platform
+- "manufacturer" for the pro platform
+
+=cut
+
+sub get_source_for_site_and_org ($org_id = undef) {
+
+	my $source = "packaging";
+	if ($server_options{producers_platform}) {
+		$source = "manufacturer";
+
+		# on the pro platform, we need to know the org to set the correct source for schema upgrades
+		# ideally we would not use the global $Org_id variable in the ProductSchemaChanges module,
+		# but we would need to change many functions like retrieve_product() to pass the org_id as a parameter,
+		# so for now we will just use the global variable if the org_id is not provided as a parameter
+
+		if (not defined $org_id) {
+			$org_id = $Org_id;
+		}
+
+		if (defined $org_id) {
+			# e.g. org-database-usda
+			if ($org_id =~ /^org-database-(.+)$/) {
+				$source = "database-" . $1;
+			}
+			# e.g. org-label-gmo-project (in practice labels should not send nutrition data)
+			if ($org_id =~ /^org-label-(.+)$/) {
+				$source = "label-" . $1;
+			}
+			# At some point we used the pro platform to allow users to bulk enter data (e.g. for scan parties)
+			elsif ($org_id =~ /^user-(.+)$/) {
+				$source = "packaging";
+			}
+		}
+	}
+	return $source;
 }
