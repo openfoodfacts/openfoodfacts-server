@@ -1,0 +1,107 @@
+{
+   "allergens_tags" : [],
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:spice",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 75,
+         "percent_max" : 100,
+         "percent_min" : 50,
+         "text" : "Koření",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 25,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "jedlá sůl",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {},
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "cs",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:spice",
+      "en:salt"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:spice",
+      "en:condiment",
+      "en:salt"
+   ],
+   "ingredients_text" : "Koření, jedlá sůl. Může obsahovat hořčici a sezamová semínka.",
+   "ingredients_text_cs" : "Koření, jedlá sůl. Může obsahovat hořčici a sezamová semínka.",
+   "ingredients_text_with_allergens" : "Koření, jedlá sůl. Může obsahovat <span class=\"allergen\">hořčici</span> a <span class=\"allergen\">sezamová semínka</span>.",
+   "ingredients_text_with_allergens_cs" : "Koření, jedlá sůl. Může obsahovat <span class=\"allergen\">hořčici</span> a <span class=\"allergen\">sezamová semínka</span>.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:spice"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 2,
+   "lang" : "cs",
+   "languages" : {
+      "en:czech" : 1
+   },
+   "languages_codes" : {
+      "cs" : 1
+   },
+   "languages_hierarchy" : [
+      "en:czech"
+   ],
+   "languages_tags" : [
+      "en:czech",
+      "en:1"
+   ],
+   "lc" : "cs",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "tags_sources" : {
+      "allergens" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : []
+         }
+      },
+      "traces" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:mustard",
+               "en:sesame-seeds"
+            ]
+         }
+      }
+   },
+   "traces_tags" : [
+      "en:mustard",
+      "en:sesame-seeds"
+   ],
+   "unknown_ingredients_n" : 0
+}
