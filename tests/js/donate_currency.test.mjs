@@ -3,9 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../../html/donate/en.html', import.meta.url), 'utf8');
-const scriptMatch = html.match(/<script>\s*(\/\/ Donorbox contract[\s\S]*?)<\/script>/);
-const donateScript = scriptMatch ? scriptMatch[1] : '';
+const donateScript = readFileSync(new URL('../../html/js/donate.js', import.meta.url), 'utf8');
 
 function makeElement(attrs = {}, textContent = '') {
     const listeners = {};
@@ -67,8 +65,10 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         querySelector(sel) {
             return sel === '#standard_checkout_section button' ? nextButton : null;
         },
+        addEventListener() {},
     };
     const widget = makeElement();
+    widget.dataset = {};
     widget.shadowRoot = shadowRoot;
     widget.campaignData = campaignData;
 
@@ -154,12 +154,14 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         },
         history: {replaceState() {}},
         sessionStorage,
-        window: {},
         document: {
             cookie: '',
             getElementById(id) {
                 if (id === 'donate-v2') return v2;
                 return null;
+            },
+            querySelector(sel) {
+                return sel === 'dbox-widget' ? widget : null;
             },
             createElement() {
                 return makeElement();
@@ -167,7 +169,8 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
         },
     };
 
-    vm.runInNewContext(donateScript, sandbox, {filename: 'html/donate/en.html'});
+    sandbox.window = sandbox;
+    vm.runInNewContext(donateScript, sandbox, {filename: 'html/js/donate.js'});
     widget.dispatch('dbox:campaign-loaded');
 
     return {
@@ -183,9 +186,8 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData}) {
 }
 
 test('embedded COUNTRY_CURRENCIES map stays in sync with taxonomies/countries.txt', () => {
-    assert.ok(scriptMatch, 'donate v2 script block must exist in html/donate/en.html');
-    const mapMatch = donateScript.match(/var COUNTRY_CURRENCIES = (\{[^\n]+\});/);
-    assert.ok(mapMatch, 'COUNTRY_CURRENCIES must be defined in html/donate/en.html');
+    const mapMatch = donateScript.match(/const COUNTRY_CURRENCIES = (\{[^\n]+\});/);
+    assert.ok(mapMatch, 'COUNTRY_CURRENCIES must be defined in html/js/donate.js');
     const embedded = JSON.parse(mapMatch[1]);
 
     const countriesTxt = readFileSync(new URL('../../taxonomies/countries.txt', import.meta.url), 'utf8');
