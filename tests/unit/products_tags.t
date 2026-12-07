@@ -61,16 +61,18 @@ is(
 		'lc' => 'fr',
 		'categories_hierarchy' => [
 			'en:plant-based-foods-and-beverages', 'en:plant-based-foods',
-			'en:fruits-and-vegetables-based-foods', 'en:fruits-based-foods',
-			'en:fruits', 'en:tropical-fruits',
-			'en:apples', 'en:bananas'
+			'en:fruit-based-foods-and-beverages', 'en:fruits-and-vegetables-based-foods',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:tropical-fruits', 'en:apples',
+			'en:bananas'
 		],
 		'categories_lc' => 'fr',
 		'categories_tags' => [
 			'en:plant-based-foods-and-beverages', 'en:plant-based-foods',
-			'en:fruits-and-vegetables-based-foods', 'en:fruits-based-foods',
-			'en:fruits', 'en:tropical-fruits',
-			'en:apples', 'en:bananas'
+			'en:fruit-based-foods-and-beverages', 'en:fruits-and-vegetables-based-foods',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:tropical-fruits', 'en:apples',
+			'en:bananas'
 		],
 
 	}
@@ -90,16 +92,18 @@ is(
 		'categories' => 'pommes, bananes',
 		'categories_hierarchy' => [
 			'en:plant-based-foods-and-beverages', 'en:plant-based-foods',
-			'en:fruits-and-vegetables-based-foods', 'en:fruits-based-foods',
-			'en:fruits', 'en:tropical-fruits',
-			'en:apples', 'en:bananas',
+			'en:fruit-based-foods-and-beverages', 'en:fruits-and-vegetables-based-foods',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:tropical-fruits', 'en:apples',
+			'en:bananas',
 		],
 		'categories_lc' => 'fr',
 		'categories_tags' => [
 			'en:plant-based-foods-and-beverages', 'en:plant-based-foods',
-			'en:fruits-and-vegetables-based-foods', 'en:fruits-based-foods',
-			'en:fruits', 'en:tropical-fruits',
-			'en:apples', 'en:bananas',
+			'en:fruit-based-foods-and-beverages', 'en:fruits-and-vegetables-based-foods',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:tropical-fruits', 'en:apples',
+			'en:bananas',
 		],
 		'lc' => 'fr'
 	}
@@ -117,7 +121,7 @@ is($product_ref->{categories}, "pommes, bananes");
 add_tags_to_field($product_ref, "fr", "categories", "fraises");
 
 is($product_ref->{categories},
-	"Aliments et boissons à base de végétaux, Aliments d'origine végétale, Aliments à base de fruits et de légumes, Fruits et produits dérivés, Fruits, Fruits tropicaux, Pommes, Bananes, fraises"
+	"Aliments et boissons à base de végétaux, Aliments d'origine végétale, Aliments et boissons à base de fruits, Aliments à base de fruits et de légumes, Aliments à base de fruits, Fruits, Fruits tropicaux, Pommes, Bananes, fraises"
 );
 
 add_tags_to_field($product_ref, "fr", "categories", "en:raspberries, en:plum");
@@ -127,11 +131,13 @@ compute_field_tags($product_ref, "fr", "categories");
 is(
 	[sort @{$product_ref->{categories_tags}}],
 	[
-		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods', 'en:fruits-and-vegetables-based-foods',
-			'en:fruits-based-foods', 'en:fruits', 'en:apples',
-			'en:berries', 'en:tropical-fruits', 'en:bananas',
-			'en:plums', 'en:raspberries', 'en:strawberries',
-		)
+		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods',
+			'en:fruits-and-vegetables-based-foods', 'en:fruit-based-foods-and-beverages',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:apples', 'en:berries',
+			'en:tropical-fruits', 'en:bananas',
+			'en:plums', 'en:raspberries',
+			'en:strawberries',)
 	]
 
 ) or diag Dumper $product_ref->{categories_tags};
@@ -142,18 +148,21 @@ compute_field_tags($product_ref, "es", "categories");
 is(
 	[sort @{$product_ref->{categories_tags}}],
 	[
-		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods', 'en:fruits-and-vegetables-based-foods',
-			'en:fruits-based-foods', 'en:fruits', 'en:apples',
-			'en:berries', 'en:citrus', 'en:tropical-fruits',
-			'en:bananas', 'en:lemons', 'en:oranges',
-			'en:plums', 'en:raspberries', 'en:strawberries',
+		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods',
+			'en:fruits-and-vegetables-based-foods', 'en:fruit-based-foods-and-beverages',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:apples', 'en:berries',
+			'en:citrus', 'en:tropical-fruits',
+			'en:bananas', 'en:lemons',
+			'en:oranges', 'en:plums',
+			'en:raspberries', 'en:strawberries',
 		)
 	]
 
 ) or diag Dumper $product_ref->{categories_tags};
 
 is($product_ref->{categories},
-	"Alimentos y bebidas de origen vegetal, Alimentos de origen vegetal, Frutas y verduras y sus productos, Frutas y sus productos, Frutas, Ciruelas, Frutas tropicales, Manzanas, Plátanos, Frutas del bosque, Frambuesas, Fresas, naranjas, limones"
+	"Alimentos y bebidas de origen vegetal, Alimentos de origen vegetal, Comida y bebida a base de frutas, Frutas y verduras y sus productos, Comida a base de frutas, Frutas, Frutas tropicales, Frutas del bosque, Ciruelas, Manzanas, Plátanos, Frambuesas, Fresas, naranjas, limones"
 );
 
 add_tags_to_field($product_ref, "it", "categories", "bogus, mele");
@@ -162,11 +171,14 @@ compute_field_tags($product_ref, "it", "categories");
 is(
 	[sort @{$product_ref->{categories_tags}}],
 	[
-		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods', 'en:fruits-and-vegetables-based-foods',
-			'en:fruits-based-foods', 'en:fruits', 'en:apples',
-			'en:berries', 'en:citrus', 'en:tropical-fruits',
-			'en:bananas', 'en:lemons', 'en:oranges',
-			'en:plums', 'en:raspberries', 'en:strawberries',
+		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods',
+			'en:fruits-and-vegetables-based-foods', 'en:fruit-based-foods-and-beverages',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:apples', 'en:berries',
+			'en:citrus', 'en:tropical-fruits',
+			'en:bananas', 'en:lemons',
+			'en:oranges', 'en:plums',
+			'en:raspberries', 'en:strawberries',
 			'it:bogus')
 	]
 
@@ -281,6 +293,49 @@ is($product_ref->{stores_tags}, ["intermarche"]);
 compute_field_tags($product_ref, "de", "stores");
 is($product_ref->{stores_tags}, ["intermarche"]);
 
+# "null" and "undefined" values sent by some apps must not become tags
+# https://github.com/openfoodfacts/openfoodfacts-server/issues/11933
+
+$product_ref = {"categories" => "null, Pommes, undefined, NULL"};
+compute_field_tags($product_ref, "fr", "categories");
+ok(has_tag($product_ref, "categories", "en:apples"), "real category kept") or diag Dumper $product_ref;
+is([grep {/:(?:null|undefined)$/} @{$product_ref->{categories_tags}}], [], "no null/undefined categories")
+	or diag Dumper $product_ref;
+is([grep {/:(?:null|undefined)$/} @{$product_ref->{categories_hierarchy}}],
+	[], "no null/undefined in categories hierarchy")
+	or diag Dumper $product_ref;
+
+$product_ref = {"categories" => "undefined"};
+compute_field_tags($product_ref, "en", "categories");
+is($product_ref->{categories_tags}, [], "only undefined gives no category") or diag Dumper $product_ref;
+
+$product_ref = {"stores" => "null, Intermarché, Undefined"};
+compute_field_tags($product_ref, "fr", "stores");
+is($product_ref->{stores_tags}, ["intermarche"], "no null/undefined stores") or diag Dumper $product_ref;
+
+$product_ref = {"brands" => "Null"};
+compute_field_tags($product_ref, "fr", "brands");
+is($product_ref->{brands_tags}, [], "no null brand") or diag Dumper $product_ref;
+
+# Same for input tags set by the API (v2 and v3) through set_field_input_tags_for_source()
+$product_ref = {};
+set_field_input_tags_for_source($product_ref, "fr", "categories", "test", "null, Pommes, undefined, NULL");
+ok(has_tag($product_ref, "categories", "en:apples"), "input: real category kept") or diag Dumper $product_ref;
+is([grep {/:(?:null|undefined)$/i} @{$product_ref->{categories_tags}}], [], "input: no null/undefined categories")
+	or diag Dumper $product_ref;
+is($product_ref->{tags_sources}{categories}{test}{tags}, ["en:apples"], "input: null/undefined not stored")
+	or diag Dumper $product_ref;
+
+$product_ref = {};
+set_field_input_tags_for_source($product_ref, "fr", "stores", "test", "null, Carrefour, Undefined");
+is([grep {/^(?:null|undefined)$/i} @{$product_ref->{stores_tags}}], [], "input: no null/undefined stores")
+	or diag Dumper $product_ref;
+is(scalar @{$product_ref->{stores_tags}}, 1, "input: real store kept") or diag Dumper $product_ref;
+
+$product_ref = {};
+set_field_input_tags_for_source($product_ref, "fr", "brands", "test", "Null");
+is($product_ref->{brands_tags} // [], [], "input: no null brand") or diag Dumper $product_ref;
+
 # Test add_tags_to_field
 
 $product_ref = {
@@ -304,9 +359,10 @@ is(
 	[sort @{$product_ref->{categories_tags}}],
 	[
 		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods', 'en:fruits-and-vegetables-based-foods',
-			'en:meals', 'en:fruits-based-foods', 'en:fruits',
-			'en:apples', 'en:peaches', 'en:tropical-fruits',
-			'en:bananas', 'en:pears',)
+			'en:meals', 'en:fruit-based-foods-and-beverages', 'en:fruit-based-foods',
+			'en:fruits', 'en:apples', 'en:peaches',
+			'en:tropical-fruits', 'en:bananas', 'en:pears',
+		)
 	],
 ) or diag Dumper $product_ref;
 
@@ -320,11 +376,13 @@ compute_field_tags($product_ref, "fr", "categories");
 is(
 	[sort @{$product_ref->{categories_tags}}],
 	[
-		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods', 'en:fruits-and-vegetables-based-foods',
-			'en:fruits-based-foods', 'en:fruits', 'en:apples',
-			'en:berries', 'en:citrus', 'en:tropical-fruits',
-			'en:bananas', 'en:lemons', 'en:pears',
-			'en:strawberries')
+		sort('en:plant-based-foods-and-beverages', 'en:plant-based-foods',
+			'en:fruits-and-vegetables-based-foods', 'en:fruit-based-foods-and-beverages',
+			'en:fruit-based-foods', 'en:fruits',
+			'en:apples', 'en:berries',
+			'en:citrus', 'en:tropical-fruits',
+			'en:bananas', 'en:lemons',
+			'en:pears', 'en:strawberries')
 	]
 ) or diag Dumper $product_ref;
 
@@ -410,5 +468,27 @@ foreach my $test_ref (@tests) {
 	compare_to_expected_results($product_ref, "$expected_result_dir/$testid.json",
 		$update_expected_results, {id => $testid});
 }
+
+# generate_field_tags_from_all_sources: input tags stored with an old id (now a synonym) are canonicalized
+# when generating the tags field, and the parents are regenerated. The input tags of the sources are not changed.
+
+$product_ref = {
+	categories_tags => ['en:dark-chocolate-bar'],
+	tags_sources => {
+		categories => {
+			packaging => {tags => ['en:dark-chocolate-bar']},
+			manufacturer => {tags => ['en:dark-chocolates', 'en:Some unknown category']}
+		}
+	},
+};
+
+generate_field_tags_from_all_sources($product_ref, 'categories');
+
+is($product_ref->{tags_sources}{categories}{packaging}{tags}, ['en:dark-chocolate-bar']);
+is($product_ref->{tags_sources}{categories}{manufacturer}{tags}, ['en:dark-chocolates', 'en:Some unknown category']);
+ok((grep {$_ eq 'en:dark-chocolate-bars'} @{$product_ref->{categories_tags}}), 'categories_tags has the new id');
+ok((grep {$_ eq 'en:chocolate-bars'} @{$product_ref->{categories_tags}}), 'categories_tags has the new parent');
+ok(!(grep {$_ eq 'en:dark-chocolate-bar'} @{$product_ref->{categories_tags}}), 'categories_tags has not the old id');
+ok((grep {$_ eq 'en:Some unknown category'} @{$product_ref->{categories_tags}}), 'categories_tags keeps unknown tags');
 
 done_testing();

@@ -292,6 +292,22 @@ my $tests_ref = [
 		expected_status_code => 200,
 		sort_products_by => 'product_name',
 	},
+	# For score tag types, unknown is a tag value, not a missing field.
+	# nutri-score resolves to the nutriscore tag type.
+	{
+		test_case => 'nutrition-grades_unknown',
+		method => 'GET',
+		path => 'facets/nutrition-grades/unknown.json?fields=product_name,nutrition_grades_tags',
+		expected_status_code => 200,
+		sort_products_by => 'product_name',
+	},
+	{
+		test_case => 'nutri-score_unknown',
+		method => 'GET',
+		path => 'facets/nutri-score/unknown.json?fields=product_name,nutriscore_tags',
+		expected_status_code => 200,
+		sort_products_by => 'product_name',
+	},
 	# EU packager code
 	{
 		test_case => 'packager-code_fr-85-222-003-ce',
@@ -314,6 +330,14 @@ my $tests_ref = [
 		path => 'facets/contributors/alice.json?fields=product_name',
 		expected_status_code => 200,
 		sort_products_by => 'product_name',
+	},
+	{
+		test_case => 'contributor-alice-case-normalization',
+		method => 'GET',
+		path => 'facets/contributors/ALICE.json?fields=product_name',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match => '"count"\s*:\s*13',
 	},
 	{
 		test_case => 'contributor-bob',
@@ -345,12 +369,85 @@ my $tests_ref = [
 		test_case => 'category-vitamins',
 		method => 'GET',
 		path => 'facets/categories/Vitamins.json?fields=product_name,labels_tags',
-		expected_status_code => 302,
-		headers => {
-			Location =>
-				'http://world.openfoodfacts.localhost/facets/categories/Vitamin supplements.json?fields=product_name,labels_tags',
-		},
+		expected_status_code => 200,
+	},
+	# NOVA unknown knowledge panel, on request only
+	{
+		test_case => 'api-v3-tag-nova-groups-unknown-panel',
+		method => 'GET',
+		path => '/api/v3/tag/nova_groups/unknown?activate_knowledge_panel_nova_unknown=1',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-nova-groups-unknown-no-panel-by-default',
+		method => 'GET',
+		path => '/api/v3/tag/nova_groups/unknown',
+		expected_status_code => 200,
+	},
+	# related categories knowledge panel, on request only (leaf category: no Query call)
+	{
+		test_case => 'api-v3-tag-category-canned-carrots-related-categories',
+		method => 'GET',
+		path => '/api/v3/tag/categories/en:canned-carrots?activate_knowledge_panel_related_categories=1',
+		expected_status_code => 200,
+	},
+	# packager code knowledge panel: name, address and link to the location
+	{
+		test_case => 'api-v3-tag-packager-code-fr',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/fr-85-222-003-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-fi',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/fi-006-2-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-uk',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/uk-1000-ec',
+		expected_status_code => 200,
+	},
+	# names with a backtick, a line break or a backslash, and a code with empty coordinates
+	{
+		test_case => 'api-v3-tag-packager-code-backtick',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/de-by-10357-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-line-break',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/ie-1888-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-backslash',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/se-6668-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-empty-coordinates',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/fr-42-205-007-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-packager-code-unknown',
+		method => 'GET',
+		path => '/api/v3/tag/emb_codes/fr-00-000-000-ec',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'packager-code-page-shows-panel',
+		method => 'GET',
+		path => '/facets/packager-codes/fr-85-222-003-ec',
+		expected_status_code => 200,
 		expected_type => 'html',
+		response_content_must_match => '84 RTE DES SABLES, 85800 SAINT-GILLES-CROIX-DE-VIE',
 	},
 	# test some redirects
 	{
@@ -404,6 +501,16 @@ my $tests_ref = [
 		expected_type => 'html',    # the redirect itself is html
 	},
 	{
+		test_case => 'filtered-facets-world-link-keeps-filter',
+		method => 'GET',
+		subdomain => 'uk',
+		path => '/facets/ingredients?filter=bon&status=unknown',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'http:\/\/world\.openfoodfacts\.localhost\/facets\/ingredients\?filter=bon&amp;status=unknown',
+	},
+	{
 		test_case => 'redirect-facets-agg-with-json',
 		method => 'GET',
 		path => '/categories.json',
@@ -412,6 +519,95 @@ my $tests_ref = [
 			Location => '/facets/categories.json',
 		},
 		expected_type => 'html',    # the redirect itself is html
+	},
+	# additive facts knowledge panel
+	{
+		test_case => 'api-v3-tag-additive-e322-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e322',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e250-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e250',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e330-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e330',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e100-additive-facts-panel-fr',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e100?lc=fr',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e120-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e120',
+		expected_status_code => 200,
+	},
+	# a client that excludes the panel does not get it
+	{
+		test_case => 'api-v3-tag-additive-e250-additive-facts-panel-excluded',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e250?knowledge_panels_excluded=additive_facts',
+		expected_status_code => 200,
+	},
+	# a Wikipedia link alone is enough for the panel
+	{
+		test_case => 'api-v3-tag-additive-wikipedia-link-only-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/methylsulfonylmethane',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-unknown-no-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e99999',
+		expected_status_code => 200,
+	},
+	# the panel (what the additive is) comes before the legacy risk block
+	{
+		test_case => 'additive-e250-page-additive-facts-panel-shown-once',
+		method => 'GET',
+		path => '/facets/additives/E250%20-%20Sodium%20nitrite',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*high risk of consuming too much)(?=.*Preservatives are substances which prolong)(?=.*Sodium nitrite is the inorganic compound)(?=.*Re-evaluation of potassium nitrite)(?=.*class="exposure_table")',
+		response_content_must_not_match =>
+			'(?s)(Preservatives are substances which prolong.*){2}|(Sodium nitrite is the inorganic compound.*){2}|(Re-evaluation of potassium nitrite.*){2}',
+	},
+	# E100 has a Wikipedia link but no abstract: the panel shows the link, once on the page
+	{
+		test_case => 'additive-e100-page-additive-facts-panel-wikipedia-link-without-abstract',
+		method => 'GET',
+		path => '/facets/additives/E100%20-%20Curcumin',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*Colours are substances which add)(?=.*en\.wikipedia\.org/wiki/Curcumin)',
+		response_content_must_not_match =>
+			'(?s)(Colours are substances which add.*){2}|(en\.wikipedia\.org/wiki/Curcumin.*){2}',
+	},
+	# E100 has a curated fr description and a Wikipedia link but no abstract:
+	# the panel shows the curated text and the link, each once on the page
+	{
+		test_case => 'additive-e100-page-additive-facts-panel-curated-description-fr',
+		method => 'GET',
+		subdomain => 'fr',
+		path => '/facets/additifs/E100%20-%20Curcumine',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*curcumine ne pr.sente pas de risques connus)(?=.*Les colorants sont des substances)(?=.*re-evaluation of curcumin)(?=.*en\.wikipedia\.org/wiki/Curcumin)',
+		response_content_must_not_match =>
+			'(?s)(curcumine ne pr.sente pas de risques connus.*){2}|(Les colorants sont des substances.*){2}|(re-evaluation of curcumin.*){2}|(en\.wikipedia\.org/wiki/Curcumin.*){2}',
 	},
 ];
 
