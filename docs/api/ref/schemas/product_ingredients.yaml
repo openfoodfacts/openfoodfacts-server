@@ -114,6 +114,8 @@ properties:
   ingredients_without_ecobalyse_ids_n:
     type: integer
     description: Number of ingredients without a matching Ecobalyse ID.
+  ingredients_text:
+    type: string
     description: |
       Raw list of ingredients. This will get automatically
       parsed and get used to compute the Eco-Score or find allergens, etc..

@@ -332,9 +332,6 @@ components:
         nutrition_grade_fr_producer:
           $ref: "#/components/schemas/NutriscoreGrade"
           description: Legacy alias for `nutriscore_grade_producer`.
-        nutrition_score_debug:
-          type: string
-          description: Debug details for Nutri-Score calculation.
         nutrition_score_warning_fruits_vegetables_legumes_estimate_from_ingredients:
           type: number
           description: Estimated fruits, vegetables, and legumes percentage from ingredients when not explicitly provided.
