@@ -1191,7 +1191,7 @@ cs: bakterie mléčného kvašení, mléčné ferminty, mlékařská kultura, ml
 da: yoghurtkultur, starterkultur, mælkesyrekultur, mælkesyrekulturer, ostekulturer
 de: Milchfermenten, Milchsäurekulturen, Milchsäurebakterienkultur, Milchsäurebakterien, Käsekultur, Milchsäurebakterienkulturen, Joghurtkulturen, lebende Joghurtkulturen, Säuerungskulturen, milchsauer vergoren, Milchsäuerungskulturen, Milchsäurekultur, Käsereikulturen, Starterkultur, Starterkulturen, Biogarde-Markenkulturen, Milchfermente
 el: γαλακτικά ένζυμα, οξυγαλακτική καλλιέργεια, οξυγαλακτικές καλλιέργειες
-es: fermentos lácticos, fermentos lácteos, cultivos lácticos, ferments del yogur, cultivos de bacterias lácticas especificas, cultivos lácticos específicos
+es: fermentos lácticos, fermentos lácteos, cultivos lácticos, cultivos lácteos, ferments del yogur, fermentos de yogurt, fermento de yogurt, cepas de yogurt, cultivos de bacterias lácticas específicas, cultivos lácticos específicos
 et: juuretis
 fi: maitohappokäyte, maitohappokannat, maitohappoviljelmä, elävä jogurttiviljelmä, elävä jogurttibakteeriviljelmä, elävät jogurttibakteeriviljelmät, maitohappobakteeriviljelmä, maitohappobakteeriviljelmät, maitohappobakteerit, maitohappobakteerikanta, maitohappobakteerikannat, juustoviljelmä, juustoviljelmät, hapankulttuuri, jogurttihapate, maitohappobakteeri, käynnistin kulttuuri
 fr: ferment lactique, ferments lactique, ferments lactiques, ferment lactiques, culture de bactéries lactiques, cultures lactiques, ferment lactique du yaourt, ferments lactiques du yaourt, ferments vivants du yaourt, bactéries lactiques, ferments lactiques naturels, levain lactique
@@ -1219,7 +1219,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Lactic_acid_bacteria
 < en: microbial culture
 en: probiotic cultures
 de: probiotische Kulturen
-es: cultivos probióticos
+es: cultivos probióticos, cepas probióticas, bacterias probióticas
 fr: ferments probiotiques, cultures probiotiques
 hr: probiotičke kulture
 hu: probiotikus kultúrák, probiotikus kultúra, probiotikum kultúrák, probiotikum kultúra
@@ -1318,7 +1318,7 @@ en: bifidus, bifidus culture
 bg: бифидус
 ca: Bifidus, Bifidobacteri
 de: Bifidus
-es: bifidus, Bifidobacterium, bifidobacterias, cultivos bifidus
+es: bifidus, cultivos bifidus, bifidobacterium, bifidobacterias
 et: Bifidobakter
 fa: بیفیدوباکتر
 fi: bifidus, bifidus-viljelmä
@@ -1367,7 +1367,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Bifidobacterium_bifidum
 < en: bifidus
 en: Bifidobacterium lactis, Bifidobacterium animalis, B. lactis, B. animalis
 xx: Bifidobacterium lactis, B. lactis
-es: Bifidobacterium lactis, Bifidobacterium animalis sp lactis
+es: Bifidobacterium lactis, Bifidobacterium animalis sp lactis, Bifidobacterium animalis ssp. lactis
 hr: bifidobacterium animalis BB-12
 sv: Bifidobacterium lactis
 description:en: BIFIDOBACTERIUM ANIMALIS is a gram-positive, anaerobic, rod-shaped bacterium of the Bifidobacterium genus which can be found in the large intestines of humans. Both old names B. animalis and B. lactis are still used on product labels, as this species is frequently used as a probiotic. In most cases, which subspecies is used in the product is not clear. Several companies have attempted to trademark particular strains, and as a marketing technique, have invented scientific-sounding names for the strains.
@@ -1607,14 +1607,15 @@ wikipedia:en: https://en.wikipedia.org/wiki/Lactococcus_lactis
 < en: lactic ferments
 en: Lactococcus cremoris, Lactococcus lactis subsp. cremoris, Lactococcus lactis ssp. cremoris
 xx: Lactococcus cremoris, Lactococcus lactis subsp. cremoris, Lactococcus lactis ssp. cremoris
+es: Lactococcus cremoris
 
 < en: lactic ferments
 en: Leuconostoc mesenteroides
 xx: Leuconostoc mesenteroides
 
 < en: lactic ferments
-en: Streptococcus thermophilus, s.thermophilus
-xx: Streptococcus thermophilus, s.thermophilus
+en: Streptococcus thermophilus, S. thermophilus, Streptococcus salivarius subsp. thermophilus
+xx: Streptococcus thermophilus, S. thermophilus, Streptococcus salivarius subsp. thermophilus
 bg: streptococcus thermophilus, Streptococcus salivarius subsp. thermophilus
 de: Streptococcus thermophilus, Str. thermophilus
 es: Streptococcus thermophilus, thermophilus
@@ -4103,7 +4104,7 @@ cs: Jogurt
 da: Yoghurt
 de: Joghurt, Jogurt
 el: γιαούρτι
-es: Yogur
+es: yogur, yogurt
 fi: jogurtti, jukurtti, jugurtti
 fr: yaourt, yogourt, yahout, yoghourt
 hr: jogurt
@@ -37502,7 +37503,7 @@ cs: kakaová hmota
 da: kakaomasse
 de: Kakaomasse
 el: κακαόμαζα, μάζα κακάο, μάζα κακάου
-es: Pasta de cacao, masa del cacao, masa de cacao
+es: pasta de cacao, masa de cacao, masa del cacao, licor de cacao, licor de cocoa
 et: kakaomass, kakaopasta
 fi: kaakaomassa, kaakaomassaa
 fr: pâte de cacao, cacao en pâte, masse de cacao
@@ -98810,7 +98811,7 @@ da: fiber
 de: Faser, Nahrungsfasern
 el: ίνα, εδώδιμες ίνες
 eo: fibro
-es: fibra, fibra alimentaria, fibras vegetales
+es: fibra, fibra dietaria, fibras dietarias, fibra alimentaria, fibras alimentarias
 et: Kiud
 eu: zuntz
 fa: الیاف
