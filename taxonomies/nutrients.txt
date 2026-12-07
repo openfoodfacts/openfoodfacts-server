@@ -4617,8 +4617,8 @@ wikipedia:en: https://en.wikipedia.org/wiki/Silicon_dioxide
 
 zz: bicarbonate
 # "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
-xx: Bicarbonate, HCO3, HCO3−, HCO₃, HCO₃⁻
-en: Bicarbonate
+xx: Bicarbonate, Hydrogencarbonate, HCO3, HCO3−, HCO₃, HCO₃⁻
+en: Bicarbonate, Hydrogencarbonate
 bg: Бикарбонат
 cs: Bikarbonát
 da: Bicarbonat
@@ -4635,7 +4635,7 @@ it: Bicarbonato
 lt: Bikarbonatas
 lv: Bikarbonāts
 mt: Bikarbonat
-nl: Bicarbonaat
+nl: Bicarbonaat, Waterstofcarbonaat, Waterstofcarbonaten
 nl_be: Bicarbonaat
 pl: Wodorowęglan
 pt: Bicarbonato, Hidrogenocarbonatos, Hidrogenocarbonato
@@ -4782,12 +4782,6 @@ zh: 硝酸盐
 unit:en: mg
 wikidata:en: Q182168
 wikipedia:en: https://en.wikipedia.org/wiki/Nitrate
-
-# HCO3-
-zz: Hydrogencarbonate
-xx: Hydrogencarbonate
-en: Hydrogencarbonate
-nl: Waterstofcarbonaat, Waterstofcarbonaten
 
 # NO2-
 zz: Nitrite
