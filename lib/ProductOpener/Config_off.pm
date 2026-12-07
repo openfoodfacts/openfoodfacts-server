@@ -230,6 +230,15 @@ HTML
 	# Call the Ecobalyse API each time a product is updated or reprocessed (if ECOBALYSE_API_TOKEN is also set).
 	# Otherwise we only prepare the request payload, and the API is called only by update_all_products.pl --compute-ecobalyse
 	ecobalyse_call_api_on_product_update => $ENV{ECOBALYSE_CALL_API_ON_PRODUCT_UPDATE} // 0,
+	# Tags rules (rules/food/, lib/ProductOpener/TagsRules.pm), see docs/dev/explain-tags-rules.md
+	# Flavors without this setting do not run tags rules.
+	tags_rules => {
+		# Tag fields that rule conditions can test (e.g. "labels: en:organic")
+		condition_tag_fields => [qw(categories labels countries origins states)],
+		# Tag fields that rules can add tags to (stored in tags_sources.[field].rules).
+		# Data quality tags (data_quality_warnings, data_quality_info) can always be added.
+		add_tag_fields => [qw(categories)],
+	},
 );
 
 $options{export_limit} = 10000;
@@ -262,6 +271,12 @@ $options{users_who_can_upload_small_images} = {
 		teolemon
 		)
 };
+
+# Users whose tags fields edits through the API are stored in their own entry of tags_sources
+# instead of the default source, e.g. "some-bot-user" => "some-bot-source"
+# This works only if the user (usually a bot) writes using API v3.6+
+# and bases its updates on tags_sources.categories.<bot-source>.tags, and not categories_tags
+$options{users_tags_sources} = {"categories-llm-bot" => "predictions"};
 
 # edit rules
 # see ProductOpener::Products::process_product_edit_rules for documentation
