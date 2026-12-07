@@ -123,20 +123,20 @@ def load_forbidden_words(conf_path: Optional[str] = None) -> Dict[str, List[str]
         if ".." in Path(target_path).parts:
             raise ValueError(f"Unsafe path traversal in config path: {target_path}")
         if safe_path.is_file():
-          try:
-            with safe_path.open("r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line or line.startswith("#"):
-                        continue
-                    m = re.match(r"^([a-z]{2}):\s*(.+)$", line, re.IGNORECASE)
-                    if m:
-                        lang = m.group(1).lower()
-                        word = m.group(2).strip()
-                        if word:
-                            words_by_lang.setdefault(lang, []).append(word)
-        except Exception as e:
-            sys.stderr.write(f"Warning: could not read {target_path} ({e}), using default word list.\n")
+            try:
+                with safe_path.open("r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith("#"):
+                            continue
+                        m = re.match(r"^([a-z]{2}):\s*(.+)$", line, re.IGNORECASE)
+                        if m:
+                            lang = m.group(1).lower()
+                            word = m.group(2).strip()
+                            if word:
+                                words_by_lang.setdefault(lang, []).append(word)
+            except Exception as e:
+                sys.stderr.write(f"Warning: could not read {target_path} ({e}), using default word list.\n")
 
     if not words_by_lang:
         words_by_lang = {k: list(v) for k, v in DEFAULT_FORBIDDEN_WORDS.items()}
@@ -172,36 +172,36 @@ def load_allowlist(allowlist_path: Optional[str] = None) -> Tuple[Set[str], Set[
         if ".." in Path(target).parts:
             raise ValueError(f"Unsafe path traversal in allowlist path: {target}")
         if safe_allow.is_file():
-          try:
-            current_section = None
-            with safe_allow.open("r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line or line.startswith("#"):
-                        continue
-                    if line.startswith("[") and line.endswith("]"):
-                        current_section = line[1:-1].strip().lower()
-                        continue
+            try:
+                current_section = None
+                with safe_allow.open("r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith("#"):
+                            continue
+                        if line.startswith("[") and line.endswith("]"):
+                            current_section = line[1:-1].strip().lower()
+                            continue
 
-                    # Strip trailing comment
-                    val = line.split("#")[0].strip()
-                    if not val:
-                        continue
+                        # Strip trailing comment
+                        val = line.split("#")[0].strip()
+                        if not val:
+                            continue
 
-                    if current_section == "barcodes":
-                        allowed_barcodes.add(val)
-                    elif current_section == "patterns":
-                        clean_pat = canonical_key(val)
-                        if clean_pat:
-                            allowed_patterns.add(clean_pat)
-                    elif current_section == "country_rules":
-                        if ":" in val:
-                            w, countries_str = val.split(":", 1)
-                            w_norm = canonical_key(w)
-                            ctries = [c.strip().lower() for c in countries_str.split(",") if c.strip()]
-                            country_rules[w_norm] = ctries
-        except Exception as e:
-            sys.stderr.write(f"Warning: could not read allowlist {target}: {e}\n")
+                        if current_section == "barcodes":
+                            allowed_barcodes.add(val)
+                        elif current_section == "patterns":
+                            clean_pat = canonical_key(val)
+                            if clean_pat:
+                                allowed_patterns.add(clean_pat)
+                        elif current_section == "country_rules":
+                            if ":" in val:
+                                w, countries_str = val.split(":", 1)
+                                w_norm = canonical_key(w)
+                                ctries = [c.strip().lower() for c in countries_str.split(",") if c.strip()]
+                                country_rules[w_norm] = ctries
+            except Exception as e:
+                sys.stderr.write(f"Warning: could not read allowlist {target}: {e}\n")
 
     return allowed_barcodes, allowed_patterns, country_rules
 
