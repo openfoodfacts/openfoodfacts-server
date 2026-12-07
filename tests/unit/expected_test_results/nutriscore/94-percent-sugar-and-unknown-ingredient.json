@@ -39,33 +39,39 @@
             }
          ],
          "ingredients_coverage_percent" : 94,
-         "packaging" : [
-            {
-               "category" : "en:sugars",
-               "id" : "ada440c9-f18f-4df5-bac6-4145040320e0",
-               "name" : "Sugar, 1000g | Packaging System, Proxy Pack, Cardboard {FR} U",
-               "name_fr" : "Sachet en papier pour sucre - 1000g - Proxy"
-            }
-         ]
+         "ingredients_total_mass" : 94,
+         "packaging_skip_reason" : "unknown_product_quantity",
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g"
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
-                  "mass" : 94
+                  "elements" : [
+                     {
+                        "amount" : 0.094,
+                        "material" : {
+                           "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "sugar",
+                  "quantity" : 1
                }
             ],
-            "packaging" : [
-               {
-                  "amount" : 1,
-                  "id" : "ada440c9-f18f-4df5-bac6-4145040320e0"
-               }
-            ]
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
-      }
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "food_groups" : "en:sweets",
@@ -171,8 +177,9 @@
       "en:nutrition-fruits-vegetables-nuts-estimate-from-ingredients",
       "en:nutrition-no-fiber-or-fruits-vegetables-nuts",
       "en:nutrition-fruits-vegetables-legumes-estimate-from-ingredients",
+      "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
-      "en:ecobalyse-api-skipped",
+      "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a"
    ],

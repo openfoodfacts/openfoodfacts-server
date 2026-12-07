@@ -49,33 +49,39 @@
             }
          ],
          "ingredients_coverage_percent" : 100,
-         "packaging" : [
-            {
-               "category" : "en:ground-coffees",
-               "id" : "b227b85d-b77c-4a34-8a81-a1e17fcefbdf",
-               "name" : "Coffee (grounded), 250g | Packaging System, Proxy Pack, Plastic film {FR} U",
-               "name_fr" : "Sachet en plastique (PE) pour café moulu - 250g - Proxy"
-            }
-         ]
+         "ingredients_total_mass" : 100,
+         "packaging_skip_reason" : "unknown_product_quantity",
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g"
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "77be5f12-5124-4828-861c-9ce4ed3fa661",
-                  "mass" : 100
+                  "elements" : [
+                     {
+                        "amount" : 0.1,
+                        "material" : {
+                           "id" : "77be5f12-5124-4828-861c-9ce4ed3fa661"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "ground coffee",
+                  "quantity" : 1
                }
             ],
-            "packaging" : [
-               {
-                  "amount" : 1,
-                  "id" : "b227b85d-b77c-4a34-8a81-a1e17fcefbdf"
-               }
-            ]
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
-      }
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "food_groups" : "en:unsweetened-beverages",
@@ -154,8 +160,9 @@
       "en:nutriscore-not-computed",
       "en:nutrition-no-fruits-vegetables-nuts",
       "en:nutrition-no-fiber-or-fruits-vegetables-nuts",
+      "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
-      "en:ecobalyse-api-skipped",
+      "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a"
    ],

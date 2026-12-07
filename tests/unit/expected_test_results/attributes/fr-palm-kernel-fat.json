@@ -250,7 +250,7 @@
       {
          "attributes" : [
             {
-               "description" : "",
+               "description" : "La catégorie du produit doit être spécifiée pour déterminer le groupe NOVA.",
                "description_short" : "Degré de transformation des aliments inconnu",
                "grade" : "unknown",
                "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-unknown.svg",
@@ -290,7 +290,7 @@
             },
             {
                "description" : "Présence d'un ou plusieurs ingrédients à risque de déforestation, et risque fort au regard de leur quantité, origine et/ou labels.",
-               "description_short" : "Risque fort de déforestation",
+               "description_short" : "Haut risque de déforestation",
                "grade" : "e",
                "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-d.svg",
                "id" : "forest_footprint",
@@ -418,14 +418,22 @@
       "ecobalyse_input" : {
          "distribution" : "ambient",
          "ingredients" : [],
-         "ingredients_coverage_percent" : 0
+         "ingredients_coverage_percent" : 0,
+         "ingredients_total_mass" : 0,
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g"
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : []
+            "components" : [],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
       },
       "ecobalyse_skip_reason" : "insufficient_ingredients_coverage",
       "ecobalyse_skipped" : 1
@@ -775,6 +783,7 @@
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
       "en:ecobalyse-ingredients-matched-between-0-and-9",
+      "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-not-computed",
       "en:estimated-ingredients-with-product-opener",
       "en:forest-footprint-computed",

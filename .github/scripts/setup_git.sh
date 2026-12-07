@@ -14,7 +14,7 @@ echo -e "${CYAN}${BOLD}==> Configuring Git repository for CI...${RESET}"
 # Setup git for origin main branch
 echo -e "${CYAN}• Fetching origin/main branch metadata...${RESET}"
 git remote set-branches --add origin main
-git fetch --no-tags --prune --progress --no-recurse-submodules --depth=5 origin main
+git fetch --no-tags --prune --no-recurse-submodules --depth=5 origin main
 
 # Restore taxonomies dates for files in taxonomies
 # Here we restore dates from git for taxonomies to avoid rebuilding them all

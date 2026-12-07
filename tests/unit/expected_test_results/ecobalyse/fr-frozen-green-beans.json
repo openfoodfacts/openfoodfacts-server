@@ -35,7 +35,7 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
-         "distribution" : "ambient",
+         "distribution" : "frozen",
          "ingredients" : [
             {
                "ecobalyse_name" : "Haricots verts Origine Inconnue",
@@ -45,111 +45,44 @@
             }
          ],
          "ingredients_coverage_percent" : 100,
-         "packaging" : [
-            {
-               "category" : "en:frozen-foods",
-               "id" : "3b312971-e9a3-4da1-ad35-bb37a647310a",
-               "name" : "Vegetables cooked frozen, 500g | Packaging System, N0, All, Tray with cardboard case {FR} U",
-               "name_fr" : "Etui en carton et barquette en plastique (PP) pour légumes, surgelés - 500g"
-            }
-         ]
+         "ingredients_total_mass" : 100,
+         "packaging_skip_reason" : "unknown_product_quantity",
+         "preparation" : [
+            "freezing"
+         ],
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g"
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "a0d6909b-13ad-5ef5-bdbe-ecfbdc2c4788",
-                  "mass" : 100
+                  "elements" : [
+                     {
+                        "amount" : 0.1,
+                        "material" : {
+                           "id" : "a0d6909b-13ad-5ef5-bdbe-ecfbdc2c4788"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "haricots verts",
+                  "quantity" : 1
                }
             ],
-            "packaging" : [
-               {
-                  "amount" : 1,
-                  "id" : "3b312971-e9a3-4da1-ad35-bb37a647310a"
-               }
-            ]
-         },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
-      },
-      "ecobalyse_response" : {
-         "results" : {
-            "distribution" : {
-               "total" : {
-                  "ecs" : 0.284847
-               },
-               "transports" : {
-                  "air" : 0,
-                  "impacts" : {
-                     "ecs" : 2.4844
-                  },
-                  "road" : 0,
-                  "roadCooled" : 600,
-                  "sea" : 0,
-                  "seaCooled" : 0
-               }
-            },
-            "packaging" : {
-               "ecs" : 15.15
-            },
-            "perKg" : {
-               "ecs" : 395.722
-            },
-            "preparation" : {
-               "ecs" : 0
-            },
-            "preparedMass" : 0.09,
-            "recipe" : {
-               "ingredientsTotal" : {
-                  "ecs" : 6.696
-               },
-               "total" : {
-                  "ecs" : 17.6958
-               },
-               "totalBonusImpact" : {
-                  "cropDiversity" : 0,
-                  "hedges" : 0,
-                  "permanentPasture" : 0,
-                  "plotSize" : 0
-               },
-               "transform" : {
-                  "ecs" : 0
-               },
-               "transports" : {
-                  "air" : 0,
-                  "impacts" : {
-                     "ecs" : 10.9998
-                  },
-                  "road" : 0,
-                  "roadCooled" : 2660,
-                  "sea" : 0,
-                  "seaCooled" : 18000
-               }
-            },
-            "scoring" : {
-               "all" : 395.722,
-               "biodiversity" : 147.495,
-               "climate" : 117.286,
-               "health" : 45.354,
-               "resources" : 85.5801
-            },
-            "total" : {
-               "ecs" : 35.615
-            },
-            "totalMass" : 0.17354,
-            "transports" : {
-               "air" : 0,
-               "impacts" : {
-                  "ecs" : 13.4842
-               },
-               "road" : 0,
-               "roadCooled" : 3260,
-               "sea" : 0,
-               "seaCooled" : 18000
+            "consumptions" : [
+               "0048f6f5-5f8f-4a34-acde-4e0d909883d4"
+            ],
+            "distribution" : "a7b3d399-4c7b-4556-9826-a79f952feb7f",
+            "transportOptions" : {
+               "cooling" : true
             }
-         }
+         },
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
       },
-      "ecs" : 35.615
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "ingredients" : [
@@ -202,9 +135,9 @@
    "lc" : "fr",
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener",
+      "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
-      "en:ecobalyse-api-called",
-      "en:ecobalyse-api-success"
+      "en:ecobalyse-api-not-called"
    ],
    "testid" : "fr-frozen-green-beans",
    "unknown_ingredients_n" : 0

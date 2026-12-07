@@ -5,10 +5,11 @@ use JSON;
 
 use ProductOpener::PerlStandards;
 use ProductOpener::Test qw/init_expected_results compare_to_expected_results/;
-use ProductOpener::EnvironmentalImpact qw/estimate_environmental_impact_service/;
+use ProductOpener::EnvironmentalImpact qw/estimate_environmental_impact_service get_ecobalyse_reference_quantity/;
 use ProductOpener::Paths qw/ensure_dir_created_or_die/;
 use ProductOpener::ProductsTags qw/compute_field_tags/;
 use ProductOpener::Ingredients qw/extract_ingredients_from_text/;
+use ProductOpener::Units qw/normalize_product_quantity_and_serving_size/;
 use ProductOpener::LoadData qw/load_data/;
 
 load_data();
@@ -35,7 +36,7 @@ if (($update_expected_results) and (!$ENV{ECOBALYSE_API_TOKEN})) {
 	$update_expected_results = 0;
 }
 
-# If the 3rd argument of a test case is set to 1, it indicates that the Ecobalyse API call is skipped (for example, when there are no ingredients to send to Ecobalyse).
+# If the 3rd argument of a test case is set to 1, it indicates that the Ecobalyse API call is skipped (for example, when there are no ingredients to send to Ecobalyse, or when the product quantity is unknown).
 
 my @tests = (
 	[
@@ -67,24 +68,71 @@ my @tests = (
 		}
 	],
 	# Canned vegetables: matches canning transformation
+	# No product quantity: the request is prepared (without the packaging), but the API is not called
 	[
 		'fr-canned-green-beans',
 		{
 			lc => "fr",
 			ingredients_text => "haricots verts, eau, sel",
 			categories => "légumes en conserve",
-		}
+		},
+		1
 	],
 	# Frozen green beans: matches freezing transformation
+	# No product quantity: the request is prepared (without the packaging), but the API is not called
 	[
 		'fr-frozen-green-beans',
 		{
 			lc => "fr",
 			ingredients_text => "haricots verts",
 			categories => "haricots verts surgelés",
+		},
+		1
+	],
+	# Same with a product quantity
+	[
+		'fr-frozen-green-beans-1kg',
+		{
+			lc => "fr",
+			ingredients_text => "haricots verts",
+			categories => "haricots verts surgelés",
+			quantity => "1 kg",
+		}
+	],
+	# No product quantity and no packaging: the API is not called
+	[
+		'fr-apricots-no-quantity-no-packaging',
+		{
+			lc => "fr",
+			ingredients_text => "abricots",
+		},
+		1
+	],
+	# Cooked meal with many ingredients: cooking is applied to each ingredient,
+	# except red wine (Ecobalyse ingredient in L, transformations are in kg),
+	# ingredients listed twice (beef, water, salt) are merged
+	[
+		'fr-chili-con-carne',
+		{
+			lc => "fr",
+			categories => "chili con carne",
+			ingredients_text =>
+				"Riz long cuit 31%, haricots rouges 22% (haricots, eau, sel), eau, viande de boeuf 12%, concentré de tomates 4,2%, poivrons rouges 3,8%, oignons 3,5%, vin rouge, tomates 1,9% (tomates, jus de tomates, jus de citron concentré), huile de colza, amidon de riz, épices 0,7%, sel, ail",
+			quantity => "300 g",
 		}
 	],
 );
+
+# Reference quantity of product for which we send the ingredients to Ecobalyse
+is([get_ecobalyse_reference_quantity({product_quantity => 500, product_quantity_unit => "g"})],
+	[500, "g", "product_quantity"]);
+is([get_ecobalyse_reference_quantity({product_quantity => 750, product_quantity_unit => "ml"})],
+	[750, "ml", "product_quantity"]);
+# Unknown or unlikely product quantities: 100 g or 100 ml depending on the nutrition data
+is([get_ecobalyse_reference_quantity({})], [100, "g", "default"]);
+is([get_ecobalyse_reference_quantity({product_quantity => 0.5, product_quantity_unit => "g"})], [100, "g", "default"]);
+is([get_ecobalyse_reference_quantity({product_quantity => 2, product_quantity_unit => "unit"})], [100, "g", "default"]);
+is([get_ecobalyse_reference_quantity({nutrition => {aggregated_set => {per => "100ml"}}})], [100, "ml", "default"]);
 
 # For each test, when the expected results are updated, the Ecobalyse mock response is saved to a file name [testid].json
 
@@ -100,7 +148,7 @@ if (!$update_expected_results) {
 				my ($url_recipe, $payload_ref, $testid) = @_;
 				my $mock_response_file = "$expected_result_dir/$testid.ecobalyse.json";
 				my $response_data = '';
-				if (open(my $mock_response, "<:encoding(UTF-8)", $mock_response_file)) {
+				if (open(my $mock_response, "<:raw", $mock_response_file)) {
 					local $/;    #Enable 'slurp' mode
 					$response_data = <$mock_response>;
 					print STDERR "Ecobalyse mock response loaded from $mock_response_file\n";
@@ -133,6 +181,7 @@ foreach my $test_ref (@tests) {
 		compute_field_tags($product_ref, $product_ref->{lc}, "categories");
 	}
 
+	normalize_product_quantity_and_serving_size($product_ref);
 	extract_ingredients_from_text($product_ref);
 
 	# Run the environmental impact estimation service, which will prepare the Ecobalyse request payload
@@ -144,6 +193,9 @@ foreach my $test_ref (@tests) {
 
 	# Note: extract_ingredients_from_text will create fields allergens/traces_from_ingredients
 	# Those are kept in the unit tests, but in real processing, they are then removed by detect_allergens_from_text
+
+	# The time of the results changes at each run
+	delete $product_ref->{environmental_impact}{ecobalyse_results_t} if defined $product_ref->{environmental_impact};
 
 	compare_to_expected_results($product_ref, "$expected_result_dir/$testid.json", $update_expected_results);
 
