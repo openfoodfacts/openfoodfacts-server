@@ -1636,7 +1636,7 @@ while (my $product_ref = $cursor->next) {
 
 				# Store data to mongodb only if the product belongs to this server's collection
 				my $target_server = get_server_for_product($product_ref);
-				my $target_db     = $options{other_servers}{$target_server}{mongodb} // $target_server;
+				my $target_db = $options{other_servers}{$target_server}{mongodb} // $target_server;
 				if (!$server_options{private_products} && $target_db ne $mongodb) {
 					print STDERR ". Skipping MongoDB write (product_type belongs to $target_server)";
 				}
