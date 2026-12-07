@@ -96,8 +96,6 @@ properties:
       for the product main language (`lang`), `ingredients_lc=lang`, otherwise we look at
       `ingredients_text` fields for other languages and set `ingredients_lc` to the first
       non-empty `ingredient_text`.
-  ingredients_text:
-    type: string
   ingredients_without_ciqual_codes:
     type: array
     description: List of ingredient taxonomy IDs without a matching CIQUAL food code.
