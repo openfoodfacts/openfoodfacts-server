@@ -78,7 +78,7 @@ use Encode qw(decode_utf8 encode_utf8);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::HTTP qw/create_user_agent/;
-use ProductOpener::Tags qw/is_a get_taxonomy_tag_level get_property get_inherited_property/;
+use ProductOpener::Tags qw/is_a get_taxonomy_tag_depth get_property get_inherited_property/;
 use ProductOpener::ProductsTags qw/get_inherited_property_from_categories_tags add_tag remove_tag/;
 use File::Basename qw/dirname/;
 use Scalar::Util qw/looks_like_number/;
@@ -1018,8 +1018,8 @@ categories, packaging materials, shapes and quantity.
 The match is scored with the following weighted factors:
 - Material match: 100 (exact), 80 (is_a parent/child in either direction), 0
 - Shape match: 70 (exact), 56 (is_a parent/child in either direction), 0
-- Category specificity: raw taxonomy level (0-10) of the matched category,
-  via get_taxonomy_tag_level() (0 for category-less entries)
+- Category specificity: taxonomy depth of the matched category, capped at 10,
+  via get_taxonomy_tag_depth() (0 for category-less entries): the most specific category wins
 - Quantity: 0-5, see _quantity_match_score()
 - Tiebreaker: when total scores are equal, the entry with the closest quantity wins,
   then the entry with the smallest id (so that the result does not depend on the order of the candidates)
@@ -1111,10 +1111,12 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 			}
 		}
 
-		# Category specificity: raw taxonomy level (0 for category-less entries)
+		# Category specificity: taxonomy depth, higher for more specific categories (0 for category-less entries)
+		# Capped at 10 so that it cannot outweigh a difference in material or shape match
 		my $cat_level = 0;
 		if ($entry_ref->{categories_tagid} and $entry_ref->{categories_tagid} ne '') {
-			$cat_level = get_taxonomy_tag_level('categories', $entry_ref->{categories_tagid});
+			$cat_level = get_taxonomy_tag_depth('categories', $entry_ref->{categories_tagid});
+			$cat_level = 10 if $cat_level > 10;
 		}
 
 		# Skip category less entries if there was no match on material and shape
