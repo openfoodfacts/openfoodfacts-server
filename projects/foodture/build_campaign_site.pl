@@ -800,6 +800,7 @@ my %l1_to_aisle = (
 	'Vegetables and vegetable products' => 'Fruits & Vegetables',
 	'Starchy roots or tubers and products thereof, sugar plants' => 'Fruits & Vegetables',
 	'Milk and dairy products' => 'Dairy & Eggs',
+	'Eggs and egg products' => 'Dairy & Eggs',
 	'Meat and meat products' => 'Meat & Poultry',
 	'Fish and seafood' => 'Fish & Seafood',
 	'Alternative products (outside of FoodEx)' => 'Plant-based Alternatives',
@@ -822,8 +823,8 @@ sub aisle_of ($r) {
 	my $cat = $r->{off_category} // '';
 	my $name = lc($r->{foodex2_name} // '');
 	return 'Bakery, Cereals & Pasta' if $cat eq 'en:pizza-dough';
-	return 'Snacks & Sweets'
-		if ($l2 eq 'Fine bakery wares') or ($l2 eq 'Fried or extruded cereal, seed or root-based products');
+	return 'Snacks & Sweets' if $l2 eq 'Fine bakery wares';
+	return 'Snacks & Sweets' if $l2 eq 'Fried or extruded cereal, seed or root-based products';
 	return 'Plant-based Alternatives' if $l2 eq 'Meat and dairy imitates';
 	return 'Health & Supplements' if $l2 eq 'Food supplements and similar preparations';
 	return $l1_to_aisle{$l1} if exists $l1_to_aisle{$l1};
