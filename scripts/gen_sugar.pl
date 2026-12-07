@@ -520,7 +520,7 @@ h1 {
 	color:#aff;
 }
 
-@media (max-width: 960px) {
+\@media (max-width: 960px) {
 	#page {
 		padding: 0 15px 30px 15px;
 	}
@@ -573,7 +573,7 @@ h1 {
 	}
 }
 
-@media (max-width: 480px) {
+\@media (max-width: 480px) {
 	#cubes {
 		font-size: 40px;
 	}
