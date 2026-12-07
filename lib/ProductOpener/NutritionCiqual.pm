@@ -168,9 +168,23 @@ sub _load_ciqual_version ($ciqual_csv_file) {
 		# read headers to populate @nutrients, corresponding to each columns
 		foreach my $nutrient (@$header_row_ref) {
 			# Normalize header text for both English and French
+			# The 2025 table headers contain line breaks, and units like "(g 100g)" instead of "(g/100g)"
+			$nutrient =~ s/\s+/ /g;
+			$nutrient =~ s/\((\w+) 100 ?g\)/($1\/100g)/;
 			$nutrient =~ s/\/100 g/\/100g/g;
-			$nutrient =~ s/^Energy.*\((.*)$/Energy ($1/;
-			$nutrient =~ s/^Energie.*\((.*)$/Energy ($1/;
+
+			# Energy: keep the columns computed with the factors of the EU Regulation 1169/2011 (used on labels)
+			# as energy-kj and energy-kcal, and skip the columns computed with Jones factors
+			if ($nutrient =~ /^Energ/) {
+				if ($nutrient =~ /(Regulation|Règlement).*\((kJ|kcal)\/100g\)/i) {
+					my $unit = lc($2);
+					$nutrient = "energy-$unit ($unit/100g)";
+				}
+				else {
+					$col++;
+					next;
+				}
+			}
 
 			if ($nutrient =~ /\s+\((g|mg|mcg|kj|kcal)\/100g\)/) {
 				my $nutrient_name = $`;
