@@ -123,8 +123,8 @@ def load_forbidden_words(conf_path: Optional[str] = None) -> Dict[str, List[str]
         if ".." in Path(target_path).parts:
             raise ValueError(f"Unsafe path traversal in config path: {target_path}")
         if safe_path.is_file():
-            try:
-                with safe_path.open("r", encoding="utf-8") as f:
+          try:
+            with safe_path.open("r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line or line.startswith("#"):
@@ -172,9 +172,9 @@ def load_allowlist(allowlist_path: Optional[str] = None) -> Tuple[Set[str], Set[
         if ".." in Path(target).parts:
             raise ValueError(f"Unsafe path traversal in allowlist path: {target}")
         if safe_allow.is_file():
-            try:
-                current_section = None
-                with safe_allow.open("r", encoding="utf-8") as f:
+          try:
+            current_section = None
+            with safe_allow.open("r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line or line.startswith("#"):
