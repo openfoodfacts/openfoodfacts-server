@@ -287,6 +287,18 @@ sub decode_json_request_body ($request_ref) {
 				}
 			);
 		}
+		elsif (ref($request_ref->{body_json}) ne 'HASH') {
+			my $body = delete $request_ref->{body_json};
+			$log->error("JSON body must be an object", {body => $body}) if $log->is_error();
+			add_error(
+				$request_ref->{api_response},
+				{
+					message => {id => "invalid_type_must_be_object"},
+					field => {id => "body", value => $request_ref->{body}},
+					impact => {id => "failure"},
+				}
+			);
+		}
 	}
 	return;
 }
