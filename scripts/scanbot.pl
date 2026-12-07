@@ -24,7 +24,7 @@
 # filtered by the app:
 # grep "Official Android App" nginx.access2.log | grep Scan > android_app.log
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use CGI::Carp qw(fatalsToBrowser);
@@ -33,18 +33,21 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
 use ProductOpener::Store qw/retrieve_object store_object object_exists write_json/;
 use ProductOpener::Texts qw/:all/;
-use ProductOpener::Tags qw/add_tags_to_field canonicalize_taxonomy_tag/;
+use ProductOpener::Tags qw/canonicalize_taxonomy_tag/;
+use ProductOpener::ProductsTags qw/generate_field_tags_from_all_sources set_field_input_tags_for_source/;
 use ProductOpener::Users qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Lang qw/:all/;
 use ProductOpener::Mail qw/:all/;
-use ProductOpener::Products qw/product_path product_path_from_id retrieve_product store_product/;
+use ProductOpener::Products
+	qw/get_source_for_site_and_org product_path product_path_from_id retrieve_product store_product/;
 use ProductOpener::Food qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Data qw/get_products_collection/;
 use ProductOpener::GeoIP;
 use ProductOpener::HTTP qw/create_user_agent/;
+use ProductOpener::Redis qw/push_product_update_to_redis/;
 
 use CGI qw/:cgi :form escapeHTML/;
 use URI::Escape::XS;
@@ -65,7 +68,7 @@ GetOptions(
 	'add-countries' => \$add_countries,
 );
 
-if ((not defined $year) or not((defined $update_popularity) or (defined $update_scans))) {
+if ((not defined $year) or not(1 or (defined $update_popularity) or (defined $update_scans))) {
 	print STDERR <<USAGE
 scanbot.pl processes nginx log files that have been filtered to keep only the OFF apps scans for a particular year.
 
@@ -115,20 +118,28 @@ my $output_dir = "$BASE_DIRS{PRIVATE_DATA}/scanbot.$year";
 ensure_dir_created_or_die($output_dir);
 
 my %ips = ();
+my $lines = 0;
 
 while (<STDIN>) {
 	my $line = $_;
-	my $ip = $_;
-	$ip =~ s/\s.*//;
-	chomp($ip);
+	# The IP field is the X-Forwarded-For header, which can contain a list of IPs (e.g. "1.2.3.4, 1.2.3.4"
+	# or "1.2.3.4, 5.6.7.8"). Keep the last one: it is added by our proxies, while the first ones
+	# can be sent by the client (and spoofed).
+	my $ip = '';
+	if ($line =~ /^([^\s,]+(?:,\s*[^\s,]+)*)\s/) {
+		$ip = (split(/,\s*/, $1))[-1];
+	}
+	$lines++;
 
 	# Get the product code e.g. "GET /api/v0/product/4548022405787.json?fields=image_front_small_url,product_name HTTP/2.0"
-	if ($line =~ / \/api\/v(?:[^\/]+)\/product\/(\d+)/) {
+	# or now: "GET /cgi/display.pl?/api/v3/product/6111242101852/?lc=fr&tags_lc=fr&cc=ma&fields=product_name%2Cproduct_name_languages%2Cbrands%2Ccode%2Cproduct_type%2Cnutrition_grade_fr%2Cimage_ [..]
+	if ($line =~ /(?: |\/cgi\/display.pl\?)\/api\/v(?:[^\/]+)\/product\/(\d+)/) {
 
 		my $code = $1;
 
 		# Skip bogus codes
 
+		($code =~ /^0*$/) and next;
 		($code eq "1") and next;
 		($code eq "15600703") and next;
 
@@ -144,7 +155,7 @@ while (<STDIN>) {
 	}
 }
 
-print STDERR "Loaded scan logs: $scans scans\n";
+print STDERR "Loaded scan logs: $scans scans from $lines lines\n";
 
 my $changed_products = 0;
 my $added_countries = 0;
@@ -402,7 +413,14 @@ foreach my $code (sort {$codes{$b}{u} <=> $codes{$a}{u} || $codes{$b}{n} <=> $co
 			}
 
 			# Add countries tags based on scans
-			my $current_countries = $product_ref->{'countries'};
+
+			# Regenerate countries_tags from the input tags of all sources, and remove fields from the old tags schema:
+			# a previous version of scanbot set them with add_tags_to_field(), which replaced countries_tags
+			# with only the added countries
+			delete @{$product_ref}{qw(countries countries_hierarchy countries_lc)};
+			generate_field_tags_from_all_sources($product_ref, "countries");
+
+			my $current_countries = join(",", @{$product_ref->{countries_tags} // []});
 
 			my %existing = ();
 			foreach my $countryid (@{$product_ref->{countries_tags}}) {
@@ -437,8 +455,11 @@ foreach my $code (sort {$codes{$b}{u} <=> $codes{$a}{u} || $codes{$b}{n} <=> $co
 					# Do not add countries for products with a code beginning by 2
 					# (codes can be reused by different companies in different countries)
 					if (($add_countries) and ($code !~ /^(02|2)/) and (not exists $existing{$country})) {
-						print "- adding $country to $product_ref->{countries}\n";
-						add_tags_to_field($product_ref, "en", "countries", $country);
+						print "- adding $country to $current_countries\n";
+						# Add the country to the existing countries of the default source ("packaging" on the public platform)
+						# so that it can be removed by users like any other country
+						set_field_input_tags_for_source($product_ref, "en", "countries", get_source_for_site_and_org(),
+							$country, 1);
 						$bot .= "+$country ";
 						$added_countries++;
 						$added_countries_list .= $country . ',';
@@ -568,4 +589,12 @@ close $PRODUCTS;
 close $LOG;
 
 print "products: $i - scans: $scans\n";
+
+foreach my $country_code (
+	sort {$countries_for_all_products{$a} <=> $countries_for_all_products{$b}}
+	keys %countries_for_all_products
+	)
+{
+	print "$country_code: $countries_for_all_products{$country_code}\n";
+}
 

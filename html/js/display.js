@@ -19,7 +19,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 /* eslint-disable no-undefined */
-/*exported lang countries*/
+/* exported lang countries */
+/* global _paq */
 
 
 function doWebShare(e) {
@@ -27,13 +28,23 @@ function doWebShare(e) {
 
     if (!window.isSecureContext || navigator.share === undefined) {
         console.error('Error: Unsupported feature: navigator.share');
-
+        
         return;
     }
 
     const title = this.title;
     const url = this.href;
-    navigator.share({ title: title, url: url }).then(() => console.info('Successfully sent share'), (error) => console.error('Error sharing: ' + error));
+
+    navigator.share({ title: title, url: url }).then(
+        () => {
+            console.info('Successfully sent share');
+
+            if (typeof _paq !== 'undefined') {
+                _paq.push(['trackEvent', 'product', 'share', 'product page']);
+            }
+        },
+        (error) => console.error('Error sharing: ' + error)
+    );
 }
 
 function onLoad() {
@@ -139,6 +150,16 @@ $(function () {
                     results: results
                 };
             }
+        }
+    }).on("select2:open", function () {
+        const countrySelect = $(this);
+        const select2 = countrySelect.data('select2');
+        if (select2 && select2.dropdown && select2.dropdown.$search) {
+            const searchLabel = countrySelect.attr('data-search-placeholder');
+            select2.dropdown.$search.attr({
+                placeholder: searchLabel,
+                'aria-label': searchLabel
+            });
         }
     }).on("select2:select", function (e) {
         let subdomain = e.params.data.id;
