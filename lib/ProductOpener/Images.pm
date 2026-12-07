@@ -895,7 +895,10 @@ Used to return some debug information to the caller.
 
 =cut
 
-sub process_image_upload ($product_ref, $imagefield, $user_id, $time, $comment, $imgid_ref, $debug_string_ref, $skip_min_size = 0) {
+sub process_image_upload (
+	$product_ref, $imagefield, $user_id, $time,
+	$comment,     $imgid_ref,  $debug_string_ref, $skip_min_size = 0
+) {
 
 	# $time = shift  ->  usually current time (images just uploaded), except for images moved from another product
 	# $imgid_ref = shift  ->  to return the imgid (new image or existing image)
@@ -1202,23 +1205,29 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 				if (defined $latest_product_ref->{images}{uploaded}) {
 					$product_ref->{images} //= {};
 					$product_ref->{images}{uploaded} //= {};
-					foreach my $other_imgid (keys %{$latest_product_ref->{images}{uploaded}}) {
-						$product_ref->{images}{uploaded}{$other_imgid} //= $latest_product_ref->{images}{uploaded}{$other_imgid};
+					my $latest_uploaded = $latest_product_ref->{images}{uploaded};
+					my $cur_uploaded    = $product_ref->{images}{uploaded};
+					foreach my $other_imgid (keys %{$latest_uploaded}) {
+						$cur_uploaded->{$other_imgid} //= $latest_uploaded->{$other_imgid};
 					}
 				}
 				if (defined $latest_product_ref->{images}{selected}) {
 					$product_ref->{images}{selected} //= {};
-					foreach my $type (keys %{$latest_product_ref->{images}{selected}}) {
-						foreach my $image_lc (keys %{$latest_product_ref->{images}{selected}{$type}}) {
-							$product_ref->{images}{selected}{$type}{$image_lc} //= $latest_product_ref->{images}{selected}{$type}{$image_lc};
+					my $latest_selected = $latest_product_ref->{images}{selected};
+					my $cur_selected    = $product_ref->{images}{selected};
+					foreach my $type (keys %{$latest_selected}) {
+						foreach my $image_lc (keys %{$latest_selected->{$type}}) {
+							$cur_selected->{$type}{$image_lc} //= $latest_selected->{$type}{$image_lc};
 						}
 					}
 				}
-				if (defined $latest_product_ref->{max_imgid} && (!defined $product_ref->{max_imgid} || $latest_product_ref->{max_imgid} > $product_ref->{max_imgid})) {
-					$product_ref->{max_imgid} = $latest_product_ref->{max_imgid};
+				my $latest_max = $latest_product_ref->{max_imgid};
+				if (defined $latest_max && (!defined $product_ref->{max_imgid} || $latest_max > $product_ref->{max_imgid})) {
+					$product_ref->{max_imgid} = $latest_max;
 				}
-				if (defined $latest_product_ref->{rev} && (!defined $product_ref->{rev} || $latest_product_ref->{rev} > $product_ref->{rev})) {
-					$product_ref->{rev} = $latest_product_ref->{rev};
+				my $latest_rev = $latest_product_ref->{rev};
+				if (defined $latest_rev && (!defined $product_ref->{rev} || $latest_rev > $product_ref->{rev})) {
+					$product_ref->{rev} = $latest_rev;
 				}
 			}
 
@@ -1789,7 +1798,9 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 			if (!defined $product_ref->{max_imgid} || $imgid > $product_ref->{max_imgid}) {
 				$product_ref->{max_imgid} = $imgid;
 			}
-			$log->info("process_image_crop: auto-recovered missing uploaded image $imgid from disk for product $product_id");
+			$log->info(
+				"process_image_crop: auto-recovered missing uploaded image $imgid from disk for product $product_id"
+			);
 		}
 		else {
 			$log->error("image not found", {product_id => $product_id, imgid => $imgid}) if $log->is_error();

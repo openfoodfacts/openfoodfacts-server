@@ -1545,7 +1545,10 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 		# The product was updated concurrently after this product reference was loaded.
 		# Preserve any concurrently uploaded images to prevent race-condition data loss (issue #12039)
 		my $latest_product_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/product");
-		if ($latest_product_ref && defined $latest_product_ref->{images} && defined $latest_product_ref->{images}{uploaded}) {
+		if (   $latest_product_ref
+			&& defined $latest_product_ref->{images}
+			&& defined $latest_product_ref->{images}{uploaded})
+		{
 			$product_ref->{images} //= {};
 			$product_ref->{images}{uploaded} //= {};
 			my $target_image_dir = "$BASE_DIRS{PRODUCTS_IMAGES}/$path";
@@ -1562,8 +1565,9 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 			}
 
 			if (defined $latest_product_ref->{max_imgid}) {
-				if (!defined $product_ref->{max_imgid} || $latest_product_ref->{max_imgid} > $product_ref->{max_imgid}) {
-					$product_ref->{max_imgid} = $latest_product_ref->{max_imgid};
+				my $latest_max = $latest_product_ref->{max_imgid};
+				if (!defined $product_ref->{max_imgid} || $latest_max > $product_ref->{max_imgid}) {
+					$product_ref->{max_imgid} = $latest_max;
 				}
 			}
 		}
@@ -1934,7 +1938,10 @@ sub reconcile_phantom_selected_images ($product_ref) {
 						$product_ref->{max_imgid} = $imgid;
 					}
 					$reconciled++;
-					$log->info("reconcile_phantom_selected_images: restored phantom selected image $imgid (${type}_${lc}) for product " . ($product_ref->{code} // ''));
+					my $prod_code = $product_ref->{code} // '';
+					$log->info(
+						"reconcile_phantom_selected_images: restored phantom selected image $imgid (${type}_${lc}) for product $prod_code"
+					);
 				}
 			}
 		}

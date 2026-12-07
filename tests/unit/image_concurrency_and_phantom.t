@@ -24,9 +24,7 @@ local $BASE_DIRS{PRODUCTS} = "$temp_dir/products";
 local $BASE_DIRS{PRODUCTS_IMAGES} = "$temp_dir/products_images";
 local $BASE_DIRS{DELETED_IMAGES} = "$temp_dir/deleted_images";
 
-ensure_dir_created_or_die($BASE_DIRS{PRODUCTS});
-ensure_dir_created_or_die($BASE_DIRS{PRODUCTS_IMAGES});
-ensure_dir_created_or_die($BASE_DIRS{DELETED_IMAGES});
+make_path($BASE_DIRS{PRODUCTS}, $BASE_DIRS{PRODUCTS_IMAGES}, $BASE_DIRS{DELETED_IMAGES});
 
 # =========================================================================
 # Test 1: reconcile_phantom_selected_images (#1866)
