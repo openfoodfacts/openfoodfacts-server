@@ -461,4 +461,37 @@ foreach my $test_ref (@uploaded_images_misc_tags_tests) {
 		[], 'uploaded image count tags are not exposed as product states');
 }
 
+# Test product_titleid and product_url length capping
+is(product_titleid({code => '7290098414916'}), '', 'empty product name and brand yields empty titleid');
+is(
+	product_url({code => '7290098414916'}),
+	'/product/7290098414916',
+	'product_url omits slug when titleid is empty'
+);
+is(
+	product_titleid({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'nutella-ferrero',
+	'normal product name and brand are kept intact in titleid'
+);
+is(
+	product_url({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'/product/7290098414916/nutella-ferrero',
+	'normal product_url includes full titleid'
+);
+is(
+	product_titleid({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'z' x 200,
+	'overlong product titleid is truncated to 200 characters'
+);
+is(
+	product_url({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'/product/7290098414916/' . ('z' x 200),
+	'product_url truncates overlong slug to 200 characters'
+);
+is(
+	product_titleid({code => '7290098414916', product_name => 'a' x 199, brands => 'bb'}),
+	'a' x 199,
+	'trailing hyphen after truncation is stripped from titleid'
+);
+
 done_testing();
