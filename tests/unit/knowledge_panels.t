@@ -374,6 +374,52 @@ foreach my $ingredients_nutrition_first (0, 1) {
 	}
 }
 
+# The collapsed card summaries list every item that varies by product, without unknown or good ingredient analysis items
+my $spread_ingredients
+	= "sugar, palm oil, hazelnuts 13%, skimmed milk powder 8.7%, fat-reduced cocoa 7.4%, emulsifier: lecithins (soya), vanillin";
+my $spread_health
+	= ["Nutri-Score unknown", "Ultra-processed foods", "1 additive", "Palm oil", "Non-vegan", "Maybe vegetarian"];
+foreach my $test_ref (
+	[
+		"spread",
+		{ingredients_text => $spread_ingredients},
+		$spread_health,
+		["Green-Score F", "Equal to driving 4.7 km in a petrol car", "Contains palm oil", "High risk of deforestation"]
+	],
+	[
+		"spread with origins",
+		{ingredients_text => $spread_ingredients, origins_tags => ["en:france"]},
+		$spread_health,
+		[
+			"Green-Score D",
+			"Equal to driving 4.7 km in a petrol car",
+			"Origins of ingredients with a high impact",
+			"Contains palm oil",
+			"High risk of deforestation"
+		]
+	],
+	["no ingredients", {}, ["Nutri-Score unknown"], ["Green-Score E", "Equal to driving 4.7 km in a petrol car"]],
+	)
+{
+	my ($name, $fields_ref, $health_ref, $environment_ref) = @$test_ref;
+	my $product_ref = {
+		lc => "en",
+		categories_tags => ["en:hazelnut-spreads"],
+		nutrition => {aggregated_set => {nutrients => {energy => {value => 2252}, sugars => {value => 56.3}}}},
+		%$fields_ref,
+	};
+	analyze_and_enrich_product_data($product_ref, get_initialized_response());
+	my $options_ref = {};
+	initialize_knowledge_panels_options($options_ref, {});
+	$options_ref->{activate_knowledge_panels_ingredients_nutrition_first} = 1;
+	create_knowledge_panels($product_ref, "en", "world", $options_ref, {});
+	my $panels_ref = $product_ref->{knowledge_panels_en};
+	is([split(/\n/, $panels_ref->{health_card}{title_element}{subtitle} // '')],
+		$health_ref, "$name: health card summary");
+	is([split(/\n/, $panels_ref->{environment_card}{title_element}{subtitle} // '')],
+		$environment_ref, "$name: environment card summary");
+}
+
 # Open Products Facts: no empty health card for products like toilet paper or batteries
 # https://github.com/openfoodfacts/openfoodfacts-server/issues/12683
 {
