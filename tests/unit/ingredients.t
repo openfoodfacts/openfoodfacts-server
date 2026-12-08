@@ -190,6 +190,23 @@ my @tests = (
 			ingredients_text => "Emulsifying (INS 471, INS 477) & Stabilizing Agents (INS 412, INS 410)"
 		}
 	],
+	# additive numbers without E or INS in brackets after an additive class, as on labels from India
+	[
+		'en-additive-numbers-without-e',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Wheat flour, sugar, edible vegetable oil (palm), raising agents [503(ii), 500(ii) & 341 (i)], acidity regulators [270,296], emulsifiers (322(i) & 471), humectant (451(i)), colours (150d, 110), iodised salt"
+		}
+	],
+	# same on labels from Australia, with "food acid"
+	[
+		'en-au-additive-numbers-without-e',
+		{
+			lc => "en",
+			ingredients_text => "Sugar, glucose syrup, gelatine, food acid (330), flavours, colours (129, 133)"
+		}
+	],
 	# FR * label
 	[
 		"fr-starred-label",
