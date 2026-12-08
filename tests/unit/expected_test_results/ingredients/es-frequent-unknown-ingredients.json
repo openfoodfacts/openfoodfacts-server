@@ -164,12 +164,12 @@
                "ciqual_proxy_food_code" : "31016",
                "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
                "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
-               "id" : "en:sugar",
+               "id" : "en:sugar-coating",
                "is_in_taxonomy" : 1,
                "percent_estimate" : 0,
                "text" : "azúcar",
                "vegan" : "maybe",
-               "vegetarian" : "yes"
+               "vegetarian" : "maybe"
             },
             {
                "ciqual_proxy_food_code" : "18100",
@@ -356,7 +356,7 @@
       "en:salt",
       "en:breadcrumbs",
       "en:water",
-      "en:sugar",
+      "en:sugar-coating",
       "en:cocoa"
    ],
    "ingredients_percent_analysis" : -1,
@@ -418,6 +418,7 @@
       "en:flour",
       "en:salt",
       "en:water",
+      "en:sugar-coating",
       "en:sugar",
       "en:disaccharide",
       "en:added-sugar",
