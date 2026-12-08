@@ -695,7 +695,9 @@ sl: želatina, jedilna želatina
 sr: jestivi želatin
 ciqual_food_code:en: 11007
 ciqual_food_name:en: Gelatine, dried
+ciqual_food_name:fr: Gélatine, sèche
 comment:en: The E-numbers for gelatin are removed by the EU. It should now be noted as an ingredient.
+# ingredient/fr:gélatine has 1575 products in 12 languages @2019-02-10
 description:en: GELATIN or GELATINE is a translucent, colorless, brittle (when dry), flavorless food ingredient that is derived from collagen obtained from various animal body parts.
 vegan:en: no
 vegetarian:en: no
@@ -4382,6 +4384,10 @@ ciqual_food_name:fr: Yaourt à la grecque, nature
 #ciqual_food_name:en:Yogurt, Greek-style, ewe's milk
 #ciqual_food_name:fr:Yaourt à la grecque, au lait de brebis
 
+fr: yaourt à la grecque sur lit de fruits
+ciqual_proxy_food_code:en: 19552
+ciqual_proxy_food_name:fr: Yaourt à la grecque, sur lit de fruits
+
 < en: dairy
 en: skyr
 xx: skyr
@@ -5235,6 +5241,8 @@ it: Panna montata
 nl: slagroom
 pl: bita śmietana, bitej śmietany
 ro: frișcă
+ciqual_proxy_food_code:en: 19420
+ciqual_proxy_food_name:fr: Crème chantilly, sous pression, UHT
 
 < en: cream
 < en: skimmed milk
@@ -6375,6 +6383,7 @@ nl: kaassaus
 sv: ostsås
 ciqual_food_code:en: 11189
 ciqual_food_name:en: Cheese sauce for risotto or pasta, prepacked
+ciqual_food_name:fr: Sauce au fromage pour risotto ou pâtes, préemballée
 usda_fdc_code:en: 172200
 usda_ndb_code:en: 1164
 usda_ndb_name:en: Cheese sauce, prepared from recipe
@@ -6658,6 +6667,11 @@ es: camembert de leche pasteurizada
 fr: camembert au lait pasteurisé
 hr: camembert od pasteriziranog mlijeka
 it: camembert da latte pastorizzato
+
+< en: camembert
+fr: camembert au lait cru
+ciqual_food_code:en: 12006
+ciqual_food_name:fr: Camembert au lait cru
 
 #category:en: en:cantal
 < en: cow cheese
@@ -7511,6 +7525,7 @@ uk: Фонтіна
 zh: 芳提娜芝士
 ciqual_food_code:en: 12121
 ciqual_food_name:en: Fontina cheese, from cow's milk
+ciqual_food_name:fr: Fontina
 description:en: Fontina is a cow's milk cheese, produced worldwide.
 usda_fdc_code:en: 170843
 usda_ndb_code:en: 1020
@@ -9195,6 +9210,9 @@ tt: зәңгәр сыр
 uk: Блакитні сири
 vi: Pho mát xanh
 zh: 藍乾酪
+ciqual_proxy_food_code:en: 12520
+ciqual_proxy_food_name:en: Blue cheese, from cow's milk
+ciqual_proxy_food_name:fr: Fromage bleu au lait de vache
 description:en: Blue cheese or bleu cheese is cheese made with cultures of the mold Penicillium, giving it spots or veins of the mold throughout the cheese, which can vary in color through various shades of blue and green.
 description:de: Blauschimmelkäse ist Schimmelkäse, bei dessen Herstellung blau bis grünlich erscheinende Edelschimmelpilze wie Penicillium roqueforti und Penicillium glaucum eingesetzt werden.
 description:es: El queso azul es una clasificación general de los quesos de leche de vaca, de oveja y de cabra que tienen en su pasta cultivos de Penicillium añadidos al producto final y que proporcionan un color entre el azul y el gris-verdoso característico debido a los mohos.
@@ -10720,11 +10738,12 @@ nl: grasgevoerd rundvlees
 pt: carne de vaca alimentada com capim
 
 < en: beef
-fr: pur boeuf
+en: pure beef
 bg: чисто говеждо
 ca: res pura
 de: reines Rindfleisch
 es: res puro
+fr: pur boeuf
 it: manzo puro
 nl: puur rundvlees
 
@@ -10867,9 +10886,10 @@ ca: carn de res francès
 es: carne de res francesa
 
 < en: beef meat
-fr: viande bovine halal
+en: halal beef meat
 ca: carn de res halal
 es: carne de res halal
+fr: viande bovine halal
 
 < en: beef meat
 fr: carpaccio de boeuf
@@ -13243,6 +13263,7 @@ pl: żołądki wieprzowe
 en: pigs trotters
 de: Schweinepfoten
 es: patas de cerdo
+fr: pieds de porc
 hr: svinje kasači
 it: zampe di maiale
 
@@ -13354,9 +13375,10 @@ nl: varkensschenkel
 pt: perna de porco
 
 < en: pork meat
-fr: pièces de tête de porc, morceaux de tête de porc
+fr: pièces de tête de porc, morceaux de tête de porc, tête de porc, viande de tête de porc
 ca: cap de porc
 es: cabeza de cerdo
+it: testa di maiale
 
 < en: pork meat
 en: pork tongue
@@ -14117,9 +14139,6 @@ ciqual_food_name:fr: Porc, escalope de jambon, crue
 fr: maigre de tête de porc
 
 < en: pork meat
-fr: tête de porc, viande de tête de porc
-
-< en: pork meat
 fr: gras et couenne de porc
 
 < en: pork meat
@@ -14236,12 +14255,16 @@ wikipedia:en: https://en.wikipedia.org/wiki/Lard
 
 < en: game animal
 en: squirrel
+fr: écureuil
 
 < en: squirrel
 en: squirrel meat
+fr: viande d'écureuil
 usda_fdc_code:en: 172523
 usda_ndb_code:en: 17183
 usda_ndb_name:en: Game meat, squirrel, raw
+usda_ndb_proxy_code:en: 17183
+usda_ndb_proxy_name:en: Game meat, squirrel, raw
 
 ###################################################################################################
 #
@@ -14567,6 +14590,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Botifarra
 en: black botifarra
 ca: botifarra negra
 de: schwarze Botifarra
+fr: botifarra noire
 hr: crna botifara
 it: botifarra nera
 
@@ -14760,6 +14784,7 @@ ciqual_food_name:en: Montbeliard sausage
 ciqual_food_name:fr: Saucisse de Montbéliard
 
 < fr: saucisses de Toulouse
+en: Grilled Toulouse sausages
 fr: saucisses de toulouse grillées
 # treatment:en:gril
 
@@ -14770,6 +14795,7 @@ carbon_footprint_fr_foodges_ingredient:fr: Saucisson de porc
 carbon_footprint_fr_foodges_value:fr: 5.1
 
 < en: meat
+en: Strasbourg sausage
 fr: saucisse de strasbourg
 
 en: sausage skin
@@ -15103,6 +15129,7 @@ nl: gemodificeerd waxy maïszetmeel
 
 < en: modified corn starch
 < en: non-gmo corn starch
+en: non-gmo modified corn starch
 fr: amidon transformé de mais sans OGM
 
 < en: starch
@@ -15322,10 +15349,12 @@ nova:en: 4
 < en: corn starch
 < en: modified starch
 < en: potato starch
+en: modified maize and potato starch, modified corn and potato starch, modified corn starch and potato starch
 fr: amidons modifiés de maïs et de pomme de terre
 
 < en: potato starch
 < en: starch
+en: wheat and potato starch
 fr: amidons de blé et de pomme de terre
 
 < en: modified corn starch
@@ -15501,6 +15530,7 @@ en: refined vegetable oil
 bg: рафинирано растително масло, рафинирана растителна мазнина, рафинирани растителни масла
 de: Raffinierte pflanzliche Öle, raffinierte Pflanzenöle
 es: grasas vegetales refinadas, aceite vegetal refinado
+fr: huile végétale raffinée, huiles végétales raffinées
 hr: rafinirano biljno ulje
 it: olio vegetale raffinato
 pl: rafinowany olej roślinny, olej roślinny rafinowany, oleje roślinne rafinowane
@@ -15977,6 +16007,7 @@ vegetarian:en: yes
 
 < en: milkfat
 en: milk fat without lactose
+fr: matière grasse laitière sans lactose
 hr: mliječne masti bez laktoze
 it: grasso del latte senza lattosio
 mk: млечна маст без лактоза
@@ -16234,9 +16265,6 @@ ecobalyse_proxy_transport_cooling:en: none
 wikipedia:en: https://en.wikipedia.org/wiki/Vegetable_oil
 
 < en: vegetable oil
-fr: huile végétale raffinée
-
-< en: vegetable oil
 en: vegetable oil blend
 fr: mélanges des huiles végétales
 hr: mješavina biljnog ulja
@@ -16283,12 +16311,14 @@ uk: жир рослинний
 < en: vegetable fat
 en: vegetable suet
 de: vegetarisches Suet
+fr: suif végétal
 hr: loj od povrća
 
 # see ingredients_processings.txt
 < en: vegetable suet
 en: non hydrogenated vegetable suet
 de: ungehärteter vegetarischer Suet
+fr: suif végétal non hydrogéné
 hr: nehidrogenizirani biljni loj
 
 < en: vegetable fat
@@ -16300,6 +16330,7 @@ it: stearina vegetale
 nl: plantaardige stearine
 
 < en: vegetable fat
+en: rapeseed vegetable fat, rapeseed vegetable fats
 fr: matières grasses végétales de colza, matières grasses de colza
 
 #< en: compound
@@ -16863,12 +16894,14 @@ wikidata:en: Q818405
 
 < en: linseed oil
 en: cold pressed flaxseed oil
+fr: huile de lin pressée à froid
 usda_fdc_code:en: 167702
 usda_ndb_code:en: 42231
 usda_ndb_name:en: Oil, flaxseed, cold pressed
 
 < en: linseed oil
 en: flaxseed oil with added sliced flaxseed
+fr: huile de lin avec graines de lin tranchées ajoutées
 usda_fdc_code:en: 171442
 usda_ndb_code:en: 4707
 usda_ndb_name:en: Oil, flaxseed, contains added sliced flaxseed
@@ -16896,6 +16929,7 @@ from_palm_oil:en: no
 
 < en: vegetable oil
 en: nutmeg butter oil
+fr: beurre de muscade, beurre de noix de muscade, huile de muscade, huile de noix de muscade
 usda_fdc_code:en: 172335
 usda_ndb_code:en: 4572
 usda_ndb_name:en: Oil, nutmeg butter
@@ -16959,6 +16993,7 @@ from_palm_oil:en: yes
 en: milk fat substitute
 da: mælkefedtserstatning
 de: Milchfett-Ersatz
+fr: substitut de matière grasse laitière
 hr: zamjena za punomasno mlijeko
 it: sostituto dei grassi del latte
 ru: заменитель молочного жира
@@ -16967,6 +17002,7 @@ ru: заменитель молочного жира
 < en: vegetable oil and fat
 en: cocoa butter substitute
 de: Kakaobutter-Ersatz
+fr: substitut de beurre de cacao
 hr: zamjena za kakao maslac
 it: sostituto del burro di cacao
 ru: заменитель масла какао, заменитель какао масла, эквивалент масла какао, заменитель какао масла лауринового типа
@@ -17094,6 +17130,7 @@ nl: Gemodificeerde palmolie
 
 < en: palm oil
 en: red palm fruit oil
+fr: huile de palme rouge
 hr: ulje ploda crvene palme
 it: olio di palma rossa
 description:en: Red palm oil is less refined than bleached palm oil
@@ -17178,6 +17215,7 @@ usda_ndb_name:en: Shortening, confectionery, fractionated palm
 < en: hydrogenated vegetable shortening
 < en: palm shortening
 en: hydrogenated palm shortening
+fr: shortening de palme hydrogénée
 usda_fdc_code:en: 172331
 usda_ndb_code:en: 4556
 usda_ndb_name:en: Shortening frying (heavy duty), palm (hydrogenated)
@@ -17201,12 +17239,14 @@ wikidata:en: Q57312740
 
 < en: palm olein
 en: refined palmolein oil
+fr: huile de palme oléine raffinée
 hr: rafinirano palmoleinsko ulje
 it: olio di palmoleina raffinato
 
 < en: palm oil
 < en: palm olein
 en: mixture of palm oil and palm superolein
+fr: mélange d'huile de palme et de superoléine de palme
 hr: mješavina palminog ulja i palminog superoleina
 it: miscela di olio di palma e superoleina di palma
 
@@ -17495,6 +17535,7 @@ nl: palmolie of palmkernolie
 
 < en: vegetable oil
 en: poppyseed oil
+fr: huile de graines de pavot, huile de pavot
 usda_fdc_code:en: 171423
 usda_ndb_code:en: 4514
 usda_ndb_name:en: Oil, poppyseed
@@ -17677,6 +17718,7 @@ sr: potpuno hidrogenizovano kokosovo ulje
 sv: fullhärdad kokosolja
 
 < en: coconut oil
+en: unhydrogenated and hydrogenated coconut oil
 fr: huile de noix de coco totalement hydrogénée et non-hydrogénée
 
 < en: coconut oil
@@ -17701,6 +17743,7 @@ ru: масло кокосовое рафинированное дезодори�
 
 < en: coconut oil
 en: MCT oil, Medium-chain triglycerides oil
+fr: huile de triglycérides à chaîne moyenne, huile de triglycérides à chaîne moyenne MCT
 it: olio MCT
 sr: trigliceridi srednjeg lanca
 
@@ -17743,6 +17786,7 @@ en: coconut butter, creamed coconut
 bg: кокосово масло
 de: Kokosbutter
 es: manteca de coco
+fr: beurre de coco
 hr: kokosov maslac
 it: Burro cocco
 pl: masło kokosowe
@@ -17998,6 +18042,7 @@ origin:en: en:spain
 es: aceite de oliva virgen extra de Lubrín
 
 < en: extra virgin olive oil
+en: chemlali extra virgin olive oil
 fr: huile d'olive chemlali extra vierge
 
 < en: olive oil
@@ -18291,10 +18336,12 @@ comment:en: can the es entry be recognised with the processing taxonomy? (Freso,
 
 < en: colza oil
 < en: refined vegetable oil
+en: refined colza oil
 bg: рафинирано рапично олио
 fr: huile de colza raffinée
 
 < en: colza oil
+en: virgin colza oil
 fr: huile de colza vierge
 
 # <en:emulsifier
@@ -19040,6 +19087,7 @@ from_palm_oil:en: no
 < en: hemp
 < en: vegetable oil
 en: cold pressed hemp oil
+fr: huile de chanvre pressée à froid
 hr: hladno prešano konopljino ulje
 it: olio di canapa spremuto a freddo
 
@@ -19061,6 +19109,7 @@ fr: huiles d'amande et de noisette
 < en: hazelnut oil
 < en: peanut oil
 en: peanut oil or hazelnut oil
+fr: huile d'arachide ou huile de noisette
 hr: ulje kikirikija ili ulje lješnjaka
 hu: mogyoró olaj, Mogyoróolaj
 it: olio di arachidi o olio di nocciole
@@ -19324,18 +19373,21 @@ usda_ndb_name:en: Oil, teaseed
 
 < en: vegetable oil
 en: tomatoseed oil
+fr: huile de graines de tomate
 usda_fdc_code:en: 171424
 usda_ndb_code:en: 4515
 usda_ndb_name:en: Oil, tomatoseed
 
 < en: vegetable oil
 en: ucuhuba butter oil
+fr: beurre d'ucuhuba, huile de beurre d'ucuhuba
 usda_fdc_code:en: 173570
 usda_ndb_code:en: 4573
 usda_ndb_name:en: Oil, ucuhuba butter
 
 < en: vegetable oil
 en: wheat germ oil
+fr: huile de germe de blé
 ciqual_food_code:en: 17110
 ciqual_food_name:en: Wheat germ oil
 usda_fdc_code:en: 171014
@@ -19695,30 +19747,35 @@ vegetarian:en: no
 
 < en: fish oil
 en: cod liver fish oil
+fr: huile de foie de morue
 usda_fdc_code:en: 173577
 usda_ndb_code:en: 4589
 usda_ndb_name:en: Fish oil, cod liver
 
 < en: fish oil
 en: herring fish oil
+fr: huile de hareng
 usda_fdc_code:en: 172340
 usda_ndb_code:en: 4590
 usda_ndb_name:en: Fish oil, herring
 
 < en: fish oil
 en: menhaden fish oil
+fr: huile de menhaden
 usda_fdc_code:en: 172341
 usda_ndb_code:en: 4591
 usda_ndb_name:en: Fish oil, menhaden
 
 < en: menhaden fish oil
 en: fully hydrogenated menhaden fish oil
+fr: huile de menhaden entièrement hydrogénée
 usda_fdc_code:en: 172342
 usda_ndb_code:en: 4592
 usda_ndb_name:en: Fish oil, menhaden, fully hydrogenated
 
 < en: fish oil
 en: sardine fish oil
+fr: huile de sardine
 usda_fdc_code:en: 173578
 usda_ndb_code:en: 4594
 usda_ndb_name:en: Fish oil, sardine
@@ -20096,10 +20153,12 @@ ro: oţet praf din alcool, otet praf din alcool
 
 < en: alcohol vinegar
 es: vinagre de alcohol de caña
+fr: vinaigre d'alcool de canne
 
 < en: vinegar
 en: fruit vinegar
 de: Obstessig
+fr: vinaigre de fruit
 hr: voćni ocat
 it: aceto di frutta
 ru: уксус из пищевого сырья
@@ -20782,8 +20841,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Limoncello
 
 < en: liqueur
 en: Pelinkovac
-hr: pelinkovac
-it: Pelinkovac
+xx: Pelinkovac
 ja: ペリンコバクlt
 lt: Pelinkovacas
 mk: Пелинковец
@@ -20794,6 +20852,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pelinkovac
 
 < en: liqueur
 en: Maraschino
+xx: Maraschino
 ba: Мараскин
 be: Мараскіна
 ca: Marrasquino
@@ -21023,20 +21082,18 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pomace_brandy
 
 < en: pomace brandy
 en: Marc de Bourgogne
-de: Marc de Bourgogne
+xx: Marc de Bourgogne
 fr: marc de bourgogne
-hr: marc de bourgogne
-it: Marc de Bourgogne
+# ingredient/fr:marc-de-bourgogne has 43 products in 4 languages @2019-03-29
+
 
 < en: brandy
 < en: pomace brandy
 en: Marc de Champagne
+xx: Marc de Champagne
 de: Marc de Champagne, Marc de Champagner
 fi: marc de champagne, marc de champagne -brandy, marc de champagne -brandya
 fr: marc de champagne
-hr: marc de champagne
-it: Marc de Champagne
-sv: marc de champagne
 wikidata:en: Q1892862
 
 < en: alcohol
@@ -21336,9 +21393,9 @@ wikipedia:en: https://en.wikipedia.org/wiki/Wine
 
 < en: wine
 en: pedro ximenez wine
+xx: vino Pedro Ximenez
 es: vino Pedro Ximenez
-hr: vino pedro ximenez
-it: vino Pedro Ximenez
+# en:pedro ximenez wine has 3 products in spanish @2021-08-14
 
 < en: wine
 en: sweet wine
@@ -21567,6 +21624,7 @@ hr: bijelo vino iz cave
 it: vino bianco di cava
 
 < en: white wine extract
+en: distilled white wine extract
 fr: extrait de vin blanc distillé
 
 < en: white wine
@@ -21702,20 +21760,13 @@ it: estratto di vino rosso
 
 < en: wine
 en: sauternes
+xx: sauternes
 ca: Vi de Sauternes
 cv: Сотерн
-de: Sauternes
-es: Sauternes
 fi: sauternes, sauternes-viini
 fr: sauternes
 he: יין סוטרן
-hr: sauternes
-it: sauternes
 ja: ソーテルヌ
-nb: Sauternes
-nl: Sauternes
-pt: Sauternes
-ro: Sauternes
 ru: Сотерн
 sv: Sauternesviner
 zh: 索泰爾納
@@ -21777,6 +21828,7 @@ wikidata:en: Q12979
 wikipedia:en: https://en.wikipedia.org/wiki/Rosé
 
 < en: wine
+en: aromatised wine
 fr: vin aromatisé
 
 < fr: vin aromatisé
@@ -21786,6 +21838,7 @@ fr: apéritif à base de vin
 en: stale wine
 ca: vi ranci
 es: vino rancio
+fr: vin ranci
 hr: ustajalo vino
 it: vino stantio
 
@@ -22157,6 +22210,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Brandy
 # <category:en:brandys
 
 < en: brandy
+en: modified brandy
 fr: brandy modifié
 
 < en: alcohol
@@ -22172,6 +22226,7 @@ ciqual_food_name:en: Clear fruit brandy or eau-de-vie
 ciqual_food_name:fr: Eau de vie
 
 < en: eau de vie
+en: wine eau de vie
 fr: eau de vie de vin
 
 #category/vermouth
@@ -22412,6 +22467,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Scotch_whisky
 en: blended scotch whisky
 de: Blended Scotch Whisky
 fi: skotlantilainen blended-viski
+fr: whisky écossais mélangé
 hr: miješani škotski viski
 it: whisky scozzese miscelato
 
@@ -23535,6 +23591,7 @@ pl: naturalny aromat gruszkowy
 
 < en: flavouring
 < en: natural pear flavouring
+en: natural pear flavouring with other natural flavourings
 fr: arôme naturel de poire avec d'autres arômes naturels, arôme naturel de poire et arômes naturels
 
 < en: flavouring
@@ -23716,14 +23773,21 @@ sv: naturlig paprikaarom
 
 < en: natural flavouring
 en: natural sunflower oil flavouring
+de: natürliches Sonnenblumenölaroma
+es: aroma natural de aceite de girasol
+fi: luontainen auringonkukkaöljyaromi
+fr: arôme naturel d'huile de tournesol
+hu: természetes napraforgóolaj aroma
+it: aroma naturale di olio di girasole
 sv: naturlig solrosoljearom
 
 # Two parents due to and/or ingredient
 
 < en: natural flavouring
 < en: natural pepper flavouring
-fr: arôme naturel de poivre avec autres arômes naturels, arôme naturel de poivre et arômes naturels
+en: natural pepper flavouring with other natural flavourings
 fi: luontainen pippuriaromi ja muut luontaiset aromit
+fr: arôme naturel de poivre avec autres arômes naturels, arôme naturel de poivre et arômes naturels
 
 < en: natural flavouring
 en: natural spice flavouring
@@ -48386,6 +48450,20 @@ wikipedia:en: https://en.wikipedia.org/wiki/Coconut_milk
 < en: coconut milk
 en: coconut milk light
 fr: lait de coco allégé
+
+< en: coconut milk
+en: raw coconut milk
+fr: lait de noix de coco cru
+usda_fdc_code:en: 170172
+usda_ndb_code:en: 12117
+usda_ndb_name:en: Nuts, coconut milk, raw (liquid expressed from grated meat and water)
+
+< en: coconut milk
+en: frozen coconut milk
+fr: lait de noix de coco congelé
+usda_fdc_code:en: 169409
+usda_ndb_code:en: 12176
+usda_ndb_name:en: Nuts, coconut milk, frozen (liquid expressed from grated meat and water)
 
 # < en:compound ?
 < en: coconut milk
