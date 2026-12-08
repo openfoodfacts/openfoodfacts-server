@@ -58,6 +58,20 @@ is get_taxonomyid("en", "some brand"), "some brand";
 is [gen_tags_hierarchy_taxonomy("en", "brands", "some brand, xx:some-other-brand")],
 	['xx:some brand', 'xx:some-other-brand'];
 
+# tags of products that matched no taxonomy entry when the products were last updated, but that now match one
+# (e.g. the brand was added to the taxonomy later)
+is get_taxonomy_tag_for_unrecognized_tag('brands', 'xx:Twix'), 'xx:twix';
+is get_taxonomy_tag_for_unrecognized_tag('brands', 'xx:TWIX'), 'xx:twix';
+# brands tag of a product last updated before brands were taxonomized
+is get_taxonomy_tag_for_unrecognized_tag('brands', 'twix'), 'xx:twix';
+# already the canonical tag
+is get_taxonomy_tag_for_unrecognized_tag('brands', 'xx:twix'), undef;
+# still not in the taxonomy
+is get_taxonomy_tag_for_unrecognized_tag('brands', 'xx:Some unknown brand'), undef;
+is get_taxonomy_tag_for_unrecognized_tag('categories', 'en:Beers'), 'en:beers';
+is get_taxonomy_tag_for_unrecognized_tag('categories', 'en:beers'), undef;
+is get_taxonomy_tag_for_unrecognized_tag('categories', 'en:doesnotexist'), undef;
+
 my @tags = ();
 
 # ingredients taxonomy (@2021-09-03):

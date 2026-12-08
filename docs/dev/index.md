@@ -13,6 +13,7 @@ Some documentation to get you started:
 * [Developer guide (Gitpod)](how-to-use-gitpod.md)
 * [Run several worktrees on one machine](how-to-run-several-worktrees.md)
 * [Reprocess products after a tags rules change](how-to-reprocess-products-for-tags-rules.md)
+* [Reprocess products after a taxonomy change](how-to-reprocess-products-after-a-taxonomy-change.md)
 
 
 Note: documentation follows the [Diátaxis Framework](https://diataxis.fr/)
