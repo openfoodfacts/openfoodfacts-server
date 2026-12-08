@@ -4991,6 +4991,7 @@ usda_ndb_code:en: 1303
 usda_ndb_name:en: Cream, half and half, lowfat
 
 < en: cream
+< en: liquid cream
 fr: Crème fleurette, Crèmes fleurettes
 description:en: "Crème fleurette" isn't a legally protected or defined term in French regulation and is used by dairy and food service professionals to designate a liquid fresh cream that has only undergone pasteurization.
 
@@ -5042,6 +5043,14 @@ fr: crème à 25% de matière grasse, crème à 25% de matière grasse laitière
 hr: vrhnje s 25% mliječne masti
 
 < en: cream
+en: cream with 30% milk fat
+fr: crème à 30% de matière grasse, crème à 30% de matière grasse laitière, crème à 30% de matière grasse du lait
+hr: vrhnje s 30% mliječne masti
+agribalyse_proxy_food_code:en: 19410
+agribalyse_proxy_food_name:en: Thick cream 30% fat, refrigerated
+agribalyse_proxy_food_name:fr: Crème de lait, 30% MG, épaisse, rayon frais
+
+< en: cream
 en: cream with 33% milk fat
 fr: crème à 33% de matière grasse, crème à 33% de matière grasse laitière, crème à 33% de matière grasse du lait
 hr: vrhnje s 33% mliječne masti
@@ -5056,9 +5065,21 @@ usda_ndb_code:en: 1053
 usda_ndb_name:en: Cream, fluid, heavy whipping
 
 < en: cream
+en: thick cream
 fr: crème épaisse
+agribalyse_proxy_food_code:en: 19410
+agribalyse_proxy_food_name:en: Thick cream 30% fat, refrigerated
+agribalyse_proxy_food_name:fr: Crème de lait, 30% MG, épaisse, rayon frais
 
 < en: cream
+en: liquid cream
+fr: crème liquide
+agribalyse_proxy_food_code:en: 19415
+agribalyse_proxy_food_name:en: Liquid cream 30% fat, UHT
+agribalyse_proxy_food_name:fr: Crème de lait, 30% MG, semi-épaisse, UHT
+
+< en: cream with 30% milk fat
+< en: thick cream
 en: Refrigerated 30% fat thick cream
 fr: Crème de lait épaisse à 30% de matières grasses rayon frais
 hr: ohlađena gusta krema od 30% masti
@@ -5066,7 +5087,9 @@ ciqual_food_code:en: 19410
 ciqual_food_name:en: Thick cream 30% fat, refrigerated
 ciqual_food_name:fr: Crème de lait, 30% MG, épaisse, rayon frais
 
-< en: cream
+< en: cream with 30% milk fat
+< en: liquid cream
+< en: semi-thick cream
 en: Liquid 30% fat UHT cream
 fr: Crème de lait semi-épaisse à 30% de matières grasses UHT
 hr: tekuće vrhnje s 30% masti
@@ -5083,6 +5106,7 @@ it: panna britannica
 nl: Britse room
 
 < en: cream
+< en: crème fraîche
 en: cream from Normandy
 de: Sahne aus der Normandie
 es: crema de Normandía
@@ -5123,6 +5147,9 @@ hr: uht krema
 hu: UHT tejszín
 it: panna UHT
 nl: UHT room
+agribalyse_proxy_food_code:en: 19415
+agribalyse_proxy_food_name:en: Liquid cream 30% fat, UHT
+agribalyse_proxy_food_name:fr: Crème de lait, 30% MG, semi-épaisse, UHT
 
 < en: UHT cream
 < en: sterilized cream
@@ -5135,12 +5162,13 @@ fr: crème stérilisée uht
 hr: sterilizirana uht krema
 it: panna UHT sterilizzata
 
-< en: cream
+< en: crème fraîche
+< en: liquid cream
 fr: Crème fraîche liquide
 ca: crema de llet fresca líquida, nata fresca líquida
 es: crema de leche fresca líquida, nata fresca líquida
 
-< en: cream
+< en: crème fraîche
 en: light cream
 ca: nata lleugera, crema de llet lleugera
 de: leichte Sahne
@@ -5152,10 +5180,31 @@ hu: főzőtejszín
 it: crema leggera
 nl: Lichte room
 
+< en: cream
+en: semi-thick cream
+ca: crema de llet semi-espessa, nata semi-espessa
+de: halbsteife Sahne
+es: crema de leche semi-espesa, nata semi-espesa
+fi: puolikiinteä kerma
+fr: crème semi-épaisse
+hr: polutvrda krema
+hu: félig sűrű tejszín
+it: panna semi-densa
+nl: half-vaste room
+
 < en: light cream
-fr: crème fraîche légère epaisse
+< en: semi-thick cream
+fr: crème légère semi-épaisse UHT à 15-20% de matière grasse
+agribalyse_proxy_food_code:en: 19430
+agribalyse_proxy_food_name:en: Light cream 15-20% fat, semi-thick, UHT
+agribalyse_proxy_food_name:fr: Crème de lait, 15 à 20% MG, légère, semi-épaisse, UHT
+
+< en: crème fraîche
+< en: light cream
+< en: thick cream
 ca: crema de llet lleugera espessa, nata lleugera espessa
 es: crema de leche ligera espesa, nata ligera espesa
+fr: crème fraîche légère epaisse
 
 # Recipes calling for 'single cream' are referring to pure or thickened cream with about 35% fat.
 
@@ -5165,7 +5214,7 @@ bg: течна сметана
 ca: nata líquida
 de: Halbrahm, Haldsahne
 fi: ruokakerma
-fr: crème liquide, demi-crème
+fr: demi-crème
 hr: jedno vrhnje
 hu: habtejszín
 it: panna liquida
@@ -5260,6 +5309,9 @@ it: Panna fresca
 nl: verse room
 pl: Świeża śmietana, śmietana kremówka, śmietanka kremówka
 sv: Färsk grädde
+agribalyse_proxy_food_code:en: 19410
+agribalyse_proxy_food_name:en: Thick cream 30% fat, refrigerated
+agribalyse_proxy_food_name:fr: Crème de lait, 30% MG, épaisse, rayon frais
 ciqual_food_code:en: 19402
 ciqual_food_name:fr: Crème de lait ou spécialité à base de crème légère, teneur en matière grasse inconnue (aliment moyen)
 ecobalyse_proxy_alias:en: fresh-cream-cheese-2025
