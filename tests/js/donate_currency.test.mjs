@@ -93,6 +93,16 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
     for (const btn of tierButtons) {
         btn.parentNode = recurringSet;
     }
+    const yearlySet = makeElement();
+    const yearlyButtons = [makeTierButton(20), makeTierButton(50, true), makeTierButton(100), makeTierButton(200)];
+    for (const btn of yearlyButtons) {
+        btn.parentNode = yearlySet;
+    }
+    yearlySet.querySelector = (sel) => {
+        if (sel === '.donate-pop') return {parentNode: yearlyButtons[1]};
+        const m = sel.match(/data-amount="([^"]+)"/);
+        return (m && yearlyButtons.find((b) => b.getAttribute('data-amount') === m[1])) || null;
+    };
     const otherInput = makeElement();
     const otherMinNote = makeElement({}, 'Minimum {amount}');
     const currencySelect = makeElement({}, 'EUR');
@@ -114,6 +124,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         querySelector(sel) {
             if (sel === 'dbox-widget') return widget;
             if (sel === '.donate-tiers[data-tier-set="recurring"]') return recurringSet;
+            if (sel === '.donate-tiers[data-tier-set="yearly"]') return yearlySet;
             if (sel === '.donate-other-input') return otherInput;
             if (sel === '.donate-other-min') return otherMinNote;
             if (sel === '.donate-cur') return currencySelect;
@@ -127,9 +138,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         },
         querySelectorAll(sel) {
             if (sel === '.donate-iv-btn') return toggleButtons;
-            if (sel === '.donate-tier') return tierButtons;
+            if (sel === '.donate-tier') return [...tierButtons, ...yearlyButtons];
             if (sel === '.donate-pay-tpl') return payTplEls;
-            if (sel === '.donate-tiers') return [recurringSet];
+            if (sel === '.donate-tiers') return [recurringSet, yearlySet];
             return [];
         },
     };
@@ -203,6 +214,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         payLabel,
         otherMinNote,
         tierButtons,
+        toggleButtons,
+        yearlySet,
+        yearlyLabels: () => yearlyButtons.map((b) => b._amountTextNode.nodeValue),
         tierLabels: tierButtons.map((b) => b._amountTextNode.nodeValue),
         nextTextNode,
         sessionStorage,
@@ -451,4 +465,13 @@ test('a typed amount converted below the new currency minimum is raised to it', 
     res.currencySelect.value = 'cad';
     res.currencySelect.dispatch('change');
     assert.equal(res.widget.getAttribute('amount'), '2');
+});
+
+test('yearly has its own amounts and lands on its most popular one', () => {
+    const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
+    res.toggleButtons[1].dispatch('click');
+    assert.equal(res.widget.getAttribute('interval'), '1 Y');
+    assert.equal(res.widget.getAttribute('amount'), '5000');
+    assert.equal(res.yearlySet.hidden, false);
+    assert.deepEqual(res.yearlyLabels(), ['₹2,000', '₹5,000', '₹10,000', '₹20,000']);
 });

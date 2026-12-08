@@ -169,7 +169,9 @@
   }
 
   function tierSetFor(forInterval) {
-    return v2.querySelector('.donate-tiers[data-tier-set="' + (forInterval === '1 T' ? 'once' : 'recurring') + '"]');
+    const sets = { '1 T': 'once', '1 Y': 'yearly' };
+
+    return v2.querySelector('.donate-tiers[data-tier-set="' + (sets[forInterval] || 'recurring') + '"]');
   }
 
   function storeState() {
@@ -379,7 +381,9 @@
     supported = campaign.min_currencies_values || {};
     const countryCode = (campaign.current_country || '').toUpperCase() || subdomainCountry(window.location.hostname);
 
-    const codes = Object.keys(supported).filter(rateFor).sort();
+    const codes = Object.keys(supported).filter(rateFor).sort(function (a, b) {
+      return a.localeCompare(b);
+    });
     if (codes.length) {
       currencySelect.textContent = '';
     }
