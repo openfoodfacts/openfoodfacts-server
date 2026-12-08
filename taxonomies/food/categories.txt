@@ -83,6 +83,11 @@ stopwords:de: und, mit, von
 # organic acid contributes to the total energy calculation. Only option is yes for this tag
 # ignore_energy_calculated_error:en:yes
 
+# add following tag to subcategories of NOVA group 2 categories (fats, salts, sugars, vinegars...) that are not
+# culinary ingredients (e.g. margarines, flavoured oils), so that they get no NOVA group when ingredients are missing.
+# Only option is yes for this tag
+# nova_requires_ingredients:en: yes
+
 # World Customs Organizations Harmonized System Nomenclature properties
 # e.g. for Linseed,
 # under "SECTION II VEGETABLE PRODUCTS"
@@ -52638,6 +52643,7 @@ pt: Manteiga magra
 ciqual_food_code:en: 16412
 ciqual_food_name:en: Butter spread, reduced fat, unsalted (average)
 ciqual_food_name:fr: Beurre ou assimilé allégé (léger ou à teneur réduite en matière grasse), doux (aliment moyen)
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Half-salted butter
@@ -52673,6 +52679,7 @@ agribalyse_food_code:en: 16411
 ciqual_food_code:en: 16411
 ciqual_food_name:en: Butter, 60-62% fat, light, half-salted
 ciqual_food_name:fr: Beurre à 60-62% MG, à teneur réduite en matière grasse, demi-sel
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: sour cream butters, sour cream butter
@@ -52742,6 +52749,7 @@ agribalyse_food_code:en: 16410
 ciqual_food_code:en: 16410
 ciqual_food_name:en: Butter, 60-62% fat, light, unsalted
 ciqual_food_name:fr: Beurre à 60-62% MG, à teneur réduite en matière grasse, doux
+nova_requires_ingredients:en: yes
 
 < en: Unsalted butters
 en: Unsalted light butter with 39-41% fat
@@ -52750,6 +52758,7 @@ agribalyse_food_code:en: 16415
 ciqual_food_code:en: 16415
 ciqual_food_name:en: Butter, light, 39-41% fat, unsalted
 ciqual_food_name:fr: Beurre à 39-41% MG, léger, doux
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Molded butters
@@ -52790,6 +52799,7 @@ wikidata:en: Q90011418
 < en: Butters
 en: Three-quarter-fat butter
 de: Dreiviertelfettbutter
+nova_requires_ingredients:en: yes
 
 < en: Butters
 nl: Grasboters, grasboter
@@ -52843,6 +52853,7 @@ wikidata:en: Q2900324
 < en: Butters
 en: Herb butters
 nl: Kruidenboters, Knoflookboters
+nova_requires_ingredients:en: yes
 
 < en: Butters
 en: Spanish butters
@@ -61436,6 +61447,7 @@ agribalyse_food_code:en: 16712
 ciqual_proxy_food_code:en: 16713
 ciqual_proxy_food_name:en: Spreadable dairy fat 15-25% fat, light, spreadable, unsalted, fortified with vitamin(s)
 ciqual_proxy_food_name:fr: Matière grasse laitière à 15-25% MG, légère, "à tartiner", doux, enrichie en vitamine(s)
+nova_requires_ingredients:en: yes
 
 < en: Fats
 en: Dairy fat 20% fat light spreadable unsalted
@@ -61444,6 +61456,7 @@ agribalyse_food_code:en: 16713
 ciqual_food_code:en: 16713
 ciqual_food_name:en: Spreadable dairy fat 15-25% fat, light, spreadable, unsalted, fortified with vitamin(s)
 ciqual_food_name:fr: Matière grasse laitière à 15-25% MG, légère, "à tartiner", doux, enrichie en vitamine(s)
+nova_requires_ingredients:en: yes
 
 < en: Animal fats
 fr: Gras de bœuf, graisse de bœuf, suif de boeuf, blanc de bœuf, matière grasse de bœuf
@@ -61620,6 +61633,7 @@ wikidata:en: Q323225
 < en: Vegetable oils
 en: Hydrogenated vegetable oil
 fr: Huiles végétales hydrogénées, huile végétale hydrogénée
+nova_requires_ingredients:en: yes
 
 < en: Hydrogenated vegetable oil
 en: Vanaspati
@@ -61797,6 +61811,7 @@ foodex2_extended_name:en: Shortening and similar baking fats
 foodex2_implicit_facets:en: F28.A0CRJ$F33.A0C55
 foodex2_old_code:en: A.01.001389
 foodex2_scope_note:en: The group includes Shortening and similar baking fats, i.e. any fat (or mixture of fats) that is solid at room temperature and used to make pastry.
+nova_requires_ingredients:en: yes
 
 < en: Vegetable fats
 en: Shelf-stable vegetable fats
@@ -61815,6 +61830,7 @@ gpc_category_name:en: Fats Edible - Vegetable/Plant (Perishable)
 < en: Vegetable fats
 en: Spreadable vegetable fats
 sv: Smörbara vegetabiliska matfetter
+nova_requires_ingredients:en: yes
 
 < en: Vegetable fats
 en: Cocoa butter
@@ -61868,6 +61884,7 @@ foodex2_implicit_facets:en: F02.A0ENG$F04.A036N$F33.A0C55
 foodex2_old_code:en: A.01.001390
 foodex2_scope_note:en: The group includes fat-based emulsion resembling in the aspect butter but normally not including significant amounts dairy fat. The fat sources are usually vegetable fats, though historically animal fats including dairy fats have been used. The basic process is emulsifying a blend of vegetable oils and fats, which can be modified using fractionation, interesterification, and/or hydrogenation. The term traditional margarine refers here to the types more solid, most often used for cooking, baking or frying.
 intake24_category_code:en: MRGN
+nova_requires_ingredients:en: yes
 pnns_group_2:en: Fats
 wikidata:en: Q4287
 
@@ -62174,6 +62191,7 @@ hr: Aromatizirana ulja
 it: Oli aromatizzati
 ja: 香味油, 調味油, 風味付けオイル, シーズニングオイル, フレーバーオイル
 nl: Gearomatiseerde oliën
+nova_requires_ingredients:en: yes
 
 < en: Flavoured oils
 en: Citrus flavoured oils
@@ -67500,6 +67518,14 @@ fr: Semoules de maïs pour polenta, Semoule de maïs précuite pour polenta
 hr: Kukuruzni griz za palentu
 it: Semolino di mais per polenta
 nl: Polentamaïsgriesmelen
+
+< en: Corn semolinas for polenta
+en: Plain corn semolinas for polenta
+fr: Semoules de maïs pour polenta nature
+
+< en: Corn semolinas for polenta
+en: Seasoned corn semolinas for polenta
+fr: Semoules de maïs pour polenta assaisonnées
 
 < en: Cereals and their products
 en: Cooked polentas, Ready-to-eat polentas
@@ -79216,6 +79242,7 @@ da: Salte med smag
 fr: Sels aromatisés
 nl: Gearomatiseerde zouten
 sv: Salter med smak
+nova_requires_ingredients:en: yes
 
 < en: Flavoured salts
 en: Celery salts, Celery salt
@@ -115123,6 +115150,7 @@ hr: Sirupi od invertnog šećera
 it: Zucchero invertito
 ja: 転化糖
 nl: Invertsuikersiroop
+nova_requires_ingredients:en: yes
 wikidata:en: Q412082
 
 < en: Sugars
@@ -115253,6 +115281,7 @@ fr: Sucres vanillinés
 hr: Vanilin šećeri
 nl: Vanillinesuiker
 pl: Cukier wanilinowy
+nova_requires_ingredients:en: yes
 wikidata:en: Q26883454
 
 < en: Food additives
@@ -123995,6 +124024,7 @@ hu: Modena balzsamecetje
 it: Aceto balsamico di Modena
 nl: Balsamico azijnen uit Modena
 pt: Vinagres balsâmicos de Modena
+nova_requires_ingredients:en: yes
 origins:en: en:italy
 protected_name_file_number:en: PGI-IT-0430, PGI-IT-0430-AM01
 protected_name_type:en: pgi
@@ -124218,12 +124248,14 @@ nl: Umeboshi azijnen
 < en: Vinegars
 en: Ponzu
 fr: Ponzu
+nova_requires_ingredients:en: yes
 
 < en: Vinegars
 fr: Vinaigres aromatisés, vinaigre aromatisé
 hu: Aromás ecetek, aromás ecet
 nl: Kruidenazijnen
 pl: Ocet aromatyzowany, ocet aromatyczny
+nova_requires_ingredients:en: yes
 
 < en: Vinegars
 en: Alcohol vinegars, spirit vinegar
@@ -129705,12 +129737,12 @@ ciqual_food_name:en: Shortbread dough, pure butter, frozen, prepacked, raw
 ciqual_food_name:fr: Pâte sablée, pur beurre, surgelée, préemballée, crue
 
 < en: Bakery products
-< en: Raw doughs
-en: Pizza dough, Pizzas dough, Pizza base
+en: Pizza doughs, Pizza dough, Pizzas dough, Pizza base
 bg: Тесто за пица
+da: Pizzadeje, Pizzabunde
 de: Pizzateige
 es: Masa De Pizza, Masa De Pizzas
-fi: pizzataikina
+fi: Pizzataikina
 fr: Pâtes à pizza, Pâtes à pizzas, Pâte à pizzas, Pâte à pizza
 hr: Tijesto za pizzu
 hu: Pizza tészta
@@ -129718,6 +129750,7 @@ it: Impasto per pizza
 ja: ピザ生地
 nl: Pizzadeeg
 pl: Ciasto na pizzę, Spody do pizzy
+sv: Pizzadegar, Pizzabottnar
 agribalyse_food_code:en: 37001
 ciqual_food_code:en: 37001
 ciqual_food_name:en: Pizza dough, prepacked, raw
@@ -129728,12 +129761,13 @@ foodex2_implicit_facets:en: F33.A0C3T
 foodex2_old_code:en: A.01.000098
 foodex2_scope_note:en: The group includes any type of Yeast Bread/pizza dough, i.e. yeast-leavened doughs used for production of the pizza base or similar products.
 
-< en: Pizza dough
-en: Cooked pizza base
+< en: Pizza doughs
+en: Cooked pizza bases, Cooked pizza base
 fi: Esipaistettu pizzapohja
 fr: Pâte à pizza cuite
 hr: Kuhana baza za pizzu
 nl: Voorgebakken pizzabodem, Pizzabodem (voorgebakken)
+sv: Bakade pizzabottnar
 agribalyse_food_code:en: 96778
 ciqual_food_code:en: 96778
 ciqual_food_name:en: Pizza dough, prepacked, cooked
@@ -129744,29 +129778,45 @@ foodex2_implicit_facets:en: F33.A0C3T
 foodex2_old_code:en: A.01.000100
 foodex2_scope_note:en: The group includes any type of Pizza base, partially or totally cooked. These products are normally pressed after leavening and they partly resemble unleavened bread.
 
-< en: Pizza dough
-en: Pizza pastry base
+< en: Cooked pizza bases
+< en: Frozen pizza doughs
+en: Frozen cooked pizza bases
+sv: Frysta bakade pizzabottnar
+
+< en: Frozen cooked pizza bases
+en: Frozen cooked plain pizza bases
+sv: Frysta bakade naturelle pizzabottnar
+
+< en: Frozen cooked pizza bases
+en: Frozen cooked pizza bases with tomate sauce
+sv: Frysta bakade pizzabottnar med tomatsås
+
+< en: Pizza doughs
+en: Pizza pastry bases, Pizza pastry base
 fr: Préparation pour pâte à pizza
 ciqual_food_code:en: 37001
 ciqual_food_name:en: Pizza dough, prepacked, raw
 ciqual_food_name:fr: Pâte à pizza, préemballée, crue
 
-< en: Pizza dough
-en: Raw thin-crust pizza shell, Raw thin-crust pizza dough
+< en: Raw pizza bases
+< en: Thin-crust pizza shells
+en: Raw thin-crust pizza shells, Raw thin-crust pizza shell, Raw thin-crust pizza dough
 fr: Pâte à pizza fine crue
 ciqual_food_code:en: 23402
 ciqual_food_name:en: Thin-crust pizza dough, prepacked, raw
 ciqual_food_name:fr: Pâte à pizza fine, préemballée, crue
 
-< en: Pizza dough
-en: Raw pizza base
+< en: Pizza doughs
+< en: Raw doughs
+en: Raw pizza bases, Raw pizza base
 fr: Pâte à pizza crue
+sv: Råa pizzabottnar
 ciqual_food_code:en: 37001
 ciqual_food_name:en: Pizza dough, prepacked, raw
 ciqual_food_name:fr: Pâte à pizza, préemballée, crue
 
-< en: Pizza dough
-en: thin-crust pizza shell, thin-crust pizza dough
+< en: Pizza doughs
+en: Thin-crust pizza shells, thin-crust pizza shell, thin-crust pizza dough
 fr: Pâte à pizza fine
 agribalyse_food_code:en: 23402
 ciqual_food_code:en: 23402
@@ -129774,9 +129824,11 @@ ciqual_food_name:en: Thin-crust pizza dough, prepacked, raw
 ciqual_food_name:fr: Pâte à pizza fine, préemballée, crue
 
 < en: Frozen foods
-< en: Pizza dough
-en: Frozen pizza dough
+< en: Pizza doughs
+en: Frozen pizza doughs, Frozen pizza dough
+da: Frosne pizzadeje
 fr: Pâtes à pizza surgelées, pâte à pizza surgelée
+sv: Frysta pizzadegar
 
 < en: Bakery products
 en: Foccacia dough
