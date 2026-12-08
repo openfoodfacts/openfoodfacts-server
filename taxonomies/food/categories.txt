@@ -43620,9 +43620,9 @@ fr: Maïs en grain
 hr: Zrno kukuruza
 nl: Maiskorrels
 agribalyse_food_code:en: 9200
-ciqual_proxy_food_code:en: 9545
-ciqual_proxy_food_name:en: Maize/corn flour
-ciqual_proxy_food_name:fr: Farine de maïs
+ciqual_proxy_food_code:en: 9614
+ciqual_proxy_food_name:en: Polenta or maize/corn semolina, pre-cooked, raw
+ciqual_proxy_food_name:fr: Polenta ou semoule de maïs, précuite, à cuire
 sales_format:en: package, weight
 
 < en: Corn
@@ -59619,9 +59619,6 @@ es: Nueces cascara
 fr: Noix fraîches, noix sèches, noix en coques
 nl: Verse walnoten, Walnoten (vers), Hele walnoten
 agribalyse_food_code:en: 15023
-ciqual_proxy_food_code:en: 15005
-ciqual_proxy_food_name:en: Walnut, kernel, dried
-ciqual_proxy_food_name:fr: Noix, cerneau, séchée
 expected_ingredients:en: en:walnut
 opposite:en: en:walnut-kernels
 season_in_country_fr:en: 9,10
@@ -65489,17 +65486,17 @@ fr: Céréales pour petit déjeuner équilibre enrichies en vitamines et minéra
 en: Diet breakfast cereals with honey fortified with vitamins and chemical elements
 fr: Céréales pour petit déjeuner équilibre au miel enrichies en vitamines et minéraux
 agribalyse_food_code:en: 32021
-ciqual_proxy_food_code:en: 32035
-ciqual_proxy_food_name:en: Breakfast cereals, rich in fibre, plain, fortified with vitamins and minerals
-ciqual_proxy_food_name:fr: Céréales pour petit déjeuner riches en fibres, nature, enrichies en vitamines et minéraux
+ciqual_proxy_food_code:en: 32030
+ciqual_proxy_food_name:en: Cereal flakes, plain, with sugar(s), fortified with vitamins and minerals
+ciqual_proxy_food_name:fr: Pétales de céréales, nature, sucrées, enrichies en vitamines et minéraux
 
 < en: Diet breakfast cereals fortified with vitamins and chemical elements
 en: Diet breakfast cereals plain fortified with vitamins and chemical elements
 fr: Céréales pour petit déjeuner équilibre nature enrichies en vitamines et minéraux
 agribalyse_food_code:en: 32021
-ciqual_proxy_food_code:en: 32035
-ciqual_proxy_food_name:en: Breakfast cereals, rich in fibre, plain, fortified with vitamins and minerals
-ciqual_proxy_food_name:fr: Céréales pour petit déjeuner riches en fibres, nature, enrichies en vitamines et minéraux
+ciqual_proxy_food_code:en: 32030
+ciqual_proxy_food_name:en: Cereal flakes, plain, with sugar(s), fortified with vitamins and minerals
+ciqual_proxy_food_name:fr: Pétales de céréales, nature, sucrées, enrichies en vitamines et minéraux
 
 < en: Diet breakfast cereals
 en: Diet breakfast cereals with fruits
@@ -67591,9 +67588,6 @@ intake24_category_code:en: UCCGR
 en: Pre-cooked durum wheat whole grain to pan-fry
 fr: Blé dur précuit en grains entiers à poêler
 agribalyse_food_code:en: 9083
-ciqual_proxy_food_code:en: 9081
-ciqual_proxy_food_name:en: Durum wheat pre-cooked, whole grain, cooked, no added salt
-ciqual_proxy_food_name:fr: Blé dur (grains entiers), précuit, cuit, sans sel ajouté
 
 < en: Durum wheat semolinas
 en: Pre-cooked durum wheat in a microwaveable bag
@@ -129410,9 +129404,9 @@ ro: Pufuleți
 en: Puffed salty snacks made from maize, Puffed salty snacks made from corn
 fr: Snacks apéritifs soufflés à base de maïs, Biscuits apéritifs soufflés à base de maïs
 agribalyse_food_code:en: 38400
-ciqual_proxy_food_code:en: 38422
-ciqual_proxy_food_name:en: Puffed salty snacks (average)
-ciqual_proxy_food_name:fr: Biscuit ou cracker apéritif, soufflé, sans précision (aliment moyen)
+ciqual_proxy_food_code:en: 38420
+ciqual_proxy_food_name:en: Puffed salty snacks, plain
+ciqual_proxy_food_name:fr: Biscuit ou cracker apéritif, soufflé, nature
 
 < en: Puffed salty snacks
 en: Puffed salty snacks made from maize with peanuts, Puffed salty snacks made from corn with peanuts
@@ -129442,9 +129436,9 @@ agribalyse_food_code:en: 38108
 agribalyse_proxy_food_code:en: 38108
 agribalyse_proxy_food_name:en: Puffed salty snacks, made from potato and soy
 agribalyse_proxy_food_name:fr: Biscuit apéritif soufflé, à base de pomme de terre et de soja
-ciqual_proxy_food_code:en: 38106
-ciqual_proxy_food_name:en: Puffed salty snacks, potato flavour
-ciqual_proxy_food_name:fr: Biscuit ou cracker apéritif, soufflé, goût pomme de terre
+ciqual_proxy_food_code:en: 38420
+ciqual_proxy_food_name:en: Puffed salty snacks, plain
+ciqual_proxy_food_name:fr: Biscuit ou cracker apéritif, soufflé, nature
 gpc_category_code:en: 10006746
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a type of food usually consumed between meals. They contain peanuts, peanut flavoured extracts,  cheese and/or cheese flavouring extracts, which are blended with other ingredients, reconstituted, and pressed into bite size shapes, or sliced products, which are fried in oil or oven-baked. These products are usually packaged in airtight bags, tubes, or plastic containers.
 gpc_category_name:en: Doodles/ Puffs
