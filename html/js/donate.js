@@ -120,7 +120,7 @@
   const cancelNote = v2.querySelector('.donate-fine-cancel');
 
   let amount = 5;
-  // euro value behind the current choice when it came from a tile, the link or the preselection
+  // euro value of a tile, link or preselection; null for a typed amount
   let amountEur = 5;
   let interval = '1 M';
   let currency = 'eur';
@@ -315,6 +315,7 @@
   new window.MutationObserver(function () {
     const page = widget.getAttribute('page-id');
     nextNote.hidden = Boolean(page) && page !== 'page_select_amount';
+    currencySelect.disabled = nextNote.hidden;
   }).observe(widget, { attributes: true, attributeFilter: ['page-id'] });
 
   function onIntervalClick(event) {
@@ -379,7 +380,9 @@
     const countryCode = (campaign.current_country || '').toUpperCase() || subdomainCountry(window.location.hostname);
 
     const codes = Object.keys(supported).filter(rateFor).sort();
-    currencySelect.textContent = '';
+    if (codes.length) {
+      currencySelect.textContent = '';
+    }
     let c;
     for (c = 0; c < codes.length; c++) {
       const option = document.createElement('option');
@@ -401,11 +404,15 @@
   }
 
   function setCurrency(next) {
-    const custom = amountEur === null ? amount / (rateFor(currency) || 1) * (rateFor(next) || 1) : 0;
+    const previous = currency;
     currency = next;
     currencyKnown = true;
     minAmount = supported[currency] || 1;
-    amount = custom ? Math.max(niceAmount(custom), Math.ceil(minAmount)) : toLocal(amountEur);
+    if (amountEur !== null) {
+      amount = toLocal(amountEur);
+    } else if (next !== previous) {
+      amount = Math.max(niceAmount(amount / (rateFor(previous) || 1) * rateFor(next)), Math.ceil(minAmount));
+    }
     currencySelect.value = currency;
     apply(true);
 

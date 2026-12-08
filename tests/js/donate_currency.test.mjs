@@ -54,7 +54,8 @@ function makeTierButton(amount, popular = false) {
     return btn;
 }
 
-function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false, random = 0.1, stored = {}}) {
+function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false, random = 0.1, stored = {}, typed = ''}) {
+    const observers = [];
     const nextTextNode = {nodeType: 3, nodeValue: 'Next'};
     const nextButton = {firstChild: nextTextNode};
     const shadowListeners = {};
@@ -94,7 +95,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
     }
     const otherInput = makeElement();
     const otherMinNote = makeElement({}, 'Minimum {amount}');
-    const currencySelect = makeElement();
+    const currencySelect = makeElement({}, 'EUR');
     currencySelect.value = 'eur';
     const payLabel = makeElement();
     const payTplEls = [
@@ -154,7 +155,11 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         setTimeout: () => 1,
         clearTimeout: () => {},
         MutationObserver: class {
+            constructor(callback) {
+                observers.push(callback);
+            }
             observe() {}
+            disconnect() {}
         },
         location: {
             hostname,
@@ -182,6 +187,10 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
 
     sandbox.window = sandbox;
     vm.runInNewContext(donateScript, sandbox, {filename: 'html/js/donate.js'});
+    if (typed) {
+        otherInput.value = typed;
+        otherInput.dispatch('input');
+    }
     if (!loadedBeforeScript) {
         widget.campaignData = campaignData;
         widget.dispatch('dbox:campaign-loaded');
@@ -199,6 +208,8 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         sessionStorage,
         tracked,
         shadowListeners,
+        otherInput,
+        observers,
     };
 }
 
@@ -400,4 +411,44 @@ test('the Matomo gift value is converted back to euros before the ladder snap', 
     const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
     res.shadowListeners['dbox:payment-initiated']();
     assert.deepEqual([...res.tracked.at(-1)], ['trackEvent', 'donation', 'payment_initiated', 'direct:1M:inr', 5]);
+});
+
+test('an amount typed before the form loads is kept when the currency stays the same', () => {
+    const res = runDonateV2({typed: '12', campaignData: {current_country: 'FR', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.equal(res.widget.getAttribute('amount'), '12');
+    assert.equal(res.otherInput.value, '12');
+});
+
+test('a typed amount switched to another currency becomes a whole amount above its minimum', () => {
+    const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
+    res.otherInput.value = '700';
+    res.otherInput.dispatch('input');
+    res.currencySelect.value = 'gbp';
+    res.currencySelect.dispatch('change');
+    assert.equal(res.widget.getAttribute('amount'), '6');
+});
+
+test('without any rate the currency select keeps its euro option', () => {
+    const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: {inr: 100}}});
+    assert.equal(res.currencySelect.textContent, 'EUR');
+    assert.equal(res.currencySelect.value, 'eur');
+});
+
+test('the currency select is locked once Donorbox is past the amount step', () => {
+    const res = runDonateV2({campaignData: {current_country: 'FR', min_currencies_values: DONORBOX_MINIMUMS}});
+    res.widget.setAttribute('page-id', 'page_donor_info');
+    res.observers.forEach((callback) => callback([]));
+    assert.equal(res.currencySelect.disabled, true);
+    res.widget.setAttribute('page-id', 'page_select_amount');
+    res.observers.forEach((callback) => callback([]));
+    assert.equal(res.currencySelect.disabled, false);
+});
+
+test('a typed amount converted below the new currency minimum is raised to it', () => {
+    const res = runDonateV2({campaignData: {current_country: 'FR', min_currencies_values: {eur: 1, cad: 1.3}}});
+    res.otherInput.value = '1';
+    res.otherInput.dispatch('input');
+    res.currencySelect.value = 'cad';
+    res.currencySelect.dispatch('change');
+    assert.equal(res.widget.getAttribute('amount'), '2');
 });
