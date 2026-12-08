@@ -436,7 +436,7 @@
 [% donation_variants = 1 %]
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="[% link %]" news-url="/data/tagline/web/main.json"></donation-banner>
+  <donation-banner donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
@@ -644,7 +644,7 @@
 <!-- Donation banner @ footer start-->
 [% banner_footer = BLOCK %]
 
-<donation-banner id="donation-banner-footer"[% IF donation_variants %] style="display: none;"[% END %] donate-url="[% link %]" news-url="/data/tagline/web/main.json"></donation-banner>
+<donation-banner id="donation-banner-footer"[% IF donation_variants %] style="display: none;"[% END %] donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
 
 [% END %]
 <!-- Donation banner @ footer end-->
