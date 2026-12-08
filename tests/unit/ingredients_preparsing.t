@@ -1751,4 +1751,31 @@ foreach my $test (
 	is(protect_compound_unit_slashes($test->[0]), $test->[1], "compound unit slashes: $test->[0]");
 }
 
+# coordinated modifiers sharing the last word (noun) of an ingredient:
+# expanded only if every "modifier noun" combination is a known ingredient
+foreach my $test (
+	['nl', "rode en witte druiven", "rode druiven, witte druiven"],
+	['nl', "witte en rode druiven", "witte druiven, rode druiven"],
+	['nl', "rode en witte druiven, suiker", "rode druiven, witte druiven, suiker"],
+	['nl', "suiker, rode en witte druiven", "suiker, rode druiven, witte druiven"],
+	['nl', "Rode en Witte Druiven", "Rode Druiven, Witte Druiven"],
+	['en', "red and white grapes", "red grapes, white grapes"],
+	['de', "rote und weiße Trauben", "rote Trauben, weiße Trauben"],
+	# combined with the dash abbreviated compound words rule
+	['nl', "tarwekiemen en -zemelen, rode en witte druiven", "tarwekiemen, tarwezemelen, rode druiven, witte druiven"],
+	# unchanged: "modifier noun" combinations that are not known ingredients
+	['nl', "zoute en zoete drop", "zoute en zoete drop"],
+	['nl', "rode, witte en gele druiven", "rode, witte en gele druiven"],
+	# unchanged: no shared noun after the "and"
+	['nl', "suiker en zout", "suiker en zout"],
+	# unchanged: mono-/di- prefixes, French elided preposition, English "infusions from"
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "jus de carotte, d'aronia et de raisin", "jus de carotte, d'aronia et de raisin"],
+	['en', "strong infusions from rooibos 1,4% and camomile", "strong infusions from rooibos 1.4% and camomile"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "coordinated modifiers with shared noun: $test->[0] / $test->[1]");
+}
+
 done_testing();
