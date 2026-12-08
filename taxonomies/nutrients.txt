@@ -3437,6 +3437,7 @@ evaluation:en: bad
 unit:en: g
 
 zz: sodium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Sodium, Na, Na+, Na⁺
 en: Sodium
 af: natrium
@@ -4615,6 +4616,7 @@ wikidata:en: Q116269
 wikipedia:en: https://en.wikipedia.org/wiki/Silicon_dioxide
 
 zz: bicarbonate
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Bicarbonate, HCO3, HCO3−, HCO₃, HCO₃⁻
 en: Bicarbonate
 bg: Бикарбонат
@@ -4649,6 +4651,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Bicarbonate
 
 # SO4--
 zz: Sulphate
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Sulphate, SO4, SO4--, SO₄, SO₄⁻⁻
 en: Sulphate, Sulfate
 af: Sulfaat
@@ -4711,8 +4714,9 @@ wikipedia:en: https://en.wikipedia.org/wiki/Sulfate
 
 # NO3-
 zz: Nitrate
-xx: Nitrate
-en: Nitrate, NO3, NO3-, NO₃, NO₃⁻
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Nitrate, NO3, NO3-, NO₃, NO₃⁻
+en: Nitrate
 af: Nitraat
 ar: نترات
 az: Nitratlar
@@ -4853,6 +4857,7 @@ vi: Nitrit
 zh: 亚硝酸盐
 
 zz: potassium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Kalium, Potassium, K, K+, K⁺
 en: Potassium, Potas.
 af: kalium
@@ -4972,6 +4977,7 @@ wikidata:en: Q703
 wikipedia:en: https://en.wikipedia.org/wiki/Potassium
 
 zz: chloride
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Chloride, Cl, Cl-, Cl⁻
 en: Chloride
 af: Chloried
@@ -5032,6 +5038,7 @@ unit:en: mg
 wikidata:en: Q108200
 
 zz: calcium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Calcium, Ca, Ca2+, Ca++, Ca⁺⁺
 en: Calcium
 af: kalsium
@@ -5407,6 +5414,7 @@ wikidata:en: Q677
 wikipedia:en: https://en.wikipedia.org/wiki/Iron
 
 zz: magnesium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
 xx: Magnesium, Mg, Mg++, Mg⁺⁺
 en: Magnesium
 af: Magnesium
