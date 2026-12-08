@@ -1,0 +1,153 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 57.1428571428571,
+         "percent_max" : 100,
+         "percent_min" : 14.2857142857143,
+         "text" : "Sugar",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "06dffb5c-07ad-48de-9630-632f4c84e02d",
+         "ecobalyse_name" : "Sirop de glucose FR ou UE ou par défaut -2025-",
+         "id" : "en:glucose-syrup",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.4285714285714,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "glucose syrup",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:e428",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.7142857142857,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "gelatine",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "additive_class" : "en:acid",
+         "id" : "en:e330",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.35714285714286,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "e330",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:flavouring",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.5,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "flavours",
+         "vegan" : "maybe",
+         "vegetarian" : "maybe"
+      },
+      {
+         "additive_class" : "en:colour",
+         "id" : "en:e129",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.42857142857143,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "e129",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "additive_class" : "en:colour",
+         "id" : "en:e133",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.42857142857143,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "e133",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:e428"
+      ],
+      "en:non-vegetarian" : [
+         "en:e428"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "en",
+   "ingredients_n" : 7,
+   "ingredients_n_tags" : [
+      "7",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:glucose-syrup",
+      "en:e428",
+      "en:e330",
+      "en:flavouring",
+      "en:e129",
+      "en:e133"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:glucose-syrup",
+      "en:glucose",
+      "en:monosaccharide",
+      "en:e428",
+      "en:e330",
+      "en:flavouring",
+      "en:e129",
+      "en:e133"
+   ],
+   "ingredients_text" : "Sugar, glucose syrup, gelatine, food acid (330), flavours, colours (129, 133)",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 7,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:e129",
+      "en:e133",
+      "en:e330",
+      "en:e428",
+      "en:flavouring"
+   ],
+   "ingredients_without_ciqual_codes_n" : 5,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:e129",
+      "en:e133",
+      "en:e330",
+      "en:e428",
+      "en:flavouring"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 5,
+   "known_ingredients_n" : 7,
+   "lc" : "en",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}
