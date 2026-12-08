@@ -328,6 +328,7 @@ ru: Детское питание
 th: อาหารเด็กอ่อน
 tr: Mama, Bebek maması
 zh: 婴儿食品
+fdc_name:en: Baby/Infant  Foods/Beverages
 food_groups:en: en:baby-foods
 google_product_taxonomy_id:en: 5719
 gpc_category_code:en: 10000104
@@ -1507,6 +1508,7 @@ tr: İçecekler
 uk: Напої
 zh: 饮料, 飲品
 default_nutrition_as_sold_per:en: 100ml
+fdc_name:en: Breakfast Drinks;Other Drinks
 google_product_taxonomy_id:en: 413
 intake24_category_code:en: DRNK
 wikidata:en: Q40050
@@ -1822,6 +1824,7 @@ hu: Ízesített italok
 it: Bevande aromatizzate
 nl: Smaakdranken
 pt: Bebidas aromatizadas
+fdc_name:en: Drinks Flavoured - Ready to Drink
 gpc_category_code:en: 10000201
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a sweet, ready to drink, carbonated or non-carbonated beverage that includes no dairy/dairy-substitute ingredients. These products are usually artificially flavoured and coloured. Products include carbonated drinks which contain caffeine and those sweetened with sugar or artificial sweeteners. Also includes fruit based carbonated drinks. Definition Excludes: Specifically excludes all non carbonated juice based drinks and 100% juices. Excludes products such as Not Ready to Drink Flavoured Drinks, all Juice Drinks and Dairy and Dairy Substitute Drinks.
 gpc_category_name:en: Drinks Flavoured - Ready to Drink
@@ -7387,6 +7390,7 @@ zh: 能量饮料
 agribalyse_proxy_food_code:en: 18352
 agribalyse_proxy_food_name:en: Energy drink, with sugar
 agribalyse_proxy_food_name:fr: Boisson énergisante, sucrée
+fdc_name:en: Drinks - Energy Drinks
 foodex2_code:en: A03GA
 foodex2_extended_name:en: Energy drinks
 foodex2_implicit_facets:en: F02.A0ENT$F33.A0C1T
@@ -7754,6 +7758,7 @@ sv: Växtbaserade drycker
 th: เครื่องดื่มจากพืช
 tr: Bitkisel içecekler, Bitki kaynaklı içecekler, Bitki içecekleri
 zh: 植物性饮料
+fdc_name:en: Plant Based Water
 
 < en: Coconuts and their products
 < en: Fruit-based beverages
@@ -7857,6 +7862,7 @@ pt: Sucos e néctares
 ro: Sucuri și nectaruri, Sucuri si nectaruri
 ru: Соки и нектары
 zh: 果汁及果浆饮料
+fdc_name:en: Drinks - Juices, Drinks and Cordials;Fruit & Vegetable Juice, Nectars & Fruit Drinks
 foodex2_code:en: A0BX9
 foodex2_extended_name:en: Fruit / vegetable juices and nectars
 foodex2_implicit_facets:en: F02.A068Q$F28.A07LN
@@ -10887,6 +10893,7 @@ hr: Listići čaja
 hu: Tealevél
 it: Foglie di tè
 nl: Theeblaadjes
+fdc_name:en: Tea - Bags, Loose Leaf, Speciality;Tea and Infusions/Tisanes
 
 < en: Hot beverages
 < en: Plant-based beverages
@@ -11635,6 +11642,7 @@ pl: Zastępniki nabiału, Substytuty nabiału
 pt: Alternativas aos produtos lácteos
 sv: Alternativ till mejeriprodukter
 zh: 乳制品替代品
+fdc_name:en: Milk/Milk Substitutes
 foodex2_code:en: A0BXC
 foodex2_common_names:en: Dairy substitutes
 foodex2_extended_name:en: Dairy imitates
@@ -11721,6 +11729,7 @@ th: กาแฟ
 tr: Kahve
 zh: 咖啡
 # 2026/01/22: (Stéphane) we had an old comment "should not be in pnns_group_2:en:Teas and herbal teas and coffees", and only the "herbal tea beverages" were under it, but it would make sense to have them here.
+fdc_name:en: Coffee - Instant, Roast and Ground
 food_groups:en: en:teas-and-herbal-teas-and-coffees
 google_product_taxonomy_id:en: 1868
 pnns_group_2:en: Teas and herbal teas and coffees
@@ -13601,6 +13610,7 @@ zh: 无酒精饮料
 ciqual_food_code:en: 18029
 ciqual_food_name:en: Non-alcoholic beverage (average)
 ciqual_food_name:fr: Boisson rafraîchissante sans alcool (aliment moyen)
+fdc_name:en: Drinks - Soft Drinks;Non Alcoholic Beverages  Not Ready to Drink;Non Alcoholic Beverages  Ready to drink;Non Alcoholic Beverages - Not Ready to Drink;Non Alcoholic Beverages - Ready to Drink
 incompatible_with:en: categories:en:alcoholic-beverages
 
 < en: Non-alcoholic beverages
@@ -14077,7 +14087,7 @@ da: Hindbær- og tranebærsaftevand
 < en: Tea-based beverages
 #Do not put ice teas under teas
 #<en:Teas
-en: Iced teas, Ice teas
+en: Iced teas, Ice teas, Iced & bottled tea
 bg: Студен чай
 ca: Te gelat
 da: Iste
@@ -33473,7 +33483,7 @@ gpc_category_name:en: Grain Based Products / Meals - Not Ready to Eat - Savoury 
 
 < en: Beverages
 < en: Dried products to be rehydrated
-en: Dehydrated beverages, dehydrated drinks
+en: Dehydrated beverages, dehydrated drinks, Powdered drinks
 de: Getrocknete Getränke, Getränkepulver
 es: Bebidas deshidratadas
 fi: kuivatetut juomat
@@ -33484,6 +33494,7 @@ lt: Gėrimai miltelių pagrindu
 nl: Gedroogde drankpoeders
 pt: Bebidas desidratadas
 ru: Растворимые напитки
+fdc_name:en: Drinks - Powdered;Liquid Water Enhancer
 
 < en: Dried products to be rehydrated
 < en: Mashed potatoes
@@ -33578,6 +33589,7 @@ th: ขนมปังกรอบและเค๊ก
 tr: Bisküviler ve kekler
 zh: 饼干和蛋糕
 description:en: A biscuit is a flour-based baked food product, which is typically hard, flat and unleavened.
+fdc_name:en: Cakes/Slices/Biscuits
 food_groups:en: en:biscuits-and-cakes
 pnns_group_2:en: Biscuits and cakes
 
@@ -33592,7 +33604,7 @@ fr: Gäteau fourré goût amande
 hr: Kolač s nadjevom s okusom badema
 nl: Gevulde Koeken
 
-en: Biscuits and crackers
+en: Biscuits and crackers, Biscuits cracker
 fr: Biscuits sucrés & biscuits apéritifs
 nl: Biscuits en crackers
 pl: Ciastka i krakersy, Herbatniki i krakersy
@@ -33601,7 +33613,7 @@ intake24_category_code:en: BSCT
 
 < en: Biscuits and cakes
 < en: Biscuits and crackers
-en: Biscuits, biscuit, cookies, cookie
+en: Biscuits, biscuit, cookies, cookie, Biscuits/cookies, Cookies & biscuits
 ar: بسكويت
 az: Biskvit
 bg: Бисквити
@@ -33664,11 +33676,6 @@ carbon_footprint_fr_foodges_ingredient:fr: Biscuit au beurre
 ciqual_proxy_food_code:en: 24000
 ciqual_proxy_food_name:en: Biscuit (cookie)
 ciqual_proxy_food_name:fr: Biscuit sec, sans précision
-foodex2_code:en: A009V
-foodex2_extended_name:en: Biscuits
-foodex2_implicit_facets:en: F02.A06DN$F33.A0C3Q
-foodex2_old_code:en: A.01.000302
-foodex2_scope_note:en: The group includes any type of Biscuits and cookies (sweet and semi-sweet).
 # be-tarask:бісквіт
 # bjn:Wadai
 # en-ca:Biscuit
@@ -33680,6 +33687,12 @@ foodex2_scope_note:en: The group includes any type of Biscuits and cookies (swee
 # wuu:饼干
 # yue:餅乾
 # zh-tw:餅乾:
+fdc_name:en: Biscuits Plain/Sweet;Biscuits/Cookies (Shelf Stable)
+foodex2_code:en: A009V
+foodex2_extended_name:en: Biscuits
+foodex2_implicit_facets:en: F02.A06DN$F33.A0C3Q
+foodex2_old_code:en: A.01.000302
+foodex2_scope_note:en: The group includes any type of Biscuits and cookies (sweet and semi-sweet).
 wikidata:en: Q13270
 wikipedia:en: https://en.wikipedia.org/wiki/Biscuit
 
@@ -34068,7 +34081,7 @@ fr: Biscuits à la myrtille
 fr: Lunettes à la myrtille
 
 < en: Biscuits
-en: Chocolate biscuits, Biscuit with chocolate
+en: Chocolate biscuits, Biscuit with chocolate, Biscuits chocolate
 bg: Шоколадови бисквити
 ca: Galetes de xocolata
 da: Chokoladekiks
@@ -35949,6 +35962,7 @@ Wikidata:en: Q3360560
 
 < en: Breads
 en: Dried breads
+fdc_name:en: Dried Breads (Shelf Stable)
 gpc_category_code:en: 10000166
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a leavened or unleavened, flour-based baked, fried, dried or extruded product, typically designed to be used as an ingredient or accompaniment in another dish. These products have been treated or packaged in such a way as to extend their consumable life. Includes such products as Breadsticks, Croutons and Crispbreads. Definition Excludes: Excludes products such as Frozen Dried Breads, all types of Shelf Stable Baking Mixes and Baking Supplies, Sweet Products, Crackers and Oatcakes.
 gpc_category_name:en: Dried Breads (Shelf Stable)
@@ -37358,7 +37372,7 @@ wikidata:en: Q108181168
 < en: Somun (Balkan)
 en: Frozen Balkan somun
 
-en: Breakfasts
+en: Breakfasts, Breakfast foods
 ca: Esmorzars
 da: Morgenmad
 de: Frühstücke, Frühstück
@@ -37621,6 +37635,7 @@ ciqual_food_code:en: 23000
 ciqual_food_name:en: Cake (average)
 ciqual_food_name:fr: Gâteau (aliment moyen)
 description:en: Cake is a form of sweet food that is usually baked. The most commonly used cake ingredients include flour, sugar, eggs, butter or oil or margarine, a liquid, and leavening agents, such as baking soda or baking powder. Common additional ingredients and flavourings include dried, candied, or fresh fruit, nuts, cocoa, and extracts such as vanilla, with numerous substitutions for the primary ingredients. Cakes can also be filled with fruit preserves, nuts or dessert sauces (like pastry cream), iced with buttercream or other icings, and decorated with marzipan, piped borders, or candied fruit.
+fdc_name:en: Cakes and Slices;Cakes - Sweet (Shelf Stable);Cakes, Cupcakes, Snack Cakes
 foodex2_code:en: A00AN
 foodex2_extended_name:en: Cakes
 foodex2_implicit_facets:en: F02.A0ERC$F33.A0C3Q
@@ -37833,6 +37848,7 @@ ja: ケーキミックス
 lt: Pyragų mišiniai, Mišiniai pyragams, Tortų mišiniai, Mišiniai tortams
 nl: Cakemixes
 pl: Mieszanka do ciasta, Mieszanka do ciast
+fdc_name:en: Cake, Cookie & Cupcake Mixes
 foodex2_code:en: A009J
 foodex2_extended_name:en: Cake pre-mixes/batter
 foodex2_implicit_facets:en: F02.A06DJ$F33.A0C3Y
@@ -39006,7 +39022,7 @@ wikidata:en: Q755372
 < en: Cakes
 nl: Roze koeken
 
-en: Snacks
+en: Snacks, Confection & snacks
 bg: Закуски, снакс
 ca: Snacks
 cs: Svačiny
@@ -39031,6 +39047,7 @@ sv: Snacks, Tilltugg
 th: ขนม-ของว่าง
 tr: Atıştırmalıklar
 zh: 零食
+fdc_name:en: Other Snacks;Popcorn, Peanuts, Seeds & Related Snacks;Snack Foods - Other
 google_product_taxonomy_id:en: 423
 wikidata:en: Q749316
 
@@ -39106,7 +39123,7 @@ foodex2_old_code:en: A.01.001877
 foodex2_scope_note:en: The group includes a range of snack-type (usually sweet) products derived principally from dairy products like cheese, milk fillings etc. Examples of these are cheese curd rolls, kinder chocolate, fetta al latte, milchschnitte, Turo rudi.
 
 < en: Sweet snacks
-en: Confectioneries, confectionary, confectionery
+en: Confectioneries, confectionary, confectionery, Confectionery products
 ca: Llaminadures
 da: Konfekture
 de: Süßwaren, Süßigkeiten, Konfekt, Konditorwaren
@@ -39125,6 +39142,7 @@ ru: Кондитерские изделия
 sv: Konfekt
 th: ขนมหวาน
 zh: 糖果及甜食
+fdc_name:en: Chewing Gum & Mints
 food_groups:en: en:sweets
 foodex2_code:en: A04PE
 foodex2_extended_name:en: Confectionery including chocolate
@@ -43151,6 +43169,7 @@ tr: Tahıl ve tahıl ürünleri
 uk: Зернові продукти
 vi: Ngũ cốc và sản phẩm từ ngũ cốc
 zh: 谷物及其制品
+fdc_name:en: Cereals Products - Not Ready to Eat (Shelf Stable);Cereals Products - Ready to Eat (Shelf Stable)
 food_groups:en: en:cereals
 gpc_category_code:en: 10000211
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a savoury grain not ready to eat product, such as Rice, Polenta, Couscous. These products must not include any additional ingredients and are not part of a recipe prior to sale. These products are not ready to eat and require cooking prior to consumption. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Specifically excludes all grain based prepared products such as Risotto and Cereal Products. Excludes products such as Perishable and Frozen Not Ready to Eat and Ready to Eat Grain and all Grain Based Prepared Recipe Products.
@@ -44981,6 +45000,7 @@ nl: Chips en patat, Chips en friet
 pl: Chipsy i frytki, Czipsy i frytki
 ru: Чипсы и картофель фри
 zh: 薯片和薯条
+fdc_name:en: Snack Foods - Chips;Snack Foods - Corn Chips
 
 < en: Chips and fries
 en: Fries, Finger chips
@@ -45744,6 +45764,7 @@ uz: Sut mahsulotlari
 vi: Chế phẩm sữa
 yi: מילכיגס
 zh: 乳製品, 奶制品
+fdc_name:en: Dairy Foods/Yoghurts;Milk/Cream;Milk/Cream - Shelf Stable
 food_of_animal_origin:en: yes
 google_product_taxonomy_id:en: 428
 incompatible_with:en: categories:en:dairy-substitutes, categories:en:vegan-products, labels:en:vegan
@@ -46223,6 +46244,7 @@ ciqual_food_name:en: Cheese (average)
 ciqual_food_name:fr: Fromage (aliment moyen)
 ciqual_proxy_food_code:en: 12001
 ciqual_proxy_food_name:en: Camembert cheese, from cow's milk
+fdc_name:en: Cheese - Block;Cheese - Speciality;Processed Cheese & Cheese Novelties
 food_groups:en: en:cheese
 foodex2_code:en: A02QE
 foodex2_extended_name:en: Cheese
@@ -54076,7 +54098,7 @@ wikidata:en: Q1626970
 
 < en: Milk substitutes
 < en: Plant-based beverages
-en: Plant-based milk alternatives, Plant milks, Vegetable milks, Vegetable drinks, Non-dairy milks
+en: Plant-based milk alternatives, Plant milks, Vegetable milks, Vegetable drinks, Non-dairy milks, Plant based milk
 af: Plantmelk
 ar: حليب النبات
 bg: Растителни млека, Растително мляко
@@ -56066,6 +56088,7 @@ sl: sladica
 sv: Efterrätter, Desserter
 tr: Tatlılar
 zh: 甜品, 甜点
+fdc_name:en: Desserts & Custard;Pancakes, Waffles, French Toast & Crepes;Puddings & Custards;Puddings and desserts
 wikidata:en: Q182940
 
 < en: Desserts
@@ -58010,7 +58033,7 @@ ru: Диетические напитки
 
 < en: Diet beverages
 < en: Sports drinks
-en: Dietary drink for sport
+en: Dietary drink for sport, Sport drinks
 ca: Begudes esportives, begudes per a esportistes, begudes isotònques, begudes rehidratants
 es: Bebidas deportivas, bebidas para deportistas, Bebidas isotónicas, bebidas rehidratantes
 fr: Boisson diététique pour le sport
@@ -58042,6 +58065,7 @@ ru: Солёные закуски
 sv: Salta snacks, Salta tilltugg
 tr: Tuzlu atıştırmalıklar
 zh: 咸味零食
+fdc_name:en: Antipasto
 foodex2_code:en: A00FH
 foodex2_extended_name:en: Mixed cereal-based snacks
 foodex2_implicit_facets:en: F04.A000L$F33.A0C1A
@@ -61155,6 +61179,7 @@ sv: Fett, Matfett
 th: ไขมัน
 tr: Yağ
 zh: 脂肪
+fdc_name:en: Fats Edible;Butter & Spread;Cooking Oils and Fats
 food_groups:en: en:fats
 intake24_category_code:en: BTTR
 pnns_group_2:en: Fats
@@ -61589,6 +61614,7 @@ sv: Vegetabiliska fetter
 th: ไขมันจากพืช
 tr: Bitkisel yağ
 zh: 蔬菜脂肪
+fdc_name:en: Nut & Seed Butters
 wikidata:en: Q11870297
 
 < en: Vegetable fats
@@ -61966,6 +61992,7 @@ ciqual_food_code:en: 17001
 ciqual_food_name:en: Vegetable oil (average)
 ciqual_food_name:fr: Huile végétale (aliment moyen)
 default_nutrition_as_sold_per:en: 100ml
+fdc_name:en: Oils Edible;Vegetable & Cooking Oils
 gpc_category_code:en: 10000040
 gpc_category_description:en: Definition: Includes any products that can be described/observed as any edible liquid oil derived from the following: grains, nuts, olives, palms, palm kernels, seeds, corn, maize, fruit pulp, beans or combination of these, that can be poured or dispensed as a spray, intended for cooking or for use as a dressing for salads. Products can include added flavouring, such as chilli and herbs. Definition Excludes: Specifically excludes products defined in the brick Oils Edible - Vegetable or Plant (Perishable). Excludes products such as health supplement based oils, such as Cod Liver, and non edible oils, such as non-food grade Linseed Oil.
 gpc_category_name:en: Oils Edible - Vegetable or Plant (Shelf Stable)
@@ -64779,6 +64806,7 @@ pt: Farinha
 ru: Мука
 tr: Un
 zh: 面粉
+fdc_name:en: Flour - Cereal/Pulse (Shelf Stable)
 gpc_category_code:en: 10000203
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a fine powder derived from grains, roots or tubers. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Specifically excludes products such as Cornflour. Excludes products such as Whole Grains, Bread and Baking Mixes.
 gpc_category_name:en: Flour - Cereal/Pulse (Shelf Stable)
@@ -64962,6 +64990,7 @@ ciqual_food_name:en: Breakfast cereals, sweet (average)
 ciqual_food_name:fr: Céréales pour petit déjeuner (aliment moyen)
 ciqual_proxy_food_code:en: 32135
 ciqual_proxy_food_name:en: Breakfast cereals, mix of puffed or extruded cereals, fortified with vitamins and chemical elements
+fdc_name:en: Breakfast Cereals - Hot And Cold
 food_groups:en: en:breakfast-cereals
 gpc_category_code:en: 10000284
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a cereal combining all or some of the following ingredients; oats, muesli, wheat, rice, seeds, bran, fruit, nuts, cereal and honey, which has gone through further manufacturing processes such as cooking and milling, which does not require cooking and is usually consumed as a breakfast food, served with hot or cold milk. These products have been treated or packaged in such a way as to extend their consumable life. Includes grain free cereals, single grain cereals, mixed grain cereals, and cereals which may contain additional ingredients such as fruit, nuts, or chocolate. Definition Excludes: Excludes products such as Perishable Ready to Eat Cereals, Whole Unprocessed Grains, Flour, Cereals that require cooking and Cereal Bars.
@@ -66126,6 +66155,7 @@ tr: Patlamış mısır
 agribalyse_proxy_food_code:en: 9230
 agribalyse_proxy_food_name:en: Pop-corn or oil popped maize, salted
 agribalyse_proxy_food_name:fr: Pop-corn ou Maïs éclaté, à l'huile, salé
+fdc_name:en: Popcorn (Shelf Stable)
 google_product_taxonomy_id:en: 1534
 intake24_category_code:en: POPC
 nutriscore_category_override_for_fruits_vegetables_legumes:en: 0
@@ -68397,6 +68427,7 @@ sv: Frysta matvaror
 th: อาหารแช่แข็ง
 tr: Dondurulmuş yiyecek, Dondurulmuş yemek, Dondurulmuş gıda
 zh: 冷冻食物
+fdc_name:en: Frozen Appetizers & Hors D'oeuvres;Frozen Dinners & Entrees;Frozen Prepared Sides
 storage_conditions:en: en:frozen
 
 en: Refrigerated foods, Refrigerated
@@ -68619,6 +68650,7 @@ ru: Холодные десерты
 sv: Frysta efterrätter
 tr: Dondurulmuş tatlılar
 zh: 冷冻甜点
+fdc_name:en: Frozen Pancakes, Waffles, French Toast & Crepes;Other Frozen Desserts
 gpc_category_code:en: 10000196
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a prepared food normally consumed as the last course of a meal. These products must be frozen to extend their consumable life. Products include desserts that are biscuit based, bread based, cake/sponge based, dairy based, pastry based and rice based. Definition Excludes: Excludes products such as Perishable and Shelf Stable Desserts, Ice Cream, Pastries and Cakes, Yogurt.
 gpc_category_name:en: Desserts (Frozen)
@@ -68719,6 +68751,7 @@ zh: 冰淇淋和果汁冰糕
 ciqual_food_code:en: 39500
 ciqual_food_name:en: Ice cream or sorbet or ice pop, flavoured (average)
 ciqual_food_name:fr: Glace à l'eau ou sorbet ou crème glacée, tout parfum (aliment moyen)
+fdc_name:en: Ice-Cream Take Home;Ice-Cream/Block Single;Ice-Cream/Ice-Block Multi Pack
 food_groups:en: en:ice-cream
 gpc_category_code:en: 10000215
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a sweet prepared food made from animal milk, milk substitute or water, which is frozen, sweetened and often flavoured by the addition of other ingredients, such as chocolate, vanilla and fruit. These products must be frozen to extend their consumable life. Includes ice cream novelties, ice cream cakes and ice cream in various forms such as containers, filled ice cream cones, iced lollies and Popsicles. Definition Excludes: Excludes products such as Shelf Stable Ice Cream and Ice Cream Novelties, and Ice Cream Based Desserts.
@@ -69800,6 +69833,7 @@ hr: Smrznuti kolači i kolači
 it: Torte e pasticcini congelati
 lt: Šaldyti tortai ir pyragaičiai, šaldyti pyragaičiai
 nl: Diepvriesgebak
+fdc_name:en: Cakes - Sweet (Frozen)
 
 < en: Frozen foods
 fr: Viennoiseries surgelées
@@ -69848,6 +69882,7 @@ nl: Diepvriespizzas en -taarten
 pl: Pizza i ciasta mrożone
 pt: Pizzas e tortas congeladas
 sv: Frysta pizzor och pajer, Fryst pizza och paj
+fdc_name:en: Frozen Pies/Savouries
 
 < en: Frozen pizzas and pies
 < en: Pizzas
@@ -69905,6 +69940,7 @@ nl: Diepvriesmaaltijden
 pl: Mrożone dania gotowe
 pt: Refeições prontas a comer congeladas
 ru: Замороженные готовые обеды
+fdc_name:en: Egg Based Products / Meals - Not Ready to Eat (Frozen)
 gpc_category_code:en: 10006751
 gpc_category_description:en: Definition: Ready-made combination meal or microwave meal is a pre-packaged perishable full meal.  The meal requires no preparation, but may be warmed,  and contains all the elements typically contained in a single-serving meal.  A ready-made meal (also known as a TV Dinner) must have a main component and at least one additional component such as a side item, a dessert and/or beverage. These products must be refrigerated to extend their consumable life. Definition Excludes: Excludes products such as Non-Combination Meals, Shelf Stable Ready to Eat Combination Meals, Not Ready to Eat Combination Meals, Ready-Made Combination Meal Variety Packs, Prepared/Processed Products, and Unprepared Meals.
 gpc_category_name:en: Ready-Made Combination Meals - Ready to Eat (Perishable)
@@ -69999,6 +70035,7 @@ ru: Замороженное мясо
 sv: Fryst kött
 tr: Dondurulmuş et
 zh: 冷冻肉类
+fdc_name:en: Frozen Bacon, Sausages & Ribs;Other Frozen Meats
 storage_conditions:en: en:frozen
 
 < en: Frozen Meats
@@ -70029,6 +70066,7 @@ sv: Matvaror baserade på frukt och grönsaker
 th: ผลิตภัณฑ์จากผักและผลไม้
 tr: Meyve ve sebze kaynaklı gıdalar, Meyve ve sebze kaynaklı yiyecekler, Meyve ve sebze kaynaklı besinler
 zh: 以水果和蔬菜为基础的食品
+fdc_name:en: Fresh Fruit and Vegetables
 food_groups:en: en:fruits-and-vegetables
 pnns_group_1:en: Fruits and vegetables
 
@@ -70098,6 +70136,7 @@ sv: Frukter, Frukt
 th: ผลไม้
 tr: Meyveler
 zh: 水果
+fdc_name:en: Fruit  Prepared/Processed;Fruit - Prepared/Processed;Fruits - Unprepared/Unprocessed (Shelf Stable)
 incompatible_with:en: categories:en:vegetables
 intake24_category_code:en: FRTS
 wikidata:en: Q1364
@@ -70179,6 +70218,7 @@ who_id:en: 15
 
 < en: Fresh fruits
 en: Prepared fresh fruits
+fdc_name:en: Fruit - Prepared/Processed (Shelf Stable)
 gpc_category_code:en: 10000205
 gpc_category_description:en: Definition: Includes any products that can be described/observed as any variety of fruit or combination of fruits, which may be whole or stoned, pitted, chopped, cored and/or peeled, and which have gone through further manufacturing processes, such as reformed, cooked or dried, however these products can also be coated, in sauce, stuffed or filled. These products can be/must be refrigerated to extend their consumable life. Definition Excludes: Specifically excludes tomatoes. Excludes products such as Unprepared and Unprocessed Fruit and Prepared and Processed Shelf Stable and Frozen Fruit.
 gpc_category_name:en: Fruit - Prepared/Processed (Perishable)
@@ -75079,6 +75119,7 @@ lt: Šaldyti vaisiai
 nl: Bevroren fruit
 pl: Owoce mrożone
 sv: Frysta frukter
+fdc_name:en: Fruits - Unprepared/Unprocessed (Frozen)
 food_groups:en: en:fruits
 intake24_category_code:en: FFRU
 pnns_group_2:en: Fruits
@@ -75319,6 +75360,7 @@ sv: Torkade frukter
 th: ผลไม้แห้ง
 tr: Kurutulmuş meyve
 zh: 干燥水果
+fdc_name:en: Snack Foods - Dried Fruit
 food_groups:en: en:dried-fruits
 intake24_category_code:en: DRIF
 pnns_group_2:en: Dried fruits
@@ -76349,6 +76391,7 @@ pl: Przyprawy, przyprawa
 pt: Condimentos
 sv: Smaktillsatser
 zh: 调味品, 调料
+fdc_name:en: Other Condiments
 gpc_category_code:en: 10006214
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a liquid, paste, powder, granules or solid made from evaporation that is added to season or flavour food or beverages. Products specifically include beverage flavour enhancers where the expected benefit is the ability to accurately represent a shot of flavour (such as French vanilla, chocolate, lime, orange, cherry, caramel, etc.) to be added to hot or cold beverages. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Excludes products such as single or pure Perishable or Shelf Stable Herbs and Spices, Gravy Browning, Soup Mixes, Powdered Beverages and Meat Tenderisers.
 gpc_category_name:en: Extracts/Seasonings/Flavour Enhancers (Shelf Stable)
@@ -80972,6 +81015,7 @@ th: กลุ่มผลิตภัณฑ์ไส้กรอก
 tr: Sos
 zh: 酱汁
 default_nutrition_as_sold_per:en: 100ml
+fdc_name:en: Ketchup, Mustard, BBQ & Cheese Sauce;Oriental, Mexican & Ethnic Sauces;Other Cooking Sauces;Prepared Pasta & Pizza Sauces;Sauces - Cooking (Shelf Stable);Sauces- Cooking;Sauces/Spreads/Dips/Condiments
 food_groups:en: en:dressings-and-sauces
 foodex2_code:en: A043V
 foodex2_extended_name:en: Savoury sauces
@@ -81702,6 +81746,7 @@ agribalyse_food_code:en: 11187
 ciqual_food_code:en: 11187
 ciqual_food_name:en: Salad dressing, prepacked
 ciqual_food_name:fr: Sauce crudités ou Sauce salade, préemballée
+fdc_name:en: Salad Dressings
 foodex2_code:en: A045K
 foodex2_extended_name:en: Salad dressing
 foodex2_implicit_facets:en: F02.A0EPN$F33.A0C2G
@@ -85333,6 +85378,7 @@ sv: Färdigmat, Färdigrätter, Färdigrätt.
 th: อาหารพร้อมกิน
 tr: Hazır yemek
 zh: 菜肴
+fdc_name:en: Dairy/Egg Based Products / Meals;Entrees, Sides & Small Meals;Potato - Instant Meals
 food_groups:en: en:one-dish-meals
 foodex2_code:en: A03VA
 foodex2_extended_name:en: Composite dishes
@@ -85347,6 +85393,7 @@ wikidata:en: Q3391775
 
 < en: Meals
 en: Non-frozen dough based meals (to prepare)
+fdc_name:en: Dough Based Products / Meals - Not Ready to Eat - Savoury (Shelf Stable)
 gpc_category_code:en: 10000302
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a savoury dough-based not ready to eat, prepared/processed product, such as Pasta, Gnocchi, Noodles or Batter with other ingredients, such as meat, dairy, eggs, fish, vegetables and/or seasoning. An optional seasoning/flavour packet may be present.  These ingredients form a valuable part of the product, such as the meat/tomato sauce in Spaghetti Bolognaise or cheese sauce in Macaroni and Cheese. They may or may not contain a sauce. These products may have a main component which is considered a meal without any additional components. These products are not ready to eat and require cooking prior to consumption.   These products have been specially treated or packaged to extend their consumable life. Includes not ready to eat shelf stable Ready-Made Meals where a Dough Based Product is the primary ingredient. Definition Excludes: Excludes Ready-Made Combination Meals. Specifically excludes pizza, savoury pies, quiches, pastries and bread products.Excludes products such as Frozen and Perishable Not Ready to Eat and Ready to Eat Dough-Based Prepared/Processed Products, Unprepared Pasta and Noodles.
 gpc_category_name:en: Dough Based Products / Meals - Not Ready to Eat - Savoury (Shelf Stable)
@@ -85355,6 +85402,7 @@ ingredients_processing:en: en:none
 < en: Frozen foods
 < en: Meals
 en: Frozen dough based meals (to prepare)
+fdc_name:en: Dough Based Products / Meals - Not Ready to Eat - Savoury (Frozen)
 gpc_category_code:en: 10000300
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a savoury dough-based not ready to eat, prepared/processed product, such as Pasta, Gnocchi, Noodles or Batter with other ingredients, such as meat, dairy, eggs, fish, vegetables and/or seasoning. An optional seasoning/flavour packet may be present. These ingredients form a valuable part of the product, such as the meat/tomato sauce in Spaghetti Bolognaise, or cheese sauce in Macaroni and Cheese. They may or may not contain a sauce. These products may have a main component which is considered a meal without any additional components. These products are not ready to eat and require cooking prior to consumption. These products must be refrigerated to extend their consumable life. Includes not ready to eat perishable Ready-Made Meals where a Dough Based Product is the primary ingredient. Definition Excludes: Excludes Ready-Made Combination Meals. Specifically excludes pizza, savoury pies, quiches, pastries and bread products.Excludes products such as Shelf Stable and Frozen Not Ready to Eat and Ready to Eat Dough-Based Prepared/Processed Products, Pasta and Noodles Unprepared.
 gpc_category_name:en: Dough Based Products / Meals - Not Ready to Eat - Savoury (Perishable)
@@ -85363,6 +85411,7 @@ ingredients_processing:en: en:none
 < en: Meals
 < en: Refrigerated foods
 en: Refrigerated dough based meals (ready)
+fdc_name:en: Dough Based Products / Meals
 gpc_category_code:en: 10000298
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a savoury dough-based ready to eat, prepared/processed product, such as Pasta, Gnocchi or Noodles with other ingredients, such as meat, dairy, eggs, fish, vegetables and/or seasoning. An optional seasoning/flavour packet may be present. These ingredients form a valuable part of the product, such as Pasta with a Roasted Vegetable Salad. They may or may not contain a sauce. These products may have a main component which is considered a meal without any additional components. These products do not require cooking prior to consumption, but some products can be eaten hot after reheating. These products must be refrigerated to extend their consumable life. Includes ready to eat perishable Ready-Made Meals where a Dough Based Product is the primary ingredient. Definition Excludes: Excludes Ready-Made Combination Meals. Specifically excludes pizza, savoury pies, quiches, pastries and bread products.Excludes products such as Shelf Stable Ready to Eat and Not Ready to Eat Dough-Based Prepared/Processed Product, Unprepared Pasta and Noodles.
 gpc_category_name:en: Dough Based Products / Meals - Ready to Eat - Savoury (Perishable)
@@ -85875,7 +85924,7 @@ en: Polenta dishes, Polenta with side dishes
 fr: Plats à base de polenta
 
 < en: Cereal-based dishes
-en: Rice dishes
+en: Rice dishes, Flavored rice dishes
 bg: Ястия с ориз
 ca: Plats d'arròs
 de: Reisgerichte
@@ -87458,7 +87507,7 @@ nl: Waterzooi
 wikidata:en: Q635675
 
 < en: Meals
-en: Soups
+en: Soups, Prepared soups
 bg: Супи
 ca: Sopes
 cs: polévka, polévky
@@ -87485,6 +87534,7 @@ zh: 汤
 ciqual_food_code:en: 25969
 ciqual_food_name:en: Soup (average)
 ciqual_food_name:fr: Soupe (aliment moyen)
+fdc_name:en: Other Soups;Soups - Prepared (Shelf Stable)
 foodex2_code:en: A041L
 foodex2_extended_name:en: Soups (ready-to-eat)
 foodex2_implicit_facets:en: F02.A06GY$F10.A07VP
@@ -87556,6 +87606,7 @@ pt: Sopas em lata
 ro: Conserve cu supă
 ru: Консервированные супы
 zh: 汤罐头
+fdc_name:en: Canned Condensed Soup
 
 < en: Dried meals
 < en: Dried products to be rehydrated
@@ -89427,6 +89478,7 @@ fr: Légumes farcis dans l'huile, légumes farcis à l'huile
 < en: Meals
 en: Vegetarian meals
 description:en: Should be distinguished from vegetable meals, that might contain meat
+fdc_name:en: Vegetarian
 
 < en: Vegan products
 < en: Vegetarian meals
@@ -89830,6 +89882,8 @@ lt: Paruoštos daržovės
 nl: Kant-en-klaar groenten
 pt: Legumes preparados
 ru: Приготовленные овощи
+#wikidata:en:
+fdc_name:en: Vegetables  Prepared/Processed;Vegetables - Prepared/Processed;Vegetables - Prepared/Processed (Frozen);Vegetables - Prepared/Processed (Shelf Stable)
 foodex2_code:en: A03XX
 foodex2_extended_name:en: Vegetable based dishes
 foodex2_implicit_facets:en: F02.A06GK$F04.A07XJ
@@ -90950,6 +91004,7 @@ nl: Opgemaakte salades
 pl: Gotowe sałatki
 ru: Готовые салаты
 zh: 预制沙拉
+fdc_name:en: Deli Salads;Salads
 foodex2_code:en: A042B
 foodex2_extended_name:en: Salads
 foodex2_implicit_facets:en: F02.A06GZ
@@ -91642,6 +91697,7 @@ sv: Kött
 th: ผลิตภัณฑ์จากเนื้อสัตว์
 tr: Et
 zh: 肉类, 肉
+fdc_name:en: Bacon, Sausages & Ribs;Fresh Meat;Other Meats
 food_groups:en: en:meat-other-than-poultry
 intake24_category_code:en: MEAT
 plant_alternative:en: en:meat-analogues
@@ -94115,6 +94171,7 @@ ru: Свинина
 sv: griskött, fläskkött, gris, fläsk
 tr: Domuz eti
 zh: 猪肉
+fdc_name:en: Pork - Prepared/Processed;Pork - Unprepared/Unprocessed
 wco_hs_heading:en: 02.03
 
 # TODO map properly
@@ -94816,7 +94873,7 @@ fr: Viande de kangourou surgelée
 
 < en: Frozen foods
 < en: Poultries
-en: Frozen poultry
+en: Frozen poultry, Frozen Poultry Chicken & Turkey
 de: Gefrorenes Geflügel
 fi: Siipikarjapakasteet
 fr: Volailles surgelées, Volaille surgelée
@@ -94826,7 +94883,7 @@ nl: Diepvries gevogelten
 storage_conditions:en: en:frozen
 
 < en: Meats
-en: Poultries, poultry
+en: Poultries, poultry, Poultry chicken & turkey
 bg: Пилешко и птиче месо
 ca: Aus de corral
 da: Fjerkræ
@@ -95752,6 +95809,7 @@ zh: 火鸡, 鲜火鸡肉, 鲜火鸡
 agribalyse_food_code:en: 36300
 ciqual_food_code:en: 36300
 ciqual_food_name:en: Turkey, meat and skin, raw
+fdc_name:en: Turkey - Unprepared/Unprocessed
 
 < en: Meat for osso buco
 < en: Turkeys
@@ -97869,6 +97927,7 @@ pl: Kiełbasy wieprzowe, Kiełbasa wieprzowa
 agribalyse_proxy_food_code:en: 30051
 agribalyse_proxy_food_name:en: Sausage meat, pure pork, raw
 agribalyse_proxy_food_name:fr: Chair à saucisse, pur porc, crue
+fdc_name:en: Pork Sausages - Prepared/Processed
 gpc_category_code:en: 10005840
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a food made from ground pork, which may be prepared using a specific, regionally based process. The ground meat is mixed with other ingredients such as animal fat, salt, spices, herbs, vegetables or fruit and then typically packed in a casing, which may be link shaped or form a rope or ring, or sold without a casing such as bologna and some frankfurters. Some sausages are cooked during processing and may be preserved by curing, drying in cool air, or smoking. Definition Excludes: Excludes products such as vegetarian sausages made from meat substitutes as well as pate.
 gpc_category_name:en: Pork Sausages - Prepared/Processed
@@ -99357,6 +99416,7 @@ en: cut, cold cuts, cold meat
 de: Aufschnitt
 hr: Izrezati
 zh: 冷肉
+fdc_name:en: Ham/Cold Meats;Pepperoni, Salami & Cold Cuts
 
 < en: Artisan products
 < en: Cured sausages
@@ -102310,6 +102370,7 @@ description:en: Pasta is type of noodle typically made from an unleavened dough 
 # zh-cn:意式麵食
 # zh-hans:意式面食
 # zh-hant:意式麵食
+fdc_name:en: Pasta by Shape & Type
 food_groups:en: en:cereals
 foodex2_code:en: A007E
 foodex2_extended_name:en: Pasta, plain (not stuffed), uncooked
@@ -104291,7 +104352,7 @@ bg: Тортелони
 wikidata:en: Q20061
 
 < en: Pastas
-en: Noodles
+en: Noodles, All noodles
 bg: Нудели
 ca: Fideus
 da: Nudler
@@ -104616,7 +104677,7 @@ en: Korean noodles, Guksu
 fr: Nouilles coréennes, Guksu
 
 < en: Meals
-en: Pasta dishes, Meals with pasta
+en: Pasta dishes, Meals with pasta, Pasta dinners
 ca: Plats de pasta
 de: Nudelgerichte, Nudelgericht
 es: Platos de pasta
@@ -104633,6 +104694,7 @@ pt: Pratos de massa
 ru: Блюда из макарон
 sv: Pastarätter
 zh: 意大利面料理
+fdc_name:en: Pasta - Instant Meals
 foodex2_code:en: A040N
 foodex2_extended_name:en: Pasta based dishes, cooked
 foodex2_implicit_facets:en: F02.A06GT$F28.A0BA1
@@ -104726,6 +104788,7 @@ zh: 糕点
 ciqual_food_code:en: 23900
 ciqual_food_name:en: Pastry (average)
 ciqual_food_name:fr: Pâtisserie (aliment moyen)
+fdc_name:en: Croissants, Sweet Rolls, Muffins & Other Pastries
 foodex2_code:en: A00CJ
 foodex2_extended_name:en: Various pastry
 foodex2_implicit_facets:en: F02.A06DT$F33.A0C3Q
@@ -106013,6 +106076,7 @@ zh: 三明治
 ciqual_food_code:en: 25522
 ciqual_food_name:en: Sandwich (average)
 ciqual_food_name:fr: Sandwich (aliment moyen)
+fdc_name:en: Prepared Subs & Sandwiches;Sandwiches/Filled Rolls/Wraps
 food_groups:en: en:sandwiches
 foodex2_code:en: A03YZ
 foodex2_extended_name:en: Sandwich and sandwich-like dishes
@@ -107226,6 +107290,7 @@ ru: Рыба и морепродукты
 th: อาหารทะเล
 tr: Deniz ürünleri
 zh: 海鲜
+fdc_name:en: Aquatic Invertebrates/Fish/Shellfish/Seafood Combination;Fish & Seafood;Seafood Miscellaneous
 food_groups:en: en:fish-and-seafood
 food_of_animal_origin:en: yes
 google_product_taxonomy_id:en: 4629
@@ -107241,6 +107306,7 @@ gpc_category_name:en: Aquatic Invertebrates - Prepared/Processed (Shelf Stable)
 
 < en: Seafood
 en: Shellfish
+fdc_name:en: Shellfish Prepared/Processed;Shellfish Unprepared/Unprocessed
 gpc_category_code:en: 10000021
 gpc_category_description:en: Definition: Includes any products that can be described/observed as an aquatic animal whose external covering consists of a shell, as in oysters, clams, lobsters and crabs, that has not gone through any further manufacturing processes, such as reformed, cooked, dried and salted, however these products can be coated, in sauce, stuffed or filled. Products include sea snails and molluscs but specifically exclude products that have added ingredients included such as rice, couscous and pasta. However products may contain a small quantity of vegetables such as those in a sauce or stuffing/filling. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Excludes products such as Shellfish with additional vegetables, dough or grains, Frozen and Perishable Unprepared and Unprocessed Shellfish, all Prepared and Processed Shellfish.
 gpc_category_name:en: Shellfish - Unprepared/Unprocessed (Shelf Stable)
@@ -108485,6 +108551,7 @@ ru: Рыба
 sv: Fiskar, fisk
 tr: Balık
 zh: 鱼类
+fdc_name:en: Fish  Prepared/Processed;Fish  Unprepared/Unprocessed
 incompatible_with:en: categories:en:vegan-products, labels:en:vegetarian
 intake24_category_code:en: RWFH
 plant_alternative:en: en:fish-analogues
@@ -108520,6 +108587,7 @@ it: Frutti di mare surgelati
 nl: Diepvrieszeevruchten
 pt: Frutos do mar congelados
 ru: Замороженые морепродукты
+fdc_name:en: Frozen Fish & Seafood;Frozen Fish/Seafood
 storage_conditions:en: en:frozen
 
 < en: Frozen seafood
@@ -112020,7 +112088,7 @@ en: Marinated seafood
 fr: Fruits de mer marinés
 
 < en: Sauces
-en: Dips, Dipping sauces
+en: Dips, Dipping sauces, Dips & salsa
 bg: Дипове
 de: Dips, Dip
 es: Salsas para mojar
@@ -112031,6 +112099,7 @@ ja: ディップ
 nl: Dipsauzen
 ru: провалы
 zh: 蘸酱
+fdc_name:en: Dips - Shelf Stable
 intake24_category_code:en: DIPS
 wikidata:en: Q2046560
 
@@ -112413,7 +112482,7 @@ expected_minimal_amount_specific_ingredients:en: en:fruit, 18, en:eu
 
 < en: Plant-based spreads
 < en: Sweet spreads
-en: Fruit and vegetable preserves
+en: Fruit and vegetable preserves, Jam jelly & fruit spreads
 bg: Конфитюри и мармалади
 de: Konfitüren und Marmeladen
 es: Preparaciones a base de frutas y verduras
@@ -112426,6 +112495,7 @@ nl: Confituren en marmelades
 pl: Przetwory owocowe
 th: ผลไม้แปรรูป
 zh: 水果及蔬菜加工品
+fdc_name:en: Jam, Jelly & Fruit Spreads
 
 < en: Fruit and vegetable preserves
 en: Refrigerated fruit and vegetable preserves
@@ -114452,6 +114522,7 @@ sv: Sötningsmedel
 th: ใช้น้ำตาลเทียม
 tr: Tatlandırıcı, Tatlandırıcılar
 zh: 糖精
+fdc_name:en: Sugars/Sugar Substitute Products
 gpc_category_code:en: 10000043
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a sweet substance, obtained from the different stages of refining the juice of the sugar cane/sugar beet/molasses, or an artificial sweet substance that is specifically labelled and marketed to replace natural sugar, which is used as a sweetener and preservative of food and drinks. Products include white sugars such as castor, cubes, loaf, granulated, icing and preserving, coloured sugars such as brown, barbados, demerara and artificial sweeteners, such as saccharin, sorbitol and xylitol. Definition Excludes: Excludes products such as Syrups, Treacle and Molasses, Sugar Candy and Sugar Candy Substitute Confectionery.
 gpc_category_name:en: Sugar/Sugar Substitutes (Shelf Stable)
@@ -114500,6 +114571,7 @@ agribalyse_proxy_food_code:en: 31016
 ciqual_proxy_food_code:en: 31016
 ciqual_proxy_food_name:en: Sugar, white
 ciqual_proxy_food_name:fr: Sucre blanc
+fdc_name:en: Granulated, Brown & Powdered Sugar
 food_groups:en: en:sweets
 intake24_category_code:en: SUGA
 nova:en: 2
@@ -124141,6 +124213,7 @@ th: ผลิตภัณฑ์จากพืชทั้งหมด
 tr: Bitkisel yiyecekler, Bitki kaynaklı yiyecekler, Bitki yiyecekleri
 uk: Їжа на рослинній основі
 zh: 植物性食物
+fdc_name:en: Fruits/Vegetables/Nuts/Seeds Variety Packs
 
 < en: Plant-based foods and beverages
 en: Vegetable-based foods and beverages
@@ -125573,6 +125646,7 @@ pt: Legumes congelados
 ru: Замороженные овощи
 tr: Dondurulmuş sebze
 zh: 冷藏蔬菜
+fdc_name:en: Vegetables  Unprepared/Unprocessed (Frozen);Vegetables - Unprepared/Unprocessed (Frozen)
 food_groups:en: en:vegetables
 gpc_category_code:en: 10000270
 gpc_category_description:en: Definition: Includes any products that can be described/observed as any variety of vegetables, combination of vegetables or fruit vegetables, which may be whole, chopped, cleaned and trimmed, that have gone through further manufacturing processes, such as reformed, cooked, dried, salted or smoked, however these products can also be coated, in sauce, stuffed or filled. Definition Excludes: Specifically excludes products that have added ingredients included such as rice, couscous and pasta. These products must be frozen to extend their consumable life. Excludes products such as Vegetables with additional dough or grains, Shelf Stable and Perishable Prepared and Processed Vegetables, all Unprepared and Unprocessed Vegetables, all Fruit, Nuts and Seeds.
@@ -126013,7 +126087,7 @@ agribalyse_proxy_food_name:fr: Poivron vert, cuit
 
 < en: Frozen plant-based foods
 < en: Potatoes
-en: Frozen potatoes
+en: Frozen potatoes, Frozen Potato
 da: Frosne kartofler
 de: Gefrohrene Kartoffeln
 es: Patatas congeladas
@@ -126534,7 +126608,7 @@ lt: Varškės sūreliai
 wikidata:en: Q2622681
 
 < en: Bars
-en: Cereal bars, Granola bars, Chewy Granola Bars, muesli bars
+en: Cereal bars, Granola bars, Chewy Granola Bars, muesli bars, Cereal/muesli bars
 ca: Barres de cereals, Barres de granola, Barres de musli
 cs: cereální tyčinka
 de: Getreideriegel, Müsliriegel
@@ -127902,6 +127976,7 @@ nl: Vleeskopieën
 pl: Zastępniki mięsa
 ru: Мясозаменители
 zh: 植物肉
+fdc_name:en: Vegetarian Frozen Meats
 google_product_taxonomy_id:en: 6843
 gpc_category_code:en: 10005824
 gpc_category_description:en: Definition: Includes all products which can be described/observed as a healthy food alternative to meat vegetable and egg proteins. These products are non animal based and an imitation of meat products, meant to simulate the taste and mouthfeel of real meat but are normally made from a combination of non animal based ingredients. Includes products such as soya, fungus, beans, lentils, peas and chickpeas based products. These products must be refrigerated to extend their consumable life. Definition Excludes: Excludes all meat-based products and any other protein rich products such as eggs and pulses that constitute the main recipe ingredients. Also excludes Meat Substitutes - Non Animal based frozen and shelf stable products and Meat Substitutes - Animal based frozen, perishable and shelf stable products.
@@ -128357,7 +128432,7 @@ ciqual_food_name:fr: Saucisse végétale au tofu (convient aux véganes ou vég�
 
 #Meat and fish categories are separated while Fish analogues is under meat analogue. This difference is intended, since fishes are animals and therefore considered as meat by vegetarians
 < en: Meat analogues
-en: Fish analogues, Plant-based fish, Plantbased fish, Vegan fish
+en: Fish analogues, Plant-based fish, Plantbased fish, Fish substitutes, Vegan fish
 da: Plantebaserede fisk, Veganske fisk
 hr: Analozi ribe
 nl: Plantaardige vissen
@@ -128760,6 +128835,7 @@ ciqual_proxy_food_code:en: 38402
 ciqual_proxy_food_name:en: Salty snacks, crackers, plain
 ciqual_proxy_food_name:fr: Biscuit apéritif, crackers, nature
 comment:en: Crackers are used a thin hard bread that need to be covered with something sweet or savoury
+fdc_name:en: Flavored Snack Crackers
 
 #small crackers (max 5 cm) for appetizers
 < en: Crackers(Appetizers)
@@ -130266,6 +130342,7 @@ vi: Chế phẩm bổ sung
 zh: 膳食补充剂
 #ast: Suplementu dietéticu
 #ckb: تەواوکەری خۆراکی
+fdc_name:en: Amino Acid Supplements;Vitamins/Minerals/Nutritional Supplements;Antioxydant Supplements;Children's Nutritional Supplements;Digestive & Fiber Supplements;Green Supplements;Health Supplements and Vitamins;Herbal Supplements;Meal Replacement Supplements;Specialty Formula Supplements
 gpc_category_code:en: 10000468
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a preparation containing specific ingredients designed to enhance and improve health, to prevent or mitigate various deficiency conditions in the human body or to increase energy levels. Includes products of botanical, animal or marine origin. Definition Excludes: Excludes products such as Nutritional Supplements obtained only by prescription or from a healthcare professional, Vitamins, Minerals and Dietary Aids used to replace meals and Dietary Aids designed to stimulate or suppress the appetite or to control body fat levels.
 gpc_category_name:en: Nutritional Supplements
@@ -132229,6 +132306,7 @@ it: Confezioni miste d'alimenti pronti
 nl: Bewerkte levensmiddelassortimenten
 pt: Packs variados de alimentos preparados
 tr: Hazır gıda çeşitlilik paketi
+fdc_name:en: Prepared/Preserved Foods Variety Packs
 gpc_category_code:en: 10000613
 gpc_category_description:en: Definition: Includes any products that can be described/observed as two or more distinct Prepared and Preserved Foods sold together which exist within the schema but belong to different classes, that is two or more products contained within the same pack which cross classes within the Prepared and Preserved Foods Family. Includes products such as Chicken Korma and Ice Cream variety packs. Items that are received free with purchases should be removed from the classification decision-making process. Definition Excludes: Excludes products such as Jam and Chocolate Spread variety packs and Chips and Dips variety packs.
 gpc_category_name:en: Prepared/Preserved Foods Variety Packs
