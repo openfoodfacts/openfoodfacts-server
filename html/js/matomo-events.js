@@ -25,19 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
         // Nutri-Score
         const nsImgs = document.querySelectorAll('img[src*="nutriscore-"]');
         for (const nsImg of nsImgs) {
-            const nsMatch = /nutriscore-([a-e])(?:[.-]|$)/i.exec(nsImg.src);
+            const nsMatch = (/nutriscore-([a-e])(?:[.-]|$)/i).exec(nsImg.src);
             if (nsMatch) {
                 trackMatomoEvent('product', 'has_nutriscore', nsMatch[1].toLowerCase());
                 break;
             }
         }
 
-        // Eco-Score
-        const esImgs = document.querySelectorAll('img[src*="ecoscore-"]');
-        for (const esImg of esImgs) {
-            const esMatch = /ecoscore-([a-e])(?:[.-]|$)/i.exec(esImg.src);
-            if (esMatch) {
-                trackMatomoEvent('product', 'has_ecoscore', esMatch[1].toLowerCase());
+        // Green-Score (formerly Eco-Score)
+        const gsImgs = document.querySelectorAll('img[src*="green-score-"]');
+        for (const gsImg of gsImgs) {
+            const gsMatch = (/green-score-(a-plus|[a-f])(?:[.-]|$)/i).exec(gsImg.src);
+            if (gsMatch) {
+                trackMatomoEvent('product', 'has_ecoscore', gsMatch[1].toLowerCase());
                 break;
             }
         }
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // NOVA group
         const novaImgs = document.querySelectorAll('img[src*="nova-group-"]');
         for (const novaImg of novaImgs) {
-            const novaMatch = /nova-group-([1-4])(?:[.-]|$)/i.exec(novaImg.src);
+            const novaMatch = (/nova-group-([1-4])(?:[.-]|$)/i).exec(novaImg.src);
             if (novaMatch) {
                 trackMatomoEvent('product', 'has_nova', novaMatch[1]);
                 break;
