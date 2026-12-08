@@ -54,9 +54,10 @@ function makeTierButton(amount, popular = false) {
     return btn;
 }
 
-function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false}) {
+function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false, random = 0.1, stored = {}}) {
     const nextTextNode = {nodeType: 3, nodeValue: 'Next'};
     const nextButton = {firstChild: nextTextNode};
+    const shadowListeners = {};
     const shadowRoot = {
         children: [],
         appendChild(el) {
@@ -65,7 +66,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         querySelector(sel) {
             return sel === '#standard_checkout_section button' ? nextButton : null;
         },
-        addEventListener() {},
+        addEventListener(type, fn) {
+            shadowListeners[type] = fn;
+        },
     };
     const widget = makeElement();
     widget.dataset = {};
@@ -91,7 +94,8 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
     }
     const otherInput = makeElement();
     const otherMinNote = makeElement({}, 'Minimum {amount}');
-    const currencyChip = makeElement({}, 'EUR');
+    const currencySelect = makeElement();
+    currencySelect.value = 'eur';
     const payLabel = makeElement();
     const payTplEls = [
         makeElement({'data-interval': '1 M'}, 'Pay {amount} a month with'),
@@ -111,7 +115,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
             if (sel === '.donate-tiers[data-tier-set="recurring"]') return recurringSet;
             if (sel === '.donate-other-input') return otherInput;
             if (sel === '.donate-other-min') return otherMinNote;
-            if (sel === '.donate-cur') return currencyChip;
+            if (sel === '.donate-cur') return currencySelect;
             if (sel === '.donate-pay-label') return payLabel;
             if (sel === '.donate-hide-ask') return hideAskButton;
             if (sel === '.donate-hide-ask-note') return hideAskNote;
@@ -129,9 +133,10 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         },
     };
 
-    const sessionStorage = {};
+    const sessionStorage = {...stored};
+    const tracked = [];
     const sandbox = {
-        Math: Object.assign(Object.create(Math), {random: () => 0.1}),
+        Math: Object.assign(Object.create(Math), {random: () => random}),
         URLSearchParams,
         Intl,
         Number,
@@ -141,7 +146,11 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
         isFinite,
         fetch: () => new Promise(() => {}),
         performance: {now: () => 0},
-        _paq: {push() {}},
+        _paq: {
+            push(event) {
+                tracked.push(event);
+            },
+        },
         setTimeout: () => 1,
         clearTimeout: () => {},
         MutationObserver: class {
@@ -180,13 +189,16 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
 
     return {
         widget,
-        currencyChip,
+        currencySelect,
+        currencyOptions: currencySelect.children.map((o) => o.value),
         payLabel,
         otherMinNote,
         tierButtons,
         tierLabels: tierButtons.map((b) => b._amountTextNode.nodeValue),
         nextTextNode,
         sessionStorage,
+        tracked,
+        shadowListeners,
     };
 }
 
@@ -214,11 +226,11 @@ test('Donorbox current_country takes precedence over uk subdomain (FR -> EUR)', 
         hostname: 'uk.openfoodfacts.org',
         campaignData: {
             current_country: 'FR',
-            min_currencies_values: {eur: 1, usd: 1, gbp: 2},
+            min_currencies_values: {eur: 1, usd: 1.09, gbp: 0.84},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'eur');
-    assert.equal(res.currencyChip.textContent, 'EUR');
+    assert.equal(res.currencySelect.value, 'eur');
     assert.equal(res.payLabel.textContent, 'Pay €5 a month with');
     assert.equal(res.otherMinNote.textContent, 'Minimum €1');
     assert.deepEqual(res.tierLabels, ['€3', '€5', '€10', '€20']);
@@ -230,12 +242,12 @@ test('form already loaded before the page script runs still gets currency and ne
         hostname: 'uk.openfoodfacts.org',
         campaignData: {
             current_country: 'FR',
-            min_currencies_values: {eur: 1, usd: 1, gbp: 2},
+            min_currencies_values: {eur: 1, usd: 1.09, gbp: 0.84},
         },
         loadedBeforeScript: true,
     });
     assert.equal(res.widget.getAttribute('currency'), 'eur');
-    assert.equal(res.currencyChip.textContent, 'EUR');
+    assert.equal(res.currencySelect.value, 'eur');
     assert.equal(res.nextTextNode.nodeValue, 'Continue with card, PayPal, iDEAL or Wero');
 });
 
@@ -243,14 +255,14 @@ test('subdomain uk.openfoodfacts.org fallback resolves GBP and formats tier tile
     const res = runDonateV2({
         hostname: 'uk.openfoodfacts.org',
         campaignData: {
-            min_currencies_values: {eur: 1, usd: 1, gbp: 2},
+            min_currencies_values: {eur: 1, usd: 1.09, gbp: 0.84},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'gbp');
-    assert.equal(res.currencyChip.textContent, 'GBP');
-    assert.equal(res.payLabel.textContent, 'Pay £5 a month with');
-    assert.equal(res.otherMinNote.textContent, 'Minimum £2');
-    assert.deepEqual(res.tierLabels, ['£3', '£5', '£10', '£20']);
+    assert.equal(res.currencySelect.value, 'gbp');
+    assert.equal(res.payLabel.textContent, 'Pay £4 a month with');
+    assert.equal(res.otherMinNote.textContent, 'Minimum £0.84');
+    assert.deepEqual(res.tierLabels, ['£3', '£4', '£8', '£15']);
     assert.equal(res.nextTextNode.nodeValue, 'Continue with card or PayPal');
 });
 
@@ -259,12 +271,12 @@ test('world subdomain uses Donorbox current_country and matches official_country
         hostname: 'world.openfoodfacts.org',
         campaignData: {
             current_country: 'GB',
-            min_currencies_values: {eur: 1, usd: 1, gbp: 1},
+            min_currencies_values: {eur: 1, usd: 1.09, gbp: 0.84},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'gbp');
-    assert.equal(res.currencyChip.textContent, 'GBP');
-    assert.deepEqual(res.tierLabels, ['£3', '£5', '£10', '£20']);
+    assert.equal(res.currencySelect.value, 'gbp');
+    assert.deepEqual(res.tierLabels, ['£3', '£4', '£8', '£15']);
 });
 
 test('dual-currency country selects first currency supported by Donorbox (PA -> PAB,USD -> usd)', () => {
@@ -272,7 +284,7 @@ test('dual-currency country selects first currency supported by Donorbox (PA -> 
         hostname: 'world.openfoodfacts.org',
         campaignData: {
             current_country: 'PA',
-            min_currencies_values: {eur: 1, usd: 1},
+            min_currencies_values: {eur: 1, usd: 1.09},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'usd');
@@ -285,7 +297,7 @@ test('unsupported mapped currency falls back to Donorbox-supported currency', ()
         hostname: 'world.openfoodfacts.org',
         campaignData: {
             current_country: 'GB',
-            min_currencies_values: {eur: 1, usd: 1},
+            min_currencies_values: {eur: 1, usd: 1.09},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'eur');
@@ -299,11 +311,11 @@ test('Donorbox current_country takes precedence over country-language subdomain 
         hostname: 'fr-en.openfoodfacts.org',
         campaignData: {
             current_country: 'US',
-            min_currencies_values: {eur: 1, usd: 1},
+            min_currencies_values: {eur: 1, usd: 1.09},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'usd');
-    assert.equal(res.currencyChip.textContent, 'USD');
+    assert.equal(res.currencySelect.value, 'usd');
     assert.deepEqual(res.tierLabels, ['$3', '$5', '$10', '$20']);
 });
 
@@ -311,11 +323,11 @@ test('country-language subdomain (fr-en) fallback resolves country currency (EUR
     const res = runDonateV2({
         hostname: 'fr-en.openfoodfacts.org',
         campaignData: {
-            min_currencies_values: {eur: 1, usd: 1},
+            min_currencies_values: {eur: 1, usd: 1.09},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'eur');
-    assert.equal(res.currencyChip.textContent, 'EUR');
+    assert.equal(res.currencySelect.value, 'eur');
     assert.deepEqual(res.tierLabels, ['€3', '€5', '€10', '€20']);
 });
 
@@ -324,9 +336,68 @@ test('unknown country code gracefully falls back to AMERICAS / EUR heuristic', (
         hostname: 'world.openfoodfacts.org',
         campaignData: {
             current_country: 'ZZ',
-            min_currencies_values: {eur: 1, usd: 1},
+            min_currencies_values: {eur: 1, usd: 1.09},
         },
     });
     assert.equal(res.widget.getAttribute('currency'), 'eur');
     assert.equal(res.payLabel.textContent, 'Pay €5 a month with');
+});
+
+const DONORBOX_MINIMUMS = {eur: 1, usd: 1.09, gbp: 0.84, inr: 100.61, jpy: 174, huf: 368.62};
+
+for (const [country, cur, labels, pay] of [
+    ['GB', 'gbp', ['£3', '£4', '£8', '£15'], 'Pay £4 a month with'],
+    ['IN', 'inr', ['₹300', '₹500', '₹1,000', '₹2,000'], 'Pay ₹500 a month with'],
+    ['JP', 'jpy', ['¥500', '¥900', '¥2,000', '¥4,000'], 'Pay ¥900 a month with'],
+    ['US', 'usd', ['$3', '$5', '$10', '$20'], 'Pay $5 a month with'],
+]) {
+    test(`euro tiles convert at the Donorbox rate to whole ${cur.toUpperCase()} amounts`, () => {
+        const res = runDonateV2({campaignData: {current_country: country, min_currencies_values: DONORBOX_MINIMUMS}});
+        assert.equal(res.widget.getAttribute('currency'), cur);
+        assert.deepEqual(res.tierLabels, labels);
+        assert.equal(res.payLabel.textContent, pay);
+        for (const label of res.tierLabels) {
+            const local = Number(label.replace(/[^\d.]/g, ''));
+            assert.ok(Number.isInteger(local) && local >= DONORBOX_MINIMUMS[cur], label);
+        }
+    });
+}
+
+test('tiles round to the nearest price-like amount', () => {
+    const res = runDonateV2({campaignData: {current_country: 'GB', min_currencies_values: {eur: 1, gbp: 3.6}}});
+    assert.deepEqual(res.tierLabels, ['£10', '£20', '£40', '£70']);
+});
+
+test('the one-time preselection (20 EUR) converts too', () => {
+    const res = runDonateV2({random: 0.9, campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.equal(res.widget.getAttribute('interval'), '1 T');
+    assert.equal(res.widget.getAttribute('amount'), '2000');
+});
+
+test('no rate for the visitor currency falls back to euros', () => {
+    const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: {inr: 100}}});
+    assert.equal(res.widget.getAttribute('currency'), 'eur');
+    assert.deepEqual(res.tierLabels, ['€3', '€5', '€10', '€20']);
+});
+
+test('the currency select lists the campaign currencies and re-converts the tiles', () => {
+    const res = runDonateV2({campaignData: {current_country: 'FR', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.deepEqual(res.currencyOptions, ['eur', 'gbp', 'huf', 'inr', 'jpy', 'usd']);
+    res.currencySelect.value = 'huf';
+    res.currencySelect.dispatch('change');
+    assert.equal(res.widget.getAttribute('currency'), 'huf');
+    assert.equal(res.widget.getAttribute('amount'), '2000');
+    assert.equal(res.sessionStorage.donation_currency, 'huf');
+    assert.deepEqual([...res.tracked.at(-1)], ['trackEvent', 'donation', 'currency_change', 'direct:B3:a:huf']);
+});
+
+test('a remembered currency choice wins over the country', () => {
+    const res = runDonateV2({stored: {donation_currency: 'gbp'}, campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.equal(res.widget.getAttribute('currency'), 'gbp');
+});
+
+test('the Matomo gift value is converted back to euros before the ladder snap', () => {
+    const res = runDonateV2({campaignData: {current_country: 'IN', min_currencies_values: DONORBOX_MINIMUMS}});
+    res.shadowListeners['dbox:payment-initiated']();
+    assert.deepEqual([...res.tracked.at(-1)], ['trackEvent', 'donation', 'payment_initiated', 'direct:1M:inr', 5]);
 });

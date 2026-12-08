@@ -130,7 +130,8 @@
             <div class="donate-orow">
               <label for="donate-other-input" hidden>その他の金額</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="その他の金額" />
-              <span class="donate-cur">EUR</span>
+              <label for="donate-cur" hidden>Currency</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>最低 {amount}</p>
             <span class="donate-pay-tpl" data-interval="1 M" hidden>毎月 {amount} を寄付：</span>

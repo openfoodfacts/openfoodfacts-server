@@ -130,7 +130,8 @@
             <div class="donate-orow">
               <label for="donate-other-input" hidden>Egyéb összeg</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Egyéb összeg" />
-              <span class="donate-cur">EUR</span>
+              <label for="donate-cur" hidden>Currency</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>Legalább {amount}</p>
             <span class="donate-pay-tpl" data-interval="1 M" hidden>{amount} havonta:</span>

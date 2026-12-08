@@ -196,15 +196,19 @@ p {
   color: #201A17;
 }
 #donate-v2 .donate-cur {
-  display: flex;
-  align-items: center;
   border: 1.5px solid #D9CFC8;
   border-radius: 12px;
-  padding: 0 10px;
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 24px 0 10px;
+  font-family: inherit;
+  cursor: pointer;
   font-size: 12px;
   font-weight: 700;
   color: #52443D;
-  background: #F6F3F0;
+  background-color: #F6F3F0;
 }
 #donate-v2 .donate-other-min {
   font-size: 12px;

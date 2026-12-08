@@ -44,6 +44,33 @@
     return code.toUpperCase() + ' ' + value;
   }
 
+  // Donorbox's minimum is 1 EUR converted to each currency, so it doubles as the exchange rate
+  function rateFor(cur) {
+    const rate = supported[cur] / supported.eur;
+
+    return rate > 0 && isFinite(rate) ? rate : 0;
+  }
+
+  // Nearest price-like whole number (500, 750, 1500) on a log scale
+  function niceAmount(value) {
+    const decade = Math.pow(10, Math.floor(Math.log10(value)));
+    let best = 0;
+    [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 7.5, 8, 9, 10].forEach(function (mantissa) {
+      const candidate = mantissa * decade;
+      if (candidate >= 1 && candidate % 1 === 0 && (!best || Math.abs(Math.log(candidate / value)) < Math.abs(Math.log(best / value)))) {
+        best = candidate;
+      }
+    });
+
+    return best || Math.round(value);
+  }
+
+  function toLocal(eur) {
+    const rate = rateFor(currency);
+
+    return currency === 'eur' || !rate ? eur : Math.max(niceAmount(eur * rate), Math.ceil(minAmount));
+  }
+
   function resolveCurrency(countryCode, supported) {
     const target = (countryCode || '').toUpperCase();
     const hasSupported = supported && Object.keys(supported).length > 0;
@@ -79,7 +106,7 @@
   const otherInput = v2.querySelector('.donate-other-input');
   const otherMinNote = v2.querySelector('.donate-other-min');
   const otherMinTemplate = otherMinNote.textContent;
-  const currencyChip = v2.querySelector('.donate-cur');
+  const currencySelect = v2.querySelector('.donate-cur');
   const payLabel = v2.querySelector('.donate-pay-label');
   const payTemplates = {};
   const payTplEls = v2.querySelectorAll('.donate-pay-tpl');
@@ -93,10 +120,13 @@
   const cancelNote = v2.querySelector('.donate-fine-cancel');
 
   let amount = 5;
+  // euro value behind the current choice when it came from a tile, the link or the preselection
+  let amountEur = 5;
   let interval = '1 M';
   let currency = 'eur';
   let currencyKnown = false;
   let minAmount = 1;
+  let supported = {};
 
   let formReady = false;
   let prefilled = false;
@@ -104,6 +134,7 @@
   const urlAmount = Number(params.get('amount'));
   if (isFinite(urlAmount) && urlAmount >= minAmount) {
     amount = urlAmount;
+    amountEur = urlAmount;
     prefilled = true;
   }
   const urlInterval = (params.get('interval') || '').replace(/^1([MYT])$/, '1 $1');
@@ -122,6 +153,7 @@
     setDonateCookie('donation_preselect', preselectArm, 30);
     if (preselectArm === 'b') {
       amount = 20;
+      amountEur = 20;
       interval = '1 T';
     }
   }
@@ -164,8 +196,8 @@
       tierSets[j].hidden = tierSets[j] !== tierSet;
     }
     for (j = 0; j < tierButtons.length; j++) {
-      const tierAmount = tierButtons[j].getAttribute('data-amount');
-      const isMatch = tierButtons[j].parentNode === tierSet && String(amount) === tierAmount;
+      const tierAmount = toLocal(Number(tierButtons[j].getAttribute('data-amount')));
+      const isMatch = tierButtons[j].parentNode === tierSet && amount === tierAmount;
       tierButtons[j].setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       if (isMatch) {
         matchedTile = true;
@@ -175,7 +207,7 @@
         let n;
         for (n = 0; n < tierNodes.length; n++) {
           if (tierNodes[n].nodeType === 3 && tierNodes[n].nodeValue.trim()) {
-            tierNodes[n].nodeValue = formatMoney(Number(tierAmount), currency);
+            tierNodes[n].nodeValue = formatMoney(tierAmount, currency);
             break;
           }
         }
@@ -288,16 +320,18 @@
   function onIntervalClick(event) {
     const onTile = otherInput.value === '';
     interval = event.currentTarget.getAttribute('data-interval');
-    if (onTile && !tierSetFor(interval).querySelector('.donate-tier[data-amount="' + amount + '"]')) {
-      amount = Number(tierSetFor(interval).querySelector('.donate-pop').parentNode.getAttribute('data-amount'));
+    if (onTile && !tierSetFor(interval).querySelector('.donate-tier[data-amount="' + amountEur + '"]')) {
+      amountEur = Number(tierSetFor(interval).querySelector('.donate-pop').parentNode.getAttribute('data-amount'));
+      amount = toLocal(amountEur);
     }
     apply();
   }
 
   function onTierClick(event) {
-    amount = Number(event.currentTarget.getAttribute('data-amount'));
+    amountEur = Number(event.currentTarget.getAttribute('data-amount'));
+    amount = toLocal(amountEur);
     apply(true);
-    track('amount_tap', interval.replace(' ', '') + (formReady ? '' : ':early'), amount);
+    track('amount_tap', interval.replace(' ', '') + (formReady ? '' : ':early'), amountEur);
   }
 
   for (i = 0; i < toggleButtons.length; i++) {
@@ -314,6 +348,7 @@
     otherMinNote.hidden = valid || otherInput.value === '';
     if (valid) {
       amount = value;
+      amountEur = null;
       apply();
     }
   });
@@ -340,22 +375,52 @@
     widget.shadowRoot.appendChild(style);
 
     const campaign = widget.campaignData || {};
-    const supported = campaign.min_currencies_values || {};
+    supported = campaign.min_currencies_values || {};
     const countryCode = (campaign.current_country || '').toUpperCase() || subdomainCountry(window.location.hostname);
 
-    currency = resolveCurrency(countryCode, supported);
+    const codes = Object.keys(supported).filter(rateFor).sort();
+    currencySelect.textContent = '';
+    let c;
+    for (c = 0; c < codes.length; c++) {
+      const option = document.createElement('option');
+      option.value = codes[c];
+      option.textContent = codes[c].toUpperCase();
+      currencySelect.appendChild(option);
+    }
+
+    let chosen = '';
+    try {
+      chosen = window.sessionStorage.donation_currency || '';
+    } catch {
+      // storage blocked: resolve from the country
+    }
+    if (!rateFor(chosen)) {
+      chosen = resolveCurrency(countryCode, supported);
+    }
+    setCurrency(rateFor(chosen) ? chosen : 'eur');
+  }
+
+  function setCurrency(next) {
+    const custom = amountEur === null ? amount / (rateFor(currency) || 1) * (rateFor(next) || 1) : 0;
+    currency = next;
     currencyKnown = true;
     minAmount = supported[currency] || 1;
-    currencyChip.textContent = currency.toUpperCase();
-    apply();
+    amount = custom ? Math.max(niceAmount(custom), Math.ceil(minAmount)) : toLocal(amountEur);
+    currencySelect.value = currency;
+    apply(true);
 
-    const nextButton = widget.shadowRoot.querySelector('#standard_checkout_section button');
+    const nextButton = widget.shadowRoot && widget.shadowRoot.querySelector('#standard_checkout_section button');
     const nextTemplate = v2.querySelector('.donate-next-tpl[data-currency="' + currency + '"]')
       || v2.querySelector('.donate-next-tpl[data-currency="usd"]');
     if (nextButton && nextTemplate && nextButton.firstChild && nextButton.firstChild.nodeType === 3) {
       nextButton.firstChild.nodeValue = nextTemplate.textContent;
     }
   }
+
+  currencySelect.addEventListener('change', function () {
+    setCurrency(currencySelect.value);
+    track('currency_change', currency);
+  });
 
   // The Donorbox module loads async and can finish before this script runs
   if (widget.campaignData) {
@@ -418,7 +483,10 @@
   function trackWithInterval(action) {
     const interval = (widget.getAttribute('interval') || '').replace(' ', '');
     const currency = widget.getAttribute('currency') || '';
-    const amount = parseFloat(widget.getAttribute('amount'));
+    const minimums = (widget.campaignData || {}).min_currencies_values || {};
+    const rate = minimums[currency] / minimums.eur;
+    // value in euros, so gifts in every currency share one ladder
+    const amount = parseFloat(widget.getAttribute('amount')) / (rate > 0 && isFinite(rate) ? rate : 1);
     const name = source + ':' + (interval || 'na') + ':' + (currency || 'na');
     if (amount > 0) {
       window._paq.push(['trackEvent', 'donation', action, name, snapAmount(amount)]);
