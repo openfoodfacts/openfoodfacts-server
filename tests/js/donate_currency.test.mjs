@@ -54,7 +54,7 @@ function makeTierButton(amount, popular = false) {
     return btn;
 }
 
-function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false, random = 0.1, stored = {}, typed = ''}) {
+function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loadedBeforeScript = false, random = 0.1, stored = {}, typed = '', search = ''}) {
     const observers = [];
     const nextTextNode = {nodeType: 3, nodeValue: 'Next'};
     const nextButton = {firstChild: nextTextNode};
@@ -176,7 +176,7 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
             hostname,
             origin: `https://${hostname}`,
             pathname: '/donate',
-            search: '',
+            search,
             hash: '',
         },
         history: {replaceState() {}},
@@ -474,4 +474,16 @@ test('yearly has its own amounts and lands on its most popular one', () => {
     assert.equal(res.widget.getAttribute('amount'), '5000');
     assert.equal(res.yearlySet.hidden, false);
     assert.deepEqual(res.yearlyLabels(), ['₹2,000', '₹5,000', '₹10,000', '₹20,000']);
+});
+
+test('a link that only picks yearly starts on the yearly most popular tile', () => {
+    const res = runDonateV2({search: '?interval=1Y', campaignData: {current_country: 'FR', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.equal(res.widget.getAttribute('interval'), '1 Y');
+    assert.equal(res.widget.getAttribute('amount'), '50');
+    assert.equal(res.otherInput.value, '');
+});
+
+test('a link with interval and amount keeps the amount', () => {
+    const res = runDonateV2({search: '?interval=1Y&amount=100', campaignData: {current_country: 'FR', min_currencies_values: DONORBOX_MINIMUMS}});
+    assert.equal(res.widget.getAttribute('amount'), '100');
 });

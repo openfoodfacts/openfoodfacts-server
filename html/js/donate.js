@@ -140,6 +140,10 @@
   const urlInterval = (params.get('interval') || '').replace(/^1([MYT])$/, '1 $1');
   if (urlInterval === '1 M' || urlInterval === '1 Y' || urlInterval === '1 T') {
     interval = urlInterval;
+    if (!prefilled) {
+      amountEur = Number(tierSetFor(interval).querySelector('.donate-pop').parentNode.getAttribute('data-amount'));
+      amount = amountEur;
+    }
     prefilled = true;
   }
 
