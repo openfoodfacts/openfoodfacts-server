@@ -688,9 +688,9 @@ $options{attribute_default_preferences_json}
 
 );
 
-# This flavor has no producers platform (pro.<domain> does not exist):
-# do not link to it from the web pages
-$options{no_producers_platform} = 1;
+# This flavor has no producers platform of its own:
+# link to the one of this product type (see product_types_domains in Config.pm)
+$options{producers_platform_product_type} = "food";
 
 # Name of the Redis stream to which product updates are published
 $options{redis_stream_name_product_updates} = "product_updates";

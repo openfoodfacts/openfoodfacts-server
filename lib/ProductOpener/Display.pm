@@ -141,7 +141,7 @@ use ProductOpener::Ingredients qw(flatten_sub_ingredients);
 use ProductOpener::Products qw(:all);
 use ProductOpener::Missions qw(:all);
 use ProductOpener::MissionsConfig qw(:all);
-use ProductOpener::URL qw(format_subdomain get_owner_pretty_path);
+use ProductOpener::URL qw(format_subdomain get_owner_pretty_path get_producers_platform_url);
 use ProductOpener::Data qw(:all);
 use ProductOpener::Numbers qw/$number_regexp/;
 use ProductOpener::Text
@@ -783,19 +783,14 @@ sub init_request ($request_ref = {}) {
 	$request_ref->{original_subdomain} = $original_subdomain;
 	$request_ref->{subdomain} = $subdomain;
 	$request_ref->{formatted_subdomain} = format_subdomain($subdomain);
-	my $producers_platform_url = $request_ref->{formatted_subdomain} . '/';
 	my $public_platform_url = $request_ref->{formatted_subdomain} . '/';
 
-	# If we are not already on the producers platform: add .pro
-	if ($producers_platform_url !~ /\.pro\.open/) {
-		$producers_platform_url =~ s/\.open/\.pro\.open/;
-	}
-	# and the contrary for public platform
+	# If we are on the producers platform: remove .pro
 	if ($public_platform_url =~ /\.pro\.open/) {
 		$public_platform_url =~ s/\.pro\.open/\.open/;
 	}
 
-	$request_ref->{producers_platform_url} = $producers_platform_url;
+	$request_ref->{producers_platform_url} = get_producers_platform_url($subdomain);
 	$request_ref->{public_platform_url} = $public_platform_url;
 
 	$log->debug(
