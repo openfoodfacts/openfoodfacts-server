@@ -3437,7 +3437,8 @@ evaluation:en: bad
 unit:en: g
 
 zz: sodium
-xx: Sodium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Sodium, Na, Na+, Na⁺
 en: Sodium
 af: natrium
 am: ሶዲየም
@@ -3520,7 +3521,7 @@ or: ସୋଡ଼ିଅମ
 pa: ਸੋਡੀਅਮ
 pi: सोडियम
 pl: Sód
-pt: Sódio, Na+, Na
+pt: Sódio
 qu: Natriyu
 ro: Sodiu
 ru: натрий
@@ -4246,12 +4247,12 @@ dv_value:en: 1.7
 unit:en: mg
 
 zz: vitamin-pp
-xx: Vitamin B3, Vitamin PP (Niacin), Vitamin B3, Vitamin PP, Niacin
-en: Vitamin B3/PP (Niacin), Vitamin PP (Niacin), Vitamin B3, Vitamin PP, Niacin, Vitamin B3 or Niacin
+xx: Vitamin B3, Vitamin PP (Niacin), Vitamin B3, Vitamin PP, Niacin, Nicotinic acid
+en: Vitamin B3/PP (Niacin), Vitamin PP (Niacin), Vitamin B3, Vitamin PP, Niacin, Vitamin B3 or Niacin, Nicotinic acid
 bg: Ниацин, Витамин B3
 de: Vitamin B3/PP (Niacin), Vitamin B3, Vitamin PP (Niacin)
 el: Νιασίνη
-es: Vitamina B3, Vitamina PP (Niacina)
+es: Vitamina B3, Vitamina PP (Niacina), Niacina, Vitamina PP
 et: Niatsiin
 fi: B3-vitamiini (Niasiini), B3-vitamiini, Niasiini
 fr: Vitamine B3/PP (Niacine), Vitamine PP (Niacine), Vitamine B3, Vitamine PP, Niacine, Vitamine B3, PP (Niacine)
@@ -4259,7 +4260,7 @@ ga: Niaicin
 he: ויטמין B3 /ויטמין PP (ניאצין או חומצה ניקוטינית)
 hr: Niacin
 id: Niacin
-it: Vitamina B3, Vitamina PP (Niacina)
+it: Vitamina B3, Vitamina PP (Niacina), Niacina, Vitamina PP
 ja: ビタミン B3(ナイアシン), ビタミン B3, ビタミンB3, ナイアシン
 lt: Niacinas
 lv: Niacīns
@@ -4414,8 +4415,8 @@ unit:en: µg
 wikidata:en: Q187706
 
 zz: biotin
-xx: Biotin, Vitamin H, Vitamin B7, B7
-en: Biotin, Vitamin H, Vitamin B7, B7
+xx: Biotin, Vitamin H, Vitamin B7, B7, Vitamin B8
+en: Biotin, Vitamin H, Vitamin B7, B7, Vitamin B8
 ar: بيوتين
 be: біятын
 bg: Биотин
@@ -4427,7 +4428,7 @@ de: Biotin (Vitamin B8/B7/H), Biotin, Vitamin B7, Vitamin H
 dv: ވިޓަމިން ބީ7
 el: Βιοτίνη
 eo: biotino
-es: Vitamina B7 (Biotina), Biotina, Vitamina B7, Vitamina H
+es: Vitamina B7 (Biotina), Biotina, Vitamina B7, Vitamina H, Vitamina B8
 et: Biotiin, B7-vitamiin, H-vitamiin
 eu: Biotina, B7 bitamina
 fa: بیوتین
@@ -4456,7 +4457,7 @@ nl: Vitamine B8/B7/H (Biotine), Vitamine B7, Vitamine H, Vitamine B8
 nn: biotin
 oc: Biotina, Vitamina B7, Vitamina H
 pl: Biotyna, witamina B7, witamina H
-pt: Vitamina B7 (Biotina), biotina, Vitamina B7, Vitamina H
+pt: Vitamina B7 (Biotina), biotina, Vitamina B7, Vitamina H, Vitamina B8
 ro: Biotină, Vitamina B7, Vitamina H
 ru: биотин, Витамин B7, Витамин H
 sh: Biotin, Vitamin B7, Vitamin H
@@ -4523,7 +4524,7 @@ nl: Vitamine B5 (Pantotheenzuur), Pantotheenzuur, pantoteenzuur, B5
 nl_be: Pantotheenzuur
 oc: Vitamina B5 (Acid pantotenic), Acid pantotenic, Vitamina B5
 pl: Witamina B5 (Kwas pantotenowy), Kwas pantotenowy, kwas pantotenomy, Witamina B5, B5
-pt: Vitamina B5 (Ácido Pantotênico), ácido pantoténico, Vitamina b5, B5
+pt: Vitamina B5 (Ácido Pantotênico), ácido pantoténico, Vitamina b5, B5, ácido pantotênico
 pt_pt: Vitamina B5 (ácido pantoténico)
 ro: vitamina B5 (Acid pantotenic), Acid pantotenic, vitamina B5, B5
 ru: Витамин B5 (пантотеновая кислота), пантотеновая кислота, Витамин B5, B5
@@ -4615,8 +4616,9 @@ wikidata:en: Q116269
 wikipedia:en: https://en.wikipedia.org/wiki/Silicon_dioxide
 
 zz: bicarbonate
-xx: Bicarbonate
-en: Bicarbonate
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Bicarbonate, Hydrogencarbonate, HCO3, HCO3−, HCO₃, HCO₃⁻
+en: Bicarbonate, Hydrogencarbonate
 bg: Бикарбонат
 cs: Bikarbonát
 da: Bicarbonat
@@ -4633,10 +4635,10 @@ it: Bicarbonato
 lt: Bikarbonatas
 lv: Bikarbonāts
 mt: Bikarbonat
-nl: Bicarbonaat
+nl: Bicarbonaat, Waterstofcarbonaat, Waterstofcarbonaten
 nl_be: Bicarbonaat
 pl: Wodorowęglan
-pt: Bicarbonato, Hidrogenocarbonatos, Hidrogenocarbonato, HCO3
+pt: Bicarbonato, Hidrogenocarbonatos, Hidrogenocarbonato
 ro: Bicarbonat
 sk: Bikarbonát
 sl: Bikarbonat
@@ -4649,7 +4651,8 @@ wikipedia:en: https://en.wikipedia.org/wiki/Bicarbonate
 
 # SO4--
 zz: Sulphate
-xx: Sulphate
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Sulphate, SO4, SO4--, SO₄, SO₄⁻⁻
 en: Sulphate, Sulfate
 af: Sulfaat
 ar: كبريتات
@@ -4711,7 +4714,8 @@ wikipedia:en: https://en.wikipedia.org/wiki/Sulfate
 
 # NO3-
 zz: Nitrate
-xx: Nitrate
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Nitrate, NO3, NO3-, NO₃, NO₃⁻
 en: Nitrate
 af: Nitraat
 ar: نترات
@@ -4757,7 +4761,7 @@ nn: Nitrat
 no: Nitrat
 oc: Nitrat
 pl: Azotany
-pt: Nitrato, NO3
+pt: Nitrato
 ro: Azotat
 ru: Нитраты
 sh: Nitrat
@@ -4778,12 +4782,6 @@ zh: 硝酸盐
 unit:en: mg
 wikidata:en: Q182168
 wikipedia:en: https://en.wikipedia.org/wiki/Nitrate
-
-# HCO3-
-zz: Hydrogencarbonate
-xx: Hydrogencarbonate
-en: Hydrogencarbonate
-nl: Waterstofcarbonaat, Waterstofcarbonaten
 
 # NO2-
 zz: Nitrite
@@ -4853,7 +4851,8 @@ vi: Nitrit
 zh: 亚硝酸盐
 
 zz: potassium
-xx: Potassium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Kalium, Potassium, K, K+, K⁺
 en: Potassium, Potas.
 af: kalium
 am: ፖታሺየም
@@ -4972,7 +4971,8 @@ wikidata:en: Q703
 wikipedia:en: https://en.wikipedia.org/wiki/Potassium
 
 zz: chloride
-xx: Chloride
+# "-"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Chloride, Cl, Cl-, Cl⁻
 en: Chloride
 af: Chloried
 ar: كلوريد
@@ -5011,7 +5011,7 @@ nl_be: Chloor
 nn: kloridion
 oc: Clorur
 pl: Chlor, anion chlorkowy
-pt: Cloreto, Cl
+pt: Cloreto
 ro: Clorură
 ru: хлориды
 sh: Hlorid
@@ -5032,7 +5032,8 @@ unit:en: mg
 wikidata:en: Q108200
 
 zz: calcium
-xx: Calcium
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Calcium, Ca, Ca2+, Ca++, Ca⁺⁺
 en: Calcium
 af: kalsium
 am: ካልሲየም
@@ -5114,7 +5115,7 @@ or: କ୍ୟାଲ୍‌ସିଅମ
 pa: ਕੈਲਸ਼ੀਅਮ
 pi: क्याल्सियम
 pl: Wapń
-pt: Cálcio, Ca2+, Ca
+pt: Cálcio
 qu: Isku q'illay
 ro: Calciu
 ru: кальций
@@ -5407,7 +5408,8 @@ wikidata:en: Q677
 wikipedia:en: https://en.wikipedia.org/wiki/Iron
 
 zz: magnesium
-xx: Magnesium, Mg
+# "+"s will get removed during normalisation, but are still kept here to help users identify the nutrient
+xx: Magnesium, Mg, Mg++, Mg⁺⁺
 en: Magnesium
 af: Magnesium
 am: ማግኒዥየም
@@ -6876,7 +6878,7 @@ ru: Жёсткость воды
 sh: Tvrdoća vode
 si: කඨින ජලය
 sr: Тврдоћа воде
-sv: Vattenhårdhet
+sv: Vattenhårdhet, Hårdhet
 ta: கடின நீர்
 uk: Твердість води
 vi: Nước cứng
@@ -7231,7 +7233,7 @@ nl: Droogrest
 pl: Resztki suche
 pt: Resíduo seco
 ru: Сухой остаток
-sv: Torrsubstans
+sv: Torrsubstans, Torrsubstans innehåll
 zh: 干残留物
 unit:en: mg
 

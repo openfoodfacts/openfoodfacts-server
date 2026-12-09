@@ -1,0 +1,34 @@
+{
+   "categories_tags" : [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:desserts",
+      "en:fruits-based-foods",
+      "en:compotes",
+      "en:apple-compotes",
+      "en:compotes-in-pouches"
+   ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "packaging" : {
+            "category" : "",
+            "ecs" : 8.835,
+            "id" : "6091c4d6-f421-4129-b847-e172223998a6",
+            "name" : "Biscuits, 100g | Packaging System, Proxy Pack, Plastic film {FR} U",
+            "name_fr" : "Sachet en plastique (PP) pour biscuit - 100g - Proxy"
+         }
+      }
+   },
+   "packagings" : [
+      {
+         "material" : "en:plastic",
+         "shape" : "en:pouch-flask"
+      },
+      {
+         "material" : "en:plastic",
+         "shape" : "en:bottle-cap"
+      }
+   ],
+   "product_quantity" : 90
+}
