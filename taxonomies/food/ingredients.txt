@@ -154,6 +154,12 @@ synonyms:pt: láctico, lático, lácteo
 synonyms:da: ristet, ristede
 synonyms:sv: rostat, rostad, rostade
 
+synonyms:hu: krumpli, burgonya
+
+synonyms:hu: bacon, szalonna
+
+synonyms:hu: mártás, szósz
+
 # comment:en:These are words that occur inside the name of one ingredient, but that can be removed for matching the ingredient with entries in the taxonomy
 
 stopwords:bg: съдържа, в, от, с, със, до, и, или, и/или, минимум, произведено с, с добавенo, включително, променливо, отношение, съотношение, минимум в шоколадовия крем, минимум в бялата шоколадова част, минимум в шоколадовата част
@@ -91217,6 +91223,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pharaoh_cuttlefish
 
 < en: animal
 en: jellyfish
+hu: medúza
 usda_fdc_code:en: 168129
 usda_ndb_code:en: 43497
 usda_ndb_name:en: Jellyfish, dried, salted
@@ -91240,6 +91247,7 @@ fa: صدف سیاه
 fo: Kræklingur
 fr: moule, moules
 hr: dagnja
+hu: kagyló, kagylók
 id: Kupang
 io: Muslo
 is: Kræklingur
@@ -91517,6 +91525,7 @@ gl: Ostra
 he: אויסטר
 hr: kamenica
 ht: Zwit
+hu: osztriga, osztrigák
 id: Tiram
 io: Ostro
 is: Ostra
@@ -104425,6 +104434,7 @@ fr: sauce au café
 < en: sauce
 en: barbecue sauce
 hr: bbq umak
+hu: barbecue szósz
 it: salsa barbecue
 ciqual_food_code:en: 11100
 ciqual_food_name:en: Barbecue sauce, prepacked
@@ -105309,6 +105319,7 @@ fr: préparation de tomates décongelée
 
 < en: tomato sauce
 en: pizza sauce
+hu: pizza szósz
 it: salsa per pizza
 ja: ピザソース
 ciqual_food_code:en: 25525
@@ -105377,6 +105388,7 @@ fi: bolognesekastike, bolognese-kastike
 fr: sauce bolognaise
 he: רוטב בולונז
 hr: bolognese umak
+hu: bolognai szósz
 it: Sugo alla bolognese, Ragù bolognese
 ja: ミートソース
 ko: 라구 볼로녜세
@@ -105706,6 +105718,7 @@ fa: پستو
 fr: sauce pesto, Sauce pesto préemballée
 he: פסטו
 hy: պեստո
+hu: pesto
 is: pestó
 ja: ペスト・ジェノヴェーゼ
 ko: 페스토
@@ -105737,6 +105750,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pesto
 en: basil pesto
 cs: bazalkové pesto
 fr: pesto au basilic
+hu: bazsalikom pesto, bazsalikomos pesto
 
 < en: sauce
 en: noodle sauce
@@ -105779,6 +105793,7 @@ gu: માર્જરિન
 he: מרגרינה
 hi: मार्जरीन
 hr: margarin
+hu: margarin
 hy: Մարգարին
 io: Margarino
 is: Smjörlíki
@@ -105948,6 +105963,7 @@ vegetarian:en: no
 # < en: compound
 en: almond milk
 fr: lait d'amande
+hu: mandulatej
 
 # < en: compound
 fr: fromage frais au lait ecreme pasteurise
@@ -105956,6 +105972,7 @@ fr: billettes de riz souffle
 
 # < en: compound
 en: vegan bacon
+hu: vegán szalonna
 nl: veganistische ham
 
 ###################################################################################################
@@ -106171,6 +106188,7 @@ bg: пълнени домати
 de: gefüllte Tomaten
 fr: tomates farcies, tomate farcie
 hr: punjene rajčice
+hu: töltött paradicsom
 it: pomodori ripieni
 nl: gevulde tomaat, gevulde tomaten
 ciqual_food_code:en: 25103
@@ -106246,6 +106264,7 @@ ja: クリーミングパウダー
 < en: animal
 en: donkey
 fr: âne
+hu: szamár
 it: asino
 nl: ezel
 nutriscore_red_meat:en: yes
@@ -106255,12 +106274,14 @@ vegetarian:en: no
 < en: donkey
 en: donkey meat
 fr: viande d'âne
+hu: szamárhús
 it: carne d'asino
 nl: ezelvlees
 
 < en: animal
 en: kangaroo
 fr: kangourou
+hu: kenguru
 it: canguro
 nl: kangaroo
 nutriscore_red_meat:en: yes
@@ -106270,12 +106291,14 @@ vegetarian:en: no
 < en: kangaroo
 en: kangaroo meat
 fr: viande de kangourou
+hu: kenguruhús
 it: carne di canguro
 nl: kangaroovlees
 
 < en: animal
 en: bull
 fr: taureau
+hu: bika
 it: toro
 nl: stier
 nutriscore_red_meat:en: yes
@@ -106285,6 +106308,7 @@ vegetarian:en: no
 < en: bull
 en: bull meat
 fr: viande de taureau
+hu: bikahús
 it: carne di toro
 nl: stierenvlees
 
@@ -106340,6 +106364,7 @@ ru: витаминно минеральный премикс, витаминны
 #< en: compound
 en: French fries, fries, French fried potatoes
 fr: frites, pommes de terres frites
+hu: sült burgonya
 ecobalyse_alias:en: french-fries-2025
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: AUTRES CULTURES INDUSTRIELLES
@@ -106362,6 +106387,7 @@ en: French custard base
 
 #< en: compound
 en: French toast
+hu: bundás kenyér
 ciqual_food_code:en: 39236
 ciqual_food_name:en: French toast
 
@@ -106398,6 +106424,7 @@ uk: вуглекисна кислота
 
 #< en: compound
 en: plant-based cheese
+hu: növényi sajt, növényi alapú sajt
 sv: växtbaserad ost, Violife, Violife block
 comment:en: Violife is a producer of such cheeses and ingredient lists will sometimes just say “Violife” or similar.
 vegan:en: yes
