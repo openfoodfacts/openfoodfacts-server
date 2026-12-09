@@ -46,7 +46,7 @@ BEGIN {
 use vars @EXPORT_OK;
 
 use ProductOpener::KnowledgePanels
-	qw(create_panel_from_json_template add_taxonomy_properties_in_target_languages_to_object);
+	qw(create_panel_from_json_template add_taxonomy_properties_in_target_languages_to_object remove_backticks);
 use ProductOpener::Tags
 	qw(canonicalize_taxonomy_tag cc_to_country display_taxonomy_tag_name get_knowledge_content get_property get_tag_with_parents get_tag_direct_children cmp_taxonomy_tags_alphabetically);
 use ProductOpener::Packaging qw(load_categories_packagings_materials_stats);
@@ -439,26 +439,26 @@ sub create_org_profile_panel ($tag_ref, $target_lc, $target_cc, $options_ref, $o
 
 	my $org_ref = retrieve_org($org_id) or return;
 
-	# backticks delimit strings in panel templates
-	my $clean = sub ($value) {
-		$value =~ tr/`/'/;
-		return $value;
+	# links are typed in by the organization: only web links, "www.example.com" gets https:// added
+	my $web_link = sub ($url) {
+		$url = $url // "";
+		$url =~ s/^\s+|\s+$//g;
+		return remove_backticks($url) if $url =~ /^https?:\/\/[^\s"'<>]+$/i;
+		return remove_backticks("https://$url") if $url =~ /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"'<>]*)?$/i;
+		return;
 	};
 
-	# links are typed in by the organization: only web links
-	my $is_web_link = sub ($url) {
-		return (($url // "") =~ /^https?:\/\//i);
-	};
-
-	my $panel_data_ref = {name => $clean->(org_name($org_ref)), contacts => []};
-	if ($is_web_link->($org_ref->{link})) {
-		$panel_data_ref->{link} = $clean->($org_ref->{link});
+	my $panel_data_ref = {name => remove_backticks(org_name($org_ref)), contacts => []};
+	if (my $link = $web_link->($org_ref->{link})) {
+		$panel_data_ref->{link} = $link;
 	}
 	foreach my $contact ("customer_service", "commercial_service") {
 		my $contact_ref = $org_ref->{$contact} or next;
-		my %fields = map {$_ => $clean->($contact_ref->{$_})}
+		my %fields = map {$_ => remove_backticks($contact_ref->{$_})}
 			grep {($contact_ref->{$_} // "") ne ""} qw(name address email phone info);
-		$fields{link} = $clean->($contact_ref->{link}) if $is_web_link->($contact_ref->{link});
+		if (my $link = $web_link->($contact_ref->{link})) {
+			$fields{link} = $link;
+		}
 		push(@{$panel_data_ref->{contacts}}, {id => $contact, %fields}) if %fields;
 	}
 	return if (not $panel_data_ref->{link}) and (not @{$panel_data_ref->{contacts}});

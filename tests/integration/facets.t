@@ -210,11 +210,13 @@ $org_ref->{customer_service} = {
 };
 $org_ref->{commercial_service} = {
 	name => "ACME sales",
-	link => "javascript:alert(1)",
+	link => " www.acme.example.com/sales ",
 	info => "Open Monday to Friday",
 };
 store_org($org_ref);
-create_org("alice", "empty-org");
+my $empty_org_ref = create_org("alice", "empty-org");
+$empty_org_ref->{link} = "javascript:alert(1)";
+store_org($empty_org_ref);
 
 # Note: expected results are stored in json files, see execute_api_tests
 # We use the API with .json to test facets, in order to easily get the products that are returned
