@@ -164,6 +164,24 @@ my @tests = (
 			ingredients_text => "Natural orange flavor, Lemon flavouring"
 		}
 	],
+	# flavour declarations on labels from India: "flavouring substance(s)", natural / nature identical / artificial
+	[
+		'en-india-flavouring-substances',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Refined wheat flour (maida), sugar, cocoa solids, iodised salt, flavours (natural, nature identical and artificial (vanilla) flavouring substances), nature-identical flavouring substance, artificial (butter) flavouring substance. Contains added flavours (nature identical & artificial flavouring substances)"
+		}
+	],
+	# colour declarations on labels from India: "permitted" colours, "food colour"
+	[
+		'en-india-permitted-colours',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Sugar, liquid glucose, permitted emulsifier (INS 322), food colour (INS 150d). Contains permitted natural colour (INS 160c) and permitted synthetic food colours (INS 102, INS 110)"
+		}
+	],
 	# test synonyms for emulsifier/emulsifying - also checking if synonyms are case sensitive
 	[
 		'en-emulsifier-synonyms',
