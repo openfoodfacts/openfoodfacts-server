@@ -682,8 +682,9 @@ is(
 
 # a link to another host of the same domain would open the app on Android
 {
-	local $ProductOpener::Config::server_domain = 'openfoodfacts.org';
-	local $lc = 'de';
+	# assigned, not localized: local would only swap this file's imported aliases
+	my ($saved_domain, $saved_lc) = ($ProductOpener::Config::server_domain, $lc);
+	($ProductOpener::Config::server_domain, $lc) = ('openfoodfacts.org', 'de');
 	is(
 		donate_link({formatted_subdomain => 'https://de.openfoodfacts.org'}),
 		'https://de.openfoodfacts.org/spenden',
@@ -696,6 +697,7 @@ is(
 		'https://world-de.openfoodfacts.org/spenden',
 		'donate_link to another domain is kept'
 	);
+	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
 }
 
 done_testing();
