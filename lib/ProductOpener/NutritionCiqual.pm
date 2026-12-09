@@ -155,7 +155,13 @@ sub _load_ciqual_csv_file ($ciqual_csv_file) {
 	my %nutrient_ids_for_ciqual_names = (
 		"Vitamin A activity, retinol equivalent" => "vitamin-a",
 		"Vitamin B9 or total folates" => "vitamin-b9",
+		"Alpha-tocopherol (vitamine E)" => "vitamin-e",
 	);
+
+	# Nutrients that are in several columns that are never filled for the same food:
+	# the Ciqual 2025 table has vitamin E in an "Alpha-tocopherol" column for some foods, and in a "Vitamin E" column for others.
+	# We use the first column that has a value.
+	my %nutrients_in_several_columns = ("vitamin-e" => 1,);
 
 	my $encoding = "UTF-8";
 
@@ -199,7 +205,8 @@ sub _load_ciqual_csv_file ($ciqual_csv_file) {
 				}
 			}
 
-			if ($nutrient =~ /\s+\((g|mg|mcg|µg|kj|kcal)\/100g\)/) {
+			# Some headers have no space before the unit, e.g. "Alpha-tocopherol (vitamine E)(mg 100g)"
+			if ($nutrient =~ /\s*\((g|mg|mcg|µg|kj|kcal)\/100g\)/) {
 				my $nutrient_name = $`;
 				my $unit = $1;
 
@@ -241,7 +248,7 @@ sub _load_ciqual_csv_file ($ciqual_csv_file) {
 		# (the value of the last column would silently override the others)
 		my @errors = map {"Unrecognized nutrient in Ciqual CSV $ciqual_csv_file: $_\n"} @unrecognized_nutrients;
 		foreach my $nid (sort keys %columns_for_nid) {
-			if (scalar @{$columns_for_nid{$nid}} > 1) {
+			if ((scalar @{$columns_for_nid{$nid}} > 1) and (not $nutrients_in_several_columns{$nid})) {
 				push @errors,
 					"Several columns of Ciqual CSV $ciqual_csv_file are the nutrient $nid: "
 					. join(", ", @{$columns_for_nid{$nid}}) . "\n";
@@ -280,8 +287,11 @@ sub _load_ciqual_csv_file ($ciqual_csv_file) {
 				$value =~ s/^traces$/0/;
 
 				# an empty value or a dash - indicates a missing value
-				if (($value ne "") and ($value ne '-')) {
-					my $nid = $nutrient_ref->{nid};
+				my $nid = $nutrient_ref->{nid};
+				# for nutrients in several columns, keep the value of the first column that has one
+				my $already_has_value
+					= ($nutrients_in_several_columns{$nid} and defined $ciqual_data{$ciqual_id}{nutrients}{$nid});
+				if (($value ne "") and ($value ne '-') and (not $already_has_value)) {
 					my $number = convert_string_to_number($value) / $unit_factor{$nutrient_ref->{unit}};
 					if ($is_below_limit) {
 						$number = $number / 2;

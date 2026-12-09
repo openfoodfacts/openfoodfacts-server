@@ -6734,9 +6734,9 @@ ciqual_food_name:fr: Cantal
 en: Laguiole cheese from cow's milk
 fr: Laguiole
 hr: laguiole sir od kravljeg mlijeka
-ciqual_proxy_food_code:en: 12724
-ciqual_proxy_food_name:en: Cantal cheese, from cow's milk
-ciqual_proxy_food_name:fr: Cantal
+ciqual_food_code:en: 12724
+ciqual_food_name:en: Cantal cheese, from cow's milk
+ciqual_food_name:fr: Cantal
 
 < en: cheese
 en: Chaource cheese
@@ -10768,6 +10768,7 @@ it: estratto di manzo
 ja: ビーフエキス
 nl: rundvleesextrakt
 sl: goveji ekstrakt
+ciqual_proxy_food_code:en: undef
 
 < en: beef
 en: roasted beef including beef juices
@@ -10801,9 +10802,9 @@ tr: Sığır eti
 zh: 牛肉
 carbon_footprint_fr_foodges_ingredient:fr: Viande de bœuf moyen France
 carbon_footprint_fr_foodges_value:fr: 35.8
-ciqual_proxy_food_code:en: 6101
-ciqual_proxy_food_name:en: Beef, braised
-ciqual_proxy_food_name:fr: Boeuf braisé
+ciqual_proxy_food_code:en: 6102
+ciqual_proxy_food_name:en: Beef, round, raw
+ciqual_proxy_food_name:fr: Boeuf, gîte à la noix cru
 nutriscore_red_meat:en: yes
 
 # see ingredients_processings.txt
@@ -11067,6 +11068,7 @@ hr: goveda jetra
 it: fegato di manzo
 pl: wątroba wołowa, wątroby wołowe, wątroby wołowej
 sv: nötlever
+ciqual_proxy_food_code:en: undef
 ifct_food_code:en: O032
 ifct_food_name:en: Beef, liver
 
@@ -11144,6 +11146,7 @@ fr: os de boeuf
 hr: goveđe kosti
 it: ossa di manzo
 sv: ben av nöt, köttiga ben av nöt
+ciqual_proxy_food_code:en: undef
 
 < en: beef
 en: oxtail
@@ -12901,9 +12904,9 @@ carbon_footprint_fr_foodges_ingredient_for_ingested_weight:en: 7.4
 # Facteur GES kg CO2 eq / kg d'ingrédient en sortie de magasin (poids net)
 carbon_footprint_fr_foodges_ingredient_for_net_weight:en: 5.9
 carbon_footprint_fr_foodges_value:fr: 7.4
-ciqual_proxy_food_code:en: 28205
-ciqual_proxy_food_name:en: Pork, meat, cooked (average)
-ciqual_proxy_food_name:fr: Porc, viande, cuite (aliment moyen)
+ciqual_proxy_food_code:en: 28001
+ciqual_proxy_food_name:en: Pork, shoulder, raw
+ciqual_proxy_food_name:fr: Porc, épaule crue
 
 # see ingredients_processings.txt
 < en: mechanically separated meat
@@ -13053,6 +13056,7 @@ fr: sang de porc
 hr: svinjska krv
 it: sangue di maiale
 sv: svin blod, blod av svin
+ciqual_proxy_food_code:en: undef
 
 # <en:skin
 < en: pork
@@ -13152,6 +13156,7 @@ zu: Couenne
 # vec:Couenne
 # vls:Couenne
 # yue:豬皮
+ciqual_proxy_food_code:en: undef
 comment:en: Product translations can be wrong. The wikidata page translations often refers to disambiguations. Are these translations any good?
 description:en: Pork rind is the culinary term for the skin of a pig.
 wikidata:en: Q3695900
@@ -13280,6 +13285,7 @@ en: pork tripe
 fr: tripes de porc
 it: trippa di maiale
 pl: żołądki wieprzowe
+ciqual_proxy_food_code:en: undef
 
 < en: pork
 en: pigs trotters
@@ -13287,6 +13293,7 @@ de: Schweinepfoten
 es: patas de cerdo
 hr: svinje kasači
 it: zampe di maiale
+ciqual_proxy_food_code:en: undef
 
 < en: offal
 < en: pork
@@ -13294,6 +13301,7 @@ en: pork offal
 hr: svinjske iznutrice
 it: frattaglie di maiale
 pl: podroby wieprzowe
+ciqual_proxy_food_code:en: undef
 
 # see ingredients_processings.txt
 < en: bacon
@@ -13562,6 +13570,7 @@ fr: Peau de porc
 hr: svinjska koža, svinjske kožice
 it: pelle di maiale
 ru: шкурка свиная
+ciqual_proxy_food_code:en: undef
 
 < en: pork skin
 en: pork drinde
@@ -13806,6 +13815,7 @@ fr: sous-produit du porc
 hr: svinjski nusproizvod
 it: Prodotto con maiale
 nl: Varkensvleesbijproduct
+ciqual_proxy_food_code:en: undef
 vegan:en: no
 vegetarian:en: no
 
@@ -13814,6 +13824,7 @@ en: pork caul fat, pork caul
 fr: crépine de porc, crépine
 
 < en: pork by-product
+< en: pork fat
 fr: graisse de porc
 hr: svinjsko masno
 pt: gordura de suíno, gorduras de suíno, lípido de suíno, lípidos de suíno
@@ -13919,6 +13930,7 @@ fr: bouillon de porc
 hr: svinjski temeljac
 it: brodo di maiale
 ja: ポークブイヨン
+ciqual_proxy_food_code:en: undef
 vegan:en: no
 vegetarian:en: no
 
@@ -14095,6 +14107,7 @@ de: getrocknete Schweinebrühe, getrocknete Schweinefleischbrühe
 fr: bouillon de porc déshydraté
 hr: dehidrirana svinjska juha
 it: brodo di maiale disidratato
+ciqual_proxy_food_code:en: undef
 vegan:en: no
 vegetarian:en: no
 
@@ -14181,6 +14194,7 @@ en: pork fond
 fr: fond de porc
 hr: svinjski fond
 it: fondo di maiale
+ciqual_proxy_food_code:en: undef
 vegan:en: no
 vegetarian:en: no
 
@@ -14188,6 +14202,7 @@ vegetarian:en: no
 fr: tissu conjonctif de porc
 hr: vezivno tkivo
 nl: varkensbindweefsel
+ciqual_proxy_food_code:en: undef
 
 # from:en:pork
 < en: animal fat
@@ -14311,6 +14326,9 @@ it: vitello
 nl: kalf
 agribalyse_proxy_food_code:en: 6560
 agribalyse_proxy_food_name:fr: Veau, épaule, crue
+ciqual_proxy_food_code:en: 6560
+ciqual_proxy_food_name:en: Veal, shoulder, raw
+ciqual_proxy_food_name:fr: Veau, épaule crue
 nutriscore_red_meat:en: yes
 usda_ndb_proxy_code:en: 17142
 usda_ndb_proxy_name:en: Veal, ground, raw
@@ -14375,6 +14393,7 @@ en: veal bone
 fr: os de veau
 hr: teleća kost
 it: osso di vitello
+ciqual_proxy_food_code:en: undef
 
 < en: fond
 < en: veal
@@ -14527,6 +14546,7 @@ it: budello di manzo
 nl: rundercollageen
 pl: jelito wołowe
 # enveloppe:boyau de boeuf
+ciqual_proxy_food_code:en: undef
 
 < en: beef
 < en: collagen
@@ -14536,6 +14556,7 @@ fr: collagène de bœuf, collagène de boeuf
 hr: goveđi kolagen
 it: collagene di manzo
 pl: kolagen wołowy
+ciqual_proxy_food_code:en: undef
 
 < en: collagen
 < en: pork
@@ -14550,15 +14571,18 @@ hu: sertésbél, disznóbél
 it: budello di maiale
 nl: varkenscollageen, varkencollageen, varkensdarm
 pl: jelito wieprzowe, jelita wieprzowe, kolagen wieprzowy
+ciqual_proxy_food_code:en: undef
 
 < en: pork collagen
 fr: boyau naturel de porc, boyau naturel de porc comestible, boyau de porc naturel
 
 < en: beef
 fr: sous-produit du boeuf
+ciqual_proxy_food_code:en: undef
 
 < en: beef
 fr: jus de cuisson de viande de bœuf, jus de cuisson de viande de boeuf, jus de cuisson du boeuf
+ciqual_proxy_food_code:en: undef
 
 < fr: jus de cuisson de viande de bœuf
 fr: jus concentré d'os et de viande de bœuf, jus concentré d'os et de viande de boeuf
@@ -18957,9 +18981,9 @@ it: olio di semi di cartamo
 nl: saffloerolie
 pl: olej z krokosza barwierskiego
 ro: ulei de șofrănel
-ciqual_proxy_food_code:en: 17440
-ciqual_proxy_food_name:en: Sunflower oil
-ciqual_proxy_food_name:fr: Huile de tournesol
+ciqual_food_code:en: 17440
+ciqual_food_name:en: Sunflower oil
+ciqual_food_name:fr: Huile de tournesol
 from_palm_oil:en: no
 wikidata:en: Q16642513
 
@@ -63783,9 +63807,9 @@ wikipedia:en: https://en.wikipedia.org/wiki/Parsnip
 en: Cooked parsnip
 fr: Panais cuit
 it: pastinaca cotta
-ciqual_proxy_food_code:en: 20325
-ciqual_proxy_food_name:en: Parsnip, braised
-ciqual_proxy_food_name:fr: Panais, cuit à l'étouffée
+ciqual_food_code:en: 20325
+ciqual_food_name:en: Parsnip, braised
+ciqual_food_name:fr: Panais, cuit à l'étouffée
 
 < en: parsnip
 de: Pastinakenpulver
@@ -96959,9 +96983,9 @@ de: Enten-Kaumagen, Enten-Kaumägen
 fr: gésier de canard
 hr: pačji želudac
 it: ventriglio d'anatra
-ciqual_proxy_food_code:en: 40700
-ciqual_proxy_food_name:en: Gizzard, chicken, raw
-ciqual_proxy_food_name:fr: Gésier, poulet, cru
+ciqual_food_code:en: 40700
+ciqual_food_name:en: Gizzard, chicken, raw
+ciqual_food_name:fr: Gésier, poulet, cru
 #46 in 2 @2021-09-12
 
 #< en: compound
@@ -102308,6 +102332,7 @@ en: edible coating originating from bovine collagen
 de: essbare Hülle aus Rinderkollagen, essbare Wursthülle aus Rinderkollagen
 hr: jestivi ovitak podrijetlom od goveđeg kolagena
 it: rivestimento commestibile derivante dal collagene bovino
+ciqual_proxy_food_code:en: undef
 
 # description:en:BREAD CRUMBS are sliced residue of dry bread, used for breading or crumbing foods, topping casseroles, stuffing poultry, thickening stews, adding inexpensive bulk to soups, meatloaves and similar foods, and making a crisp and crunchy covering for fried foods, especially breaded cutlets like tonkatsu and schnitzel.
 # This is a compound ingredient, e.g.:chapelure (farine de blé, levure, sel)

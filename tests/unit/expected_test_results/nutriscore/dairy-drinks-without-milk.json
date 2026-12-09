@@ -942,6 +942,14 @@
                "unit" : "g",
                "value" : 0
             },
+            "vitamin-e" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
             "vitamin-pp" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -1379,6 +1387,12 @@
                   "value_string" : "0"
                },
                "vitamin-d3" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-e" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0,

@@ -1001,6 +1001,14 @@
                "unit" : "g",
                "value" : 3.6285e-06
             },
+            "vitamin-e" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.0017929875
+            },
             "vitamin-pp" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -1456,6 +1464,12 @@
                   "unit" : "g",
                   "value" : 3.6285e-06,
                   "value_string" : "3.6285e-06"
+               },
+               "vitamin-e" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.0017929875,
+                  "value_string" : "0.0017929875"
                },
                "vitamin-pp" : {
                   "modifier" : "~",

@@ -303,7 +303,6 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_proxy_food_code" : "28001",
          "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
          "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
          "id" : "en:pork-skin",
@@ -2416,6 +2415,7 @@
       "en:milk-proteins",
       "en:nitrite-curing-salt",
       "en:pea-protein",
+      "en:pork-skin",
       "en:potato-maltodextrin",
       "en:refined-vegetable-oil",
       "en:sodium-caseinate",
@@ -2433,7 +2433,7 @@
       "en:wheat-protein",
       "en:whey"
    ],
-   "ingredients_without_ciqual_codes_n" : 63,
+   "ingredients_without_ciqual_codes_n" : 64,
    "ingredients_without_ecobalyse_ids" : [
       "en:animal-based-rennet",
       "en:animal-protein",

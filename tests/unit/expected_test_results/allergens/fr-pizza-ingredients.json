@@ -99,7 +99,7 @@
          "id" : "fr:chiffonnade de jambon cuit standard",
          "ingredients" : [
             {
-               "ciqual_proxy_food_code" : "28205",
+               "ciqual_proxy_food_code" : "28001",
                "ecobalyse_proxy_id" : "755225f1-f0c5-497f-b8a9-263828a84a22",
                "ecobalyse_proxy_name" : "Jambon cuit FR -2025-",
                "id" : "en:ham",
@@ -189,7 +189,6 @@
                "vegetarian" : "yes"
             },
             {
-               "ciqual_proxy_food_code" : "28001",
                "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
                "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
                "id" : "en:pork-stock",
@@ -524,9 +523,10 @@
       "en:ferment",
       "en:filling",
       "en:natural-flavouring",
+      "en:pork-stock",
       "fr:chiffonnade de jambon cuit standard"
    ],
-   "ingredients_without_ciqual_codes_n" : 10,
+   "ingredients_without_ciqual_codes_n" : 11,
    "ingredients_without_ecobalyse_ids" : [
       "en:baker-s-yeast",
       "en:dough",

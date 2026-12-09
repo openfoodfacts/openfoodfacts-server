@@ -321,7 +321,6 @@
          "vegetarian" : "maybe"
       },
       {
-         "ciqual_proxy_food_code" : "6102",
          "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
          "ecobalyse_name" : "Viande de boeuf sans os par défaut",
          "id" : "en:edible-coating-originating-from-bovine-collagen",
@@ -489,7 +488,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_proxy_food_code" : "28205",
+         "ciqual_proxy_food_code" : "28001",
          "ecobalyse_id" : "755225f1-f0c5-497f-b8a9-263828a84a22",
          "ecobalyse_name" : "Jambon cuit FR -2025-",
          "id" : "en:cooked-ham",
@@ -811,6 +810,7 @@
    "ingredients_without_ciqual_codes" : [
       "en:cocoa-fat-glaze",
       "en:e160c",
+      "en:edible-coating-originating-from-bovine-collagen",
       "en:enzyme",
       "en:granulated-broth",
       "en:lactic-ferments",
@@ -822,7 +822,7 @@
       "en:quinine-flavouring",
       "en:sweet-blackberry-leaves"
    ],
-   "ingredients_without_ciqual_codes_n" : 12,
+   "ingredients_without_ciqual_codes_n" : 13,
    "ingredients_without_ecobalyse_ids" : [
       "en:chicken-fat-with-skin",
       "en:cocoa-fat-glaze",
