@@ -131,6 +131,7 @@ use ProductOpener::HTTP
 use ProductOpener::Store qw(get_string_id_for_lang retrieve retrieve_object);
 use ProductOpener::Config qw(:all);
 use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/product_image_file_exists/;
 use ProductOpener::Tags qw(:all);
 use ProductOpener::ProductsTags qw/:all/;
 use ProductOpener::Users qw(:all);
@@ -7825,7 +7826,7 @@ HTML
 
 			my $path = product_path($product_ref);
 
-			if (-e "$BASE_DIRS{PRODUCTS_IMAGES}/$path/$filename.full.json") {
+			if (product_image_file_exists($path, "$filename.full.json")) {
 				$html .= <<HTML
 <a href="$images_subdomain/images/products/$path/$filename.full.json">OCR result</a>
 HTML

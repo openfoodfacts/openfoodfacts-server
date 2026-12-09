@@ -93,6 +93,7 @@ use vars @EXPORT_OK;
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/get_product_raw_image_path/;
 use ProductOpener::Store qw/retrieve_object/;
 use ProductOpener::Lang qw/$lc/;
 use ProductOpener::Tags qw/%language_fields %tags_fields %taxonomy_fields list_taxonomy_tags_in_language/;
@@ -688,10 +689,7 @@ sub export_csv ($args_ref) {
 						# include_image_paths() keys other images as "[code].other_[n]"
 						my $other_key = $product_ref->{code} . ".other_" . $other;
 						if (defined $other_images{$other_key}) {
-							$value
-								= "$BASE_DIRS{PRODUCTS_IMAGES}/"
-								. $product_path . "/"
-								. $other_images{$other_key}{imgid} . ".jpg";
+							$value = get_product_raw_image_path($product_path, $other_images{$other_key}{imgid});
 						}
 					}
 
@@ -705,7 +703,7 @@ sub export_csv ($args_ref) {
 						my $imgid = deep_get($product_ref, ("images", "selected", $image_type, $image_lc, "imgid"));
 
 						if (defined $imgid) {
-							$value = "$BASE_DIRS{PRODUCTS_IMAGES}/" . $product_path . "/" . $imgid . ".jpg";
+							$value = get_product_raw_image_path($product_path, $imgid);
 						}
 					}
 

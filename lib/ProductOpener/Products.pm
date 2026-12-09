@@ -130,7 +130,13 @@ use ProductOpener::Store
 	qw/get_string_id_for_lang retrieve_object store_object object_exists object_path_exists move_object remove_object link_object object_iter encode_canonical_json/;
 use ProductOpener::Config qw/:all/;
 use ProductOpener::ConfigEnv qw/:all/;
-use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
+use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw(
+	ensure_product_images_dir_created_or_die
+	get_product_images_dir
+	move_product_images_dir
+	product_images_dir_exists
+);
 use ProductOpener::Users qw/$Org_id $Owner_id $User_id %User init_user/;
 use ProductOpener::Orgs qw/retrieve_org/;
 use ProductOpener::Lang qw/$lc %tag_type_singular lang/;
@@ -170,7 +176,6 @@ use Log::Any qw($log);
 use Data::DeepAccess qw(deep_exists deep_get);
 
 use Storable qw(dclone);
-use File::Copy::Recursive;
 use File::Basename qw/dirname/;
 use ProductOpener::GeoIP;
 
@@ -1432,7 +1437,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 		$log->debug("creating product directories", {path => $path, prefix_path => $prefix_path}) if $log->is_debug();
 		# Create the directories for the product
 		# Not needed for products as store_object does this. ensure_dir_created_or_die("$BASE_DIRS{PRODUCTS}/$prefix_path");
-		ensure_dir_created_or_die("$BASE_DIRS{PRODUCTS_IMAGES}/$prefix_path");
+		ensure_product_images_dir_created_or_die($prefix_path);
 
 		# Check if we are updating the product in place:
 		# the code changed, but it is the same path
@@ -1460,42 +1465,28 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 			$log->error("cannot move product data, because the destination already exists",
 				{source => "$BASE_DIRS{PRODUCTS}/$old_path", destination => "$BASE_DIRS{PRODUCTS}/$path"});
 		}
-		elsif (-e "$BASE_DIRS{PRODUCTS_IMAGES}/$path") {
+		elsif (product_images_dir_exists($path)) {
 			$log->error(
 				"cannot move product images data, because the destination already exists",
-				{source => "$BASE_DIRS{PRODUCTS_IMAGES}/$old_path", destination => "$BASE_DIRS{PRODUCTS_IMAGES}/$path"}
+				{source => get_product_images_dir($old_path), destination => get_product_images_dir($path)}
 			);
 		}
 		else {
-			# File::Copy move() is intended to move files, not
-			# directories. It does work on directories if the
-			# source and target are on the same file system
-			# (in which case the directory is just renamed),
-			# but fails otherwise.
-			# An alternative is to use File::Copy::Recursive
-			# but then it will do a copy even if it is the same
-			# file system...
-			# Another option is to call the system mv command.
-			#
-			# use File::Copy;
-
-			File::Copy::Recursive->import(qw( dirmove ));
-
 			move_object("$BASE_DIRS{PRODUCTS}/$old_path", "$BASE_DIRS{PRODUCTS}/$path");
 
 			$log->debug(
 				"moving product images",
 				{
-					source => "$BASE_DIRS{PRODUCTS_IMAGES}/$old_path",
-					destination => "$BASE_DIRS{PRODUCTS_IMAGES}/$path"
+					source => get_product_images_dir($old_path),
+					destination => get_product_images_dir($path)
 				}
 			) if $log->is_debug();
-			dirmove("$BASE_DIRS{PRODUCTS_IMAGES}/$old_path", "$BASE_DIRS{PRODUCTS_IMAGES}/$path")
+			move_product_images_dir($old_path, $path)
 				or $log->error(
 				"could not move product images",
 				{
-					source => "$BASE_DIRS{PRODUCTS_IMAGES}/$old_path",
-					destination => "$BASE_DIRS{PRODUCTS_IMAGES}/$path",
+					source => get_product_images_dir($old_path),
+					destination => get_product_images_dir($path),
 					error => $!
 				}
 				);
@@ -1521,7 +1512,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 
 	if ($rev < 1) {
 		# Create the directories for the product images
-		ensure_dir_created_or_die("$BASE_DIRS{PRODUCTS_IMAGES}/$path");
+		ensure_product_images_dir_created_or_die($path);
 	}
 
 	# Check lock and previous version
