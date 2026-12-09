@@ -416,7 +416,7 @@ msgctxt "app_please_take_pictures"
 msgid "<p>This product is not yet in the <<site_name>> database. Could you please take some pictures of the product, barcode, ingredients list and nutrition facts to add it on <a href=\"https://world.openfoodfacts.org\" target=\"_blank\"><<site_name>></a>?</p>\n"
 "<p>Thanks in advance!</p>\n"
 msgstr "<p>Ushbu mahsulot <<site_name>> maʻlumotlar omborida hali mavjud emas. Ushbu mahsulotni <a href=\"https://world.openfoodfacts.org\" target=\"_blank\"><<site_name>></a> ga qoʻshish uchun mahsulotning biror rasmini, shtrix-kodini, tarkibidagi ingredientlar roʻyxatini va ozuqaviylik miqdori haqida maʻlumot bera olasizmi?</p>\n"
-"<p>Oldindan rahmat!</p>\n"
+"<p>Oldindan rahmat!</p>"
 
 msgctxt "app_take_a_picture"
 msgid "Take a picture"
@@ -4315,11 +4315,6 @@ msgstr "Bizga sizning qo'llab-quvvatlashingiz kerak!"
 msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Iltimos, ehson qiling"
-
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr ""
 
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
