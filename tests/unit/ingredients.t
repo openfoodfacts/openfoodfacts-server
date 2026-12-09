@@ -2306,7 +2306,7 @@ puffed orange and caramelized unknown_fruit4.",
 		{
 			lc => "sv",
 			ingredients_text =>
-				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vete gluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
+				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vetegluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
 		}
 	],
 	[
