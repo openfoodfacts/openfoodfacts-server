@@ -680,4 +680,22 @@ is(
 	'get_all_request_params extracts hash body_json'
 );
 
+# a link to another host of the same domain would open the app on Android
+{
+	local $ProductOpener::Config::server_domain = 'openfoodfacts.org';
+	local $lc = 'de';
+	is(
+		donate_link({formatted_subdomain => 'https://de.openfoodfacts.org'}),
+		'https://de.openfoodfacts.org/spenden',
+		'donate_link uses the host of the request'
+	);
+	is(donate_link({}), 'https://world-de.openfoodfacts.org/spenden', 'donate_link without a request host');
+	$ProductOpener::Config::server_domain = 'openbeautyfacts.org';
+	is(
+		donate_link({formatted_subdomain => 'https://de.openbeautyfacts.org'}),
+		'https://world-de.openfoodfacts.org/spenden',
+		'donate_link to another domain is kept'
+	);
+}
+
 done_testing();
