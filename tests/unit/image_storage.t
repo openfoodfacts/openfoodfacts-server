@@ -34,82 +34,42 @@ subtest 'storage roots and directory helpers' => sub {
 	ok(ensure_image_storage_dirs_created(), 'ensure_image_storage_dirs_created succeeds for existing root');
 	ok(ensure_image_storage_dirs_created_or_die(), 'ensure_image_storage_dirs_created_or_die succeeds');
 
-	is(
-		get_product_images_dir($product_path),
-		"$images_root/$product_path",
-		'get_product_images_dir joins root and product path'
-	);
+	my $product_dir = get_product_images_dir($product_path);
+	is($product_dir, "$images_root/$product_path", 'get_product_images_dir joins root and product path');
 	ok(!product_images_dir_exists($product_path), 'product_images_dir_exists is false before creation');
 
-	ok(
-		ensure_product_images_dir_created_or_die($product_path),
-		'ensure_product_images_dir_created_or_die creates nested product directory'
-	);
+	my $created = ensure_product_images_dir_created_or_die($product_path);
+	ok($created, 'ensure_product_images_dir_created_or_die creates nested product directory');
 	ok(product_images_dir_exists($product_path), 'product_images_dir_exists is true after creation');
 	ok(-d "$images_root/$product_path", 'nested product directory exists on disk');
 
 	{
 		local $BASE_DIRS{PRODUCTS_IMAGES} = "$tmp_root/missing-images-root";
 		ok(!ensure_image_storage_dirs_created(), 'ensure_image_storage_dirs_created returns false for missing root');
-		like(
-			dies {ensure_image_storage_dirs_created_or_die()},
-			qr/Could not create target directory/,
-			'ensure_image_storage_dirs_created_or_die dies when root is missing'
-		);
+		my $err = dies {ensure_image_storage_dirs_created_or_die()};
+		like($err, qr/Could not create target directory/, 'ensure_image_storage_dirs_created_or_die dies');
 	}
 };
 
 subtest 'artifact path resolution and file existence' => sub {
-	is(
-		get_product_image_file_path($product_path, '1.lock'),
-		"$images_root/$product_path/1.lock",
-		'get_product_image_file_path builds generic artifact path'
-	);
-	is(
-		get_product_raw_image_path($product_path, 1),
-		"$images_root/$product_path/1.jpg",
-		'get_product_raw_image_path builds raw jpeg path'
-	);
-	is(
-		get_product_original_image_path($product_path, 1, 'png'),
-		"$images_root/$product_path/1.png.orig",
-		'get_product_original_image_path builds original upload path'
-	);
-	is(
-		get_product_thumbnail_path($product_path, 1, 400),
-		"$images_root/$product_path/1.400.jpg",
-		'get_product_thumbnail_path builds raw thumbnail path'
-	);
-	is(
-		get_product_thumbnail_path($product_path, 'front_en.4', 200),
-		"$images_root/$product_path/front_en.4.200.jpg",
-		'get_product_thumbnail_path builds selected thumbnail path'
-	);
-	is(
-		get_product_selected_image_path($product_path, 'front_en.4'),
-		"$images_root/$product_path/front_en.4.full.jpg",
-		'get_product_selected_image_path builds selected full image path'
-	);
-	is(
-		get_product_ocr_json_path($product_path, 'ingredients_fr.7'),
-		"$images_root/$product_path/ingredients_fr.7.json.gz",
-		'get_product_ocr_json_path builds OCR json.gz path'
-	);
-	is(
-		get_ocr_json_path_for_image_path("$images_root/$product_path/1.jpg"),
-		"$images_root/$product_path/1.json.gz",
-		'get_ocr_json_path_for_image_path replaces image extension with .json.gz'
-	);
-	is(
-		get_ocr_json_path_for_image_path("$tmp_root/dir.with.dots/noext"),
-		"$tmp_root/dir.with.dots/noext.json.gz",
-		'get_ocr_json_path_for_image_path does not strip dots from parent directories'
-	);
-	is(
-		get_ocr_json_path_for_image_path(undef),
-		undef,
-		'get_ocr_json_path_for_image_path returns undef for undef input'
-	);
+	my $base = "$images_root/$product_path";
+
+	is(get_product_image_file_path($product_path, '1.lock'), "$base/1.lock", 'generic artifact path');
+	is(get_product_raw_image_path($product_path, 1), "$base/1.jpg", 'raw jpeg path');
+	is(get_product_original_image_path($product_path, 1, 'png'), "$base/1.png.orig", 'original upload path');
+	is(get_product_thumbnail_path($product_path, 1, 400), "$base/1.400.jpg", 'raw thumbnail path');
+	is(get_product_thumbnail_path($product_path, 'front_en.4', 200), "$base/front_en.4.200.jpg", 'selected thumb path');
+	is(get_product_selected_image_path($product_path, 'front_en.4'), "$base/front_en.4.full.jpg", 'selected full path');
+	is(get_product_ocr_json_path($product_path, 'ingredients_fr.7'), "$base/ingredients_fr.7.json.gz", 'OCR json path');
+
+	my $ocr_from_jpg = get_ocr_json_path_for_image_path("$base/1.jpg");
+	is($ocr_from_jpg, "$base/1.json.gz", 'get_ocr_json_path_for_image_path replaces image extension');
+
+	my $dotted_path = "$tmp_root/dir.with.dots/noext";
+	my $ocr_from_dotted = get_ocr_json_path_for_image_path($dotted_path);
+	is($ocr_from_dotted, "$dotted_path.json.gz", 'get_ocr_json_path_for_image_path preserves dotted parent dirs');
+
+	is(get_ocr_json_path_for_image_path(undef), undef, 'get_ocr_json_path_for_image_path returns undef for undef');
 
 	ok(!product_image_file_exists($product_path, '1.jpg'), 'product_image_file_exists is false for missing file');
 
@@ -140,11 +100,8 @@ subtest 'upload streaming and binary image reads' => sub {
 	ok(!write_uploaded_filehandle(undef, $orig_path), 'write_uploaded_filehandle returns falsy for undef filehandle');
 	ok(!write_uploaded_filehandle($in_fh2, undef), 'write_uploaded_filehandle returns falsy for undef path');
 
-	like(
-		dies {read_image_bytes($missing_path)},
-		qr/Could not read \Q$missing_path\E:/,
-		'read_image_bytes dies when file does not exist'
-	);
+	my $read_err = dies {read_image_bytes($missing_path)};
+	like($read_err, qr/Could not read \Q$missing_path\E:/, 'read_image_bytes dies when file does not exist');
 };
 
 subtest 'OCR JSON gzipped read, write, and age checks' => sub {
@@ -188,11 +145,8 @@ subtest 'OCR JSON gzipped read, write, and age checks' => sub {
 		my $unreadable_path = get_product_ocr_json_path($product_path, 'unreadable');
 		ok(write_ocr_json_file($unreadable_path, $sample_ocr), 'created OCR file for permission test');
 		chmod(oct(0), $unreadable_path) or die "Could not chmod $unreadable_path: $!\n";
-		like(
-			dies {read_ocr_json_file($unreadable_path)},
-			qr/Could not read \Q$unreadable_path\E:/,
-			'read_ocr_json_file dies when existing OCR file is unreadable'
-		);
+		my $unreadable_err = dies {read_ocr_json_file($unreadable_path)};
+		like($unreadable_err, qr/Could not read \Q$unreadable_path\E:/, 'read_ocr_json_file dies when unreadable');
 		chmod(oct(600), $unreadable_path);
 	}
 
@@ -209,18 +163,14 @@ subtest 'new image symlink creation for asynchronous processing' => sub {
 	close($fh);
 
 	ok(!-d $new_images_root, 'CACHE_NEW_IMAGES does not exist yet');
-	ok(
-		link_new_image_for_processing($raw_path, '3000000000001', 1, 1700000123),
-		'link_new_image_for_processing creates symlink'
-	);
+	my $linked = link_new_image_for_processing($raw_path, '3000000000001', 1, 1700000123);
+	ok($linked, 'link_new_image_for_processing creates symlink');
 	my $expected_link = "$new_images_root/1700000123.3000000000001.1.jpg";
 	ok(-l $expected_link, 'symlink exists with expected filename');
 	is(readlink($expected_link), $raw_path, 'symlink targets the raw image path');
 
-	ok(
-		link_new_image_for_processing($raw_path, '3000000000001', 2),
-		'link_new_image_for_processing succeeds when CACHE_NEW_IMAGES exists and timestamp defaults'
-	);
+	my $linked_default = link_new_image_for_processing($raw_path, '3000000000001', 2);
+	ok($linked_default, 'link_new_image_for_processing succeeds when CACHE_NEW_IMAGES exists');
 	my @default_links = glob("$new_images_root/*.3000000000001.2.jpg");
 	is(scalar @default_links, 1, 'default timestamp symlink created in CACHE_NEW_IMAGES');
 	is(readlink($default_links[0]), $raw_path, 'default timestamp symlink targets raw image path');
@@ -248,21 +198,15 @@ subtest 'prefix-based deletion moves matching files to DELETED_IMAGES' => sub {
 	ok(product_image_file_exists($del_path, '2.jpg'), 'unrelated image 2.jpg preserved');
 	ok(product_image_file_exists($del_path, '10.jpg'), 'image 10.jpg not matched by prefix 1.*');
 
-	is(
-		move_product_images_by_prefix_to_deleted($del_path, '3000000000002', '99'),
-		0,
-		'deleting non-matching prefix moves 0 files cleanly'
-	);
+	my $moved_none = move_product_images_by_prefix_to_deleted($del_path, '3000000000002', '99');
+	is($moved_none, 0, 'deleting non-matching prefix moves 0 files cleanly');
 
 	if ($> != 0) {
 		my $ro_code = '3000000000009';
 		my $ro_dest = "$deleted_root/$ro_code";
 		mkdir($ro_dest, oct(500)) or die "Could not create read-only deleted dir: $!\n";
-		is(
-			move_product_images_by_prefix_to_deleted($del_path, $ro_code, '2'),
-			0,
-			'returns 0 moved when destination directory is read-only'
-		);
+		my $moved_ro = move_product_images_by_prefix_to_deleted($del_path, $ro_code, '2');
+		is($moved_ro, 0, 'returns 0 moved when destination directory is read-only');
 		ok(product_image_file_exists($del_path, '2.jpg'), 'source file remains intact when move fails');
 		chmod(oct(700), $ro_dest);
 	}
@@ -283,10 +227,8 @@ subtest 'product and owner directory moves' => sub {
 	ok(move_product_images_dir($old_path, $new_path), 'move_product_images_dir succeeds');
 	ok(!product_images_dir_exists($old_path), 'old product image directory no longer exists');
 	ok(product_image_file_exists($new_path, '1.jpg'), 'image exists under new barcode path');
-	ok(
-		!move_product_images_dir('300/000/000/9999', '300/000/000/9998'),
-		'move_product_images_dir returns falsy when source directory is missing'
-	);
+	my $missing_moved = move_product_images_dir('300/000/000/9999', '300/000/000/9998');
+	ok(!$missing_moved, 'move_product_images_dir returns falsy when source directory is missing');
 
 	my $owner_id = 'org-test';
 	ensure_product_images_dir_created_or_die("$owner_id/001");
@@ -307,9 +249,13 @@ subtest 'renaming selected image files across sizes' => sub {
 
 	my @sizes = (100, 200, 400, 'full');
 	foreach my $size (@sizes) {
-		my $p = ($size eq 'full')
-			? get_product_selected_image_path($ren_path, 'front_fr.5')
-			: get_product_thumbnail_path($ren_path, 'front_fr.5', $size);
+		my $p;
+		if ($size eq 'full') {
+			$p = get_product_selected_image_path($ren_path, 'front_fr.5');
+		}
+		else {
+			$p = get_product_thumbnail_path($ren_path, 'front_fr.5', $size);
+		}
 		open(my $fh, '>:raw', $p) or die "Could not create $p: $!\n";
 		print {$fh} "size-$size";
 		close($fh);
@@ -331,16 +277,10 @@ subtest 'renaming selected image files across sizes' => sub {
 	rename_selected_image_files($ren_path, 'front_de', 'front_en', 5, \@sizes);
 
 	ok(!product_image_file_exists($ren_path, 'front_de.5.100.jpg'), 'colliding source thumbnail moved away');
-	is(
-		read_image_bytes(get_product_thumbnail_path($ren_path, 'front_en.5', 100)),
-		'new-german-thumb',
-		'colliding target thumbnail overwritten in replace mode'
-	);
-	is(
-		read_image_bytes(get_product_selected_image_path($ren_path, 'front_en.5')),
-		'size-full',
-		'existing target for missing source size remains intact on partial rename'
-	);
+	my $thumb_bytes = read_image_bytes(get_product_thumbnail_path($ren_path, 'front_en.5', 100));
+	is($thumb_bytes, 'new-german-thumb', 'colliding target thumbnail overwritten in replace mode');
+	my $full_bytes = read_image_bytes(get_product_selected_image_path($ren_path, 'front_en.5'));
+	is($full_bytes, 'size-full', 'existing target for missing source size remains intact on partial rename');
 };
 
 done_testing();

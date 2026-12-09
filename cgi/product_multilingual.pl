@@ -589,10 +589,8 @@ if (($action eq 'process') and (($type eq 'add') or ($type eq 'edit'))) {
 
 							my $path = product_path($product_ref);
 
-							rename_selected_image_files(
-								$path, $from_imageid, $to_imageid, $rev,
-								[$thumb_size, $small_size, $display_size, "full"]
-							);
+							rename_selected_image_files($path, $from_imageid, $to_imageid, $rev,
+								[$thumb_size, $small_size, $display_size, "full"]);
 						}
 
 						delete $product_ref->{images}{selected}{$image_type}{$from_lc};
