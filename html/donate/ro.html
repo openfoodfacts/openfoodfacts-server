@@ -56,7 +56,7 @@
       rel="search"
       href="https://en.openfoodfacts.org/cgi/opensearch.pl"
       type="application/opensearchdescription+xml"
-      title="- Open Food Facts"
+      title="Open Food Facts"
     />
     <link
       rel="stylesheet"
@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>Păstrați baza de date cu alimente gratuită pentru toată lumea.</h1>
           <span class="donate-need-tpl" hidden>Mai avem nevoie de {amount} pentru a încheia anul 2026!</span>
-          <p class="donate-lead">Open Food Facts este o asociație non-profit. Fără reclame, fără fonduri din industrie. Peste 4,6 milioane de produse, peste 300 de aplicații și peste 100 de lucrări științifice se bazează pe ea, iar voluntarii o mențin deschisă. Donația dumneavoastră plătește serverele și un dezvoltator, nimic altceva.</p>
+          <p class="donate-lead">Open Food Facts este o organizație non-profit. No ads, no industry money. 4.6 million products, 300+ apps and 100+ research papers rely on it, and volunteers keep it open. Your gift pays for servers and one engineer, nothing else.</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>strânși din {goal} pentru 2026</span></div>
@@ -116,10 +116,7 @@
               <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">O singură dată</button>
             </div>
             <div class="donate-tiers" data-tier-set="recurring">
-              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>750 de căutări pe lună</small></button>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">Cea mai populară</span>&euro;5<small>1.250 de căutări pe lună</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2.500 de căutări pe lună</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>o zi de servere în fiecare lună</small></button>
+              <button type=\"button\" class=\"donate-tier\" data-amount=\"3\" aria-pressed=\"false\">&euro;3<small>750 căutări</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"5\" aria-pressed=\"true\"><span class=\"donate-pop\">Cea mai populară</span>&euro;5<small>1.250 de căutări</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"10\" aria-pressed=\"false\">&euro;10<small>2.500 de căutări</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"20\" aria-pressed=\"false\">&euro;20<small>o zi de servere</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
               <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>o zi de servere</small></button>
@@ -136,7 +133,7 @@
             <div class="donate-orow">
               <label for="donate-other-input" hidden>Altă sumă</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Altă sumă" />
-              <label for="donate-cur" hidden>Monedă</label>
+              <label for="donate-cur" hidden>Valută</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>Minim {amount}</p>
@@ -150,7 +147,7 @@
               <script type="module" src="https://donorbox.org/widgets.js" async></script>
               <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
               <noscript>
-                <p>The donation form is being loaded.<br>You can also access it by <a href="https://donorbox.org/help-open-food-facts-stay-afloat">clicking here</a>.</p>
+                <p>Formularul de donație este în curs de încărcare.<br>Îl poți accesa și <a href="https://donorbox.org/help-open-food-facts-stay-afloat?utm_source=donate-page-share&utm_campaign=donation-2025&utm_content=donate-page-share-ro">făcând clic aici</a>.</p>
               </noscript>
             </div>
             <p class="donate-next-note">Urmează: numele și adresa ta de e-mail, apoi pagina de plată, care oferă și Bancontact, Revolut Pay, Amazon Pay și SEPA.</p>
@@ -160,7 +157,8 @@
         <div class="donate-photo">
           <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Echipa Open Food Facts" />
           <div class="donate-photo-cap">
-            <b>Echipa din spatele proiectului</b> O echipă restrânsă și voluntari din întreaga lume. Donația dumneavoastră merge direct la ei.
+            <b>The people behind it</b>
+            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
           </div>
           <div class="donate-trust">
             <span>Asociație non-profit din 2012</span>
@@ -178,15 +176,15 @@
         </div>
         <div class="donate-section-budget">
           <h3>Unde merg cei 170.000&nbsp;&euro;</h3>
-          <div class="donate-budget">Servere și infrastructură, un inginer cu normă întreagă, abonamente software. Rapoartele financiare sunt publicate anual.</div>
+          <div class="donate-budget">Servers and infrastructure, one full-time engineer, software subscriptions. Accounts are published every year.</div>
         </div>
         <div class="donate-section-faq">
           <h3>Întrebări</h3>
           <div class="donate-faq">
-            <p><b>Este deductibil din impozit?</b> În Franța se aplică 66% reducere fiscală. Chitanța se trimite pe e-mail.</p>
+            <p><b>Is it tax deductible?</b> In France, 66%: a &euro;5 monthly gift costs you &euro;1.70. The receipt arrives by email.</p>
             <p><b>Pot opri o donație lunară?</b> Oricând, prin linkul inclus în fiecare chitanță.</p>
-            <p><b>Cine primește banii?</b> Asociația non-profit Open Food Facts. Nicio industrie alimentară, nicio corporație mamă.</p>
-            <p><b>Am donat deja.</b> Vă mulțumim din suflet! <button type="button" class="donate-link donate-hide-ask">Ascunde acest mesaj timp de un an</button><span class="donate-hide-ask-note" hidden>Ascuns timp de un an. Vă mulțumim!</span></p>
+            <p><b>Who gets the money?</b> The Open Food Facts association. Not the food industry, not a company.</p>
+            <p><b>I already donated.</b> Thank you. <button type="button" class="donate-link donate-hide-ask">Hide this ask for a year</button><span class="donate-hide-ask-note" hidden>Hidden for a year. Thank you.</span></p>
           </div>
         </div>
       </div>
