@@ -75,6 +75,12 @@ my @tests = (
 	[{lc => "en", ingredients_text_en => "Modified strawberry"}, 4],
 	[{lc => "en", ingredients_text_en => "Hydrolysed apple"}, 4],
 
+	# protein isolates and textured proteins
+	[{lc => "fr", ingredients_text_fr => "eau, protéines de soja texturées 28%, oignons"}, 4],
+	[{lc => "fr", ingredients_text_fr => "eau, protéines de pois texturées, sel"}, 4],
+	[{lc => "en", ingredients_text_en => "oat flakes, soy protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "pea protein isolate"}, 4],
+
 );
 
 sub compute_nova_group_from_text {
