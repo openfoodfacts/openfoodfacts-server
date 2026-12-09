@@ -1124,6 +1124,14 @@
                "unit" : "g",
                "value" : 0
             },
+            "vitamin-e" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 4e-05
+            },
             "vitamin-pp" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -1536,6 +1544,12 @@
                   "unit" : "g",
                   "value" : 0,
                   "value_string" : "0"
+               },
+               "vitamin-e" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 4e-05,
+                  "value_string" : "4e-05"
                },
                "vitamin-pp" : {
                   "modifier" : "~",
