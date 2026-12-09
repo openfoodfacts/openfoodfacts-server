@@ -1461,6 +1461,15 @@ my %ingredients_in_languages_regexps = (
 	"pt" => qr/\b(açúcar|farinha|água)\b/i,
 );
 
+# Per-language overrides when a marker word also exists in ingredients_lc:
+# "sucre" (fr) and "farina" (it) are also the Catalan words for sugar and flour
+my %ingredients_in_languages_exceptions = (
+	"ca" => {
+		"fr" => qr/\b(ingrédients|eau|sel|farine)\b/i,
+		"it" => qr/\b(ingredienti|zucchero|acqua)\b/i,
+	},
+);
+
 sub check_ingredients ($product_ref) {
 
 	# spell corrected additives
@@ -1476,9 +1485,17 @@ sub check_ingredients ($product_ref) {
 
 	if (defined $product_ref->{ingredients_text}) {
 
+		my $ingredients_lc = $product_ref->{ingredients_lc} // "";
+		my $exceptions_ref = $ingredients_in_languages_exceptions{$ingredients_lc};
+
 		foreach my $lc (keys %ingredients_in_languages_regexps) {
 
-			if ($product_ref->{ingredients_text} =~ $ingredients_in_languages_regexps{$lc}) {
+			my $regexp = $ingredients_in_languages_regexps{$lc};
+			if ((defined $exceptions_ref) and (defined $exceptions_ref->{$lc})) {
+				$regexp = $exceptions_ref->{$lc};
+			}
+
+			if ($product_ref->{ingredients_text} =~ $regexp) {
 				$ingredients_in_languages{$lc} = 1;
 			}
 		}

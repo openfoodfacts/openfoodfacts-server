@@ -3017,6 +3017,86 @@ ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-fr-co
 	'Ingredients language mismatch: fr contains en')
 	or diag Dumper $product_ref;
 
+# "sucre" and "farina" are also Catalan words for sugar and flour (#15769)
+
+$product_ref = {
+	ingredients_text =>
+		'Taronja (suc de taronja concentrat 40%), Taronja (suc 10%), aigua, sucre, polpa de taronja 5%, vitamina C',
+	ingredients_lc => 'ca',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-fr'),
+	'No ingredients language mismatch: sucre in ca')
+	or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text =>
+		"farina de blat de moro (96,5%), farina d'ordi torrat i sal. Pot contenir traces de soja, llet, fruita seca i sèsam.",
+	ingredients_lc => 'ca',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-it'),
+	'No ingredients language mismatch: farina in ca')
+	or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text => 'Farina de blat, sucre, aigua, sal',
+	ingredients_lc => 'ca',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-fr'),
+	'No ingredients language mismatch: farina and sucre in ca (fr)')
+	or diag Dumper $product_ref;
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-it'),
+	'No ingredients language mismatch: farina and sucre in ca (it)')
+	or diag Dumper $product_ref;
+ok(
+	!has_tag($product_ref, 'data_quality', 'en:ingredients-number-of-languages-2'),
+	'No multiple languages warning when only sucre and farina appear in ca'
+) or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text => 'Farina de blat, sucre, eau, sel',
+	ingredients_lc => 'ca',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-fr'),
+	'Ingredients language mismatch: ca contains other fr marker words')
+	or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text => 'Farina de blat, sucre, acqua, zucchero',
+	ingredients_lc => 'ca',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-ca-contains-it'),
+	'Ingredients language mismatch: ca contains other it marker words')
+	or diag Dumper $product_ref;
+
+$product_ref = {
+	ingredients_text => 'oats, sucre, farina',
+	ingredients_lc => 'en',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-en-contains-fr'),
+	'Ingredients language mismatch: sucre still counts as fr outside ca')
+	or diag Dumper $product_ref;
+ok(has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-en-contains-it'),
+	'Ingredients language mismatch: farina still counts as it outside ca')
+	or diag Dumper $product_ref;
+
 # Test is_european_product function
 
 # Test EU country (France should return 1)
