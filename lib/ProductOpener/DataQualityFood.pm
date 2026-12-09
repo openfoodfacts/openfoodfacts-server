@@ -1462,7 +1462,7 @@ my %ingredients_in_languages_regexps = (
 );
 
 # "salt" is also the word for salt in these languages
-my %salt_languages = map {$_ => 1} qw(da is nb no sv);
+my %salt_languages = map {$_ => 1} qw(da fo is nb nn no sv);
 
 sub check_ingredients ($product_ref) {
 

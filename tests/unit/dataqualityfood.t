@@ -3031,6 +3031,17 @@ ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-nb-c
 	or diag Dumper $product_ref;
 
 $product_ref = {
+	ingredients_text => 'Mjølk, salt, syrekultur',
+	ingredients_lc => 'nn',
+};
+
+ProductOpener::DataQuality::check_quality($product_ref);
+
+ok(!has_tag($product_ref, 'data_quality', 'en:ingredients-language-mismatch-nn-contains-en'),
+	'No ingredients language mismatch: salt in nn')
+	or diag Dumper $product_ref;
+
+$product_ref = {
 	ingredients_text => 'Fløte, sugar, salt',
 	ingredients_lc => 'nb',
 };
