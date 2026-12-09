@@ -1,4 +1,6 @@
 <!-- start templates/[% component.name %] -->
+[%# bump both when a new campaign starts; pinned so the copy does not roll over on January 1 -%]
+[% donation_campaign_year = 2027; donation_goal_year = 2026 -%]
 
 [% banner_main = BLOCK %]
 
@@ -436,7 +438,7 @@
 [% donation_variants = 1 %]
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
+  <donation-banner donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="[% donation_campaign_year %]" goal-year="[% donation_goal_year %]"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
@@ -489,6 +491,7 @@
   // the classic close (donation_march_2026) only ever hid the top banner, so both arms keep the footer
   const gone = optedOut || getBannerCookie('donation_march_2026') !== '';
   const closeButton = bannerID.querySelector('.donation-banner__close');
+  const topBanner = bannerID.querySelector('donation-banner');
   if (arm === 'new') {
     bannerID.style.display = 'none';
     closeButton.style.display = 'none';
@@ -514,11 +517,9 @@
   }
 
   function showTop(variant, name, id) {
-    const el = bannerID.querySelector('donation-banner');
-    el.setAttribute('variant', variant);
-    el.setAttribute('news-id', id);
-    el.setAttribute('goal-year', id.slice(-4));
-    el.setAttribute('utm-content', name);
+    topBanner.setAttribute('variant', variant);
+    topBanner.setAttribute('news-id', id);
+    topBanner.setAttribute('utm-content', name);
     bannerID.style.display = 'block';
     track('banner_shown', name);
   }
@@ -620,16 +621,16 @@
     }
     showFooter();
     if (arm === 'old') {
-      bannerID.querySelector('donation-banner').setAttribute('utm-content', 'top:classic:C4:a');
+      topBanner.setAttribute('utm-content', 'top:classic:C4:a');
     } else if (gone) {
       bannerID.remove();
     } else {
       const id = await campaignId();
       if (id === null) {
-        bannerID.querySelector('donation-banner').setAttribute('utm-content', 'top:classic:C4:b');
+        topBanner.setAttribute('utm-content', 'top:classic:C4:b:nofeed');
         bannerID.style.display = 'block';
         closeButton.style.display = '';
-        track('banner_shown', 'top:classic:C4:b');
+        track('banner_shown', 'top:classic:C4:b:nofeed');
       } else {
         sheetOrBar(id);
       }
@@ -644,7 +645,7 @@
 <!-- Donation banner @ footer start-->
 [% banner_footer = BLOCK %]
 
-<donation-banner id="donation-banner-footer"[% IF donation_variants %] style="display: none;"[% END %] donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
+<donation-banner id="donation-banner-footer"[% IF donation_variants %] style="display: none;"[% END %] donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="[% donation_campaign_year %]" goal-year="[% donation_goal_year %]"></donation-banner>
 
 [% END %]
 <!-- Donation banner @ footer end-->
