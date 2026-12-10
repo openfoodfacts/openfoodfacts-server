@@ -172,7 +172,7 @@
             }
         },
         [% END %]
-        [% IF panel.ingredients_coverage_percent.defined AND panel.ingredients_coverage_percent < 100 %]
+        [% IF panel.ingredients_coverage_percent.defined AND panel.ingredients_coverage_percent < 100 AND panel.ingredients_scaling_factor.defined %]
         {
             "element_type": "text",
             "text_element": {

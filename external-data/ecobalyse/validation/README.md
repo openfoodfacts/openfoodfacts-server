@@ -8,7 +8,7 @@ For each product of a sample, it:
 
 1. reprocesses the product with the current code (`analyze_and_enrich_product_data`);
 2. prepares the Ecobalyse food2 request (`estimate_environmental_impact_service`);
-3. calls the Ecobalyse food2 API, only if `ECOBALYSE_API_TOKEN` is set. Responses are cached on disk,
+3. calls the Ecobalyse food2 API, only if the API token is configured (`$ecobalyse_api_token` in Config2, set from `ECOBALYSE_API_TOKEN` in Docker). Responses are cached on disk,
    keyed by a hash of the request, so re-runs only call the API for requests that changed;
 4. writes the ECS per kg, the Agribalyse EF per kg of the product category
    (`environmental_score_data.agribalyse.ef_total`), the ingredients coverage, the skip reason
@@ -34,22 +34,29 @@ https://world.openfoodfacts.org/data, filtered on the codes). Only lines with on
 
 ## Usage
 
-Run it in the backend container, from the root of the repository (or worktree):
+Run it in the backend container of the repository (or worktree), from `/opt/product-opener`.
+`make bash` opens a shell in the backend container of the current worktree (it also works for
+worktrees isolated with `make agent`):
 
 ```bash
-docker exec -w /opt/product-opener po_off-backend-1 \
-  perl -I/opt/product-opener/lib external-data/ecobalyse/validation/validate_ecobalyse.pl \
+make bash
+```
+
+Then, in the container:
+
+```bash
+perl -I/opt/product-opener/lib external-data/ecobalyse/validation/validate_ecobalyse.pl \
   --codes external-data/ecobalyse/validation/sample_250_fr_codes.txt \
   --products external-data/ecobalyse/validation/runs/products.jsonl \
   --output external-data/ecobalyse/validation/runs/after.jsonl \
   --compare external-data/ecobalyse/validation/runs/before.jsonl
 ```
 
-To show the summary of existing results without reprocessing:
+To show the summary of existing results without reprocessing (it does not need Product Opener modules,
+so it can also run outside of the container):
 
 ```bash
-docker exec -w /opt/product-opener po_off-backend-1 \
-  perl -I/opt/product-opener/lib external-data/ecobalyse/validation/validate_ecobalyse.pl \
+perl external-data/ecobalyse/validation/validate_ecobalyse.pl \
   --summary external-data/ecobalyse/validation/runs/after.jsonl \
   --compare external-data/ecobalyse/validation/runs/before.jsonl
 ```

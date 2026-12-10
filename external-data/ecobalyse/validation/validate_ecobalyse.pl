@@ -25,7 +25,11 @@
 # and compare the ECS per kg with the Agribalyse EF per kg of the category of each product.
 # See README.md in this directory.
 
-use ProductOpener::PerlStandards;
+# Standard pragmas instead of ProductOpener::PerlStandards: the --summary mode runs without Product Opener modules
+use strict;
+use warnings;
+use feature qw/signatures/;
+no warnings qw/experimental::signatures/;
 use utf8;
 use Getopt::Long;
 use JSON::PP;
@@ -54,8 +58,8 @@ Usage:
   --compare    previous results file: shows the before / after
   --top        number of outliers and changes to list (default 20)
 
-The Ecobalyse API is called only if ECOBALYSE_API_TOKEN is set in the environment.
-Without it, the results contain the coverage and skip reasons, but no ECS.
+The Ecobalyse API is called only if the Ecobalyse API token is configured
+(\$ecobalyse_api_token in Config2, set from ECOBALYSE_API_TOKEN in the Docker config). Without it, the results contain the coverage and skip reasons, but no ECS.
 TXT
 
 my ($codes_file, $products_file, $output_file, $cache_dir, $compare_file, $summary_file);
@@ -96,9 +100,11 @@ Log::Any::Adapter->set('Stderr', log_level => 'warn');
 
 ProductOpener::LoadData::load_data();
 
-my $api_token = $ENV{ECOBALYSE_API_TOKEN};
+# Same token as the one sent by call_ecobalyse()
+my $api_token = do {no warnings 'once'; $ProductOpener::Config2::ecobalyse_api_token};
 my $call_api = (defined $api_token and $api_token ne '') ? 1 : 0;
-print STDERR "ECOBALYSE_API_TOKEN not set: the Ecobalyse API will not be called\n" if not $call_api;
+print STDERR "\$ecobalyse_api_token is not set in ProductOpener::Config2: the Ecobalyse API will not be called\n"
+	if not $call_api;
 
 if (not defined $cache_dir) {
 	$cache_dir = ($output_file =~ s/[^\/]*$//r) . "ecobalyse_api_cache";
@@ -244,10 +250,16 @@ sub call_ecobalyse_with_cache ($request_ref) {
 	my $cache_file = "$cache_dir/$key.json";
 	if (-e $cache_file) {
 		open(my $fh, "<", $cache_file) or die "Could not read $cache_file: $!\n";
-		my $cached_ref = $json->decode(do {local $/; <$fh>});
+		# An invalid cache entry is treated as a miss (the API is called again and the entry is rewritten)
+		my $cached_ref = eval {
+			$json->decode(do {local $/; <$fh>});
+		};
 		close($fh);
-		$cache_stats{hits}++;
-		return ($cached_ref->{content}, $cached_ref->{is_success}, $cached_ref->{code});
+		if (ref($cached_ref) eq 'HASH') {
+			$cache_stats{hits}++;
+			return ($cached_ref->{content}, $cached_ref->{is_success}, $cached_ref->{code});
+		}
+		print STDERR "Invalid cache entry $cache_file, calling the API again\n";
 	}
 	my ($content, $is_success, $code)
 		= ProductOpener::EnvironmentalImpact::call_ecobalyse($request_ref->{url}, $request_ref->{data}, undef);
@@ -256,10 +268,13 @@ sub call_ecobalyse_with_cache ($request_ref) {
 	# The content is returned in UTF-8 bytes, we return a character string
 	$content = eval {decode_utf8($content // '')} // $content;
 	if ($is_success or ($code >= 400 and $code < 500 and $code != 401 and $code != 403 and $code != 429)) {
-		open(my $fh, ">", $cache_file) or die "Could not write $cache_file: $!\n";
+		# Write to a temporary file and rename it, so that an interrupted run does not leave a truncated entry
+		my $tmp_file = "$cache_file.tmp.$$";
+		open(my $fh, ">", $tmp_file) or die "Could not write $tmp_file: $!\n";
 		print $fh $json->encode(
 			{request => $request_ref, content => $content, is_success => $is_success ? 1 : 0, code => $code});
-		close($fh);
+		close($fh) or die "Could not write $tmp_file: $!\n";
+		rename($tmp_file, $cache_file) or die "Could not rename $tmp_file to $cache_file: $!\n";
 	}
 	return ($content, $is_success, $code);
 }

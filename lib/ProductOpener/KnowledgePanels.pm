@@ -1062,6 +1062,13 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 			? $input_ref->{ingredients_coverage_percent} + 0
 			: undef
 		),
+		# Set only when the masses were scaled: results computed before the scaling was introduced
+		# have a coverage below 100% but unscaled masses, the coverage note must not be shown for them
+		ingredients_scaling_factor => (
+			looks_like_number($input_ref->{ingredients_scaling_factor})
+			? $input_ref->{ingredients_scaling_factor} + 0
+			: undef
+		),
 		complements_rows => \@complements,
 		# The results were computed before the latest changes to the product (we could not get new results)
 		stale => ($environmental_impact_ref->{ecobalyse_stale} ? 1 : 0),
