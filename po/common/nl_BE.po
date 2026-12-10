@@ -1078,7 +1078,7 @@ msgstr "Open Product Facts"
 
 msgctxt "footer_opf_link"
 msgid "https://world.openproductsfacts.org"
-msgstr "https://world.openproductsfacts.org"
+msgstr "https://world-nl.openproductsfacts.org"
 
 # Do not translate Open Pet Food Facts
 msgctxt "footer_opff"
@@ -1087,7 +1087,7 @@ msgstr "Open Pet Food Facts"
 
 msgctxt "footer_opff_link"
 msgid "https://world.openpetfoodfacts.org"
-msgstr ""
+msgstr "https://world-nl.openpetfoodfacts.org"
 
 # Do not translate Open Prices
 msgctxt "footer_op"
@@ -5401,7 +5401,7 @@ msgstr "% in product"
 
 msgctxt "forest_footprint_calculation_details"
 msgid "Details of the calculation of the Forest Footprint"
-msgstr ""
+msgstr "Details van de berekening van de bosvoetafdruk"
 
 msgctxt "you_are_on_the_public_database"
 msgid "You are on the public database."
@@ -5450,11 +5450,11 @@ msgstr "Bosvoetafdruk"
 
 msgctxt "attribute_forest_footprint_setting_name"
 msgid "Low risk of deforestation (Forest Footprint)"
-msgstr ""
+msgstr "Laag risico op ontbossing (Bosvoetafdruk)"
 
 msgctxt "attribute_forest_footprint_setting_note"
 msgid "The Forest Footprint corresponds to the risk of deforestation associated with its ingredients."
-msgstr ""
+msgstr "De Bosvoetafdruk komt overeen met het ontbossingsrisico dat aan de ingrediënten is verbonden."
 
 msgctxt "attribute_forest_footprint_a_title"
 msgid "Forest Footprint A"
@@ -5482,11 +5482,11 @@ msgstr "Aanwezigheid van een of meer ingrediënten die risico lopen op ontbossin
 
 msgctxt "attribute_forest_footprint_c_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with moderate risk given their quantity, origin and/or labels."
-msgstr ""
+msgstr "Aanwezigheid van een of meer ingrediënten met ontbossingsrisico, met matig risico gezien de hoeveelheid, herkomst en/of labels."
 
 msgctxt "attribute_forest_footprint_d_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with high risk given their quantity, origin and/or labels."
-msgstr ""
+msgstr "Aanwezigheid van een of meer ingrediënten met ontbossingsrisico, met hoog risico gezien de hoeveelheid, herkomst en/of labels."
 
 msgctxt "attribute_forest_footprint_not_computed_title"
 msgid "Forest Footprint not computed"
@@ -5522,7 +5522,7 @@ msgstr "Bosvoetafdruk niet beschikbaar"
 
 msgctxt "attribute_forest_footprint_unknown_description"
 msgid "The Forest Footprint cannot be computed because the ingredient list is missing."
-msgstr ""
+msgstr "De Bosvoetafdruk kan niet worden berekend omdat de ingrediëntenlijst ontbreekt."
 
 msgctxt "attribute_forest_footprint_unknown_description_short"
 msgid "Missing ingredients list"
@@ -5534,7 +5534,7 @@ msgstr "Andere risicovolle ingrediënten"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients_description"
 msgid "These ingredients are not yet assessed for deforestation risk:"
-msgstr ""
+msgstr "Deze ingrediënten zijn nog niet beoordeeld op ontbossingsrisico:"
 
 msgctxt "classify_products_according_to_your_preferences"
 msgid "Classify products according to your preferences"
@@ -5764,7 +5764,7 @@ msgstr "Als u dezelfde kolom op meerdere regels gebruikt om afbeeldingen-URL's v
 
 msgctxt "forest_footprint_one_line_explanation"
 msgid "The Forest Footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation."
-msgstr ""
+msgstr "De bosvoetafdruk wordt berekend door rekening te houden met de ingrediënten waarvan de productie soja vereist, waarvan de teelt gekoppeld is aan ontbossing."
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
@@ -6584,19 +6584,19 @@ msgstr "Meer informatie over de Green-Score"
 # Environmental Cost (Ecobalyse)
 msgctxt "environmental_cost_title"
 msgid "Environmental Cost"
-msgstr ""
+msgstr "Milieukosten"
 
 msgctxt "environmental_cost_description"
 msgid "Total environmental impact score from Ecobalyse"
-msgstr ""
+msgstr "Totale milieueffectscore van Ecobalyse"
 
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
-msgstr ""
+msgstr "Deze milieukosten zijn berekend vóór de laatste wijzigingen aan het product en zijn mogelijk niet actueel."
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
-msgstr ""
+msgstr "ECS-uitsplitsing"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
@@ -6640,7 +6640,7 @@ msgstr "Verpakking"
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
-msgstr "Transport"
+msgstr "Vervoer"
 
 msgctxt "environmental_cost_processing"
 msgid "Processing"
@@ -8343,11 +8343,11 @@ msgstr ""
 
 msgctxt "forest_footprint_2026_methodology_more_info"
 msgid "More information on the methodology"
-msgstr ""
+msgstr "Meer informatie over de methodologie"
 
 msgctxt "forest_footprint_2026_overall_grade"
 msgid "Forest Footprint grade"
-msgstr ""
+msgstr "Bosvoetafdruk-score"
 
 msgctxt "forest_footprint_2026_total"
 msgid "Total Forest Footprint"
@@ -8391,7 +8391,7 @@ msgstr "De productie van kip en eieren, zelfs wanneer deze in Frankrijk wordt ge
 
 msgctxt "forest_footprint_2026_labels_description"
 msgid "The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers."
-msgstr ""
+msgstr "De aanwezigheid van bepaalde keurmerken kan het risico op ontbossing aanzienlijk helpen verminderen, door milieucriteria en/of een betere beloning van producenten."
 
 msgctxt "related_categories"
 msgid "Related categories"
@@ -8487,15 +8487,15 @@ msgstr "Foto's verwerkt"
 
 msgctxt "job_not_found"
 msgid "The photo import job could not be found."
-msgstr ""
+msgstr "De taak voor het importeren van foto's kon niet worden gevonden."
 
 msgctxt "job_failed"
 msgid "The photo import job failed."
-msgstr ""
+msgstr "De taak voor het importeren van foto's is mislukt."
 
 msgctxt "post_required"
 msgid "This action requires a POST request."
-msgstr ""
+msgstr "Deze actie vereist een POST-verzoek."
 
 msgctxt "unknown_action"
 msgid "Unknown action."
