@@ -1,5 +1,45 @@
 # Changelog
 
+## [2.131.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.0...v2.131.1) (2026-12-10)
+
+
+### Taxonomy
+
+* flavour and colour declarations on Indian labels ([#15814](https://github.com/openfoodfacts/openfoodfacts-server/issues/15814)) ([8d6cac6](https://github.com/openfoodfacts/openfoodfacts-server/commit/8d6cac6eea3822c4744ddd6836a1ce48446aade0))
+
+## [2.131.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.130.0...v2.131.0) (2026-12-10)
+
+
+### Features
+
+* donate page keeps v2 only, live meter, preselection test ([#15768](https://github.com/openfoodfacts/openfoodfacts-server/issues/15768)) ([3203b59](https://github.com/openfoodfacts/openfoodfacts-server/commit/3203b5933c2351239928fd24c509699db0853cb7))
+* donation banner test, today's banner vs the same content as a sheet or bottom panel ([#15775](https://github.com/openfoodfacts/openfoodfacts-server/issues/15775)) ([03f5fc6](https://github.com/openfoodfacts/openfoodfacts-server/commit/03f5fc6e82e9e1fb6810d542362c3f0e1b43c717))
+* org profile knowledge panel on organization pages ([#15793](https://github.com/openfoodfacts/openfoodfacts-server/issues/15793)) ([daa6666](https://github.com/openfoodfacts/openfoodfacts-server/commit/daa6666358adc8eb075afcfb2539f75983f5d74f))
+* plant protein isolates and textured proteins as NOVA 4 markers ([#15806](https://github.com/openfoodfacts/openfoodfacts-server/issues/15806)) ([b71b220](https://github.com/openfoodfacts/openfoodfacts-server/commit/b71b2205228689f44b55fb6f8b2d03c1a9617edd))
+* remove the provenance line test from product pages ([#15777](https://github.com/openfoodfacts/openfoodfacts-server/issues/15777)) ([13fc8be](https://github.com/openfoodfacts/openfoodfacts-server/commit/13fc8bed0ad72a25f54e1a573acb7aead579a416))
+* use only CIQUAL 2025 (codes, names, nutrients), remove CIQUAL 2020 and CALNUT ([#15785](https://github.com/openfoodfacts/openfoodfacts-server/issues/15785)) ([207f746](https://github.com/openfoodfacts/openfoodfacts-server/commit/207f746d0e8094495654bd0f939d272a51d19dbf))
+
+
+### Bug Fixes
+
+* catch Crowdin syncs that break the server before merge ([#15826](https://github.com/openfoodfacts/openfoodfacts-server/issues/15826)) ([caede50](https://github.com/openfoodfacts/openfoodfacts-server/commit/caede50df8aa6a991678da0332c11dba3741dc12))
+* keep the donate link on the visitor's own host ([#15811](https://github.com/openfoodfacts/openfoodfacts-server/issues/15811)) ([25cb457](https://github.com/openfoodfacts/openfoodfacts-server/commit/25cb457c5076b2338fc2cf2a451c705766e65fcb))
+
+
+### Taxonomy
+
+* add AGRIBALYSE codes for ingredients whose CIQUAL code is not in AGRIBALYSE 3.2 ([#15818](https://github.com/openfoodfacts/openfoodfacts-server/issues/15818)) ([100eccf](https://github.com/openfoodfacts/openfoodfacts-server/commit/100eccfd87e3ea77f0cddd345d905c3da13ccaf7))
+* categories - Sweet snack balls ([#15761](https://github.com/openfoodfacts/openfoodfacts-server/issues/15761)) ([c08a174](https://github.com/openfoodfacts/openfoodfacts-server/commit/c08a174f0f6f7b8ac82ac9c52e2876f5badbd23a))
+* **categories:** Fix a typo in the French translation for thickener. ([#15801](https://github.com/openfoodfacts/openfoodfacts-server/issues/15801)) ([8eccebd](https://github.com/openfoodfacts/openfoodfacts-server/commit/8eccebd6489ef8a2254295547a24aa5b9b83322c))
+* **food:** edits for priima fusilli ([#15809](https://github.com/openfoodfacts/openfoodfacts-server/issues/15809)) ([323d9cb](https://github.com/openfoodfacts/openfoodfacts-server/commit/323d9cb7a1521712e4a471a6c489d05de4a0e37d))
+* **nutrients:** update some German entries ([#15823](https://github.com/openfoodfacts/openfoodfacts-server/issues/15823)) ([d17e584](https://github.com/openfoodfacts/openfoodfacts-server/commit/d17e5843aea8a766e8f596b4e1b26fb7e27c16b5))
+* **origins:** add Gerolstein (DE) ([#15820](https://github.com/openfoodfacts/openfoodfacts-server/issues/15820)) ([6f4e49b](https://github.com/openfoodfacts/openfoodfacts-server/commit/6f4e49bb88828cec92ddc7bb2ebf90b909489378))
+
+
+### Translations
+
+* New Crowdin translations to review and merge ([#15623](https://github.com/openfoodfacts/openfoodfacts-server/issues/15623)) ([d2d02d9](https://github.com/openfoodfacts/openfoodfacts-server/commit/d2d02d9e3a2bf0b7942062efef7cc7d1020f50e3))
+
 ## [2.130.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.129.1...v2.130.0) (2026-12-08)
 
 
