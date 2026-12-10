@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>Pomóż zachować bazę danych o żywności bezpłatną dla wszystkich.</h1>
           <span class="donate-need-tpl" hidden>Nadal potrzebujemy {amount}, aby domknąć 2026 rok!</span>
-          <p class="donate-lead">Open Food Facts to organizacja non-profit. Bez reklam, bez funduszy od koncernów. Opiera się na niej 4,6 miliona produktów, ponad 300 aplikacji i ponad 100 prac naukowych, a wolontariusze dbają o jej otwartość. Twoja darowizna opłaca serwery i jednego inżyniera, nic więcej.</p>
+          <p class="donate-lead">Open Food Facts jest organizacją non-profit. Bez reklam, bez funduszy od koncernów. Opiera się na niej 4,6 miliona produktów, ponad 300 aplikacji i ponad 100 prac naukowych, a wolontariusze dbają o jej otwartość. Twoja darowizna opłaca serwery i jednego inżyniera, nic więcej.</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>zebrano z {goal} na rok 2026</span></div>
@@ -116,27 +116,24 @@
               <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">Jednorazowo</button>
             </div>
             <div class="donate-tiers" data-tier-set="recurring">
-              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>750 wyszukiwań miesięcznie</small></button>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">Najpopularniejsza</span>&euro;5<small>1 250 wyszukiwań miesięcznie</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2 500 wyszukiwań miesięcznie</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>dzień działania serwerów co miesiąc</small></button>
+              <button type=\"button\" class=\"donate-tier\" data-amount=\"3\" aria-pressed=\"false\">&euro;3<small>750 wyszukiwań</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"5\" aria-pressed=\"true\"><span class=\"donate-pop\">Najpopularniejsza</span>&euro;5<small>1250 wyszukiwań</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"10\" aria-pressed=\"false\">&euro;10<small>2500 wyszukiwań</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"20\" aria-pressed=\"false\">&euro;20<small>dzień pracy serwerów</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Najpopularniejsza</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>dzień działania serwerów</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Najpopularniejsza</span>&euro;50<small>12 500 wyszukiwań</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25 000 wyszukiwań</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50 000 wyszukiwań</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1 250 wyszukiwań</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2 500 wyszukiwań</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Sugerowana</span>&euro;20<small>dzień działania serwerów</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12 500 wyszukiwań</small></button>
             </div>
             <div class="donate-orow">
               <label for="donate-other-input" hidden>Inna kwota</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Inna kwota" />
-              <label for="donate-cur" hidden>Currency</label>
+              <label for="donate-cur" hidden>Waluta</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>Minimum {amount}</p>
@@ -153,8 +150,8 @@
                 <p>Formularz do wspierania się ładuje. <br>Możesz go również otworzyć <a href="https://donorbox.org/help-open-food-facts-stay-afloat">klikając tu</a>.</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">Dalej: imię i nazwisko oraz e-mail, a potem strona płatności, która oferuje też Bancontact, Revolut Pay, Amazon Pay i SEPA.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">Możesz zrezygnować w dowolnej chwili.</span> Potwierdzenie wpłaty e-mailem.</p>
           </div>
         </div>
         <div class="donate-photo">
@@ -177,7 +174,7 @@
           </div>
         </div>
         <div class="donate-section-budget">
-          <h3>Na co trafia 170 000&nbsp;&euro;</h3>
+          <h3>Gdzie trafia &euro;170 000</h3>
           <div class="donate-budget">Serwery i infrastruktura, jeden pełnoetatowy inżynier, subskrypcje oprogramowania. Sprawozdania są publikowane corocznie.</div>
         </div>
         <div class="donate-section-faq">

@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>Hold fødevaredatabasen gratis for alle.</h1>
           <span class="donate-need-tpl" hidden>Vi mangler stadig {amount} for at færdiggøre 2026!</span>
-          <p class="donate-lead">Open Food Facts er en non-profit organisation. Ingen reklamer, ingen penge fra industrien. 4,6 millioner produkter, 300+ apps og 100+ forskningsartikler er afhængige af den, og frivillige holder den åben. Dit bidrag betaler for servere og én udvikler, intet andet.</p>
+          <p class="donate-lead">Open Food Facts er non-profit. Ingen reklamer, ingen penge fra branchen. 4,6 millioner produkter, over 500 apps og over 1000 forskningsartikler er afhængige af det, og frivillige holder det åbent. Din gave betaler for servere og én tekniker, intet andet.</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>indsamlet af {goal} for 2026</span></div>
@@ -119,24 +119,24 @@
               <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>750 søgninger om måneden</small></button>
               <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">Mest populære</span>&euro;5<small>1.250 søgninger om måneden</small></button>
               <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2.500 søgninger om måneden</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>en dag med servere hver månad</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>en dag med servere</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Mest populære</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>en dag med servere</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Mest populære</span>&euro;50<small>12.500 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25.000 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50.000 søgninger</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1.250 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2.500 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Foreslået</span>&euro;20<small>en dag med servere</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12.500 søgninger</small></button>
             </div>
             <div class="donate-orow">
               <label for="donate-other-input" hidden>Andet beløb</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Andet beløb" />
-              <label for="donate-cur" hidden>Currency</label>
+              <label for="donate-cur" hidden>Valuta</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>Mindst {amount}</p>
@@ -153,14 +153,15 @@
                 <p>Donationsformularen indlæses.<br>Du kan også få adgang til den ved at <a href="https://donorbox.org/help-open-food-facts-stay-afloat">klikke her</a>.</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">Næste: dit navn og din e-mail, derefter betalingssiden, som også tilbyder Bancontact, Revolut Pay, Amazon Pay og SEPA.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">Kan opsiges når som helst.</span> Kvittering via e-mail.</p>
           </div>
         </div>
         <div class="donate-photo">
           <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Open Food Facts teamet" />
           <div class="donate-photo-cap">
-            <b>Holdet bag projektet</b> Et lille kerneteam og frivillige i hele verden. Dit bidrag går direkte til dem.
+            <b>Folkene bag det</b>
+            Et lille permanent team og frivillige fra hele verden. Din gave går til dem, og til ingen andre.
           </div>
           <div class="donate-trust">
             <span>Non-profit organisation siden 2012</span>
@@ -178,15 +179,15 @@
         </div>
         <div class="donate-section-budget">
           <h3>Hvor de &euro;170.000 går hen</h3>
-          <div class="donate-budget">Servere og infrastruktur, én fuldtidsingeniør, softwarelicenser. Regnskaber offentliggøres årligt.</div>
+          <div class="donate-budget">Servere og infrastruktur, én fuldtidsingeniør, softwareabonnementer. Regnskaber offentliggøres hvert år.</div>
         </div>
         <div class="donate-section-faq">
           <h3>Spørgsmål</h3>
           <div class="donate-faq">
             <p><b>Er det fradragsberettiget?</b> I Frankrig 66% skattefradrag. Kvittering på e-mail.</p>
             <p><b>Kan jeg stoppe et månedligt bidrag?</b> Når som helst via linket i hver kvittering.</p>
-            <p><b>Hvem modtager pengene?</b> Non-profit foreningen Open Food Facts. Ingen fødevareindustri eller moderselskab.</p>
-            <p><b>Jeg har allerede doneret.</b> Mange tak! <button type="button" class="donate-link donate-hide-ask">Skjul denne opfordring i et år</button><span class="donate-hide-ask-note" hidden>Skjult i et år. Tak!</span></p>
+            <p><b>Hvem får pengene?</b> Foreningen Open Food Facts. Ikke fødevareindustrien, ikke en virksomhed.</p>
+            <p><b>Jeg har allerede doneret.</b> Tak. <button type="button" class="donate-link donate-hide-ask">Skjul denne forespørgsel i et år</button><span class="donate-hide-ask-note" hidden>Skjult i et år. Tak.</span></p>
           </div>
         </div>
       </div>

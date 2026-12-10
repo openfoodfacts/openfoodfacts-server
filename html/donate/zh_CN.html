@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>让所有人都能免费使用食品数据库。</h1>
           <span class="donate-need-tpl" hidden>我们还需要 {amount} 才能完成 2026 年目标！</span>
-          <p class="donate-lead">Open Food Facts 是一家非营利组织。无广告，无行业资助。460万种产品、300多个应用程序和100多篇研究论文都依赖它，志愿者使其保持开放。您的捐赠仅用于支付服务器费用和一名工程师的薪水，仅此而已。</p>
+          <p class="donate-lead">Open Food Facts 是一个非营利组织。无广告，无行业资助。 460万种产品、300多个应用程序和100多篇研究论文都依赖它，志愿者使其保持开放。您的捐赠仅用于支付服务器费用和一名工程师的薪水，仅此而已。</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>已筹集（2026年目标 {goal}）</span></div>
@@ -122,21 +122,21 @@
               <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相当于每月一天的服务器运行费用</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">最受欢迎</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相当于一天的服务器运行费用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">最受欢迎</span>&euro;50<small>可支持 12,500 次查询</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>可支持 25,000 次查询</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>可支持 50,000 次查询</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>可支持 1,250 次查询</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>可支持 2,500 次查询</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">推荐</span>&euro;20<small>相当于一天的服务器运行费用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>可支持 12,500 次查询</small></button>
             </div>
             <div class="donate-orow">
               <label for="donate-other-input" hidden>其他金额</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="其他金额" />
-              <label for="donate-cur" hidden>Currency</label>
+              <label for="donate-cur" hidden>货币</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>最低 {amount}</p>
@@ -153,8 +153,8 @@
                 <p>捐赠表格正在加载。 <br>您也可以通过 <a href="https://donorbox.org/help-open-food-facts-stay-afloat">单击此处</a>来访问它。</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">下一步：填写您的姓名和邮箱，然后进入支付页面，该页面还支持 Bancontact、Revolut Pay、Amazon Pay 和 SEPA。</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">可随时取消。</span> 收据将通过邮件发送。</p>
           </div>
         </div>
         <div class="donate-photo">
@@ -183,10 +183,10 @@
         <div class="donate-section-faq">
           <h3>问题</h3>
           <div class="donate-faq">
-            <p><b>可以免税吗？</b> 在法国可享受66%的税收减免。收据将通过邮件发送。</p>
-            <p><b>我可以随时停止每月定期捐赠吗？</b> 可以，每封收据邮件中都附有取消链接。</p>
-            <p><b>资金归谁所有？</b> 归属于非营利机构 Open Food Facts，没有任何食品工业企业或母公司背景。</p>
-            <p><b>我已经捐赠过了。</b> 非常感谢您的支持！ <button type="button" class="donate-link donate-hide-ask">一年内隐藏此提示</button><span class="donate-hide-ask-note" hidden>已为您隐藏一年。感谢支持！</span></p>
+            <p><b>可以免税吗？ </b> 在法国可享受66%的税收减免。收据将通过邮件发送。</p>
+            <p><b>我可以随时停止每月定期捐赠吗？ </b> 可以，每封收据邮件中都附有取消链接。</p>
+            <p><b>资金归谁所有？ </b> 归属于非营利机构 Open Food Facts，没有任何食品工业企业或母公司背景。</p>
+            <p><b>我已经捐赠过了。 </b> 非常感谢您的支持！<button type="button" class="donate-link donate-hide-ask">一年内隐藏此提示</button><span class="donate-hide-ask-note" hidden>已为您隐藏一年。感谢支持！ </span></p>
           </div>
         </div>
       </div>
