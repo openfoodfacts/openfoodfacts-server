@@ -99,6 +99,7 @@ BEGIN {
 		&generate_query_cache_key
 
 		&process_template
+		&donate_link
 
 		@search_series
 
@@ -408,6 +409,20 @@ $images_subdomain = format_subdomain('images');
 
 =head1 FUNCTIONS
 
+=head2 donate_link ( $request_ref )
+
+Returns the donate page URL on the host of the request. On Android, a link to another host of the same domain
+is opened in the app, which cannot show the donate page.
+
+=cut
+
+sub donate_link ($request_ref) {
+	my $link = lang("donate_link");
+	my $formatted_subdomain = $request_ref->{formatted_subdomain};
+	$link =~ s{^https?://[^/]+\.\Q$server_domain\E(?=/)}{$formatted_subdomain} if $formatted_subdomain;
+	return $link;
+}
+
 =head2 process_template ( $template_filename , $template_data_ref , $result_content_ref, $request_ref = {} )
 
 Add some functions and variables needed by many templates and process the template with template toolkit.
@@ -428,6 +443,7 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{static_subdomain} = $static_subdomain;
 	$template_data_ref->{images_subdomain} = $images_subdomain;
 	$template_data_ref->{formatted_subdomain} = $request_ref->{formatted_subdomain};
+	$template_data_ref->{donate_link} = donate_link($request_ref);
 	(not defined $template_data_ref->{user_id}) and $template_data_ref->{user_id} = $User_id;
 	#12279 TODO: Rather than use %User we should add specific fields so that templates don't assume they can access every single user field
 	(not defined $template_data_ref->{user}) and $template_data_ref->{user} = \%User;
@@ -7606,7 +7622,7 @@ sub display_page ($request_ref) {
 	}
 
 	my $image_banner = "";
-	my $link = lang("donate_link");
+	my $link = donate_link($request_ref);
 	my $image;
 	my @banners = qw(independent personal research);
 	my $banner = $banners[time() % @banners];
