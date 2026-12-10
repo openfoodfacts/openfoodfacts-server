@@ -231,6 +231,10 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Apache::Bootstrap" && \
     # Install the JUnit renderer separately so tests can keep using --renderer=JUnit
     # without adding an unresolved dependency back into cpanfile.
+    # shortcut: pin Test2::Harness because 1.000183 needs Test2::Plugin::UUID 0.003000,
+    # and the 0.003000 tarball also ships an old 0.002012 copy that cpm picks up.
+    # Drop the pin once Test2-Plugin-UUID 0.003001 is on CPAN (Test-More/Test2-Plugin-UUID#4).
+    cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness@1.000182" && \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness::Renderer::JUnit"
 
 # Add ProductOpener runtime dependencies from cpan
