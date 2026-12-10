@@ -1,7 +1,7 @@
 #!/usr/bin/perl -w
 
-# Check that every AGRIBALYSE code set in the food taxonomies exists in the AGRIBALYSE data
-# loaded by Product Opener.
+# Check that every AGRIBALYSE code set in the categories, ingredients and additives taxonomies
+# exists in the AGRIBALYSE data loaded by Product Opener.
 #
 # AGRIBALYSE codes are not always CIQUAL codes: AGRIBALYSE 3.2 splits some CIQUAL foods into
 # variants with a suffix (e.g. CIQUAL 20047 tomato is AGRIBALYSE 20047_1, 20047_2 and 20047_3),
@@ -21,7 +21,7 @@ load_agribalyse_data();
 
 ok(scalar keys %agribalyse > 0, "AGRIBALYSE data is loaded");
 
-foreach my $tagtype ("categories", "ingredients") {
+foreach my $tagtype ("categories", "ingredients", "additives") {
 
 	# List the tags whose AGRIBALYSE code is not in the AGRIBALYSE data, as "tag property: code"
 	my @unknown_codes = ();
