@@ -693,7 +693,7 @@ msgstr "Faire un don à l'association Open Food Facts"
 
 msgctxt "donate_link"
 msgid "https://world.openfoodfacts.org/donate-to-open-food-facts"
-msgstr "https://world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts"
+msgstr "https://fr.openfoodfacts.org/faire-un-don-a-open-food-facts"
 
 msgctxt "ecological_data_table"
 msgid "Ecological footprint"
@@ -1555,6 +1555,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/decouvrir"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Retour"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr "Rechercher un pays..."
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "Mission : "
@@ -1794,10 +1802,12 @@ msgctxt "nutrition_grades_s"
 msgid "Nutrition grade"
 msgstr "Note nutritionnelle"
 
+# Do not translate
 msgctxt "nutriscore_p"
 msgid "Nutri-Score"
 msgstr "Nutri-Score"
 
+# Do not translate
 msgctxt "nutriscore_s"
 msgid "Nutri-Score"
 msgstr "Nutri-Score"
@@ -2158,7 +2168,7 @@ msgstr "Produits"
 
 msgctxt "products_with_nutriments"
 msgid "with nutrition facts"
-msgstr "avec informations nutritionnelles"
+msgstr "avec informations<br/>nutritionnelles"
 
 msgctxt "products_you_edited"
 msgid "Products you added or edited"
@@ -3124,6 +3134,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produits avec %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "L'Autorité Européenne de Sécurité des Aliments (AESA/EFSA) a déterminé qu'aucun groupe de population a plus de 5% de membres à risque de consommer plus que la dose journalière admissible de <tag>."
@@ -3183,6 +3197,10 @@ msgstr "50% des personnes ou plus"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipédia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4211,7 +4229,7 @@ msgstr "<a href=\"\">Nous avons besoin de votre aide et de vos dons</a> pour con
 
 msgctxt "thank_you"
 msgid "Thank you!"
-msgstr "Merci !"
+msgstr "Merci&nbsp;!"
 
 msgctxt "thank_you_very_much"
 msgid "Thank you very much!"
@@ -5020,7 +5038,7 @@ msgstr "Très faible impact environnemental"
 
 msgctxt "attribute_environmental_score_b_description_short"
 msgid "Low environmental impact"
-msgstr "Faible impact environnemental"
+msgstr "Impact environnemental faible"
 
 msgctxt "attribute_environmental_score_c_description_short"
 msgid "Moderate environmental impact"
@@ -5489,7 +5507,7 @@ msgstr "Absence de risque de déforestation"
 
 msgctxt "attribute_forest_footprint_b_description_short"
 msgid "Low risk of deforestation"
-msgstr "Risque faible de déforestation"
+msgstr "Faible risque de déforestation"
 
 msgctxt "attribute_forest_footprint_c_description_short"
 msgid "Medium risk of deforestation"
@@ -5497,32 +5515,32 @@ msgstr "Risque moyen de déforestation"
 
 msgctxt "attribute_forest_footprint_d_description_short"
 msgid "High risk of deforestation"
-msgstr "Risque fort de déforestation"
+msgstr "Haut risque de déforestation"
 
 msgctxt "attribute_forest_footprint_not_computed_description_short"
 msgid "Potential deforestation risk not computed"
 msgstr "Risque potentiel de déforestation non calculé"
- 
+
 msgctxt "attribute_forest_footprint_unknown_title"
 msgid "Forest Footprint not available"
 msgstr "Empreinte Forêt non disponible"
- 
+
 msgctxt "attribute_forest_footprint_unknown_description"
 msgid "The Forest Footprint cannot be computed because the ingredient list is missing."
 msgstr "L'Empreinte Forêt ne peut pas être calculée car la liste des ingrédients est manquante."
 
 msgctxt "attribute_forest_footprint_unknown_description_short"
 msgid "Missing ingredients list"
-msgstr "Liste d'ingrédients manquante"
- 
+msgstr "Liste des ingrédients manquante"
+
 msgctxt "forest_footprint_2026_other_risky_ingredients"
 msgid "Other risky ingredients"
 msgstr "Autres ingrédients à risque"
- 
+
 msgctxt "forest_footprint_2026_other_risky_ingredients_description"
 msgid "These ingredients are not yet assessed for deforestation risk:"
 msgstr "Ces ingrédients ne sont pas encore évalués pour le risque de déforestation :"
- 
+
 msgctxt "classify_products_according_to_your_preferences"
 msgid "Classify products according to your preferences"
 msgstr "Classer les produits suivant vos préférences"
@@ -6312,6 +6330,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score ne s'applique pas à cette catégorie de produits."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr "Le Nutri-Score ne peut pas être calculé actuellement pour cette catégorie de produits : {category}."
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "La catégorie du produit doit être spécifiée afin de calculer le Nutri-Score."
@@ -6582,7 +6605,7 @@ msgstr "Répartition ECS"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
-msgstr "Étape"
+msgstr "Etape"
 
 msgctxt "environmental_cost_points_for_100g"
 msgid "Points for 100 g"
@@ -6644,6 +6667,10 @@ msgctxt "environmental_cost_use"
 msgid "Use"
 msgstr "Utilisation"
 
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
 msgstr "Comment est calculé le coût environnemental"
@@ -6659,7 +6686,7 @@ msgstr "D'où viennent les impacts"
 
 msgctxt "environmental_cost_share"
 msgid "Share"
-msgstr "Part"
+msgstr "Partager"
 
 msgctxt "environmental_cost_total_impacts"
 msgid "Total impacts"
@@ -6707,7 +6734,7 @@ msgstr "Impact positif : services écosystémiques"
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_positive_impact_points"
 msgid "-{points} points"
-msgstr "-{points} points"
+msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_description"
 msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
@@ -6778,6 +6805,10 @@ msgstr "Nutri-Score, Green-Score et niveau de transformation alimentaire (NOVA)"
 msgctxt "actions_add_ingredients"
 msgid "Could you add the ingredients list?"
 msgstr "Pourriez-vous ajouter la liste des ingrédients ?"
+
+msgctxt "actions_add_nutrition_facts"
+msgid "Could you add the nutrition facts?"
+msgstr "Pourriez-vous ajouter les informations nutritionnelles ?"
 
 msgctxt "actions_to_compute_nutriscore"
 msgid "Could you add the information needed to compute the Nutri-Score?"
@@ -8372,6 +8403,14 @@ msgctxt "forest_footprint_2026_labels_description"
 msgid "The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers."
 msgstr "La présence de certains labels peut grandement contribuer à réduire le risque de déforestation, via la présence de critères environnementaux et/ou via une meilleure rémunération des producteurs et productrices."
 
+msgctxt "related_categories"
+msgid "Related categories"
+msgstr "Catégories associées"
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr "Pourquoi le groupe NOVA de certains produits est inconnu"
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr "Révision"
@@ -8399,4 +8438,80 @@ msgstr "Seules les modifications les plus récentes sont affichées."
 msgctxt "product_history_see_full_history"
 msgid "See the full changes history"
 msgstr "Voir l'historique complet des modifications"
+
+msgctxt "google_drive_import_title"
+msgid "Import photos from a Google Drive folder"
+msgstr "Importer des photos depuis un dossier Google Drive"
+
+msgctxt "google_drive_import_description"
+msgid "Share the Google Drive folder with \"Anyone with the link\", then copy its URL below. The photos of the folder and of its subfolders are processed in the order of their file names: a photo that does not have a barcode in its file name or in the image is added to the product of the previous photo."
+msgstr "Partagez le dossier Google Drive avec « Tous les utilisateurs disposant du lien », puis copiez son URL ci-dessous. Les photos du dossier et de ses sous-dossiers sont traitées dans l'ordre de leurs noms de fichier : une photo ne contenant pas de code-barres dans son nom de fichier ou sur l'image est ajoutée au produit de la photo précédente."
+
+msgctxt "google_drive_folder_url"
+msgid "Google Drive folder URL"
+msgstr "URL du dossier Google Drive"
+
+msgctxt "google_drive_import_button"
+msgid "Import the photos"
+msgstr "Importer les photos"
+
+msgctxt "google_drive_invalid_folder_url"
+msgid "This is not the URL of a Google Drive folder."
+msgstr "Ceci n'est pas l'URL d'un dossier Google Drive."
+
+msgctxt "google_drive_no_api_key"
+msgid "Importing photos from Google Drive is not available: no Google Drive API key is configured on this server."
+msgstr "L'importation de photos depuis Google Drive n'est pas disponible : aucune clé d'API Google Drive n'est configurée sur ce serveur."
+
+msgctxt "google_drive_folder_not_found"
+msgid "The Google Drive folder could not be found. Check that it is shared with \"Anyone with the link\"."
+msgstr "Le dossier Google Drive est introuvable. Vérifiez qu'il est partagé avec « Tous les utilisateurs disposant du lien »."
+
+msgctxt "google_drive_folder_too_many_items"
+msgid "The Google Drive folder contains too many files."
+msgstr "Le dossier Google Drive contient trop de fichiers."
+
+msgctxt "google_drive_api_error"
+msgid "Google Drive returned an error."
+msgstr "Google Drive a renvoyé une erreur."
+
+msgctxt "google_drive_import_listing"
+msgid "Listing the photos of the folder..."
+msgstr "Recherche des photos du dossier..."
+
+msgctxt "google_drive_import_photos_in_folder"
+msgid "Photos in the folder"
+msgstr "Photos dans le dossier"
+
+msgctxt "google_drive_import_skipped_files"
+msgid "Files that are not photos (e.g. videos), not imported"
+msgstr "Fichiers qui ne sont pas des photos (ex. vidéos), non importés"
+
+msgctxt "google_drive_import_max_images"
+msgid "The folder contains too many photos, only the first ones are imported"
+msgstr "Le dossier contient trop de photos, seules les premières sont importées"
+
+msgctxt "google_drive_import_photos_processed"
+msgid "Photos processed"
+msgstr "Photos traitées"
+
+msgctxt "job_not_found"
+msgid "The photo import job could not be found."
+msgstr "La tâche d'importation de photos est introuvable."
+
+msgctxt "job_failed"
+msgid "The photo import job failed."
+msgstr "La tâche d'importation de photos a échoué."
+
+msgctxt "post_required"
+msgid "This action requires a POST request."
+msgstr "Cette action nécessite une requête POST."
+
+msgctxt "unknown_action"
+msgid "Unknown action."
+msgstr "Action inconnue."
+
+msgctxt "google_drive_import_already_running"
+msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
+msgstr "Une importation de photos depuis Google Drive est déjà en cours. Vous pourrez en démarrer une nouvelle une fois celle-ci terminée."
 

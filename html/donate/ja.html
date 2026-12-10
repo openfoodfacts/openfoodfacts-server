@@ -20,7 +20,7 @@
     />
     <meta
       property="og:description"
-      content="Open Food Facts は、世界最大の無料のオープン食品データベースです。 私たちは、私たちが食べるものに関する情報は公共の利益となる情報だと信じています。"
+      content="Open Food Facts は、世界最大の無料のオープン食品データベースです。私たちは、私たちが食べるものに関する情報は公共の利益となる情報だと信じています。"
     />
     <link rel="manifest" href="/cgi/manifest.pl" />
     <link
@@ -53,41 +53,15 @@
       href="/cgi/css.pl"
     />
     <link
-      rel="stylesheet"
-      href="https://static.openfoodfacts.org/css/dist/jqueryui/themes/base/jquery-ui.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"
-      integrity="sha384-HIipfSYbpCkh5/1V87AWAeR5SUrNiewznrUrtNz1ux4uneLhsAKzv/0FnMbj3m6g"
-      crossorigin="anonymous"
-    />
-    <link
       rel="search"
       href="https://en.openfoodfacts.org/cgi/opensearch.pl"
       type="application/opensearchdescription+xml"
       title="Open Food Facts"
     />
-    <style media="all">
-      .show-when-logged-in {
-        display: none;
-      }
-      .reason img {
-        height: 100px;
-      }
-      p {
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-      }
-      .wrapper {
-        background-image: url("https://static.openfoodfacts.org/images/misc/2023-donation/background.png");
-        background-size: contain;/**/
-        background-repeat: no-repeat;/**/
-        background-size: 100% 100%;
-        z-index: 0;
-      }
-    </style>
-    <script src="https://static.openfoodfacts.org/js/dist/jquery.js"></script>
+    <link
+      rel="stylesheet"
+      href="/css/donate.css"
+    />
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -97,6 +71,7 @@
   _paq.push(["setDomains", ["*.openfoodfacts.org"]]);
   _paq.push(["setDoNotTrack", true]);
   _paq.push(["disableCookies"]);
+  _paq.push(['enableHeartBeatTimer']);
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
@@ -112,30 +87,8 @@
   </head>
   <body>
     <div class="wrapper">
-    <div class="hide-for-large-up text-center">
-      <img
-        src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
-        width="178"
-        height="156"
-        alt="Open Food Facts ロゴ"
-      />
-    </div>
-
-    <div class="hide-for-medium hide-for-large-up text-center">
-      <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.4rem;">
-        <h3>2026年度予算の資金調達にご協力ください!</h3>
-        <p>
-          Open Food Factsは完全に無料で、食品業界から独立しています。 
-          プロジェクトを継続し、成長させていくためにはあなたの助けが必要です。
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="row"
-      style="width: 100%; margin-left: auto; margin-right: auto; max-width: initial; margin-top:10px;"
-    >
-      <div class="columns large-2 hide-for-medium hide-for-small text-center">
+    <div id="donate-v2">
+      <div class="donate-logo text-center">
         <img
           src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
           width="178"
@@ -143,103 +96,103 @@
           alt="Open Food Facts ロゴ"
         />
       </div>
-
-      <div
-        class="columns medium-6 large-5 xlarge-6 xxlarge-7 hide-for-small"
-      >
-
-        <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.8rem;">
-          <h3>Open Food Facts 2026 の予算にご協力ください。</h3>
-          <p>
-            Open Food Factsは完全に無料で、食品業界から独立しています。 
-            プロジェクトを継続し、成長させていくためにはあなたの助けが必要です。
-          </p>
+      <div class="donate-grid">
+        <div class="donate-intro">
+          <h1>食品データベースをすべての人のために無料で維持しましょう。</h1>
+          <span class="donate-need-tpl" hidden>2026年を終えるには、まだ{amount}必要です！</span>
+          <p class="donate-lead">Open Food Facts は非営利団体です。広告はなく、食品業界からの資金援助も受けていません。 460万点以上の商品、300以上のアプリ、100以上の研究論文がこれを利用しており、世界中のボランティアが運営を支えています。ご寄付はサーバー費用と1名の専任エンジニアの人件費にのみ使われます。</p>
         </div>
-
-        <h3>Open Food Facts に寄付する理由</h3>
-        <p>
-          Open Food Factsの運営と成長を継続するには、皆様のご協力が必要です。
-          Open Food Factsを保護し、維持するため寄付をご検討ください。
-        </p>
-
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <div class="flex-video">
-            <iframe width="420" height="315" src="https://www.youtube.com/embed/W5pOjx6ycX4" 
-            title="YouTube動画プレイヤー" frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen></iframe>
+        <div class="donate-meter" hidden>
+          <div class="donate-meter-amount"><b>{raised}</b> <span>2026年目標 {goal} に対する達成額</span></div>
+          <div class="donate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="donate-bar-fill"></div></div>
+          <div class="donate-meter-foot"><span>現在 <b>{count}名のご支援者</b></span><span>{percent}% &middot; 2027年1月31日まで</span></div>
+        </div>
+        <div class="donate-form">
+          <div class="donate-form-head"><span>Open Food Facts を支援する</span><span>安全な通信</span></div>
+          <div class="donate-form-body">
+            <div class="donate-iv">
+              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">毎月</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">毎年</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">1回のみ</button>
             </div>
-          </div>
-          <div class="reason small-12 large-6 columns">
-            <p>
-              私たちがOpen Food Factsを設立したとき、私たちのすべての取り組みを無料で公開することで<b>影響を最大化</b>するために、<strong>完全に非営利</strong>という明確な選択をしました。 また、私たちは<b>食品産業から完全に独立</b>することを決め、私たちの目標を脅かす可能性のある資金を受け取りません。
-            </p>
-            <p>
-              Open Food Factsの運営と成長を継続するには、皆様のご協力が必要です。 Open Food Factsを保護し、維持するため寄付をご検討ください。
-            </p>
-            <p>ありがとうございます、<br/>
-              Anca、Éloïse、Florence、Léonore、Marie、Christian、Ludovic、 
-              Sébastien、Vincent、そしてOpen Food Factsチーム一同より。
-            </p>
+            <div class="donate-tiers" data-tier-set="recurring">
+              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>毎月750件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">一番人気</span>&euro;5<small>毎月1,250件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>毎月2,500件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>毎月1日分の全サーバー運営費</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="yearly" hidden>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>1日分の全サーバー運営費</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">一番人気</span>&euro;50<small>12,500件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000件の検索をサポート</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="once" hidden>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500件の検索をサポート</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">おすすめ</span>&euro;20<small>1日分の全サーバー運営費</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500件の検索をサポート</small></button>
+            </div>
+            <div class="donate-orow">
+              <label for="donate-other-input" hidden>その他の金額</label>
+              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="その他の金額" />
+              <label for="donate-cur" hidden>通貨</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
+            </div>
+            <p class="donate-other-min" hidden>最低 {amount}</p>
+            <span class="donate-pay-tpl" data-interval="1 M" hidden>毎月 {amount} を寄付：</span>
+            <span class="donate-pay-tpl" data-interval="1 Y" hidden>毎年 {amount} を寄付：</span>
+            <span class="donate-pay-tpl" data-interval="1 T" hidden>{amount} を寄付：</span>
+            <span class="donate-next-tpl" data-currency="eur" hidden>クレジットカード、PayPal、iDEAL、Wero で続ける</span>
+            <span class="donate-next-tpl" data-currency="usd" hidden>クレジットカードまたは PayPal で続ける</span>
+            <div class="donate-pay-label"></div>
+            <div class="donate-slot">
+              <script type="module" src="https://donorbox.org/widgets.js" async></script>
+              <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+              <noscript>
+                <p>寄付フォームを読み込んでいます。 <br> <a href="https://donorbox.org/help-open-food-facts-stay-afloat">ここをクリック</a>してもアクセスできます。</p>
+              </noscript>
+            </div>
+            <p class="donate-next-note">次に、お名前とメールアドレスを入力し、お支払いページへ進みます。お支払いページでは Bancontact、Revolut Pay、Amazon Pay、SEPA もご利用いただけます。</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">いつでも解約できます。</span> 領収書はメールでお送りします。</p>
           </div>
         </div>
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <h3>寄付金の使い道</h3>
-
-            <p>
-              <strong>技術:</strong> データベースの成長を維持し、Open Food Facts モバイル アプリとウェブサイトにクールな新機能を追加するための開発、メンテナンス、およびサーバー。
-            </p>
-
-            <p>
-              <strong>人々とプロジェクト:</strong> Open
-              Food Facts コミュニティに最大限のサポートを提供し、研究者と協力し、私たちの
-              食品データが私たちの健康、地球、そして社会に最大の影響を与えるようにします。
-            </p>
+        <div class="donate-photo">
+          <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="オープンフードファクトチーム" />
+          <div class="donate-photo-cap">
+            <b>プロジェクトを支えるチーム</b> 少人数のスタッフと世界中のボランティア。 Your gift goes to them, and to nobody else.
           </div>
-          <div class="small-12 large-6 columns">
-            <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg"
-                 alt="パリでの最後の会合"
-            >
+          <div class="donate-trust">
+            <span>2012年設立の非営利法人</span>
+            <span>年次会計報告を公開</span>
+            <span>フランスでの税制優遇措置対象</span>
           </div>
         </div>
-
-
-      </div>
-
-      <div class="columns small-12 medium-6 large-5 xlarge-4 xxlarge-3 text-center">
-        <div style="max-width:425px">
-          <script type="module" src="https://donorbox.org/widgets.js" async></script>
-          <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
-          <noscript>
-            <p>寄付フォームを読み込んでいます。 <br> <a href="https://donorbox.org/help-open-food-facts-stay-afloat">ここをクリック</a>してもアクセスできます。</p>
-          </noscript>
-
-          <div class="text-center">
-            <img src="https://static.openfoodfacts.org/images/misc/2023-donation/join-the-food-rev.png"
-                 alt="食の革命に参加しましょう！" style="margin-top: -15%; margin-bottom: -20%; width:80%"
-            >
-            <!-- 
-            <h3>Where your donation goes</h3>
-
-            <p>
-              <strong>Technology:</strong> Development, maintenance, servers to keep the
-              database growing and to add cool new features to the Open Food
-              Facts mobile app and web site.
-            </p>
-
-            <p>
-              <strong>People and projects:</strong> To give our best support to the Open
-              Food Facts community, to work with researchers, and to make our
-              food products data have the biggest impact on our health, our
-              planet, and society.
-            </p -->
+        <div class="donate-section-buys">
+          <h3>ご寄付の使途</h3>
+          <div class="donate-buys">
+            <div class="donate-buy"><b>月額 &euro;3</b><span>毎月750件の商品検索を支えます</span></div>
+            <div class="donate-buy"><b>月額 &euro;5</b><span>1,250件の検索を支える、最も一般的なご寄付です</span></div>
+            <div class="donate-buy"><b>&euro;20</b><span>データベース全体を支えるサーバー1日分の費用</span></div>
+          </div>
+        </div>
+        <div class="donate-section-budget">
+          <h3>170,000&nbsp;&euro; の使い道</h3>
+          <div class="donate-budget">サーバーとインフラストラクチャ、専任エンジニア1名、各種ソフトウェアの利用料。会計報告は毎年公開しています。</div>
+        </div>
+        <div class="donate-section-faq">
+          <h3>質問</h3>
+          <div class="donate-faq">
+            <p></b> フランス国内では66%の税額控除が適用されます。 The receipt arrives by email.</p>
+            <p><b>毎月の寄付を停止できますか？ </b> メールでお送りする領収書内のリンクから、いつでも停止できます。</p>
+            <p></b> 非営利団体 Open Food Facts に送られます。 Not the food industry, not a company.</p>
+            <p><b>すでに寄付しました。<button type="button" class="donate-link donate-hide-ask">このお願いを1年間非表示にする</button><span class="donate-hide-ask-note" hidden>1年間非表示にしました。ありがとうございました！ </span></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <script src="/js/donate.js"></script>
+    </div>
 
   </body>
 </html>

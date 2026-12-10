@@ -51,6 +51,7 @@ BEGIN {
 		&create_knowledge_panels
 		&create_panel_from_json_template
 		&add_taxonomy_properties_in_target_languages_to_object
+		&remove_backticks
 
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
@@ -370,6 +371,19 @@ sub create_knowledge_panels ($product_ref, $target_lc, $target_cc, $options_ref,
 	}
 
 	return;
+}
+
+=head2 remove_backticks ($text)
+
+Make text safe to include in a knowledge panel JSON template:
+backticks are used in templates to delimit multiline strings, so we replace them.
+
+=cut
+
+sub remove_backticks ($text) {
+	return '' if not defined $text;
+	$text =~ s/`/'/g;
+	return $text;
 }
 
 =head2 escape_json_string_content($string)
@@ -1637,7 +1651,7 @@ sub create_nutriscore_panel ($product_ref, $target_lc, $target_cc, $options_ref,
 		{code => $product_ref->{code}, nutriscore_data => $product_ref->{nutriscore_data}})
 		if $log->is_debug();
 
-	my $panel_data_ref = data_to_display_nutriscore($product_ref);
+	my $panel_data_ref = data_to_display_nutriscore($product_ref, "2021", $target_lc);
 
 	# Nutri-Score panel
 
@@ -1664,7 +1678,7 @@ sub create_nutriscore_2023_panel ($product_ref, $target_lc, $target_cc, $options
 		{code => $product_ref->{code}, nutriscore_data => deep_get($product_ref, qw/nutriscore 2023 data/)})
 		if $log->is_debug();
 
-	my $panel_data_ref = data_to_display_nutriscore($product_ref, $version);
+	my $panel_data_ref = data_to_display_nutriscore($product_ref, $version, $target_lc);
 
 	# Nutri-Score panel
 	my $grade = deep_get($product_ref, "nutriscore", $version, "grade") // "unknown";

@@ -1392,6 +1392,32 @@ my @tests = (
 		id => 'pt-vitamins-enumeration',
 		lc => 'pt',
 		ingredients_text => 'Leite, vitaminas (B1, B2, B6, C, D), vitaminas A e E'
+	},
+	# Hungarian traces: the "may contain" word comes after the allergens
+	{
+		id => 'hu-traces-stop-word-at-end-1',
+		lc => 'hu',
+		ingredients_text => 'Egyéb dióféléket és földimogyorót tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-2',
+		lc => 'hu',
+		ingredients_text => 'Nyomokban földimogyorót, dióféléket és glutént tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-3',
+		lc => 'hu',
+		ingredients_text => 'Földimogyorót, szóját, tejet, dióféléket és szezámmagot tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-comma',
+		lc => 'hu',
+		ingredients_text => 'cukor, tej, búzaliszt, földimogyorót és szóját tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-sentence',
+		lc => 'hu',
+		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
 	}
 );
 
@@ -1523,11 +1549,64 @@ foreach my $test (
 	['et', "suhkur - sool", "suhkur - sool"],
 	['et', "suhkur - jahu", "suhkur - jahu"],
 	# other languages are unchanged
-	['fi', "aromi - ja makuaineet", "aromi - ja makuaineet"],
+	# Finnish: the dash is kept as a separator by this rule, but the compound words are then developed,
+	# and as "aromiaineet" and "makuaineet" are both flavourings, we keep only 1 ingredient
+	['fi', "aromi - ja makuaineet", "makuaineet"],
 	['fr', "sel - et poivre", "sel - poivre"],
 	)
 {
 	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "dash before and: $test->[0] / $test->[1]");
+}
+
+# compound words abbreviated with a dash, sharing their end or their start
+foreach my $test (
+	# shared end
+	['nl', "rogge- en tarwebloem, zout", "roggebloem, tarwebloem, zout"],
+	['nl', "rogge - en tarwebloem", "roggebloem, tarwebloem"],
+	['nl', "rogge-, spelt- en tarwebloem", "roggebloem, speltbloem, tarwebloem"],
+	['de', "Weizen- und Roggenmehl, Salz", "Weizenmehl, Roggenmehl, Salz"],
+	# shared start
+	['nl', "tarwebloem, tarwekiemen en -zemelen, zout", "tarwebloem, tarwekiemen, tarwezemelen, zout"],
+	['nl', "tarwekiemen en - zemelen", "tarwekiemen, tarwezemelen"],
+	['de', "Weizenkeime und -kleie, Salz", "Weizenkeime, Weizenkleie, Salz"],
+	# examples from products in each language
+	['de', "Kuh-, Ziegen- und Schafsmilch", "Kuhmilch, Ziegenmilch, Schafsmilch"],
+	# "Eisenoxide" and "Eisenhydroxide" are the same additive (E172): kept as 1 ingredient
+	['de', "Farbstoff: Eisenoxide und -hydroxide", "Farbstoff: Eisenoxide"],
+	['fi', "kalsiumkarbonaatti ja -fosfaatti", "kalsiumkarbonaatti, kalsiumfosfaatti"],
+	['de', "Weizen- und Roggenvollkornmehl", "Weizenvollkornmehl, Roggenvollkornmehl"],
+	['nl', "citroensap en -pulp", "citroensap, citroenpulp"],
+	['nl', "zonnebloem- en katoenzaadolie", "zonnebloemolie, katoenzaadolie"],
+	['sv', "gris- och nötkött", "griskött, nötkött"],
+	# linking "s" (interfix) before the dash
+	['de', "Rinds- und Schweinefleisch", "Rindsfleisch, Schweinefleisch"],
+	['da', "hvidløgs- og løgpulver", "hvidløgspulver, løgpulver"],
+	['nb', "lamme- og svinekjøtt", "lammekjøtt, svinekjøtt"],
+	['fi', "rapsi- ja oliiviöljy", "rapsiöljy, oliiviöljy"],
+	['nb', "syrer (melke- og sitronsyre)", "syrer (melkesyre, sitronsyre)"],
+	['da', "syre (mælke- og citronsyre)", "syre (mælkesyre, citronsyre)"],
+	['et', "hakkliha (sea- ja veiseliha)", "hakkliha (sealiha, veiseliha)"],
+	# the added part takes the letter case of the word it is added to
+	['de', "MALZ- und Maisextraktpulver", "MALZEXTRAKTPULVER, Maisextraktpulver"],
+	['da', "emulgator (solsikke- og SOJALECITHIN)", "emulgator (solsikkelecithin, SOJALECITHIN)"],
+	# unchanged: no known compound word, mono- and di- prefixes, language without compound words
+	# all the expanded words are the same ingredient: keep only 1 ingredient
+	['fi', "luontaiset aromi- ja makuaineet", "luontaiset makuaineet"],
+	['fi', "sokeri, aromi- ja makuaineet, suola", "sokeri, makuaineet, suola"],
+	['nl', "suiker - en zout", "suiker - en zout"],
+	# the first word is the start of the complete word: we must not rebuild the complete word
+	# ("palm" + "pitolie"), but we can find the shared end ("palm" + "olie")
+	['nl', "palm- en palmpitolie", "palmolie, palmpitolie"],
+	['de', "Milch- und Milchprodukte", "Milch - und Milchprodukte"],
+	# the abbreviated form is itself a known ingredient (flavouring)
+	['et', "looduslikud lõhna- ja maitseained", "looduslikud lõhna- ja maitseained"],
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['de', "Mono- und Diglyceride von Speisefettsäuren", "Mono- und Diglyceride von Speisefettsäuren"],
+	['en', "wheat germ and -bran", "wheat germ and - bran"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "dash abbreviated compound words: $test->[0] / $test->[1]");
 }
 
 # mono-, di-, tri- prefixes (examples from products)
@@ -1544,6 +1623,9 @@ foreach my $test (
 	['en', "tri- and dicalcium phosphate", "tri- and dicalcium phosphate"],
 	['fr', "mono - et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono-et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
+	# several spaces after the dash
+	['nl', "mono-  en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "mono -  et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['en', "mono - and diglycerides", "mono- and diglycerides"],
 	['en', "mono-and diglycerides", "mono- and diglycerides"],
@@ -1693,6 +1775,16 @@ foreach my $test (
 	)
 {
 	is(protect_compound_unit_slashes($test->[0]), $test->[1], "compound unit slashes: $test->[0]");
+}
+
+# a footnote legend naming the organic label is removed, its symbol becomes the label
+foreach my $test (
+	["cs", "cukr*, sůl. *z ekologického zemědělství", "cukr Bio, sůl."],
+	["cs", "mléko*, kultury. * produkt kontrolovaného ekologického zemědělství", "mléko Bio, kultury."],
+	["cs", "mléko*, kultury. *viz obal", "mléko*, kultury. *viz obal"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "organic legend: $test->[0] / $test->[1]");
 }
 
 done_testing();

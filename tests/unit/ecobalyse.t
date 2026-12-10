@@ -115,6 +115,17 @@ my @tests = (
 	],
 	# Cooked meal with many ingredients: cooking is applied to each ingredient,
 	# except red wine (Ecobalyse ingredient in L, transformations are in kg),
+	# implausible product quantity (1 ml for a ginger shot): the Ecobalyse API is not called
+	[
+		'fr-ginger-shot-implausible-quantity',
+		{
+			lc => "fr",
+			categories => "jus de fruits",
+			ingredients_text => "Jus de pomme 70%, jus de citron 20%, gingembre 10%",
+			quantity => "1 ml",
+		},
+		1    # Ecobalyse API call is skipped
+	],
 	# ingredients listed twice (beef, water, salt) are merged
 	[
 		'fr-chili-con-carne',
@@ -166,9 +177,23 @@ is([get_ecobalyse_reference_quantity({product_quantity => 750, product_quantity_
 	[750, "ml", "product_quantity"]);
 # Unknown or unlikely product quantities: 100 g or 100 ml depending on the nutrition data
 is([get_ecobalyse_reference_quantity({})], [100, "g", "default"]);
-is([get_ecobalyse_reference_quantity({product_quantity => 0.5, product_quantity_unit => "g"})], [100, "g", "default"]);
 is([get_ecobalyse_reference_quantity({product_quantity => 2, product_quantity_unit => "unit"})], [100, "g", "default"]);
 is([get_ecobalyse_reference_quantity({nutrition => {aggregated_set => {per => "100ml"}}})], [100, "ml", "default"]);
+# Implausible product quantities (less than 10 g or ml, or more than 50 kg)
+is([get_ecobalyse_reference_quantity({product_quantity => 0.5, product_quantity_unit => "g"})],
+	[100, "g", "implausible_product_quantity"]);
+is(
+	[
+		get_ecobalyse_reference_quantity(
+			{product_quantity => 1, product_quantity_unit => "ml", nutrition => {aggregated_set => {per => "100ml"}}}
+		)
+	],
+	[100, "ml", "implausible_product_quantity"]
+);
+is([get_ecobalyse_reference_quantity({product_quantity => 60000, product_quantity_unit => "g"})],
+	[100, "g", "implausible_product_quantity"]);
+is([get_ecobalyse_reference_quantity({product_quantity => 10, product_quantity_unit => "g"})],
+	[10, "g", "product_quantity"]);
 
 # For each test, when the expected results are updated, the Ecobalyse mock response is saved to a file name [testid].json
 
