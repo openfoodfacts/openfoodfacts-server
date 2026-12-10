@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.131.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.0...v2.131.1) (2026-12-10)
+
+
+### Taxonomy
+
+* flavour and colour declarations on Indian labels ([#15814](https://github.com/openfoodfacts/openfoodfacts-server/issues/15814)) ([8d6cac6](https://github.com/openfoodfacts/openfoodfacts-server/commit/8d6cac6eea3822c4744ddd6836a1ce48446aade0))
+
 ## [2.131.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.130.0...v2.131.0) (2026-12-10)
 
 
