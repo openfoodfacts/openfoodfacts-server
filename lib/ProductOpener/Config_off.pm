@@ -1383,16 +1383,6 @@ $options{nova_groups_tags} = {
 	# as whey is from milk, it is also part of milk-proteins aleene@2018-10-09
 	"ingredients/en:lecithin" => 4,
 
-	# protein isolates and textured proteins (soya protein isolate is in the nova paper)
-	"ingredients/en:soy-protein-isolate" => 4,
-	"ingredients/en:pea-protein-isolate" => 4,
-	"ingredients/en:rice-protein-isolate" => 4,
-	"ingredients/en:mung-bean-protein-isolate" => 4,
-	"ingredients/en:faba-bean-protein-isolate" => 4,
-	"ingredients/en:textured-plant-protein" => 4,
-	"ingredients/en:textured-soy-protein" => 4,
-	"ingredients/en:rehydrated-textured-soy-protein" => 4,
-
 	# group 4 categories from nova paper
 	# categories are just examples, consider it is group 3 unless a specific ingredient makes them group 4
 

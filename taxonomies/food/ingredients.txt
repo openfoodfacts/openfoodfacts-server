@@ -31920,6 +31920,7 @@ pl: białko ryżowe, białko z ryżu
 < en: rice protein
 en: brown rice protein
 
+< en: plant protein isolate
 < en: rice protein
 en: rice protein isolate
 de: Reiseiweißisolat
@@ -36462,6 +36463,13 @@ en: textured plant protein
 de: texturiertes Pflanzenprotein
 it: proteine vegetali testurizzate
 ru: текстурированный растительный белок
+nova:en: 4
+
+< en: plant protein
+en: plant protein isolate, vegetable protein isolate
+de: Pflanzenproteinisolat
+fr: isolat de protéines végétales, protéines végétales isolées
+nova:en: 4
 
 < en: plant protein
 en: almond protein
@@ -36481,6 +36489,7 @@ sv: protein från mungböna, protein från mungbönor
 wikidata:en: Q96118746
 
 < en: mung bean protein
+< en: plant protein isolate
 en: mung bean protein isolate
 
 < en: plant protein
@@ -36511,6 +36520,7 @@ sv: Ärtprotein, protein från ärtor
 wikipedia:en: https://en.wikipedia.org/wiki/Pea_protein
 
 < en: pea protein
+< en: plant protein isolate
 en: pea protein isolate
 cs: izolovaný hrachový protein, izolovaná hrachová bílkovina
 de: Erbsenproteinisolat, Erbseneiweißisolat
@@ -36561,6 +36571,7 @@ ro: proteină de bob
 sv: bondbönsprotein, protein från bondböna
 
 < en: broad bean protein
+< en: plant protein isolate
 en: faba bean protein isolate, faba protein isolate, fava bean protein isolate, fava protein isolate
 
 < en: broad bean protein
@@ -36723,13 +36734,13 @@ usda_fdc_code:en: 172447
 usda_ndb_code:en: 16121
 usda_ndb_name:en: Soy protein concentrate, produced by alcohol extraction
 
-< en: soy protein concentrate
+< en: soy protein isolate
 en: soy protein isolate (soy protein concentrate)
 usda_fdc_code:en: 174302
 usda_ndb_code:en: 16422
 usda_ndb_name:en: Soy protein isolate, potassium type
 
-< en: soy protein
+< en: textured soy protein
 en: rehydrated textured soy protein
 cs: rehydovaný sójový texturát, rehydrovaná texturovaná sojová bílkovina
 ciqual_food_code:en: 20591
@@ -36757,6 +36768,7 @@ hu: dehidratált szójafehérje
 it: proteine di soia disidratate
 
 < en: soy protein
+< en: textured plant protein
 en: textured soy protein, texturised soya protein
 cs: texturovaná sojová bílkovina
 de: texturiertes Sojaprotein, texturiertes Sojaeiweiss
@@ -36782,6 +36794,7 @@ it: proteine di soia reidratate
 nl: gerehydrateerd soja-eiwit, gerehydrateerde soja-eiwit
 sv: rehydrerat sojaprotein
 
+< en: plant protein isolate
 < en: soy protein
 en: soy protein isolate, soya protein isolate, isolated soy protein
 bg: соев протеин изолат
@@ -36856,6 +36869,7 @@ allergens:en: en:gluten
 description:en: Wheat protein is a concentrated protein ingredient derived from wheat, a cereal domesticated in the Fertile Crescent about 10,000 years ago. It is made industrially by separating gluten from wheat flour through water washing, then drying and milling it; further processing can yield higher-protein isolates or enzymatically hydrolyzed peptides. Its taste is neutral to mildly cereal-like, while hydrolysates can be savory. Worldwide, it is used in bread, noodles, meat analogues, snacks, pet food, and aquafeed. Nutritionally, it provides roughly 75-90% protein, with little fat and carbohydrate, and is low in lysine. It contains gluten.
 nova:en: 4
 
+< en: plant protein isolate
 < en: wheat protein
 en: wheat protein isolate, isolated wheat protein
 de: Weizenproteinisolat, isoliertes Weizenprotein
@@ -36877,6 +36891,7 @@ it: proteine del grano reidratate
 nl: gerehydrateerd tarwe-eiwit
 sv: rehydrerat veteprotein
 
+< en: textured plant protein
 < en: wheat protein
 en: textured wheat protein, textured wheat gluten
 da: textureret hvedeprotein

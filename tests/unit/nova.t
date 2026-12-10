@@ -80,6 +80,14 @@ my @tests = (
 	[{lc => "fr", ingredients_text_fr => "eau, protéines de pois texturées, sel"}, 4],
 	[{lc => "en", ingredients_text_en => "oat flakes, soy protein isolate"}, 4],
 	[{lc => "en", ingredients_text_en => "pea protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, rice protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, mung bean protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, faba bean protein isolate"}, 4],
+	[{lc => "fr", ingredients_text_fr => "eau, isolat de protéines végétales"}, 4],
+	[{lc => "en", ingredients_text_en => "rehydrated textured soy protein, salt"}, 4],
+	# plain plant proteins (not isolated, not textured) are not NOVA 4 markers
+	[{lc => "en", ingredients_text_en => "pea protein, water"}, 1],
+	[{lc => "en", ingredients_text_en => "soy protein, water"}, 1],
 
 );
 
