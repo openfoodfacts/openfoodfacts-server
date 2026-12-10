@@ -165,6 +165,9 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         libapache2-mod-perl2-dev \
         # OpenSSL dev needed by OIDC::Lite
         libssl-dev \
+        # system libffi for Alien::FFI (GS1::SyntaxEngine::FFI -> FFI::Platypus), so it
+        # does not download libffi from the GitHub API, which rate-limits CI runners
+        libffi-dev \
         # libheif 1.19+ in trixie uses plugins for codec support
         # needed by Imager::File::HEIF configure test
         libheif-plugin-x265 \
