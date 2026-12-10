@@ -6851,7 +6851,19 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	if (defined $translations_to{vitamins}) {
 		foreach my $vitamin (keys %{$translations_to{vitamins}}) {
 			if (defined $translations_to{vitamins}{$vitamin}{$ingredients_lc}) {
-				push @vitaminssuffixes, $translations_to{vitamins}{$vitamin}{$ingredients_lc};
+				my $vitamin_translation = $translations_to{vitamins}{$vitamin}{$ingredients_lc};
+				push @vitaminssuffixes, $vitamin_translation;
+				my $vitamin_translation_id = get_string_id_for_lang($ingredients_lc, $vitamin_translation);
+				if (
+					defined $synonyms_for{vitamins}
+					and defined $synonyms_for{vitamins}{$ingredients_lc}
+					and defined $synonyms_for{vitamins}{$ingredients_lc}{$vitamin_translation_id}
+				)
+				{
+					foreach my $synonym (@{$synonyms_for{vitamins}{$ingredients_lc}{$vitamin_translation_id}}) {
+	                 push @vitaminssuffixes, $synonym if defined $synonym && length $synonym;
+                    }
+				}
 			}
 		}
 	}
@@ -6899,7 +6911,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# vitamines (B1, acide folique (B9)) <-- we need to match (B9) which is not followed by a \b boundary, hence the ((\s?((\)|\]))|\b)) in the regexp below
 
 	$text
-		=~ s/($vitaminsprefixregexp)(:|\(|\[| )+((($vitaminssuffixregexp)( |\/| \/ | - |,|, |$and)+)+($vitaminssuffixregexp))((\s?((\)|\]))|\b))/normalize_vitamins_enumeration($ingredients_lc,$3)/ieg;
+		=~ s/($vitaminsprefixregexp)(:|\(|\[| )+((($vitaminssuffixregexp)( |\/| \/ | - |,|, |$and)+)+($vitaminssuffixregexp))((\s?((\)|\]))|\b(?!-)))/normalize_vitamins_enumeration($ingredients_lc,$3)/ieg;
 
 	# Allergens and traces
 	# Traces de lait, d'oeufs et de soja.
