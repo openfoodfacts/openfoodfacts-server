@@ -2487,7 +2487,11 @@ sub compute_nova_group ($product_ref) {
 	# of the resulting alcohol, such as whisky, gin, rum, vodka, are classified in group 4.
 
 	# If we don't have ingredients, only compute score for water, or when we have a group 2 category (e.g. sugars, vinegars, honeys)
+	# that is not marked as requiring ingredients (e.g. margarines, flavoured oils)
 	if ((not defined $product_ref->{ingredients_text}) or ($product_ref->{ingredients_text} eq '')) {
+
+		my ($nova_requires_ingredients)
+			= get_inherited_property_from_categories_tags($product_ref, "nova_requires_ingredients:en");
 
 		# Exclude flavored waters
 		if (
@@ -2500,7 +2504,9 @@ sub compute_nova_group ($product_ref) {
 		{
 			$product_ref->{nova_group} = 1;
 		}
-		elsif ($product_ref->{nova_group} != 2) {
+		elsif (($product_ref->{nova_group} != 2)
+			or ((defined $nova_requires_ingredients) and ($nova_requires_ingredients eq 'yes')))
+		{
 			delete $product_ref->{nova_group};
 			$product_ref->{nova_groups_tags} = ["unknown"];
 			$product_ref->{nova_group_debug} = "no nova group when the product does not have ingredients";

@@ -1,5 +1,107 @@
 # Changelog
 
+## [2.131.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.0...v2.131.1) (2026-12-10)
+
+
+### Taxonomy
+
+* flavour and colour declarations on Indian labels ([#15814](https://github.com/openfoodfacts/openfoodfacts-server/issues/15814)) ([8d6cac6](https://github.com/openfoodfacts/openfoodfacts-server/commit/8d6cac6eea3822c4744ddd6836a1ce48446aade0))
+
+## [2.131.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.130.0...v2.131.0) (2026-12-10)
+
+
+### Features
+
+* donate page keeps v2 only, live meter, preselection test ([#15768](https://github.com/openfoodfacts/openfoodfacts-server/issues/15768)) ([3203b59](https://github.com/openfoodfacts/openfoodfacts-server/commit/3203b5933c2351239928fd24c509699db0853cb7))
+* donation banner test, today's banner vs the same content as a sheet or bottom panel ([#15775](https://github.com/openfoodfacts/openfoodfacts-server/issues/15775)) ([03f5fc6](https://github.com/openfoodfacts/openfoodfacts-server/commit/03f5fc6e82e9e1fb6810d542362c3f0e1b43c717))
+* org profile knowledge panel on organization pages ([#15793](https://github.com/openfoodfacts/openfoodfacts-server/issues/15793)) ([daa6666](https://github.com/openfoodfacts/openfoodfacts-server/commit/daa6666358adc8eb075afcfb2539f75983f5d74f))
+* plant protein isolates and textured proteins as NOVA 4 markers ([#15806](https://github.com/openfoodfacts/openfoodfacts-server/issues/15806)) ([b71b220](https://github.com/openfoodfacts/openfoodfacts-server/commit/b71b2205228689f44b55fb6f8b2d03c1a9617edd))
+* remove the provenance line test from product pages ([#15777](https://github.com/openfoodfacts/openfoodfacts-server/issues/15777)) ([13fc8be](https://github.com/openfoodfacts/openfoodfacts-server/commit/13fc8bed0ad72a25f54e1a573acb7aead579a416))
+* use only CIQUAL 2025 (codes, names, nutrients), remove CIQUAL 2020 and CALNUT ([#15785](https://github.com/openfoodfacts/openfoodfacts-server/issues/15785)) ([207f746](https://github.com/openfoodfacts/openfoodfacts-server/commit/207f746d0e8094495654bd0f939d272a51d19dbf))
+
+
+### Bug Fixes
+
+* catch Crowdin syncs that break the server before merge ([#15826](https://github.com/openfoodfacts/openfoodfacts-server/issues/15826)) ([caede50](https://github.com/openfoodfacts/openfoodfacts-server/commit/caede50df8aa6a991678da0332c11dba3741dc12))
+* keep the donate link on the visitor's own host ([#15811](https://github.com/openfoodfacts/openfoodfacts-server/issues/15811)) ([25cb457](https://github.com/openfoodfacts/openfoodfacts-server/commit/25cb457c5076b2338fc2cf2a451c705766e65fcb))
+
+
+### Taxonomy
+
+* add AGRIBALYSE codes for ingredients whose CIQUAL code is not in AGRIBALYSE 3.2 ([#15818](https://github.com/openfoodfacts/openfoodfacts-server/issues/15818)) ([100eccf](https://github.com/openfoodfacts/openfoodfacts-server/commit/100eccfd87e3ea77f0cddd345d905c3da13ccaf7))
+* categories - Sweet snack balls ([#15761](https://github.com/openfoodfacts/openfoodfacts-server/issues/15761)) ([c08a174](https://github.com/openfoodfacts/openfoodfacts-server/commit/c08a174f0f6f7b8ac82ac9c52e2876f5badbd23a))
+* **categories:** Fix a typo in the French translation for thickener. ([#15801](https://github.com/openfoodfacts/openfoodfacts-server/issues/15801)) ([8eccebd](https://github.com/openfoodfacts/openfoodfacts-server/commit/8eccebd6489ef8a2254295547a24aa5b9b83322c))
+* **food:** edits for priima fusilli ([#15809](https://github.com/openfoodfacts/openfoodfacts-server/issues/15809)) ([323d9cb](https://github.com/openfoodfacts/openfoodfacts-server/commit/323d9cb7a1521712e4a471a6c489d05de4a0e37d))
+* **nutrients:** update some German entries ([#15823](https://github.com/openfoodfacts/openfoodfacts-server/issues/15823)) ([d17e584](https://github.com/openfoodfacts/openfoodfacts-server/commit/d17e5843aea8a766e8f596b4e1b26fb7e27c16b5))
+* **origins:** add Gerolstein (DE) ([#15820](https://github.com/openfoodfacts/openfoodfacts-server/issues/15820)) ([6f4e49b](https://github.com/openfoodfacts/openfoodfacts-server/commit/6f4e49bb88828cec92ddc7bb2ebf90b909489378))
+
+
+### Translations
+
+* New Crowdin translations to review and merge ([#15623](https://github.com/openfoodfacts/openfoodfacts-server/issues/15623)) ([d2d02d9](https://github.com/openfoodfacts/openfoodfacts-server/commit/d2d02d9e3a2bf0b7942062efef7cc7d1020f50e3))
+
+## [2.130.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.129.1...v2.130.0) (2026-12-08)
+
+
+### Features
+
+* **donate:** resolve donation currency from countries.json ([#15512](https://github.com/openfoodfacts/openfoodfacts-server/issues/15512)) ([ebb4273](https://github.com/openfoodfacts/openfoodfacts-server/commit/ebb4273df717e176456c15b48099d948163df6b9))
+* **foodture:** add Matomo analytics (site ID 19) to campaign site ([#15739](https://github.com/openfoodfacts/openfoodfacts-server/issues/15739)) ([0f4852e](https://github.com/openfoodfacts/openfoodfacts-server/commit/0f4852e2c4b124f2e359fb5752fd2b3c93374aa3))
+* **foodture:** HVL partner for Norway ([#15778](https://github.com/openfoodfacts/openfoodfacts-server/issues/15778)) ([e9f5798](https://github.com/openfoodfacts/openfoodfacts-server/commit/e9f57981bdb334b2c03d670f350e1491c5cd5e8c))
+* incremental mode for scanbot to update only products with changed scans ([#15422](https://github.com/openfoodfacts/openfoodfacts-server/issues/15422)) ([f654863](https://github.com/openfoodfacts/openfoodfacts-server/commit/f6548635a9c1e20e75faf6a764dff68801f3be8c))
+
+
+### Bug Fixes
+
+* cap product URL slug length to prevent oversized URIs ([#15766](https://github.com/openfoodfacts/openfoodfacts-server/issues/15766)) ([4f8cda8](https://github.com/openfoodfacts/openfoodfacts-server/commit/4f8cda84e84f29eff1a26d12c89f96c3f20d5449))
+* correct coordinates of Italian packager code IT 09 39 CE ([#15622](https://github.com/openfoodfacts/openfoodfacts-server/issues/15622)) ([cf8ae74](https://github.com/openfoodfacts/openfoodfacts-server/commit/cf8ae74f41d099b13fdadd10758a2f388951c91c))
+* **deps:** Pin OCI container image to precise hashes ([#15717](https://github.com/openfoodfacts/openfoodfacts-server/issues/15717)) ([d2a31ff](https://github.com/openfoodfacts/openfoodfacts-server/commit/d2a31ff882f95976908816da53294f958bd8ed6a))
+* **ecobalyse:** better packaging entry selection (shapes, overrides, caps, quantity) ([#15701](https://github.com/openfoodfacts/openfoodfacts-server/issues/15701)) ([b89ef8c](https://github.com/openfoodfacts/openfoodfacts-server/commit/b89ef8c2c5a14cad21edb2a90004df97065f3710))
+* **ecobalyse:** prefer the most specific category for packaging entries ([#15700](https://github.com/openfoodfacts/openfoodfacts-server/issues/15700)) ([6f486fb](https://github.com/openfoodfacts/openfoodfacts-server/commit/6f486fb2082b2944ce729270d92708d5d94b6b9e))
+* **ingredients:** French "contiennent" (plural of "contient") is an allergen mention ([#15731](https://github.com/openfoodfacts/openfoodfacts-server/issues/15731)) ([c7f88b9](https://github.com/openfoodfacts/openfoodfacts-server/commit/c7f88b929a11dca52a86fd276a5d7c2bd8badcd8))
+* **ingredients:** parse Hungarian traces with the stop word at the end ([#15611](https://github.com/openfoodfacts/openfoodfacts-server/issues/15611)) ([18c697c](https://github.com/openfoodfacts/openfoodfacts-server/commit/18c697c873c73aadff61b5962e5d5f79c374073e))
+* no NOVA 2 from the category alone for margarines, flavoured oils and similar products without ingredients ([#15753](https://github.com/openfoodfacts/openfoodfacts-server/issues/15753)) ([50c0d1e](https://github.com/openfoodfacts/openfoodfacts-server/commit/50c0d1e140fa61f557d4657ed6cecdee05f9f595))
+* **nutrition:** display the kilojoule symbol as kJ in comparison columns ([#15621](https://github.com/openfoodfacts/openfoodfacts-server/issues/15621)) ([adabbe4](https://github.com/openfoodfacts/openfoodfacts-server/commit/adabbe4ff73b64970f0732c45c2d178924d250b5))
+* pulses and cereals wrongly in the Nutri-Score fats, oils, nuts and seeds category ([#15782](https://github.com/openfoodfacts/openfoodfacts-server/issues/15782)) ([14d09ef](https://github.com/openfoodfacts/openfoodfacts-server/commit/14d09ef4c15afd9ffe4c5d3ad1485fab46857b30))
+* show organization list menu entry only on the producers platform ([#15620](https://github.com/openfoodfacts/openfoodfacts-server/issues/15620)) ([b716cc6](https://github.com/openfoodfacts/openfoodfacts-server/commit/b716cc67df8ca90d7abd7e71c4ad45e2726cfeac))
+
+
+### Taxonomy
+
+* **additives:** sk:sacharín sodný -&gt; en:saccharin ([#15748](https://github.com/openfoodfacts/openfoodfacts-server/issues/15748)) ([172ea00](https://github.com/openfoodfacts/openfoodfacts-server/commit/172ea00946f64e8df85f603f7aa120c8f1913be8))
+* **additives:** some fixes (E410/E412)+additions (E418, E473) for Greek (el) ([#15758](https://github.com/openfoodfacts/openfoodfacts-server/issues/15758)) ([c15fdc8](https://github.com/openfoodfacts/openfoodfacts-server/commit/c15fdc87ac6a2a59a490fb3c28290374cba57966))
+* brands: simplify the Aldi sub-brand markers ([#15792](https://github.com/openfoodfacts/openfoodfacts-server/issues/15792)) ([ce88d5c](https://github.com/openfoodfacts/openfoodfacts-server/commit/ce88d5c431585166b4214a286e05cc9b1303e9ab))
+* categories - Baghir ([#15763](https://github.com/openfoodfacts/openfoodfacts-server/issues/15763)) ([de7a15b](https://github.com/openfoodfacts/openfoodfacts-server/commit/de7a15be7a53ee28f1ca3438b42516596700ea87))
+* categories - Croquettes ([#15762](https://github.com/openfoodfacts/openfoodfacts-server/issues/15762)) ([7237d58](https://github.com/openfoodfacts/openfoodfacts-server/commit/7237d5846deec25d6614fd7c05a87b138675deca))
+* categories - Potato waffles ([#15764](https://github.com/openfoodfacts/openfoodfacts-server/issues/15764)) ([9b18052](https://github.com/openfoodfacts/openfoodfacts-server/commit/9b1805279ec87f83b3f02d859c7e9f3c55805545))
+* **categories:** complete the FoodEx2 properties of the dry tea and herbal tea categories ([#15721](https://github.com/openfoodfacts/openfoodfacts-server/issues/15721)) ([b31c36b](https://github.com/openfoodfacts/openfoodfacts-server/commit/b31c36bc30bf77b364b1346b5aaa942d3bd487f7))
+* **food/ingredients:** add hu:hibiszkusz -&gt; en:hibiscus ([#15742](https://github.com/openfoodfacts/openfoodfacts-server/issues/15742)) ([3950733](https://github.com/openfoodfacts/openfoodfacts-server/commit/395073338602bdd3bda887ece4f7090fac797a57))
+* **food/ingredients:** hu:szamóca -&gt; en:wild strawberry ([#15743](https://github.com/openfoodfacts/openfoodfacts-server/issues/15743)) ([5c9ef95](https://github.com/openfoodfacts/openfoodfacts-server/commit/5c9ef951d3a256ce581e8644480311266eb831f5))
+* **food/ingredients:** sk:mliekarenské kultúry -&gt; fr:ferments lactiques, en:lactic ferments ([#15745](https://github.com/openfoodfacts/openfoodfacts-server/issues/15745)) ([1adf3d9](https://github.com/openfoodfacts/openfoodfacts-server/commit/1adf3d9b14565d6849dcf0c676dcb2885ef9ab15))
+* **food/ingredients:** sk:uhorky -&gt; en:cucumber ([#15747](https://github.com/openfoodfacts/openfoodfacts-server/issues/15747)) ([4b6f83e](https://github.com/openfoodfacts/openfoodfacts-server/commit/4b6f83e9332bb96ea3861e0abfd1304aa1b846c3))
+* **food:** add sv:shellac for E904 ([#15784](https://github.com/openfoodfacts/openfoodfacts-server/issues/15784)) ([706791c](https://github.com/openfoodfacts/openfoodfacts-server/commit/706791c16ba5be7d6ed29b053e539ec253a16178))
+* **food:** edits for Amante pizza base ([#15773](https://github.com/openfoodfacts/openfoodfacts-server/issues/15773)) ([8576031](https://github.com/openfoodfacts/openfoodfacts-server/commit/857603136d9c4da66ad21826f6c44673a909bc27))
+* **food:** Greek (el) translation for coconut milk ingredient ([#15756](https://github.com/openfoodfacts/openfoodfacts-server/issues/15756)) ([f45fa55](https://github.com/openfoodfacts/openfoodfacts-server/commit/f45fa55627dea50d3db08d31b0bd5ba89db6461e))
+* **food:** natural paprika flavouring edits ([#15783](https://github.com/openfoodfacts/openfoodfacts-server/issues/15783)) ([700fe02](https://github.com/openfoodfacts/openfoodfacts-server/commit/700fe02f69db3e1e1d492028d6a8219ba24d4fc8))
+* **food:** pizza dough category edits ([#15772](https://github.com/openfoodfacts/openfoodfacts-server/issues/15772)) ([47b6573](https://github.com/openfoodfacts/openfoodfacts-server/commit/47b6573cd82d3784d36280d06ff23f17567251c6))
+* **food:** Polenta categories - part 2 ([#15760](https://github.com/openfoodfacts/openfoodfacts-server/issues/15760)) ([6124bd6](https://github.com/openfoodfacts/openfoodfacts-server/commit/6124bd648ce042c09d30e0c4b3f59a8ef78a6ecf))
+* ingredients - sk:bravčová pečeň -&gt; en:pork liver ([#15746](https://github.com/openfoodfacts/openfoodfacts-server/issues/15746)) ([72b5c96](https://github.com/openfoodfacts/openfoodfacts-server/commit/72b5c96bc69ac81e1afd92c5bf3cc46f1b315d50))
+* **ingredients:** Bulgarian synonyms for frequent unknown ingredients, class names, allergen forms and category names ([#15640](https://github.com/openfoodfacts/openfoodfacts-server/issues/15640)) ([5047356](https://github.com/openfoodfacts/openfoodfacts-server/commit/5047356a886a732bd1baa2e67d6f498a084b136e))
+* **ingredients:** Estonian synonyms round 2, oil and fat lists, "sh" sub-ingredients and cocoa claims ([#15665](https://github.com/openfoodfacts/openfoodfacts-server/issues/15665)) ([f9b2523](https://github.com/openfoodfacts/openfoodfacts-server/commit/f9b25239d949a130b2dd6678c023251ea4fbed82))
+* **ingredients:** Swedish synonyms for frequent unknown ingredients ([#15637](https://github.com/openfoodfacts/openfoodfacts-server/issues/15637)) ([6f148bb](https://github.com/openfoodfacts/openfoodfacts-server/commit/6f148bbcf977cd6947b6432c29bfc22331c57f60))
+* **nutrients:** add missing synonyms for niacin, biotin and pantothenic acid ([#15609](https://github.com/openfoodfacts/openfoodfacts-server/issues/15609)) ([fd3abed](https://github.com/openfoodfacts/openfoodfacts-server/commit/fd3abedd133dc96a205a540671fbf38c02a2054c))
+* **nutrients:** add some chemical symbols ([#15787](https://github.com/openfoodfacts/openfoodfacts-server/issues/15787)) ([ed53c09](https://github.com/openfoodfacts/openfoodfacts-server/commit/ed53c09168ca063686290cd25c4f31f50c3190a6))
+* **nutrients:** additional Swedish synonyms ([#15788](https://github.com/openfoodfacts/openfoodfacts-server/issues/15788)) ([456d8b6](https://github.com/openfoodfacts/openfoodfacts-server/commit/456d8b63e7bdc52cc1024f9533a3460537967e26))
+* **nutrients:** merge hydrogencarbonate into bicarbonate ([#15791](https://github.com/openfoodfacts/openfoodfacts-server/issues/15791)) ([7bd8796](https://github.com/openfoodfacts/openfoodfacts-server/commit/7bd87961f5581153365fd3c7305064eba644e2dd))
+* **nutrients:** use “Kalium” as `xx` primary ([#15790](https://github.com/openfoodfacts/openfoodfacts-server/issues/15790)) ([535913d](https://github.com/openfoodfacts/openfoodfacts-server/commit/535913d5aa9a2568fedd4d55d8341f1f174d7db7))
+* **origins:** Denice mineral water spring (DK) ([#15786](https://github.com/openfoodfacts/openfoodfacts-server/issues/15786)) ([d4c8723](https://github.com/openfoodfacts/openfoodfacts-server/commit/d4c8723d7d72a2b10c8ad5a003fa43ee00bf8478))
+* **vitamins:** Greek (el) synonym for vitamin D2 (ergocalciferol) ([#15757](https://github.com/openfoodfacts/openfoodfacts-server/issues/15757)) ([ae7d0dd](https://github.com/openfoodfacts/openfoodfacts-server/commit/ae7d0ddc1504c53c44caca8e2a9d17341f1d91a4))
+
+
+### Technical
+
+* fix admonition on API docs introduction page ([#15619](https://github.com/openfoodfacts/openfoodfacts-server/issues/15619)) ([f1cacc8](https://github.com/openfoodfacts/openfoodfacts-server/commit/f1cacc8cc473eceaffe4f61f8582f9e9a9c639fa))
+
 ## [2.129.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.129.0...v2.129.1) (2026-12-03)
 
 
