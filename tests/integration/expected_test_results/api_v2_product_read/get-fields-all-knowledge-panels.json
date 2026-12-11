@@ -612,6 +612,120 @@
          "tests"
       ],
       "entry_dates_tags" : "--ignore--",
+      "environmental_impact" : {
+         "ecobalyse_input" : {
+            "distribution" : "ambient",
+            "ingredients" : [
+               {
+                  "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
+                  "id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
+                  "mass" : 58.3333333333333,
+                  "name" : "apple"
+               },
+               {
+                  "ecobalyse_name" : "Lait de vache HORS UE",
+                  "id" : "413dbd30-f224-580c-bf02-51664910430e",
+                  "mass" : 20.8333333333333,
+                  "name" : "milk"
+               },
+               {
+                  "ecobalyse_name" : "Oeuf, décoquillé, de poule, de cane ou d'oie, cru Origine Inconnue",
+                  "id" : "f3410a4c-8760-4d79-b1be-7bc961483b6e",
+                  "mass" : 10.4166666666667,
+                  "name" : "eggs"
+               },
+               {
+                  "ecobalyse_name" : "Huile de palme -raffinée- par défaut -2025-",
+                  "id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+                  "mass" : 5.20833333333333,
+                  "name" : "palm oil"
+               }
+            ],
+            "ingredients_coverage_percent" : 94,
+            "ingredients_total_mass" : 94.7916666666667,
+            "packaging" : [
+               {
+                  "category" : "",
+                  "id" : "b134e9ef-7784-4f94-b7b7-e8c9de4eb4c0",
+                  "name" : "Soft cheeses - cat E, 120g | Packaging System, N0, All, Plastic box with label (double) {FR} U",
+                  "name_fr" : "Boîte en plastique (PET) pour fromage à pâte molle - 120g"
+               }
+            ],
+            "reference_quantity" : 100,
+            "reference_quantity_source" : "product_quantity",
+            "reference_quantity_unit" : "g"
+         },
+         "ecobalyse_request" : {
+            "data" : {
+               "components" : [
+                  {
+                     "elements" : [
+                        {
+                           "amount" : 0.058333,
+                           "material" : {
+                              "id" : "f489c1d2-d770-4614-9878-f6445a8a937f"
+                           },
+                           "transforms" : []
+                        }
+                     ],
+                     "name" : "apple",
+                     "quantity" : 1
+                  },
+                  {
+                     "elements" : [
+                        {
+                           "amount" : 0.020833,
+                           "material" : {
+                              "id" : "413dbd30-f224-580c-bf02-51664910430e"
+                           },
+                           "transforms" : []
+                        }
+                     ],
+                     "name" : "milk",
+                     "quantity" : 1
+                  },
+                  {
+                     "elements" : [
+                        {
+                           "amount" : 0.010417,
+                           "material" : {
+                              "id" : "f3410a4c-8760-4d79-b1be-7bc961483b6e"
+                           },
+                           "transforms" : []
+                        }
+                     ],
+                     "name" : "eggs",
+                     "quantity" : 1
+                  },
+                  {
+                     "elements" : [
+                        {
+                           "amount" : 0.005208,
+                           "material" : {
+                              "id" : "45658c32-66d9-4305-a34b-21d6a4cef89c"
+                           },
+                           "transforms" : []
+                        }
+                     ],
+                     "name" : "palm oil",
+                     "quantity" : 1
+                  }
+               ],
+               "consumptions" : [],
+               "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+               "packagings" : [
+                  {
+                     "amount" : 1,
+                     "processId" : "b134e9ef-7784-4f94-b7b7-e8c9de4eb4c0"
+                  }
+               ],
+               "transportOptions" : {
+                  "cooling" : false
+               }
+            },
+            "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+         }
+      },
       "estimate_ingredients_percent_service" : "product_opener",
       "food_groups" : "en:biscuits-and-cakes",
       "food_groups_tags" : [
@@ -621,16 +735,53 @@
       "forest_footprint_2026" : {
          "grade" : "b",
          "primary_ingredients" : {
+            "en:chicken-and-eggs" : {
+               "footprint_per_kg" : 0.00162037037037037,
+               "grade" : "b",
+               "ingredients" : [
+                  {
+                     "conditions_tags" : [
+                        [
+                           "labels",
+                           "en:organic"
+                        ]
+                     ],
+                     "footprint_per_kg" : 0.00162037037037037,
+                     "matching_tag_id" : "en:egg",
+                     "percent" : 10.4166666666667,
+                     "percent_estimate" : 10.4166666666667,
+                     "processing_factor" : 1,
+                     "tag_id" : "en:egg",
+                     "tag_type" : "ingredients",
+                     "type" : {
+                        "deforestation_risk" : 0.1,
+                        "name" : "Oeufs Bio",
+                        "soy_feed_factor" : 0.028,
+                        "soy_yield" : 0.18
+                     }
+                  }
+               ]
+            },
             "en:cocoa" : {},
             "en:coffee" : {},
+            "en:other-risky-ingredients" : {
+               "footprint_per_kg" : null,
+               "grade" : "unknown",
+               "ingredients" : [
+                  {
+                     "ingredient_category_id" : "en:dairy",
+                     "ingredient_id" : "en:milk"
+                  }
+               ]
+            },
             "en:palm-oil" : {
-               "footprint_per_kg" : 0.002578125,
+               "footprint_per_kg" : 0.00243489583333333,
                "grade" : "b",
                "ingredients" : [
                   {
                      "equivalence_ingredient" : 1,
                      "equivalence_ingredient_category" : 1,
-                     "footprint_per_kg" : 0.002578125,
+                     "footprint_per_kg" : 0.00243489583333333,
                      "ingredient_category_id" : "en:palm-oil",
                      "ingredient_id" : "en:palm-oil-and-fat",
                      "label_id" : "en:organic",
@@ -638,17 +789,18 @@
                      "origin_id" : "en:unknown",
                      "percent" : 5.20833333333333,
                      "primary_ingredient_id" : "en:palm-oil",
-                     "risk_factor" : 0.9,
+                     "risk_factor" : 0.85,
                      "transformation_factor" : 1
                   }
                ]
             }
          },
-         "total_footprint_per_kg" : 0.002578125
+         "summary" : "with_primary_ingredients",
+         "total_footprint_per_kg" : 0.0040552662037037
       },
       "forest_footprint_data" : {
          "footprint_per_kg" : 0.00162037037037037,
-         "grade" : "a",
+         "grade" : "b",
          "ingredients" : [
             {
                "conditions_tags" : [
@@ -682,8 +834,9 @@
       ],
       "ingredients" : [
          {
-            "ciqual_food_code" : "13050",
-            "ecobalyse_code" : "8c2299d6-49e4-493c-bafe-c0b4b7ef2079",
+            "ciqual_food_code" : "13396",
+            "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
+            "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
             "id" : "en:apple",
             "is_in_taxonomy" : 1,
             "percent_estimate" : 58.3333333333333,
@@ -695,7 +848,8 @@
          },
          {
             "ciqual_proxy_food_code" : "19051",
-            "ecobalyse_code" : "8f3863e7-f981-4367-90a2-e1aaa096a6e0",
+            "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+            "ecobalyse_proxy_name" : "Lait de vache HORS UE",
             "id" : "en:milk",
             "is_in_taxonomy" : 1,
             "percent_estimate" : 20.8333333333333,
@@ -707,7 +861,8 @@
          },
          {
             "ciqual_food_code" : "22000",
-            "ecobalyse_code" : "egg-indoor-code3",
+            "ecobalyse_id" : "f3410a4c-8760-4d79-b1be-7bc961483b6e",
+            "ecobalyse_name" : "Oeuf, décoquillé, de poule, de cane ou d'oie, cru Origine Inconnue",
             "id" : "en:egg",
             "is_in_taxonomy" : 1,
             "percent_estimate" : 10.4166666666667,
@@ -718,8 +873,9 @@
             "vegetarian" : "yes"
          },
          {
-            "ciqual_food_code" : "16129",
-            "ecobalyse_code" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+            "ciqual_food_code" : "16150",
+            "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+            "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
             "from_palm_oil" : "yes",
             "id" : "en:palm-oil",
             "is_in_taxonomy" : 1,
@@ -769,19 +925,19 @@
       ],
       "ingredients_hierarchy" : [
          "en:apple",
-         "en:fruit",
          "en:malaceous-fruit",
+         "en:fruit",
          "en:milk",
          "en:dairy",
          "en:egg",
          "en:palm-oil",
-         "en:oil-and-fat",
-         "en:vegetable-oil-and-fat",
          "en:palm-oil-and-fat",
+         "en:vegetable-oil-and-fat",
+         "en:oil-and-fat",
          "en:e100",
          "en:soya-lecithin",
-         "en:e322",
-         "en:e322i"
+         "en:e322i",
+         "en:e322"
       ],
       "ingredients_lc" : "en",
       "ingredients_n" : 6,
@@ -802,19 +958,19 @@
       "ingredients_sweeteners_n" : 0,
       "ingredients_tags" : [
          "en:apple",
-         "en:fruit",
          "en:malaceous-fruit",
+         "en:fruit",
          "en:milk",
          "en:dairy",
          "en:egg",
          "en:palm-oil",
-         "en:oil-and-fat",
-         "en:vegetable-oil-and-fat",
          "en:palm-oil-and-fat",
+         "en:vegetable-oil-and-fat",
+         "en:oil-and-fat",
          "en:e100",
          "en:soya-lecithin",
-         "en:e322",
-         "en:e322i"
+         "en:e322i",
+         "en:e322"
       ],
       "ingredients_text" : "apple, milk, eggs, palm oil, coloring: curcumin, emulsifier: soy lecithin",
       "ingredients_text_en" : "apple, milk, eggs, palm oil, coloring: curcumin, emulsifier: soy lecithin",
@@ -837,7 +993,32 @@
       "interface_version_modified" : "20150316.jqm2",
       "knowledge_panels" : {
          "additive_en:e100" : {
-            "elements" : [],
+            "elements" : [
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p><strong>Functions</strong>:</p>\n<ul>\n<li><strong>Colour</strong>: Colours are substances which add or restore colour in a food, and include natural constituents of foods and natural sources which are normally not consumed as foods as such and not normally used as characteristic ingredients of food.</li>\n</ul>"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption.",
+                     "source_language" : "fr",
+                     "source_text" : "ANSES - Oqali (2019)",
+                     "source_url" : "https://www.anses.fr/fr/content/rapport-oqali-bilan-et-%C3%A9volution-de-lutilisation-des-additifs-dans-les-produits-transform%C3%A9s"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<a href=\"http://dx.doi.org/10.2903/j.efsa.2010.1679\">EFSA evaluation</a>",
+                     "source_language" : "en",
+                     "source_text" : "EFSA (2010)",
+                     "source_url" : "http://dx.doi.org/10.2903/j.efsa.2010.1679"
+                  }
+               }
+            ],
             "level" : "info",
             "size" : "small",
             "title_element" : {
@@ -857,6 +1038,12 @@
                      "source_lc" : "en",
                      "source_text" : "Wikipedia",
                      "source_url" : "https://en.wikipedia.org/wiki/Lecithin"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p><strong>Functions</strong>:</p>\n<ul>\n<li><strong>Antioxidant</strong>: Antioxidants are substances which prolong the shelf-life of foods by protecting them against deterioration caused by oxidation, such as fat rancidity and colour changes.</li>\n<li><strong>Emulsifier</strong>: Emulsifiers are substances which make it possible to form or maintain a homogenous mixture of two or more immiscible phases such as oil and water in a foodstuff.</li>\n</ul>"
                   }
                }
             ],
@@ -879,6 +1066,12 @@
                      "source_lc" : "en",
                      "source_text" : "Wikipedia",
                      "source_url" : "https://en.wikipedia.org/wiki/Lecithin"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "<p><strong>Functions</strong>:</p>\n<ul>\n<li><strong>Antioxidant</strong>: Antioxidants are substances which prolong the shelf-life of foods by protecting them against deterioration caused by oxidation, such as fat rancidity and colour changes.</li>\n<li><strong>Emulsifier</strong>: Emulsifiers are substances which make it possible to form or maintain a homogenous mixture of two or more immiscible phases such as oil and water in a foodstuff.</li>\n</ul>"
                   }
                }
             ],
@@ -1514,96 +1707,47 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "\n                <p><strong>Ingredients requiring soy</strong></p>\n                <p>The forest footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation</p>\n                ",
+                     "html" : "\n                <p><strong>Forest Footprint</strong></p>\n                <p>The Forest Footprint is a methodology developed by the association <a href=\"https://envol-vert.org/\">Envol Vert</a> to estimate the risk of deforestation related to our consumption.\n                &rarr; <a href=\"https://envol-vert.org/actu/2026/09/lempreinte-foret-sinvite-dans-les-telephones-des-francais/\">More information on the methodology</a></p>\n\n                \n                <p><strong>Forest Footprint grade:</strong> \n                    B\n                </p>\n                <p>Presence of one or more ingredients at risk of deforestation, but low risk given their quantity, origin and/or labels.</p>\n                <p><strong>Total Forest Footprint:</strong> \n                    0.004 \n                    m² per kg of food\n                </p>\n                \n                ",
                      "type" : "summary"
-                  }
-               },
-               {
-                  "element_type" : "table",
-                  "table_element" : {
-                     "columns" : [
-                        {
-                           "text" : "Ingredient",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Type",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "% in product",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Processing factor<br><span style=\"font-weight:normal\">(% of food after processing)</span>",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Soy feed factor<br><span style=\"font-weight:normal\">(kg of soy per kg of food)</span>",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Soy yield<br><span style=\"font-weight:normal\">(kg of soy per m²)</span>",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Deforestation risk<br><span style=\"font-weight:normal\">(%)</span>",
-                           "type" : "text"
-                        },
-                        {
-                           "text" : "Forest footprint<br><span style=\"font-weight:normal\">(m² per kg of food)</span>",
-                           "type" : "text"
-                        }
-                     ],
-                     "id" : "forest_footprint_table",
-                     "rows" : [
-                        {
-                           "values" : [
-                              {
-                                 "text" : "egg"
-                              },
-                              {
-                                 "text" : "Oeufs Bio"
-                              },
-                              {
-                                 "text" : "10.42 %"
-                              },
-                              {
-                                 "text" : "100 %"
-                              },
-                              {
-                                 "text" : "0.028"
-                              },
-                              {
-                                 "text" : "0.18"
-                              },
-                              {
-                                 "text" : "10 %"
-                              },
-                              {
-                                 "text" : "0.00"
-                              }
-                           ]
-                        }
-                     ],
-                     "title" : "Ingredients requiring soy"
                   }
                },
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "\n                    <h3>Total forest footprint</h3>\n                    <p><strong>0.00 m² per kg of food</strong></p>\n                ",
+                     "html" : "\n                <h3>Palm oil</h3>\n                <p><strong>Primary ingredient grade:</strong> B</p>\n                <p><strong>Primary ingredient:</strong> 0.002 m² per kg of food</p>\n                \n                <p>Palm oil production, concentrated mainly in Indonesia and Malaysia, contributes significantly to deforestation. Borneo has lost more than half of its forests since the 1970s.</p>\n                \n                ",
+                     "type" : "summary"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "\n                <h3>Ingredients requiring soy</h3>\n                <p>The Forest Footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation</p>\n                <p><strong>Primary ingredient grade:</strong> B</p>\n                <p><strong>Total Forest Footprint:</strong> 0.002 m² per kg of food</p>\n                <p>Chicken and egg production, even when raised in France, contributes significantly to deforestation through their feed: soy. France imports two-thirds of its soy from Brazil, where its cultivation contributes to the destruction of the Amazon.</p>\n                ",
+                     "type" : "summary"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "\n                <h3>Other risky ingredients</h3>\n                <p>These ingredients are not yet assessed for deforestation risk:</p>\n                <ul>\n                \n                <li>milk</li>\n                \n                </ul>\n                ",
+                     "type" : "summary"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "\n                <h3>Labels</h3>\n                <p>The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers.</p>\n                ",
                      "type" : "summary"
                   }
                }
             ],
+            "expanded" : false,
             "level" : "info",
             "title_element" : {
-               "grade" : "a",
-               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-a.svg",
-               "name" : "Forest footprint",
-               "subtitle" : "Almost no risk of deforestation",
-               "title" : "Very small forest footprint",
+               "grade" : "b",
+               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-b.svg",
+               "name" : "Forest Footprint",
+               "subtitle" : "Presence of one or more ingredients at risk of deforestation, but low risk given their quantity, origin and/or labels.",
+               "title" : "Low risk of deforestation",
                "type" : "grade"
             },
             "topics" : [
@@ -1878,7 +2022,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">Ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">Taxonomy ID</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>apple</span></td><td style=\"padding:2px 6px\">en:apple</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">13050</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">58.3</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>milk</span></td><td style=\"padding:2px 6px\">en:milk</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">19051</td><td style=\"text-align:right;padding:2px 6px\">20.8</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>eggs</span></td><td style=\"padding:2px 6px\">en:egg</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">22000</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.4</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16129</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.2</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>curcumin</span></td><td style=\"padding:2px 6px\">en:e100</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
+                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>apple</span></td><td style=\"padding:2px 6px\">en:apple</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">13396</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">58.3</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"text-align:right;padding:2px 6px\">100.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>milk</span></td><td style=\"padding:2px 6px\">en:milk</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">19051</td><td style=\"text-align:right;padding:2px 6px\">20.8</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>eggs</span></td><td style=\"padding:2px 6px\">en:egg</td><td style=\"padding:2px 6px\">no</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">22000</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.4</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">33.3</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>palm oil</span></td><td style=\"padding:2px 6px\">en:palm-oil</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">16150</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">5.2</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">25.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>curcumin</span></td><td style=\"padding:2px 6px\">en:e100</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">20.0</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>soy lecithin</span></td><td style=\"padding:2px 6px\">en:soya-lecithin</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">42200</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">2.6</td><td style=\"text-align:right;padding:2px 6px\">0.0</td><td style=\"text-align:right;padding:2px 6px\">16.7</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
                   }
                },
                {
@@ -2628,7 +2772,7 @@
                                  "text" : "Salt"
                               },
                               {
-                                 "text" : "0.0502 g"
+                                 "text" : "0.05 g"
                               }
                            ]
                         },
@@ -2640,7 +2784,7 @@
                                  "text" : "Sodium"
                               },
                               {
-                                 "text" : "~ 0.02008 g"
+                                 "text" : "~ 0.02 g"
                               }
                            ]
                         },
@@ -2649,10 +2793,10 @@
                               {
                                  "level" : 0,
                                  "style" : "max-width:15rem",
-                                 "text" : "Fruits‚ vegetables‚ legumes"
+                                 "text" : "Fruits, vegetables, legumes"
                               },
                               {
-                                 "text" : "~ 58.3333333333333 %"
+                                 "text" : "~ 58.333 %"
                               }
                            ]
                         }
@@ -2723,7 +2867,7 @@
                                  "text" : "400 kJ<br>(96 kcal)"
                               },
                               {
-                                 "text" : "~ 405.125 kJ<br>(97 kcal)"
+                                 "text" : "~ 492.469 kJ<br>(118 kcal)"
                               }
                            ]
                         },
@@ -2741,7 +2885,7 @@
                                  "text" : "8.5 g"
                               },
                               {
-                                 "text" : "~ 8.50916666666665 g"
+                                 "text" : "~ 8.55 g"
                               }
                            ]
                         },
@@ -2759,7 +2903,7 @@
                                  "text" : "5.6 g"
                               },
                               {
-                                 "text" : "~ 2.877875 g"
+                                 "text" : "~ 3.184 g"
                               }
                            ]
                         },
@@ -2777,7 +2921,7 @@
                                  "text" : "10.5 g"
                               },
                               {
-                                 "text" : "~ 7.51770833333333 g"
+                                 "text" : "~ 8.135 g"
                               }
                            ]
                         },
@@ -2795,7 +2939,7 @@
                                  "text" : "12.5 g"
                               },
                               {
-                                 "text" : "~ 7.0328125 g"
+                                 "text" : "~ 7.721 g"
                               }
                            ]
                         },
@@ -2813,7 +2957,7 @@
                                  "text" : "2 g"
                               },
                               {
-                                 "text" : "~ 0.758333333333333 g"
+                                 "text" : "~ 1.394 g"
                               }
                            ]
                         },
@@ -2831,7 +2975,7 @@
                                  "text" : "4.5 g"
                               },
                               {
-                                 "text" : "~ 2.16375 g"
+                                 "text" : "~ 2.187 g"
                               }
                            ]
                         },
@@ -2843,13 +2987,13 @@
                                  "text" : "Salt"
                               },
                               {
-                                 "text" : "0.0502 g"
+                                 "text" : "0.05 g"
                               },
                               {
                                  "text" : "50.2 mg"
                               },
                               {
-                                 "text" : "~ 0.0561979166666667 g"
+                                 "text" : "~ 0.06 g"
                               }
                            ]
                         },
@@ -2861,13 +3005,13 @@
                                  "text" : "Sodium"
                               },
                               {
-                                 "text" : "~ 0.02008 g"
+                                 "text" : "~ 0.02 g"
                               },
                               {
                                  "text" : "?"
                               },
                               {
-                                 "text" : "~ 0.0223072916666667 g"
+                                 "text" : "~ 0.024 g"
                               }
                            ]
                         },
@@ -2876,16 +3020,16 @@
                               {
                                  "level" : 0,
                                  "style" : "max-width:15rem",
-                                 "text" : "Fruits‚ vegetables‚ legumes"
+                                 "text" : "Fruits, vegetables, legumes"
                               },
                               {
-                                 "text" : "~ 58.3333333333333 %"
+                                 "text" : "~ 58.333 %"
                               },
                               {
                                  "text" : "?"
                               },
                               {
-                                 "text" : "~ 58.3333333333333 %"
+                                 "text" : "~ 58.333 %"
                               }
                            ]
                         }
@@ -2993,9 +3137,9 @@
                   "text_element" : {
                      "evaluation" : "neutral",
                      "html" : "\n                        \n                            \n                        \n                            \n                                6 × \n                                <strong>\n                                    Bottle\n                                    25cl \n                                </strong>\n                                    \n                                        (Glass)\n                                    \n                                    \n                                        \n                                            - In contact with food\n                                        \n                                    \n                                    <br>\n                            \n                        \n                            \n                        \n                            \n                        \n                        ",
-                     "icon_alt" : "Unknown",
+                     "icon_alt" : "Packaging",
                      "icon_color_from_evaluation" : true,
-                     "icon_url" : "http://static.openfoodfacts.localhost/images/icons/dist/help.svg",
+                     "icon_url" : "http://static.openfoodfacts.localhost/images/icons/dist/packaging.svg",
                      "type" : "summary"
                   }
                }
@@ -3296,6 +3440,9 @@
       "main_countries_tags" : [],
       "minerals_tags" : [],
       "misc_tags" : [
+         "en:ecobalyse-api-skipped",
+         "en:ecobalyse-ingredients-matched-between-90-and-100",
+         "en:ecobalyse-reference-quantity-from-product-quantity",
          "en:environmental-score-changed",
          "en:environmental-score-computed",
          "en:environmental-score-grade-changed",
@@ -3303,8 +3450,9 @@
          "en:environmental-score-missing-data-origins",
          "en:environmental-score-missing-data-warning",
          "en:estimated-ingredients-with-product-opener",
-         "en:forest-footprint-a",
+         "en:forest-footprint-b",
          "en:forest-footprint-computed",
+         "en:forest-footprint-grade-b",
          "en:nutrients-estimated-from-ingredients",
          "en:nutriscore-2021-c-2023-c",
          "en:nutriscore-2021-same-as-2023",
@@ -3317,6 +3465,7 @@
          "en:packagings-not-empty",
          "en:packagings-not-empty-but-not-complete",
          "en:packagings-number-of-components-4",
+         "en:storage-conditions-not-set",
          "en:main-countries-new-product"
       ],
       "nova_group" : 4,
@@ -3425,39 +3574,59 @@
       },
       "nutriments_estimated" : {
          "alcohol_100g" : 0,
-         "beta-carotene_100g" : 1.1375e-05,
-         "calcium_100g" : 0.039796875,
-         "cholesterol_100g" : 0.0419791666666667,
-         "copper_100g" : 2.63125e-05,
-         "fructose_100g" : 3.5253125,
+         "alpha-linolenic-acid_100g" : 0.123935416666666,
+         "arachidonic-acid_100g" : 0.0175,
+         "beta-carotene_100g" : 2.95166666666667e-05,
+         "butyric-acid_100g" : 0.00635416666666667,
+         "calcium_100g" : 0.0384160416666667,
+         "capric-acid_100g" : 0.0059375,
+         "caproic-acid_100g" : 0.00552083333333333,
+         "caprylic-acid_100g" : 0.00572916666666667,
+         "chloride_100g" : 0.0266666666666667,
+         "cholesterol_100g" : 0.0391666666666667,
+         "copper_100g" : 2.59375e-05,
+         "crude-ash_100g" : 0.550833854166666,
+         "docosahexaenoic-acid_100g" : 0.00829166666666667,
+         "eicosapentaenoic-acid_100g" : 0.00277083333333333,
+         "fructose_100g" : 3.92583333333333,
          "galactose_100g" : 0,
-         "glucose_100g" : 1.92395833333333,
-         "iodine_100g" : 7.58958333333333e-06,
-         "iron_100g" : 0.000308541666666666,
-         "lactose_100g" : 1.02708333333333,
-         "magnesium_100g" : 0.008890625,
-         "maltose_100g" : 0.0078125,
-         "manganese_100g" : 2.61640625e-05,
-         "pantothenic-acid_100g" : 0.000279958333333333,
-         "phosphorus_100g" : 0.11990625,
-         "phylloquinone_100g" : 7.97916666666666e-07,
-         "polyols_100g" : 0.344166666666667,
-         "potassium_100g" : 0.121953125,
-         "selenium_100g" : 9.58333333333333e-07,
-         "starch_100g" : 0,
-         "sucrose_100g" : 0.569479166666666,
-         "vitamin-a_100g" : 1.93291666666667e-05,
-         "vitamin-b12_100g" : 2.53125e-07,
-         "vitamin-b1_100g" : 2.57708333333333e-05,
-         "vitamin-b2_100g" : 0.000100708333333333,
-         "vitamin-b6_100g" : 4.6375e-05,
-         "vitamin-b9_100g" : 4.5625e-06,
-         "vitamin-c_100g" : 0.00260416666666667,
-         "vitamin-d_100g" : 2.11458333333333e-07,
-         "vitamin-e_100g" : 0.00185447916666666,
-         "vitamin-pp_100g" : 7.88125e-05,
-         "water_100g" : 77.465625,
-         "zinc_100g" : 0.000221875
+         "glucose_100g" : 0.852083333333333,
+         "iodine_100g" : 1.262875e-05,
+         "iron_100g" : 0.000292083333333333,
+         "lactose_100g" : 1.0375,
+         "lauric-acid_100g" : 0.0109375,
+         "linoleic-acid_100g" : 1.41383333333333,
+         "magnesium_100g" : 0.00840395833333332,
+         "maltose_100g" : 0.0583333333333333,
+         "manganese_100g" : 1.91875e-05,
+         "monounsaturated-fat_100g" : 2.49869791666666,
+         "myristic-acid_100g" : 0.0591666666666666,
+         "oleic-acid_100g" : 2.44973958333333,
+         "palmitic-acid_100g" : 2.71776041666666,
+         "pantothenic-acid_100g" : 0.000281041666666667,
+         "phosphorus_100g" : 0.118239583333333,
+         "phylloquinone_100g" : 6.8125e-07,
+         "polyols_100g" : 0.1575,
+         "polyunsaturated-fat_100g" : 1.74833333333333,
+         "potassium_100g" : 0.133244791666667,
+         "selenium_100g" : 5.940625e-06,
+         "starch_100g" : 0.09625,
+         "stearic-acid_100g" : 0.360520833333333,
+         "sucrose_100g" : 1.94416666666667,
+         "vitamin-a_100g" : 1.9335e-05,
+         "vitamin-b12_100g" : 1.96875e-07,
+         "vitamin-b1_100g" : 1.99583333333333e-05,
+         "vitamin-b2_100g" : 8.87416666666667e-05,
+         "vitamin-b6_100g" : 5.45833333333333e-05,
+         "vitamin-b9_100g" : 5.9375e-06,
+         "vitamin-c_100g" : 0.000904166666666667,
+         "vitamin-d2_100g" : 0,
+         "vitamin-d3_100g" : 0,
+         "vitamin-d_100g" : 2.08333333333333e-07,
+         "vitamin-e_100g" : 0.00180927083333333,
+         "vitamin-pp_100g" : 5.77291666666667e-05,
+         "water_100g" : 76.590625,
+         "zinc_100g" : 0.000209625
       },
       "nutriscore" : {
          "2021" : {
@@ -3477,7 +3646,9 @@
                "is_fat" : 0,
                "is_water" : 0,
                "negative_points" : 8,
+               "negative_points_max" : 0,
                "positive_points" : 5,
+               "positive_points_max" : 0,
                "proteins" : 4.5,
                "proteins_points" : 2,
                "proteins_value" : 4.5,

@@ -31,8 +31,13 @@ my @tests = (
 	},
 	{
 		id => 'frik',
-		desc => 'ingredient in CIQUAL table but not in CALNUT extended table',
+		desc => 'ingredient with missing values in the CIQUAL table',
 		product => {lc => "en", ingredients_text => "frik"},
+	},
+	{
+		id => 'lentils',
+		desc => 'ingredient with a CIQUAL 2025 average food code',
+		product => {lc => "en", ingredients_text => "lentils"},
 	},
 );
 

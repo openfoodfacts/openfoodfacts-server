@@ -4,11 +4,15 @@ ARG USER_UID=1000
 ARG USER_GID=1000
 # options for cpan installs
 ARG CPANMOPTS=""
+# Cache busting argument to force rebuilds when needed
+ARG CACHE_BUST=""
 
 ######################
 # Base modperl image stage
 ######################
-FROM debian:trixie-slim AS modperl
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS modperl
+
+ARG CACHE_BUST
 
 # Install cpm to install cpanfile dependencies
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
@@ -161,6 +165,9 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         libapache2-mod-perl2-dev \
         # OpenSSL dev needed by OIDC::Lite
         libssl-dev \
+        # system libffi for Alien::FFI (GS1::SyntaxEngine::FFI -> FFI::Platypus), so it
+        # does not download libffi from the GitHub API, which rate-limits CI runners
+        libffi-dev \
         # libheif 1.19+ in trixie uses plugins for codec support
         # needed by Imager::File::HEIF configure test
         libheif-plugin-x265 \
@@ -176,7 +183,18 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         libpng-dev \
         libwebp-dev
 
-RUN curl -fsSL https://raw.githubusercontent.com/skaji/cpm/main/cpm -o /tmp/cpm && \
+# cpm is downloaded from a pinned commit instead of the tip of the main branch, and its sha256 is
+# verified before it is used. It is made executable and run as root by this build, and it then
+# installs every Perl dependency listed in the cpanfile, so content served from a mutable branch
+# would otherwise change our image without anyone reviewing it.
+#
+# To update cpm, bump both arguments at once, and keep the hash that the pinned commit serves:
+#   curl -fsSL https://raw.githubusercontent.com/skaji/cpm/<commit>/cpm | sha256sum
+ARG CPM_COMMIT=1e93312a5e801b1f3a27182309a8e62c16e9d7c5
+ARG CPM_SHA256=2e7cdae8f84a673384d40e2486aa236955b7f69547d66f9920564c05b330f9e0
+RUN curl -fsSL "https://raw.githubusercontent.com/skaji/cpm/${CPM_COMMIT}/cpm" -o /tmp/cpm && \
+    echo "${CPM_SHA256}  /tmp/cpm" >/tmp/cpm.sha256 && \
+    sha256sum -c /tmp/cpm.sha256 && \
     mv /tmp/cpm /usr/bin/cpm && \
     chmod +x /usr/bin/cpm && \
     /usr/bin/cpm --version
@@ -216,6 +234,10 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Apache::Bootstrap" && \
     # Install the JUnit renderer separately so tests can keep using --renderer=JUnit
     # without adding an unresolved dependency back into cpanfile.
+    # shortcut: pin Test2::Harness because 1.000183 needs Test2::Plugin::UUID 0.003000,
+    # and the 0.003000 tarball also ships an old 0.002012 copy that cpm picks up.
+    # Drop the pin once Test2-Plugin-UUID 0.003001 is on CPAN (Test-More/Test2-Plugin-UUID#4).
+    cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness@1.000182" && \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness::Renderer::JUnit"
 
 # Add ProductOpener runtime dependencies from cpan
@@ -231,10 +253,30 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     export PERL5LIB="/tmp/local/lib/perl5/" && \
     cpm install $CPANMOPTS --show-build-log-on-failure -w $(nproc) -g
 
+# The bundled tz.sqlite3 ships in WAL journal mode. WAL requires a writable
+# directory (for -wal/-shm sidecar files) even for read-only access, which
+# fails in our read-only deployments. Convert the database to the standard
+# rollback journal mode (DELETE); read-only opens then need no write access.
+# NOTE: the journal mode is stored in the database file header, so the change
+# survives the COPY into the runnable stage.
+RUN set -e && \
+    export PERL5LIB="$PO_LIB_DIR/lib/perl5/" && \
+    perl -MDBI -e ' \
+        my @files = glob("$ENV{PO_LIB_DIR}/lib/perl5/*/DateTime/Lite/tz.sqlite3"); \
+        die "tz.sqlite3 not found\n" unless scalar @files; \
+        foreach my $file (@files) { \
+            my $dbh = DBI->connect("dbi:SQLite:dbname=$file", "", ""); \
+            $dbh->do("PRAGMA journal_mode=DELETE"); \
+            $dbh->disconnect; \
+        } \
+    '
+
 ######################
-# backend production image stage
+# backend dependencies stage: everything but Product Opener code
+# CI uses it as the dev/test image (the code is bind-mounted, see docker/dev.yml),
+# which lets it reuse the image as long as dependencies do not change.
 ######################
-FROM modperl AS runnable
+FROM modperl AS backend-deps
 
 # Prepare Apache to include our custom config
 RUN rm /etc/apache2/sites-enabled/000-default.conf
@@ -273,17 +315,30 @@ RUN \
     done && \
     # logs dir
     mkdir -p /var/log/apache2/ && \
-    chown www-data:www-data -R /var/log
-# Install Product Opener from the workdir
-COPY --chown=www-data:www-data . /opt/product-opener/
+    chown www-data:www-data -R /var/log && \
+    # cache dir in the HOME of www-data (/var/www), used by GLib and fontconfig (e.g. ssconvert for Excel imports)
+    mkdir -p /var/www/.cache && \
+    chown www-data:www-data /var/www/.cache
 
 EXPOSE 80
 COPY ./docker/docker-entrypoint.sh /
 WORKDIR /opt/product-opener/
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost/api/v3/health || exit 1
+
 USER www-data
 ENTRYPOINT [ "/docker-entrypoint.sh" ]
 # default command is apache2ctl start
 CMD ["apache2ctl", "-D", "FOREGROUND"]
+
+######################
+# backend production image stage
+######################
+FROM backend-deps AS runnable
+
+# Install Product Opener from the workdir
+COPY --chown=www-data:www-data . /opt/product-opener/
 
 ######################
 # Prod image is default

@@ -12,7 +12,7 @@
     <meta property="og:title" content="Tulungan kaming pamunuan ang pagbabago sa sektor ng pagkain!" />
     <meta
       property="og:url"
-      content="https://world.openfoodfacts.org/donate-to-open-food-facts?utm_source=donate-page-share&utm_campaign=donation-2025&utm_content=donate-page-share-en"
+      content="https://world-tl.openfoodfacts.org/mag-donate-sa-open-food-facts?utm_source=donate-page-share&utm_campaign=donation-2026&utm_content=donate-page-share-tl"
     />
     <meta
       property="og:image"
@@ -53,41 +53,15 @@
       href="/cgi/css.pl"
     />
     <link
-      rel="stylesheet"
-      href="https://static.openfoodfacts.org/css/dist/jqueryui/themes/base/jquery-ui.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"
-      integrity="sha384-HIipfSYbpCkh5/1V87AWAeR5SUrNiewznrUrtNz1ux4uneLhsAKzv/0FnMbj3m6g"
-      crossorigin="anonymous"
-    />
-    <link
       rel="search"
       href="https://en.openfoodfacts.org/cgi/opensearch.pl"
       type="application/opensearchdescription+xml"
       title="Open Food Facts"
     />
-    <style media="all">
-      .show-when-logged-in {
-        display: none;
-      }
-      .reason img {
-        height: 100px;
-      }
-      p {
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-      }
-      .wrapper {
-        background-image: url("https://static.openfoodfacts.org/images/misc/2023-donation/background.png");
-        background-size: contain;/**/
-        background-repeat: no-repeat;/**/
-        background-size: 100% 100%;
-        z-index: 0;
-      }
-    </style>
-    <script src="https://static.openfoodfacts.org/js/dist/jquery.js"></script>
+    <link
+      rel="stylesheet"
+      href="/css/donate.css"
+    />
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -97,6 +71,7 @@
   _paq.push(["setDomains", ["*.openfoodfacts.org"]]);
   _paq.push(["setDoNotTrack", true]);
   _paq.push(["disableCookies"]);
+  _paq.push(['enableHeartBeatTimer']);
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
@@ -112,30 +87,8 @@
   </head>
   <body>
     <div class="wrapper">
-    <div class="hide-for-large-up text-center">
-      <img
-        src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
-        width="178"
-        height="156"
-        alt="Open Food Facts logo"
-      />
-    </div>
-
-    <div class="hide-for-medium hide-for-large-up text-center">
-      <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.4rem;">
-        <h3>Tulungan kaming pondohan ang 2026 na badyet!</h3>
-        <p>
-          Ang Open Food Facts ay 100% libre at independiyente sa industriya ng pagkain. 
-          Kailangan namin ang iyong tulong upang magpatuloy at mapalago ang proyekto.
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="row"
-      style="width: 100%; margin-left: auto; margin-right: auto; max-width: initial; margin-top:10px;"
-    >
-      <div class="columns large-2 hide-for-medium hide-for-small text-center">
+    <div id="donate-v2">
+      <div class="donate-logo text-center">
         <img
           src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
           width="178"
@@ -143,111 +96,101 @@
           alt="Open Food Facts logo"
         />
       </div>
-
-      <div
-        class="columns medium-6 large-5 xlarge-6 xxlarge-7 hide-for-small"
-      >
-
-        <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.8rem;">
-          <h3>Tulungan kaming pondohan ang Open Food Facts 2026 na badyet!</h3>
-          <p>
-            Ang Open Food Facts ay 100% libre at independiyente sa industriya ng pagkain. 
-            Kailangan namin ang iyong tulong upang magpatuloy at mapalago ang proyekto.
-          </p>
+      <div class="donate-grid">
+        <div class="donate-intro">
+          <h1>Keep the food database free for everyone.</h1>
+          <span class="donate-need-tpl" hidden>Kailangan pa namin ng {amount} para tapusin ang 2026!</span>
+          <p class="donate-lead">Open Food Facts is a non-profit. No ads, no industry money. 4.6 million products, 300+ apps and 100+ research papers rely on it, and volunteers keep it open. Your gift pays for servers and one engineer, nothing else.</p>
         </div>
-
-        <h3>Bakit mag-donate sa Open Food Facts?</h3>
-        <p>
-          Open Food Facts is the "Wikipedia of food", the largest free and open
-          database of food products in the world.
-          We started Open Food Facts because we believe information about what
-          we eat is of public interest and needs to
-          be public, free and open.
-        </p>
-
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <div class="flex-video">
-            <iframe width="420" height="315" src="https://www.youtube.com/embed/W5pOjx6ycX4" 
-            title="YouTube video player" frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen></iframe>
+        <div class="donate-meter" hidden>
+          <div class="donate-meter-amount"><b>{raised}</b> <span>raised of {goal} for 2026</span></div>
+          <div class="donate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="donate-bar-fill"></div></div>
+          <div class="donate-meter-foot"><span><b>{count} supporters</b> so far</span><span>{percent}% &middot; until 31 January 2027</span></div>
+        </div>
+        <div class="donate-form">
+          <div class="donate-form-head"><span>Support Open Food Facts</span><span>Secure</span></div>
+          <div class="donate-form-body">
+            <div class="donate-iv">
+              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">Monthly</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">Yearly</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">One-time</button>
             </div>
-          </div>
-          <div class="reason small-12 large-6 columns">
-            <p>
-              Noong itinatag namin ang Open Food Facts, ginawa namin ang malinaw na pagpili na maging <strong>ganap na hindi kumikita</strong> sa 
-              <b>i-maximize ang aming epekto</b> sa pamamagitan ng pagbibigay ng lahat ng aming trabaho. Kami rin ay gumawa ng malinaw na pagpili na kami 
-              ay magiging ganap na <b>independiyente sa industriya</b>, at sa gayon ay hindi kailanman tumanggap ng anumang pagpopondo 
-              na maaaring maglagay sa aming misyon sa panganib.
-            </p>
-            <p>
-              Kailangan namin ang iyong tulong upang magpatuloy sa pagpapatakbo at pagpapalago ng Open Food
-              Mga Katotohanan. Mangyaring isaalang-alang ang pagbibigay ng donasyon upang maprotektahan at mapanatili ang Open Food Facts.
-            </p>
-            <p>Salamat,<br/>
-              Anca, Éloïse, Florence, Léonore, Marie, Christian, Ludovic, 
-              Sébastien, Vincent at lahat ng Open Food Facts team.
-            </p>
+            <div class="donate-tiers" data-tier-set="recurring">
+              <button type=\"button\" class=\"donate-tier\" data-amount=\"3\" aria-pressed=\"false\">&euro;3<small>750 lookups</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"5\" aria-pressed=\"true\"><span class=\"donate-pop\">Pinakasikat</span>&euro;5<small>1,250 lookups</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"10\" aria-pressed=\"false\">&euro;10<small>2,500 lookups</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"20\" aria-pressed=\"false\">&euro;20<small>isang araw ng mga server</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="yearly" hidden>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Most popular</span>&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="once" hidden>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+            </div>
+            <div class="donate-orow">
+              <label for="donate-other-input" hidden>Other amount</label>
+              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Other amount" />
+              <label for="donate-cur" hidden>Currency</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
+            </div>
+            <p class="donate-other-min" hidden>Minimum {amount}</p>
+            <span class="donate-pay-tpl" data-interval="1 M" hidden>Pay {amount} a month with</span>
+            <span class="donate-pay-tpl" data-interval="1 Y" hidden>Pay {amount} a year with</span>
+            <span class="donate-pay-tpl" data-interval="1 T" hidden>Pay {amount} with</span>
+            <span class="donate-next-tpl" data-currency="eur" hidden>Continue with card, PayPal, iDEAL or Wero</span>
+            <span class="donate-next-tpl" data-currency="usd" hidden>Continue with card or PayPal</span>
+            <div class="donate-pay-label"></div>
+            <div class="donate-slot">
+              <script type="module" src="https://donorbox.org/widgets.js" async></script>
+              <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+              <noscript>
+                <p>The donation form is being loaded.<br>You can also access it by <a href="https://donorbox.org/help-open-food-facts-stay-afloat">clicking here</a>.</p>
+              </noscript>
+            </div>
+            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
           </div>
         </div>
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <h3>Kung saan napupunta ang iyong donasyon</h3>
-
-            <p>
-              <strong>Teknolohiya:</strong> Pag-develop, pagpapanatili, mga server upang panatilihing lumalago ang database 
-              at magdagdag ng mga cool na bagong feature sa Open Food Facts na mobile app at web site.
-            </p>
-
-            <p>
-              <strong>People and projects:</strong> To give our best support to the Open
-              Food Facts community, to work with researchers, and to make our
-              food products data have the biggest impact on our health, our planet, and society.
-            </p>
+        <div class="donate-photo">
+          <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Ang pangkat ng Open Food Facts" />
+          <div class="donate-photo-cap">
+            <b>The people behind it</b>
+            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
           </div>
-          <div class="small-12 large-6 columns">
-            <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg"
-                 alt="Huling pagkikita sa Paris"
-            >
+          <div class="donate-trust">
+            <span>Association loi 1901 since 2012</span>
+            <span>Accounts published yearly</span>
+            <span>Tax deductible in France</span>
           </div>
         </div>
-
-
-      </div>
-
-      <div class="columns small-12 medium-6 large-5 xlarge-4 xxlarge-3 text-center">
-        <div style="max-width:425px">
-          <script type="module" src="https://donorbox.org/widgets.js" async></script>
-          <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
-          <noscript>
-            <p>The donation form is being loaded.<br>You can also access it by <a href="https://donorbox.org/help-open-food-facts-stay-afloat">clicking here</a>.</p>
-          </noscript>
-
-          <div class="text-center">
-            <img src="https://static.openfoodfacts.org/images/misc/2023-donation/join-the-food-rev.png"
-                 alt="Sumali sa food revolution!" style="margin-top: -15%; margin-bottom: -20%; width:80%"
-            >
-            <!-- 
-            <h3>Where your donation goes</h3>
-
-            <p>
-              <strong>Technology:</strong> Development, maintenance, servers to keep the
-              database growing and to add cool new features to the Open Food
-              Facts mobile app and web site.
-            </p>
-
-            <p>
-              <strong>People and projects:</strong> To give our best support to the Open
-              Food Facts community, to work with researchers, and to make our
-              food products data have the biggest impact on our health, our
-              planet, and society.
-            </p -->
+        <div class="donate-section-buys">
+          <h3>What your gift pays for</h3>
+          <div class="donate-buys">
+            <div class="donate-buy"><b>&euro;3 / month</b><span>750 product lookups served every month</span></div>
+            <div class="donate-buy"><b>&euro;5 / month</b><span>1,250 lookups, the most common gift</span></div>
+            <div class="donate-buy"><b>&euro;20</b><span>one day of servers for the whole database</span></div>
+          </div>
+        </div>
+        <div class="donate-section-budget">
+          <h3>Where the &euro;170,000 goes</h3>
+          <div class="donate-budget">Servers and infrastructure, one full-time engineer, software subscriptions. Accounts are published every year.</div>
+        </div>
+        <div class="donate-section-faq">
+          <h3>Mga tanong</h3>
+          <div class="donate-faq">
+            <p><b>Is it tax deductible?</b> In France, 66%: a &euro;5 monthly gift costs you &euro;1.70. The receipt arrives by email.</p>
+            <p><b>Can I stop a monthly gift?</b> Any time, from the link in every receipt.</p>
+            <p><b>Who gets the money?</b> The Open Food Facts association. Not the food industry, not a company.</p>
+            <p><b>I already donated.</b> Thank you. <button type="button" class="donate-link donate-hide-ask">Hide this ask for a year</button><span class="donate-hide-ask-note" hidden>Hidden for a year. Thank you.</span></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <script src="/js/donate.js"></script>
+    </div>
 
   </body>
 </html>

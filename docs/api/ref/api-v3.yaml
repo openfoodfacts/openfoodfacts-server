@@ -24,7 +24,7 @@ info:
 servers:
   - url: "https://world.openfoodfacts.org"
     description: prod
-  - description: dev
+  - description: dev (staging, needs basic auth off:off)
     url: "https://world.openfoodfacts.net"
 paths:
   "/api/v3/product/{code}":
@@ -62,7 +62,10 @@ paths:
             Defaults to "all" for READ requests. The "all" value can also be combined with fields like "attribute_groups" and "knowledge_panels".
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelClient"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelsSimplified"
+        - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelsIngredientsNutritionFirst"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelPhysicalActivities"
+        - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelProductHistory"
+        - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelProductInformation"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsIncluded"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsExcluded"
       responses:
@@ -307,6 +310,7 @@ paths:
                     selected:
                       description: |
                         Optional instructions to select (and possibly crop) the uploaded image for specific information (e.g. front, ingredients, nutrition, packaging) for specific languages.
+                        Note: `null` values at the language level are not accepted on this endpoint; to unselect an image, use `PATCH /api/v3/product/{code}`.
                       $ref: "./schemas/image_selected.yaml#/components/schemas/ImagesSelected"
           application/xml:
             schema:
@@ -581,6 +585,8 @@ paths:
     parameters:
       - $ref: "./parameters/cc.yaml#/components/parameters/Cc"
       - $ref: "./parameters/lc.yaml#/components/parameters/Lc"
+      - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelRelatedCategories"
+      - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelNovaUnknown"
       - schema:
           type: string
           example: categories
@@ -640,6 +646,16 @@ paths:
 
         Categories:
         - Packaging stats for a category
+        - Related categories (on request): parent categories, and direct subcategories with their number of products
+
+        NOVA groups:
+        - Unknown NOVA group (on request): why the NOVA group of some products is unknown
+
+        Packager codes:
+        - Packager name and address, with a link to its location on OpenStreetMap
+
+        Additives:
+        - Additive facts: description, functions and their purpose, vegan and vegetarian status, and a link to its EFSA evaluation
   /api/v3/product_revert:
     parameters: []
     post:
@@ -697,6 +713,8 @@ paths:
         `https://provider.example.com/off/v1/knowledge-panel/$code?lang=$lc&country=$cc`
 
         The frontend percent-encodes the variable values when substituting them into the URL.
+      parameters:
+        - $ref: "./parameters/lc.yaml#/components/parameters/Lc"
       responses:
         "200":
           description: OK

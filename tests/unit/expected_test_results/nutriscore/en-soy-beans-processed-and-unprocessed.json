@@ -28,15 +28,103 @@
       "en:meals",
       "en:soups"
    ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "distribution" : "ambient",
+         "ingredients" : [
+            {
+               "ecobalyse_name" : "Soja Origine Inconnue",
+               "id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+               "mass" : 100,
+               "name" : "soy beans"
+            }
+         ],
+         "ingredients_coverage_percent" : 100,
+         "ingredients_total_mass" : 100,
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g",
+         "transformations" : [
+            {
+               "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72",
+               "name" : "Cooking",
+               "name_fr" : "Cuisson"
+            }
+         ]
+      },
+      "ecobalyse_request" : {
+         "data" : {
+            "components" : [
+               {
+                  "elements" : [
+                     {
+                        "amount" : 0.1,
+                        "material" : {
+                           "id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957"
+                        },
+                        "transforms" : [
+                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                        ]
+                     }
+                  ],
+                  "name" : "soy beans",
+                  "quantity" : 1
+               }
+            ],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
+         },
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
+   },
    "estimate_ingredients_percent_service" : "product_opener",
    "food_groups" : "en:one-dish-meals",
    "food_groups_tags" : [
       "en:composite-foods",
       "en:one-dish-meals"
    ],
+   "forest_footprint_2026" : {
+      "grade" : "not_computed",
+      "primary_ingredients" : {
+         "en:other-risky-ingredients" : {
+            "footprint_per_kg" : null,
+            "grade" : "unknown",
+            "ingredients" : [
+               {
+                  "ingredient_category_id" : "en:soya",
+                  "ingredient_id" : "en:soya-bean"
+               },
+               {
+                  "ingredient_category_id" : "en:soya",
+                  "ingredient_id" : "en:soya-bean"
+               },
+               {
+                  "ingredient_category_id" : "en:soya",
+                  "ingredient_id" : "en:soya-bean"
+               },
+               {
+                  "ingredient_category_id" : "en:soya",
+                  "ingredient_id" : "en:soya-bean"
+               },
+               {
+                  "ingredient_category_id" : "en:soya",
+                  "ingredient_id" : "en:soya-bean"
+               }
+            ]
+         }
+      },
+      "summary" : "with_other_risky_ingredients"
+   },
    "ingredients" : [
       {
          "ciqual_food_code" : "20901",
+         "ecobalyse_id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+         "ecobalyse_name" : "Soja Origine Inconnue",
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent" : 30,
@@ -49,6 +137,8 @@
       },
       {
          "ciqual_food_code" : "20901",
+         "ecobalyse_id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+         "ecobalyse_name" : "Soja Origine Inconnue",
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent" : 25,
@@ -62,6 +152,8 @@
       },
       {
          "ciqual_food_code" : "20901",
+         "ecobalyse_id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+         "ecobalyse_name" : "Soja Origine Inconnue",
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent" : 20,
@@ -75,6 +167,8 @@
       },
       {
          "ciqual_food_code" : "20901",
+         "ecobalyse_id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+         "ecobalyse_name" : "Soja Origine Inconnue",
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent" : 15,
@@ -88,6 +182,8 @@
       },
       {
          "ciqual_food_code" : "20901",
+         "ecobalyse_id" : "2c2e014e-3a4a-523a-8d26-eead5e99a957",
+         "ecobalyse_name" : "Soja Origine Inconnue",
          "id" : "en:soya-bean",
          "is_in_taxonomy" : 1,
          "percent" : 10,
@@ -124,11 +220,11 @@
    "ingredients_sweeteners_n" : 0,
    "ingredients_tags" : [
       "en:soya-bean",
-      "en:vegetable",
-      "en:pod-and-seed-vegetable",
-      "en:legume",
       "en:pulse",
-      "en:soya"
+      "en:soya",
+      "en:legume",
+      "en:pod-and-seed-vegetable",
+      "en:vegetable"
    ],
    "ingredients_text" : "soy beans 30%, cooked soy beans 25%, soy beans powder 20%, cut freeze dried soy beans 15%, soy beans flour 10%",
    "ingredients_with_specified_percent_n" : 5,
@@ -137,10 +233,8 @@
    "ingredients_with_unspecified_percent_sum" : 0,
    "ingredients_without_ciqual_codes" : [],
    "ingredients_without_ciqual_codes_n" : 0,
-   "ingredients_without_ecobalyse_ids" : [
-      "en:soya-bean"
-   ],
-   "ingredients_without_ecobalyse_ids_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
    "known_ingredients_n" : 5,
    "lc" : "en",
    "minerals_tags" : [],
@@ -157,6 +251,10 @@
       "en:nutrition-fruits-vegetables-legumes-estimate-from-ingredients",
       "en:nutriscore-2021-same-as-2023",
       "en:nutriscore-2021-a-2023-a",
+      "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-ingredients-matched-between-90-and-100",
+      "en:ecobalyse-api-not-called",
+      "en:forest-footprint-not-computed",
       "en:nutrition-data-per-100g"
    ],
    "nova_group" : 3,
@@ -193,9 +291,9 @@
             "energy" : 82,
             "energy_points" : 0,
             "energy_value" : 82,
-            "fiber" : 13,
+            "fiber" : 9.3,
             "fiber_points" : 5,
-            "fiber_value" : 13,
+            "fiber_value" : 9.3,
             "fruits_vegetables_nuts_colza_walnut_olive_oils" : 55,
             "fruits_vegetables_nuts_colza_walnut_olive_oils_points" : 1,
             "fruits_vegetables_nuts_colza_walnut_olive_oils_value" : 55,
@@ -204,7 +302,9 @@
             "is_fat" : 0,
             "is_water" : 0,
             "negative_points" : 0,
+            "negative_points_max" : 0,
             "positive_points" : 11,
+            "positive_points_max" : 0,
             "proteins" : 20,
             "proteins_points" : 5,
             "proteins_value" : 20,
@@ -273,7 +373,7 @@
                      "points" : 5,
                      "points_max" : 5,
                      "unit" : "g",
-                     "value" : 13
+                     "value" : 9.3
                   },
                   {
                      "id" : "fruits_vegetables_legumes",
@@ -361,7 +461,7 @@
                "points" : 5,
                "points_max" : 5,
                "unit" : "g",
-               "value" : 13
+               "value" : 9.3
             },
             {
                "id" : "fruits_vegetables_legumes",
@@ -417,13 +517,29 @@
                "unit" : "% vol",
                "value" : 0
             },
+            "alpha-linolenic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 1.29
+            },
+            "beta-carotene" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 1.3e-05
+            },
             "calcium" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.22
+               "value" : 0.277
             },
             "carbohydrates" : {
                "modifier" : "~",
@@ -431,7 +547,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 20.8
+               "value" : 20.9
             },
             "cholesterol" : {
                "modifier" : "~",
@@ -447,7 +563,31 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00088
+               "value" : 0.00166
+            },
+            "crude-ash" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "%",
+               "value" : 4.87
+            },
+            "docosahexaenoic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "eicosapentaenoic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "energy" : {
                "source" : "packaging",
@@ -462,7 +602,8 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "kcal",
-               "value" : 419.2
+               "value" : 441,
+               "value_computed" : 426.5
             },
             "energy-kj" : {
                "source" : "packaging",
@@ -484,7 +625,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 13
+               "value" : 9.3
             },
             "fruits-vegetables-legumes" : {
                "modifier" : "~",
@@ -502,6 +643,14 @@
                "unit" : "%",
                "value" : 55
             },
+            "iodine" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 3.3e-06
+            },
             "iron" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -510,13 +659,29 @@
                "unit" : "g",
                "value" : 0.0157
             },
+            "lauric-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.017
+            },
+            "linoleic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 9.04
+            },
             "magnesium" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.253
+               "value" : 0.28
             },
             "manganese" : {
                "modifier" : "~",
@@ -524,7 +689,47 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00226
+               "value" : 0.00252
+            },
+            "monounsaturated-fat" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 4.4
+            },
+            "myristic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.055
+            },
+            "oleic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 4.35
+            },
+            "palmitic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 2.1
+            },
+            "pantothenic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.00079
             },
             "phosphorus" : {
                "modifier" : "~",
@@ -532,7 +737,15 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.586
+               "value" : 0.704
+            },
+            "phylloquinone" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 4.7e-05
             },
             "polyols" : {
                "modifier" : "~",
@@ -542,13 +755,21 @@
                "unit" : "g",
                "value" : 0.5
             },
+            "polyunsaturated-fat" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 11.3
+            },
             "potassium" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 1.74
+               "value" : 1.8
             },
             "proteins" : {
                "source" : "packaging",
@@ -572,6 +793,14 @@
                "unit" : "g",
                "value" : 0
             },
+            "selenium" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 8.8e-06
+            },
             "sodium" : {
                "source" : "packaging",
                "source_index" : 0,
@@ -586,6 +815,14 @@
                "source_per" : "100g",
                "unit" : "g",
                "value" : 12.3
+            },
+            "stearic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.71
             },
             "sucrose" : {
                "modifier" : "~",
@@ -602,13 +839,45 @@
                "unit" : "g",
                "value" : 1.5
             },
+            "vitamin-a" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 1.08e-06
+            },
+            "vitamin-b1" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.00087
+            },
+            "vitamin-b12" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-b2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.00087
+            },
             "vitamin-b6" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0004
+               "value" : 0.00038
             },
             "vitamin-c" : {
                "modifier" : "~",
@@ -618,6 +887,30 @@
                "unit" : "g",
                "value" : 0.006
             },
+            "vitamin-d" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d3" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
             "vitamin-e" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -626,13 +919,21 @@
                "unit" : "g",
                "value" : 0.00085
             },
+            "vitamin-pp" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0.00162
+            },
             "water" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 7.77
+               "value" : 8.54
             },
             "zinc" : {
                "modifier" : "~",
@@ -640,7 +941,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.00295
+               "value" : 0.00489
             }
          },
          "per" : "100g",
@@ -698,17 +999,29 @@
                   "value" : 0,
                   "value_string" : "0"
                },
+               "alpha-linolenic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 1.29,
+                  "value_string" : "1.29"
+               },
+               "beta-carotene" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 1.3e-05,
+                  "value_string" : "1.3e-05"
+               },
                "calcium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.22,
-                  "value_string" : "0.22"
+                  "value" : 0.277,
+                  "value_string" : "0.277"
                },
                "carbohydrates" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 20.8,
-                  "value_string" : "20.8"
+                  "value" : 20.9,
+                  "value_string" : "20.9"
                },
                "cholesterol" : {
                   "modifier" : "~",
@@ -719,34 +1032,58 @@
                "copper" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00088,
-                  "value_string" : "0.00088"
+                  "value" : 0.00166,
+                  "value_string" : "0.00166"
+               },
+               "crude-ash" : {
+                  "modifier" : "~",
+                  "unit" : "%",
+                  "value" : 4.87,
+                  "value_string" : "4.87"
+               },
+               "docosahexaenoic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "eicosapentaenoic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "energy" : {
                   "modifier" : "~",
                   "unit" : "kJ",
-                  "value" : 419,
-                  "value_string" : "419"
+                  "value" : 1840,
+                  "value_string" : "1840"
                },
                "energy-kcal" : {
+                  "modifier" : "~",
                   "unit" : "kcal",
-                  "value_computed" : 419.2
+                  "value" : 441,
+                  "value_computed" : 426.5,
+                  "value_string" : "441"
                },
                "energy-kj" : {
+                  "modifier" : "~",
                   "unit" : "kJ",
-                  "value_computed" : 1751
+                  "value" : 1840,
+                  "value_computed" : 1783,
+                  "value_string" : "1840"
                },
                "fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 19.2,
-                  "value_string" : "19.2"
+                  "value" : 19.9,
+                  "value_string" : "19.9"
                },
                "fiber" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 13,
-                  "value_string" : "13"
+                  "value" : 9.3,
+                  "value_string" : "9.3"
                },
                "fruits-vegetables-legumes" : {
                   "modifier" : "~",
@@ -760,29 +1097,83 @@
                   "value" : 55,
                   "value_string" : "55"
                },
+               "iodine" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 3.3e-06,
+                  "value_string" : "3.3e-06"
+               },
                "iron" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.0157,
                   "value_string" : "0.0157"
                },
+               "lauric-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.017,
+                  "value_string" : "0.017"
+               },
+               "linoleic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 9.04,
+                  "value_string" : "9.04"
+               },
                "magnesium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.253,
-                  "value_string" : "0.253"
+                  "value" : 0.28,
+                  "value_string" : "0.28"
                },
                "manganese" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00226,
-                  "value_string" : "0.00226"
+                  "value" : 0.00252,
+                  "value_string" : "0.00252"
+               },
+               "monounsaturated-fat" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 4.4,
+                  "value_string" : "4.4"
+               },
+               "myristic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.055,
+                  "value_string" : "0.055"
+               },
+               "oleic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 4.35,
+                  "value_string" : "4.35"
+               },
+               "palmitic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 2.1,
+                  "value_string" : "2.1"
+               },
+               "pantothenic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.00079,
+                  "value_string" : "0.00079"
                },
                "phosphorus" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.586,
-                  "value_string" : "0.586"
+                  "value" : 0.704,
+                  "value_string" : "0.704"
+               },
+               "phylloquinone" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 4.7e-05,
+                  "value_string" : "4.7e-05"
                },
                "polyols" : {
                   "modifier" : "~",
@@ -790,37 +1181,61 @@
                   "value" : 0.5,
                   "value_string" : "0.5"
                },
+               "polyunsaturated-fat" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 11.3,
+                  "value_string" : "11.3"
+               },
                "potassium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 1.74,
-                  "value_string" : "1.74"
+                  "value" : 1.8,
+                  "value_string" : "1.8"
                },
                "proteins" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 34.5,
-                  "value_string" : "34.5"
+                  "value" : 36.5,
+                  "value_string" : "36.5"
                },
                "salt" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0075,
-                  "value_computed" : 0.0075,
-                  "value_string" : "0.0075"
+                  "value" : 0.005,
+                  "value_computed" : 0.005,
+                  "value_string" : "0.005"
+               },
+               "saturated-fat" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 2.88,
+                  "value_string" : "2.88"
+               },
+               "selenium" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 8.8e-06,
+                  "value_string" : "8.8e-06"
                },
                "sodium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.003,
-                  "value_computed" : 0.003,
-                  "value_string" : "0.003"
+                  "value" : 0.002,
+                  "value_computed" : 0.002,
+                  "value_string" : "0.002"
                },
                "starch" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 12.3,
                   "value_string" : "12.3"
+               },
+               "stearic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.71,
+                  "value_string" : "0.71"
                },
                "sucrose" : {
                   "modifier" : "~",
@@ -834,11 +1249,35 @@
                   "value" : 7.33,
                   "value_string" : "7.33"
                },
+               "vitamin-a" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 1.08e-06,
+                  "value_string" : "1.08e-06"
+               },
+               "vitamin-b1" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.00087,
+                  "value_string" : "0.00087"
+               },
+               "vitamin-b12" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-b2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.00087,
+                  "value_string" : "0.00087"
+               },
                "vitamin-b6" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0004,
-                  "value_string" : "0.0004"
+                  "value" : 0.00038,
+                  "value_string" : "0.00038"
                },
                "vitamin-c" : {
                   "modifier" : "~",
@@ -846,23 +1285,47 @@
                   "value" : 0.006,
                   "value_string" : "0.006"
                },
+               "vitamin-d" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
                "vitamin-e" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.00085,
                   "value_string" : "0.00085"
                },
+               "vitamin-pp" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0.00162,
+                  "value_string" : "0.00162"
+               },
                "water" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 7.77,
-                  "value_string" : "7.77"
+                  "value" : 8.54,
+                  "value_string" : "8.54"
                },
                "zinc" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.00295,
-                  "value_string" : "0.00295"
+                  "value" : 0.00489,
+                  "value_string" : "0.00489"
                }
             },
             "per" : "100g",

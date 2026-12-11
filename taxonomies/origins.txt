@@ -115,6 +115,10 @@ synonyms:tr: Güneydoğu, Güney Doğu
 synonyms:tr: Doğu Merkezi, Doğu Merkez
 synonyms:tr: Batı Merkezi, Batı Merkez
 
+synonyms:fr: FAO, FAO n°, Zone FAO, Zone FAO n°
+synonyms:it: FAO, FAO n°, Zona FAO, Zona FAO n°
+synonyms:es: FAO, FAO n°, Zona FAO, Zona FAO n°, Zona de captura FAO, Zona de captura FAO n°
+
 # Unknown origin: no value has been entered (it's possible that there is one specified on the product but that we don't have the data)
 en: Unknown
 af: Onbekend
@@ -4196,6 +4200,82 @@ en: The Alps, Alps
 de: Die Alpen, Alpen
 wikidata:en: Q1286
 
+en: Nordic countries, Nordics, Nordic region
+an: países nordicos
+ar: دول الشمال
+az: Skandinav ölkələri
+be: Краіны Паўночнай Еўропы
+bg: Скандинавски страни
+bn: নর্ডীয় রাষ্ট্রসমূহ
+bs: Nordijska regija
+ca: països nòrdics
+cs: Severské státy
+cy: Y Gwledydd Nordig
+da: Norden, de nordiske lande
+de: Nordische Länder
+el: Νορδικές χώρες
+eo: Nordio, Nordiaj landoj, Nordia regiono
+es: países nórdicos
+et: Põhjamaad
+eu: Eskandinaviako herrialdeak
+fa: سرزمین‌های شمالی
+fi: Pohjoismaat
+fo: Norðurlond
+fr: pays nordiques
+ga: Na Stáit Nordacha
+gl: países nórdicos
+gv: Çheeraghyn Nordagh
+hi: नॉर्डिक देश
+hr: Nordijska regija
+hu: északi országok
+hy: Հյուսիսային Եվրոպայի երկրներ
+ia: Paises nordic
+id: Negara-negara Nordik
+io: Nordia
+is: Norðurlöndin
+it: Paesi nordici
+ja: 北欧
+jv: Negara Nordik
+kl: Nunat Avannarliit
+ko: 노르딕 국가
+ku: welatên skandînavî
+lb: Nordesch Länner
+lt: Šiaurės šalys
+lv: Ziemeļvalstis
+mg: Firenena nôrdika
+mk: Нордиски земји
+ml: നോർഡിക് രാജ്യങ്ങൾ
+ms: Negara-negara Nordic
+mt: Pajjiżi Nordiċi
+nb: Norden, de nordiske landene
+nl: Noordse landen
+nn: Norden
+pl: Kraje nordyckie
+pt: Países nórdicos
+ro: țările nordice
+ru: страны Северной Европы
+sc: Paisos nòrdicos
+sd: نورڊڪ ملڪ
+se: Davviriikkat
+sh: Nordijska regija
+sk: Severské štáty
+sl: nordijske države
+sq: Vendet Nordike
+sr: Нордијске земље
+sv: Norden, de nordiska länderna
+ta: நோர்டிக் நாடுகள்
+te: నార్డిక్ దేశాలు
+th: กลุ่มนอร์ดิก
+tl: Mga bansang Nordiko
+tr: İskandinav ülkeleri
+uk: Скандинавські країни
+ur: شمالی ممالک
+vi: Các nước Bắc Âu
+zh: 北欧五国, 北歐五國
+comment:en: While most of the Nordics are in/on Europe, not all of it is, so this shouldn’t be made a child of en:europe.
+description:en: Region consisting of the five sovereign countries of Denmark, Finland, Iceland, Norway, and Sweden, as well as the autonomous territories/regions of the Åland isles, Faroe Islands, and Greenland.
+wikidata:en: Q52062
+
 # ************************************************************
 
 #                           Country regions
@@ -5555,11 +5635,19 @@ en: France overseas
 en: Guadeloupe
 xx: Guadeloupe
 
+# Réunion, French Guiana, Martinique and Mayotte are defined in countries.txt,
+# we only add the en:france-overseas parent here (same canonical names as in countries.txt)
 < en: Africa
 < en: France overseas
-en: Réunion Island
-xx: Réunion Island
-fr: Île de la Réunion
+en: Réunion
+
+< en: Africa
+< en: France overseas
+en: Mayotte
+
+< en: Central America
+< en: France overseas
+en: Martinique
 
 < en: Central America
 < en: France overseas
@@ -5568,7 +5656,8 @@ xx: French Antilles
 fr: Antilles françaises
 
 < en: France overseas
-en: French Guyana
+en: French Guiana, French Guyana
+fr: Guyane
 
 # Canada provinces/territories
 
@@ -5739,11 +5828,110 @@ xx: Nordrhein-Westfalen
 de: Nordrhein-Westfalen
 pl: Nadrenia Północna-Westfalia
 
-< en: germany
-en: Rheinland-Pfalz
+< en: Germany
+en: Rhineland-Palatinate, Rheinland-Pfalz
 xx: Rheinland-Pfalz
+af: Rynland-Palts
+am: ራይንላንት-ፕፋልጽ
+an: Renania-Palatinato
+ar: راينلند بالاتينات
+ay: Rheinland-Pfalz suyu
+az: Reynland-Pfalts
+ba: Райнланд-Пфальц
+be: Рэйнланд-Пфальц
+bg: Рейнланд-Пфалц
+bn: রাইনলান্ড-ফালৎস
+bs: Porajnje-Falačka
+ca: Renània-Palatinat
+ce: Рейнланд-Пфальц
+cs: Porýní-Falc
+cv: Рейнланд-Пфальц
 de: Rheinland-Pfalz
+el: Ρηνανία-Παλατινάτο
+eo: Rejnlando-Palatinato
+es: Renania-Palatinado
+eu: Renania-Palatinatua
+fa: راینلاند-فالتس
+fr: Rhénanie-Palatinat
+fy: Rynlân-Palts
+gl: Renania-Palatinado
+gn: Rrenania-Palatinado
+gu: રાઈનલેન્ડ-પેલેટિનેટ
+gv: Çheer ny Rhiney as y Phalateenaght
+hi: राइनलांड-प्फ़ाल्त्स
+hr: Falačko Porajnje
+hu: Rajna-vidék-Pfalz
+hy: Ռայնլանդ Պֆալց
+ia: Rhenania Palatina
+ie: Rheinland-Palatinia
+io: Rhenlando-Palatenio
+is: Rínarland-Pfalz
+it: Renania-Palatinato
+ja: ラインラント＝プファルツ州
+ka: Რაინლანდ-პფალცი
+kk: Рейнланд-Пфальц
+kn: ರೈನ್ ಲ್ಯಾಂಡ್-ಪಲಟಿನೇಟ್
+ko: 라인란트팔츠주
+ks: رایِنلینٛڈ-پَلیٹِنیٹ
+la: Rhenania et Palatinatus
+li: Rienland-Palts
+lt: Reino kraštas-Pfalcas
+lv: Reinzeme-Pfalca
+mk: Рајнска област-Пфалц
+ml: റൈൻലാൻഡ്-പലാറ്റിനേറ്റ്
+mn: Райнланд-Пфальц
+mr: र्‍हाइनलांड-फाल्त्स
+ne: राइनल्यान्ड पालाटिनेट
+nl: Rijnland-Palts
+oc: Renània-Palatinat
+os: Рейнланд-Пфальц
 pl: Nadrenia-Palatynat
+pt: Renânia-Palatinado
+rm: Renania-Palatinat
+ro: Renania-Palatinat
+ru: Рейнланд-Пфальц
+sc: Renània-Palatinadu
+sd: رائن لينڊ پئليٽينيٽ
+sh: Porajnje-Falačka
+si: රයින්ලන්ඩ් පිෆආල්ස්
+sk: Porýnie-Falcko
+sl: Porenje - Pfalška
+sr: Рајна-Палатинат
+sw: Rhine-Palatino
+ta: ரைன்லாந்து-பலென்டினேட்
+te: రైన్లాండ్-పాలాటినేట్
+tg: Райнланд-Пфалс
+th: รัฐไรน์ลันท์-ฟัลทซ์
+tl: Renania-Palatinado
+tr: Renanya-Palatina
+tt: Райнланд-Пфальц
+uk: Рейнланд-Пфальц
+ur: رائن لینڈ-پلاتینیت
+vo: Rinän-Palzän
+yi: ריינלאנד-פאלץ
+yo: Rhineland-Palatinate
+zh: 莱茵兰-普法尔茨州
+iso:en: DE-RP
+nuts:en: DEB
+osm_relation:en: 62341
+wikidata:en: Q1200
+
+< en: Rhineland-Palatinate
+en: Gerolstein
+xx: Gerolstein
+ar: غيرولشتاين
+ce: Герольштайн
+de: Gerolstein
+fa: گرول‌اشتاین
+ja: ゲロルシュタイン
+ka: Გეროლშტაინი
+ru: Герольштайн
+sr: Геролштајн
+tt: Герольштайн
+uk: Герольштайн
+zh: 盖罗尔施泰因
+osm_relation:en: 1074556
+wikidata:en: Q389985
 
 < en: germany
 en: Saarland
@@ -5912,16 +6100,87 @@ es: Galicia
 en: Castile and León
 es: Castilla y León
 
-
-
 # Denmark origins
 
-< en: denmark
+< en: Denmark
 en: Samsø
 xx: Samsø
 da: Samsø
 wikidata:en: Q216422
 wikipedia:en: https://en.wikipedia.org/wiki/Sams%C3%B8
+
+< en: Denmark
+en: Central Denmark Region, Central Denmark
+xx: Region Midtjylland
+an: Rechión de Chutlandia Central
+ar: إقليم ميديولند
+az: Mərkəzi Yutlandiya
+ba: Үҙәк Ютландия
+be: Цэнтральная Ютландыя
+bg: Централна Ютландия
+bn: কেন্দ্রিয় ডেনমার্ক অঞ্চল
+br: Kreizjutland
+bs: Centralna Danska
+ca: Regió de Midtjylland
+ce: Йуккъера Ютланди
+da: Region Midtjylland
+de: Mitteljütland
+el: Περιφέρεια Κεντρικής Δανίας
+eo: Regiono Meza Jutlando
+es: Jutlandia Central
+et: Kesk-Jüütimaa
+eu: Erdialdeko Jutlandia
+fa: میدیولند
+fi: Keski-Jyllannin alue
+fo: Región Miðjútland
+fr: Jutland-Central
+gu: સેન્ટ્રલ ડેનમાર્ક પ્રાંત
+hi: मध्य डेनमार्क प्रदेश
+hr: Središnji Jutland
+hu: Midtjylland régió
+hy: Կենտրոնական Յուտլանդիա տարածաշրջան
+is: Mið-Jótland
+it: Jutland centrale
+ja: 中央ユラン地域
+ka: Ცენტრალური იუტლანდიის რეგიონი
+kk: Орталық Ютландия
+kn: ಸೆಂಟ್ರಲ್ ಡೆನ್ಮಾರ್ಕ್ ಪ್ರದೇಶ
+ko: 중앙윌란 지역
+la: Iutia Centralis
+lt: Vidurio Jutlandijos regionas
+lv: Vidusjitlandes reģions
+mk: Средна Данска
+mr: सेंट्रल डेनमार्क प्रदेश
+nl: Midden-Jutland
+oc: Jutlàndia Centrala
+os: Центрон Ютланди
+pl: Jutlandia Środkowa
+pt: Jutlândia Central
+ro: Regiunea Midtjylland
+ru: Центральная Ютландия
+se: Gaska-Jyllándda regiuvdna
+sh: Središnji Jylland
+si: මද්‍යම ඩෙන්මාර්ක් කලාපය
+sq: Rajoni i Danimarkës Qendrore
+sr: Средишња Данска
+sv: Region Mittjylland
+ta: சென்ட்ரல் டென்மார்க் பகுதி
+te: సెంట్ర్రల్ డెన్మార్క్ ప్రాంతం
+tg: Ютландияи Марказӣ
+th: เขตเซนทรัลเดนหมาก
+tr: Merkezi Danimarka Bölgesi
+tt: Үзәк Ютландия
+uk: Центральна Ютландія
+ur: وسطی ڈنمارک علاقہ
+vi: Trung Jutland
+zh: 中日德兰大区
+wikidata:en: Q26586
+
+< en: Central Denmark Region
+en: Denice spring, The Denice spring
+xx: Denicekilden, Denice
+da: Denicekilden
+sv: Denice källan, Denice källan nära Brande i Jylland
 
 # Finland origins
 
@@ -5964,6 +6223,18 @@ xx: Österlen
 sv: Österlen
 wikidata:en: Q298465
 wikipedia:en: https://en.wikipedia.org/wiki/%C3%96sterlen
+
+< en: Scania
+en: Ramlösa hälsobrunn
+xx: Ramlösa hälsobrunn
+sv: Ramlösa hälsobrunn
+wikidata:en: Q9361026
+wikipedia:en: https://en.wikipedia.org/wiki/Raml%C3%B6sa_H%C3%A4lsobrunn
+wikipedia:sv: https://sv.wikipedia.org/wiki/Raml%C3%B6sa_h%C3%A4lsobrunn
+
+< en: Ramlösa hälsobrunn
+en: Döbelius spring
+sv: Döbelius källa
 
 < en: sweden
 xx: Tibro
@@ -6827,6 +7098,7 @@ ur: بحر منجمد شمالی
 vi: Bắc Băng Dương
 zh: 北冰洋
 wikidata:en: Q788
+#wikidata:en: Q18720635 - similar duplicated item on wikidata
 
 en: Atlantic Ocean, Atlantic
 af: Atlantiese Oseaan
@@ -7319,6 +7591,7 @@ fr: Océan Atlantique Centre-Est, FAO 34, FAO N°34
 hr: ribolovno područje FAO 34
 sl: FAO ribolovno območje 34
 wikidata:en: Q43181427
+#wikidata:en: Q18783324 - similar duplicated item on wikidata
 
 en: Mediterranean and Black Sea
 xx: FAO 37
@@ -7413,6 +7686,7 @@ xx: FAO 37.2
 < en: Mediterranean Sea
 en: Eastern Mediterranean
 xx: FAO 37.3
+sv: Östra Medelhavet
 
 < xx: FAO 37
 xx: FAO 37.4
@@ -7426,6 +7700,7 @@ wikidata:en: Q35367
 < en: Atlantic Ocean
 en: Southwest Atlantic Ocean
 xx: FAO 41
+wikidata:en: Q18783377
 
 < xx: FAO 41
 xx: FAO 41.1
@@ -7473,10 +7748,12 @@ xx: FAO 41.3.3
 en: Southeast Atlantic Ocean
 xx: FAO 47
 fr: Océan Atlantique Sud-Est, FAO 47, FAO N°47
+wikidata:en: Q18783378
 
 < en: Atlantic Ocean
 en: Antartic Atlantic Ocean
 xx: FAO 48
+wikidata:en: Q18783379
 
 en: Indian Ocean
 af: Indiese Oseaan
@@ -7530,6 +7807,7 @@ wikidata:en: Q1239
 en: Western Indian Ocean
 xx: FAO 51
 fr: Océan Indien Ouest, zone de pêche FAO N051, Zone FAO N051, Océan Indien Occidental
+wikidata:en: Q18783380
 
 < en: Western Indian Ocean
 xx: FAO 51.1

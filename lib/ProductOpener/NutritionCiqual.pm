@@ -24,12 +24,12 @@ ProductOpener::NutritionCiqual - load data from the Ciqual nutritional database
 
 =head1 DESCRIPTION
 
-A copy of the Ciqual database is in external-data/ciqual/calnut
+A copy of the Ciqual 2025 table is in external-data/ciqual/ciqual
 
 The present data and information are made available to the public by the French Agency for Food, Environmental and Occupational Health & Safety (ANSES).
 They must not be reproduced in any form without clear indication of the source:
 
-"Anses. 2020. Ciqual French food composition table."
+"Anses. 2025. Ciqual French food composition table."
 
 https://ciqual.anses.fr/
 
@@ -59,6 +59,8 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Store qw/:all/;
 use ProductOpener::Tags qw/canonicalize_taxonomy_tag/;
 use ProductOpener::Numbers qw/convert_string_to_number/;
+use ProductOpener::Nutrition
+	qw/compute_energy_from_nutrients_for_nutrients_set convert_sodium_to_salt convert_salt_to_sodium/;
 
 use Storable qw(dclone freeze);
 use Text::CSV();
@@ -76,23 +78,21 @@ Hash table with the Ciqual ingredient id as a key, mapped to a hash of Open Food
 
 =head2 load_ciqual_data()
 
-Loads the Ciqual table + the Ciqual CALNUT extended table.
+Loads the Ciqual table.
+
+We do not use the Ciqual CALNUT table (that fills the missing values of the Ciqual table),
+as there is no CALNUT table for Ciqual 2025.
 
 =cut
 
 sub load_ciqual_data() {
 
-	# First, load Ciqual table that contains some nutrients for all Ciqual categories
 	load_ciqual_table();
-
-	# Then, load the extended Ciqual CALNUT table that contains all nutrients but only for some Ciqual categories
-	# If we have data in CALNUT, it overrides the possibly partial data we may have loaded from the Ciqual table
-	load_ciqual_calnut_table();
 
 	return;
 }
 
-# Unit factors used by both functions to load Ciqual and CALNUT tables
+# Unit factors to convert Ciqual values to grams (or kJ / kcal for energy)
 
 my %unit_factor = (
 	'g' => 1,
@@ -105,31 +105,70 @@ my %unit_factor = (
 
 =head2 load_ciqual_table()
 
-Loads the Ciqual table. Some Ciqual categories may have missing values for some nutrients.
+Loads the Ciqual table (external-data/ciqual/ciqual/CIQUAL.csv, a link to the current version).
+Some Ciqual categories may have missing values for some nutrients.
 
 =cut
 
 sub load_ciqual_table() {
-	my $ciqual_csv_file = $data_root . "/external-data/ciqual/ciqual/CIQUAL.csv";
-	my $ciqual_version_file = $data_root . "/external-data/ciqual/ciqual/CIQUAL_version.txt";
+	my $ciqual_dir = $data_root . "/external-data/ciqual/ciqual";
 
-	my $rows_ref = [];
+	open(my $version_fh, '<:encoding(UTF-8)', "$ciqual_dir/CIQUAL_version.txt")
+		or die("Cannot open $ciqual_dir/CIQUAL_version.txt: " . $! . "\n");
+	chomp(my $ciqual_version = <$version_fh>);
+	close($version_fh);
+
+	$log->info("Loading Ciqual data", {version => $ciqual_version}) if $log->is_info();
+
+	_load_ciqual_csv_file("$ciqual_dir/CIQUAL.csv");
+
+	return;
+}
+
+=head2 _load_ciqual_csv_file ($ciqual_csv_file)
+
+Loads the nutrient values of a Ciqual CSV file (English version, tab separated) into %ciqual_data.
+
+Dies if a nutrient column is not recognized by the nutrients taxonomy and is not explicitly ignored.
+
+=cut
+
+sub _load_ciqual_csv_file ($ciqual_csv_file) {
+
+	# If the table contains nutrients that we cannot recognize with the nutrients taxonomy,
+	# this function will die, unless we explicitly ignore them here.
+	# This is to make sure that we do not miss any nutrients that we should recognize, especially when a new version of the CIQUAL table is released.
+	my %nutrients_that_can_be_ignored = (
+		"Protein, crude, N x 6.25" => 1,
+		"Organic acids" => 1,
+		# vitamin-a is the vitamin A activity (retinol equivalent), that includes retinol and beta-carotene
+		"Retinol" => 1,
+		# vitamin-k is vitamin K1, there is no vitamin K2 in the nutrients taxonomy
+		"Vitamin K2" => 1,
+		# vitamin-b9 is the total folates
+		"Vitamin B9 or total folates, dietary folate equivalents, DFE" => 1,
+		"Intrinsic folate" => 1,
+		"Folic acid (enrichment)" => 1,
+	);
+
+	# Nutrients whose Ciqual name is not a synonym in the nutrients taxonomy
+	my %nutrient_ids_for_ciqual_names = (
+		"Vitamin A activity, retinol equivalent" => "vitamin-a",
+		"Vitamin B9 or total folates" => "vitamin-b9",
+		"Alpha-tocopherol (vitamine E)" => "vitamin-e",
+	);
+
+	# Nutrients that are in several columns that are never filled for the same food:
+	# the Ciqual 2025 table has vitamin E in an "Alpha-tocopherol" column for some foods, and in a "Vitamin E" column for others.
+	# We use the first column that has a value.
+	my %nutrients_in_several_columns = ("vitamin-e" => 1,);
 
 	my $encoding = "UTF-8";
 
-	open(my $version_file, "<:encoding($encoding)", $ciqual_version_file)
-		or die("Cannot open $ciqual_version_file: " . $! . "\n");
-	chomp(my $ciqual_version = <$version_file>);
-	close($version_file);
-
-	$log->debug("opening ciqual CSV file", {file => $ciqual_csv_file, version => $ciqual_version})
+	$log->debug("opening ciqual CSV file", {file => $ciqual_csv_file})
 		if $log->is_debug();
 
-	# alim_grp_code	alim_ssgrp_code	alim_ssssgrp_code	alim_grp_nom_eng	alim_ssgrp_nom_eng	alim_ssssgrp_nom_eng	alim_code	alim_nom_eng	alim_nom_sci	Energy, Regulation EU No 1169/2011 (kJ/100g)	Energy, Regulation EU No 1169/2011 (kcal/100g)	Energy, N x Jones' factor, with fibres (kJ/100g)	Energy, N x Jones' factor, with fibres (kcal/100g)	Water (g/100g)	Protein (g/100g)	Protein, crude, N x 6.25 (g/100g)	Carbohydrate (g/100g)	Fat (g/100g)	Sugars (g/100g)	fructose (g/100g)	galactose (g/100g)	glucose (g/100g)	lactose (g/100g)	maltose (g/100g)	sucrose (g/100g)	Starch (g/100g)	Fibres (g/100g)	Polyols (g/100g)	Ash (g/100g)	Alcohol (g/100g)	Organic acids (g/100g)	FA saturated (g/100g)	FA mono (g/100g)	FA poly (g/100g)	FA 4:0 (g/100g)	FA 6:0 (g/100g)	FA 8:0 (g/100g)	FA 10:0 (g/100g)	FA 12:0 (g/100g)	FA 14:0 (g/100g)	FA 16:0 (g/100g)	FA 18:0 (g/100g)	FA 18:1 n-9 cis (g/100g)	FA 18:2 9c,12c (n-6) (g/100g)	FA 18:3 c9,c12,c15 (n-3) (g/100g)	FA 20:4 5c,8c,11c,14c (n-6) (g/100g)	FA 20:5 5c,8c,11c,14c,17c (n-3) EPA (g/100g)	FA 22:6 4c,7c,10c,13c,16c,19c (n-3) DHA (g/100g)	Cholesterol (mg/100g)	Salt (g/100g)	Calcium (mg/100g)	Chloride (mg/100g)	Copper (mg/100g)	Iron (mg/100g)	Iodine (µg/100g)	Magnesium (mg/100g)	Manganese (mg/100g)	Phosphorus (mg/100g)	Potassium (mg/100g)	Selenium (µg/100g)	Sodium (mg/100g)	Zinc (mg/100g)	Retinol (µg/100g)	Beta-carotene (µg/100g)	Vitamin D (µg/100g)	Vitamin E (mg/100g)	Vitamin K1 (µg/100g)	Vitamin K2 (µg/100g)	Vitamin C (mg/100g)	Vitamin B1 or Thiamin (mg/100g)	Vitamin B2 or Riboflavin (mg/100g)	Vitamin B3 or Niacin (mg/100g)	Vitamin B5 or Pantothenic acid (mg/100g)	Vitamin B6 (mg/100g)	Vitamin B9 or Folate (µg/100g)	Vitamin B12 (µg/100g)
-
-	my $csv_options_ref = {binary => 1, sep_char => "\t"};    # should set binary attribute.
-
-	my $csv = Text::CSV->new($csv_options_ref)
+	my $csv = Text::CSV->new({binary => 1, sep_char => "\t", auto_diag => 1})
 		or die("Cannot use CSV: " . Text::CSV->error_diag());
 
 	if (open(my $io, "<:encoding($encoding)", $ciqual_csv_file)) {
@@ -139,22 +178,58 @@ sub load_ciqual_table() {
 		# this array will contain hashmaps with a column number, corresponding nid and unit
 		my @nutrients = ();
 		my $col = 0;
+		# nutrient names we could not recognize, and nutrient ids already used by a column
+		my @unrecognized_nutrients = ();
+		my %columns_for_nid = ();
 
 		# read headers to populate @nutrients, corresponding to each columns
 		foreach my $nutrient (@$header_row_ref) {
-			# Energy, Regulation EU No 1169/2011 (kJ/100g)	Energy, Regulation EU No 1169/2011 (kcal/100g)
-			# -> Energy
-			$nutrient =~ s/^Energy.*\((.*)$/Energy ($1/;
+			# Normalize header text for both English and French
+			# The 2025 table headers contain line breaks, and units like "(g 100g)" instead of "(g/100g)"
+			$nutrient =~ s/\s+/ /g;
+			$nutrient =~ s/\((\w+) 100 ?g\)/($1\/100g)/;
+			# The 2025 table has a typo in the header of the vitamin A activity: "(µg 100mg)" instead of "(µg 100g)"
+			$nutrient =~ s/\(µg 100mg\)/(µg\/100g)/;
+			$nutrient =~ s/\/100 g/\/100g/g;
 
-			if ($nutrient =~ /\s+\((g|mg|mcg|kj|kcal)\/100g\)/) {
+			# Energy: keep the columns computed with the factors of the EU Regulation 1169/2011 (used on labels)
+			# as energy-kj and energy-kcal, and skip the columns computed with Jones factors
+			if ($nutrient =~ /^Energ/) {
+				if ($nutrient =~ /(Regulation|Règlement).*\((kJ|kcal)\/100g\)/i) {
+					my $unit = lc($2);
+					$nutrient = "energy-$unit ($unit/100g)";
+				}
+				else {
+					$col++;
+					next;
+				}
+			}
+
+			# Some headers have no space before the unit, e.g. "Alpha-tocopherol (vitamine E)(mg 100g)"
+			if ($nutrient =~ /\s*\((g|mg|mcg|µg|kj|kcal)\/100g\)/) {
 				my $nutrient_name = $`;
 				my $unit = $1;
 
-				# Check if we recognize the name of the ingredient
+				if (exists $nutrients_that_can_be_ignored{$nutrient_name}) {
+					$col++;
+					next;
+				}
+
+				# Check if we recognize the name of the nutrient
 				my $exists_in_taxonomy;
-				my $nid = canonicalize_taxonomy_tag("en", "nutrients", $nutrient_name, \$exists_in_taxonomy);
+				my $nid = $nutrient_ids_for_ciqual_names{$nutrient_name};
+				if (defined $nid) {
+					$exists_in_taxonomy = 1;
+				}
+				else {
+					$nid = canonicalize_taxonomy_tag("en", "nutrients", $nutrient_name, \$exists_in_taxonomy);
+					if (!$exists_in_taxonomy) {
+						$nid = canonicalize_taxonomy_tag("fr", "nutrients", $nutrient_name, \$exists_in_taxonomy);
+					}
+				}
 				if ($exists_in_taxonomy) {
 					$nid =~ s/^zz://;
+					push @{$columns_for_nid{$nid}}, $nutrient_name;
 					push @nutrients,
 						{
 						col => $col,
@@ -163,40 +238,70 @@ sub load_ciqual_table() {
 						};
 				}
 				else {
-					# TODO: some nutrients are not automatically recognized yet
-					# (e.g. most fatty acids identified with column names like ag_18_3_a_lino_g)
+					push @unrecognized_nutrients, $nutrient_name;
 				}
 			}
 			$col++;
 		}
 
+		# Die if some columns are not recognized, or if several columns are recognized as the same nutrient
+		# (the value of the last column would silently override the others)
+		my @errors = map {"Unrecognized nutrient in Ciqual CSV $ciqual_csv_file: $_\n"} @unrecognized_nutrients;
+		foreach my $nid (sort keys %columns_for_nid) {
+			if ((scalar @{$columns_for_nid{$nid}} > 1) and (not $nutrients_in_several_columns{$nid})) {
+				push @errors,
+					"Several columns of Ciqual CSV $ciqual_csv_file are the nutrient $nid: "
+					. join(", ", @{$columns_for_nid{$nid}}) . "\n";
+			}
+		}
+		die(join("", @errors)) if @errors;
+
 		my $row_ref;
 
 		while ($row_ref = $csv->getline($io)) {
 			my $ciqual_id = $row_ref->[6];    # alim_code
-			my $name_en = $row_ref->[7];    # FOOD_LABEL
+			my $name = $row_ref->[7];    # FOOD_LABEL
 
-			$ciqual_data{$ciqual_id} = {
-				name_en => $name_en,
-				nutrients => {}
-			};
+			if (!exists $ciqual_data{$ciqual_id}) {
+				$ciqual_data{$ciqual_id} = {
+					name_en => $name,
+					nutrients => {}
+				};
+			}
+			else {
+				$ciqual_data{$ciqual_id}{name_en} = $name;
+			}
+
+			# nutrients whose value is below a limit (e.g. "< 0,5")
+			my %below_limit = ();
 
 			# fetch each nutrients we need
 			foreach my $nutrient_ref (@nutrients) {
 				my $value = $row_ref->[$nutrient_ref->{col}];
 
-				# convert values like < 0.2 to 0.2
-				$value =~ s/^<\s+//;
+				# values like "< 0,5" are below the limit of detection or quantification:
+				# as in the middle bound hypothesis of the Ciqual CALNUT table, we use half of the limit
+				my $is_below_limit = ($value =~ s/^<\s*//);
 
 				# convert "traces" to 0
 				$value =~ s/^traces$/0/;
 
 				# an empty value or a dash - indicates a missing value
-				if (($value ne "") and ($value ne '-')) {
-					$ciqual_data{$ciqual_id}{nutrients}{$nutrient_ref->{nid}}
-						= convert_string_to_number($value) / $unit_factor{$nutrient_ref->{unit}};
+				my $nid = $nutrient_ref->{nid};
+				# for nutrients in several columns, keep the value of the first column that has one
+				my $already_has_value
+					= ($nutrients_in_several_columns{$nid} and defined $ciqual_data{$ciqual_id}{nutrients}{$nid});
+				if (($value ne "") and ($value ne '-') and (not $already_has_value)) {
+					my $number = convert_string_to_number($value) / $unit_factor{$nutrient_ref->{unit}};
+					if ($is_below_limit) {
+						$number = $number / 2;
+						$below_limit{$nid} = 1;
+					}
+					$ciqual_data{$ciqual_id}{nutrients}{$nid} = $number;
 				}
 			}
+
+			_add_missing_ciqual_nutrients($ciqual_data{$ciqual_id}{nutrients}, \%below_limit);
 		}
 	}
 	else {
@@ -205,100 +310,47 @@ sub load_ciqual_table() {
 	return;
 }
 
-=head2 load_ciqual_calnut_table()
+=head2 _add_missing_ciqual_nutrients ($nutrients_ref, $below_limit_ref)
 
-Loads the extended Ciqual CALNUT table. The CALNUT table contains values for all nutrients (with missing values extrapolated),
-but it does not contain data for all CIQUAL categories.
+Computes some key nutrients (used for the Nutri-Score) that are missing in the Ciqual table from the other nutrients:
 
-Documentation of Ciqual CALNUT: https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20CALNUT%202020_doc_FR_2020%2007%2007.pdf
+- energy (kJ and kcal) from fat, carbohydrates, proteins etc. with the factors of the EU Regulation 1169/2011
+- salt from sodium, or sodium from salt
+
+Salt is also computed from sodium when salt is only given as below a limit, as some foods of the Ciqual 2025 table
+have the sodium limit in mg/100g as a salt limit in g/100g (e.g. "< 2" for red wine).
+
+$nutrients_ref is a reference to a hash of nutrient ids to values for 100g, it is modified in place.
+$below_limit_ref is a reference to a hash of the nutrient ids whose value was given as below a limit.
 
 =cut
 
-sub load_ciqual_calnut_table() {
-	my $ciqual_csv_file = $data_root . "/external-data/ciqual/calnut/CALNUT.csv.0";
-	my $ciqual_version_file = $data_root . "/external-data/ciqual/calnut/CALNUT_version.txt";
+sub _add_missing_ciqual_nutrients ($nutrients_ref, $below_limit_ref) {
 
-	my $rows_ref = [];
-
-	my $encoding = "UTF-8";
-
-	open(my $version_file, "<:encoding($encoding)", $ciqual_version_file)
-		or die("Cannot open $ciqual_version_file: " . $! . "\n");
-	chomp(my $ciqual_version = <$version_file>);
-	close($version_file);
-
-	$log->debug("opening ciqual CSV file", {file => $ciqual_csv_file, version => $ciqual_version})
-		if $log->is_debug();
-
-	# alim_code	FOOD_LABEL	HYPOTH	nrj_kj	nrj_kcal	eau_g	sel_g	sodium_mg	magnesium_mg	phosphore_mg	potassium_mg	calcium_mg	manganese_mg	fer_mg	cuivre_mg	zinc_mg	selenium_mcg	iode_mcg	proteines_g	glucides_g	sucres_g	fructose_g	galactose_g	lactose_g	glucose_g	maltose_g	saccharose_g	amidon_g	polyols_g	fibres_g	lipides_g	ags_g	agmi_g	agpi_g	ag_04_0_g	ag_06_0_g	ag_08_0_g	ag_10_0_g	ag_12_0_g	ag_14_0_g	ag_16_0_g	ag_18_0_g	ag_18_1_ole_g	ag_18_2_lino_g	ag_18_3_a_lino_g	ag_20_4_ara_g	ag_20_5_epa_g	ag_20_6_dha_g	retinol_mcg	beta_carotene_mcg	vitamine_d_mcg	vitamine_e_mg	vitamine_k1_mcg	vitamine_k2_mcg	vitamine_c_mg	vitamine_b1_mg	vitamine_b2_mg	vitamine_b3_mg	vitamine_b5_mg	vitamine_b6_mg	vitamine_b12_mcg	vitamine_b9_mcg	alcool_g	acides_organiques_g	cholesterol_mg	alim_grp_code	alim_grp_nom_fr	alim_ssgrp_code	alim_ssgrp_nom_fr	alim_ssssgrp_code	alim_ssssgrp_nom_fr
-
-	my $csv_options_ref = {binary => 1, sep_char => ","};    # should set binary attribute.
-
-	my $csv = Text::CSV->new($csv_options_ref)
-		or die("Cannot use CSV: " . Text::CSV->error_diag());
-
-	if (open(my $io, "<:encoding($encoding)", $ciqual_csv_file)) {
-
-		my $header_row_ref = $csv->getline($io);
-
-		# this array will contain hashmaps with a column number, corresponding nid and unit
-		my @nutrients = ();
-		my $col = 0;
-
-		# read headers to populate @nutrients, corresponding to each columns
-		foreach my $nutrient (@$header_row_ref) {
-			# nrj_kj -> energy-kj_kj
-			$nutrient =~ s/^nrj_(.*)$/energy-$1_$1/;
-
-			if ($nutrient =~ /_(g|mg|mcg|kj|kcal)$/) {
-				my $french_nutrient_name = $`;
-				my $unit = $1;
-
-				# Check if we recognize the name of the ingredient
-				my $exists_in_taxonomy;
-				my $nid = canonicalize_taxonomy_tag("fr", "nutrients", $french_nutrient_name, \$exists_in_taxonomy);
-				if ($exists_in_taxonomy) {
-					$nid =~ s/^zz://;
-					push @nutrients,
-						{
-						col => $col,
-						nid => $nid,
-						unit => $unit,
-						};
-				}
-				else {
-					# TODO: some nutrients are not automatically recognized yet
-					# (e.g. most fatty acids identified with column names like ag_18_3_a_lino_g)
-				}
-			}
-			$col++;
+	# Energy: compute_energy_from_nutrients_for_nutrients_set() expects nutrients in the input sets format
+	if (not defined $nutrients_ref->{"energy-kj"}) {
+		my %nutrients_set = ();
+		foreach my $nid (keys %$nutrients_ref) {
+			$nutrients_set{$nid} = {value => $nutrients_ref->{$nid}};
 		}
-
-		my $row_ref;
-
-		while ($row_ref = $csv->getline($io)) {
-			my $ciqual_id = $row_ref->[0];    # alim_code
-			my $name_fr = $row_ref->[1];    # FOOD_LABEL
-			my $hypothesis = $row_ref->[2];    # HYPOTH: LB / MB / UB  (lower bound, middle bound, upper bound)
-
-			# We select the middle bound value
-			next if $hypothesis ne "MB";
-
-			$ciqual_data{$ciqual_id} = {
-				name_fr => $name_fr,
-				nutrients => {}
-			};
-
-			# fetch each nutrients we need
-			foreach my $nutrient_ref (@nutrients) {
-				$ciqual_data{$ciqual_id}{nutrients}{$nutrient_ref->{nid}}
-					= convert_string_to_number($row_ref->[$nutrient_ref->{col}]) / $unit_factor{$nutrient_ref->{unit}};
+		foreach my $unit ("kJ", "kcal") {
+			my $energy = compute_energy_from_nutrients_for_nutrients_set(\%nutrients_set, $unit);
+			if (defined $energy) {
+				$nutrients_ref->{"energy-" . lc($unit)} = $energy;
 			}
 		}
 	}
-	else {
-		die("Could not open CIQUAL CSV $ciqual_csv_file: $!");
+
+	# Salt and sodium
+	if (defined $nutrients_ref->{sodium}) {
+		if ((not defined $nutrients_ref->{salt}) or ($below_limit_ref->{salt})) {
+			$nutrients_ref->{salt} = convert_sodium_to_salt($nutrients_ref->{sodium});
+		}
 	}
+	elsif (defined $nutrients_ref->{salt}) {
+		$nutrients_ref->{sodium} = convert_salt_to_sodium($nutrients_ref->{salt});
+	}
+
 	return;
 }
 

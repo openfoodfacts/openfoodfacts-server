@@ -71,6 +71,7 @@ BEGIN {
 		&display_product
 		&display_product_api
 		&display_product_history
+		&get_product_history_revisions
 
 		&get_search_field_path_components
 		&get_search_field_title_and_details
@@ -95,8 +96,10 @@ BEGIN {
 		&count_products
 		&add_params_to_query
 		&add_params_and_filters_to_query
+		&generate_query_cache_key
 
 		&process_template
+		&donate_link
 
 		@search_series
 
@@ -141,6 +144,7 @@ use ProductOpener::Missions qw(:all);
 use ProductOpener::MissionsConfig qw(:all);
 use ProductOpener::URL qw(format_subdomain get_owner_pretty_path);
 use ProductOpener::Data qw(:all);
+use ProductOpener::Numbers qw/$number_regexp/;
 use ProductOpener::Text
 	qw(escape_char escape_single_quote_and_newlines get_decimal_formatter get_percent_formatter remove_tags_and_quote);
 use ProductOpener::Nutriscore qw(%points_thresholds compute_nutriscore_grade);
@@ -156,7 +160,7 @@ use ProductOpener::Recipes qw(add_product_recipe_to_set analyze_recipes compute_
 use ProductOpener::PackagerCodes
 	qw($ec_code_regexp %geocode_addresses %packager_codes init_geocode_addresses init_packager_codes);
 use ProductOpener::Export qw(export_csv);
-use ProductOpener::API qw(add_error customize_response_for_product process_api_request process_auth_header sanitize);
+use ProductOpener::API qw(add_error customize_response_for_product process_api_request sanitize);
 use ProductOpener::Units qw/g_to_unit/;
 use ProductOpener::Cache qw/$max_memcached_object_size $memd generate_cache_key get_cache_results set_cache_results/;
 use ProductOpener::Permissions qw/has_permission/;
@@ -172,16 +176,12 @@ use URI::Escape::XS qw/uri_escape/;
 use CGI::Carp qw(fatalsToBrowser);
 use CGI qw(:cgi :cgi-lib :form escapeHTML charset);
 use HTML::Entities;
-use DateTime;
-use DateTime::Locale;
+use DateTime::Lite;
 use MongoDB;
 use Tie::IxHash;
 use JSON::MaybeXS;
 use Text::CSV;
 use XML::Simple;
-use CLDR::Number;
-use CLDR::Number::Format::Decimal;
-use CLDR::Number::Format::Percent;
 use Storable qw(dclone freeze);
 use boolean;
 use Excel::Writer::XLSX;
@@ -302,6 +302,86 @@ $tt = Template->new(
 				# when utf8 flag is set (Template Toolkit handles this with ENCODING => 'UTF-8')
 				return uc(substr($text, 0, 1)) . substr($text, 1);
 			},
+			js => sub {
+				my $text = shift;
+				return '' unless defined $text;
+				# Encode the text as a JSON string for safe inclusion in JavaScript
+				return $json_utf8->encode($text);
+			},
+		},
+		# Global template functions (not filters): e.g. [% encode_json(pointers) %]
+		# Filters stringify refs (ARRAY(0x...)), while a function preserves them,
+		# so structures must go through a function. Uses $json (utf8(0))
+		# to return character strings for TT with ENCODING => 'UTF-8'.
+		# Only pure / static subs live here: no per-request state ($request_ref,
+		# $target_lc, time()). Per-process stash values override these globals.
+		VARIABLES => {
+			encode_json => sub ($var) {
+				return $json->encode($var);
+			},
+			# Note: use late-binding wrappers (not \&foo refs) so that mocks
+			# and redefinitions (e.g. in unit tests) are honored at call time.
+			feature_enabled => sub {
+				return feature_enabled(@_);
+			},
+			# escaping quotes for use in javascript or json
+			# using short names to favour readability
+			esq => sub {escape_char(@_, "\'")},    # esq as escape_single_quote_and_newlines
+			edq => sub {escape_char(@_, '"')},    # edq as escape_double_quote
+			display_icon => sub {
+				return display_icon(@_);
+			},
+			display_date_without_time => sub {
+				return display_date_without_time(@_);
+			},
+			display_date_ymd => sub {
+				return display_date_ymd(@_);
+			},
+			display_date_tag => sub {
+				return display_date_tag(@_);
+			},
+			product_url => sub {
+				return product_url(@_);
+			},
+			product_action_url => sub {
+				return product_action_url(@_);
+			},
+			product_name_brand_quantity => sub {
+				return product_name_brand_quantity(@_);
+			},
+			# These closures read the global $lc at call time, same as before.
+			canonicalize_taxonomy_tag_link => sub ($tagtype, $tag) {
+				return canonicalize_taxonomy_tag_link($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tag => sub ($tagtype, $tag) {
+				return display_taxonomy_tag($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tag_name => sub ($tagtype, $tag) {
+				return display_taxonomy_tag_name($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tags_list => sub ($tagtype, $tags_ref) {
+				if (defined $tags_ref) {
+					return join(", ", map {display_taxonomy_tag($lc, $tagtype, $_)} @$tags_ref);
+				}
+				else {
+					return "";
+				}
+			},
+			round => sub ($var) {
+				# Check if $var is defined and is numeric
+				if (defined $var && $var =~ /^-?\d+(\.\d+)?$/) {
+					return sprintf("%.0f", $var);
+				}
+				else {
+					return;
+				}
+			},
+			sprintf => sub ($var1, $var2) {
+				return sprintf($var1, $var2);
+			},
+			uri_escape => sub ($var) {
+				return uri_escape($var);
+			},
 		},
 	}
 );
@@ -329,6 +409,20 @@ $images_subdomain = format_subdomain('images');
 
 =head1 FUNCTIONS
 
+=head2 donate_link ( $request_ref )
+
+Returns the donate page URL on the host of the request. On Android, a link to another host of the same domain
+is opened in the app, which cannot show the donate page.
+
+=cut
+
+sub donate_link ($request_ref) {
+	my $link = lang("donate_link");
+	my $formatted_subdomain = $request_ref->{formatted_subdomain};
+	$link =~ s{^https?://[^/]+\.\Q$server_domain\E(?=/)}{$formatted_subdomain} if $formatted_subdomain;
+	return $link;
+}
+
 =head2 process_template ( $template_filename , $template_data_ref , $result_content_ref, $request_ref = {} )
 
 Add some functions and variables needed by many templates and process the template with template toolkit.
@@ -341,9 +435,6 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	my $target_lc = $request_ref->{lc} // $lc;
 	# Add functions and values that are passed to all templates
 
-	# Features for each product type
-	$template_data_ref->{feature_enabled} = \&feature_enabled;
-
 	$template_data_ref->{server_options_private_products} = $server_options{private_products};
 	$template_data_ref->{server_options_producers_platform} = $server_options{producers_platform};
 	$template_data_ref->{producers_platform_url} = $request_ref->{producers_platform_url};
@@ -352,6 +443,7 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{static_subdomain} = $static_subdomain;
 	$template_data_ref->{images_subdomain} = $images_subdomain;
 	$template_data_ref->{formatted_subdomain} = $request_ref->{formatted_subdomain};
+	$template_data_ref->{donate_link} = donate_link($request_ref);
 	(not defined $template_data_ref->{user_id}) and $template_data_ref->{user_id} = $User_id;
 	#12279 TODO: Rather than use %User we should add specific fields so that templates don't assume they can access every single user field
 	(not defined $template_data_ref->{user}) and $template_data_ref->{user} = \%User;
@@ -392,20 +484,9 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{f_lang} = sub ($stringid, $variables_ref) {
 		return f_lang_in_lc($target_lc, $stringid, $variables_ref);
 	};
-	# escaping quotes for use in javascript or json
-	# using short names to favour readability
-	$template_data_ref->{esq} = sub {escape_char(@_, "\'")};    # esq as escape_single_quote_and_newlines
-	$template_data_ref->{edq} = sub {escape_char(@_, '"')};    # edq as escape_double_quote
 	$template_data_ref->{lc} = $lc;
 	$template_data_ref->{cc} //= $request_ref->{cc};
-	$template_data_ref->{display_icon} = \&display_icon;
 	$template_data_ref->{time_t} = time();
-	$template_data_ref->{display_date_without_time} = \&display_date_without_time;
-	$template_data_ref->{display_date_ymd} = \&display_date_ymd;
-	$template_data_ref->{display_date_tag} = \&display_date_tag;
-	$template_data_ref->{product_url} = \&product_url;
-	$template_data_ref->{product_action_url} = \&product_action_url;
-	$template_data_ref->{product_name_brand_quantity} = \&product_name_brand_quantity;
 	$template_data_ref->{has_permission} = sub ($permission) {
 		return has_permission($request_ref, $permission);
 	};
@@ -415,53 +496,6 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{header} = $request_ref->{header};
 	$template_data_ref->{styles} = $request_ref->{styles};
 	$template_data_ref->{bodyabout} = $request_ref->{bodyabout};
-
-	# Return a link to one taxonomy entry in the target language
-	$template_data_ref->{canonicalize_taxonomy_tag_link} = sub ($tagtype, $tag) {
-		return canonicalize_taxonomy_tag_link($lc, $tagtype, $tag);
-	};
-
-	# Display one taxonomy entry in the target language
-	$template_data_ref->{display_taxonomy_tag} = sub ($tagtype, $tag) {
-		return display_taxonomy_tag($lc, $tagtype, $tag);
-	};
-
-	# Display one taxonomy entry in the target language, without language prefix
-	$template_data_ref->{display_taxonomy_tag_name} = sub ($tagtype, $tag) {
-		return display_taxonomy_tag_name($lc, $tagtype, $tag);
-	};
-
-	# Display a list of taxonomy entries in the target language
-	$template_data_ref->{display_taxonomy_tags_list} = sub ($tagtype, $tags_ref) {
-		if (defined $tags_ref) {
-			return join(", ", map {display_taxonomy_tag($lc, $tagtype, $_)} @$tags_ref);
-		}
-		else {
-			return "";
-		}
-	};
-
-	$template_data_ref->{round} = sub ($var) {
-		# Check if $var is defined and is numeric
-		if (defined $var && $var =~ /^-?\d+(\.\d+)?$/) {
-			return sprintf("%.0f", $var);
-		}
-		else {
-			return;
-		}
-	};
-
-	$template_data_ref->{sprintf} = sub ($var1, $var2) {
-		return sprintf($var1, $var2);
-	};
-
-	$template_data_ref->{encode_json} = sub ($var) {
-		return $json->encode($var);
-	};
-
-	$template_data_ref->{uri_escape} = sub ($var) {
-		return uri_escape($var);
-	};
 
 	return ($tt->process($template_filename, $template_data_ref, $result_content_ref));
 }
@@ -791,36 +825,22 @@ sub init_request ($request_ref = {}) {
 		}
 	) if $log->is_debug();
 
-	# Note we allow an OAuth token for all oidc_implementation_levels
-	my $signed_in_oidc = process_auth_header($request_ref, $r);
-	if ($signed_in_oidc < 0) {
-		# We were sent a bad bearer token
-		# Otherwise we return an error page in HTML (including for v0 / v1 / v2 API queries)
-		if (not((defined $request_ref->{api_version}) and ($request_ref->{api_version} >= 3))
-			and (not($r->uri() =~ /\/cgi\/auth\.pl/)))
-		{
-			$log->debug(
-				"init_request - init_user error - display error page",
-				{init_user_error => $request_ref->{init_user_error}}
-			) if $log->is_debug();
-			display_error_and_exit($request_ref, $signed_in_oidc, 403);
-		}
-	}
-
-	my $error = ProductOpener::Users::init_user($request_ref);
+	my $error = ProductOpener::Users::init_user($request_ref, $r);
 	if ($error) {
 		# We were sent bad user_id / password credentials
 
 		# If it is an API v3 query, the error will be handled by API::process_api_request()
 		if ((defined $request_ref->{api_version}) and ($request_ref->{api_version} >= 3)) {
-			$log->debug(
-				"init_request - init_user error - API v3: continue",
-				{init_user_error => $request_ref->{init_user_error}}
-			) if $log->is_debug();
+			$log->debug("init_request - init_user error - API v3: continue", {init_user_error => $error})
+				if $log->is_debug();
+			if ($error eq "error_bad_login_password") {
+				# Use a generic API error message without the link to the login page
+				$error = "invalid_user_id_and_password";
+			}
 			add_error(
 				$request_ref->{api_response},
 				{
-					message => {id => "invalid_user_id_and_password"},
+					message => {id => $error},
 					impact => {id => "failure"},
 				},
 				403
@@ -829,18 +849,18 @@ sub init_request ($request_ref = {}) {
 		# /cgi/auth.pl returns a JSON body
 		# for requests to /cgi/auth.pl, we will now return a JSON body, set in /cgi/auth.pl
 		elsif ($r->uri() =~ /\/cgi\/auth\.pl/) {
-			$log->debug(
-				"init_request - init_user error - /cgi/auth.pl: continue",
-				{init_user_error => $request_ref->{init_user_error}}
-			) if $log->is_debug();
+			$log->debug("init_request - init_user error - /cgi/auth.pl: continue", {init_user_error => $error})
+				if $log->is_debug();
 		}
 		# Otherwise we return an error page in HTML (including for v0 / v1 / v2 API queries)
 		else {
-			$log->debug(
-				"init_request - init_user error - display error page",
-				{init_user_error => $request_ref->{init_user_error}}
-			) if $log->is_debug();
-			display_error_and_exit($request_ref, $error, 403);
+			$log->debug("init_request - init_user error - display error page", {init_user_error => $error})
+				if $log->is_debug();
+			if ($error eq "invalid_token") {
+				# Use the API message for invalid tokens
+				$error = "api_message_invalid_token";
+			}
+			display_error_and_exit($request_ref, $Lang{$error}{$lc}, 403);
 		}
 	}
 
@@ -989,21 +1009,13 @@ sub set_user_agent_request_ref_attributes ($request_ref) {
 sub _get_date ($t) {
 
 	if (defined $t) {
-		my @codes = DateTime::Locale->codes;
-		my $locale;
-		if (grep {$_ eq $lc} @codes) {
-			$locale = DateTime::Locale->load($lc);
-		}
-		else {
-			$locale = DateTime::Locale->load('en');
-		}
-
-		my $dt = DateTime->from_epoch(
-			locale => $locale,
+		my $dt = DateTime::Lite->from_epoch(
+			locale => $lc,
 			time_zone => $reference_timezone,
 			epoch => $t
 		);
 		return $dt;
+
 	}
 	else {
 		return;
@@ -1436,6 +1448,12 @@ sub display_text_content ($request_ref, $textid, $text_lc, $file) {
 	if ($html =~ /<h1>(.*?)<\/h1>/) {
 		$title = $1;
 		$html = $` . $';
+	}
+
+	# The index page may not have a h1 title (e.g. on Open Food Facts),
+	# in that case we still need a title for the <title> tag in the HTML head
+	if (($textid eq 'index') and (not defined $title)) {
+		$request_ref->{head_title} = $options{site_name} . ' - ' . $country_name;
 	}
 
 	# Generate a table of content
@@ -2133,7 +2151,7 @@ sub display_list_of_tags ($request_ref, $query_ref) {
 			my $data_sort;
 
 			my @sameAs = ();
-			if ($tagtype eq 'nutrition_grades') {
+			if (($tagtype eq 'nutrition_grades') or ($tagtype eq 'nutriscore')) {
 				my $grade;
 				if ($tagid =~ /^[abcde]$/) {
 					$grade = uc($tagid);
@@ -2358,6 +2376,8 @@ HTML
 		# Nutri-Score nutrition grades colors histogram / Environmental-Score / NOVA groups histogram
 
 		if (   ($request_ref->{groupby_tagtype} eq 'nutrition_grades')
+			or ($request_ref->{groupby_tagtype} eq 'nutriscore')
+			or ($request_ref->{groupby_tagtype} eq 'ecoscore')
 			or ($request_ref->{groupby_tagtype} eq 'environmental_score')
 			or ($request_ref->{groupby_tagtype} eq 'nova_groups'))
 		{
@@ -2369,7 +2389,9 @@ HTML
 			my $y_title = lang("number_of_products");
 			my $x_title = lang($request_ref->{groupby_tagtype} . "_p");
 
-			if ($request_ref->{groupby_tagtype} eq 'nutrition_grades') {
+			if (   ($request_ref->{groupby_tagtype} eq 'nutrition_grades')
+				or ($request_ref->{groupby_tagtype} eq 'nutriscore'))
+			{
 				$categories = "'A','B','C','D','E','" . lang("not_applicable") . "','" . lang("unknown") . "'";
 				$colors = "'#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
@@ -2377,7 +2399,9 @@ HTML
 					$series_data .= (($products{$nutrition_grade} || 0) + 0) . ',';
 				}
 			}
-			elsif ($request_ref->{groupby_tagtype} eq 'environmental_score') {
+			elsif (($request_ref->{groupby_tagtype} eq 'ecoscore')
+				or ($request_ref->{groupby_tagtype} eq 'environmental_score'))
+			{
 				$categories = "'A+','A','B','C','D','E','F','" . lang("not_applicable") . "','" . lang("unknown") . "'";
 				$colors = "'#1E8F4E','#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
@@ -3199,7 +3223,7 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 
 	# If the query contained tags in non-canonical form, redirect to the form with the canonical tags
 	# The redirect is temporary (302), as the canonicalization could change if the corresponding taxonomies change
-	if ($redirect_to_canonical_url) {
+	if ($redirect_to_canonical_url && !defined $request_ref->{api}) {
 		$request_ref->{redirect} = $request_ref->{formatted_subdomain} . $request_ref->{current_link};
 		$request_ref->{redirect} .= extension_and_query_parameters_to_redirect_url($request_ref);
 
@@ -3251,6 +3275,12 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 
 	my $description = "";
 
+	# Fields shown in the additive facts knowledge panel are not repeated here
+	my %fields_in_panel = ();
+	if ($tagtype eq "additives") {
+		%fields_in_panel = (additives_classes => 1, efsa_evaluation => 1, wikipedia => 1);
+	}
+
 	foreach my $field_orig (@{$options{"display_tag_" . $tagtype}}) {
 
 		my $field = $field_orig;
@@ -3262,6 +3292,8 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 			$field = $';
 			$array = 1;
 		}
+
+		next if $fields_in_panel{$field};
 
 		# Section title?
 
@@ -3890,7 +3922,6 @@ sub display_tag_page ($request_ref) {
 			}
 		}
 
-		my @markers = ();
 		if ($tagtype eq 'emb_codes') {
 
 			my $city_code = get_city_code($tagid);
@@ -3906,198 +3937,13 @@ sub display_tag_page ($request_ref) {
 					. separator_before_colon($lc) . ": "
 					. display_tag_link('cities', $emb_codes_cities{$city_code}) . "</p>";
 			}
-
-			$log->debug("checking if the canon_tagid is a packager code") if $log->is_debug();
-			if (exists $packager_codes{$canon_tagid}) {
-				$log->debug("packager code found for the canon_tagid", {cc => $packager_codes{$canon_tagid}{cc}})
-					if $log->is_debug();
-
-				# Generate a map if we have coordinates
-				my ($lat, $lng) = get_packager_code_coordinates($canon_tagid);
-				if ((defined $lat) and (defined $lng)) {
-					my @geo = ($lat + 0.0, $lng + 0.0);
-					push @markers, \@geo;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'at') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Österreich)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ch') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{full_address}</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cy') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Cyprus)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cz') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Czech)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'dk') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Denmark)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'es') {
-					# Razón Social;Provincia/Localidad
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{razon_social}<br>
-$packager_codes{$canon_tagid}{provincia_localidad}
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fi') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Finland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{raison_sociale_enseigne_commerciale}<br>
-$packager_codes{$canon_tagid}{adresse} $packager_codes{$canon_tagid}{code_postal} $packager_codes{$canon_tagid}{commune}<br>
-SIRET : $packager_codes{$canon_tagid}{siret} - <a href="$packager_codes{$canon_tagid}{section}">Source</a>
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{city} $packager_codes{$canon_tagid}{postalcode} (Croatia/Hrvatska)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Hungary)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ie') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Ireland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'it') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address}, $packager_codes{$canon_tagid}{region} (Italy)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'lu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Luxembourg)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'si') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Slovenija)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'uk') {
-
-					my $district = '';
-					my $local_authority = '';
-					if ($packager_codes{$canon_tagid}{district} =~ /\w/) {
-						$district = "District: $packager_codes{$canon_tagid}{district}<br>";
-					}
-					if ($packager_codes{$canon_tagid}{local_authority} =~ /\w/) {
-						$local_authority = "Local authority: $packager_codes{$canon_tagid}{local_authority}<br>";
-					}
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$district
-$local_authority
-</p>
-HTML
-						;
-					# FSA ratings
-					if (exists $packager_codes{$canon_tagid}{fsa_rating_business_name}) {
-						my $logo = '';
-						my $img = "images/countries/uk/ratings/large/72ppi/"
-							. lc($packager_codes{$canon_tagid}{fsa_rating_key}) . ".jpg";
-						if (-e "$www_root/$img") {
-							$logo = <<HTML
-<img src="/$img" alt="Rating">
-HTML
-								;
-						}
-						$description .= <<HTML
-<div>
-<a href="https://ratings.food.gov.uk/">Food Hygiene Rating</a> from the Food Standards Agency (FSA):
-<p>
-Business name: $packager_codes{$canon_tagid}{fsa_rating_business_name}<br>
-Business type: $packager_codes{$canon_tagid}{fsa_rating_business_type}<br>
-Address: $packager_codes{$canon_tagid}{fsa_rating_address}<br>
-Local authority: $packager_codes{$canon_tagid}{fsa_rating_local_authority}<br>
-Rating: $packager_codes{$canon_tagid}{fsa_rating_value}<br>
-Rating date: $packager_codes{$canon_tagid}{fsa_rating_date}<br>
-</p>
-$logo
-</div>
-HTML
-							;
-					}
-				}
-			}
 		}
 
 		my $map_html;
-		if (((scalar @wikidata_objects) > 0) or ((scalar @markers) > 0)) {
+		if ((scalar @wikidata_objects) > 0) {
 			my $map_template_data_ref = {
 				wikidata => \@wikidata_objects,
-				pointers => \@markers
+				pointers => []
 			};
 			process_template('web/pages/tags_map/map_of_tags.tt.html', $map_template_data_ref, \$map_html, $request_ref)
 				|| ($map_html .= 'template error: ' . $tt->error());
@@ -4274,10 +4120,14 @@ HTML
 				my $tag_ref = {};    # Object to store the knowledge panels
 				my $panels_created
 					= create_tag_knowledge_panels($tag_ref, $lc, $request_ref->{cc}, $knowledge_panels_options_ref,
-					$tagtype, $canon_tagid, $request_ref);
+					$tagtype, $canon_tagid // $new_tagid, $request_ref);
 				if ($panels_created) {
 					$tag_template_data_ref->{tag_panels}
 						= display_knowledge_panel($tag_ref, $tag_ref->{"knowledge_panels_" . $lc}, "root");
+					# panel before the legacy risk block
+					if ($tagtype eq "additives") {
+						$tag_template_data_ref->{tag_panels_first} = 1;
+					}
 				}
 			}
 		}
@@ -4299,6 +4149,9 @@ HTML
 
 		$tag_template_data_ref->{world_link} = $world_link;
 		$tag_template_data_ref->{world_link_url} = get_world_subdomain() . $request_ref->{world_current_link};
+		if ($request_ref->{query_parameters}) {
+			$tag_template_data_ref->{world_link_url} .= '?' . $request_ref->{query_parameters};
+		}
 
 	}
 
@@ -4306,12 +4159,13 @@ HTML
 
 	foreach my $tag_ref (@{$request_ref->{tags}}) {
 		if ($tag_ref->{tagtype} eq 'users') {
-			deep_set($request_ref, "body_json", "creator", $tag_ref->{tagid});
+			deep_set($request_ref, "body_json", "creator", $tag_ref->{new_tagid} // $tag_ref->{tagid});
 		}
 		else {
 			my $field_name = $tag_ref->{tagtype} . "_tags";
 			my $current_value = deep_get($request_ref, "body_json", $field_name);
-			my $new_value = ($tag_ref->{tag_prefix} // '') . ($tag_ref->{canon_tagid} // $tag_ref->{tagid});
+			my $new_value = ($tag_ref->{tag_prefix} // '')
+				. ($tag_ref->{canon_tagid} // $tag_ref->{new_tagid} // $tag_ref->{tagid});
 			if ($current_value) {
 				$new_value = $current_value . ',' . $new_value;
 			}
@@ -4408,7 +4262,7 @@ sub get_all_request_params ($request_ref) {
 	my %params = map {$_ => decode("utf8", single_param($_))} multi_param();
 
 	# Add params from the JSON body if any (JSON body overwrites CGI params if there is a conflict)
-	if (defined $request_ref->{body_json}) {
+	if (defined $request_ref->{body_json} && ref($request_ref->{body_json}) eq 'HASH') {
 		@params{keys %{$request_ref->{body_json}}} = values %{$request_ref->{body_json}};
 	}
 
@@ -4888,7 +4742,7 @@ sub add_params_to_query ($params_ref, $query_ref) {
 					# if the value is "unknown", we need to add a condition on the field being empty
 
 					my @tagtype_allowing_unknown_as_value
-						= qw(nutrition_grades nova_groups environmental_score pnns_groups_1 pnns_groups_2 food_groups);
+						= qw(nutrition_grades nutriscore nova_groups ecoscore environmental_score pnns_groups_1 pnns_groups_2 food_groups);
 					# warning: unknown is a value for pnns_groups_1 and 2
 					if (
 						(
@@ -5165,7 +5019,7 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 	{
 
 		if (feature_enabled("popularity")) {
-			$sort_by = 'popularity_key';
+			$sort_by = 'popularity';
 		}
 		else {
 			$sort_by = 'last_modified_t';
@@ -5176,11 +5030,9 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 		my $order = 1;
 		my $sort_by_key = $sort_by;
 
-		if ($sort_by eq "popularity") {
+		if ($sort_by eq "popularity" || $sort_by eq "popularity_key") {
 			$sort_by_key = "popularity_key";
-			$order = -1;
-		}
-		elsif ($sort_by eq "popularity_key") {
+			$sort_by = "popularity";
 			$order = -1;
 		}
 		elsif ($sort_by eq "environmental_score_score") {
@@ -5323,8 +5175,10 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 			"ecoscore_data.environmental_score_not_applicable_for_category" => 1,
 			"ecoscore_grade" => 1,
 			"ecoscore_score" => 1,
-			"forest_footprint_data.grade" => 1,
-			"forest_footprint_data.footprint_per_kg" => 1,
+			"forest_footprint_2026.grade" => 1,
+			"forest_footprint_2026.total_footprint_per_kg" => 1,
+			"forest_footprint_2026.summary" => 1,
+			"forest_footprint_2026.primary_ingredients" => 1,
 			"ingredients_analysis_tags" => 1,
 			"ingredients_n" => 1,
 			"labels_tags" => 1,
@@ -5977,7 +5831,9 @@ sub search_and_export_products ($request_ref, $query_ref, $sort_by) {
 		$html .= "<p>" . lang("error_database") . "</p>";
 	}
 	elsif ($count == 0) {
-		$html .= "<p>" . lang("no_products") . "</p>";
+		# No products found: export_csv already sent headers,
+		# so we must Not render an HTML page.
+		return;
 	}
 	elsif ($count > $max_count) {
 		$html .= "<p>" . sprintf(lang("error_too_many_products_to_export"), $count, $export_limit) . "</p>";
@@ -6039,7 +5895,7 @@ sub get_search_field_path_components ($field) {
 	}
 	# forest footprint
 	elsif ($field eq "forest_footprint") {
-		@fields = ('forest_footprint_data', 'footprint_per_kg');
+		@fields = ('forest_footprint_2026', 'total_footprint_per_kg');
 	}
 	# we assume other fields are nutrients ids
 	else {
@@ -7330,28 +7186,29 @@ sub map_of_products ($products_iter, $request_ref, $graph_ref) {
 	while (my $product_ref = $products_iter->()) {
 		my $url = $request_ref->{formatted_subdomain} . product_url($product_ref->{code});
 
-		my $manufacturing_places = escape_single_quote_and_newlines($product_ref->{"manufacturing_places"});
+		# Plain-text lines for the map popup. Values are JSON-encoded by the
+		# template and rendered with textContent in display-map.js, so no
+		# HTML building or escaping is needed here.
+		my @origins_lines = ();
+
+		my $manufacturing_places = $product_ref->{"manufacturing_places"} // '';
 		$manufacturing_places =~ s/,( )?/, /g;
 		if ($manufacturing_places ne '') {
-			$manufacturing_places
-				= ucfirst(lang("manufacturing_places_p"))
-				. separator_before_colon($lc) . ": "
-				. $manufacturing_places . "<br>";
+			push @origins_lines,
+				ucfirst(lang("manufacturing_places_p")) . separator_before_colon($lc) . ": " . $manufacturing_places;
 		}
 
-		my $origins = escape_single_quote_and_newlines($product_ref->{origins});
+		my $origins = $product_ref->{origins} // '';
 		$origins =~ s/,( )?/, /g;
 		if ($origins ne '') {
-			$origins = ucfirst(lang("origins_p")) . separator_before_colon($lc) . ": " . $origins . "<br>";
+			push @origins_lines, ucfirst(lang("origins_p")) . separator_before_colon($lc) . ": " . $origins;
 		}
-
-		$origins = $manufacturing_places . $origins;
 
 		my $pointer = {
 			product_name => $product_ref->{product_name},
 			brands => $product_ref->{brands},
 			url => $url,
-			origins => $origins,
+			origins => \@origins_lines,
 			img => display_image($product_ref, "front", $request_ref->{lc}, $thumb_size)
 		};
 
@@ -7616,6 +7473,14 @@ sub display_page ($request_ref) {
 		$canon_title = $title;
 	}
 
+	# Title for the <title> tag in the HTML head: it can be different from the h1 title displayed in the page
+	# (e.g. the index page may not have a h1 title), and it should never be empty
+	my $head_title = $canon_title;
+	if ($head_title eq '') {
+		$head_title = remove_tags_and_quote($request_ref->{head_title} // $options{site_name});
+		$canon_title = $head_title;
+	}
+
 	my $canon_description = '';
 	if (defined $description) {
 		$canon_description = remove_tags_and_quote($description);
@@ -7675,6 +7540,7 @@ sub display_page ($request_ref) {
 	$template_data_ref->{canon_url} = $canon_url;
 	$template_data_ref->{meta_description} = $meta_description;
 	$template_data_ref->{canon_title} = $canon_title;
+	$template_data_ref->{head_title} = $head_title;
 	$template_data_ref->{canon_description} = $canon_description;
 	$template_data_ref->{og_images} = $og_images;
 	$template_data_ref->{og_images2} = $og_images2;
@@ -7756,7 +7622,7 @@ sub display_page ($request_ref) {
 	}
 
 	my $image_banner = "";
-	my $link = lang("donate_link");
+	my $link = donate_link($request_ref);
 	my $image;
 	my @banners = qw(independent personal research);
 	my $banner = $banners[time() % @banners];
@@ -8131,7 +7997,7 @@ JS
 	}
 
 	$title = product_name_brand_quantity($product_ref);
-	my $titleid = get_string_id_for_lang($lc, product_name_brand($product_ref));
+	my $titleid = product_titleid($product_ref);
 
 	if (not $title) {
 		$title = $code;
@@ -8281,7 +8147,8 @@ JS
 
 	$template_data_ref->{title} = $title;
 	$template_data_ref->{code} = $code;
-	$template_data_ref->{user_moderator} = $User{moderator};
+	$template_data_ref->{can_delete} = can_delete_product($product_ref);
+	$template_data_ref->{can_delete_image} = can_delete_image($product_ref);
 
 	# my @fields = qw(generic_name quantity packaging br brands br categories br labels origins br manufacturing_places br emb_codes link purchase_places stores countries);
 	my @fields = @ProductOpener::Config::display_fields;
@@ -8868,7 +8735,7 @@ sub data_to_display_nutrient_levels ($product_ref) {
 	return $result_data_ref;
 }
 
-=head2 data_to_display_nutriscore ($nutriscore_data_ref, $version = "2021" )
+=head2 data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef)
 
 Generates a data structure to display the Nutri-Score.
 
@@ -8878,14 +8745,19 @@ The resulting data structure can be passed to a template to generate HTML or the
 
 =head4 Product reference $product_ref
 
+=head4 Nutri-Score version $version (optional, defaults to "2021")
+
+=head4 Target language code $target_lc (optional, defaults to $lc)
+
 =head3 Return values
 
 Reference to a data structure with needed data to display.
 
 =cut
 
-sub data_to_display_nutriscore ($product_ref, $version = "2021") {
+sub data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef) {
 
+	my $use_lc = $target_lc // $lc // "en";
 	my $result_data_ref = {};
 
 	# Nutri-Score data
@@ -8968,18 +8840,48 @@ sub data_to_display_nutriscore ($product_ref, $version = "2021") {
 
 		# Category without Nutri-Score: baby food, alcoholic beverages etc.
 		if (has_tag($product_ref, "misc", "en:nutriscore-not-applicable")) {
-			push @nutriscore_warnings, lang("nutriscore_not_applicable");
+			my $not_applicable_category = deep_get($product_ref, "nutriscore", $version, "not_applicable_category")
+				// deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
+				// deep_get($product_ref, "nutriscore", ($version eq "2023" ? "2021" : "2023"),
+				"not_applicable_category");
+
+			my $category_name
+				= (defined $not_applicable_category && $not_applicable_category ne "")
+				? display_taxonomy_tag_name($use_lc, "categories", $not_applicable_category)
+				: "";
+
+			if (defined $category_name && $category_name =~ /\S/) {
+				my $warning
+					= f_lang_in_lc($use_lc, "f_nutriscore_not_applicable_for_category", {category => $category_name});
+				$warning = f_lang_in_lc("en", "f_nutriscore_not_applicable_for_category", {category => $category_name})
+					if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = f_lang_in_lc(
+					$use_lc,
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				);
+				$short_desc = f_lang_in_lc(
+					"en",
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				) if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+			else {
+				my $warning = lang_in_other_lc($use_lc, "nutriscore_not_applicable");
+				$warning = lang_in_other_lc("en", "nutriscore_not_applicable") if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = lang_in_other_lc($use_lc, "attribute_nutriscore_not_applicable_description_short");
+				$short_desc = lang_in_other_lc("en", "attribute_nutriscore_not_applicable_description_short")
+					if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+
 			$result_data_ref->{nutriscore_grade} = "not-applicable";
 			$result_data_ref->{nutriscore_unknown_reason} = "not_applicable";
-			$result_data_ref->{nutriscore_unknown_reason_short} = f_lang(
-				"f_attribute_nutriscore_not_applicable_description",
-				{
-					category => display_taxonomy_tag_name(
-						$lc, "categories",
-						deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
-					)
-				}
-			);
 		}
 		else {
 
@@ -9089,6 +8991,8 @@ sub compare_product_nutrition_facts_to_categories ($product_ref, $target_lc, $ta
 		if (defined $categories_stats_ref) {
 
 			foreach my $cid (@{$product_ref->{categories_tags}}) {
+
+				next unless exists_taxonomy_tag('categories', $cid);
 
 				if (    (defined $categories_stats_ref->{$cid})
 					and (defined $categories_stats_ref->{$cid}{stats}))
@@ -9354,6 +9258,27 @@ CSS
 	my $decf = get_decimal_formatter($lc);
 	my $perf = get_percent_formatter($lc, 0);
 
+	# Nutrition values are stored in a language independent format (e.g. 1.1 and 1300.366),
+	# so they have to be formatted to use the decimal and thousand separators of the current language.
+	# Values that are not numbers (e.g. "?") are returned unchanged.
+
+	# The formatter rounds to 3 decimals, so values that are close to 0 need more decimals
+	# (very small values can also be stored using the e notation: 7.18e-05)
+	my $decf_small = get_decimal_formatter($lc, 6);
+
+	my $format_value = sub ($value) {
+		# accept numbers in the e notation, e.g. 7.18e-05, and reject other values like "?"
+		if (defined($value) and ($value =~ /^[+-]?($number_regexp)(?:[eE][+-]?\d+)?$/)) {
+			my $formatted_value = $decf->format($value);
+			# do not display a value that is not 0 as a 0
+			if (($value != 0) and (($formatted_value =~ /^0\D?$/) or (($value . ' ') =~ /e/))) {
+				return $decf_small->format($value);
+			}
+			return $formatted_value;
+		}
+		return $value;
+	};
+
 	foreach my $nutrient (@nutrients) {
 
 		next if $nutrient =~ /^\#/;
@@ -9406,6 +9331,8 @@ CSS
 			if (exists_taxonomy_tag("nutrients", "zz:$nid")) {
 				$name = display_taxonomy_tag($lc, "nutrients", "zz:$nid");
 				$unit = get_property("nutrients", "zz:$nid", "unit:en") // 'g';
+				# The taxonomy stores kj in lowercase (used by the API), the SI symbol for kilojoule is kJ
+				$unit eq 'kj' and $unit = 'kJ';
 			}
 
 			my @columns;
@@ -9428,16 +9355,10 @@ CSS
 
 						# energy-kcal is already in kcal
 						if ($nid eq 'energy-kcal') {
-							$stat_value = $stat_value;
+							$stat_value = $format_value->($stat_value);
 						}
 						else {
-							$stat_value = $decf->format(g_to_unit($stat_value, $unit));
-						}
-
-						# too small values are converted to e notation: 7.18e-05
-						if (($stat_value . ' ') =~ /e/) {
-							# use %f (outputs extras 0 in the general case)
-							$stat_value = sprintf("%f", g_to_unit($stat_value, $unit));
+							$stat_value = $format_value->(g_to_unit($stat_value, $unit));
 						}
 
 						$values = "$stat_value $unit";
@@ -9453,24 +9374,20 @@ CSS
 					my $comparison_ref = $comparisons_ref->[$1];
 					my $value = deep_get($comparison_ref, "nutrients", $nid, "mean");
 					my $value_percent = deep_get($comparison_ref, "nutrients", $nid, "mean_percent");
+					# Keep the unformatted value, as $value is replaced by its formatted version below
+					my $unformatted_value = $value;
 
 					if (defined $comparison_ref->{nutrients}{$nid}) {
 						# energy-kcal is already in kcal
 						if ($nid eq 'energy-kcal') {
-							$value = $value;
+							$value = $format_value->($value);
 						}
 						else {
-							$value = $decf->format(g_to_unit($value, $unit));
+							$value = $format_value->(g_to_unit($value, $unit));
 						}
 					}
 
 					if (defined $value) {
-						# too small values are converted to e notation: 7.18e-05
-						if (($value . ' ') =~ /e/) {
-							# use %f (outputs extras 0 in the general case)
-							$value = sprintf("%f", g_to_unit($value, $unit));
-						}
-
 						$values = "$value $unit";
 					}
 
@@ -9482,10 +9399,12 @@ CSS
 					elsif (($nid eq "energy") or ($nid eq "energy-from-fat")) {
 						# Use the actual value in kcal if we have it
 						my $value_in_kcal = deep_get($comparison_ref, "nutrients", $nid . "-kcal", "mean");
+						# Otherwise convert the value in kj
 						if (not defined $value_in_kcal) {
-							$value_in_kcal = g_to_unit($comparison_ref->{nutrients}{$nid}, 'kcal');
+							$value_in_kcal = g_to_unit($unformatted_value, 'kcal');
 						}
-						$values .= " (" . sprintf("%d", $value_in_kcal) . ' kcal)';
+						# kcal values are displayed as integers
+						$values .= " (" . $format_value->(sprintf("%.0f", $value_in_kcal)) . ' kcal)';
 					}
 
 					$percent = deep_get($comparison_ref, "nutrients", $nid, "mean_percent");
@@ -9496,11 +9415,12 @@ CSS
 						# issue 2273 -  minus signs are rendered with different characters in different locales, e.g. Finnish
 						# so just test positivity of numeric value
 						if ($percent_numeric_value > 0) {
-							$percent = "+" . $percent;
+							# the plus sign can include directionality marks in RTL locales
+							$percent = $perf->plus_sign . $percent;
 						}
-						# If percent is close to 0, just put "-"
+						# If percent is close to 0, just display an approximate 0 %
 						if (sprintf("%.0f", $percent_numeric_value) eq "0") {
-							$values .= " (~0%)";
+							$values .= " (~" . $perf->format(0) . ")";
 						}
 						else {
 							$values .= " (" . $percent . ")";
@@ -9537,6 +9457,10 @@ CSS
 						}
 					}
 
+					# Keep a version of the value formatted for the current language,
+					# so that it can also be used for the % DV value added below
+					my $formatted_value = $value;
+
 					# FIXME: if the packaging / manufacturer input set has the nutrient in the unspecified_nutrients array,
 					# we used to display a "-" sign."
 					if (0) {
@@ -9548,15 +9472,7 @@ CSS
 					}
 					else {
 
-						my $formatted_value = $value;
-
-						if ($value ne '?') {
-							# too small values are converted to e notation: 7.18e-05
-							if (($formatted_value . ' ') =~ /e/) {
-								# use %f (outputs extras 0 in the general case)
-								$formatted_value = sprintf("%f", $value);
-							}
-						}
+						$formatted_value = $format_value->($value);
 
 						if (defined $nutrient_set_unit) {
 							$value_unit = "$formatted_value $nutrient_set_unit";
@@ -9583,7 +9499,9 @@ CSS
 									$value_in_kcal = '?';
 								}
 							}
-							$value_unit .= "<br>(" . sprintf("%d", $value_in_kcal) . ' kcal)';
+							# kcal values are displayed as integers
+							($value_in_kcal ne '?') and $value_in_kcal = sprintf("%.0f", $value_in_kcal);
+							$value_unit .= "<br>(" . $format_value->($value_in_kcal) . ' kcal)';
 						}
 					}
 
@@ -9593,7 +9511,7 @@ CSS
 							and (defined $unit)
 							and ($nutrient_set_unit eq '% DV'))
 						{
-							$value_unit .= ' (' . $value . ' ' . $nutrient_set_unit . ')';
+							$value_unit .= ' (' . $formatted_value . ' ' . $nutrient_set_unit . ')';
 						}
 					}
 
@@ -9857,10 +9775,33 @@ sub display_rev_info ($product_ref, $rev) {
 
 }
 
-sub display_product_history ($request_ref, $code, $product_ref) {
+=head2 get_product_history_revisions ( $product_ref, $max_revisions = undef )
 
-	if ($product_ref->{rev} <= 0) {
-		return;
+Load the changes history of a product, and return the list of revisions, most recent first.
+
+It is used both to display the history on the website, and to create the product history knowledge panel.
+
+=head3 Arguments
+
+=head4 product reference $product_ref
+
+=head4 maximum number of revisions $max_revisions (optional)
+
+If specified, only the $max_revisions most recent revisions are returned.
+
+=head3 Return value
+
+Reference to an array of revisions. Each revision is a hash with the following keys:
+number, t (timestamp), userid, uuid, app_version, clientid, diffs (text describing the changes) and comment.
+
+=cut
+
+sub get_product_history_revisions ($product_ref, $max_revisions = undef) {
+
+	my @revisions = ();
+
+	if ((not defined $product_ref->{rev}) or ($product_ref->{rev} <= 0)) {
+		return \@revisions;
 	}
 
 	my $path = product_path($product_ref);
@@ -9870,14 +9811,10 @@ sub display_product_history ($request_ref, $code, $product_ref) {
 	}
 
 	my $current_rev = $product_ref->{rev};
-	my @revisions = ();
 
 	foreach my $change_ref (reverse @{$changes_ref}) {
 
-		my $userid = get_change_userid_or_uuid($change_ref);
-		my $uuid = $change_ref->{app_uuid};
-		my $app_version = $change_ref->{app_version};
-		my $comment = _format_comment($change_ref->{comment});
+		last if ((defined $max_revisions) and (scalar @revisions >= $max_revisions));
 
 		my $change_rev = $change_ref->{rev};
 
@@ -9890,15 +9827,29 @@ sub display_product_history ($request_ref, $code, $product_ref) {
 		push @revisions,
 			{
 			number => $change_rev,
-			date => display_date_tag($change_ref->{t}),
-			userid => $userid,
-			uuid => $uuid,
-			app_version => $app_version,
+			t => $change_ref->{t},
+			userid => get_change_userid_or_uuid($change_ref),
+			uuid => $change_ref->{app_uuid},
+			app_version => $change_ref->{app_version},
 			clientid => $change_ref->{clientid},
 			diffs => compute_changes_diff_text($change_ref),
-			comment => $comment
+			comment => _format_comment($change_ref->{comment}),
 			};
+	}
 
+	return \@revisions;
+}
+
+sub display_product_history ($request_ref, $code, $product_ref) {
+
+	if ($product_ref->{rev} <= 0) {
+		return;
+	}
+
+	my $revisions_ref = get_product_history_revisions($product_ref);
+
+	foreach my $revision_ref (@{$revisions_ref}) {
+		$revision_ref->{date} = display_date_tag($revision_ref->{t});
 	}
 
 	my $template_data_ref = {
@@ -9907,7 +9858,7 @@ sub display_product_history ($request_ref, $code, $product_ref) {
 			return display_tag_link('editors', $uid);
 		},
 		this_product_url => product_url($product_ref),
-		revisions => \@revisions,
+		revisions => $revisions_ref,
 		product => $product_ref,
 	};
 
@@ -10092,6 +10043,10 @@ XML
 
 sub display_recent_changes ($request_ref, $query_ref, $limit, $page) {
 
+	# Deep offsets are expensive to serve and cheap to ask for, so the number of changes that can
+	# be skipped before the first one is bounded
+	my $max_skip = $options{max_recent_changes_skip} // 10_000;
+
 	add_params_and_filters_to_query($request_ref, $query_ref);
 
 	if (defined $limit) {
@@ -10107,6 +10062,10 @@ sub display_recent_changes ($request_ref, $query_ref, $limit, $page) {
 		$limit = $options{max_recent_changes_page_size};
 	}
 
+	# A page size of 0 (page_size=0, or a value that is not a number) would make the pagination
+	# divide by zero, and MongoDB would read a limit of 0 as "no limit"
+	$limit = 1 if $limit < 1;
+
 	$request_ref->{page_size} = $limit;
 
 	my $skip = 0;
@@ -10121,6 +10080,15 @@ sub display_recent_changes ($request_ref, $query_ref, $limit, $page) {
 		$page = 1;
 	}
 
+	# The page and the page size are bounded separately, so their product can be much larger than
+	# either of them (1000 pages of 1000 changes = a skip of 999,000). MongoDB has to walk over
+	# every skipped document on a $natural sort, so bound the offset itself and keep the last page
+	# that is served below it.
+	if ($skip > $max_skip) {
+		$skip = $max_skip - ($limit - 1);
+		$page = int($skip / $limit) + 1;
+	}
+
 	# support for returning structured results in json / xml etc.
 
 	$request_ref->{structured_response} = {
@@ -10133,10 +10101,13 @@ sub display_recent_changes ($request_ref, $query_ref, $limit, $page) {
 	my $sort_ref = Tie::IxHash->new();
 	$sort_ref->Push('$natural' => -1);
 
-	$log->debug("Counting MongoDB documents for query", {query => $query_ref}) if $log->is_debug();
+	# The count is only used to render the pagination, and the pages we can serve end at $max_skip,
+	# so stop counting there instead of counting the whole collection on every request
+	$log->debug("Counting MongoDB documents for query", {query => $query_ref, limit => $max_skip + $limit})
+		if $log->is_debug();
 	my $count = execute_query(
 		sub {
-			return get_recent_changes_collection()->count_documents($query_ref);
+			return get_recent_changes_collection()->count_documents($query_ref, {limit => $max_skip + $limit});
 		}
 	);
 	$log->debug("MongoDB count query ok", {error => $@, count => $count}) if $log->is_debug();
@@ -10312,8 +10283,8 @@ sub display_nested_list_of_ingredients ($ingredients_ref, $ingredients_text_ref,
 		${$ingredients_list_ref}
 			.= '<table id="ordered_ingredients_list" style="border-collapse:collapse;width:100%;font-size:0.85rem">'
 			. "\n<thead><tr>"
-			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">Ingredient</th>'
-			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">Taxonomy ID</th>'
+			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ingredient</th>'
+			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">taxonomy_id</th>'
 			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegan</th>'
 			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegetarian</th>'
 			. '<th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">palm_oil</th>'

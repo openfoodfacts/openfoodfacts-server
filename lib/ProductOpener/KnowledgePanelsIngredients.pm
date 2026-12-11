@@ -368,6 +368,27 @@ sub create_additives_panel ($product_ref, $target_lc, $target_cc, $options_ref, 
 				$additive_panel_data_ref->{additive_description} = $additive_description;
 			}
 
+			my $classes = get_inherited_property("additives", $additive, "additives_classes:en");
+			if (defined $classes) {
+				$additive_panel_data_ref->{classes} = [];
+				foreach my $class (split(/\s*,\s*/, $classes)) {
+					my $class_ref = {id => $class};
+					add_taxonomy_properties_in_target_languages_to_object($class_ref, "additives_classes", $class,
+						["description"], $target_lcs_ref);
+					push(@{$additive_panel_data_ref->{classes}}, $class_ref);
+				}
+			}
+
+			$additive_panel_data_ref->{anses_additive_of_interest} = 1
+				if (get_property("additives", $additive, "anses_additives_of_interest:en") // "") eq "yes";
+
+			my $efsa_url = get_property("additives", $additive, "efsa_evaluation_url:en") // "";
+			if ($efsa_url =~ /^https?:\/\//) {
+				$additive_panel_data_ref->{efsa_evaluation_url} = $efsa_url;
+				($additive_panel_data_ref->{efsa_evaluation_year})
+					= (get_property("additives", $additive, "efsa_evaluation_date:en") // "") =~ /^(\d{4})/;
+			}
+
 			create_panel_from_json_template($additive_panel_id,
 				"api/knowledge-panels/health/ingredients/additive.tt.json",
 				$additive_panel_data_ref, $product_ref, $target_lc, $target_cc, $options_ref, $request_ref);

@@ -83,6 +83,7 @@ BEGIN {
 		&store_product
 		&product_name_brand
 		&product_name_brand_quantity
+		&product_titleid
 		&product_url
 		&product_action_url
 		&normalize_search_terms
@@ -102,6 +103,7 @@ BEGIN {
 
 		&process_product_edit_rules
 		&preprocess_product_field
+		&add_teams_to_product
 		&product_data_is_protected
 
 		&make_sure_numbers_are_stored_as_numbers
@@ -146,10 +148,12 @@ use ProductOpener::Units qw/normalize_product_quantity_and_serving_size/;
 use ProductOpener::Slack qw/send_slack_message/;
 use ProductOpener::Nutrition
 	qw/has_non_estimated_nutrition_data get_nutrition_data_as_key_values_pairs has_no_nutrition_data_on_packaging/;
+use ProductOpener::ProductsFeatures qw/feature_enabled/;
 
 # needed by analyze_and_enrich_product_data()
 # may be moved to another module at some point
 use ProductOpener::Packaging qw/analyze_and_combine_packaging_data/;
+use ProductOpener::StorageConditions qw/set_storage_conditions/;
 use ProductOpener::DataQuality qw/check_quality/;
 use ProductOpener::TaxonomiesEnhancer qw/check_ingredients_between_languages/;
 
@@ -175,6 +179,12 @@ my $ean_check = CheckDigits('ean');
 
 use Scalar::Util qw(blessed looks_like_number);
 
+# FFI::Platypus XS boot creates globals that trigger "Name used only once: possible typo"
+# warnings in scripts run with "perl -w" (global $^W), so load it with $^W off (see #15130)
+BEGIN {
+	local $^W = 0;
+	require GS1::SyntaxEngine::FFI::GS1Encoder;
+}
 use GS1::SyntaxEngine::FFI::GS1Encoder;
 
 =head1 FUNCTIONS
@@ -1324,7 +1334,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	# we save the product on the corresponding server but we don't need to move an existing product
 	if (defined $product_ref->{server}) {
 		my $new_server = $product_ref->{server};
-		# Update the product_type from the server
+		# Update the product_type from the server
 		if (defined $options{flavors_product_types}{$new_server}) {
 			my $error = change_product_type($product_ref, $options{flavors_product_types}{$new_server});
 			# Log if we have an error
@@ -1834,13 +1844,43 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 	my @states_tags = ();
 
 	# Images
+	my $uploaded_images_n
+		= defined $current_ref->{uploaded_images} ? scalar keys %{$current_ref->{uploaded_images}} : 0;
+
+	# Add misc tags for ranges of uploaded images. Unlike states tags, misc tags are
+	# searchable but are not displayed in the product page footer.
+	if (defined $product_ref->{misc_tags}) {
+		$product_ref->{misc_tags}
+			= [grep {$_ !~ /^en:number-of-uploaded-images-/} @{$product_ref->{misc_tags}}];
+	}
+
+	if ($uploaded_images_n > 0) {
+		if ($uploaded_images_n <= 3) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-1-to-3");
+		}
+		elsif ($uploaded_images_n <= 6) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-4-to-6");
+		}
+		elsif ($uploaded_images_n <= 10) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-7-to-10");
+		}
+		elsif ($uploaded_images_n <= 50) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-11-to-50");
+		}
+		elsif ($uploaded_images_n <= 100) {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-51-to-100");
+		}
+		else {
+			add_tag($product_ref, "misc", "en:number-of-uploaded-images-more-than-100");
+		}
+	}
 
 	my $complete = 1;
 	my $notempty = 0;
 	my $step = 1.0 / 10.0;    # Currently, we check for 10 items.
 	my $completeness = 0.0;
 
-	if (scalar keys %{$current_ref->{uploaded_images}} < 1) {
+	if ($uploaded_images_n < 1) {
 		push @states_tags, "en:photos-to-be-uploaded";
 		$complete = 0;
 	}
@@ -1849,11 +1889,18 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 		my $half_step = $step * 0.5;
 		$completeness += $half_step;
 
-		my $image_step = $half_step * (1.0 / 4.0);
+		# Product types for which the nutrition feature is disabled (e.g. beauty products)
+		# do not need a nutrition photo
+		my @image_types = qw(front ingredients nutrition packaging);
+		if (not feature_enabled("nutrition", $product_ref)) {
+			@image_types = grep {$_ ne "nutrition"} @image_types;
+		}
+
+		my $image_step = $half_step * (1.0 / scalar @image_types);
 
 		my $images_completeness = 0;
 
-		foreach my $imagetype (qw(front ingredients nutrition packaging)) {
+		foreach my $imagetype (@image_types) {
 
 			if (defined $current_ref->{selected_images}{$imagetype . "_" . $lc}) {
 				$images_completeness += $image_step;
@@ -1948,14 +1995,18 @@ sub compute_completeness_and_missing_tags ($product_ref, $current_ref, $previous
 		$complete = 0;
 	}
 
-	if ((has_no_nutrition_data_on_packaging($product_ref)) or (has_non_estimated_nutrition_data($product_ref))) {
-		push @states_tags, "en:nutrition-facts-completed";
-		$notempty++;
-		$completeness += $step;
-	}
-	else {
-		push @states_tags, "en:nutrition-facts-to-be-completed";
-		$complete = 0;
+	# Product types for which the nutrition feature is disabled (e.g. beauty products)
+	# do not need nutrition facts
+	if (feature_enabled("nutrition", $product_ref)) {
+		if ((has_no_nutrition_data_on_packaging($product_ref)) or (has_non_estimated_nutrition_data($product_ref))) {
+			push @states_tags, "en:nutrition-facts-completed";
+			$notempty++;
+			$completeness += $step;
+		}
+		else {
+			push @states_tags, "en:nutrition-facts-to-be-completed";
+			$complete = 0;
+		}
 	}
 
 	if ($complete) {
@@ -2251,9 +2302,13 @@ sub replace_user_id_in_product ($product_id, $user_id, $new_user_id, $products_c
 		$most_recent_product_ref = $product_ref;
 	}
 
-	if ((defined $most_recent_product_ref) and (not $most_recent_product_ref->{deleted})) {
-		$products_collection->replace_one({"_id" => $most_recent_product_ref->{_id}},
-			$most_recent_product_ref, {upsert => 1});
+	if (defined $most_recent_product_ref) {
+		if (not $most_recent_product_ref->{deleted}) {
+			$products_collection->replace_one({"_id" => $most_recent_product_ref->{_id}},
+				$most_recent_product_ref, {upsert => 1});
+		}
+		# Always push the update to Redis, even if the product was deleted, so that the change is reflected in off-query
+		push_product_update_to_redis($most_recent_product_ref, $changes_ref->[-1], "reprocessed");
 	}
 
 	store_object("$BASE_DIRS{PRODUCTS}/$path/changes", $changes_ref);
@@ -2346,6 +2401,80 @@ sub record_user_edit_type ($users_ref, $user_type, $user_id) {
 	return;
 }
 
+=head2 compute_product_history_and_completeness ( $current_product_ref, $changes_ref, $blame_ref )
+
+Replay the full edit history of a product,
+revision by revision, in order to derive aggregated metadata.
+
+It is called when a product is saved (save_product_data / Store.pm)
+
+and, on demand, when the API or the web page is asked for C<blame> information.
+
+=head3 Parameters
+
+=head4 $current_product_ref
+
+Reference to the current (latest) product. B<This object is modified in place.>
+
+=head4 $changes_ref
+
+Array reference of change records (the product's C<changes> file).
+Each record (C<userid>, C<t>, C<rev>, ...)
+is also B<modified in place>:
+C<diffs> is added,
+and occasionally C<userid> is rewritten (image attribution).
+
+=head4 $blame_ref
+
+Hash reference, B<fully populated by this function> (reset at the start):
+for each group of data
+(C<uploaded_images>, C<selected_images>, C<fields>, C<nutrition>, C<packagings>),
+maps an item id to the last change that touched it
+(C<userid>, C<t>, C<rev>, C<value>, and the C<previous_*> counterpart).
+
+=head3 What is computed
+
+=over
+
+=item * C<*_dates_tags>
+
+date tags (YYYY-MM-DD, YYYY-MM, YYYY).
+
+=item * Per-change C<diffs>:
+
+groups (images, fields, nutrition, packagings) x ids flagged as
+C<add>, C<delete> or C<change> compared to the previous revision.
+
+=item * C<images.uploaded.{id}.uploaded_t> / C<uploader>:
+
+backfilled from history when missing,
+made consistent through image moves,
+C<unknown> uploader replaced by C<openfoodfacts-contributors>.
+
+=item * C<last_image_t>, C<last_editor>
+
+fixups of late/invalid C<created_t> and C<last_modified_t>.
+
+=item * User contribution lists:
+
+C<editors_tags>, C<photographers_tags>, C<informers_tags>,
+C<correctors_tags>, C<checkers_tags>, C<weighers_tags>.
+
+
+=item * Completeness
+
+via compute_completeness_and_missing_tags()
+
+=back
+
+=head3 Notes
+
+If C<$changes_ref> is undef,
+the function resets C<$blame_ref>
+and returns immediately.
+
+=cut
+
 sub compute_product_history_and_completeness ($current_product_ref, $changes_ref, $blame_ref) {
 
 	my $code = $current_product_ref->{code};
@@ -2355,12 +2484,18 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	$log->debug("compute_product_history_and_completeness", {code => $code, product_id => $product_id})
 		if $log->is_debug();
 
-	# Keep track of the last user who modified each field
+	# Keep track of the last user who modified each field.
+	# We reset the caller-provided structure: it is an output parameter filled below.
+	# The rest of the product is modified in place in $current_product_ref.
 	%{$blame_ref} = ();
 
+	# Without a change history there is nothing to replay: only the date tags just below
+	# are computed, and the user lists, diffs, blame and final completeness are skipped.
 	return if not defined $changes_ref;
 
 	# Populate the entry_dates_tags field
+	# A product is never "created" without at least one change, but created_t may be 0
+	# (very old products); it gets fixed from the change history inside the loop below.
 
 	$current_product_ref->{entry_dates_tags} = [];
 	my $created_t = $current_product_ref->{created_t} + 0;
@@ -2376,11 +2511,13 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 	my $last_modified_t = $current_product_ref->{last_modified_t} + 0;
 	($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime($last_modified_t + 0);
+	# One date tag per granularity (day, month, year) so that products can be faceted by period.
 	$current_product_ref->{last_edit_dates_tags} = [];
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d-%02d-%02d", $year + 1900, $mon + 1, $mday);
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d-%02d", $year + 1900, $mon + 1);
 	push @{$current_product_ref->{last_edit_dates_tags}}, sprintf("%04d", $year + 1900);
 
+	# Check dates are only set for products that have been checked at least once.
 	if (defined $current_product_ref->{last_checked_t}) {
 		my $last_checked_t = $current_product_ref->{last_checked_t} + 0;
 		($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime($last_checked_t + 0);
@@ -2394,6 +2531,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	}
 
 	# Read all previous versions to see which fields have been added or edited
+	# $fields: top-level fields compared revision by revision.
+	# Language-specific versions (e.g. product_name_fr) are added dynamically inside the loop.
 
 	my @fields = (
 		'product_type', 'code', 'lang', 'product_name', 'generic_name',
@@ -2402,13 +2541,21 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		'serving_size', 'allergens', 'traces', 'ingredients_text'
 	);
 
+	# %previous: comparable snapshot of the previous revision
+	# %current:  comparable snapshot of the revision being processed
+	# %last:     snapshot of the penultimate revision (used to keep completed_t stable)
+	# Each snapshot has the same shape: the four groups diffed below, so that a generic
+	# comparison loop can walk them. Values are strings, so "eq" is a valid comparison.
 	my %previous = (uploaded_images => {}, selected_images => {}, fields => {}, packagings => {});
 	my %last = %previous;
 	my %current;
 
 	# Create a structure that will contain lists of users that have modified the product
 	# in different ways (editors, photographers etc.)
-	my $users_ref;
+	# Keys are taken from %users_tags_fields (editors, photographers, informers, checkers,
+	# correctors, weighers);
+	# each entry keeps an ordered, de-duplicated list.
+	my $users_ref = {};
 
 	foreach my $user_type (keys %users_tags_fields) {
 		$users_ref->{$user_type} = {
@@ -2419,8 +2566,10 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 	my $revs = 0;
 
+	# All users (any role) that contributed to the product, used to build editors_tags.
 	my %changed_by = ();
 
+	# Replay the history: one iteration per change record, in chronological order.
 	foreach my $change_ref (@{$changes_ref}) {
 		$revs++;
 		my $rev = $change_ref->{rev};
@@ -2431,6 +2580,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		my $product_ref = retrieve_product($product_id, 1, $rev);
 
 		# if not found, we may be be updating the product, with the latest rev not set yet
+		# In that case the in-memory current product stands in for the stored revision.
 		if ((not defined $product_ref) or ($rev == $current_product_ref->{rev})) {
 			$product_ref = $current_product_ref;
 			$log->debug("specified product revision was not found, using current product ref", {revision => $rev})
@@ -2440,6 +2590,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		if (defined $product_ref) {
 
 			# fix last_modified_t using the one from change_ref if it greater than the current_product_ref
+			# (patches products whose stored timestamp is inconsistent with their history)
 
 			if ($change_ref->{t} > $current_product_ref->{last_modified_t}) {
 				$current_product_ref->{last_modified_t} = $change_ref->{t};
@@ -2451,6 +2602,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				$current_product_ref->{created_t} = $change_ref->{t};
 			}
 
+			# Snapshot of the state of this revision, in the same shape as %previous/%last.
 			%current = (
 				rev => $rev,
 				lc => $product_ref->{lc},
@@ -2470,14 +2622,17 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 			if (defined $product_ref->{images}) {
 
-				# Uploaded images
+				# Uploaded images: only the set of uploaded image ids is compared (add/delete),
+				# so we store presence flags.
 				if (defined $product_ref->{images}{uploaded}) {
 					foreach my $imgid (sort keys %{$product_ref->{images}{uploaded}}) {
 						$current{uploaded_images}{$imgid} = 1;
 					}
 				}
 
-				# Selected images
+				# Selected images: for each image type (front, ingredients...) and language,
+				# we store a signature of the selected image (imgid, rev, geometry) so that
+				# re-selecting the same image or regenerating it at another size is detected.
 				if (defined $product_ref->{images}{selected}) {
 					foreach my $image_type (sort keys %{$product_ref->{images}{selected}}) {
 						foreach my $image_lc (sort keys %{$product_ref->{images}{selected}{$image_type}}) {
@@ -2491,7 +2646,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
-			# Regular text fields
+			# Regular text fields: trimmed so that whitespace-only edits are not reported as changes.
 
 			foreach my $field (@fields) {
 				$current{fields}{$field} = $product_ref->{$field};
@@ -2501,7 +2656,9 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
-			# Language specific fields
+			# Language specific fields: only the languages present in this revision are recorded.
+			# Variants are compared separately from the base field (e.g. product_name vs product_name_fr).
+			# Image fields are skipped because they are already covered by selected_images.
 			if (defined $product_ref->{languages_codes}) {
 				$current{languages_codes} = [keys %{$product_ref->{languages_codes}}];
 				foreach my $language_code (@{$current{languages_codes}}) {
@@ -2516,13 +2673,15 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 			}
 
 			# Nutrition data
-			# Record changes for all nutrition input sets
+			# Record changes for all nutrition input sets, flattened into "key => scalar" pairs
+			# so that each nutrient/preparation/per combination is diffed independently.
 			$current{nutrition} = get_nutrition_data_as_key_values_pairs($product_ref);
 
 			# Packagings components
 			if (defined $product_ref->{packagings}) {
 				# To check if packaging data (shape, materials etc.) and packaging weights have changed
 				# we compute a scalar serialization for them so that it's easy to see if they have changed
+				# They are diffed under the ids "data" and "weights_measured".
 				my $packagings_data_signature = "";
 				my $packagings_weights_signature = "";
 				foreach my $packagings_ref (@{$product_ref->{packagings}}) {
@@ -2546,6 +2705,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
+			# Check state, compared separately (not part of the four groups) to detect checkers.
 			$current{checked} = $product_ref->{checked};
 			$current{last_checked_t} = $product_ref->{last_checked_t};
 		}
@@ -2554,22 +2714,28 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 		my %diffs = ();
 
+		# The change user may be an app UUID rather than an OFF user id (see get_change_userid_or_uuid).
 		my $userid = get_change_userid_or_uuid($change_ref);
 
 		$changed_by{$userid} = 1;
 
+		# A change of last_checked_t means the product was checked: attribute it to the last checker.
 		if (    (defined $current{last_checked_t})
 			and ((not defined $previous{last_checked_t}) or ($previous{last_checked_t} != $current{last_checked_t})))
 		{
 			record_user_edit_type($users_ref, "checkers", $product_ref->{last_checker});
 		}
 
+		# Generic diff: for each group, compare the current snapshot to the previous one.
+		# The same loop fills $diffs (what changed) and $blame_ref (who/when/which value).
 		foreach my $group ('uploaded_images', 'selected_images', 'fields', 'nutrition', 'packagings') {
 
 			defined $blame_ref->{$group} or $blame_ref->{$group} = {};
 
 			my @ids;
 
+			# For "fields", always compare both the base field names and the language variants
+			# of languages seen in either revision (needed to detect additions/deletions of a language).
 			if ($group eq 'fields') {
 				@ids = @fields;
 
@@ -2602,6 +2768,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				@ids = ("data", "weights_measured");
 			}
 			else {
+				# Union of ids present in the current or previous snapshot (each id once),
+				# so that both additions and deletions are detected.
 				my $uniq = sub {
 					my %seen;
 					grep {!$seen{$_}++} @_;
@@ -2611,6 +2779,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 			foreach my $id (@ids) {
 
+				# Classify the difference between previous and current revision:
+				# empty/undefined is treated as "absent".
 				my $diff = undef;
 
 				if (    ((not defined $previous{$group}{$id}) or ($previous{$group}{$id} eq ''))
@@ -2642,8 +2812,8 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 
 				if (defined $diff) {
 
-					# Assign blame
-
+					# Assign blame: remember the current change as the latest one for this item,
+					# keeping the previous attribution in previous_* (only one level of history).
 					if (defined $blame_ref->{$group}{$id}) {
 						$blame_ref->{$group}{$id} = {
 							previous_userid => $blame_ref->{$group}{$id}{userid},
@@ -2723,17 +2893,25 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 			}
 		}
 
+		# Store the computed differences on the change record itself (persisted in the changes file).
 		$change_ref->{diffs} = dclone(\%diffs);
 
+		# last_editor is updated for each revision, so we end with the editor of the latest change
+		# (note: may have been rewritten to the image uploader just above for image moves).
 		$current_product_ref->{last_editor} = $change_ref->{userid};
 
+		# Compute completeness at this revision for the in-memory (possibly not yet saved) product,
+		# using this revision as "current".
 		compute_completeness_and_missing_tags($product_ref, \%current, \%previous);
 
+		# Advance the comparison window: %last tracks completed_t continuity, %previous is
+		# what the next revision is diffed against.
 		%last = %{dclone(\%previous)};
 		%previous = %{dclone(\%current)};
 	}
 
 	# Populate the last_image_date_tags field
+	# (set by the loop above whenever a new uploaded image is seen; removed if there is none).
 
 	if ((exists $current_product_ref->{last_image_t}) and ($current_product_ref->{last_image_t} > 0)) {
 		$current_product_ref->{last_image_dates_tags} = [];
@@ -2747,6 +2925,9 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 		delete $current_product_ref->{last_image_dates_tags};
 	}
 
+	# Aggregate the user lists computed during the replay on the product.
+	# editors_tags: everyone who made any change (sorted);
+	# the other lists keep chronological order of first contribution.
 	$current_product_ref->{editors_tags} = [sort keys %changed_by];
 
 	$current_product_ref->{photographers_tags} = $users_ref->{photographers}{list};
@@ -2755,6 +2936,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 	$current_product_ref->{checkers_tags} = $users_ref->{checkers}{list};
 	$current_product_ref->{weighers_tags} = $users_ref->{weighers}{list};
 
+	# Final completeness for the saved product itself (not just the last revision snapshot).
 	compute_completeness_and_missing_tags($current_product_ref, \%current, \%last);
 
 	$log->debug("compute_product_history_and_completeness - done", {code => $code, product_id => $product_id})
@@ -2850,6 +3032,32 @@ sub product_name_brand_quantity ($ref) {
 	return $full_name;
 }
 
+=head2 product_titleid ( $ref )
+
+Returns a URL-safe slug for a product, derived from its name and first brand,
+truncated to at most 200 characters so generated product URLs stay within
+HTTP server and proxy URI limits.
+
+=head3 Parameters
+
+=head4 Reference to product object $ref
+
+=cut
+
+my $MAX_PRODUCT_TITLEID_LENGTH = 200;
+
+sub product_titleid ($ref) {
+	my $full_name = product_name_brand($ref);
+	my $titleid = get_string_id_for_lang($lc, $full_name);
+
+	if (length($titleid) > $MAX_PRODUCT_TITLEID_LENGTH) {
+		$titleid = substr($titleid, 0, $MAX_PRODUCT_TITLEID_LENGTH);
+		$titleid =~ s/-+$//;
+	}
+
+	return $titleid;
+}
+
 =head2 product_url ( $code_or_ref )
 
 Returns a relative URL for a product on the website.
@@ -2885,8 +3093,7 @@ sub product_url ($code_or_ref) {
 
 	my $titleid = '';
 	if (defined $ref) {
-		my $full_name = product_name_brand($ref);
-		$titleid = get_string_id_for_lang($lc, $full_name);
+		$titleid = product_titleid($ref);
 		if ($titleid ne '') {
 			$titleid = '/' . $titleid;
 		}
@@ -3017,7 +3224,7 @@ sub compute_codes ($product_ref) {
 		if (retrieve_product('0' . $code)) {
 			push @codes, "conflict-with-ean-13";
 		}
-		elsif (retrieve_product('0' . $code), 1) {
+		elsif (retrieve_product('0' . $code, 1)) {
 			push @codes, "conflict-with-deleted-ean-13";
 		}
 	}
@@ -3626,27 +3833,49 @@ $product_ref
 sub add_user_teams ($product_ref) {
 
 	if (defined $User_id) {
-
-		for (my $i = 1; $i <= 3; $i++) {
-
-			my $added_teams = 0;
-
-			if (defined $User{"team_" . $i}) {
-
-				my $teamid = get_string_id_for_lang("no_language", $User{"team_" . $i});
-				if ($teamid ne "") {
-					add_tag($product_ref, "teams", $teamid);
-					$added_teams++;
-				}
-			}
-
-			if ($added_teams) {
-				$product_ref->{teams} = join(',', @{$product_ref->{teams_tags}});
-			}
-		}
+		add_teams_to_product($product_ref, map {$User{"team_" . $_}} (1 .. 3));
 	}
 
 	return;
+}
+
+=head2 add_teams_to_product ( $product_ref, @teams )
+
+Add one or more teams to the teams_tags array of a product, and update the teams field accordingly.
+Existing teams are kept.
+
+=head3 Parameters
+
+=head4 $product_ref
+
+=head4 @teams
+
+List of team names (undefined or empty values are ignored)
+
+=head3 Return value
+
+Number of teams added.
+
+=cut
+
+sub add_teams_to_product ($product_ref, @teams) {
+
+	my $added_teams = 0;
+	my $valid_teams = 0;
+
+	foreach my $team (grep {defined} @teams) {
+		my $teamid = get_string_id_for_lang("no_language", $team);
+		if ($teamid ne "") {
+			$added_teams += add_tag($product_ref, "teams", $teamid);
+			$valid_teams++;
+		}
+	}
+
+	if ($valid_teams) {
+		$product_ref->{teams} = join(',', @{$product_ref->{teams_tags}});
+	}
+
+	return $added_teams;
 }
 
 =head2 product_data_is_protected ( $product_ref )
@@ -3745,6 +3974,8 @@ sub analyze_and_enrich_product_data ($product_ref, $response_ref) {
 
 	# We need packaging analysis before calling the Environmental-Score for food products
 	analyze_and_combine_packaging_data($product_ref, $response_ref);
+
+	set_storage_conditions($product_ref);
 
 	compute_languages($product_ref);    # need languages for allergens detection and cleaning ingredients
 
