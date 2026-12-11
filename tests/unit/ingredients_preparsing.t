@@ -1392,6 +1392,32 @@ my @tests = (
 		id => 'pt-vitamins-enumeration',
 		lc => 'pt',
 		ingredients_text => 'Leite, vitaminas (B1, B2, B6, C, D), vitaminas A e E'
+	},
+	# Hungarian traces: the "may contain" word comes after the allergens
+	{
+		id => 'hu-traces-stop-word-at-end-1',
+		lc => 'hu',
+		ingredients_text => 'Egyéb dióféléket és földimogyorót tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-2',
+		lc => 'hu',
+		ingredients_text => 'Nyomokban földimogyorót, dióféléket és glutént tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-3',
+		lc => 'hu',
+		ingredients_text => 'Földimogyorót, szóját, tejet, dióféléket és szezámmagot tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-comma',
+		lc => 'hu',
+		ingredients_text => 'cukor, tej, búzaliszt, földimogyorót és szóját tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-sentence',
+		lc => 'hu',
+		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
 	}
 );
 
@@ -1776,6 +1802,16 @@ foreach my $test (
 {
 	is(preparse_ingredients_text($test->[0], $test->[1]),
 		$test->[2], "coordinated modifiers with shared noun: $test->[0] / $test->[1]");
+}
+
+# a footnote legend naming the organic label is removed, its symbol becomes the label
+foreach my $test (
+	["cs", "cukr*, sůl. *z ekologického zemědělství", "cukr Bio, sůl."],
+	["cs", "mléko*, kultury. * produkt kontrolovaného ekologického zemědělství", "mléko Bio, kultury."],
+	["cs", "mléko*, kultury. *viz obal", "mléko*, kultury. *viz obal"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "organic legend: $test->[0] / $test->[1]");
 }
 
 done_testing();

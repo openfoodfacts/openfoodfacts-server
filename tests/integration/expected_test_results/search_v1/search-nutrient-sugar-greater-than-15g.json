@@ -598,14 +598,6 @@
                ],
                "ingredients_coverage_percent" : 100,
                "ingredients_total_mass" : 100,
-               "packaging" : [
-                  {
-                     "category" : "en:cereals-and-their-products",
-                     "id" : "5a4135e0-ac80-45b9-8319-d71596704c87",
-                     "name" : "Baby biscuits and cereals, 340g | Packaging System, Proxy Pack, Rigid plastic, other than bottles {FR} U",
-                     "name_fr" : "Sachet en plastique (PE) pour dessert pour bébés - 340g - Proxy"
-                  }
-               ],
                "reference_quantity" : 100,
                "reference_quantity_source" : "product_quantity",
                "reference_quantity_unit" : "g"
@@ -655,12 +647,6 @@
                   ],
                   "consumptions" : [],
                   "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
-                  "packagings" : [
-                     {
-                        "amount" : 1,
-                        "processId" : "5a4135e0-ac80-45b9-8319-d71596704c87"
-                     }
-                  ],
                   "transportOptions" : {
                      "cooling" : false
                   }
@@ -689,7 +675,7 @@
          ],
          "ingredients" : [
             {
-               "ciqual_food_code" : "13050",
+               "ciqual_food_code" : "13396",
                "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
                "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
                "id" : "en:apple",
@@ -888,78 +874,79 @@
          },
          "nutriments_estimated" : {
             "alcohol_100g" : 0,
-            "alpha-linolenic-acid_100g" : 0,
-            "arachidonic-acid_100g" : 0,
-            "beta-carotene_100g" : 8.5e-06,
-            "butyric-acid_100g" : 0,
-            "calcium_100g" : 0.005377,
-            "capric-acid_100g" : 0,
-            "caproic-acid_100g" : 0,
-            "caprylic-acid_100g" : 0,
-            "carbohydrates_100g" : 25.31,
+            "alpha-linolenic-acid_100g" : 0.0025,
+            "arachidonic-acid_100g" : 0.0025,
+            "beta-carotene_100g" : 2.405e-05,
+            "butyric-acid_100g" : 0.0025,
+            "calcium_100g" : 0.004372,
+            "capric-acid_100g" : 0.0025,
+            "caproic-acid_100g" : 0.0025,
+            "caprylic-acid_100g" : 0.0025,
+            "carbohydrates_100g" : 25.89,
+            "chloride_100g" : 0.005,
             "cholesterol_100g" : 0,
-            "copper_100g" : 2.17e-05,
-            "crude-ash_100g" : 0.1198,
-            "docosahexaenoic-acid_100g" : 0,
-            "eicosapentaenoic-acid_100g" : 0,
-            "energy-kcal_100g" : 104.25,
-            "energy-kj_100g" : 443.5,
-            "energy_100g" : 443.5,
-            "fat_100g" : 0.065,
-            "fiber_100g" : 0.65,
-            "fructose_100g" : 3.015,
-            "galactose_100g" : 0,
-            "glucose_100g" : 1.625,
-            "iodine_100g" : 1.1e-07,
-            "iron_100g" : 5.94e-05,
-            "lactose_100g" : 0,
-            "lauric-acid_100g" : 0,
-            "linoleic-acid_100g" : 0,
-            "magnesium_100g" : 0.002627,
-            "maltose_100g" : 0,
-            "manganese_100g" : 2.0506e-05,
+            "copper_100g" : 2.12e-05,
+            "crude-ash_100g" : 0.0746,
+            "docosahexaenoic-acid_100g" : 0.002375,
+            "eicosapentaenoic-acid_100g" : 0.002375,
+            "energy-kcal_100g" : 105.45,
+            "energy-kj_100g" : 448.5,
+            "energy_100g" : 448.5,
+            "fat_100g" : 0.12,
+            "fiber_100g" : 1.195,
+            "fructose_100g" : 3.365,
+            "glucose_100g" : 0.725,
+            "iodine_100g" : 4.84e-06,
+            "iron_100g" : 5.69e-05,
+            "lactose_100g" : 0.05,
+            "lauric-acid_100g" : 0.0025,
+            "linoleic-acid_100g" : 0.0025,
+            "magnesium_100g" : 0.002317,
+            "maltose_100g" : 0.05,
+            "manganese_100g" : 1.5006e-05,
             "monounsaturated-fat_100g" : 0.0025,
-            "myristic-acid_100g" : 0,
-            "oleic-acid_100g" : 0,
-            "palmitic-acid_100g" : 0.0085,
-            "pantothenic-acid_100g" : 3.55e-05,
-            "phosphorus_100g" : 0.0055,
-            "phylloquinone_100g" : 3e-07,
-            "polyols_100g" : 0.295,
-            "polyunsaturated-fat_100g" : 0.0185,
-            "potassium_100g" : 0.047919,
-            "proteins_100g" : 0.135,
-            "salt_100g" : 0.00336,
-            "saturated-fat_100g" : 0.0105,
-            "selenium_100g" : 1.225e-06,
-            "sodium_100g" : 0.001154,
-            "starch_100g" : 0,
-            "stearic-acid_100g" : 0.001,
-            "sucrose_100g" : 20.37,
-            "sugars_100g" : 25.01,
-            "vitamin-a_100g" : 0,
+            "myristic-acid_100g" : 0.0025,
+            "oleic-acid_100g" : 0.0025,
+            "palmitic-acid_100g" : 0.0025,
+            "pantothenic-acid_100g" : 4e-05,
+            "phosphorus_100g" : 0.00425,
+            "phylloquinone_100g" : 2e-07,
+            "polyols_100g" : 0.135,
+            "polyunsaturated-fat_100g" : 0.0025,
+            "potassium_100g" : 0.057419,
+            "proteins_100g" : 0.13,
+            "salt_100g" : 0.00656,
+            "saturated-fat_100g" : 0.0025,
+            "selenium_100g" : 5.75e-06,
+            "sodium_100g" : 0.002434,
+            "starch_100g" : 0.0825,
+            "stearic-acid_100g" : 0.0025,
+            "sucrose_100g" : 21.535,
+            "sugars_100g" : 25.64,
+            "vitamin-a_100g" : 2.005e-06,
             "vitamin-b12_100g" : 0,
-            "vitamin-b1_100g" : 9.5e-06,
-            "vitamin-b2_100g" : 1.78e-05,
-            "vitamin-b6_100g" : 1.85e-05,
-            "vitamin-b9_100g" : 0,
-            "vitamin-c_100g" : 0.002,
+            "vitamin-b1_100g" : 5.5e-06,
+            "vitamin-b2_100g" : 6.65e-06,
+            "vitamin-b6_100g" : 2.5e-05,
+            "vitamin-c_100g" : 0.000775,
+            "vitamin-d2_100g" : 0,
+            "vitamin-d3_100g" : 0,
             "vitamin-d_100g" : 0,
-            "vitamin-e_100g" : 2.5e-05,
-            "vitamin-pp_100g" : 4.55e-05,
-            "water_100g" : 73.384,
-            "zinc_100g" : 3.23e-05
+            "vitamin-e_100g" : 2e-05,
+            "vitamin-pp_100g" : 2.6e-05,
+            "water_100g" : 72.646,
+            "zinc_100g" : 2.18e-05
          },
          "nutriscore" : {
             "2021" : {
                "category_available" : 1,
                "data" : {
-                  "energy" : 443.5,
+                  "energy" : 448.5,
                   "energy_points" : 1,
-                  "energy_value" : 443.5,
-                  "fiber" : 0.65,
-                  "fiber_points" : 0,
-                  "fiber_value" : 0.65,
+                  "energy_value" : 448.5,
+                  "fiber" : 1.195,
+                  "fiber_points" : 1,
+                  "fiber_value" : 1.2,
                   "fruits_vegetables_nuts_colza_walnut_olive_oils" : 50,
                   "fruits_vegetables_nuts_colza_walnut_olive_oils_points" : 1,
                   "fruits_vegetables_nuts_colza_walnut_olive_oils_value" : 50,
@@ -969,20 +956,20 @@
                   "is_water" : 0,
                   "negative_points" : 6,
                   "negative_points_max" : 0,
-                  "positive_points" : 1,
+                  "positive_points" : 2,
                   "positive_points_max" : 0,
-                  "proteins" : 0.135,
+                  "proteins" : 0.13,
                   "proteins_points" : 0,
-                  "proteins_value" : 0.14,
-                  "saturated_fat" : 0.0105,
+                  "proteins_value" : 0.13,
+                  "saturated_fat" : 0.0025,
                   "saturated_fat_points" : 0,
                   "saturated_fat_value" : 0,
-                  "sodium" : 1.154,
+                  "sodium" : 2.434,
                   "sodium_points" : 0,
-                  "sodium_value" : 1.2,
-                  "sugars" : 25.01,
+                  "sodium_value" : 2.4,
+                  "sugars" : 25.64,
                   "sugars_points" : 5,
-                  "sugars_value" : 25
+                  "sugars_value" : 25.64
                },
                "estimated" : 1,
                "grade" : "c",
@@ -990,7 +977,7 @@
                "nutriscore_applicable" : 1,
                "nutriscore_computed" : 1,
                "preparation" : "as_sold",
-               "score" : 5
+               "score" : 4
             },
             "2023" : {
                "category_available" : 1,
@@ -1002,28 +989,28 @@
                            "points" : 1,
                            "points_max" : 10,
                            "unit" : "kJ",
-                           "value" : 443.5
+                           "value" : 448.5
                         },
                         {
                            "id" : "sugars",
                            "points" : 7,
                            "points_max" : 15,
                            "unit" : "g",
-                           "value" : 25.01
+                           "value" : 25.64
                         },
                         {
                            "id" : "saturated_fat",
                            "points" : 0,
                            "points_max" : 10,
                            "unit" : "g",
-                           "value" : 0.01
+                           "value" : 0
                         },
                         {
                            "id" : "salt",
                            "points" : 0,
                            "points_max" : 20,
                            "unit" : "g",
-                           "value" : 0
+                           "value" : 0.01
                         }
                      ],
                      "positive" : [
@@ -1032,14 +1019,14 @@
                            "points" : 0,
                            "points_max" : 7,
                            "unit" : "g",
-                           "value" : 0.14
+                           "value" : 0.13
                         },
                         {
                            "id" : "fiber",
                            "points" : 0,
                            "points_max" : 5,
                            "unit" : "g",
-                           "value" : 0.65
+                           "value" : 1.2
                         },
                         {
                            "id" : "fruits_vegetables_legumes",
@@ -1090,28 +1077,28 @@
                      "points" : 1,
                      "points_max" : 10,
                      "unit" : "kJ",
-                     "value" : 443.5
+                     "value" : 448.5
                   },
                   {
                      "id" : "sugars",
                      "points" : 7,
                      "points_max" : 15,
                      "unit" : "g",
-                     "value" : 25.01
+                     "value" : 25.64
                   },
                   {
                      "id" : "saturated_fat",
                      "points" : 0,
                      "points_max" : 10,
                      "unit" : "g",
-                     "value" : 0.01
+                     "value" : 0
                   },
                   {
                      "id" : "salt",
                      "points" : 0,
                      "points_max" : 20,
                      "unit" : "g",
-                     "value" : 0
+                     "value" : 0.01
                   }
                ],
                "positive" : [
@@ -1120,14 +1107,14 @@
                      "points" : 0,
                      "points_max" : 7,
                      "unit" : "g",
-                     "value" : 0.14
+                     "value" : 0.13
                   },
                   {
                      "id" : "fiber",
                      "points" : 0,
                      "points_max" : 5,
                      "unit" : "g",
-                     "value" : 0.65
+                     "value" : 1.2
                   },
                   {
                      "id" : "fruits_vegetables_legumes",
