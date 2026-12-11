@@ -1053,6 +1053,14 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		push @complements, {label => $label, %{$values->($value)}};
 	}
 
+	# Assumptions and default values used because some product data is missing (see add_ecobalyse_assumption()):
+	# we show a warning for each of them, with the string environmental_cost_assumption_[assumption]
+	my @assumptions = ();
+	foreach my $assumption (@{$input_ref->{assumptions} // []}) {
+		my $assumption_id = $assumption =~ s/-/_/gr;
+		push @assumptions, "environmental_cost_assumption_$assumption_id";
+	}
+
 	my $panel_data_ref = {
 		ecs_per_100 => format_ecs_value($ecs_per_100),
 		unit => $unit,
@@ -1072,6 +1080,7 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		complements_rows => \@complements,
 		# The results were computed before the latest changes to the product (we could not get new results)
 		stale => ($environmental_impact_ref->{ecobalyse_stale} ? 1 : 0),
+		assumptions => \@assumptions,
 		# Image of the label, rendered by nginx, used as the icon of the panel
 		label_path =>
 			($has_per_product ? get_environmental_cost_label_path($ecs_per_product, $ecs_per_100, $unit) : undef),

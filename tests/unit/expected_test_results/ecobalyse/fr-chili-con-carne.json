@@ -13,6 +13,11 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "transformations-in-france",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -113,6 +118,7 @@
          "reference_quantity_unit" : "g",
          "transformations" : [
             {
+               "country" : "FR",
                "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72",
                "name" : "Cooking",
                "name_fr" : "Cuisson"
@@ -130,7 +136,10 @@
                            "id" : "cd75bf39-ee3a-5532-9d70-d8b853be0460"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -145,7 +154,10 @@
                            "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -160,7 +172,10 @@
                            "id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -175,7 +190,10 @@
                            "id" : "6523c72b-2c28-474d-9bf8-45e018bbd0be"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -190,7 +208,10 @@
                            "id" : "f03947eb-3f24-5de7-ba45-a01c3b3deabb"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -205,7 +226,10 @@
                            "id" : "23d64366-18f7-5f10-a3a8-6c15176d16a9"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -233,7 +257,10 @@
                            "id" : "96b301d9-d21b-4cea-8903-bd7917e95a30"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -248,7 +275,10 @@
                            "id" : "b042c68d-6c0d-448d-91e6-7a8a424abd4a"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -263,7 +293,10 @@
                            "id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -278,7 +311,10 @@
                            "id" : "d8c8a918-a11a-502f-a5cf-90052d96c133"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -293,7 +329,10 @@
                            "id" : "882c0d42-7f99-4ff5-ae5f-85277082e5f7"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -308,7 +347,10 @@
                            "id" : "a96c560e-7959-4698-b533-23f922bb62b9"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -323,7 +365,10 @@
                            "id" : "65e6f518-e5fc-4fda-9af9-287d26e2bbe1"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -338,7 +383,10 @@
                            "id" : "fd79d142-7e34-45a4-a0d1-59922b4c8d09"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -366,7 +414,7 @@
                "name" : "Riz long",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 71.8403
+                  "ecs" : 69.9849
                }
             },
             {
@@ -375,7 +423,7 @@
                "name" : "eau",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 6.03499
+                  "ecs" : 4.92378
                }
             },
             {
@@ -387,7 +435,7 @@
                "name" : "viande de boeuf",
                "score" : {
                   "complements" : -1.8324,
-                  "ecs" : 211.34
+                  "ecs" : 210.052
                }
             },
             {
@@ -396,7 +444,7 @@
                "name" : "concentré de tomates",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 4.18542
+                  "ecs" : 3.93405
                }
             },
             {
@@ -405,7 +453,7 @@
                "name" : "poivrons rouges",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 2.09771
+                  "ecs" : 1.68971
                }
             },
             {
@@ -414,7 +462,7 @@
                "name" : "oignons",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 2.39085
+                  "ecs" : 2.01506
                }
             },
             {
@@ -435,7 +483,7 @@
                "name" : "huile de colza",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 2.07276
+                  "ecs" : 1.99495
                }
             },
             {
@@ -444,7 +492,7 @@
                "name" : "amidon de riz",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 2.4105
+                  "ecs" : 2.33269
                }
             },
             {
@@ -453,7 +501,7 @@
                "name" : "sel",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 1.68346
+                  "ecs" : 1.44306
                }
             },
             {
@@ -462,7 +510,7 @@
                "name" : "ail",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 0.249931
+                  "ecs" : 0.212352
                }
             },
             {
@@ -471,7 +519,7 @@
                "name" : "haricots",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 12.0505
+                  "ecs" : 11.1727
                }
             },
             {
@@ -480,7 +528,7 @@
                "name" : "tomates",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 1.04181
+                  "ecs" : 0.905806
                }
             },
             {
@@ -489,7 +537,7 @@
                "name" : "jus de tomates",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 0.233772
+                  "ecs" : 0.21482
                }
             },
             {
@@ -498,14 +546,14 @@
                "name" : "jus de citron concentré",
                "score" : {
                   "complements" : 0,
-                  "ecs" : 0.370002
+                  "ecs" : 0.35105
                }
             }
          ],
          "productMass" : 0.2898,
          "score" : {
             "complements" : -1.94531,
-            "ecs" : 369.565
+            "ecs" : 356.014
          },
          "stages" : {
             "assembly" : 0,
@@ -514,13 +562,13 @@
             "materials" : 286.451,
             "packaging" : 0,
             "transform" : 5.0686,
-            "transports" : 79.4227,
+            "transports" : 65.8717,
             "usage" : 0
          }
       },
       "ecs_per" : "100g",
-      "ecs_per_100g_or_100ml" : 123.188333333333,
-      "ecs_per_product" : 369.565
+      "ecs_per_100g_or_100ml" : 118.671333333333,
+      "ecs_per_product" : 356.014
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "ingredients" : [
@@ -904,7 +952,10 @@
       "en:at-least-5-ingredients-with-specified-percent",
       "en:estimated-ingredients-with-product-opener",
       "en:ecobalyse-reference-quantity-from-product-quantity",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
+      "en:ecobalyse-assumption-transformations-in-france",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-called",
       "en:ecobalyse-api-success"
    ],

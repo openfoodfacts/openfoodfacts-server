@@ -45,6 +45,11 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "transformations-in-france",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -115,6 +120,7 @@
          "reference_quantity_unit" : "g",
          "transformations" : [
             {
+               "country" : "FR",
                "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72",
                "name" : "Cooking",
                "name_fr" : "Cuisson"
@@ -132,7 +138,10 @@
                            "id" : "a96c560e-7959-4698-b533-23f922bb62b9"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -147,7 +156,10 @@
                            "id" : "198e4676-91fb-53de-9976-bc97a3a19078"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -162,7 +174,10 @@
                            "id" : "f03947eb-3f24-5de7-ba45-a01c3b3deabb"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -177,7 +192,10 @@
                            "id" : "23d64366-18f7-5f10-a3a8-6c15176d16a9"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -192,7 +210,10 @@
                            "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -207,7 +228,10 @@
                            "id" : "fbe48b5b-62f2-4ccb-8aa6-66d08a4c7fac"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -222,7 +246,10 @@
                            "id" : "24222e45-52dc-4c18-ab9f-0ee39d8a46b4"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -237,7 +264,10 @@
                            "id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -252,7 +282,10 @@
                            "id" : "d8c8a918-a11a-502f-a5cf-90052d96c133"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -267,7 +300,10 @@
                            "id" : "fd79d142-7e34-45a4-a0d1-59922b4c8d09"
                         },
                         "transforms" : [
-                           "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
                         ]
                      }
                   ],
@@ -532,7 +568,10 @@
       "en:nutriscore-2021-same-as-2023",
       "en:nutriscore-2021-a-2023-a",
       "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
+      "en:ecobalyse-assumption-transformations-in-france",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a",
