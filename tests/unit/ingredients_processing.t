@@ -2184,13 +2184,13 @@ my @tests = (
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => 'kartoffel'
 			},
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:unfrozen,en:roasted',
+				'processing' => 'en:unfrozen,en:baked',
 				'text' => 'kartofler'
 			},
 			{
@@ -2562,13 +2562,13 @@ my @tests = (
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => 'potatis'
 			},
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:unfrozen,en:roasted',
+				'processing' => 'en:unfrozen,en:baked',
 				'text' => 'potatis'
 			},
 			{
@@ -2678,7 +2678,7 @@ my @tests = (
 			{
 				'id' => 'en:onion',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => "\x{3ba}\x{3c1}\x{3b5}\x{3bc}\x{3bc}\x{3cd}\x{3b4}\x{3b9}"
 			},
 			{
