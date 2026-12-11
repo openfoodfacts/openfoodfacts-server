@@ -8932,6 +8932,9 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	# vitamines (B1, acide folique (B9)) <-- we need to match (B9) which is not followed by a \b boundary, hence the ((\s?((\)|\]))|\b)) in the regexp below
 
+	# The last vitamin must not be followed by an apostrophe (elided word):
+	# "vitamine D3 d'origine végétale" is not "vitamines D3, D"
+
 	my $vitamins_regexp
 		= compiled_regexp('('
 			. $vitaminsprefixregexp
@@ -8940,7 +8943,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			. ')(\s|\/| \/ | - |,|, |'
 			. $vitamins_and . ')+)+('
 			. $vitaminssuffixregexp
-			. '))((\s?((\)|\]))|\b))');
+			. '))((\s?((\)|\]))|\b))(?![\x{27}\x{2019}])');
 	$text =~ s/$vitamins_regexp/normalize_vitamins_enumeration($ingredients_lc,$3)/eg;
 
 	# Allergens and traces
