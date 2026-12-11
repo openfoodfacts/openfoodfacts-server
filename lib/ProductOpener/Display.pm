@@ -9334,6 +9334,19 @@ CSS
 				# The taxonomy stores kj in lowercase (used by the API), the SI symbol for kilojoule is kJ
 				$unit eq 'kj' and $unit = 'kJ';
 			}
+			else {
+				if (defined $product_ref->{nutriments}{$nid . "_label"}) {
+					$name = $product_ref->{nutriments}{$nid . "_label"};
+				}
+				if (defined $product_ref->{nutriments}{$nid . "_unit"}) {
+					$unit = $product_ref->{nutriments}{$nid . "_unit"};
+				}
+			}
+			if (defined $product_ref->{nutriments}{$nid . "_value"} && !$unit) {
+                $unit = 'g';
+            git }
+			my @columns;
+			my @extra_row_columns;
 
 			my @columns;
 
