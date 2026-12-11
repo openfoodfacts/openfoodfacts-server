@@ -1,0 +1,76 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "id" : "sl:kakav v prahu z zmanjšano vsebnostjo maščob",
+         "is_in_taxonomy" : 0,
+         "percent" : 10,
+         "percent_estimate" : 10,
+         "text" : "kakav v prahu z zmanjšano vsebnostjo maščob"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 90,
+         "text" : "sladkor",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil-content-unknown" : [
+         "sl:kakav v prahu z zmanjšano vsebnostjo maščob"
+      ],
+      "en:vegan-status-unknown" : [
+         "sl:kakav v prahu z zmanjšano vsebnostjo maščob"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "sl:kakav v prahu z zmanjšano vsebnostjo maščob"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "sl",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "sl:kakav v prahu z zmanjšano vsebnostjo maščob",
+      "en:sugar"
+   ],
+   "ingredients_percent_analysis" : -1,
+   "ingredients_tags" : [
+      "sl:kakav v prahu z zmanjšano vsebnostjo maščob",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar"
+   ],
+   "ingredients_text" : "kakav v prahu z zmanjšano vsebnostjo maščob 10%, sladkor",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 10,
+   "ingredients_with_unspecified_percent_n" : 1,
+   "ingredients_with_unspecified_percent_sum" : 90,
+   "ingredients_without_ciqual_codes" : [
+      "sl:kakav v prahu z zmanjšano vsebnostjo maščob"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "sl:kakav v prahu z zmanjšano vsebnostjo maščob"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 1,
+   "lc" : "sl",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 1
+}

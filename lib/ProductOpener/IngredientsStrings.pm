@@ -76,6 +76,7 @@ BEGIN {
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
+		%fat_content_strings
 		%including
 		%variable_proportions
 		%numbers_in_words_regexp
@@ -287,15 +288,27 @@ $symbols_regexp = join('|', @symbols);
 		["mind.", "mindestens"],
 		["min.", "mindestens"],
 		["max.", "maximal"],
+		# fat in dry matter: "Speisequark 40 % Fett i. Tr."
+		# (no final dot: the dot stays, it can end the ingredient: "Käse 45 % Fett i. Tr. Zutaten: ...")
+		["i. Tr", "in der Trockenmasse"],
 	],
 
-	es => [["vit.", "vitamina"], ["m.g.", "materia grasa"]],
+	es => [
+		["vit.", "vitamina"],
+		["m.g.", "materia grasa"],
+		# fat in dry matter: "queso (45% m.g. s/e.s.)"
+		["s/e.s", "sobre extracto seco"],
+		["e.s", "extracto seco"],
+	],
 
 	fi => [["mikro.", "mikrobiologinen"], ["mm.", "muun muassa"], ["sis.", "sisältää"], ["n.", "noin"],],
 
 	fr => [
 		["vit.", "Vitamine"],
 		["Mat. Gr.", "Matières Grasses"],
+		# fat content: "lait (3,6% M.G.)", fat in dry matter: "fromage à 45% MG sur E.S."
+		["M.G", "matières grasses"],
+		["E.S", "extrait sec"],
 		# Spoons in cooking recipes
 		["c. à s.", "cuillère à soupe"],
 		["c.à.s.", "cuillère à soupe"],
@@ -334,6 +347,8 @@ $symbols_regexp = join('|', @symbols);
 	],
 
 	it => [
+		# fat in dry matter: "formaggio 45% di grassi s.s."
+		["s.s", "sostanza secca"],
 		# minimum / maximum before a percent: "pomodoro min. 60%"
 		["min.", "minimo"],
 		["max.", "massimo"],
@@ -353,12 +368,16 @@ $symbols_regexp = join('|', @symbols);
 	],
 
 	nl => [
+		# fat in dry matter: "Goudse kaas 48% vet i.d.s."
+		["i.d.s", "in de droge stof"],
 		# minimum / maximum before a percent: "zout max. 1%"
 		["min.", "minimaal"],
 		["max.", "maximaal"],
 	],
 
 	pt => [
+		# fat content: "natas m.g. 35%" (the final dot is part of the abbreviation, the percent follows)
+		["m.g.", "matéria gorda"],
 		# minimum / maximum before a percent: "avelãs mín. 10%"
 		["mín.", "mínimo"],
 		["min.", "mínimo"],
@@ -375,6 +394,8 @@ $symbols_regexp = join('|', @symbols);
 	ru => [
 		["в/с", "высшего сорта"],    # or "высший сорт". = top grade, superfine. applied to flour.
 		["х/п", "хлебопекарная"],    # bakery/baking, also for flour.
+									 # fat content: "Творог м. д. ж. 9%"
+		["м.д.ж.", "массовая доля жира"],
 	],
 
 	sr => [
@@ -597,6 +618,7 @@ including localized strings like "minimum"
 	nn => "min\.|minimum",
 	no => "min\.|minimum",
 	pl => "min|min\.|minimum",
+	ru => "не менее|минимум",
 	pt => "min|min\.|mín|mín\.|mínimo|minimo|no mínimo",
 	ro => "min|min\.|minim|minimum",
 	sr => "min|min\.|minimum|najmanje",
@@ -635,7 +657,233 @@ including localized strings like "minimum"
 	fi => "jauhojen määrästä",
 	fr => "(?:dans le chocolat(?: (?:blanc|noir|au lait))?)|(?:du poids total|du poids)",
 	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
-	sv => "fetthalt",
+);
+
+=head2 %fat_content_strings
+
+Words used to state the fat content of an ingredient, by language, used by
+extract_fat_content_from_ingredient() in Ingredients.pm.
+
+e.g. "lait à 3,5 % de matières grasses", "Vollmilch 3,5 % Fett", "cream (35% fat)",
+"Speisequark 40 % Fett i. Tr.", "Творог массовая доля жира 9%"
+
+Each language can have:
+
+=over
+
+=item fat - words for fat, that can follow the percent: "3,5 % Fett", "35% fat"
+
+=item fat_content - words that say that the number is a fat content: "Fettgehalt", "vetgehalte"
+
+They can be before or after the percent: "Fettgehalt 3,5 %", "3,5 % Fettgehalt"
+
+=item with - words that link the ingredient and its fat content: "à", "with", "mit", "con"
+
+=item of - words between the percent and the fat words: "de", "of", "di"
+
+=item dry_matter - words that say that the fat content is in dry matter: "i. Tr.", "sur extrait sec"
+
+=item dry_matter_plus - 1 if "48+" is a fat in dry matter content (Dutch and Danish cheeses)
+
+=item min - words for a minimum, in addition to %min_regexp: "au moins 3,8 %"
+
+=item max - words for a maximum, in addition to %max_regexp: "moins de 15 %"
+
+=item reduced - words for "reduced", that make a fat content word part of the name of the ingredient
+
+"kakaový prášek se sníženým obsahem tuku 10%" is 10% of fat reduced cocoa powder
+
+=back
+
+All values are regexps, groups need to be non-capturing.
+Dotted abbreviations (e.g. "i. Tr.", "м. д. ж.") are expanded with %abbreviations
+before the text is split, as ". " is an ingredients separator.
+
+=cut
+
+%fat_content_strings = (
+	bg => {
+		fat => "мазнини|масленост",
+		fat_content => "масленост",
+		with => "с",
+		dry_matter => "в сухото вещество",
+	},
+	ca => {
+		fat => "mat[eè]ria grassa|greix",
+		with => "amb|a",
+		of => "de",
+		dry_matter => "sobre (?:l'?)?extracte sec",
+	},
+	cs => {
+		fat => "tuku",
+		fat_content => "obsah(?:em)? tuku|tuk(?= v sušině)",
+		with => "s|se",
+		reduced => "sn[ií]žen\\p{L}*",
+		dry_matter => "v sušině",
+	},
+	da => {
+		fat => "fedt|mælkefedt",
+		fat_content => "fedtindhold",
+		with => "med",
+		dry_matter => "i tørstof(?:fet)?",
+		dry_matter_plus => 1,
+	},
+	de => {
+		fat => "Fett",
+		fat_content => "Fettgehalt|Fettanteil|Fett(?= in der Trockenmasse)",
+		with => "mit",
+		reduced => "reduziert\\p{L}*|vermindert\\p{L}*",
+		dry_matter => "in der Trockenmasse",
+		dry_matter_plus => 1,
+	},
+	el => {
+		fat => "λιπαρά|λιπαρών|λίπος",
+		with => "με",
+		dry_matter => "επί ξηρού|στην ξηρά ουσία",
+	},
+	en => {
+		fat => "fat|milk ?fat|butter ?fat",
+		fat_content => "fat content",
+		with => "with",
+		reduced => "reduced",
+		max => "less than|not more than",
+		of => "of",
+		dry_matter => "(?:in|on) (?:the )?dry matter|fdm",
+	},
+	es => {
+		fat => "materia grasa(?: láctea)?|grasa|m\\.g\\.?",
+		fat_content => "contenido (?:en|de) grasa|contenido graso",
+		with => "con|al|a",
+		of => "de",
+		dry_matter => "(?:sobre|en) (?:el )?extracto seco|(?:sobre|en) (?:la )?materia seca|(?:s/|/)?e\\.s\\.?",
+	},
+	et => {
+		fat => "rasva|rasvasisaldus(?:ega)?",
+		fat_content => "rasvasisaldus(?:ega)?",
+		dry_matter => "kuivaines",
+	},
+	fi => {
+		fat => "rasvaa|rasva",
+		fat_content => "rasvapitoisuus",
+		dry_matter => "kuiva-aineessa|kuiva-aineesta",
+	},
+	fr => {
+		fat => "mati[èe]res?\\s+grasses?(?:\\s+laiti[èe]res?)?|m\\.?\\s?g\\.?",
+		fat_content => "(?:taux|teneur) (?:de|en) mati[èe]res? grasses?",
+		with => "à|a|avec|soit",
+		min => "au moins",
+		max => "moins de",
+		of => "de|d'",
+		dry_matter =>
+			"sur (?:l'?)?extrait sec|sur (?:la )?mati[èe]re s[èe]che|dans (?:l'?)?extrait sec|(?:s/|/)?e\\.?s\\.?",
+	},
+	hr => {
+		fat => "mliječne masti|masti|m\\.m\\.?",
+		fat_content => "udio (?:mliječne )?masti",
+		with => "sa|s",
+		dry_matter => "u suhoj tvari",
+	},
+	hu => {
+		fat => "zsír|zsírtartalom|zsírtartalmú|zsírtartalommal",
+		fat_content => "zsírtartalom|zsírtartalmú|zsírtartalommal",
+		min => "legalább",
+		dry_matter => "(?:a )?szárazanyagban",
+	},
+	it => {
+		fat => "grassi|grasso|materia grassa",
+		fat_content => "contenuto di grassi|tenore di grassi",
+		with => "con|al|a",
+		of => "di",
+		reduced => "ridott\\p{L}*",
+		dry_matter => "(?:sulla|nella) sostanza secca|(?:sull'|nell')?estratto secco|s\\.s\\.?",
+	},
+	lt => {
+		fat => "riebumo|riebalų",
+		fat_content => "riebumas|riebumo",
+		dry_matter => "sausosiose medžiagose",
+	},
+	lv => {
+		fat => "tauku",
+		fat_content => "tauku saturs|tauku saturu",
+		with => "ar",
+		reduced => "samazināt\\p{L}*",
+		dry_matter => "sausnā",
+	},
+	nb => {
+		fat => "fett",
+		fat_content => "fettinnhold",
+		with => "med",
+		dry_matter => "i tørrstoff(?:et)?",
+	},
+	nl => {
+		fat => "vet",
+		fat_content => "vetgehalte(?: van)?",
+		with => "met(?: een)?",
+		dry_matter => "in de droge stof",
+		dry_matter_plus => 1,
+	},
+	pl => {
+		fat => "tłuszczu|tłuszcz",
+		fat_content => "zawartoś(?:ć|ci) tłuszczu",
+		reduced => "obniżon\\p{L}*",
+		with => "o|z",
+		dry_matter => "w suchej masie",
+	},
+	pt => {
+		fat => "gordura|mat[ée]ria gorda|m\\.\\s?g\\.?",
+		fat_content => "teor de gordura|m\\.\\s?g\\.?|mat[ée]ria gorda",
+		with => "com|a",
+		of => "de",
+		dry_matter => "(?:no|sobre o) extrato seco|(?:na|sobre a) mat[ée]ria seca|(?:s/|/)?e\\.s\\.?",
+	},
+	ro => {
+		fat => "gr[ăa]sime",
+		fat_content => "con[țţt]inut de gr[ăa]sime",
+		reduced => "redus\\p{L}*|sc[ăa]zut\\p{L}*",
+		with => "cu",
+		dry_matter => "(?:[îi]n|din) substan[țţt]a usc[ăa]t[ăa]",
+	},
+	ru => {
+		fat => "жира|жирности",
+		fat_content => "массов\\p{L}*\\s+дол\\p{L}*\\s+жира|жирност\\p{L}*",
+		with => "с",
+		reduced => "пониженн\\p{L}*|сниженн\\p{L}*",
+		dry_matter => "в сухом веществе|в пересч[её]те на сухое вещество",
+	},
+	sk => {
+		fat => "tuku",
+		fat_content => "obsah(?:om)? tuku|tuk(?= v sušine)",
+		with => "s|so",
+		reduced => "zn[ií]žen\\p{L}*",
+		dry_matter => "v sušine",
+	},
+	sl => {
+		fat => "maščobe|mlečne maščobe|m\\.m\\.?",
+		fat_content => "vsebnost(?:jo)? (?:mlečne )?maščob[ea]?",
+		with => "z|s",
+		reduced => "zmanjšan\\p{L}*",
+		min => "najmanj",
+		dry_matter => "v suhi snovi",
+	},
+	sr => {
+		fat => "mlečne masti|masti",
+		fat_content => "udeo (?:mlečne )?masti",
+		with => "sa|s",
+		dry_matter => "u suvoj materiji",
+	},
+	uk => {
+		fat => "жиру|жирності",
+		fat_content => "масов\\p{L}*\\s+част\\p{L}*\\s+(?:молочного\\s+)?жиру|жирніст\\p{L}*",
+		with => "з|із",
+		reduced => "знижен\\p{L}*",
+		dry_matter => "(?:у|в) сухій речовині",
+	},
+	sv => {
+		fat => "fett|fetthalt",
+		fat_content => "fetthalt",
+		with => "med",
+		dry_matter => "i torrsubstans(?:en)?",
+	},
 );
 
 # Words for "including" that introduce sub-ingredients of the preceding ingredient

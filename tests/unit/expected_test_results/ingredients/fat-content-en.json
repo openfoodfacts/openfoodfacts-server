@@ -1,0 +1,144 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 25,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 50,
+         "text" : "milk",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19402",
+         "ecobalyse_proxy_id" : "2cced940-3abf-439d-b2f1-e6241ffb31fd",
+         "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
+         "fat_percent" : 35,
+         "id" : "en:cream",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 25,
+         "text" : "cream",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "12999",
+         "ecobalyse_id" : "c137c5b5-ec74-45b5-a270-30cfe74f5924",
+         "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
+         "fat_in_dry_matter_percent" : 45,
+         "id" : "en:cheese",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 12.5,
+         "text" : "cheese",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "12999",
+         "ecobalyse_id" : "c137c5b5-ec74-45b5-a270-30cfe74f5924",
+         "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
+         "fat_percent" : 4,
+         "id" : "en:cheese",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 6.25,
+         "text" : "cheese",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "18100",
+         "ecobalyse_id" : "3d7f808b-77c5-4207-968d-feea6dfd9496",
+         "ecobalyse_name" : "Poudre de cacao par défaut -2025-",
+         "id" : "en:fat-reduced-cocoa-powder",
+         "is_in_taxonomy" : 1,
+         "percent" : 10,
+         "percent_estimate" : 6.25,
+         "text" : "fat reduced cocoa powder",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "16530",
+         "from_palm_oil" : "maybe",
+         "id" : "en:pork-fat",
+         "is_in_taxonomy" : 1,
+         "percent" : 20,
+         "percent_estimate" : 0,
+         "text" : "pork fat",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:may-contain-palm-oil" : [
+         "en:pork-fat"
+      ],
+      "en:non-vegan" : [
+         "en:milk",
+         "en:cream",
+         "en:cheese",
+         "en:cheese",
+         "en:pork-fat"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-fat"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:may-contain-palm-oil",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "en",
+   "ingredients_n" : 6,
+   "ingredients_n_tags" : [
+      "6",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:milk",
+      "en:cream",
+      "en:cheese",
+      "en:cheese",
+      "en:fat-reduced-cocoa-powder",
+      "en:pork-fat"
+   ],
+   "ingredients_percent_analysis" : -1,
+   "ingredients_tags" : [
+      "en:milk",
+      "en:dairy",
+      "en:cream",
+      "en:cheese",
+      "en:fat-reduced-cocoa-powder",
+      "en:cocoa-powder",
+      "en:fat-reduced-cocoa",
+      "en:cocoa",
+      "en:plant",
+      "en:pork-fat",
+      "en:animal-fat",
+      "en:fat",
+      "en:oil-and-fat"
+   ],
+   "ingredients_text" : "25% fat milk, cream (35% fat), cheese 45% fat in dry matter, cheese with 4% milk fat, 10% fat reduced cocoa powder, pork fat 20%",
+   "ingredients_with_specified_percent_n" : 2,
+   "ingredients_with_specified_percent_sum" : 30,
+   "ingredients_with_unspecified_percent_n" : 4,
+   "ingredients_with_unspecified_percent_sum" : 93.75,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:pork-fat"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 6,
+   "lc" : "en",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}
