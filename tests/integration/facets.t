@@ -6,6 +6,7 @@ use Test2::V0;
 use ProductOpener::APITest qw/create_user edit_product execute_api_tests new_client wait_application_ready/;
 use ProductOpener::Test qw/remove_all_products remove_all_users/;
 use ProductOpener::TestDefaults qw/%default_user_form %empty_product_form/;
+use ProductOpener::Orgs qw/create_org store_org/;
 
 use File::Basename "dirname";
 
@@ -195,6 +196,27 @@ edit_product(
 		),
 	}
 );
+
+# Organizations for the org profile knowledge panel
+
+my $org_ref = create_org("alice", "acme");
+$org_ref->{name} = "ACME `Foods`";
+$org_ref->{link} = "https://acme.example.com";
+$org_ref->{customer_service} = {
+	name => "ACME consumer service",
+	address => "1 rue de la Paix\n75000 Paris",
+	email => 'consumers@acme.example.com',
+	phone => "+33 1 23 45 67 89",
+};
+$org_ref->{commercial_service} = {
+	name => "ACME sales",
+	link => " www.acme.example.com/sales ",
+	info => "Open Monday to Friday",
+};
+store_org($org_ref);
+my $empty_org_ref = create_org("alice", "empty-org");
+$empty_org_ref->{link} = "javascript:alert(1)";
+store_org($empty_org_ref);
 
 # Note: expected results are stored in json files, see execute_api_tests
 # We use the API with .json to test facets, in order to easily get the products that are returned
@@ -448,6 +470,25 @@ my $tests_ref = [
 		expected_status_code => 200,
 		expected_type => 'html',
 		response_content_must_match => '84 RTE DES SABLES, 85800 SAINT-GILLES-CROIX-DE-VIE',
+	},
+	# org profile knowledge panel: official site and contacts
+	{
+		test_case => 'api-v3-tag-org-profile',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-acme',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-org-profile-empty',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-empty-org',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-org-profile-excluded',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-acme?knowledge_panels_excluded=org_profile',
+		expected_status_code => 200,
 	},
 	# test some redirects
 	{
