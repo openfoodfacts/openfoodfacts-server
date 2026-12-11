@@ -149,7 +149,40 @@
             }
          },
          "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
-      }
+      },
+      "ecobalyse_response" : {
+         "complements" : {},
+         "composition" : [
+            {
+               "complements" : {},
+               "mass" : 0.75,
+               "name" : "Olive oil",
+               "score" : {
+                  "complements" : 0,
+                  "ecs" : 398.1
+               }
+            }
+         ],
+         "productMass" : 0.75,
+         "score" : {
+            "complements" : 0,
+            "ecs" : 559.156
+         },
+         "stages" : {
+            "assembly" : 0,
+            "distribution" : 1.46981,
+            "endOfLife" : 0,
+            "materials" : 398.1,
+            "packaging" : 38.67,
+            "transform" : 0,
+            "transports" : 120.917,
+            "usage" : 0
+         }
+      },
+      "ecobalyse_results_t" : 1796831001,
+      "ecs_per" : "100ml",
+      "ecs_per_100g_or_100ml" : 74.5541333333333,
+      "ecs_per_product" : 559.156
    },
    "environmental_score_data" : {
       "adjustments" : {
@@ -616,7 +649,8 @@
    "lc" : "en",
    "minerals_tags" : [],
    "misc_tags" : [
-      "en:ecobalyse-api-skipped",
+      "en:ecobalyse-api-called",
+      "en:ecobalyse-api-success",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-product-quantity",
       "en:environmental-score-changed",
