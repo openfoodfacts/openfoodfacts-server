@@ -46,7 +46,7 @@ BEGIN {
 use vars @EXPORT_OK;
 
 use ProductOpener::KnowledgePanels
-	qw(create_panel_from_json_template add_taxonomy_properties_in_target_languages_to_object);
+	qw(create_panel_from_json_template add_taxonomy_properties_in_target_languages_to_object remove_backticks);
 use ProductOpener::Tags
 	qw(canonicalize_taxonomy_tag cc_to_country display_taxonomy_tag_name get_knowledge_content get_property get_tag_with_parents get_tag_direct_children cmp_taxonomy_tags_alphabetically);
 use ProductOpener::Packaging qw(load_categories_packagings_materials_stats);
@@ -58,6 +58,7 @@ use ProductOpener::Data qw/can_use_off_query execute_aggregate_tags_query/;
 use ProductOpener::Cache qw/get_cache_results set_cache_results/;
 use ProductOpener::RequestStats qw/set_request_stats_time_start set_request_stats_time_end/;
 use ProductOpener::Lang qw/lang_in_other_lc/;
+use ProductOpener::Orgs qw/org_name retrieve_org/;
 
 use Encode;
 use Scalar::Util qw(looks_like_number);
@@ -150,6 +151,13 @@ sub create_tag_knowledge_panels ($tag_ref, $target_lc, $target_cc, $options_ref,
 	elsif (($tagtype eq "additives") and $options_ref->{knowledge_panels_includes}->("additive_facts")) {
 		my $created
 			= create_additive_facts_panel($tag_ref, $target_lc, $target_cc, $options_ref, $canon_tagid, $request_ref);
+		push(@panels, $created) if $created;
+	}
+	elsif ( ($tagtype =~ /^(users|correctors|editors|informers|photographers|checkers)$/)
+		and ($canon_tagid =~ /^org-(.+)$/)
+		and $options_ref->{knowledge_panels_includes}->("org_profile"))
+	{
+		my $created = create_org_profile_panel($tag_ref, $target_lc, $target_cc, $options_ref, $1, $request_ref);
 		push(@panels, $created) if $created;
 	}
 	if (@panels) {
@@ -417,6 +425,48 @@ sub create_additive_facts_panel ($tag_ref, $target_lc, $target_cc, $options_ref,
 		$panel_data_ref, $tag_ref, $target_lc, $target_cc, $options_ref, $request_ref);
 
 	return "additive_facts";
+}
+
+=head2 create_org_profile_panel ($tag_ref, $target_lc, $target_cc, $options_ref, $org_id, $request_ref)
+
+Creates a panel with the official site and the customer and commercial service contacts of an organization.
+
+The panel is not created if the organization does not exist or has none of these.
+
+=cut
+
+sub create_org_profile_panel ($tag_ref, $target_lc, $target_cc, $options_ref, $org_id, $request_ref) {
+
+	my $org_ref = retrieve_org($org_id) or return;
+
+	# links are typed in by the organization: only web links, "www.example.com" gets https:// added
+	my $web_link = sub ($url) {
+		$url = $url // "";
+		$url =~ s/^\s+|\s+$//g;
+		return remove_backticks($url) if $url =~ /^https?:\/\/[^\s"'<>]+$/i;
+		return remove_backticks("https://$url") if $url =~ /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s"'<>]*)?$/i;
+		return;
+	};
+
+	my $panel_data_ref = {name => remove_backticks(org_name($org_ref)), contacts => []};
+	if (my $link = $web_link->($org_ref->{link})) {
+		$panel_data_ref->{link} = $link;
+	}
+	foreach my $contact ("customer_service", "commercial_service") {
+		my $contact_ref = $org_ref->{$contact} or next;
+		my %fields = map {$_ => remove_backticks($contact_ref->{$_})}
+			grep {($contact_ref->{$_} // "") ne ""} qw(name address email phone info);
+		if (my $link = $web_link->($contact_ref->{link})) {
+			$fields{link} = $link;
+		}
+		push(@{$panel_data_ref->{contacts}}, {id => $contact, %fields}) if %fields;
+	}
+	return if (not $panel_data_ref->{link}) and (not @{$panel_data_ref->{contacts}});
+
+	create_panel_from_json_template("org_profile", "api/knowledge-panels/tags/orgs/org_profile.tt.json",
+		$panel_data_ref, $tag_ref, $target_lc, $target_cc, $options_ref, $request_ref);
+
+	return "org_profile";
 }
 
 sub get_children_product_counts ($category_id, $is_child_ref, $request_ref) {

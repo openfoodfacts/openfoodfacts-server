@@ -37,17 +37,19 @@ use ProductOpener::Store qw(get_string_id_for_lang);
 
 my $input_file;
 my $output_file;
+my $overrides_file;
 my $help;
 
 GetOptions(
 	'input=s' => \$input_file,
 	'output=s' => \$output_file,
+	'overrides=s' => \$overrides_file,
 	'help' => \$help,
 ) or die "Invalid options\n";
 
 if ($help) {
 	print <<EOF;
-Usage: $0 [--input FILE] [--output FILE] [--help]
+Usage: $0 [--input FILE] [--output FILE] [--overrides FILE] [--help]
 
 Parse packaging shape/material/food-category/quantity from Ecobalyse
 per-item packaging processes and match the food category to the OFF
@@ -57,6 +59,8 @@ categories taxonomy (via ProductOpener::Tags::canonicalize_taxonomy_tag).
             (default: external-data/ecobalyse/processes_packaging.json)
   --output  Output JSON file
             (default: external-data/ecobalyse/processes_packaging_matched.json)
+  --overrides  TSV file with manual fixes of the parsed fields of some entries
+            (default: external-data/ecobalyse/packaging_entries_overrides.tsv)
   --help    Show this help.
 EOF
 	exit 0;
@@ -64,6 +68,7 @@ EOF
 
 $input_file //= "external-data/ecobalyse/processes_packaging.json";
 $output_file //= "external-data/ecobalyse/processes_packaging_matched.json";
+$overrides_file //= "external-data/ecobalyse/packaging_entries_overrides.tsv";
 
 # ---------------------------------------------------------------------------
 # Read input
@@ -187,9 +192,35 @@ sub parse_display_name {
 	return \%part;
 }
 
-# Extract packaging shape from the categories array (packaging_type:*)
+# Shapes derived from the beginning of the French displayName.
+# The packaging_type:* categories of Ecobalyse are coarse: bricks, films, cans and tubes
+# have no packaging_type (or "packet" for multipacks), steel and aluminium cans are "box",
+# and all pots are "jar", while OFF uses en:brick, en:film, en:can, en:drink-can, en:pot and en:tube.
+# Each rule is [regexp on the displayName, shape in English (canonicalized with the packaging_shapes taxonomy)].
+# "Lot de 4 pots ..." (multipacks) get the shape of the individual items.
+# Glass pots ("Pot en verre") are jars in OFF, so they keep the "jar" packaging_type.
+my @shape_rules_for_display_name = (
+	[qr/^(?:lot de \S+ )?briques?\b/i, "brick"],
+	[qr/^films?\b/i, "film"],
+	[qr/^canettes?\b/i, "drink can"],
+	[qr/^(?:lot de \S+ )?bo[iî]te(?:s|r)? en (?:acier|aluminium)/i, "can"],
+	[qr/^(?:lot de \S+ )?pots? (?:en )?(?:plastique|carton|\(complexes)/i, "pot"],
+	[qr/^tubes?\b/i, "tube"],
+);
+
+# Extract the packaging shape of an Ecobalyse entry.
+# Takes the categories array of the entry and its displayName.
+# Returns the shape from the displayName rules above if one matches,
+# otherwise the shape from the categories array (packaging_type:*), or undef.
 sub extract_packaging_shape {
-	my ($categories) = @_;
+	my ($categories, $display_name) = @_;
+	if (defined $display_name) {
+		for my $rule (@shape_rules_for_display_name) {
+			if ($display_name =~ $rule->[0]) {
+				return $rule->[1];
+			}
+		}
+	}
 	if (defined $categories && ref($categories) eq 'ARRAY') {
 		for my $cat (@$categories) {
 			if ($cat =~ /^packaging_type:(.+)$/) {
@@ -376,6 +407,65 @@ sub canonicalize_shape {
 	return $exists ? $tagid : '';
 }
 
+# Convert a quantity in litres or centilitres to millilitres, so that the quantities of
+# all entries are in g or ml, like the product_quantity of OFF products.
+# Takes the quantity and its unit (g, l or cl), returns the converted quantity and unit.
+sub normalize_quantity {
+	my ($quantity, $unit) = @_;
+	return ($quantity, $unit) unless defined $quantity and defined $unit;
+	my %factor_to_ml = (l => 1000, cl => 10);
+	if (defined $factor_to_ml{$unit}) {
+		# round to avoid floating point artefacts (e.g. 0.68 * 1000 = 680.0000000000001)
+		return (0 + sprintf("%.0f", $quantity * $factor_to_ml{$unit}), "ml");
+	}
+	return ($quantity, $unit);
+}
+
+# Fields of the matched entries that can be overridden by the overrides file
+my %overridable_fields = map {$_ => 1} qw(packaging_shape packaging_material categories_tagid quantity quantity_unit);
+
+# Load the manual overrides of the parsed fields of some Ecobalyse entries
+# (e.g. entries whose displayName does not match the activityName).
+# File format (TSV, # for comments): Ecobalyse id<TAB>field<TAB>value<TAB>comment
+# Returns a hashref: Ecobalyse id => {field => value}
+sub load_overrides {
+	my ($file) = @_;
+	my %overrides = ();
+	open(my $fh, '<:encoding(UTF-8)', $file) or die "Could not open overrides file $file: $!";
+	while (my $line = <$fh>) {
+		chomp $line;
+		next if $line =~ /^\s*(#|$)/;
+		my ($id, $field, $value) = split(/\t/, $line);
+		if ((not defined $value) or (not $overridable_fields{$field})) {
+			die "Invalid line in overrides file $file: $line\n";
+		}
+		$overrides{$id}{$field} = $value;
+	}
+	close($fh);
+	return \%overrides;
+}
+
+# Apply the overrides to the matched entries (array of hashrefs, modified in place).
+# Dies if an overridden entry does not exist, so that obsolete overrides are noticed
+# when the Ecobalyse data is updated.
+sub apply_overrides {
+	my ($results_ref, $overrides_ref) = @_;
+	my %results_by_id = map {$_->{id} => $_} @$results_ref;
+	foreach my $id (sort keys %$overrides_ref) {
+		my $entry_ref = $results_by_id{$id};
+		die "Overridden Ecobalyse packaging entry $id does not exist in the input data\n" unless defined $entry_ref;
+		foreach my $field (sort keys %{$overrides_ref->{$id}}) {
+			my $value = $overrides_ref->{$id}{$field};
+			$value = 0 + $value if $field eq 'quantity';
+			$entry_ref->{$field} = $value;
+			if ($field eq 'categories_tagid') {
+				$entry_ref->{categories_taxonomy_match} = ($value ne '') ? 1 : 0;
+			}
+		}
+	}
+	return;
+}
+
 # ---------------------------------------------------------------------------
 # Main processing loop
 # ---------------------------------------------------------------------------
@@ -392,8 +482,8 @@ for my $item (@$items) {
 	# Parse displayName for French food category (fallback)
 	my $dn = parse_display_name($display_name);
 
-	# Packaging shape from categories tags
-	my $shape = extract_packaging_shape($item->{categories});
+	# Packaging shape from the displayName, or from the categories tags
+	my $shape = extract_packaging_shape($item->{categories}, $display_name);
 
 	# Packaging material from pack description (activityName), then displayName
 	my $material = extract_packaging_material($an->{pack_description});
@@ -411,6 +501,7 @@ for my $item (@$items) {
 		$quantity = $dn->{quantity};
 		$quantity_unit = $dn->{quantity_unit};
 	}
+	($quantity, $quantity_unit) = normalize_quantity($quantity, $quantity_unit);
 
 	push @results,
 		{
@@ -430,6 +521,8 @@ for my $item (@$items) {
 		categories_taxonomy_match => $matched ? 1 : 0,
 		};
 }
+
+apply_overrides(\@results, load_overrides($overrides_file));
 
 # ---------------------------------------------------------------------------
 # Write output

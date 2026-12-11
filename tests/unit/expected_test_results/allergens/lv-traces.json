@@ -79,8 +79,8 @@
    ],
    "ingredients_text" : "Kviešu milti, cukurs, sāls. Var saturēt olas un sojas daļiņas. Produktā iespējama šādu alergēnu klātbūtne: piens, sinepes.",
    "ingredients_text_lv" : "Kviešu milti, cukurs, sāls. Var saturēt olas un sojas daļiņas. Produktā iespējama šādu alergēnu klātbūtne: piens, sinepes.",
-   "ingredients_text_with_allergens" : "Kviešu milti, cukurs, sāls. Var saturēt <span class=\"allergen\">olas</span> un <span class=\"allergen\">sojas</span> daļiņas. Produktā iespējama šādu alergēnu klātbūtne: piens, <span class=\"allergen\">sinepes</span>.",
-   "ingredients_text_with_allergens_lv" : "Kviešu milti, cukurs, sāls. Var saturēt <span class=\"allergen\">olas</span> un <span class=\"allergen\">sojas</span> daļiņas. Produktā iespējama šādu alergēnu klātbūtne: piens, <span class=\"allergen\">sinepes</span>.",
+   "ingredients_text_with_allergens" : "Kviešu milti, cukurs, sāls. Var saturēt <span class=\"allergen\">olas</span> un <span class=\"allergen\">sojas</span> daļiņas. Produktā iespējama šādu alergēnu klātbūtne<span class=\"allergen\">: piens</span>, <span class=\"allergen\">sinepes</span>.",
+   "ingredients_text_with_allergens_lv" : "Kviešu milti, cukurs, sāls. Var saturēt <span class=\"allergen\">olas</span> un <span class=\"allergen\">sojas</span> daļiņas. Produktā iespējama šādu alergēnu klātbūtne<span class=\"allergen\">: piens</span>, <span class=\"allergen\">sinepes</span>.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 3,
@@ -123,6 +123,7 @@
             "tags" : [
                "en:eggs",
                "en:soybeans",
+               "en:milk",
                "en:mustard"
             ]
          }
@@ -130,6 +131,7 @@
    },
    "traces_tags" : [
       "en:eggs",
+      "en:milk",
       "en:mustard",
       "en:soybeans"
    ],
