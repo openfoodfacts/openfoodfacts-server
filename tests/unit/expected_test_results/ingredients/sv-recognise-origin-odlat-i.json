@@ -106,11 +106,6 @@
    ],
    "ingredients_without_ecobalyse_ids_n" : 2,
    "known_ingredients_n" : 2,
-   "labels" : "en:non-eu-agriculture",
-   "labels_hierarchy" : [
-      "en:non-eu-agriculture"
-   ],
-   "labels_lc" : "sv",
    "labels_tags" : [
       "en:non-eu-agriculture"
    ],
@@ -118,5 +113,15 @@
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener"
    ],
+   "tags_sources" : {
+      "labels" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:non-eu-agriculture"
+            ]
+         }
+      }
+   },
    "unknown_ingredients_n" : 2
 }
