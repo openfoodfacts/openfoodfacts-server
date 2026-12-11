@@ -329,6 +329,9 @@ th: อาหารเด็กอ่อน
 tr: Mama, Bebek maması
 zh: 婴儿食品
 food_groups:en: en:baby-foods
+foodex2_code:en: A03PV
+foodex2_extended_name:en: Food products for young population
+foodex2_old_code:en: A.01.001715
 google_product_taxonomy_id:en: 5719
 gpc_category_code:en: 10000104
 gpc_category_description:en: Definition: Includes any products that can be described/observed as food specifically labelled and marketed for a baby or infant, which is typically intended to provide a healthy, balanced diet for Infants and babies of all ages. These products have been treated or packaged in such a way as to extend their consumable life.Definition Excludes: Excludes products such as Baby and Infant Beverages, Baby/Infant - Specialised Foods (Frozen), powdered and ready to drink formula specifically designed for use as a replacement for breast milk during nursing. Adult variants of the above.
@@ -1766,6 +1769,11 @@ th: เครื่องดื่มแอลกอฮอล์
 tr: Alkollü içecekler
 zh: 酒, 酒水, 酒饮料
 food_groups:en: en:alcoholic-beverages
+foodex2_code:en: A03LZ
+foodex2_extended_name:en: Alcoholic beverages
+foodex2_implicit_facets:en: F02.A06EY
+foodex2_old_code:en: A.01.001534
+foodex2_scope_note:en: The category covers all beverages containing alcohol. For traditional products, like wine and beer, also the versions with removed alcohol are included.
 google_product_taxonomy_id:en: 499676
 incompatible_with:en: categories:en:non-alcoholic-beverages
 intake24_category_code:en: ALCL
@@ -10001,6 +10009,10 @@ ru: Горячие напитки
 th: เครื่องดื่มร้อน
 tr: Sıcak içecekler
 zh: 热饮料
+foodex2_code:en: A03GG
+foodex2_extended_name:en: Coffee, cocoa, tea and infusions
+foodex2_old_code:en: A.01.001470
+foodex2_scope_note:en: The category covers both raw materials and infusions of cacao, coffee, tea and other vegetable products for infusions.
 wikidata:en: Q19359564
 
 < en: Cocoa and its products
@@ -11735,6 +11747,10 @@ tr: Kahve
 zh: 咖啡
 # 2026/01/22: (Stéphane) we had an old comment "should not be in pnns_group_2:en:Teas and herbal teas and coffees", and only the "herbal tea beverages" were under it, but it would make sense to have them here.
 food_groups:en: en:teas-and-herbal-teas-and-coffees
+foodex2_code:en: A03GG
+foodex2_extended_name:en: Coffee, cocoa, tea and infusions
+foodex2_old_code:en: A.01.001470
+foodex2_scope_note:en: The category covers both raw materials and infusions of cacao, coffee, tea and other vegetable products for infusions.
 google_product_taxonomy_id:en: 1868
 pnns_group_2:en: Teas and herbal teas and coffees
 wikidata:en: Q8486
@@ -12681,6 +12697,10 @@ ciqual_food_code:en: 18044
 ciqual_food_name:en: Water, mineral (average)
 ciqual_food_name:fr: Eau minérale (aliment moyen)
 food_groups:en: en:waters-and-flavored-waters
+foodex2_code:en: A03DJ
+foodex2_extended_name:en: Water and water-based beverages
+foodex2_old_code:en: A.01.001471
+foodex2_scope_note:en: The category covers beverages non containing alcohol (ethanol). Fruit and vegetables juices and nectars are excluded from this category.
 google_product_taxonomy_id:en: 420
 gpc_category_code:en: 10000232
 gpc_category_description:en: Definition: Includes any products that can be described/observed as water that has been specifically packaged for human consumption, and which may contain additional minerals or other trace elements including a natural or artificial source of carbon dioxide. Includes slightly flavoured products that are labelled and marketed as water and all mineral waters originating from both natural and drilled sources. These mineral waters are characterized by a guaranteed content of certain mineral salts and original microbiological purity. Also includes waters with added calcium. Definition Excludes: Specifically excludes products that contain sugars or sweeteners. Excludes products such as Tonic Water and Juice Drinks.
@@ -43210,6 +43230,10 @@ uk: Зернові продукти
 vi: Ngũ cốc và sản phẩm từ ngũ cốc
 zh: 谷物及其制品
 food_groups:en: en:cereals
+foodex2_code:en: A000J
+foodex2_extended_name:en: Grains and grain-based products
+foodex2_old_code:en: A.01.000001
+foodex2_scope_note:en: The category covers all cereals and cereal-like grains in all their forms, including derivatives and cereal-based products. So, this category contains the raw commodities as well as the primary derivatives of them, like flours, semolina, germ and bran. Moreover, products mainly obtained from cereals and cereal-like grains are included, regardless if they are simple composites, like bread, breakfast cereals and pasta, or complex composites, like filled fine bakery products. The latter are included because of their perceived nature according to tradition.
 gpc_category_code:en: 10000211
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a savoury grain not ready to eat product, such as Rice, Polenta, Couscous. These products must not include any additional ingredients and are not part of a recipe prior to sale. These products are not ready to eat and require cooking prior to consumption. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Specifically excludes all grain based prepared products such as Risotto and Cereal Products. Excludes products such as Perishable and Frozen Not Ready to Eat and Ready to Eat Grain and all Grain Based Prepared Recipe Products.
 gpc_category_name:en: Grains/Cereal - Not Ready to Eat - (Shelf Stable)
@@ -43510,6 +43534,10 @@ pl: Nasiona, Ziarna
 pt: Sementes, Grãos
 ru: Зёрна
 zh: 种子, 谷物
+foodex2_code:en: A011X
+foodex2_extended_name:en: Legumes, nuts, oilseeds and spices
+foodex2_old_code:en: A.01.000486
+foodex2_scope_note:en: The category covers legumes in the form of seeds (not as green, with pods), nuts, oil seeds and oilfruits and all spices.
 wikidata:en: Q2995529
 
 < en: seeds
@@ -45801,6 +45829,11 @@ vi: Chế phẩm sữa
 yi: מילכיגס
 zh: 乳製品, 奶制品
 food_of_animal_origin:en: yes
+foodex2_code:en: A02LR
+foodex2_extended_name:en: Milk and dairy products
+foodex2_implicit_facets:en: F02.A06AY
+foodex2_old_code:en: A.01.000948
+foodex2_scope_note:en: The category covers milk (a whitish liquid containing proteins, fats, lactose, and various vitamins and minerals that is produced by the mammary glands of all mature female mammals) from all different mammalian species and all derivatives, including those where some of these components have been reduced or removed.
 google_product_taxonomy_id:en: 428
 incompatible_with:en: categories:en:dairy-substitutes, categories:en:vegan-products, labels:en:vegan
 wikidata:en: Q185217
@@ -58276,6 +58309,10 @@ ru: Орехи и продукты из орехов
 th: ผลิตภัณฑ์จากถั่วเปลือกแข็ง
 tr: Çerez ve çerez ürünleri
 zh: 坚果及其制品
+foodex2_code:en: A011X
+foodex2_extended_name:en: Legumes, nuts, oilseeds and spices
+foodex2_old_code:en: A.01.000486
+foodex2_scope_note:en: The category covers legumes in the form of seeds (not as green, with pods), nuts, oil seeds and oilfruits and all spices.
 
 < en: Nuts and their products
 < en: Snacks
@@ -60875,6 +60912,9 @@ en: Eggs and their products
 fr: Œufs et dérivés
 nl: Eieren en afgeleide producten
 zh: 鸡蛋及其制品
+foodex2_code:en: A031E
+foodex2_extended_name:en: Eggs and egg products
+foodex2_old_code:en: A.01.001252
 incompatible_with:en: categories:en:vegan-products, labels:en:vegan
 
 < en: Eggs and their products
@@ -61378,6 +61418,11 @@ th: ไขมัน
 tr: Yağ
 zh: 脂肪
 food_groups:en: en:fats
+foodex2_code:en: A036M
+foodex2_extended_name:en: Animal and vegetable fats and oils and primary derivatives thereof
+foodex2_implicit_facets:en: F02.A0EMP
+foodex2_old_code:en: A.01.001346
+foodex2_scope_note:en: The category covers any type of Animal and vegetable fats and oils purified and their derivatives (emulsions, blends).
 intake24_category_code:en: BTTR
 pnns_group_2:en: Fats
 who_id:en: 10
@@ -70318,6 +70363,10 @@ ru: блюда из фруктов
 sv: Matvaror baserade på frukt, Fruktbaserade matvaror, Fruktbaserat mat
 tr: Meyve kaynaklı yiyecekler, Meyve kaynaklı gıdalar, Meyve kaynaklı besinler
 food_groups:en: en:fruits
+foodex2_code:en: A01BS
+foodex2_extended_name:en: Fruit and fruit products
+foodex2_old_code:en: A.01.000544
+foodex2_scope_note:en: The category covers the different types of fruit used as food and their derivatives.
 pnns_group_2:en: Fruits
 
 < en: Fruit-based foods
@@ -76613,6 +76662,11 @@ pl: Przyprawy, przyprawa
 pt: Condimentos
 sv: Smaktillsatser
 zh: 调味品, 调料
+foodex2_code:en: A042N
+foodex2_extended_name:en: Seasoning, sauces and condiments
+foodex2_implicit_facets:en: F02.A06HA
+foodex2_old_code:en: A.01.001580
+foodex2_scope_note:en: The category covers all those products that are used to provide taste to other foods thanks to their spicy, savoury, oily or other tasty characteristics. For example seasonings, extracts, ingredients for making sauces and condiments are included in this category.
 gpc_category_code:en: 10006214
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a liquid, paste, powder, granules or solid made from evaporation that is added to season or flavour food or beverages. Products specifically include beverage flavour enhancers where the expected benefit is the ability to accurately represent a shot of flavour (such as French vanilla, chocolate, lime, orange, cherry, caramel, etc.) to be added to hot or cold beverages. These products have been treated or packaged in such a way as to extend their consumable life. Definition Excludes: Excludes products such as single or pure Perishable or Shelf Stable Herbs and Spices, Gravy Browning, Soup Mixes, Powdered Beverages and Meat Tenderisers.
 gpc_category_name:en: Extracts/Seasonings/Flavour Enhancers (Shelf Stable)
@@ -83236,6 +83290,10 @@ sv: Kött och dess produkter, Köttbaserade produkter
 tr: Et ürünleri
 zh: 肉制品
 food_of_animal_origin:en: yes
+foodex2_code:en: A01QR
+foodex2_extended_name:en: Meat and meat products
+foodex2_old_code:en: A.01.000727
+foodex2_scope_note:en: The group includes any type of Tissues from animal species as defined in the pesticide regulation.
 incompatible_with:en: categories:en:vegan-products, labels:en:vegetarian
 wikidata:en: Q1427844
 
@@ -107669,6 +107727,10 @@ tr: Deniz ürünleri
 zh: 海鲜
 food_groups:en: en:fish-and-seafood
 food_of_animal_origin:en: yes
+foodex2_code:en: A026T
+foodex2_extended_name:en: Fish and seafood
+foodex2_old_code:en: A.01.000876
+foodex2_scope_note:en: The category covers all fresh and preserved products obtained from fish, and other seafood. Marine mammals are included as well.
 google_product_taxonomy_id:en: 4629
 intake24_category_code:en: C002
 pnns_group_2:en: Fish and seafood
@@ -114959,6 +115021,10 @@ sv: Sötningsmedel
 th: ใช้น้ำตาลเทียม
 tr: Tatlandırıcı, Tatlandırıcılar
 zh: 糖精
+foodex2_code:en: A032F
+foodex2_extended_name:en: Sugar and similar, confectionery and water-based sweet desserts
+foodex2_old_code:en: A.01.001267
+foodex2_scope_note:en: The category covers a heterogeneous range of sweet foods.
 gpc_category_code:en: 10000043
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a sweet substance, obtained from the different stages of refining the juice of the sugar cane/sugar beet/molasses, or an artificial sweet substance that is specifically labelled and marketed to replace natural sugar, which is used as a sweetener and preservative of food and drinks. Products include white sugars such as castor, cubes, loaf, granulated, icing and preserving, coloured sugars such as brown, barbados, demerara and artificial sweeteners, such as saccharin, sorbitol and xylitol. Definition Excludes: Excludes products such as Syrups, Treacle and Molasses, Sugar Candy and Sugar Candy Substitute Confectionery.
 gpc_category_name:en: Sugar/Sugar Substitutes (Shelf Stable)
@@ -119683,6 +119749,10 @@ en: Potatoes and their products
 da: Kartofler og kartoffelprodukter
 sv: Potatis och potatisprodukter
 food_groups:en: en:potatoes
+foodex2_code:en: A00ZR
+foodex2_extended_name:en: Starchy roots or tubers and products thereof, sugar plants
+foodex2_old_code:en: A.01.000467
+foodex2_scope_note:en: The category covers potatoes and other starchy roots and tubers and their products. Sugar plants are also included
 pnns_group_2:en: Potatoes
 
 < en: Potatoes and their products
@@ -121979,6 +122049,10 @@ th: ผลิตภัณฑ์จากถั่วเมล็ดแห้ง
 tr: Bakliyat ve bakliyat ürünleri, Baklagiller ve baklagiller ürünleri
 zh: 豆类及其制品
 food_groups:en: en:legumes
+foodex2_code:en: A011X
+foodex2_extended_name:en: Legumes, nuts, oilseeds and spices
+foodex2_old_code:en: A.01.000486
+foodex2_scope_note:en: The category covers legumes in the form of seeds (not as green, with pods), nuts, oil seeds and oilfruits and all spices.
 pnns_group_2:en: Legumes
 
 < en: Legumes and their products
@@ -128413,6 +128487,10 @@ hr: Mesne alternative
 nl: Vleesvervangers
 pl: Alternatywy mięsa
 zh: 肉类替代品, 肉類替代物
+foodex2_code:en: A03RQ
+foodex2_extended_name:en: Products for non-standard diets, food imitates and food supplements
+foodex2_old_code:en: A.01.001748
+foodex2_scope_note:en: The category covers foods for infants and small children, foods for weight reduction, food for sporting people, food for special medical use and supplements.
 
 # Meat alternatives that are created to look replace meat and often look like it. E.g. vegetarian sausages, nuggets...
 < en: Meat alternatives
@@ -130800,6 +130878,10 @@ vi: Chế phẩm bổ sung
 zh: 膳食补充剂
 #ast: Suplementu dietéticu
 #ckb: تەواوکەری خۆراکی
+foodex2_code:en: A03RQ
+foodex2_extended_name:en: Products for non-standard diets, food imitates and food supplements
+foodex2_old_code:en: A.01.001748
+foodex2_scope_note:en: The category covers foods for infants and small children, foods for weight reduction, food for sporting people, food for special medical use and supplements.
 gpc_category_code:en: 10000468
 gpc_category_description:en: Definition: Includes any products that can be described/observed as a preparation containing specific ingredients designed to enhance and improve health, to prevent or mitigate various deficiency conditions in the human body or to increase energy levels. Includes products of botanical, animal or marine origin. Definition Excludes: Excludes products such as Nutritional Supplements obtained only by prescription or from a healthcare professional, Vitamins, Minerals and Dietary Aids used to replace meals and Dietary Aids designed to stimulate or suppress the appetite or to control body fat levels.
 gpc_category_name:en: Nutritional Supplements
