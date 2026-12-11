@@ -832,6 +832,41 @@ Array of specific ingredients.
 
 =cut
 
+=head2 _match_ingredient_content_statement ($ingredients_lc, $text, $regexp)
+
+Find the first "ingredient content" statement in $text whose ingredient is a known ingredient:
+"Total milk content 73%", "Sugar content: 3 %".
+
+The ingredient must be known so that ingredients of the list that end with a content word are not
+taken as statements, e.g. "cocoa powder with reduced fat content 10%" is the reduced fat cocoa powder
+at 10%, not a statement about a "cocoa powder with reduced fat" ingredient.
+
+=head3 Arguments
+
+$regexp captures: 1. the separator before the statement, 2. the ingredient, 3. and 4. the value and unit
+
+=head3 Return value
+
+A reference to an array with the prematch, the 4 captures, the matched text and the postmatch,
+or undef if there is no statement about a known ingredient.
+
+=cut
+
+sub _match_ingredient_content_statement ($ingredients_lc, $text, $regexp) {
+
+	while ($text =~ /$regexp/g) {
+		# save the match variables before other regexps are run by exists_taxonomy_entry()
+		my @match = ($`, $1, $2, $3, $4, $&, $');
+		# continue the search after the separator of this statement, as it can start the next statement
+		my $next_pos = $-[0] + length($1) + 1;
+		if (exists_taxonomy_entry($ingredients_lc, "ingredients", $match[2])) {
+			return \@match;
+		}
+		pos($text) = $next_pos;
+	}
+	return;
+}
+
 sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quantity_regexp, $per_100g_regexp) {
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
@@ -947,6 +982,27 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 
 		$log->debug("parse_specific_ingredients_from_text - text: $text") if $log->is_debug();
 
+		# fruit content: 50%, minimum fruit content 40g per 100g
+		# sv: Fruktmängd: 50g per 100g (no space)
+		my $ingredient_content_match_ref = undef;
+		if ((defined $percent_or_quantity_regexp) and (defined $ingredient_content)) {
+			$ingredient_content_match_ref = _match_ingredient_content_statement(
+				$ingredients_lc, $text,
+				# optional minimum, followed by ingredient, content, : and/or spaces, percent or quantity, optional per 100g, separator
+				compiled_regexp(
+						  '((?:^|;|,|\.| - )\s*)(?:(?:'
+						. $minimum_or_total
+						. ') )?\s*([^,.;]+?)\s*(?:'
+						. $ingredient_content
+						. ')(?::|\s)+'
+						. $percent_or_quantity_regexp
+						. '\s*(?:'
+						. $per_100g_regexp
+						. ')?(?:;|,|\.| - |$)'
+				)
+			);
+		}
+
 		# text in this order: ingredient - quantity - percent
 		# e.g.
 		# - minimum content of fruit : 150g
@@ -955,27 +1011,7 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 		if (
 			(defined $percent_or_quantity_regexp)
 			and (
-				(
-					# fruit content: 50%, minimum fruit content 40g per 100g
-					# sv: Fruktmängd: 50g per 100g (no space)
-
-					(defined $ingredient_content)
-					# optional minimum, followed by ingredient, content, : and/or spaces, percent or quantity, optional per 100g, separator
-					and (
-						$text =~ compiled_regexp(
-								  '((?:^|;|,|\.| - )\s*)(?:(?:'
-								. $minimum_or_total
-								. ') )?\s*([^,.;]+?)\s*(?:'
-								. $ingredient_content
-								. ')(?::|\s)+'
-								. $percent_or_quantity_regexp
-								. '\s*(?:'
-								. $per_100g_regexp
-								. ')?(?:;|,|\.| - |$)'
-						)
-					)
-
-				)
+				(defined $ingredient_content_match_ref)
 				or (
 					# minimum content of fruit: 150% / content of fruit: 150g per 100g of finished product
 					# (fr) teneur en citron de 40%
@@ -1019,15 +1055,24 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 			$log->debug("parse_specific_ingredients_from_text - text in this order: ingredient - quantity - percent")
 				if $log->is_debug();
 
-			my $before = $1;
-			$ingredient = $2;
-			# 2 groups captured by $percent_or_quantity_regexp:
-			$percent_or_quantity_value = $3;
-			$percent_or_quantity_unit = $4;
-			$matched_text = $&;
+			# the captures of the matched regexp: prematch, separator before, ingredient,
+			# 2 groups captured by $percent_or_quantity_regexp (value and unit), matched text, postmatch
+			my ($prematch, $before, $postmatch);
+			if (defined $ingredient_content_match_ref) {
+				(
+					$prematch, $before, $ingredient, $percent_or_quantity_value, $percent_or_quantity_unit,
+					$matched_text, $postmatch
+				) = @$ingredient_content_match_ref;
+			}
+			else {
+				(
+					$prematch, $before, $ingredient, $percent_or_quantity_value, $percent_or_quantity_unit,
+					$matched_text, $postmatch
+				) = ($`, $1, $2, $3, $4, $&, $');
+			}
 
 			# Remove the matched text
-			$text = $` . $1 . ' ' . $';
+			$text = $prematch . $before . ' ' . $postmatch;
 
 			$percent_or_quantity_value = convert_text_value_to_number($ingredients_lc, $percent_or_quantity_value);
 
