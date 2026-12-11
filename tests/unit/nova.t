@@ -89,6 +89,95 @@ my @tests = (
 	[{lc => "en", ingredients_text_en => "pea protein, water"}, 1],
 	[{lc => "en", ingredients_text_en => "soy protein, water"}, 1],
 
+	# carbonated waters: carbon dioxide (E290) alone should not make plain water NOVA 4
+	# https://github.com/openfoodfacts/openfoodfacts-server/issues/15816
+	# Eska Sparkling Water (0671785800033): no ingredients list
+	[{lc => "en", categories_tags => ["en:waters", "en:carbonated-waters", "en:carbonated-natural-mineral-waters"]}, 1],
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "water, carbon dioxide",
+			categories_tags => ["en:waters", "en:carbonated-waters"]
+		},
+		1
+	],
+	[{lc => "en", ingredients_text_en => "water, E290", categories_tags => ["en:waters"]}, 1],
+	[
+		{
+			lc => "fr",
+			ingredients_text_fr => "Eau minérale naturelle, gaz carbonique",
+			categories_tags => ["en:waters", "en:carbonated-natural-mineral-waters"]
+		},
+		1
+	],
+	[
+		{
+			lc => "en",
+			ingredients_text_en =>
+				"natural mineral water, carbon dioxide, calcium chloride, magnesium sulphate, potassium bicarbonate",
+			categories_tags => ["en:waters", "en:carbonated-mineral-waters"]
+		},
+		1
+	],
+	# ESKA pétillante sparkling (0671785100010): English ingredients entered in the French field,
+	# all ingredients are unknown: no NOVA group instead of NOVA 4 from E290 alone
+	[
+		{
+			lc => "fr",
+			ingredients_text_fr =>
+				"NATURAL SPRING WATER, CARBON DIOXIDE DISSOLVED MINERAL SALT: 97 PPM, FLUORIDE IONS: 0 PPM",
+			categories_tags => ["en:waters", "en:carbonated-waters", "en:spring-waters", "en:mineral-waters"]
+		},
+		undef
+	],
+	[{lc => "en", ingredients_text_en => "carbon dioxide, foo, bar, baz", categories_tags => ["en:waters"]}, undef],
+	# E290 is still a marker for flavoured waters and when other markers are present
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "water, carbon dioxide",
+			categories_tags => ["en:waters", "en:flavoured-waters", "en:carbonated-waters"]
+		},
+		4
+	],
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "water, carbon dioxide, natural flavouring",
+			categories_tags => ["en:waters"]
+		},
+		4
+	],
+	[{lc => "en", ingredients_text_en => "water, carbon dioxide, sugar", categories_tags => ["en:waters"]}, 4],
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "water, carbon dioxide, sweetener: sucralose",
+			categories_tags => ["en:waters"]
+		},
+		4
+	],
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "water, carbon dioxide, sodium bicarbonate",
+			categories_tags => ["en:waters"]
+		},
+		4
+	],
+	# E290 is still a marker for other drinks
+	[{lc => "en", ingredients_text_en => "water, carbon dioxide", categories_tags => ["en:sodas"]}, 4],
+	[
+		{
+			lc => "en",
+			ingredients_text_en =>
+				"carbonated water, sugar, colour: caramel E150d, phosphoric acid, natural flavourings, caffeine",
+			categories_tags => ["en:sodas"]
+		},
+		4
+	],
+	[{lc => "en", ingredients_text_en => "carbon dioxide, foo, bar, baz"}, 4],
+
 );
 
 sub compute_nova_group_from_text {
