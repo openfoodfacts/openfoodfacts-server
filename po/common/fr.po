@@ -1555,6 +1555,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/decouvrir"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Retour"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr "Rechercher un pays..."
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "Mission : "
@@ -2160,7 +2168,7 @@ msgstr "Produits"
 
 msgctxt "products_with_nutriments"
 msgid "with nutrition facts"
-msgstr "avec informations nutritionnelles"
+msgstr "avec informations<br/>nutritionnelles"
 
 msgctxt "products_you_edited"
 msgid "Products you added or edited"
@@ -3126,6 +3134,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produits avec %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "L'Autorité Européenne de Sécurité des Aliments (AESA/EFSA) a déterminé qu'aucun groupe de population a plus de 5% de membres à risque de consommer plus que la dose journalière admissible de <tag>."
@@ -3185,6 +3197,10 @@ msgstr "50% des personnes ou plus"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipédia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4213,7 +4229,7 @@ msgstr "<a href=\"\">Nous avons besoin de votre aide et de vos dons</a> pour con
 
 msgctxt "thank_you"
 msgid "Thank you!"
-msgstr "Merci !"
+msgstr "Merci&nbsp;!"
 
 msgctxt "thank_you_very_much"
 msgid "Thank you very much!"
@@ -4320,11 +4336,6 @@ msgstr "Nous avons besoin de votre soutien !"
 msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Faites un Don"
-
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr "D'<b>Open Food Facts</b>, la base de données alimentaire libre · créée par des bénévoles depuis 2012 · données réutilisées par plus de {apps_count} applications"
 
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
@@ -6656,6 +6667,10 @@ msgctxt "environmental_cost_use"
 msgid "Use"
 msgstr "Utilisation"
 
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
 msgstr "Comment est calculé le coût environnemental"
@@ -6671,7 +6686,7 @@ msgstr "D'où viennent les impacts"
 
 msgctxt "environmental_cost_share"
 msgid "Share"
-msgstr "Part"
+msgstr "Partager"
 
 msgctxt "environmental_cost_total_impacts"
 msgid "Total impacts"
@@ -6714,7 +6729,7 @@ msgstr "Impact positif : services écosystémiques"
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_positive_impact_points"
 msgid "-{points} points"
-msgstr "-{points} points"
+msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_description"
 msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
@@ -7543,11 +7558,11 @@ msgstr "Catégorie, étiquettes, ingrédients, allergènes, informations nutriti
 
 msgctxt "incomplete_or_incorrect_data_subtitle_obf"
 msgid "Category, labels, ingredients, allergens, photos etc."
-msgstr "Catégorie, labels, ingrédients, allergènes, photos, etc."
+msgstr "Catégorie, étiquettes, ingrédients, allergènes, photos etc."
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opf"
 msgid "Category, labels, ingredients, product characteristics, photos etc."
-msgstr "Catégorie, labels, ingrédients, caractéristiques du produit, photos, etc."
+msgstr "Catégorie, étiquettes, ingrédients, caractéristiques du produit, photos etc."
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opff"
 msgid "Category, labels, ingredients, allergens, nutritional information, photos etc."
@@ -7563,15 +7578,15 @@ msgstr "Open Food Facts est une base de données collaborative, et chaque contri
 
 msgctxt "incomplete_or_incorrect_data_content_correct_obf"
 msgid "Open Beauty Facts is a collaborative database, and every contribution is useful for all."
-msgstr "Open Beauty Facts est une base de données collaborative, et chaque contribution est utile à tous."
+msgstr "Open Beauty Facts est une base de données collaborative, et chaque contribution est utile pour tous."
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opf"
 msgid "Open Products Facts is a collaborative database, and every contribution is useful for all."
-msgstr "Open Products Facts est une base de données collaborative, et chaque contribution est utile à tous."
+msgstr "Open Products Facts est une base de données collaborative, et chaque contribution est utile pour tous."
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opff"
 msgid "Open Pet Food Facts is a collaborative database, and every contribution is useful for all."
-msgstr "Open Pet Food Facts est une base de données collaborative, et chaque contribution est utile à tous."
+msgstr "Open Pet Food Facts est une base de données collaborative, et chaque contribution est utile pour tous."
 
 msgctxt "report_to_nutripatrol_explain"
 msgid "If you want to report vandalism, inappropriate content or erroneous data you can't fix yourself, report it to our moderators team."
@@ -7902,7 +7917,7 @@ msgstr "En contact avec l'aliment"
 
 msgctxt "in_contact_with_the_product"
 msgid "In contact with the product"
-msgstr "Au contact du produit"
+msgstr "En contact avec le produit"
 
 msgctxt "contact_us_producers"
 msgid "Contact Us"
@@ -8387,6 +8402,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr "Catégories associées"
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr "Pourquoi le groupe NOVA de certains produits est inconnu"
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr "Révision"
@@ -8490,3 +8509,4 @@ msgstr "Action inconnue."
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr "Une importation de photos depuis Google Drive est déjà en cours. Vous pourrez en démarrer une nouvelle une fois celle-ci terminée."
+

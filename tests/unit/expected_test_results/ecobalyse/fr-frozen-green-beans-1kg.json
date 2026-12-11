@@ -52,9 +52,9 @@
          "packaging" : [
             {
                "category" : "en:frozen-foods",
-               "id" : "42b785f2-0263-4dde-934d-211617ddb0c8",
-               "name" : "Vegetables cooked frozen, 500g | Packaging System, N0, All, Tray with cardboard case {FR} U",
-               "name_fr" : "Etui en carton et barquette en plastique (PP) pour légumes, surgelés - 500g"
+               "id" : "2c25ed8e-5b6a-4413-83da-6d888ba4dcc7",
+               "name" : "Legumes cooked frozen, 1000g | Packaging System, N0, All, LDPE bag {FR} U",
+               "name_fr" : "Sachet en plastique (PE) pour légumes surgelés - 1000g"
             }
          ],
          "preparation" : [
@@ -88,7 +88,7 @@
             "packagings" : [
                {
                   "amount" : 1,
-                  "processId" : "42b785f2-0263-4dde-934d-211617ddb0c8"
+                  "processId" : "2c25ed8e-5b6a-4413-83da-6d888ba4dcc7"
                }
             ],
             "transportOptions" : {
@@ -113,22 +113,22 @@
          "productMass" : 1,
          "score" : {
             "complements" : 0,
-            "ecs" : 342.543
+            "ecs" : 333.348
          },
          "stages" : {
             "assembly" : 0,
             "distribution" : 7.59225,
             "endOfLife" : 0,
             "materials" : 66.96,
-            "packaging" : 15.16,
+            "packaging" : 5.965,
             "transform" : 0,
             "transports" : 248.15,
             "usage" : 4.68048
          }
       },
       "ecs_per" : "100g",
-      "ecs_per_100g_or_100ml" : 34.2543,
-      "ecs_per_product" : 342.543
+      "ecs_per_100g_or_100ml" : 33.3348,
+      "ecs_per_product" : 333.348
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "ingredients" : [

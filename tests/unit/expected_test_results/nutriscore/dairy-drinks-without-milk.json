@@ -553,7 +553,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 4.99
+               "value" : 4.985
             },
             "cholesterol" : {
                "modifier" : "~",
@@ -577,7 +577,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.0962
+               "value" : 0.0164
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -609,7 +609,7 @@
                "source_per" : "100g",
                "unit" : "kcal",
                "value" : 19.95,
-               "value_computed" : 19.96
+               "value_computed" : 19.94
             },
             "energy-kj" : {
                "source" : "packaging",
@@ -654,14 +654,6 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0
-            },
-            "galactose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
                "value" : 0
             },
             "glucose" : {
@@ -844,7 +836,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 7.25e-07
+               "value" : 2.5e-07
             },
             "sodium" : {
                "source" : "packaging",
@@ -875,7 +867,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 4.99
+               "value" : 4.985
             },
             "sugars" : {
                "source" : "packaging",
@@ -924,14 +916,6 @@
                "unit" : "g",
                "value" : 0
             },
-            "vitamin-b9" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
-            },
             "vitamin-c" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -941,6 +925,22 @@
                "value" : 0
             },
             "vitamin-d" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d3" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
@@ -970,7 +970,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 95.0085
+               "value" : 95.0115
             },
             "zinc" : {
                "modifier" : "~",
@@ -1091,8 +1091,8 @@
                "carbohydrates" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "cholesterol" : {
                   "modifier" : "~",
@@ -1109,8 +1109,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.0962,
-                  "value_string" : "0.0962"
+                  "value" : 0.0164,
+                  "value_string" : "0.0164"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1134,14 +1134,14 @@
                   "modifier" : "~",
                   "unit" : "kcal",
                   "value" : 19.95,
-                  "value_computed" : 19.96,
+                  "value_computed" : 19.94,
                   "value_string" : "19.95"
                },
                "energy-kj" : {
                   "modifier" : "~",
                   "unit" : "kJ",
                   "value" : 85,
-                  "value_computed" : 84.83,
+                  "value_computed" : 84.745,
                   "value_string" : "85"
                },
                "fat" : {
@@ -1171,12 +1171,6 @@
                "fruits-vegetables-nuts" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
-               "galactose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
                   "value" : 0,
                   "value_string" : "0"
                },
@@ -1316,8 +1310,8 @@
                "selenium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 7.25e-07,
-                  "value_string" : "7.25e-07"
+                  "value" : 2.5e-07,
+                  "value_string" : "2.5e-07"
                },
                "sodium" : {
                   "modifier" : "~",
@@ -1341,14 +1335,14 @@
                "sucrose" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "sugars" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "vitamin-a" : {
                   "modifier" : "~",
@@ -1380,12 +1374,6 @@
                   "value" : 0,
                   "value_string" : "0"
                },
-               "vitamin-b9" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
                "vitamin-c" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1393,6 +1381,18 @@
                   "value_string" : "0"
                },
                "vitamin-d" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0,
@@ -1413,8 +1413,8 @@
                "water" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 95.0085,
-                  "value_string" : "95.0085"
+                  "value" : 95.0115,
+                  "value_string" : "95.0115"
                },
                "zinc" : {
                   "modifier" : "~",

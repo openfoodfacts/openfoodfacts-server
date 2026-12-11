@@ -190,37 +190,41 @@ for the whole product, so that the returned impacts are consistent for the whole
 The impacts per 100 g or 100 ml are then computed from the impacts for the whole product.
 
 The reference quantity is:
-- the product quantity (in g or ml) if it is known,
+- the product quantity (in g or ml) if it is known and plausible,
 - otherwise 100 g or 100 ml (depending on the nutrition data of the product)
 and in that case we do not call the Ecobalyse API (the request is prepared, for analysis, without the packaging).
+
+A product quantity is implausible when it is outside of the range set by the ecobalyse_min_product_quantity
+and ecobalyse_max_product_quantity options (e.g. a juice shot with a quantity of 1 ml). As the packaging is
+for a whole package, the environmental cost per 100 g or 100 ml would be meaningless (e.g. 15 290 pts/kg).
 
 =head3 Return values
 
 ($quantity, $unit, $source) with $unit = "g" or "ml",
-and $source = "product_quantity" or "default"
+and $source = "product_quantity", "default" (unknown product quantity)
+or "implausible_product_quantity" (100 g or 100 ml, as the product quantity is implausible)
 
 =cut
 
-# Product quantities outside of this range are likely to be errors
-my $min_reference_quantity = 1;
-my $max_reference_quantity = 50000;
-
 sub get_ecobalyse_reference_quantity ($product_ref) {
 
+	my $source = "default";
 	my $product_quantity = $product_ref->{product_quantity};
 	my $product_quantity_unit = $product_ref->{product_quantity_unit} // '';
-	if (    (looks_like_number($product_quantity))
-		and ($product_quantity_unit =~ /^(g|ml)$/)
-		and ($product_quantity >= $min_reference_quantity)
-		and ($product_quantity <= $max_reference_quantity))
-	{
-		return ($product_quantity + 0, $product_quantity_unit, "product_quantity");
+	if ((looks_like_number($product_quantity)) and ($product_quantity_unit =~ /^(g|ml)$/)) {
+		# Product quantities outside of this range are likely to be errors
+		my $min_product_quantity = $options{ecobalyse_min_product_quantity} // 10;
+		my $max_product_quantity = $options{ecobalyse_max_product_quantity} // 50000;
+		if (($product_quantity >= $min_product_quantity) and ($product_quantity <= $max_product_quantity)) {
+			return ($product_quantity + 0, $product_quantity_unit, "product_quantity");
+		}
+		$source = "implausible_product_quantity";
 	}
 
-	# Unknown product quantity: ingredients quantities are estimated for 100 g or 100 ml of product,
+	# Unknown or implausible product quantity: ingredients quantities are estimated for 100 g or 100 ml of product,
 	# depending on the nutrition data
 	my $nutrition_per = deep_get($product_ref, qw(nutrition aggregated_set per)) // '';
-	return (100, ($nutrition_per eq "100ml" ? "ml" : "g"), "default");
+	return (100, ($nutrition_per eq "100ml" ? "ml" : "g"), $source);
 }
 
 =head2 format_ecs_value ($value)
@@ -416,8 +420,22 @@ sub estimate_environmental_impact_service (
 	$input_ref->{reference_quantity} = $reference_quantity;
 	$input_ref->{reference_quantity_unit} = $reference_quantity_unit;
 	$input_ref->{reference_quantity_source} = $reference_quantity_source;
-	my $reference_quantity_source_tag = $reference_quantity_source =~ s/_/-/gr;
-	add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-$reference_quantity_source_tag");
+	# When the product quantity is unknown or implausible, the reference quantity is the default one (100 g or 100 ml),
+	# and we do not call the Ecobalyse API (see below)
+	my $unknown_reference_quantity_reason;
+	if ($reference_quantity_source eq "product_quantity") {
+		add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-product-quantity");
+	}
+	else {
+		add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-default");
+		if ($reference_quantity_source eq "implausible_product_quantity") {
+			add_tag($product_ref, "misc", "en:ecobalyse-implausible-product-quantity");
+			$unknown_reference_quantity_reason = "implausible_product_quantity";
+		}
+		else {
+			$unknown_reference_quantity_reason = "unknown_product_quantity";
+		}
+	}
 
 	# Ingredients quantities (in g) are estimated for 100 g or 100 ml of product
 	# (depending on the nutrition data, which is used to estimate the ingredients percentages):
@@ -569,8 +587,8 @@ sub estimate_environmental_impact_service (
 	# - otherwise (unknown product quantity), the ingredients are for 100 g or 100 ml of product:
 	#   adding a whole package to them would overestimate the impact of the packaging, so we skip it
 	my $packaging_entry_ref = get_ecobalyse_packaging_entry($product_ref);
-	if ((defined $packaging_entry_ref) and ($reference_quantity_source ne "product_quantity")) {
-		$input_ref->{packaging_skip_reason} = "unknown_product_quantity";
+	if ((defined $packaging_entry_ref) and (defined $unknown_reference_quantity_reason)) {
+		$input_ref->{packaging_skip_reason} = $unknown_reference_quantity_reason;
 	}
 	elsif (defined $packaging_entry_ref) {
 		# The packaging entries in Ecobalyse are for a whole package (unit "Item(s)"), so the amount is always 1
@@ -629,10 +647,10 @@ sub estimate_environmental_impact_service (
 	# We call the Ecobalyse API only if we know the product quantity: the impacts of the packaging
 	# are for a whole package, and an environmental cost for 100 g or 100 ml without the packaging
 	# would not be comparable with the one of products with a known quantity
-	if ($reference_quantity_source ne "product_quantity") {
-		$log->info("Skipping Ecobalyse API call: unknown product quantity");
+	if (defined $unknown_reference_quantity_reason) {
+		$log->info("Skipping Ecobalyse API call: $unknown_reference_quantity_reason");
 		$product_ref->{environmental_impact}{ecobalyse_skipped} = 1;
-		$product_ref->{environmental_impact}{ecobalyse_skip_reason} = "unknown_product_quantity";
+		$product_ref->{environmental_impact}{ecobalyse_skip_reason} = $unknown_reference_quantity_reason;
 		add_tag($product_ref, "misc", "en:ecobalyse-api-not-called");
 		return;
 	}
@@ -1057,12 +1075,38 @@ The match is scored with the following weighted factors:
 - Shape match: 70 (exact), 56 (is_a parent/child in either direction), 0
 - Category specificity: taxonomy depth of the matched category, capped at 10,
   via get_taxonomy_tag_depth() (0 for category-less entries): the most specific category wins
-- Quantity distance: 0-5, only counted if material and shape both match
-- ECS tiebreaker: higher ecs wins when total scores are equal
+- Quantity: 0-5, see _quantity_match_score()
+- Tiebreaker: when total scores are equal, the entry with the closest quantity wins,
+  then the entry with the smallest id (so that the result does not depend on the order of the candidates)
+
+Minor packaging components (caps, lids, seals, labels... with the minor_packaging_part:en property
+in the packaging_shapes taxonomy) are not used to match materials and shapes: e.g. a plastic cap on a brick
+says nothing about the main packaging, and matching it selected large plastic bottle entries.
 
 The selected entry (or undef when no candidate matched) is returned as a hashref.
 
 =cut
+
+# Return 1 if a packaging component is a minor part of the packaging (cap, lid, seal, label...),
+# according to the minor_packaging_part:en property of its shape (or of a parent shape), 0 otherwise.
+sub _is_minor_packaging_component ($packaging_component_ref) {
+	my $shape = $packaging_component_ref->{shape};
+	return 0 if not defined $shape;
+	my $minor = get_inherited_property('packaging_shapes', $shape, 'minor_packaging_part:en') // '';
+	return ($minor eq 'yes') ? 1 : 0;
+}
+
+# Score the match between the quantity of the product and the quantity of an Ecobalyse
+# packaging entry (both in g or ml). Returns 5 * (smaller quantity / larger quantity):
+# 5 for the same quantity, 2.5 when one is twice the other, and 0 if a quantity is unknown.
+sub _quantity_match_score ($product_quantity, $entry_quantity) {
+	return 0 if (not looks_like_number($product_quantity)) or (not looks_like_number($entry_quantity));
+	return 0 if ($product_quantity <= 0) or ($entry_quantity <= 0);
+	if ($product_quantity < $entry_quantity) {
+		return 5 * $product_quantity / $entry_quantity;
+	}
+	return 5 * $entry_quantity / $product_quantity;
+}
 
 sub get_ecobalyse_packaging_entry ($product_ref) {
 
@@ -1071,7 +1115,12 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	my %proxies_categoryless = %{$cache->{proxies_categoryless}};
 	my %proxies_manual = %{$cache->{proxies_manual}};
 
-	my @packagings = @{$product_ref->{packagings} // []};
+	# Minor packaging components (caps, lids...) are not used to match materials and shapes
+	my @packagings = ();
+	foreach my $packaging_component_ref (@{$product_ref->{packagings} // []}) {
+		next if _is_minor_packaging_component($packaging_component_ref);
+		push @packagings, $packaging_component_ref;
+	}
 
 	my @categories_tags = @{$product_ref->{categories_tags} // []};
 	my $product_quantity = $product_ref->{product_quantity} // 0;
@@ -1098,7 +1147,7 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	# Score each candidate
 	my $best_score = -1;
 	my $best_entry_ref;
-	my $highest_ecs = -1;
+	my $best_quantity_score = -1;
 
 	for my $entry_ref (@candidates) {
 		my $best_material = 0;
@@ -1130,25 +1179,26 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 			next;
 		}
 
-		# Quantity distance: only counted if material and shape both match at all
-		my $quantity_score = 0;
-		if ($best_material > 0 and $best_shape > 0 and $product_quantity) {
-			my $entry_quantity = $entry_ref->{quantity} // 0;
-			if ($entry_quantity > 0) {
-				my $diff = abs($entry_quantity - $product_quantity);
-				$quantity_score = 5 * (1 - $diff / $entry_quantity);
-				$quantity_score = 0 if $quantity_score < 0;
-			}
-		}
+		my $quantity_score = _quantity_match_score($product_quantity, $entry_ref->{quantity});
 
 		my $total = $best_material + $best_shape + $cat_level + $quantity_score;
 
-		# ECS tiebreaker: on equal total scores, prefer the higher-impact entry
-		if ($total > $best_score
-			or ($total == $best_score and ($entry_ref->{ecs} // 0) > $highest_ecs))
-		{
+		# Tiebreakers on equal total scores: closest quantity (higher quantity score), then smallest id
+		my $is_better = 0;
+		if ($total > $best_score) {
+			$is_better = 1;
+		}
+		elsif ($total == $best_score) {
+			if ($quantity_score > $best_quantity_score) {
+				$is_better = 1;
+			}
+			elsif (($quantity_score == $best_quantity_score) and ($entry_ref->{id} lt $best_entry_ref->{id})) {
+				$is_better = 1;
+			}
+		}
+		if ($is_better) {
 			$best_score = $total;
-			$highest_ecs = $entry_ref->{ecs} // 0;
+			$best_quantity_score = $quantity_score;
 			$best_entry_ref = $entry_ref;
 		}
 	}

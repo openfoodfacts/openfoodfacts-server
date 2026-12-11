@@ -428,9 +428,9 @@
             "packaging" : [
                {
                   "category" : "en:sausages",
-                  "id" : "ff640ca9-f9cb-4324-9863-dff59fd91196",
-                  "name" : "Sliced dry sausages, 100g | Packaging System, N0, All, APET/PE tray with lid {FR} U",
-                  "name_fr" : "Barquette en plastique (APET/PE) pour charcuteries tranchées - 100g"
+                  "id" : "529f0936-e0a0-4362-bc61-a36b550c498f",
+                  "name" : "Knack sausages, 210g | Packaging System, N0, All, Vacuum bag {FR} U",
+                  "name_fr" : "Sachet sous-vide en plastique (PA/PE) pour saucisse knack - 210g"
                }
             ],
             "preparation" : [
@@ -490,7 +490,7 @@
                "packagings" : [
                   {
                      "amount" : 1,
-                     "processId" : "ff640ca9-f9cb-4324-9863-dff59fd91196"
+                     "processId" : "529f0936-e0a0-4362-bc61-a36b550c498f"
                   }
                ],
                "transportOptions" : {
@@ -529,7 +529,7 @@
       ],
       "ingredients" : [
          {
-            "ciqual_proxy_food_code" : "28205",
+            "ciqual_proxy_food_code" : "28001",
             "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
             "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
             "id" : "en:pork-meat",
@@ -727,76 +727,77 @@
       },
       "nutriments_estimated" : {
          "alcohol_100g" : 0,
-         "alpha-linolenic-acid_100g" : 0.0833333333333333,
-         "arachidonic-acid_100g" : 0.0243333333333333,
+         "alpha-linolenic-acid_100g" : 0.046,
+         "arachidonic-acid_100g" : 0.0341666666666667,
          "beta-carotene_100g" : 8.33333333333333e-07,
-         "butyric-acid_100g" : 0.00286666666666667,
-         "calcium_100g" : 0.01345,
-         "capric-acid_100g" : 0.00613333333333333,
-         "caproic-acid_100g" : 0.00286666666666667,
-         "caprylic-acid_100g" : 0.00286666666666667,
-         "carbohydrates_100g" : 11.5933333333333,
+         "butyric-acid_100g" : 0.000833333333333333,
+         "calcium_100g" : 0.0157166666666667,
+         "capric-acid_100g" : 0.0075,
+         "caproic-acid_100g" : 0.000833333333333333,
+         "caprylic-acid_100g" : 0.000833333333333333,
+         "carbohydrates_100g" : 11.6866666666667,
          "chloride_100g" : 10.1427666666667,
-         "cholesterol_100g" : 0.052,
-         "copper_100g" : 0.000117,
-         "crude-ash_100g" : 17.7383333333333,
-         "docosahexaenoic-acid_100g" : 0.004,
-         "eicosapentaenoic-acid_100g" : 0.011,
-         "energy-kcal_100g" : 193.333333333333,
-         "energy-kj_100g" : 813.333333333333,
-         "energy_100g" : 813.333333333333,
-         "fat_100g" : 6.77,
+         "cholesterol_100g" : 0.0403333333333333,
+         "copper_100g" : 9.86666666666667e-05,
+         "crude-ash_100g" : 17.4516666666667,
+         "docosahexaenoic-acid_100g" : 0.00283333333333333,
+         "eicosapentaenoic-acid_100g" : 0.000833333333333333,
+         "energy-kcal_100g" : 175.833333333333,
+         "energy-kj_100g" : 737,
+         "energy_100g" : 737,
+         "fat_100g" : 7.71666666666667,
          "fiber_100g" : 1.13333333333333,
          "fructose_100g" : 0.0166666666666667,
-         "galactose_100g" : 0,
          "glucose_100g" : 0.0166666666666667,
-         "iodine_100g" : 0.000315453333333333,
-         "iron_100g" : 0.000995,
+         "iodine_100g" : 0.000312333333333333,
+         "iron_100g" : 0.0008,
          "lactose_100g" : 0.0166666666666667,
-         "lauric-acid_100g" : 0.00646666666666667,
-         "linoleic-acid_100g" : 0.636666666666667,
-         "magnesium_100g" : 0.0316916666666667,
+         "lauric-acid_100g" : 0.0075,
+         "linoleic-acid_100g" : 0.816666666666667,
+         "magnesium_100g" : 0.0246916666666667,
          "maltose_100g" : 0.173333333333333,
-         "manganese_100g" : 0.000395333333333333,
-         "monounsaturated-fat_100g" : 2.72,
-         "myristic-acid_100g" : 0.0816666666666667,
-         "oleic-acid_100g" : 2.33666666666667,
-         "palmitic-acid_100g" : 1.49333333333333,
-         "pantothenic-acid_100g" : 0.000526666666666667,
-         "phosphorus_100g" : 0.187333333333333,
-         "phylloquinone_100g" : 1.53333333333333e-07,
+         "manganese_100g" : 0.000374,
+         "monounsaturated-fat_100g" : 3.72,
+         "myristic-acid_100g" : 0.0941666666666667,
+         "oleic-acid_100g" : 3.02333333333333,
+         "palmitic-acid_100g" : 1.84666666666667,
+         "pantothenic-acid_100g" : 0.00066,
+         "phosphorus_100g" : 0.164,
+         "phylloquinone_100g" : 6.66666666666667e-08,
          "polyols_100g" : 0,
-         "polyunsaturated-fat_100g" : 0.8,
-         "potassium_100g" : 0.301483333333333,
-         "proteins_100g" : 21.0016666666667,
-         "salt_100g" : 16.3905,
-         "saturated-fat_100g" : 2.39166666666667,
-         "selenium_100g" : 1.22833333333333e-05,
-         "sodium_100g" : 6.54848333333333,
+         "polyunsaturated-fat_100g" : 1.00666666666667,
+         "potassium_100g" : 0.272816666666667,
+         "proteins_100g" : 14.2016666666667,
+         "salt_100g" : 16.3810416666667,
+         "saturated-fat_100g" : 2.985,
+         "selenium_100g" : 7.83333333333333e-06,
+         "sodium_100g" : 6.55041666666666,
          "starch_100g" : 9.88333333333333,
-         "stearic-acid_100g" : 0.858333333333333,
+         "stearic-acid_100g" : 1.005,
          "sucrose_100g" : 0.0933333333333333,
          "sugars_100g" : 0.266666666666667,
-         "vitamin-a_100g" : 3.04666666666667e-06,
-         "vitamin-b12_100g" : 3.93333333333333e-07,
-         "vitamin-b1_100g" : 0.000583333333333333,
-         "vitamin-b2_100g" : 0.0001075,
-         "vitamin-b6_100g" : 0.000258333333333333,
-         "vitamin-b9_100g" : 9.05e-06,
-         "vitamin-c_100g" : 0.000221666666666667,
-         "vitamin-d_100g" : 3.61666666666667e-07,
-         "vitamin-e_100g" : 0.000211666666666667,
-         "vitamin-pp_100g" : 0.00446833333333333,
-         "water_100g" : 41.6045,
-         "zinc_100g" : 0.001918
+         "vitamin-a_100g" : 2.40333333333333e-06,
+         "vitamin-b12_100g" : 3.26666666666667e-07,
+         "vitamin-b1_100g" : 0.000603333333333333,
+         "vitamin-b2_100g" : 0.000160833333333333,
+         "vitamin-b6_100g" : 0.000298333333333333,
+         "vitamin-b9_100g" : 3.33333333333333e-06,
+         "vitamin-c_100g" : 0.000508333333333333,
+         "vitamin-d2_100g" : 2.08333333333333e-08,
+         "vitamin-d3_100g" : 0,
+         "vitamin-d_100g" : 8.54166666666667e-07,
+         "vitamin-e_100g" : 0.000251666666666667,
+         "vitamin-pp_100g" : 0.002795,
+         "water_100g" : 48.4711666666667,
+         "zinc_100g" : 0.00204333333333333
       },
       "nutriscore" : {
          "2021" : {
             "category_available" : 1,
             "data" : {
-               "energy" : 813.333333333333,
+               "energy" : 737,
                "energy_points" : 2,
-               "energy_value" : 813.3,
+               "energy_value" : 737,
                "fiber" : 1.13333333333333,
                "fiber_points" : 1,
                "fiber_value" : 1.13,
@@ -811,15 +812,15 @@
                "negative_points_max" : 0,
                "positive_points" : 1,
                "positive_points_max" : 0,
-               "proteins" : 21.0016666666667,
+               "proteins" : 14.2016666666667,
                "proteins_points" : 5,
-               "proteins_value" : 21,
-               "saturated_fat" : 2.39166666666667,
+               "proteins_value" : 14.2,
+               "saturated_fat" : 2.985,
                "saturated_fat_points" : 2,
-               "saturated_fat_value" : 2.4,
-               "sodium" : 6548.48333333333,
+               "saturated_fat_value" : 3,
+               "sodium" : 6550.41666666666,
                "sodium_points" : 10,
-               "sodium_value" : 6548.5,
+               "sodium_value" : 6550.4,
                "sugars" : 0.266666666666667,
                "sugars_points" : 0,
                "sugars_value" : 0.27
@@ -842,7 +843,7 @@
                         "points" : 2,
                         "points_max" : 10,
                         "unit" : "kJ",
-                        "value" : 813.33
+                        "value" : 737
                      },
                      {
                         "id" : "sugars",
@@ -856,14 +857,14 @@
                         "points" : 2,
                         "points_max" : 10,
                         "unit" : "g",
-                        "value" : 2.39
+                        "value" : 2.98
                      },
                      {
                         "id" : "salt",
                         "points" : 20,
                         "points_max" : 20,
                         "unit" : "g",
-                        "value" : 16.39
+                        "value" : 16.38
                      }
                   ],
                   "positive" : [
@@ -923,7 +924,7 @@
                   "points" : 2,
                   "points_max" : 10,
                   "unit" : "kJ",
-                  "value" : 813.33
+                  "value" : 737
                },
                {
                   "id" : "sugars",
@@ -937,14 +938,14 @@
                   "points" : 2,
                   "points_max" : 10,
                   "unit" : "g",
-                  "value" : 2.39
+                  "value" : 2.98
                },
                {
                   "id" : "salt",
                   "points" : 20,
                   "points_max" : 20,
                   "unit" : "g",
-                  "value" : 16.39
+                  "value" : 16.38
                }
             ],
             "positive" : [

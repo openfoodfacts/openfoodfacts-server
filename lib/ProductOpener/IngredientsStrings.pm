@@ -56,6 +56,7 @@ BEGIN {
 		$symbols_regexp
 
 		%may_contain_regexps
+		%may_contain_suffix_regexps
 		%contains_regexps
 		%contains_or_may_contain_regexps
 
@@ -75,6 +76,8 @@ BEGIN {
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
+		%including
+		%variable_proportions
 		%numbers_in_words_regexp
 
 		&convert_text_value_to_number
@@ -166,7 +169,7 @@ $symbols_regexp = join('|', @symbols);
 	da =>
 		"produktet kan indeholde|kan også indeholde bestanddele fra|kan indeholde spor af|kan indeholde spor|eventuelle spor|kan indeholde|mulige spor",
 	de => "Kann enthalten|Kann Spuren|Spuren|Kann Anteile|Anteile|Kann auch|Kann|Enthält möglicherweise",
-	el => "Μπορεί να περιέχει ίχνη από",
+	el => "Μπορεί να περιέχει ίχνη από|Μπορεί να περιέχει|Μπορει να περιεχει",
 	es => "puede contener huellas de|puede contener trazas de|puede contener|trazas|traza",
 	et => "võib sisaldada vähesel määral|võib sisaldada|võib sisalda|osakesi",
 	fi =>
@@ -181,7 +184,7 @@ $symbols_regexp = join('|', @symbols);
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
 	lt => "sudėtyje gali būti|Taip pat, gali būti|gali turėti|gali būti",
 	lv =>
-		"alergēni|iespējama šādu alergēnu klātbūtne|kupātdesiņa var|pārpalikumi|produkts var|dalinas|sastāva var but|var saturé|var ?satur[eēéë]t",
+		"alergēni|iespējama šādu alergēnu klātbūtne|nevar izslēgt alergēnu|kupātdesiņa var|pārpalikumi|produkts var|dalinas|sastāva var but|var saturé|var ?satur[eēéë]t",
 	mk => "Производот може да содржи|може да содржи",
 	nl =>
 		"Dit product kan sporen van|bevat mogelijk sporen van|Kan sporen bevatten van|Kan sporen van|bevat mogelijk|sporen van|Geproduceerd in ruimtes waar|Kan ook",
@@ -194,12 +197,17 @@ $symbols_regexp = join('|', @symbols);
 	ru =>
 		"может содержать незначительное количество|может содержать остаточные следы|может содержать следовые количества|может содержать следы|может содержать|возможно наличие незначительного количества|возможно наличие незначительных количеств|возможно наличие следовых количеств|возможно наличие следов|возможно наличие|возможно незначительное содержание|возможно незначительное количество|возможно незначительное наличие|возможно незначительное присутствие|возможно присутствие незначительного количества|возможно присутствие следов|возможно содержание|могут содержаться незначительные следы|могут содержаться следы|возможность содержания в наших продуктах следов следующих аллергенов|на предприятии|при производстве не использовались",
 	sk => "výrobok môže obsahovat|môže obsahovať stopy|môže obsahovať",
-	sl => "lahko vsebuje sledi|lahko vsebuje sledove",
+	sl => "lahko vsebuje sledi|lahko vsebuje sledove|lahko vsebujejo|lahko vsebuje",
 	sr =>
 		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|moguće je prisustvo|moguce je prisustvo|može da sadrži|može sadržati|može sadržavati",
 	sv =>
 		"denna produkt kan innet?h[åa]lla sp[åa]r av|kan innehålla små mängder|kan innehålla spår av|innehåller spår av|kan innehålla spår|kan innehålla",
 );
+
+# Languages where the "may contain" statement comes after the allergens
+# e.g. Hungarian: "Földimogyorót, szóját és tejet tartalmazhat."
+# (for the languages in %may_contain_regexps, it comes before: "May contain peanuts")
+%may_contain_suffix_regexps = (hu => "tartalmazhat",);
 
 %contains_regexps = (
 
@@ -208,6 +216,7 @@ $symbols_regexp = join('|', @symbols);
 	ca => "conté",
 	cs => "obsahují",
 	da => "indeholder",
+	de => "enthält(?! möglicherweise)",
 	es => "contiene",
 	et => "sisaldab",
 	fr => "contiennent|contient",
@@ -628,6 +637,18 @@ including localized strings like "minimum"
 	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
 	sv => "fetthalt",
 );
+
+# Words for "including" that introduce sub-ingredients of the preceding ingredient
+# e.g. "vürtsid (sh sinep)" -> "vürtsid (sinep)"
+# groups need to be non-capturing: prefixed with (?:
+
+%including = (et => 'sh\.?',);
+
+# "In variable proportions", removed from the ingredients list
+# e.g. "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
+# groups need to be non-capturing: prefixed with (?:
+
+%variable_proportions = (et => '(?:muutuvas|varieeruvas) suhtes',);
 
 # Numbers from 1 to 12 in words, as regexps: the first element is 1, the second is 2 etc.
 # Used to parse "a pinch of salt", "une pincée de sel", "deux carottes" etc.
