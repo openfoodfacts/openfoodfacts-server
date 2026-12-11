@@ -30,7 +30,8 @@
 # One property per FoodEx2 facet group. Values are bare FoodEx2 term codes (no "F28." prefix, no "$"),
 # several codes are separated by ", ". Only entries whose meaning clearly matches a FoodEx2 term are mapped.
 # Values are set explicitly on each entry: they are not meant to be inherited from parents.
-# See docs/dev/explain-foodex2-mappings.md
+# Each property has a matching *_extended_name property with the FoodEx2 extended name of each code
+# (separated by "; "), so that reviewers can check the mapping.
 #
 # foodex2_process:en            F28 Process (e.g. A07GY Roasting)
 # foodex2_physical_state:en     F03 Physical-state (e.g. A06JD Powder)
@@ -94,6 +95,7 @@ ro: proaspăt, proaspătă, proaspeți, proaspete
 sv: färsk, färskt, färska
 uk: свіжий, свіжа, свіже, свіжі
 foodex2_qualitative_info:en: A166Y
+foodex2_qualitative_info_extended_name:en: Fresh
 wikidata:en: Q11574949
 
 # Often in combination with flavour. It does not seem that it has much meaning.
@@ -170,6 +172,7 @@ nn: filtrert, filtrerte
 sv: filtrerad, filtrerat, filtrerade
 uk: фільтрований, фільтрована, фільтроване, фільтровані
 foodex2_process:en: A0BZP
+foodex2_process_extended_name:en: Filtration
 wikidata:en: Q244772
 
 < en: filtered
@@ -186,6 +189,7 @@ sv: mikrofiltrerad, mikrofiltrerat, mikrofiltrerade
 uk: мікрофільтрований, мікрофільтрована, мікрофільтроване, мікрофільтровані
 description:en: filtration process where a contaminated fluid is passed through a special pore-sized membrane filter to separate microorganisms and suspended particles from process liquid
 foodex2_process:en: A07JD
+foodex2_process_extended_name:en: Micro-filtering
 wikidata:en: Q1753040
 
 en: unfiltered
@@ -266,6 +270,7 @@ sv: frö, frön
 uk: насіння
 zh: 籽
 foodex2_part_nature:en: A066P
+foodex2_part_nature_extended_name:en: Seed (as part-nature)
 
 #en:fillet
 #bg:филе
@@ -299,6 +304,7 @@ ro: frunze de
 sr: list
 uk: листя
 foodex2_part_nature:en: A0EKT
+foodex2_part_nature_extended_name:en: Leaves (as part-nature)
 
 #######################################################################
 #
@@ -331,6 +337,7 @@ pt: cortado, cortada, cortados, cortadas
 sv: skuren, skuret, skurna
 uk: різаний, різана, різане, різані, нарізаний, нарізана, нарізане, нарізані, порізаний, порізана, порізане, порізані
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 < en: cut
 en: thick cut
@@ -340,6 +347,7 @@ ja: 厚切り
 pl: grubo krojony, grubo krojone, grubo krojona, grubo pokrojony, grubo pokrojone, grubo pokrojona
 pt: corte crosso, cortado grosso, cortes grossos, cortados grossos
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 # <en:cut
 de: mittelfein geschnittenen
@@ -352,6 +360,7 @@ hu: vékonyan vágott, vékony vágás
 pl: drobno krojony, drobno krojone, drobno krojona, drobno pokrojony, drobno pokrojone, drobno pokrojona
 pt: cortado fino, cortada fina, cortados finos, cortadas finas
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 de: feingeschnitten, fein geschnittenen, feingeschnittener, feingeschnittenes
 
@@ -363,6 +372,7 @@ en: hand-cut
 de: handgeschnitten, handgeschnittene
 hu: kézzel vágott
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 de: zerkleinert, zerkleinerte, zerkleinerter, zerkleinertes
 
@@ -397,7 +407,9 @@ pt: laminado, laminada, laminados, laminadas, em lâminas, em lâmina, em rodela
 ro: feliat, feliată, feliați, feliate, felii
 sv: skivad, skivade, skivat
 foodex2_physical_state:en: A06JA
+foodex2_physical_state_extended_name:en: Slices, steaks or other flat cuts
 foodex2_process:en: A07KV
+foodex2_process_extended_name:en: Slicing
 
 < en: cut
 en: chopped
@@ -423,6 +435,7 @@ uk: рублений, рублена, рублене, рублені
 # nl:parse:gehakte_$
 description:en: Cut or diced into small pieces
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 wikidata:en: Q104439353
 # en:wiktionary:chopped
 
@@ -432,6 +445,7 @@ da: finhakket, finhakkede
 fr: finement hachées, finement hachée, finement hachés, finement haché, haché finement, hachée finement, hachés finement, hachées finement, ciselé, ciselée, ciselés, ciselées
 sv: finhackad, finhackat, finhackade
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 wikidata:en: Q26883106
 
 en: cubes, cubed
@@ -445,7 +459,9 @@ it: cubi, in cubetti, a cubi
 pl: kostka, kostki, w kostkach, w kostce
 pt: cubo, cubos, em cubo, em cubos, aos cubos, em cubinhos
 foodex2_physical_state:en: A06JB
+foodex2_physical_state_extended_name:en: Dices / sticks
 foodex2_process:en: A07KX
+foodex2_process_extended_name:en: Dicing and stripe-cutting
 
 en: segment, segments
 ca: segment, segments
@@ -466,14 +482,18 @@ pl: pokrojony w kostkę, pokrojone w kostkę, pokrojona w kostkę, krojony w kos
 ro: cuburi, tăiat cubulețe, tăiată cubulețe, tăiate cubulețe, cubulețe
 sv: tärnad, tärnat, tärnade
 foodex2_physical_state:en: A06JB
+foodex2_physical_state_extended_name:en: Dices / sticks
 foodex2_process:en: A07KX
+foodex2_process_extended_name:en: Dicing and stripe-cutting
 
 < en: ground
 en: minced
 it: macinato, macinata, macinate, macinati
 uk: фарш, фарш з
 foodex2_physical_state:en: A06JE
+foodex2_physical_state_extended_name:en: coarse paste / minced
 foodex2_process:en: A07KY
+foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 #description:en: nuts cut into small pointed pieces
 en: nibbed
@@ -492,12 +512,14 @@ nl: gebroken
 pt: triturado, triturada, triturados, trituradas, esmagado, esmagada, esmagados, esmagadas
 sv: krossad, krossat, krossade
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 wikidata:en: Q2991605
 
 < en: crushed
 en: finely crushed
 sv: finkrossad, finkrossat, finkrossade
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 
 #description:en: Special shaping by compression through a die
 en: pellet, pelleted, agglomerated
@@ -513,6 +535,7 @@ nl: geplet, geplette
 pt: enrolado, enrolada, enrolados, enroladas
 sv: valsad, valsat, valsade
 foodex2_process:en: A07LH
+foodex2_process_extended_name:en: Flattening / rolling
 
 #description:en: Produced by grating; grate: to shred (things, usually foodstuffs), by rubbing across a grater.
 en: grated
@@ -538,6 +561,7 @@ sl: nariban, naribana, naribano, naribani, naribane
 sv: riven, rivet, rivna
 uk: тертий, терта, терте, терті
 foodex2_process:en: A07KZ
+foodex2_process_extended_name:en: Grating
 # nl:parse:geraspte_$
 # fi:parse:raastettu $, $raaste
 # sv:parse:riven $
@@ -547,6 +571,7 @@ foodex2_process:en: A07KZ
 en: freshly grated
 fr: fraîchement râpé, fraîchement râpée, fraîchement râpés, fraîchement râpées, fraichement rapé, fraichement rapée, fraichement rapés, fraichement rapées, fraîchement rapé, fraîchement rapée, fraichement râpé, fraichement râpée
 foodex2_process:en: A07KZ
+foodex2_process_extended_name:en: Grating
 
 en: rubbed
 description:en: Generally herbs, dried then rubbed against each other and the stems/stalks discarded
@@ -574,6 +599,7 @@ ro: granulat, granulată, granulați, granulate, granule
 sv: granulat, granulerad, granulerat, granulerade
 uk: гранульований, гранульована, гранульоване, гранульовані, гранули
 foodex2_physical_state:en: A06JC
+foodex2_physical_state_extended_name:en: Fragments / granules / splinters
 # da:parse:$granulat
 # fi:parse:$rae
 # sv:parse:$granulat
@@ -601,6 +627,7 @@ sv: malen, mald, malet, malt, malna, malda
 uk: мелений, мелена, мелене, мелені, дроблений, дроблена, дроблене, дроблені
 description:en: To reduce to smaller pieces by crushing with lateral motion.
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 wikidata:en: Q26882416
 # nl:parse:gemalen_$
 # en:wiktionary:grind
@@ -615,6 +642,7 @@ hu: finomra őrölt
 pl: drobno mielona, drobno mielone, drobno mielony
 sv: finmalen, finmald, finmalet, finmalt, finmalna, finmalda
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: coarsely ground
@@ -623,6 +651,7 @@ hr: grublje mljeveno, grubo mljeveni
 hu: durvára őrölt
 sv: grovmalen, grovmald, grovmalet, grovmalt, grovmalna, grovmalda
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: freshly ground
@@ -631,6 +660,7 @@ de: frischgemahlen, frischgemahlene, frischgemahlener, frischgemahlenes
 fr: fraîchement moulu, fraîchement moulue, fraîchement moulus, fraîchement moulues, fraichement moulu, fraichement moulue, fraichement moulus, fraichement moulues, du moulin, au moulin
 hu: frissen őrölt
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: partially milled
@@ -641,7 +671,9 @@ hu: pépesített
 pl: tłuczone
 sv: mosad, mosat, mosade
 foodex2_physical_state:en: A06JG
+foodex2_physical_state_extended_name:en: Puree-type
 foodex2_process:en: A0C6N
+foodex2_process_extended_name:en: Pulping / mashing
 
 < en: mashed
 en: pureed, purée, puréed, puree
@@ -675,7 +707,9 @@ sk: pyré
 sv: puré, puread, pureat, pureade
 uk: пюре
 foodex2_physical_state:en: A06JG
+foodex2_physical_state_extended_name:en: Puree-type
 foodex2_process:en: A0C6N
+foodex2_process_extended_name:en: Pulping / mashing
 # da:parsing:$pure
 # de:parsing:$püree, püree$
 # fi:parsing:$sose
@@ -704,7 +738,9 @@ pt: pure concentrado, pure de concentrado
 sv: koncentrerad puré, puré av koncentrerad
 uk: концентроване пюре, пюре концентроване
 foodex2_physical_state:en: A06JG
+foodex2_physical_state_extended_name:en: Puree-type
 foodex2_process:en: A0C6N, A07KF
+foodex2_process_extended_name:en: Pulping / mashing; Concentration / evaporation
 
 hu: lapított
 
@@ -713,6 +749,7 @@ hu: morzsolt
 en: kibbled
 description:en: dried and coarsely ground or finely chopped - grains, soy, onion, etc
 foodex2_process:en: A07LA
+foodex2_process_extended_name:en: Grinding / milling / crushing
 
 ##################### THE RESULT OF THE PROCESS ##############
 
@@ -758,6 +795,7 @@ sk: plnotučné
 sv: fetthaltig, fetthaltigt, fetthaltiga
 zh: 全脂
 foodex2_qualitative_info:en: A077A
+foodex2_qualitative_info_extended_name:en: Full fat
 
 en: halved, halves
 bg: наполовина
@@ -769,6 +807,7 @@ hr: polovice
 pl: połówki
 pt: metade, metades
 foodex2_physical_state:en: A06HZ
+foodex2_physical_state_extended_name:en: Primal cuts / fillets / halves or quarters
 # de:false-positives:Halbbitterschokolade, halbfettstufe, halbgetrocknete, halbfester, halberstädter, halbbitter, Halbrahm
 
 fr: quartiers
@@ -839,6 +878,7 @@ ro: fulgi, fulgi de
 sv: flingor, flakes
 uk: пластівці
 foodex2_process:en: A07LG
+foodex2_process_extended_name:en: Flaking
 
 en: chips, slices
 cs: lupínky, lupínků
@@ -915,6 +955,7 @@ vi: Bột
 yi: שטויב
 zh: 粉末
 foodex2_physical_state:en: A06JD
+foodex2_physical_state_extended_name:en: Powder
 wikidata:en: Q2908004
 # da:parse:$pulver
 # fi:parse:$jauhe
@@ -926,6 +967,7 @@ wikidata:en: Q2908004
 en: soluble powder
 fr: poudre soluble, en poudre soluble, poudre soluble de
 foodex2_physical_state:en: A06JD
+foodex2_physical_state_extended_name:en: Powder
 
 #comment:en:Not all languages use (have?) a separate word for flour, but use powder instead
 #< en:powdered
@@ -1036,6 +1078,7 @@ de: geschält, geschälte, geschälter, geschälten, geschältes
 sv: skalad, skalat, skalade, utan skal
 comment:en: de:geschält is a generic term and can mean en:peeled or en:shelled
 foodex2_process:en: A07LC
+foodex2_process_extended_name:en: Removal of external layer
 
 en: unpeeled or unshelled
 de: ungeschält, ungeschälte, ungeschälter, ungeschältes
@@ -1061,6 +1104,7 @@ sl: oluščen, oluščena, oluščeno, oluščeni, oluščene, olupljen, oluplje
 uk: чищений, чищена, чищене, чищені
 description:en: With the outermost layer or skin removed
 foodex2_process:en: A07LC
+foodex2_process_extended_name:en: Removal of external layer
 wikidata:en: Q23022934
 # en:wiktionary:peeled
 
@@ -1079,6 +1123,7 @@ pt: descascado, descascada, descascados, descascadas, sem casca, sem cascas
 uk: лущений, лущена, лущене, лущені
 description:en: To remove the outer covering or shell of something
 foodex2_process:en: A07LC
+foodex2_process_extended_name:en: Removal of external layer
 
 < en: unpeeled or unshelled
 en: unshelled, in shell
@@ -1089,6 +1134,7 @@ en: scalding
 da: skoldning, skoldet, skoldede
 sv: skållning, skållat, skållad, skållade
 foodex2_process:en: A07GK
+foodex2_process_extended_name:en: Scalding
 wikidata:en: Q104998181
 
 de: entspeltzt
@@ -1133,6 +1179,7 @@ pt: pele, peles, pele de, peles de, raspas
 ro: piele de
 uk: цедра
 foodex2_part_nature:en: A067G
+foodex2_part_nature_extended_name:en: Fruit peel (as part-nature)
 #sv:skal
 #sv:false:skallops, skalade, skalfrugi
 # fi:parse:$kuori
@@ -1198,6 +1245,7 @@ nl: gezeefd, gezeefde
 pt: peneirado, peneirada, peneirados, peneiradas
 uk: просіяний, просіяне, просіяна, просіяні, сіяний, сіяна, сіяне, сіяні
 foodex2_process:en: A07LB
+foodex2_process_extended_name:en: Sifting
 
 de: extrahiert, extrahierte, extrahierter, extrahiertes
 # en:extracted
@@ -1239,6 +1287,7 @@ sk: stavy
 sv: juice, saft, juice av
 uk: сік
 foodex2_process:en: A07LN
+foodex2_process_extended_name:en: Juicing
 
 #< en:juice
 #< en:concentrated
@@ -1274,6 +1323,7 @@ fr: trempé, trempée, trempés, trempées
 pl: namoczone
 uk: мочений, мочена, мочене, мочені, вимочений, вимочена, вимочене, вимочені
 foodex2_process:en: A07MS
+foodex2_process_extended_name:en: Soaking
 
 en: with the germ removed
 ca: amb el germen eliminat
@@ -1292,6 +1342,7 @@ ru: с удаленным зародышем
 sk: s odstráneným klíčkom
 sv: med borttagen grodd
 foodex2_process:en: A0CQY
+foodex2_process_extended_name:en: Degermination
 
 #######################################################################
 #
@@ -1314,6 +1365,7 @@ nl: vloeibaar, vloeibare
 pl: płyn, płyn z, masa z, masa, w płynie, płynny, płynna
 uk: рідкий
 foodex2_physical_state:en: A06JL
+foodex2_physical_state_extended_name:en: Liquid
 
 en: concentrated, concentrate, concentrates
 ar: مركز
@@ -1348,6 +1400,7 @@ uk: концентрат, концентрований, концентрован
 # en:wiktionary:concentrated
 description:en: To increase the strength and diminish the bulk of, as of a liquid or an ore; to intensify, by getting rid of useless material.
 foodex2_process:en: A07KF
+foodex2_process_extended_name:en: Concentration / evaporation
 wikidata:en: Q1355665
 
 #< en:for color
@@ -1363,6 +1416,7 @@ hr: dvostruki koncentrat
 it: doppio concentrato, doppio concentrato di, doppio concentrato d'
 pl: podwójnie skoncentrowany
 foodex2_process:en: A07KF
+foodex2_process_extended_name:en: Concentration / evaporation
 
 # <en:concentrated
 de: dreifach konzentriert
@@ -1398,6 +1452,7 @@ pl: ekstrakt skoncentrowany
 sv: koncentrerad extrakt
 uk: екстракт концентрований, концентрований екстракт
 foodex2_process:en: A07KF, A07MJ
+foodex2_process_extended_name:en: Concentration / evaporation; Extraction
 
 #pl:NFC
 
@@ -1445,6 +1500,7 @@ uk: з концентрату
 zh: 浓缩还原
 description:en: Water has been added to concentrate
 foodex2_process:en: A07MR
+foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 en: not from concentrate
 da: ikke fra koncentrat, ikke fra koncentrater
@@ -1491,6 +1547,7 @@ sv: torkad, torkat, torkade
 th: ตาก, ออบแห้ง
 uk: сушений, сушена, сушене, сухе, сушені, сухий, суха, сухі
 foodex2_process:en: A07KG
+foodex2_process_extended_name:en: Drying (dehydration)
 
 # <en:dried
 en: semi-dried
@@ -1503,6 +1560,7 @@ pt: semi-seco, semi-seca, semi-secos, semi-secas
 sv: halvtorkad, halvtorkat, halvtorkade, semitorkad, semitorkat, semitorkade
 zh: 半干制
 foodex2_process:en: A07KL
+foodex2_process_extended_name:en: Semi-drying (e.g. Fruits)
 
 # <en:dried
 en: freeze dried
@@ -1522,6 +1580,7 @@ sl: liofiliziran, liofilizirana, liofilizirano, liofilizirani, liofilizirane
 sv: frystorkad, frystorkat, frystorkade
 zh: 冻干
 foodex2_process:en: A07KH
+foodex2_process_extended_name:en: Freeze-drying (lyophilisation)
 
 # <en:dried
 en: sundried, sun dried
@@ -1540,6 +1599,7 @@ pt: seco ao sol, seca ao sol, secos ao sol, secas ao sol
 sv: soltorkad, soltorkat, soltorkade
 uk: в'ялений, в'ялена, в'ялене, в'ялені
 foodex2_process:en: A07KK
+foodex2_process_extended_name:en: Sun drying
 
 #< en:dried
 en: air dried
@@ -1549,12 +1609,14 @@ pt: seco ao ar, seca ao ar, secos ao ar, secas ao ar
 sv: lufttorkad, lufttorkade, lufttorkat
 zh: 风干
 foodex2_process:en: A07KJ
+foodex2_process_extended_name:en: Air / heat drying
 
 #< en:dried
 en: spray dried
 de: sprühgetrocknet, sprühgetrocknete, sprühgetrockneter, sprühgetrocknetes
 zh: 喷雾干燥
 foodex2_process:en: A0C0C
+foodex2_process_extended_name:en: Spray drying
 
 #< en:dried
 en: dry baked
@@ -1570,6 +1632,7 @@ pt: assado a seco
 sv: torrbakad, torrbakat, torrbakade
 zh: 干烤
 foodex2_process:en: A07GX
+foodex2_process_extended_name:en: Baking
 # description:en:dried inside an oven
 
 #description:en: cured means dried, especially in meats
@@ -1582,6 +1645,7 @@ pl: peklowany, peklowana, peklowane
 pt: curado, curada, curados, curadas
 zh: 腌制
 foodex2_process:en: A07KD
+foodex2_process_extended_name:en: Curing
 
 #maybe this must be split in firmed and cuttable
 en: firmed
@@ -1644,6 +1708,7 @@ sl: dehidriran, dehidrirana, dehidrirano, dehidrirani, dehidrirane
 sv: dehydrerat, dehydrerad, dehydrerade
 uk: дегідратований, зневоднений, зневоднена, зневоднене, зневоднені, дегідратована, дегідратоване, дегідратовані, дегідрований, дегідрована, дегідроване, дегідровані
 foodex2_process:en: A07KG
+foodex2_process_extended_name:en: Drying (dehydration)
 
 < en: dehydrated
 en: partially dehydrated
@@ -1661,6 +1726,7 @@ pt: parcialmente desidratado, parcialmente desidratada, parcialmente desidratado
 sv: delvis dehydrerat, delvis dehydrerad, delvis dehydrerade
 uk: частково дегідратований, частково дегідратована, частково дегідратоване, частково дегідратовані, частково зневоднений, частково зневоднена, частково зневоднене, частково зневоднені, частково дегідрована, частково дегідрований, частково дегідроване, частково дегідровані
 foodex2_process:en: A07KL
+foodex2_process_extended_name:en: Semi-drying (e.g. Fruits)
 
 en: rehydrated
 bg: рехидратиран, рехидратирано, рехидратирана, рехидратирани
@@ -1681,6 +1747,7 @@ sl: rehidriran, rehidrirana, rehidrirano, rehidrirani, rehidrirane
 sv: rehydrerat, rehydrerad, rehydrerade
 uk: регідратований, регідратована, регідратоване, регідратовані, регідрований, регідрована, регідроване, регідровані
 foodex2_process:en: A07MR
+foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 < en: rehydrated
 en: partially rehydrated
@@ -1698,6 +1765,7 @@ pt: parcialmente reidratado, parcialmente reidratada, parcialmente reidratados, 
 sv: delvis rehydrerat, delvis rehydrerad, delvis rehydrerade
 uk: частково регідратований, частково регідратована, частково регідратоване, частково регідратовані, частково регідрована, частково регідрований, частково регідроване, частково регідровані
 foodex2_process:en: A07MR
+foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 en: hydrated
 bg: хидратирано, хидратирана, хидратиран, хидратирани
@@ -1748,6 +1816,7 @@ sv: rekonstituerad, rekonstituerat, rekonstituerade
 uk: відновлений, відновлена, відновлене, відновлені
 zh: 复原
 foodex2_process:en: A07MR
+foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 en: partially reconstituted
 bg: частично реконституиран, частично реконституирано, частично реконституирана, частично реконституирани
@@ -1765,6 +1834,7 @@ pt: parcialmente reconstituído, parcialmente reconstituída, parcialmente recon
 sv: delvis rekonstituerat, delvis rekonstituerad, delvis rekonstituerade
 zh: 部分复原
 foodex2_process:en: A07MR
+foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 #description:en: Removal either by organic solvent of fat or oil from certain materials or by aqueous solvent of sugar or other water-soluble components. In the case of the use of organic solvent, the resulting product must be technically free of such solvent.
 en: extract, extracts, extracted, extract of, extracts of, extractive, extractives, extractives of
@@ -1791,6 +1861,7 @@ sl: izvleček
 sv: extrakt, extrakt av, extrakt från
 uk: екстракт, екстракти
 foodex2_process:en: A07MJ
+foodex2_process_extended_name:en: Extraction
 # da:parse:$ekstrakt
 # fi:parse:$uute
 # nb:parse:$ekstrakt
@@ -1823,6 +1894,7 @@ ro: extrudat, extrudată, extrudați, extrudate
 sv: extruderad, extruderade
 zh: 挤压
 foodex2_process:en: A07LF
+foodex2_process_extended_name:en: Extrusion/extrusion-cooking
 
 #fr:obtenu par extraction hydrique
 
@@ -1846,6 +1918,7 @@ pt: espremido, espremida, espremidos, espremidas
 sv: pressad, pressat, pressade
 uk: віджатий, віджата, віджате, віджаті
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 #< en:pressed
 
@@ -1858,6 +1931,7 @@ pl: bezpośrednio wyciskany, bezpośrednio wyciskane, bezpośrednio wyciskana, b
 sv: nypressad, nypressat, nypressade, färskpressad, färskpressat, färskpressade
 uk: прямого віджиму
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 #< en:pressed
 en: mechanically pressed
@@ -1873,6 +1947,7 @@ pt: espremido mecanicamente, espremida mecanicamente, espremidos mecanicamente, 
 sv: mekaniskt pressad, mekaniskt pressade, mekaniskt pressat, mekaniskt pressade
 uk: механічного віджиму
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 #< en:pressed
 en: naturally pressed
@@ -1888,6 +1963,7 @@ pl: tłoczony naturalnie, tłoczona naturalnie, tłoczone naturalnie, tłoczone 
 pt: espremido naturalmente, espremida naturalmente, espremidos naturalmente, espremidas naturalmente
 sv: naturligt pressad, naturligt pressade, naturligt pressat, naturligt pressade
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 #< en:pressed
 en: expeller pressed
@@ -1901,6 +1977,7 @@ pl: tłoczenie w ślimakowej prasie
 pt: extração por prensagem
 sv: pressad med skruvpress, pressat med skruvpress, pressade med skruvpress
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 #< en:pressed
 en: cold pressed
@@ -1917,6 +1994,7 @@ pt: espremido a frio, espremida a frio, espremidos a frio, espremidas a frio
 sv: kallpressad, kallpressat, kallpressade
 uk: холодного віджиму
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 < en: cold pressed
 en: first cold pressed
@@ -1930,6 +2008,7 @@ pl: pierwsze tłoczenie na zimno, pierwsza tłoczona na zimno, pierwsze tłoczen
 pt: primeira prensagem a frio, primeira prensada a frio
 sv: första kallpressad
 foodex2_process:en: A0BZN
+foodex2_process_extended_name:en: Pressing
 
 # Used for meat
 en: mechanically separated
@@ -1962,17 +2041,20 @@ it: semisolido
 ja: 半固体状
 pt: semissólido
 foodex2_physical_state:en: A06JK
+foodex2_physical_state_extended_name:en: Semisolid-semiliquid
 
 en: macerate
 hr: macerat
 uk: мацерований, мацерована, мацероване, мацеровані, мацерирований, мацерирована, мацерироване, мацерировані
 foodex2_process:en: A0C0K
+foodex2_process_extended_name:en: Maceration
 
 #description:en: Modification of starch to improve markedly its swelling properties in cold water
 en: pregelatinisation, starch gelatinization
 hr: preželatinirano, preželatinizirano, želatiniziranog
 nl: voorverstijfseld, voorverstijfselde
 foodex2_process:en: A07LK
+foodex2_process_extended_name:en: Parboiling / pre-gelatinising
 wikidata:en: Q7601513
 
 #description:en: mechanical separation of the component parts of kernel/grain, sometimes after steeping in water, with or without sulphur dioxide, for the extraction of starch
@@ -2026,6 +2108,7 @@ uk: згущений, згущене, згущена, згущені
 vi: đặc
 zh: 煉
 foodex2_process:en: A07KF
+foodex2_process_extended_name:en: Concentration / evaporation
 
 # description:en:LOW-FAT MILK is a 1% fat milk, sold in the United States
 # description:en:Skimmed milk (British English) is made when all the cream is removed from whole milk. It tends to contain around 0.1% fat. Láit écrémé has a maximum of 0.5% fat.
@@ -2117,6 +2200,7 @@ ro: congelat, congelată, congelați, congelate
 sv: fryst, frossad
 uk: морожений, морожена, морожене, морожені, заморожене, заморожена, заморожений, заморожені
 foodex2_process:en: A07KQ
+foodex2_process_extended_name:en: Freezing
 wikidata:en: Q11838314
 
 < en: frozen
@@ -2126,6 +2210,7 @@ nb: dybfryst
 sv: djupfryst, djupfrysta
 uk: глибокої заморозки
 foodex2_process:en: A07KQ
+foodex2_process_extended_name:en: Freezing
 
 # “pieces” here can either be whole pieces (like individual berries) or cut up pieces like `en:chopped`, `en:pieces`, etc.
 < en: frozen
@@ -2135,6 +2220,7 @@ fi: irtopakastettu
 nb: løsfryste
 sv: styckfryst, styckfrysta
 foodex2_process:en: A07KQ
+foodex2_process_extended_name:en: Freezing
 
 en: unfrozen
 bg: размразено, размразен, размразена, размразени
@@ -2174,6 +2260,7 @@ sv: steriliserad, steriliserat, steriliserade
 uk: стерилізований, стерилізована, стерилізоване, стерилізовані
 description:en: Sterilization (or sterilisation) refers to any process that removes, kills, or deactivates all forms of life and other biological agents present in or on a specific surface, object, or fluid. Sterilization can be achieved through various means, including heat, chemicals, irradiation, high pressure, and filtration.
 foodex2_process:en: A07HZ
+foodex2_process_extended_name:en: Statical sterilisation (in batch or package)
 wikidata:en: Q191618
 wikipedia:en: https://en.wikipedia.org/wiki/Sterilization_(microbiology)
 
@@ -2206,18 +2293,21 @@ sv: pastöriserad, pastöriserat, pastöriserade
 tr: pastörize
 uk: пастеризований, пастеризована, пастеризоване, пастеризовані
 foodex2_process:en: A07HV
+foodex2_process_extended_name:en: Pasteurisation
 
 #pasteurisation of 15s under 72–74 °C
 < en: pasteurised
 en: low-pasteurized, low-pasteurised
 sv: lågpastöriserad, lågpastöriserat, lågpastöriserade
 foodex2_process:en: A07HT
+foodex2_process_extended_name:en: Low pasteurisation (thermisation)
 
 #pasteurisation of 5s under 80 °C
 < en: pasteurised
 en: high-pasteurized, high-pasteurised
 sv: högpastöriserad, högpastöriserat, högpastöriserade
 foodex2_process:en: A07HX
+foodex2_process_extended_name:en: High pasteurisation (extending shelf life)
 
 < en: heat treated
 < en: pasteurised
@@ -2237,6 +2327,7 @@ nl: UHT, UHT-gesteriliseerde
 ro: ultrapasteurizat, ultrapasteurizată, ultrapasteurizate, UHT
 sv: UHT, UHT-behandlad
 foodex2_process:en: A07HY
+foodex2_process_extended_name:en: UHT
 wikidata:en: Q1562464
 
 en: thermised, thermized, thermalised, thermalized
@@ -2248,6 +2339,7 @@ it: termizzato
 nl: thermisch behandeld, gestremde
 pt: termizado
 foodex2_process:en: A07HT
+foodex2_process_extended_name:en: Low pasteurisation (thermisation)
 
 < en: thermally processed
 en: heat treated
@@ -2256,6 +2348,7 @@ de: wärmebehandelt
 fr: traitement thermique
 sv: värmebehandlad, värmebehandlat, värmebehandlade
 foodex2_process:en: A07HR
+foodex2_process_extended_name:en: Thermal treatment (heating for preservation)
 
 en: unpasteurized, unpasteurised
 bg: непастьоризиран, непастьоризирано, непастьоризирана
@@ -2295,6 +2388,7 @@ sl: parboiled
 sv: förvälld, förvällt, förvällda
 uk: підварений, підварена, підварене, підварені
 foodex2_process:en: A07LK
+foodex2_process_extended_name:en: Parboiling / pre-gelatinising
 wikidata:en: Q2915299
 wikipedia:en: https://en.wikipedia.org/wiki/Parboiling
 
@@ -2312,6 +2406,7 @@ sv: blancherad, blancherat, blancherade
 uk: бланшований, бланшована, бланшоване, бланшовані
 zh: 焯水
 foodex2_process:en: A07GF
+foodex2_process_extended_name:en: Blanching
 
 < en: processed
 en: thermally processed
@@ -2345,6 +2440,7 @@ ecobalyse_transformation:en: e297d2a0-1945-4f48-838f-fbbb4a6cde72
 ecobalyse_transformation_name:en: Cooking
 ecobalyse_transformation_name:fr: Cuisson
 foodex2_process:en: A0BA1
+foodex2_process_extended_name:en: Cooking and similar thermal preparation processes
 wikidata:en: Q104439289
 
 < en: cooked
@@ -2354,6 +2450,7 @@ ro: fiert, fiartă, fierți, fierte
 sv: kokt, kokta
 description:en: Boiling is the method of cooking food in boiling water or other water-based liquids such as stock or milk. (Wikipedia)
 foodex2_process:en: A07GL
+foodex2_process_extended_name:en: Boiling
 wikidata:en: Q20074315
 
 en: distilled
@@ -2370,6 +2467,7 @@ sv: destillerad, destillerat, destillerade
 uk: дистильований, дистильована, дистильоване, дистильовані
 zh: 蒸馏
 foodex2_process:en: A07MF
+foodex2_process_extended_name:en: Distillation
 wikidata:en: Q101017
 
 #< en:cooked
@@ -2380,6 +2478,7 @@ pl: parowany, parowana, parowane
 sv: ångpreparerad, ångpreparerat, ångpreparerade
 zh: 蒸制
 foodex2_process:en: A07GP
+foodex2_process_extended_name:en: Steaming without pressure
 
 #< en:cooked
 de: gegart, gegarte, gegarter, gegartes, vorgegarte
@@ -2419,6 +2518,7 @@ sv: karamelliserad, karamelliserat, karamelliserade
 uk: карамелізований, карамелізована, карамелізоване, карамелізовані
 zh: 焦糖化
 foodex2_process:en: A07HJ
+foodex2_process_extended_name:en: Caramelization / browning of sugar
 
 #en:pregelatinisation
 en: puffed, inflated
@@ -2436,6 +2536,7 @@ se: puffat
 sv: puffat, puffad, puffade, krisp
 zh: 膨化
 foodex2_process:en: A07LL
+foodex2_process_extended_name:en: Puffing / expanding
 
 en: pre-fried, prefried
 bg: предварително пържени, предварително пържено, предварително пържена, предварително пържени
@@ -2455,6 +2556,7 @@ ro: pre-prăjit, pre-prăjită, pre-prăjiți, pre-prăjite
 sv: förfriterad, förfriterat, förfriterade
 zh: 预炸
 foodex2_process:en: A07GR
+foodex2_process_extended_name:en: Frying
 
 en: fried
 bg: пържено, пържен, пържена, пържени
@@ -2477,6 +2579,7 @@ sv: friterad, friterat, friterade, stekt
 uk: смажений, смажена, смажене, смажені, обсмажений, обсмажена, обсмажене, обсмажені, засмажений, засмажена, засмажене, засмажені
 zh: 油炸
 foodex2_process:en: A07GR
+foodex2_process_extended_name:en: Frying
 wikidata:en: Q300472
 # en:wikitionary:To cook food by heating in an oven or over a fire without covering, resulting in a crisp, possibly even slightly charred appearance.
 
@@ -2505,6 +2608,7 @@ sv: rostad, rostat, rostade
 zh: 烘烤
 comment:en: In the actual translations on products, there is not always a difference between toasted and roasted
 foodex2_process:en: A07GY
+foodex2_process_extended_name:en: Roasting
 wikidata:en: Q4865573
 
 # Cooked by dry heat in an oven (bread, pastry, potatoes...)
@@ -2518,6 +2622,7 @@ ro: copt, coaptă, copți, coapte, copt la cuptor
 sv: bakad
 uk: печений, печена, печене, печені, запечений, запечена, запечене, запечені
 foodex2_process:en: A07GX
+foodex2_process_extended_name:en: Baking
 
 #< en:roasted
 en: dry roasted
@@ -2533,11 +2638,13 @@ pl: prażony na sucho, prażone na sucho, prażona na sucho, prażone na sucho
 pt: torrado a seco, torrada a seco, torrados a seco, torradas a seco
 sv: torrostad, torrostat, torrostade
 foodex2_process:en: A07GY
+foodex2_process_extended_name:en: Roasting
 wikidata:en: Q10860338
 
 en: chargrilled, char grilled
 zh: 炭烤
 foodex2_process:en: A07GZ
+foodex2_process_extended_name:en: Broiling/grilling
 
 en: toasted
 ca: torrat, torrats, torrada, torrades
@@ -2557,6 +2664,7 @@ zh: 焙烤
 comment:en: In the actual translations on products, there is not always a difference between toasted and roasted
 description:en: To lightly cook by browning via direct exposure to a fire or other heat source.
 foodex2_process:en: A07HC
+foodex2_process_extended_name:en: Toasting
 
 en: untoasted, unroasted
 de: ungeröstet, ungeröstete, ungerösteter, ungeröstetes
@@ -2571,6 +2679,7 @@ zh: 未焙烤
 en: dark toasted
 zh: 深度焙烤
 foodex2_process:en: A07HC
+foodex2_process_extended_name:en: Toasting
 
 #description:en: To cook food under the element of a stove or only under the top element of an oven.
 #< en:roasted
@@ -2588,6 +2697,7 @@ pt: grelhado, grelhada, grelhados, grelhadas
 ro: la grătar, grătar
 sv: grillad, grillat, grillade
 foodex2_process:en: A07GZ
+foodex2_process_extended_name:en: Broiling/grilling
 
 < en: grilled
 es: barbeque, barbequed
@@ -2596,6 +2706,7 @@ pt: churrasco
 en: sauteed
 fr: sauté, sautée, sautés, sautées, rissolé, rissolée, rissolés, rissolées
 foodex2_process:en: A07GS
+foodex2_process_extended_name:en: Pan frying / shallow frying
 
 en: melted
 ca: fos
@@ -2610,6 +2721,7 @@ pl: topiony, topiona, topione
 pt: fundido, fundida, fundidos, fundidas
 sv: smält, smälta, smälta
 foodex2_process:en: A0C0H
+foodex2_process_extended_name:en: Melting
 
 # Temperature and state of ingredients, mostly found in cooking recipes ("eau tiède", "beurre ramolli")
 en: lukewarm
@@ -2632,6 +2744,7 @@ fr: froid, froide, froids, froides
 en: sugar-coated, sugar coated, sugar iced, sugar frosted, frosted
 fr: glacé au sucre, glacée au sucre, glacés au sucre, glacées au sucre, enrobé de sucre, enrobée de sucre, enrobés de sucre, enrobées de sucre
 foodex2_process:en: A07HN
+foodex2_process_extended_name:en: Sugar coating
 
 en: hot
 fr: chaud, chaude, chauds, chaudes
@@ -2674,6 +2787,7 @@ pt: enriquecido, enriquecida, enriquecidos, enriquecidas, enriquecido com, enriq
 ro: îmbogățit, îmbogățită, îmbogățiți, îmbogățite
 sv: berikad, berikat, berikade
 foodex2_qualitative_info:en: A0F6C
+foodex2_qualitative_info_extended_name:en: Fortified
 
 < en: enriched
 en: enriched with fat
@@ -2689,6 +2803,7 @@ pt: fortificado, fortificada, fortificados, fortificadas
 ro: fortificat, fortificată, fortificate
 uk: збагачений, збагачена, збагачене, збагачені
 foodex2_qualitative_info:en: A0F6C
+foodex2_qualitative_info_extended_name:en: Fortified
 
 # <en:condensed
 en: thickened
@@ -2698,6 +2813,7 @@ fr: épaissi
 #< en:unadded
 en: unenriched
 foodex2_qualitative_info:en: A0F6D
+foodex2_qualitative_info_extended_name:en: Not fortified
 
 en: bromated
 de: bromiert, bromierte, bromiertes
@@ -2708,6 +2824,7 @@ nl: gebromeerd
 pt: bromado
 uk: бромований, бромована, бромоване, бромовані
 foodex2_process:en: A07LS
+foodex2_process_extended_name:en: Bromating
 
 #< en:unadded
 en: unbromated, un-bromated
@@ -2750,6 +2867,7 @@ ro: sărat, sărată, sărați, sărate
 sv: saltad, saltat, saltade
 uk: солоний, солона, солоне, солоні, солений, солена, солене, солені, засолений, засолена, засолене, засолені
 foodex2_qualitative_info:en: A0CJK
+foodex2_qualitative_info_extended_name:en: With added salt
 
 #<en:salted
 < en: salted
@@ -2761,6 +2879,7 @@ it: con sale marino, salato con sale marino, salata con sale marino, salati con 
 nl: met zeezout, met zee zout
 pt: com sal marinho, sem sal marinho
 foodex2_qualitative_info:en: A0CJK
+foodex2_qualitative_info_extended_name:en: With added salt
 
 < en: lightly salted
 #<en:sea salted
@@ -2768,6 +2887,7 @@ foodex2_qualitative_info:en: A0CJK
 < en: sea salted
 en: lightly sea salted
 foodex2_qualitative_info:en: A0CJK
+foodex2_qualitative_info_extended_name:en: With added salt
 
 #<en:salted
 < en: salted
@@ -2781,6 +2901,7 @@ pl: lekko solone
 pt: levemente salgado, levemente salgada, levemente salgados, levemente salgadas, com pouco sal
 sv: lättsaltad, lättsaltat, lättsaltade
 foodex2_qualitative_info:en: A0CJK
+foodex2_qualitative_info_extended_name:en: With added salt
 
 #<en:salted
 < en: salted
@@ -2793,6 +2914,7 @@ it: mezzo salato, mezza salata
 nl: halfgezouten, half-gezouten
 pt: com meio-sal
 foodex2_qualitative_info:en: A0CJK
+foodex2_qualitative_info_extended_name:en: With added salt
 
 #< en:salted
 en: desalted
@@ -2819,6 +2941,7 @@ ro: nesărat, nesărată, nesărați, nesărate
 sv: osaltad, osaltat, osaltade
 uk: несолений, несолена, несолене, несолені, несолоний, несолона, несолоне, несолоні
 foodex2_qualitative_info:en: A0CQE
+foodex2_qualitative_info_extended_name:en: Without added salt
 
 en: sweetened
 bg: подсладено, подсладен, подсладена, подсладени
@@ -2868,6 +2991,7 @@ pt: açucarado, açucarada, açucarados, açucaradas
 ru: с сахаром
 sv: sockrad, sockrat, sockrade
 foodex2_qualitative_info:en: A077J
+foodex2_qualitative_info_extended_name:en: With added sugar
 
 en: unsweetened
 de: ungesüßt, ungesüßte, ungesüßter, ungesüßtes
@@ -2878,6 +3002,7 @@ pl: niesłodzony, niesłodzona, niesłodzone
 pt: não adoçado, não adoçada, não adoçados, não adoçadas, não adocicado, não adocicada, não adocicados, não adocicadas, não açucarado, não açucarada, não açucarados, não açucaradas, sem açúcar, sem açúcares
 sv: osötad, osötat, osötade
 foodex2_qualitative_info:en: A077K
+foodex2_qualitative_info_extended_name:en: Without added sugar
 
 < en: sugared
 de: leicht gezuckert, leicht gezuckerte, leicht gezuckerter, leicht gezuckertes
@@ -2905,6 +3030,7 @@ pt: confitado, confitada, confitados, confitadas
 ro: confiat, confiată, confiați, confiate, zaharisit, zaharisite
 sv: kanderad, kanderat, kanderade
 foodex2_process:en: A07JR
+foodex2_process_extended_name:en: Candying
 
 #< en:candied
 en: semi candied, semi-candied
@@ -3018,15 +3144,18 @@ da: skyllet
 fr: rincé, rincée, rincés, rincées
 sv: sköljd, sköljt, sköljda
 foodex2_process:en: A07JG
+foodex2_process_extended_name:en: Washing
 
 en: washed
 sv: tvättad, tvättat, tvättade
 foodex2_process:en: A07JG
+foodex2_process_extended_name:en: Washing
 wikidata:en: Q134401232
 
 en: polished
 sv: polerad, polerat, polerade
 foodex2_process:en: A0BZV
+foodex2_process_extended_name:en: Polishing
 wikidata:en: Q1054722
 
 en: bleached
@@ -3035,6 +3164,7 @@ hu: fehérített
 sv: blekt, blekta
 uk: вибілений, вибілена, вибілене, вибілені
 foodex2_process:en: A07LR
+foodex2_process_extended_name:en: Bleaching
 
 en: unbleached, un-bleached
 de: ungebleicht, ungebleichte, ungebleichter, ungebleichtes, ungebleichten, ungebleichtem
@@ -3056,6 +3186,7 @@ ro: malțificat, malțificată
 sv: mältad, mältat, mältade
 uk: солодовий, солодова, солодове, солодові
 foodex2_process:en: A0C0L
+foodex2_process_extended_name:en: Malting
 #nl:falsePositive:moutmeel
 
 fr: non-maltées
@@ -3079,6 +3210,7 @@ pt: desodorizado, desodorizada, desodorizados, desodorizadas
 ro: deodorizat
 uk: деодорований, деодорована, деодороване, деодоровані
 foodex2_process:en: A0F0A
+foodex2_process_extended_name:en: Deodorization
 
 en: non-deodorized, non-deodorised
 de: nicht desodoriert, nicht desodorierte, nicht desodorierten, nicht desodoriertes
@@ -3104,6 +3236,7 @@ nl: nixtamaliseerd, nixtamaliseerde, nixtamaliseerdes, nixtamaliseerden
 pt: nixtamalizado, nixtamalizada, nixtamalizados, nixtamalizadas
 ro: nixtamalizat, nixtamalizată, nixtamalizați, nixtamalizate
 foodex2_process:en: A07LQ
+foodex2_process_extended_name:en: Alkalizing
 wikipedia:en: https://en.wikipedia.org/wiki/Nixtamalization
 
 # Ingredients like spices and herbs can be irradiated
@@ -3119,6 +3252,7 @@ pt: irradiado, irradiada, irradiados, irradiadas
 ro: iradiat, iradiată, iradiați, iradiate
 uk: опромінений, опромінена, опромінене, опром
 foodex2_process:en: A07JJ
+foodex2_process_extended_name:en: Irradiation
 
 en: non-irradiated, not treated with irradiation, without irradiation
 bg: неподложен на облъчване, без облъчване
@@ -3156,6 +3290,7 @@ fr: raffiné physiquement, raffinée physiquement, raffinés physiquement, raffi
 it: raffinato fisicamente, raffinata fisicamente, raffinati fisicamente, raffinate fisicamente
 pt: refinado fisicamente, refinada fisicamente, refinados fisicamente, refinadas fisicamente
 foodex2_process:en: A0BZT
+foodex2_process_extended_name:en: Refining
 
 #description:en: Complete or partial removal of mono- and disaccharides from molasses and other material containing sugar by chemical or physical means
 #en:Desugared, partially desugared
@@ -3176,6 +3311,7 @@ ro: omogenizat, omogenizată, omogenizați, omogenizate
 sl: homogeniziran, homogenizirana, homogenizirano, homogenizirani, homogenizirane
 uk: гомогенізований, гомогенізована, гомогенізоване, гомогенізовані
 foodex2_process:en: A07LJ
+foodex2_process_extended_name:en: Homogenizing or emulsifying
 wikidata:en: Q1165158
 wikipedia:en: https://en.wikipedia.org/wiki/Homogenization_(chemistry)
 
@@ -3214,11 +3350,13 @@ tr: laktozsuz
 uk: без лактози, безлактозний, безлактозна, безлактозне, безлактозні
 description:en: for ingredients, “lactose-free” is not a processing per se, but involves a chemical process, use of enzyme lactase to break down lactose into simpler sugars (glucose and galactose), which are easier to digest for those with lactose intolerance.
 foodex2_qualitative_info:en: A0CQD
+foodex2_qualitative_info_extended_name:en: Lactose free
 wikidata:en: Q11874508
 
 en: lactose-reduced, lactose reduced
 description:en: Not lactose free, the ingredient still shows as containing milk as an allergen
 foodex2_qualitative_info:en: A0B8N
+foodex2_qualitative_info_extended_name:en: Low / reduced lactose
 
 #######################################################################
 #
@@ -3247,6 +3385,7 @@ sl: fermentiran, fermentirana, fermentirano, fermentirani, fermentirane
 sv: fermenterad, fermenterat, fermenterade, syrad, syrat, syrade
 uk: ферментований, ферментована, ферментоване, ферментовані, квашений, квашена, квашене, квашені
 foodex2_process:en: A0CQZ
+foodex2_process_extended_name:en: Fermentation
 wikidata:en: Q6950796
 
 < en: fermented
@@ -3255,6 +3394,7 @@ ca: cuallada
 es: cuajada, cuahada
 fr: caillé, caillés
 foodex2_process:en: A07LP
+foodex2_process_extended_name:en: Coagulating / clotting
 
 fr: lactofermenté
 bg: лактоферментирано, лактоферментиран, лактоферментирана, лактоферментирани
@@ -3290,6 +3430,7 @@ sv: marinerad, marinerat, marinerade
 tr: marine, marine edilmiş
 uk: маринований, маринована, мариноване, мариновані
 foodex2_process:en: A07JT
+foodex2_process_extended_name:en: Marinating
 wikidata:en: Q725668
 
 fr: macérées, macérée, macérés
@@ -3319,6 +3460,7 @@ pt: en escabeche, en vinagre, avinagrado, avinagrada
 ro: murat, murată, murați, murate
 sv: picklad, inlagd, picklat, picklade, inlagt, inlagda
 foodex2_process:en: A07KC
+foodex2_process_extended_name:en: Pickling
 wikidata:en: Q1361741
 
 #description:en: Marinated in salt (note different from en:salted)
@@ -3333,6 +3475,7 @@ nl: gepekeld
 pl: w zalewie, solankowy
 pt: em salmoura
 foodex2_process:en: A0F2N
+foodex2_process_extended_name:en: Brining
 wikidata:en: Q29560
 
 de: ungepökelt
@@ -3341,6 +3484,7 @@ en: seasoned, with seasoning, with liquid seasoning
 de: gewürzter, gewuerzter, gewürzter, gewuerzter, flüssig gewürzt
 fr: assaisonné, assaisonnée, assaisonnés, assaisonnées
 foodex2_process:en: A0CRH
+foodex2_process_extended_name:en: Seasoning
 wikidata:en: Q773108
 
 en: flavoured, flavored
@@ -3400,6 +3544,7 @@ ro: afumat, afumată, afumați, afumate
 sv: rökt, rökta
 uk: копчений, копчена, копчене, копчені
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 #en:false-positive:en:sweet smoked paprike
 
 #<en:smoked
@@ -3411,6 +3556,7 @@ hu: duplán füstölt
 it: affumicato due volte
 pt: defumado duplo, defumada dupla
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3422,6 +3568,7 @@ it: affumicato naturalmente, affumicata naturalmente, affumicati naturalmente, a
 pt: fumado ao natural, fumada ao natural, fumados ao natural, fumadas ao natural, defumado ao natural, defumada ao natural, defumados ao natural, defumadas ao natural
 sv: naturligt rökt, naturligt rökta
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3433,6 +3580,7 @@ nb: lettrøkt, lettrøkte
 pl: podwędzany, podwędzane, podwędzana
 pt: levemente fumado, levemente fumada, levemente fumados, levemente fumadas, levemente defumado, levemente defumada, levemente defumados, levemente defumadas
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3446,6 +3594,7 @@ pl: wędzony na sucho, wędzona na sucho, wędzone na sucho, wędzone na sucho
 pt: fumado a seco, fumada a seco, fumados a seco, fumadas a seco, defumado a seco, defumada a seco, defumados a seco, defumadas a seco
 uk: холодного копчення
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3453,21 +3602,25 @@ en: wood smoked
 es: humo de leña
 pt: fumado a lenha, fumada a lenha, fumados a lenha, fumadas a lenha, defumado a lenha, defumada a lenha, defumados a lenha, defumadas a lenha
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 < en: wood smoked
 en: hardwood smoked
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: hardwood smoked
 en: natural hardwood smoked, naturally wood smoked
 es: humo natural, humo de maderas nobles
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
 en: chardonnay smoked
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3485,6 +3638,7 @@ pl: cold smoked z winem cabernet
 pt: defumado a frio com vinho Cabernet
 sv: kallrökt med cabernetvin, kallrökta med cabernetvin
 foodex2_process:en: A16ES
+foodex2_process_extended_name:en: Cold smoking
 
 #<en:wood smoked
 < en: wood smoked
@@ -3498,6 +3652,7 @@ nl: gerookt op elsenhout
 pt: defumado de madeira de amieiro
 sv: rökt över alved, rökta över alved
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3511,6 +3666,7 @@ nl: gerookt op appelhout
 pt: defumado de madeira de macieira
 sv: rökt över äppelved, rökta över äppelved
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
@@ -3523,11 +3679,13 @@ nl: gerookt op beukenhout
 pt: defumado de faia
 sv: bokspånsrökt, bokspånsrökta
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:beech smoked
 < en: beech smoked
 en: natural beech smoked
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
@@ -3538,6 +3696,7 @@ hu: cseresznyefa füstölt
 nl: gerookt op kersenhout
 pt: defumado de madeira de cerejeira
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #< en:wood smoked
 de: edelholzrauch
@@ -3552,22 +3711,26 @@ sv: rökt över ädellut, rökta över ädellut
 < en: wood smoked
 en: fruitwood smoked
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
 en: hickory smoked, hot smoked from hickory
 fr: fumé au bois de caryer
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:hickory smoked
 < en: hickory smoked
 en: natural hickory smoked
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 #<en:hickory smoked
 < en: hickory smoked
 en: hickory smoked cured with water
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3578,6 +3741,7 @@ nl: gerookt op esdoornhout
 pt: defumado de bordo
 sv: rökt över lönnved, rökta över lönnved
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3590,6 +3754,7 @@ nl: gerookt op mesquitehout
 pt: defumado de mesquite
 sv: rökt över mesquiteved, rökta över mesquiteved
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3603,6 +3768,7 @@ nl: gerookt op eikenhout
 pt: defumado de carvalho
 sv: rökt över ekved, rökta över ekved
 foodex2_process:en: A07JV
+foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 
@@ -3686,6 +3852,7 @@ sv: hydrolyserat, hydrolyserad, hydrolyserade
 uk: гідролізований, гідролізована, гідролізоване, гідролізовані
 description:en: Breakdown into simpler chemical constituents by appropriate treatment with water and possibly either enzymes or acid/alkali.
 foodex2_process:en: A07LX
+foodex2_process_extended_name:en: Hydrolysis (sugar/proteins/fats)
 nova:en: 4
 wikidata:en: Q103135
 
@@ -3708,6 +3875,7 @@ sv: härdad, härdat, härdade
 uk: гідрогенований, гідрогенована, гідрогеноване, гідрогеновані
 description:en: Transformation of unsaturated glycerides into saturated glycerides (of oils and fats)
 foodex2_process:en: A07LT
+foodex2_process_extended_name:en: Hydrogenation
 nova:en: 4
 wikidata:en: Q214166
 
@@ -3728,6 +3896,7 @@ ro: total hidrogenat, total hidrogenată, total hidrogenate, complet hidrogenat,
 sl: popolnoma hidrogeniran, popolnoma hidrogenirana, popolnoma hidrogenirano, popolnoma hidrogenirani, popolnoma hidrogenirane
 sv: fullhärdad, fullhärdat, fullhärdade
 foodex2_process:en: A07LT
+foodex2_process_extended_name:en: Hydrogenation
 nova:en: 4
 
 < en: hydrogenated
@@ -3748,6 +3917,7 @@ pt: parcialmente hidrogenada
 ro: parțial hidrogenate, parțial hidrogenat, parțial hidrogenată, parțial hidrogenați
 sv: delvis härdad, delvis härdat, delvis härdade
 foodex2_process:en: A07LT
+foodex2_process_extended_name:en: Hydrogenation
 nova:en: 4
 
 en: textured
@@ -3762,6 +3932,7 @@ ro: texturat, texturată, texturate, texturați
 sv: texturerad, texturerat, texturerade
 uk: текстуроване
 foodex2_process:en: A07LM
+foodex2_process_extended_name:en: Texturing
 nova:en: 4
 
 < en: processed
@@ -3783,6 +3954,7 @@ ro: prelucrat cu alcali
 sv: behandlad med alkali, behandlat med alkali, behandlade med alkali
 uk: алкалізований, алкалізована, алкалізоване, алкалізовані
 foodex2_process:en: A07LQ
+foodex2_process_extended_name:en: Alkalizing
 nova:en: 4
 
 en: modified
@@ -3810,11 +3982,13 @@ de: gebrühter
 fr: infusé, infusée, infusés, infusées, brassé, brassée, brassés, brassées
 nl: gezette
 foodex2_process:en: A07MK
+foodex2_process_extended_name:en: Brewing / infusion
 
 < en: brewed
 en: cold-brewed, cold brewed
 fr: infusé à froid, infusée à froid, infusées à froid, infusés à froid
 foodex2_process:en: A07MK
+foodex2_process_extended_name:en: Brewing / infusion
 
 < en: brewed
 en: freshly brewed
@@ -3822,6 +3996,7 @@ de: frisch gebrühter
 fr: fraîchement infusé, fraîchement infusée, fraîchement infusés, fraîchement infusées, fraîchement brassé, fraîchement brassée, fraîchement brassés, fraîchement brassées
 nl: vers gezette
 foodex2_process:en: A07MK
+foodex2_process_extended_name:en: Brewing / infusion
 
 en: prepared
 de: zubereitet, zubereitete, zubereiteter, zubereitetes, zubereiteten, zubereitetem
@@ -3865,9 +4040,11 @@ en: processed
 sv: bearbetad, bearbetat, bearbetade
 uk: оброблений, оброблена, оброблене, оброблені
 foodex2_process:en: A0C0R
+foodex2_process_extended_name:en: Processed
 
 en: preserved
 foodex2_process:en: A0CHV
+foodex2_process_extended_name:en: Preserved (unspecified method)
 
 < en: preserved
 en: canned, appertised, appertized
@@ -3877,4 +4054,5 @@ ecobalyse_transformation:en: b797d2cc-1ecb-4fa0-b049-48b44a88e283
 ecobalyse_transformation_name:en: Canning
 ecobalyse_transformation_name:fr: Mise en conserve
 foodex2_process:en: A0BYP
+foodex2_process_extended_name:en: Canning / jarring
 
