@@ -964,6 +964,23 @@ puffed orange and caramelized unknown_fruit4.",
 			ingredients_text => "butter (milk), cheese (parmigiano reggiano)",
 		}
 	],
+	# Percent after an allergen in brackets applies to the parent ingredient
+	# https://github.com/openfoodfacts/openfoodfacts-server/issues/11812
+	[
+		"en-percent-after-allergen-in-brackets",
+		{
+			lc => "en",
+			ingredients_text => "butter (milk) (34%), sugar",
+		}
+	],
+	# A bare number in brackets after an allergen is a footnote, not a quantity
+	[
+		"fr-footnote-number-after-allergen-in-brackets",
+		{
+			lc => "fr",
+			ingredients_text => "beurre (lait) (1), fromage (parmesan)",
+		}
+	],
 	[
 		"fr-ingredients-in-parenthesis-that-are-in-the-allergens-taxonomy",
 		{
