@@ -63,7 +63,7 @@ msgstr "och <a href=\"https://www.facebook.com/groups/OpenBeautyFacts/\">Faceboo
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "Öppna Open Beauty Facts produktsökning"
+msgstr "Open Beauty Facts produktsökning"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -977,7 +977,7 @@ msgstr "Vanliga frågor"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr "/faq"
+msgstr ""
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1553,6 +1553,14 @@ msgstr "Upptäck"
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Tillbaka"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -3124,6 +3132,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produkter med %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "Europeiska myndigheten för livsmedelssäkerhet (EFSA) har fastställt att inga befolkningsgrupper har mer än 5 % av medlemmar med risk att konsumera mer än det godtagbara dagliga intaget av <tag>."
@@ -3183,6 +3195,10 @@ msgstr "50 % av personer eller fler"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4319,11 +4335,6 @@ msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Vänligen donera"
 
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr ""
-
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
 msgstr "Moderering av producentplattformen"
@@ -4862,7 +4873,7 @@ msgstr "Frågefilter"
 
 msgctxt "nova_group_producer"
 msgid "NOVA group"
-msgstr "NOVA grupp"
+msgstr "NOVA-grupp"
 
 msgctxt "error_unknown_org"
 msgid "Unknown organization."
@@ -6119,15 +6130,15 @@ msgstr "JAG STÖDJER"
 
 msgctxt "donation_hook_2026"
 msgid "We still need €120,000 to finish 2026!"
-msgstr "Vi behöver fortfarande 120 000 € för att klara oss genom 2026!"
+msgstr "Vi behöver fortfarande 120 000 € för att slutföra 2026!"
 
 msgctxt "donation_title_2026"
 msgid "Become an Open Food Facts patron"
-msgstr "Bli regelbunden givare till Open Food Facts"
+msgstr "Bli beskyddare av Open Food Facts"
 
 msgctxt "donation_list_2026_main"
 msgid "Every month, we serve 8 million visitors, and many times that through the API. Your support is essential to:"
-msgstr "Varje månad når vi 8 miljoner besökare, och många gånger fler via API:et. Ditt stöd är avgörande för att:"
+msgstr "Varje månad välkomnar vi 8 miljoner besökare, och mångdubbelt fler via API:et. Ditt stöd är avgörande för att:"
 
 msgctxt "donation_list_2026_first"
 msgid "keep Open Food Facts open & available to all,"
@@ -6135,7 +6146,7 @@ msgstr "hålla Open Food Facts öppet och tillgängligt för alla,"
 
 msgctxt "donation_list_2026_first_sub"
 msgid "support infrastructure, the website, mobile app and API with a small permanent team"
-msgstr "stödja infrastrukturen, webbplatsen, mobilappen och API:et med ett litet fast team"
+msgstr "stödja infrastruktur, webbplatsen, mobilappen och API:et med ett litet permanent team"
 
 msgctxt "donation_list_2026_second"
 msgid "remain independent of the food industry,"
@@ -6147,11 +6158,11 @@ msgstr "stödja gemenskapen"
 
 msgctxt "donation_list_2026_fourth"
 msgid "support science"
-msgstr "stödja forskningen"
+msgstr "stödja vetenskapen"
 
 msgctxt "donation_financial_2026_text"
 msgid "If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!"
-msgstr "Om varje besökare denna månad klickade på Donera och gav bara 1 € skulle vi få över åtta gånger vår årliga budget!"
+msgstr "Om varje besökare den här månaden klickade på Donera och gav bara 1 €, skulle vi få mer än 8 gånger vår årliga budget!"
 
 msgctxt "donation_button_2026_text"
 msgid "Donate"
@@ -6316,6 +6327,11 @@ msgstr "Poängen för produkter med icke-återvinningsbara och icke-biologiskt n
 msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score är inte tillämpligt för denna produktkategori."
+
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
@@ -6644,6 +6660,102 @@ msgstr "Förberedelse"
 msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "Totalt"
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Dela"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -8286,6 +8398,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"
