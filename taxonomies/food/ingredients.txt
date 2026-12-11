@@ -17863,7 +17863,8 @@ sk: kokosový tuk
 sl: kokosova maščoba
 sr: kokosova mast, kokosova
 sv: kokosfett, kokosnötfett, kokosnöt fett
-agribalyse_food_code:en: 16040
+agribalyse_proxy_food_code:en: 16060
+agribalyse_proxy_food_name:fr: Huile ou graisse de coco (coprah), raffinée
 ciqual_food_code:en: 16040
 ciqual_food_name:en: Coconut fat or oil
 ciqual_food_name:fr: Huile ou graisse de coco, sans précision
@@ -43189,7 +43190,8 @@ ru: груша конференция
 sk: konferencia
 sv: conferencepäron
 zh: 展會梨
-agribalyse_proxy_food_code:en: 13188
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13188
 ciqual_proxy_food_name:en: Pear, var. Conférence, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Conférence, chair sans peau, crue
@@ -43216,7 +43218,8 @@ sl: viljamovka
 sv: williamspäron
 tg: Вилямс (навъи нок)
 zh: 威廉斯梨
-agribalyse_proxy_food_code:en: 13189
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13189
 ciqual_proxy_food_name:en: Pear, var. Williams, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Williams, chair sans peau, crue
@@ -46227,9 +46230,8 @@ sv: mandarin
 sw: mchenza
 tr: mandalina
 uk: мандарин
-agribalyse_proxy_food_code:en: 13090
-agribalyse_proxy_food_name:en: Mandarin, pulp, raw
-agribalyse_proxy_food_name:fr: Mandarine, pulpe, crue
+agribalyse_food_code:en: 13024_1
+agribalyse_food_name:fr: Mandarine, pulpe, crue
 carbon_footprint_fr_foodges_ingredient:fr: Mandarine
 carbon_footprint_fr_foodges_value:fr: 1.3
 ecobalyse_alias:en: mandarin-non-eu-2025
@@ -53289,7 +53291,8 @@ fr: jus de raisin à base de concentré, jus de raisins à base de concentré
 hr: sok od grožđa iz koncentrata
 it: succo d'uva da concentrato
 pl: sok winogronowy z koncentratu soku winogronowego
-agribalyse_food_code:en: 2019
+agribalyse_proxy_food_code:en: 2016
+agribalyse_proxy_food_name:fr: Jus de raisin, pur jus
 ciqual_food_code:en: 2019
 ciqual_food_name:en: Grape juice, from concentrate
 ciqual_food_name:fr: Jus de raisin, à base de concentré
@@ -53705,7 +53708,8 @@ hr: šasele
 hu: saszla
 ja: シャセラ
 zh: 莎斯拉
-agribalyse_food_code:en: 13101
+agribalyse_proxy_food_code:en: 13112
+agribalyse_proxy_food_name:fr: Raisin, cru
 ciqual_food_code:en: 13101
 ciqual_food_name:en: Grape, Chasselas, raw
 ciqual_food_name:fr: Raisin Chasselas, cru
@@ -89689,8 +89693,9 @@ it: Tonno sott'olio, tonni sott'olio
 nl: Tonijn op olie
 pt: Atun em óleo
 ru: Консервированный тунец в масле
+agribalyse_food_code:en: 26180
+agribalyse_food_name:fr: Thon à l'huile, appertisé, égoutté
 # note Ciqual 26071 "Tuna in oil" was replaced, but it is still used for Agribalyse
-agribalyse_food_code:en: 26071
 ciqual_food_code:en: 26180
 ciqual_food_name:en: Tuna, whole slice, in sunflower oil, canned, drained
 ciqual_food_name:fr: Thon à l'huile de tournesol, entier, appertisé, égoutté

@@ -803,9 +803,8 @@ en: Baby milks in powder, Infant formulas in powder
 fr: Laits infantiles en poudre
 hu: Csecsemőtápszerek tejporból
 pt: Leites infantis em pó, fórmulas infantis em pó
-agribalyse_proxy_food_code:en: 3000
-agribalyse_proxy_food_name:en: Baby milk, first age, powder, non rehydrated
-agribalyse_proxy_food_name:fr: poudre soluble (préparation pour nourrissons)
+agribalyse_proxy_food_code:en: 3000_1
+agribalyse_proxy_food_name:fr: Lait 1er âge, poudre soluble (préparation pour nourrissons)
 
 # The undiluted value is unusable. Thus ready to drink milks will be the proxy
 
@@ -838,7 +837,8 @@ pt: Bebê começa a receber leite a partir dos 10 meses
 en: First age baby milk powder, First milk powder, First infant milk formula in powder
 fr: Lait 1er âge en poudre soluble, Lait premier âge en poudre soluble, Préparation pour nourrissons en poudre soluble
 pt: Leite em pó para bebês da primeira idade, primeiro leite em pó, primeira fórmula láctea infantil em pó
-agribalyse_food_code:en: 3000
+agribalyse_food_code:en: 3000_1
+agribalyse_food_name:fr: Lait 1er âge, poudre soluble (préparation pour nourrissons)
 ciqual_food_code:en: 3000
 ciqual_food_name:en: Baby milk, infant formula, powder
 ciqual_food_name:fr: Lait 1er âge, poudre soluble (préparation pour nourrissons)
@@ -858,7 +858,8 @@ pt: Leite de acompanhamento para bebês a partir dos 5 meses
 en: Second age baby milk powder, Second milk powder, Second infant milk formula in powder
 fr: Lait 2ème âge en poudre soluble, Lait deuxième âge en poudre soluble, Préparation de suite en poudre soluble
 pt: Leite em pó para bebês de segunda idade, segundo leite em pó, segunda fórmula láctea infantil em pó
-agribalyse_food_code:en: 3002
+agribalyse_food_code:en: 3002_1
+agribalyse_food_name:fr: Lait 2e âge, poudre soluble (préparation de suite)
 ciqual_food_code:en: 3002
 ciqual_food_name:en: Baby milk, follow-on formula, powder
 ciqual_food_name:fr: Lait 2e âge, poudre soluble (préparation de suite)
@@ -911,7 +912,8 @@ pt: Leites de crescimento
 en: Ready to feed baby growing up milk
 fr: Lait de croissance pour enfants en bas âge, Aliment lacté liquide destiné aux enfants en bas âge
 pt: Pronto para alimentar o bebê crescendo com leite
-agribalyse_food_code:en: 19012
+agribalyse_food_code:en: 19012_1
+agribalyse_food_name:fr: Lait de croissance infantile, liquide (aliment lacté destiné aux enfants en bas âge)
 ciqual_food_code:en: 19012
 ciqual_food_name:en: Baby milk, growing-up milk, ready to drink
 ciqual_food_name:fr: Lait de croissance infantile, liquide (aliment lacté destiné aux enfants en bas âge)
@@ -1072,7 +1074,8 @@ pt: Sopas para bebês
 en: Instant cereal powder to be reconstituted for baby from 4/6 months
 fr: Céréales instantanées en poudre pour bébé dès 4/6 mois
 pt: Cereal em pó instantâneo para reconstituir para bebé a partir dos 4/6 meses
-agribalyse_food_code:en: 13167
+agribalyse_food_code:en: 13167_1
+agribalyse_food_name:fr: Céréales instantanées, poudre à reconstituer, dès 4/6 mois
 ciqual_food_code:en: 13167
 ciqual_food_name:en: Baby instant cereal (powder to be reconstituted), from 4/6 months
 ciqual_food_name:fr: Céréales instantanées, poudre à reconstituer, dès 4/6 mois
@@ -1087,7 +1090,8 @@ hr: Instant žitarice u prahu za rekonstituciju za bebe od 6 mjeseci
 it: Cereali in polvere istantanei da reidratare per bambini a partire dai 6 mesi
 nl: Instante graanpoeder om te reconstitueren voor baby's vanaf 6 maanden
 pt: Cereal em pó instantâneo para reconstituir para bebês a partir dos 6 meses
-agribalyse_food_code:en: 13168
+agribalyse_food_code:en: 13168_1
+agribalyse_food_name:fr: Céréales instantanées, poudre à reconstituer, dès 6 mois
 ciqual_food_code:en: 13168
 ciqual_food_name:en: Baby instant cereal (powder to be reconstituted), from 6 months
 ciqual_food_name:fr: Céréales instantanées, poudre à reconstituer, dès 6 mois
@@ -12280,7 +12284,8 @@ pt: Cafés instantâneos
 ru: Растворимый кофе, кофе растворимый
 tr: Kahve tozu, Suda çözünür kahve tozu, Hazır kahve tozu
 zh: 速溶咖啡, 即时咖啡
-agribalyse_food_code:en: 18005
+agribalyse_proxy_food_code:en: 18003
+agribalyse_proxy_food_name:fr: Café, moulu
 ciqual_food_code:en: 18005
 ciqual_food_name:en: Coffee, powder, instant
 ciqual_food_name:fr: Café, poudre soluble
@@ -12452,7 +12457,8 @@ hu: Koffeinmentes instant kávék
 lt: Tirpi kava be kofeino, tirpios kavos be kofeino, kavos milteliai be kofeino
 nl: Cafeïnevrije oploskoffies, Cafeïnevrije oploskoffie
 ru: растворимый кофе без кофеина, декофеинизированный растворимый кофе
-agribalyse_food_code:en: 18069
+agribalyse_proxy_food_code:en: 18003
+agribalyse_proxy_food_name:fr: Café, moulu
 ciqual_food_code:en: 18069
 ciqual_food_name:en: Decaffeinated coffee, powder, instant
 ciqual_food_name:fr: Café, décaféiné, poudre soluble
@@ -12507,7 +12513,6 @@ es: Cappuccino de chocolate en polvo instantáneo
 fr: Cappuccino au chocolat en poudre soluble
 hr: Instant prah za cappuccino s čokoladom
 it: Cappuccino al cioccolato in polvere istantanea
-agribalyse_food_code:en: 18163
 ciqual_food_code:en: 18163
 ciqual_food_name:en: Coffee with milk or cappuccino with chocolate, powder, instant
 ciqual_food_name:fr: Café au lait ou cappuccino au chocolat, poudre soluble
@@ -12538,7 +12543,6 @@ it: Cappuccino in polvere
 lt: Kapučino milteliai, greitai paruošiamas kapučino
 nl: Cappucinopoeders, Cappucinopoeder
 pl: Cappucino w proszku
-agribalyse_food_code:en: 18160
 ciqual_food_code:en: 18160
 ciqual_food_name:en: Coffee with milk or cappuccino, powder, instant
 ciqual_food_name:fr: Café au lait ou cappuccino, poudre soluble
@@ -12592,7 +12596,8 @@ hu: Instant cikória
 it: Cicoria solubile
 nl: Oploscichorei
 ru: Цикорий растворимый, растворимый цикорий
-agribalyse_food_code:en: 18152
+agribalyse_food_code:en: 18152_1
+agribalyse_food_name:fr: Chicorée, poudre soluble, non réhydratée
 ciqual_food_code:en: 18152
 ciqual_food_name:en: Chicory, powder, instant
 ciqual_food_name:fr: Chicorée, poudre soluble
@@ -12601,7 +12606,8 @@ ciqual_food_name:fr: Chicorée, poudre soluble
 < en: Plant-based beverages
 en: Instant mix of chicory and coffee powder
 fr: Chicorée et café en poudre soluble
-agribalyse_food_code:en: 18150
+agribalyse_proxy_food_code:en: 18152_1
+agribalyse_proxy_food_name:fr: Chicorée, poudre soluble, non réhydratée
 ciqual_food_code:en: 18150
 ciqual_food_name:en: Mix of chicory and coffee, powder, instant
 ciqual_food_name:fr: Chicorée et café, poudre soluble
@@ -12820,9 +12826,8 @@ pl: Woda gazowana
 pt: Águas com gás
 ru: Газированная вода
 sv: Kolsyrade vatten
-agribalyse_proxy_food_code:en: 76096
-agribalyse_proxy_food_name:en: Mineral sparkling water (Vals), bottled, averagely mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07)
+agribalyse_proxy_food_code:en: 18430
+agribalyse_proxy_food_name:fr: Eau embouteillée de source
 ciqual_food_code:en: 18046
 ciqual_food_name:en: Mineral sparkling water, bottled (average)
 ciqual_food_name:fr: Eau minérale, embouteilée, gazeuse (aliment moyen)
@@ -12852,23 +12857,17 @@ pt: Água Mineral
 ru: Минеральная вода, Минеральные воды, Минералка
 sv: Mineralvatten
 zh: 矿泉水, 矿物质水
-agribalyse_proxy_food_code:en: 76000
-agribalyse_proxy_food_name:en: Mineral still water (Abatilles), bottled, lightly mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Abatilles, embouteillée, non gazeuse, faiblement minéralisée (Arcachon, 33)
+# In case we want to re-add granularity: https://github.com/openfoodfacts/openfoodfacts-server/pull/4336/files
 ciqual_food_code:en: 18044
 ciqual_food_name:en: Water, mineral (average)
 ciqual_food_name:fr: Eau minérale (aliment moyen)
 wikidata:en: Q178921
-# In case we want to re-add granularity: https://github.com/openfoodfacts/openfoodfacts-server/pull/4336/files
 
 < en: Mineral waters
 en: Low mineral bottled waters, Bottled waters with low mineralization levels
 fr: Eau minérale embouteillée faiblement minéralisée
 hr: Niskomineralne flaširane vode
 pl: Woda mineralna niskozmineralizowana
-agribalyse_proxy_food_code:en: 76000
-agribalyse_proxy_food_name:en: Mineral still water (Abatilles), bottled, lightly mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Abatilles, embouteillée, non gazeuse, faiblement minéralisée (Arcachon, 33)
 ciqual_food_code:en: 18009
 ciqual_food_name:en: Mineral sparkling water, bottled, lightly mineralized (average)
 ciqual_food_name:fr: Eau minérale, embouteillée, faiblement minéralisée (aliment moyen)
@@ -12888,9 +12887,6 @@ nl: Koolzuurhoudende mineraalwaters, Met koolzuur versterkt mineraalwater
 pl: Woda mineralna gazowana
 ru: Газированная минеральная вода, Минеральная газированная вода
 sv: Kolsyrade mineralvatten
-agribalyse_proxy_food_code:en: 76096
-agribalyse_proxy_food_name:en: Mineral sparkling water (Vals), bottled, averagely mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07)
 
 < en: Mineral waters
 < en: Spring waters
@@ -12927,9 +12923,6 @@ it: Acque minerali naturali carbonate
 lt: Gazuotas natūralus mineralinis vanduo
 nl: Koolzuurhoudend natuurlijk mineraalwater
 sv: Kolsyrade naturliga mineralvatten
-agribalyse_proxy_food_code:en: 76096
-agribalyse_proxy_food_name:en: Mineral sparkling water (Vals), bottled, averagely mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07)
 
 < en: Carbonated natural mineral waters
 en: Mildly carbonated natural mineral water
@@ -12941,9 +12934,6 @@ it: Acqua minerale naturale mediamente carbonata
 lt: Švelniai gazuotas natūralus mineralinis vanduo
 nl: Koolzuurhoudende (mild) mineraalwaters, Met weinig koolzuur versterkt mineraalwater
 sv: Lätt kolsyrade naturliga mineralvatten
-agribalyse_proxy_food_code:en: 76096
-agribalyse_proxy_food_name:en: Mineral sparkling water (Vals), bottled, averagely mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07)
 
 < en: Natural mineral waters
 en: Non-carbonated natural mineral waters, Bottled mineral water non-carbonated
@@ -12956,9 +12946,6 @@ hu: Szénsavmentes természetes ásványvizek, Szénsavmentes természetes ásv�
 it: Acque minerali naturali non carbonate
 lt: Negazuotas natūralus mineralinis vanduo, Negazuotas mineralinis vanduo buteliuose
 nl: Koolzuurvrije natuurlijke mineraalwaters, Koolzuurvrij natuurlijk mineraalwater, Natuurlijke mineraalwaters zonder koolzuur
-agribalyse_proxy_food_code:en: 76000
-agribalyse_proxy_food_name:en: Mineral still water (Abatilles), bottled, lightly mineralized
-agribalyse_proxy_food_name:fr: Eau minérale Abatilles, embouteillée, non gazeuse, faiblement minéralisée (Arcachon, 33)
 ciqual_food_code:en: 18045
 ciqual_food_name:en: Mineral still water, bottled (average)
 ciqual_food_name:fr: Eau minérale, embouteilée, plate (aliment moyen)
@@ -13468,7 +13455,6 @@ pl: 10% czerwone wino
 pt: 10% vinho tinto
 ru: 10% красное вино
 zh: 10% 红葡萄酒
-agribalyse_food_code:en: 5203
 ciqual_food_code:en: 5214
 ciqual_food_name:en: Wine, red
 ciqual_food_name:fr: Vin rouge
@@ -36909,8 +36895,9 @@ sv: krutong
 tr: kruton
 uk: грінки
 zh: 麵包丁
+agribalyse_food_code:en: 7432
+agribalyse_food_name:fr: Croûtons nature, préemballés
 # usage:en:croutons (wheat flour, vegetable fat, edible salt, maltodextrin, grape sugar, onions, herbs, yeast extract, dehydrated garlic, flavoring, yeast, spice extract)
-agribalyse_food_code:en: 7430
 ciqual_food_code:en: 7432
 ciqual_food_name:en: Croutons, plain, prepacked
 ciqual_food_name:fr: Croûton nature, préemballé
@@ -37503,8 +37490,8 @@ it: Cacao e cioccolato in polvere
 lt: Kakavos ir šokolado milteliai, šokolado ir kakavos milteliai
 nl: Cacao en cacaopoeders, cacao en cacapoeder
 pt: Cacau e chocolate em pó
-agribalyse_proxy_food_code:en: 18167
-agribalyse_proxy_food_name:en: Cocoa or chocolate powder, for beverages, with sugar, fortified with vitamins and chemical elements
+agribalyse_proxy_food_code:en: 18100
+agribalyse_proxy_food_name:fr: Cacao, non sucré, poudre soluble
 
 < en: Cocoa and chocolate powders
 en: Cocoa powders, cocoa powder, Cocoa, Cacao, Cacao powders, Instant cocoa powder without sugar
@@ -37571,7 +37558,6 @@ gpc_category_name:en: Chocolate/Cocoa/Malt - Not Ready to Drink
 < en: Cocoa powders
 en: Cocoa powder for beverages with sugar, Chocolate powder for beverages with sugar
 fr: Poudre cacaotée pour boisson sucrée, Poudre au chocolat pour boisson sucrée
-agribalyse_food_code:en: 18101
 ciqual_food_code:en: 18101
 ciqual_food_name:en: Cocoa or chocolate powder, for beverages, with sugar(s)
 ciqual_food_name:fr: Poudre cacaotée ou au chocolat pour boisson, sucrée
@@ -37586,7 +37572,6 @@ ciqual_food_name:fr: Poudre cacaotée ou au chocolat pour boisson, sucrée, enri
 < en: Cocoa powders
 en: Cocoa powder for beverages with sugar fortified with vitamins, Chocolate powder for beverages with sugar fortified with vitamins
 fr: Poudre cacaotée pour boisson sucrée enrichie en vitamines, Poudre au chocolat pour boisson sucrée enrichie en vitamines
-agribalyse_food_code:en: 18168
 ciqual_food_code:en: 18168
 ciqual_food_name:en: Cocoa or chocolate powder, for beverages, with sugar(s), fortified with vitamins
 ciqual_food_name:fr: Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines
@@ -41504,9 +41489,6 @@ pt: Pastilhas elásticas
 ro: Gumă de mestecat
 ru: Жевательная резинка
 sv: Tuggummin, tuggummi
-agribalyse_proxy_food_code:en: 31007
-agribalyse_proxy_food_name:en: Chewing gum, with sugar
-agribalyse_proxy_food_name:fr: Chewing-gum, sucré
 ciqual_food_code:en: 31121
 ciqual_food_name:en: Chewing gum, sugar level unknown (average)
 ciqual_food_name:fr: Chewing-gum, sans précision sur la teneur en sucres (aliment moyen)
@@ -41539,7 +41521,6 @@ ro: Gumă de mestecat fără zahăr
 ru: Жевательная резинка без сахара
 sv: Sockerfria tuggummin, Sockerfritt tuggummi, Tuggummin utan socker
 zh: 无糖口香糖
-agribalyse_food_code:en: 31054
 ciqual_food_code:en: 31054
 ciqual_food_name:en: Chewing gum, sugar-free
 ciqual_food_name:fr: Chewing-gum, sans sucres
@@ -41555,7 +41536,6 @@ it: Gomma da masticare con zucchero
 lt: Kramtomosios gumos su cukrumi
 nl: Kauwgom met suiker
 sv: Tuggummin med socker, Tuggummi med socker
-agribalyse_food_code:en: 31007
 ciqual_food_code:en: 31007
 ciqual_food_name:en: Chewing gum, with sugar(s)
 ciqual_food_name:fr: Chewing-gum, sucré
@@ -62201,7 +62181,8 @@ it: Burro di karité
 ja: シアバター
 lt: Taukmedžio sviestas
 nl: Kariteboters
-agribalyse_food_code:en: 16110
+agribalyse_proxy_food_code:en: 16030
+agribalyse_proxy_food_name:fr: Beurre de cacao
 ciqual_food_code:en: 16110
 ciqual_food_name:en: Shea butter or shea oil
 ciqual_food_name:fr: Huile ou beurre de karité
@@ -68129,7 +68110,6 @@ lt: Kepimo mielės
 nl: Gisten
 pl: Drożdże, Drożdże piekarskie
 zh: 酵母
-agribalyse_food_code:en: 11045
 ciqual_food_code:en: 11045
 ciqual_food_name:en: Baker's yeast, dehydrated
 ciqual_food_name:fr: Levure de boulanger déshydratée
@@ -68141,7 +68121,6 @@ fr: Levure de boulanger compressée
 hr: Stlačeni pekarski kvasac
 it: Lievito di birra compresso
 lt: Suspaustos kepimo mielės
-agribalyse_food_code:en: 11010
 ciqual_food_code:en: 11010
 ciqual_food_name:en: Baker's yeast, fresh
 ciqual_food_name:fr: Levure de boulanger fraîche
@@ -68194,8 +68173,8 @@ nova:en: 2
 
 < en: Food additives
 fr: Poudres à lever
-agribalyse_proxy_food_code:en: 11045
-agribalyse_proxy_food_name:en: Baker's yeast, dehydrated
+agribalyse_food_code:en: 11046
+agribalyse_food_name:fr: Levure chimique ou Poudre à lever
 
 < en: Food additives
 en: Yeast
@@ -68210,8 +68189,6 @@ ja: 酵母, イースト
 lt: Mielės
 nl: Gist
 tr: Maya
-agribalyse_proxy_food_code:en: 11045
-agribalyse_proxy_food_name:en: Baker's yeast, dehydrated
 
 < en: Food additives
 en: Anticaking agents
@@ -71257,7 +71234,6 @@ xx: Royal Gala
 da: Royal Gala-æbler
 la: Malus domestica 'Tenroy'
 sv: Royal Gala-äpplen
-agribalyse_proxy_food_code:en: 13191
 ciqual_proxy_food_code:en: 13191
 ciqual_proxy_food_name:en: Apple, var. Gala, flesh without skin, raw
 ciqual_proxy_food_name:fr: Pomme Gala, chair sans peau, crue
@@ -74198,7 +74174,8 @@ pl: Konferencja
 sk: Konferencia (hruška)
 sv: Conference-päron
 zh: 展會梨
-agribalyse_proxy_food_code:en: 13188
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13188
 ciqual_proxy_food_name:en: Pear, var. Conférence, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Conférence, chair sans peau, crue
@@ -74263,9 +74240,10 @@ sl: Viljamovka
 sv: Williamspäron
 tg: Вилямс (навъи нок)
 zh: 威廉斯梨
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 #en_ca: Bartlett pears
 #en_us: Bartlett pears
-agribalyse_proxy_food_code:en: 13189
 ciqual_proxy_food_code:en: 13189
 ciqual_proxy_food_name:en: Pear, var. Williams, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Williams, chair sans peau, crue
@@ -76764,7 +76742,6 @@ fr: Levure alimentaire
 hr: Hranjivi kvasac
 lt: Maistinės mielės
 pl: Płatki drożdżowe nieaktywne
-agribalyse_food_code:en: 11009
 ciqual_food_code:en: 11009
 ciqual_food_name:en: Yeast, flakes
 ciqual_food_name:fr: Levure de bière en paillettes
@@ -82410,7 +82387,8 @@ pt: Molho de teriyaki
 ru: Соус Тэрияки
 sv: Teriyakisåser
 tr: Teriyaki sosu
-agribalyse_food_code:en: 11301
+agribalyse_proxy_food_code:en: 11104
+agribalyse_proxy_food_name:fr: Sauce soja, préemballée
 ciqual_food_code:en: 11301
 ciqual_food_name:en: Teriyaki sauce, prepacked
 ciqual_food_name:fr: Sauce teriyaki, préemballée
@@ -89125,7 +89103,8 @@ ciqual_food_name:fr: Court-bouillon pour poissons, déshydraté
 < en: Dehydrated broths
 en: Broth stock, bouillon beef dehydrated
 fr: Bouillon de boeuf déshydraté
-agribalyse_food_code:en: 11001
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 11001
 ciqual_food_name:en: Broth or stock, beef, dehydrated
 ciqual_food_name:fr: Bouillon de boeuf, déshydraté
@@ -89289,7 +89268,8 @@ nl: Groentebouillons in pot
 < en: Dehydrated broths
 en: Dehydrated broth with meat and vegetables, Dehydrated stock with meat and vegetables, Dehydrated bouillon with meat and vegetables
 fr: Bouillon de viande et légumes type pot-au-feu prêt à consommer
-agribalyse_food_code:en: 25909
+agribalyse_proxy_food_code:en: 25930
+agribalyse_proxy_food_name:fr: Bouillon de boeuf, déshydraté reconstitué
 ciqual_food_code:en: 25909
 ciqual_food_name:en: Broth or stock, meat and vegetables, dehydrated and reconstituted
 ciqual_food_name:fr: Bouillon de viande et légumes type pot-au-feu, prêt à consommer
@@ -89315,7 +89295,8 @@ ciqual_food_name:fr: Bouillon de volaille, déshydraté reconstitué
 < en: Poultry broth
 en: Dehydrated poultry stock, Dehydrated poultry stock for sauce and cooking
 fr: Fond de volaille déshydraté, Fond de volaille déshydraté pour sauces et cuisson
-agribalyse_food_code:en: 11171
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 11171
 ciqual_food_name:en: Poultry stock for sauce and cooking, dehydrated
 ciqual_food_name:fr: Fond de volaille pour sauces et cuisson, déshydraté
@@ -89324,7 +89305,8 @@ ciqual_food_name:fr: Fond de volaille pour sauces et cuisson, déshydraté
 < en: Poultry broth
 en: Dehydrated poultry broth stock, Dehydrated poultry bouillon broth
 fr: Bouillon de volaille déshydraté
-agribalyse_food_code:en: 11174
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 11174
 ciqual_food_name:en: Broth or stock, poultry, dehydrated
 ciqual_food_name:fr: Bouillon de volaille, déshydraté
@@ -89333,7 +89315,8 @@ ciqual_food_name:fr: Bouillon de volaille, déshydraté
 < en: Dried products to be rehydrated
 en: Dehydrated veal stock, Dehydrated veal stock for sauce and cooking
 fr: Fonds de veau déshydraté, Fonds de veau déshydraté pour sauces et cuisson
-agribalyse_food_code:en: 11169
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 11169
 ciqual_food_name:en: Veal stock for sauce and cooking, dehydrated
 ciqual_food_name:fr: Fond de veau pour sauces et cuisson, déshydraté
@@ -89342,7 +89325,8 @@ ciqual_food_name:fr: Fond de veau pour sauces et cuisson, déshydraté
 < en: Dried products to be rehydrated
 en: Dehydrated meat and vegetables broth stock, Dehydrated meat and vegetables broth bouillon
 fr: Bouillon de viande et légumes type pot-au-feu déshydraté
-agribalyse_food_code:en: 25918
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 25970
 ciqual_food_name:en: Broth or stock, meat and vegetables, with fat, dehydrated
 ciqual_food_name:fr: Bouillon de viande et légumes type pot-au-feu, non dégraissé, déshydraté
@@ -89351,7 +89335,8 @@ ciqual_food_name:fr: Bouillon de viande et légumes type pot-au-feu, non dégrai
 < en: Dried products to be rehydrated
 en: Dehydrated meat and vegetables with fat broth stock, Dehydrated meat and vegetables with fat broth bouillon
 fr: Bouillon de viande et légumes type pot-au-feu non dégraissé déshydraté
-agribalyse_food_code:en: 25970
+agribalyse_proxy_food_code:en: 11172
+agribalyse_proxy_food_name:fr: Court-bouillon pour poissons, déshydraté
 ciqual_food_code:en: 25970
 ciqual_food_name:en: Broth or stock, meat and vegetables, with fat, dehydrated
 ciqual_food_name:fr: Bouillon de viande et légumes type pot-au-feu, non dégraissé, déshydraté
@@ -92535,9 +92520,8 @@ it: Polpette vegetali
 lt: Vegetariški kukuliai
 nl: Vegetarische balletjes
 pl: Wegetariańskie pulpety
-agribalyse_proxy_food_code:en: 25589
-agribalyse_proxy_food_name:en: Plant-based ball with wheat and/or soybean, prepacked
-agribalyse_proxy_food_name:fr: Boulette végétale au soja et/ou blé, préemballée
+agribalyse_food_code:en: 25589_1
+agribalyse_food_name:fr: Boulette végétale au soja et/ou blé, préemballée
 
 < en: Frozen plant-based foods
 < en: Vegetarian balls
@@ -92550,7 +92534,8 @@ en: Balls from soy and or wheat proteins
 fr: Boulettes à base de protéines de soja et ou blé
 hr: Kuglice od sojinih i/ili pšeničnih proteina
 lt: Kukuliai iš sojų ir arba kviečių baltymų
-agribalyse_food_code:en: 25589
+agribalyse_food_code:en: 25589_1
+agribalyse_food_name:fr: Boulette végétale au soja et/ou blé, préemballée
 
 < en: Vegetarian balls
 en: Falafels, Falafel
@@ -92563,7 +92548,8 @@ hr: Falafeli
 it: Falafel
 ja: ファラフェル
 nl: Falafel
-agribalyse_food_code:en: 25571
+agribalyse_food_code:en: 25590
+agribalyse_food_name:fr: Falafel ou Boulette de pois-chiche et/ou fève, préemballé
 ciqual_food_code:en: 25571
 ciqual_food_name:en: Falafel, from take-away
 ciqual_food_name:fr: Falafel ou boulette de pois-chiche et/ou fève, vente à emporter
@@ -93292,7 +93278,6 @@ ciqual_food_name:fr: Boeuf, faux-filet cru
 < en: Beef sirloin steak
 en: Beef sirloin steak red label
 fr: Faux-filet de boeuf label rouge
-agribalyse_food_code:en: 6112
 ciqual_food_code:en: 6111
 ciqual_food_name:en: Beef, sirloin steak, raw
 ciqual_food_name:fr: Boeuf, faux-filet cru
@@ -94210,7 +94195,8 @@ en: Veal stock
 de: Kalbsfond
 fr: Fond de veau
 hr: Teleći temeljac
-agribalyse_food_code:en: 11304
+agribalyse_proxy_food_code:en: 25930
+agribalyse_proxy_food_name:fr: Bouillon de boeuf, déshydraté reconstitué
 ciqual_food_code:en: 11304
 ciqual_food_name:en: Veal stock, prepacked
 ciqual_food_name:fr: Fond de veau, préemballé
@@ -98446,9 +98432,6 @@ fr: Saucisses de cheval
 < en: Horse sausages
 en: Cooked horse sausages
 fr: Saucisses de cheval cuites
-agribalyse_proxy_food_code:en: 6902
-agribalyse_proxy_food_name:en: Horse, meat, roasted/baked
-agribalyse_proxy_food_name:fr: Cheval, viande, rôtie/cuite au four
 
 < en: Pork sausages
 en: Laap Coeng
@@ -111022,7 +111005,8 @@ it: Tonno sott'olio, tonni sott'olio
 nl: Tonijn op olie
 pt: Atuns em óleo
 ru: Консервированный тунец в масле
-agribalyse_food_code:en: 26071
+agribalyse_food_code:en: 26180
+agribalyse_food_name:fr: Thon à l'huile, appertisé, égoutté
 ciqual_food_code:en: 26180
 ciqual_food_name:en: Tuna, whole slice, in sunflower oil, canned, drained
 ciqual_food_name:fr: Thon à l'huile de tournesol, entier, appertisé, égoutté
@@ -114765,7 +114749,6 @@ tt: Кабак төше
 uk: Насіння гарбуза
 vi: Hạt bí
 zh: 南瓜籽
-agribalyse_food_code:en: 15064
 ciqual_food_code:en: 15064
 ciqual_food_name:en: Pumpkin and squash, seed, dried
 ciqual_food_name:fr: Courge, graine, séchée
@@ -128665,7 +128648,8 @@ en: Nuggets from soy and wheat proteins, Soybean and wheat-based nuggets (vegan)
 fr: Nuggets à base de protéines de soja et blé, Nuggets soja et blé (convient aux véganes ou végétaliens) préemballé
 hr: Nuggets od proteina soje i pšenice
 pl: Nuggetsy z białka sojowego lub pszennego
-agribalyse_food_code:en: 25227
+agribalyse_food_code:en: 25227_1
+agribalyse_food_name:fr: Nuggets soja et blé (convient aux véganes ou végétaliens), préemballé
 ciqual_food_code:en: 25227
 ciqual_food_name:en: Soybean and wheat-based nuggets, breaded croquette (vegan), prepacked
 ciqual_food_name:fr: Nuggets ou croquette panée de soja et blé (convient aux véganes ou végétaliens), préemballé
@@ -128679,9 +128663,8 @@ hr: Veganski nuggets
 nl: Veganistische nuggets, Vegan-nuggets
 pl: Nuggetsy roślinne, Nuggetsy wegańskie
 sv: Veganska nuggets
-agribalyse_proxy_food_code:en: 25227
-agribalyse_proxy_food_name:en: Soybean and wheat-based nuggets (vegan)
-agribalyse_proxy_food_name:fr: Nuggets soja et blé (convient aux véganes ou végétaliens), préemballé
+agribalyse_food_code:en: 25227_1
+agribalyse_food_name:fr: Nuggets soja et blé (convient aux véganes ou végétaliens), préemballé
 
 < en: Frozen vegetarian nuggets
 < en: Vegan nuggets
@@ -129011,7 +128994,8 @@ pt: Queijo vegano
 ru: Веганский сыр
 sv: Veganska ostar, Veganost
 zh: 純素起司
-agribalyse_proxy_food_code:en: 1029
+agribalyse_proxy_food_code:en: 1029_1
+agribalyse_proxy_food_name:fr: Spécialité végétale type fromage en tranche, sans soja, préemballée
 ciqual_proxy_food_code:en: 1029
 ciqual_proxy_food_name:en: Plant-based cheese, without soybean, prepacked
 ciqual_proxy_food_name:fr: Spécialité végétale type fromage en tranche ou râpé, sans soja, préemballée
@@ -129027,7 +129011,8 @@ wikidata:en: Q21384881
 
 < en: Cheese substitutes
 en: Cashew-based cheese substitutes, Cashew-based cheeses
-agribalyse_food_code:en: 1028
+agribalyse_proxy_food_code:en: 1027
+agribalyse_proxy_food_name:fr: Spécialité végétale type fromage à tartiner, au soja, préemballée
 ciqual_food_code:en: 1028
 ciqual_food_name:en: Plant-based cheese, with cashew, prepacked
 ciqual_food_name:fr: Spécialité végétale type fromage, à la noix de cajou, préemballée
@@ -132505,7 +132490,6 @@ fr: Insecte (Mouche Soldat Noir)
 hr: Sušeni deffated protein crne vojničke muhe
 la: Hermetia illucens
 nl: Zwarte soldatenvlieg
-agribalyse_food_code:en: 0005
 
 < en: Fruit juices
 en: Fruit juice mixed - apple base standard
@@ -132648,7 +132632,8 @@ ciqual_food_name:fr: Paupiette de volaille
 < en: meat-alternatives
 en: Plant-based sausage with wheat or seitan
 fr: Saucisse végétale au blé ou seitan préemballé
-agribalyse_food_code:en: 25232
+agribalyse_food_code:en: 25232_1
+agribalyse_food_name:fr: Saucisse végétale au blé ou seitan, préemballé
 ciqual_food_code:en: 25232
 ciqual_food_name:en: Plant-based sausage with wheat or seitan, prepacked
 ciqual_food_name:fr: Saucisse végétale au blé ou seitan, préemballé
