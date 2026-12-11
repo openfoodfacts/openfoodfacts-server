@@ -1,0 +1,73 @@
+name: 🧹 Prune old Docker cache images
+
+# The buildx registry caches and the backend-deps / frontend images are tagged with a
+# hash of the build inputs (e.g. a Dockerfile whose base image pin was bumped by
+# Dependabot). Every change produces a new tag, and old tags are never garbage
+# collected, so they accumulate in the GitHub Container Registry.
+# This scheduled workflow deletes all but the newest versions of those packages.
+
+on:
+  schedule:
+    - cron: "0 3 * * 0" # every Sunday at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # needed to delete package versions in the GitHub Container Registry
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: 🧹 Prune old backend/frontend Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old backend-deps, backend-buildx-cache and frontend-buildx-cache versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ORG="${GITHUB_REPOSITORY%%/*}"
+          KEEP=5
+          pkgs=(
+            "backend-deps"
+            "backend-buildx-cache"
+            "frontend-buildx-cache"
+          )
+
+          prune_package() {
+            pkg="$1"
+            page=1
+            tmp="$(mktemp)"
+            : > "$tmp"
+            while :; do
+              batch="$(gh api "/orgs/${ORG}/packages/container/${pkg}/versions?per_page=100&page=${page}")"
+              n="$(echo "$batch" | jq 'length')"
+              if [ "$n" -eq 0 ]; then
+                break
+              fi
+              echo "$batch" | jq -c '.[] | {id: .id, created_at: .created_at}' >> "$tmp"
+              if [ "$n" -lt 100 ]; then
+                break
+              fi
+              page=$((page + 1))
+            done
+            # delete every version but the newest KEEP ones
+            to_delete="$(jq -r --argjson keep "$KEEP" 'sort_by(.created_at) | reverse | .[$keep:] | .[].id' "$tmp")"
+            if [ -n "$to_delete" ]; then
+              echo "Deleting old versions of ${pkg}: $(echo "$to_delete" | wc -l)"
+              echo "$to_delete" | while read -r id; do
+                echo "Deleting ${pkg} version ${id}"
+                gh api --method DELETE --input /dev/null "/orgs/${ORG}/packages/container/${pkg}/versions/${id}" > /dev/null
+              done
+            fi
+            rm -f "$tmp"
+          }
+
+          for pkg in "${pkgs[@]}"; do
+            echo "Pruning ${pkg}"
+            prune_package "$pkg"
+          done
