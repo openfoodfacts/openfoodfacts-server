@@ -1794,6 +1794,12 @@ foreach my $test (
 	['nl', "rode, witte en gele druiven", "rode, witte en gele druiven"],
 	# unchanged: no shared noun after the "and"
 	['nl', "suiker en zout", "suiker en zout"],
+	# unchanged: the words before "and" are ingredients on their own, not modifiers
+	['en', "fish and fish derivatives", "fish and fish derivatives"],
+	['en', "egg and egg yolk", "egg and egg yolk"],
+	['en', "sugar and glucose syrup", "sugar and glucose syrup"],
+	['en', "milk and cocoa powder", "milk and cocoa powder"],
+	['en', "water, sugar and glucose syrup, salt", "water, sugar and glucose syrup, salt"],
 	# unchanged: mono-/di- prefixes, French elided preposition, English "infusions from"
 	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
 	['fr', "jus de carotte, d'aronia et de raisin", "jus de carotte, d'aronia et de raisin"],
