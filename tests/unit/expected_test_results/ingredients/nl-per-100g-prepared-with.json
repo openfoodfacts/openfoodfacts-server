@@ -1,0 +1,127 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "28205",
+         "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+         "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+         "id" : "en:pork-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 62.5,
+         "percent_max" : 100,
+         "percent_min" : 25,
+         "text" : "varkensvlees",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 18.75,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "zout",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_proxy_id" : "06dffb5c-07ad-48de-9630-632f4c84e02d",
+         "ecobalyse_proxy_name" : "Sirop de glucose FR ou UE ou par défaut -2025-",
+         "id" : "en:dextrose",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 9.375,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "dextrose",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "nl:Gekoeld bewaren",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 9.375,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "Gekoeld bewaren"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:pork-meat"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-meat"
+      ],
+      "en:palm-oil-content-unknown" : [
+         "nl:Gekoeld bewaren"
+      ],
+      "en:vegan-status-unknown" : [
+         "nl:Gekoeld bewaren"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "nl:Gekoeld bewaren"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "nl",
+   "ingredients_n" : 4,
+   "ingredients_n_tags" : [
+      "4",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:pork-meat",
+      "en:salt",
+      "en:dextrose",
+      "nl:Gekoeld bewaren"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:salt",
+      "en:dextrose",
+      "en:glucose",
+      "en:monosaccharide",
+      "en:added-sugar",
+      "nl:Gekoeld bewaren"
+   ],
+   "ingredients_text" : "varkensvlees, zout, dextrose, 100 g pancetta wordt bereid uit 125 g varkensvlees, Gekoeld bewaren",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 4,
+   "ingredients_with_unspecified_percent_sum" : 100.0,
+   "ingredients_without_ciqual_codes" : [
+      "nl:Gekoeld bewaren"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "nl:Gekoeld bewaren"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 3,
+   "lc" : "nl",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "varkensvlees",
+         "quantity" : "125 g",
+         "quantity_g" : 125,
+         "text" : "100 g pancetta wordt bereid uit 125 g varkensvlees"
+      }
+   ],
+   "unknown_ingredients_n" : 1
+}

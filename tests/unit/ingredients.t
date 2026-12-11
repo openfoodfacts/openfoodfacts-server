@@ -843,6 +843,61 @@ Origin of peaches: Spain. Origin of some unknown ingredient: France. origin of A
 				"Elaboré avec 50g d'abricots, produit avec 30% d'asperges, fabriquée avec 500g de viande pour 100g, préparé à partir de 140 g de tomates pour 100g de produit"
 		}
 	],
+	# quantity of ingredients used for 100 g of finished product (often more than 100 g for dry-cured meat)
+	# 20593094
+	[
+		"fr-per-100g-prepared-with-meat",
+		{
+			lc => "fr",
+			ingredients_text =>
+				"viande de porc, sel, sucre, dextrose, poivre, carvi, ferments, conservateur : nitrite de sodium, Enveloppe : boyau naturel de porc, 100 g de saucisse de Montbéliard sont élaborés à partir de 110 g de viande de porc."
+		}
+	],
+	# 2827502012717, 5400112544518, 5400141012705, 4010352068104
+	[
+		"fr-per-100g-prepared-with-wordings",
+		{
+			lc => "fr",
+			ingredients_text =>
+				"Viande de porc, sel. 100 g de jambon cru ont été élaborés à partir de 195 g de viande de porc. 100 g de produit est préparé avec 164 g de viande de porc. 100 g de produit fini préparé à partir de 137 g de viande de bœuf. 100 g de salami sont fabriqués avec 135 g de viande de dinde."
+		}
+	],
+	# 20898120, 19022611
+	[
+		"fr-per-100g-prepared-with-several-ingredients",
+		{
+			lc => "fr",
+			ingredients_text =>
+				"Viande de porc, viande de bœuf, sel. 100 g de salami biologique sont élaborés à partir de 92 g de viande de porc et 46 g de viande de bœuf. 100 g de céréales sont élaborés à partir de 47 g de farine de blé complet, 4,6 g de farine de blé, 0,5 g de farine de riz complet et 29 g de semoule de maïs complet."
+		}
+	],
+	# 4006639199609, 4001956211270, 4006639128708
+	[
+		"de-per-100g-prepared-with",
+		{
+			lc => "de",
+			ingredients_text =>
+				"Schweinefleisch, Rindfleisch, Speisesalz, Dextrose, Gewürze. 100 g Salami werden aus 108 g Schweinefleisch und 20 g Rindfleisch hergestellt. 100 g Salami, hergestellt aus 119 g Schweinefleisch und 21 g Rindfleisch. 100 g Salami werden hergestellt aus 60 g Hähnchenfleisch, 54 g Putenfleisch und 11 g Palmfett."
+		}
+	],
+	# 20290894, 2951773308399
+	[
+		"en-per-100g-prepared-with",
+		{
+			lc => "en",
+			ingredients_text =>
+				"pork, salt, glucose syrup, smoke, 100g of smoked pork are made from 104g of pork, 100g of this product are prepared from 101g of meat"
+		}
+	],
+	# 4056489347705
+	[
+		"nl-per-100g-prepared-with",
+		{
+			lc => "nl",
+			ingredients_text =>
+				"varkensvlees, zout, dextrose, 100 g pancetta wordt bereid uit 125 g varkensvlees, Gekoeld bewaren"
+		}
+	],
 	# fruits 50% and pear 30% is not a specific ingredient
 	[
 		"en-fruits-sub-ingredients",

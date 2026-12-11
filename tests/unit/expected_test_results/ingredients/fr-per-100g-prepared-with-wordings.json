@@ -1,0 +1,107 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "28205",
+         "ecobalyse_id" : "6fb662dc-583f-47d5-814f-2cc6a8c1f3b9",
+         "ecobalyse_name" : "Viande de porc -alim. ani. 100% FR-",
+         "id" : "en:pork-meat",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 75,
+         "percent_max" : 100,
+         "percent_min" : 50,
+         "text" : "Viande de porc",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 25,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "sel",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:pork-meat"
+      ],
+      "en:non-vegetarian" : [
+         "en:pork-meat"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:pork-meat",
+      "en:salt"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:salt"
+   ],
+   "ingredients_text" : "Viande de porc, sel. 100 g de jambon cru ont été élaborés à partir de 195 g de viande de porc. 100 g de produit est préparé avec 164 g de viande de porc. 100 g de produit fini préparé à partir de 137 g de viande de bœuf. 100 g de salami sont fabriqués avec 135 g de viande de dinde.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 2,
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "viande de porc",
+         "quantity" : "195 g",
+         "quantity_g" : 195,
+         "text" : "100 g de jambon cru ont été élaborés à partir de 195 g de viande de porc"
+      },
+      {
+         "id" : "en:pork-meat",
+         "ingredient" : "viande de porc",
+         "quantity" : "164 g",
+         "quantity_g" : 164,
+         "text" : "100 g de produit est préparé avec 164 g de viande de porc"
+      },
+      {
+         "id" : "en:beef-meat",
+         "ingredient" : "viande de bœuf",
+         "quantity" : "137 g",
+         "quantity_g" : 137,
+         "text" : "100 g de produit fini préparé à partir de 137 g de viande de bœuf"
+      },
+      {
+         "id" : "en:turkey-meat",
+         "ingredient" : "viande de dinde",
+         "quantity" : "135 g",
+         "quantity_g" : 135,
+         "text" : "100 g de salami sont fabriqués avec 135 g de viande de dinde"
+      }
+   ],
+   "unknown_ingredients_n" : 0
+}
