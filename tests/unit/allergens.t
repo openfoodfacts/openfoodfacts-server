@@ -415,6 +415,17 @@ my @tests = (
 		}
 	],
 
+	# Latvian traces: genitive "lipekļa" (gluten) followed by another allergen, "nevar izslēgt alergēnu" (cannot exclude allergens)
+	[
+		'lv-traces-gluten-genitive-cannot-exclude',
+		{
+			lc => "lv",
+			lang => "lv",
+			ingredients_text_lv =>
+				"Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi."
+		}
+	],
+
 	# Lithuanian traces: "Gali turėti", trailing "pėdsakų", "kitų", "produktų"
 	[
 		'lt-traces',
