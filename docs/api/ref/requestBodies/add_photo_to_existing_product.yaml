@@ -26,6 +26,15 @@ properties:
       request body. It wil be imgupload_the value of the imagefield stated
       earlier. For example, if `imagefield=front_en`, the name of this field
       should be `imageupload_front_en`.
+  comment:
+    type: string
+    description: |
+      Optional comment describing the photo or upload reason.
+      Appended to the product's edit history entry (HTML tags are stripped).
+  photo_comment:
+    type: string
+    description: |
+      Alias for `comment`. Ignored if `comment` is also provided.
 required:
   - code
   - imagefield
