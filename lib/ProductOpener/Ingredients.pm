@@ -1559,14 +1559,17 @@ sub _get_fat_content_regexps ($ingredients_lc) {
 	my $with = defined $strings_ref->{with} ? '(?:(?:' . $strings_ref->{with} . ')\s+)?' : '';
 
 	$fat_content_regexps{$ingredients_lc} = {
-		statement => qr/^\s*$with$statement\s*$/i,
+		# the statement can end with the dot of an abbreviation: "(3,6% M.G., origine France)"
+		statement => qr/^\s*$with$statement\s*\.?\s*$/i,
 		# a space or separator is needed before the fat content: "panna 35% di grassi" is not "pann" + "a 35% di grassi"
 		after => qr/^(?<name>.*?[^\s,:\-])(?:\s*[,:\-]\s*|\s+)$with$statement\s*$/i,
 		# "Lait à 2,6% de matières grasses pasteurisé": the end of the name is after the fat content
 		middle => qr/^(?<name>.*?[^\s,:\-])\s+$with$statement\s+(?<end>\p{L}[\p{L}\s'\-]*)$/i,
 		before => qr/^\s*$percent\s*(?:$strings_ref->{fat})\s+(?<name>\p{L}.*)$/i,
 		dry_matter_plus => $strings_ref->{dry_matter_plus}
-		? qr/^(?<name>.*?\p{L}.*?)\s+(?<value>[1-7]\d)\s?\+$/
+		# greedy .* and \S: a lazy match with a letter in it is quadratic on long texts that end with "+"
+		# (_can_have_a_fat_content() checks that the name has letters)
+		? qr/^(?<name>.*\S)\s+(?<value>[1-7]\d)\s?\+$/
 		: undef,
 		dry_matter => qr/(?<![\p{L}\d])(?:$dry_matter)(?![\p{L}\d])/i,
 		# "kakaový prášek se sníženým obsahem tuku 10%": the fat content words are part of the name
@@ -1628,7 +1631,8 @@ sub _fat_content_fields_from_match ($regexps_ref, $dry_matter) {
 =head2 _can_have_a_fat_content ($ingredients_lc, $name)
 
 Check that the name before a fat content can be an ingredient: it needs a word of 3 letters or more,
-it must not be a unit and it must not end with a percent. Nutrition tables copied in the ingredients
+and it must not be a unit. It can end with the percent of the ingredient ("lait 90% à 3,5% de MG"),
+but not with 2 percents or with a percent alone. Nutrition tables copied in the ingredients
 ("465 kcal 23% Fett", "&lt;1% 8% Fett"), or a maximum word that we do not know ("Max 2% fat")
 are not ingredients with a fat content.
 
@@ -1640,7 +1644,11 @@ are not ingredients with a fat content.
 
 sub _can_have_a_fat_content ($ingredients_lc, $name) {
 	return 0 if $name !~ /\p{L}{3}/;
-	return 0 if $name =~ /%\s*$/;
+	# the name can end with the percent of the ingredient: "lait 90% à 3,5% de MG"
+	# but not with 2 percents, as in nutrition tables: "&lt;1% 8% Fett", or with a percent alone
+	my $name_without_percent = $name =~ s/\s+\d+(?:[.,\N{U+201A}]\d+)?\s*%\s*$//r;
+	return 0 if $name_without_percent =~ /%\s*$/;
+	return 0 if $name_without_percent !~ /\p{L}{3}/;
 	# "465 kcal"
 	my $name_without_numbers = $name =~ s/[\d.,\s]+/ /gr;
 	return 0 if unit_only_string($ingredients_lc, $name_without_numbers);
@@ -3272,6 +3280,8 @@ Text to analyze
 		my $next_percent_or_quantity_ref;
 		# What is given inline belongs to one ingredient, unlike what is given in parentheses.
 		my ($parenthetical_origin, $parenthetical_vegan, $parenthetical_vegetarian) = ($origin, $vegan, $vegetarian);
+		# same for a fat content in parentheses: "lait et crème (35% MG)" -> 35% of fat for both
+		my $parenthetical_fat_content_ref = $fat_content_ref;
 
 		# Note: we use a while loop instead of a foreach as we may modify the array @ingredients when we split ingredients
 		$debug_ingredients
@@ -3286,6 +3296,7 @@ Text to analyze
 				$next_percent_or_quantity_ref = undef;
 			}
 			($origin, $vegan, $vegetarian) = ($parenthetical_origin, $parenthetical_vegan, $parenthetical_vegetarian);
+			$fat_content_ref = $parenthetical_fat_content_ref;
 			my $ingredient = shift @ingredients;
 			chomp($ingredient);
 
@@ -4262,8 +4273,6 @@ Text to analyze
 				}
 				if (defined $fat_content_ref) {
 					%ingredient = (%ingredient, %$fat_content_ref);
-					# the fat content applies to this ingredient only: "lait (3,5% MG) et crème"
-					$fat_content_ref = undef;
 				}
 
 				if (defined $origin) {

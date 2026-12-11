@@ -2196,6 +2196,30 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	['fat-content-ro', {lc => "ro", ingredients_text => "lapte 3,5% grăsime, grăsime vegetală 20%"}],
+	# percent of the ingredient before its fat content, fat content in parentheses shared by 2 ingredients,
+	# abbreviation with a dot before a separator
+	[
+		'fat-content-fr-2',
+		{
+			lc => "fr",
+			ingredients_text =>
+				"lait 90% à 3,5% de MG, lait et crème (35% MG), lait entier (3,6% M.G., origine France), sucre",
+		}
+	],
+	# reduced fat names keep their fat content words and percent
+	['fat-content-de-reduced', {lc => "de", ingredients_text => "Kakaopulver mit reduziertem Fettgehalt 10%, Zucker"}],
+	[
+		'fat-content-lv-reduced',
+		{lc => "lv", ingredients_text => "kakao pulveris ar samazinātu tauku saturu 10%, cukurs"}
+	],
+	[
+		'fat-content-it-reduced',
+		{lc => "it", ingredients_text => "cacao in polvere a ridotto contenuto di grassi 10%, zucchero"}
+	],
+	[
+		'fat-content-sl-reduced',
+		{lc => "sl", ingredients_text => "kakav v prahu z zmanjšano vsebnostjo maščob 10%, sladkor"}
+	],
 	['fat-content-el', {lc => "el", ingredients_text => "στραγγιστό γιαούρτι 2% λιπαρών, γάλα (3,5% λιπαρά)"}],
 	[
 		'fat-content-hr',
