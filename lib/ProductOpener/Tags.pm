@@ -95,6 +95,7 @@ BEGIN {
 		&canonicalize_taxonomy_tag_weblink
 		&canonicalize_taxonomy_tag_link
 		&exists_taxonomy_tag
+		&get_taxonomy_tag_for_unrecognized_tag
 		&display_taxonomy_tag
 		&display_taxonomy_tag_name
 		&display_taxonomy_tag_link
@@ -4345,6 +4346,49 @@ sub exists_taxonomy_tag ($tagtype, $tagid) {
 	return (    (exists $translations_from{$taxonomy})
 			and (exists $translations_from{$taxonomy}{$tagid})
 			and not((exists $just_synonyms{$taxonomy}) and (exists $just_synonyms{$taxonomy}{$tagid})));
+}
+
+=head2 get_taxonomy_tag_for_unrecognized_tag ($tagtype, $tag)
+
+Products keep the tags of the entries that were not in the taxonomy when their field was last computed,
+with the value as it was entered (e.g. xx:Twix for the brand "Twix").
+The tags of a field are only recomputed when the field is changed, so if a matching entry is added to the taxonomy
+later (e.g. "xx: Twix" in the brands taxonomy, with the canonical tag xx:twix), those products keep the old tag
+and do not match searches and facets for the new entry.
+
+This function returns the canonical tag of the taxonomy entry that such a tag now matches,
+so that the products can be reprocessed.
+
+=head3 Parameters
+
+=head4 $tagtype
+
+The type of the tag (e.g. brands, categories, labels)
+
+=head4 $tag
+
+A tag from the [tagtype]_tags field of a product (e.g. xx:Twix).
+Tags without a language prefix (e.g. twix in the brands_tags of products last updated before brands were taxonomized)
+are considered to be in the language-less xx language.
+
+=head3 Return value
+
+The canonical tag of the matching taxonomy entry (e.g. xx:twix),
+or undef if the tag is already a canonical taxonomy tag, or if it still does not match any entry.
+
+=cut
+
+sub get_taxonomy_tag_for_unrecognized_tag ($tagtype, $tag) {
+
+	return if exists_taxonomy_tag($tagtype, $tag);
+
+	my $exists_in_taxonomy = 0;
+	my $canon_tag = canonicalize_taxonomy_tag("xx", $tagtype, $tag, \$exists_in_taxonomy);
+
+	if ($exists_in_taxonomy) {
+		return $canon_tag;
+	}
+	return;
 }
 
 =head2 cached_display_taxonomy_tag ( $target_lc, $tagtype, $canon_tagid )
