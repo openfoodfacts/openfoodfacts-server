@@ -1,0 +1,221 @@
+{
+   "allergens_from_ingredients" : "en:soybeans, en:celery, ",
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "additive_class" : "en:emulsifier",
+         "id" : "en:e322i",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 57.1428571428571,
+         "percent_max" : 100,
+         "percent_min" : 14.2857142857143,
+         "text" : "letsitiin",
+         "vegan" : "maybe",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:spice",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "11013",
+               "ecobalyse_id" : "d87bdd32-d698-4044-ae20-15b96c65f680",
+               "ecobalyse_name" : "Moutarde FR -2025-",
+               "id" : "en:mustard",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 10.7142857142857,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "sinep",
+               "vegan" : "maybe",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_proxy_food_code" : "11015",
+               "ecobalyse_id" : "217df27a-7ab5-5d1d-97a4-8b20db8f4952",
+               "ecobalyse_name" : "Poivre noir Origine Inconnue",
+               "id" : "en:black-pepper",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 10.7142857142857,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "must pipar",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.4285714285714,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "vürtsid",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11080",
+         "ecobalyse_proxy_id" : "d6dd0011-30df-5509-bc5e-b6d47a71b6e3",
+         "ecobalyse_proxy_name" : "Herbes séchées -marjolaine, origan, sarriette, thym, basilic, romarin, sauge- HORS UE",
+         "id" : "en:herb",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.7142857142857,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "maitsetaimed",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:flavouring",
+         "ingredients" : [
+            {
+               "id" : "en:vanillin",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 2.5,
+               "percent_max" : "5",
+               "percent_min" : 0,
+               "text" : "vanilliin",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.5,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "lõhna-ja maitseained",
+         "vegan" : "maybe",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:spice",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "11081",
+               "ecobalyse_id" : "7160d46c-8d39-5113-9779-1fd5dcc04d49",
+               "ecobalyse_name" : "Cannelle Origine Inconnue",
+               "id" : "en:cinnamon",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 2.5,
+               "percent_max" : "5",
+               "percent_min" : 0,
+               "text" : "kaneel",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.5,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "vürtsid",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "no",
+         "id" : "en:shea-oil",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.5,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "sheaõli",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 3.21428571428572,
+         "percent_max" : "5",
+         "percent_min" : 0,
+         "text" : "sool",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegan" : [
+         "en:e322i",
+         "en:mustard"
+      ],
+      "en:maybe-vegetarian" : [
+         "en:e322i"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:maybe-vegetarian"
+   ],
+   "ingredients_lc" : "et",
+   "ingredients_n" : 11,
+   "ingredients_n_tags" : [
+      "11",
+      "11-20"
+   ],
+   "ingredients_original_tags" : [
+      "en:e322i",
+      "en:spice",
+      "en:herb",
+      "en:flavouring",
+      "en:spice",
+      "en:shea-oil",
+      "en:salt",
+      "en:mustard",
+      "en:black-pepper",
+      "en:vanillin",
+      "en:cinnamon"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:e322i",
+      "en:e322",
+      "en:spice",
+      "en:condiment",
+      "en:herb",
+      "en:flavouring",
+      "en:shea-oil",
+      "en:vegetable-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:salt",
+      "en:mustard",
+      "en:black-pepper",
+      "en:pepper",
+      "en:seed",
+      "en:vanillin",
+      "en:cinnamon"
+   ],
+   "ingredients_text" : "emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), vürtsid (sh.kaneel), sheaõli, sool.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 8,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:e322i",
+      "en:flavouring",
+      "en:vanillin"
+   ],
+   "ingredients_without_ciqual_codes_n" : 3,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:e322i",
+      "en:flavouring",
+      "en:spice",
+      "en:vanillin"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 4,
+   "known_ingredients_n" : 11,
+   "lc" : "et",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

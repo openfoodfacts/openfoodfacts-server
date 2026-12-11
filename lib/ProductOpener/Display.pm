@@ -99,6 +99,7 @@ BEGIN {
 		&generate_query_cache_key
 
 		&process_template
+		&donate_link
 
 		@search_series
 
@@ -408,6 +409,20 @@ $images_subdomain = format_subdomain('images');
 
 =head1 FUNCTIONS
 
+=head2 donate_link ( $request_ref )
+
+Returns the donate page URL on the host of the request. On Android, a link to another host of the same domain
+is opened in the app, which cannot show the donate page.
+
+=cut
+
+sub donate_link ($request_ref) {
+	my $link = lang("donate_link");
+	my $formatted_subdomain = $request_ref->{formatted_subdomain};
+	$link =~ s{^https?://[^/]+\.\Q$server_domain\E(?=/)}{$formatted_subdomain} if $formatted_subdomain;
+	return $link;
+}
+
 =head2 process_template ( $template_filename , $template_data_ref , $result_content_ref, $request_ref = {} )
 
 Add some functions and variables needed by many templates and process the template with template toolkit.
@@ -428,6 +443,7 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{static_subdomain} = $static_subdomain;
 	$template_data_ref->{images_subdomain} = $images_subdomain;
 	$template_data_ref->{formatted_subdomain} = $request_ref->{formatted_subdomain};
+	$template_data_ref->{donate_link} = donate_link($request_ref);
 	(not defined $template_data_ref->{user_id}) and $template_data_ref->{user_id} = $User_id;
 	#12279 TODO: Rather than use %User we should add specific fields so that templates don't assume they can access every single user field
 	(not defined $template_data_ref->{user}) and $template_data_ref->{user} = \%User;
@@ -4246,7 +4262,7 @@ sub get_all_request_params ($request_ref) {
 	my %params = map {$_ => decode("utf8", single_param($_))} multi_param();
 
 	# Add params from the JSON body if any (JSON body overwrites CGI params if there is a conflict)
-	if (defined $request_ref->{body_json}) {
+	if (defined $request_ref->{body_json} && ref($request_ref->{body_json}) eq 'HASH') {
 		@params{keys %{$request_ref->{body_json}}} = values %{$request_ref->{body_json}};
 	}
 
@@ -7606,7 +7622,7 @@ sub display_page ($request_ref) {
 	}
 
 	my $image_banner = "";
-	my $link = lang("donate_link");
+	my $link = donate_link($request_ref);
 	my $image;
 	my @banners = qw(independent personal research);
 	my $banner = $banners[time() % @banners];
@@ -7981,7 +7997,7 @@ JS
 	}
 
 	$title = product_name_brand_quantity($product_ref);
-	my $titleid = get_string_id_for_lang($lc, product_name_brand($product_ref));
+	my $titleid = product_titleid($product_ref);
 
 	if (not $title) {
 		$title = $code;
@@ -9315,6 +9331,8 @@ CSS
 			if (exists_taxonomy_tag("nutrients", "zz:$nid")) {
 				$name = display_taxonomy_tag($lc, "nutrients", "zz:$nid");
 				$unit = get_property("nutrients", "zz:$nid", "unit:en") // 'g';
+				# The taxonomy stores kj in lowercase (used by the API), the SI symbol for kilojoule is kJ
+				$unit eq 'kj' and $unit = 'kJ';
 			}
 
 			my @columns;

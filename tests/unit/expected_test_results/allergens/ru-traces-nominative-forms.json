@@ -60,8 +60,8 @@
    ],
    "ingredients_text" : "сахар, какао тертое. Продукт может содержать сою и молочные продукты.",
    "ingredients_text_ru" : "сахар, какао тертое. Продукт может содержать сою и молочные продукты.",
-   "ingredients_text_with_allergens" : "сахар, какао тертое. Продукт может содержать сою и <span class=\"allergen\">молочные продукты</span>.",
-   "ingredients_text_with_allergens_ru" : "сахар, какао тертое. Продукт может содержать сою и <span class=\"allergen\">молочные продукты</span>.",
+   "ingredients_text_with_allergens" : "сахар, какао тертое. Продукт может содержать <span class=\"allergen\">сою</span> и <span class=\"allergen\">молочные продукты</span>.",
+   "ingredients_text_with_allergens_ru" : "сахар, какао тертое. Продукт может содержать <span class=\"allergen\">сою</span> и <span class=\"allergen\">молочные продукты</span>.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 2,
@@ -100,13 +100,15 @@
          "ingredients" : {
             "last_updated_t" : "--ignore--",
             "tags" : [
+               "en:soybeans",
                "en:milk"
             ]
          }
       }
    },
    "traces_tags" : [
-      "en:milk"
+      "en:milk",
+      "en:soybeans"
    ],
    "unknown_ingredients_n" : 0
 }
