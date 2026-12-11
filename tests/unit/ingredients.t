@@ -811,6 +811,15 @@ Origin of peaches: Spain. Origin of some unknown ingredient: France. origin of A
 				"strawberry content: 5%, min cocoa content: 40,3g, total milk content minimum 30%, fruit content: 10%; apples content 50.20g per 100g of product"
 		}
 	],
+	# an ingredient of the list that ends with "content" is not a content statement if its name is not a known ingredient
+	[
+		"en-ingredient-content-not-a-statement",
+		{
+			lc => "en",
+			ingredients_text =>
+				"sugar, cocoa powder with reduced fat content 10%, cocoa powder with milk content 5%. Total milk content 73%.",
+		}
+	],
 	[
 		"en-prepared-with",
 		{

@@ -1,0 +1,104 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 85,
+         "percent_max" : 85,
+         "percent_min" : 85,
+         "text" : "sugar",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:cocoa powder with reduced fat content",
+         "is_in_taxonomy" : 0,
+         "percent" : 10,
+         "percent_estimate" : 10,
+         "percent_max" : 10,
+         "percent_min" : 10,
+         "text" : "cocoa powder with reduced fat content"
+      },
+      {
+         "id" : "en:cocoa powder with milk content",
+         "is_in_taxonomy" : 0,
+         "percent" : 5,
+         "percent_estimate" : 5,
+         "percent_max" : 5,
+         "percent_min" : 5,
+         "text" : "cocoa powder with milk content"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil-content-unknown" : [
+         "en:cocoa powder with reduced fat content",
+         "en:cocoa powder with milk content"
+      ],
+      "en:vegan-status-unknown" : [
+         "en:cocoa powder with reduced fat content",
+         "en:cocoa powder with milk content"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "en:cocoa powder with reduced fat content",
+         "en:cocoa powder with milk content"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "en",
+   "ingredients_n" : 3,
+   "ingredients_n_tags" : [
+      "3",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:cocoa powder with reduced fat content",
+      "en:cocoa powder with milk content"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:cocoa powder with reduced fat content",
+      "en:cocoa powder with milk content"
+   ],
+   "ingredients_text" : "sugar, cocoa powder with reduced fat content 10%, cocoa powder with milk content 5%. Total milk content 73%.",
+   "ingredients_with_specified_percent_n" : 2,
+   "ingredients_with_specified_percent_sum" : 15,
+   "ingredients_with_unspecified_percent_n" : 1,
+   "ingredients_with_unspecified_percent_sum" : 85,
+   "ingredients_without_ciqual_codes" : [
+      "en:cocoa powder with milk content",
+      "en:cocoa powder with reduced fat content"
+   ],
+   "ingredients_without_ciqual_codes_n" : 2,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:cocoa powder with milk content",
+      "en:cocoa powder with reduced fat content"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 2,
+   "known_ingredients_n" : 1,
+   "lc" : "en",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "specific_ingredients" : [
+      {
+         "id" : "en:milk",
+         "ingredient" : "milk",
+         "percent" : 73,
+         "text" : "Total milk content 73%"
+      }
+   ],
+   "unknown_ingredients_n" : 2
+}
