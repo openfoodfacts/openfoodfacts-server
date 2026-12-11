@@ -1558,13 +1558,46 @@ sub _extract_ingredient_labels ($lc, $ingredient) {
 # "from milk" -> "milk", "z mleka" -> "mleka", "af mælk" -> "mælk", "contains milk" -> "milk"
 # so that an allergen named after a "from" or "contains" word is recognized as an allergen.
 sub _remove_from_or_contains_prefix ($lc, $text) {
-	# %from and %of entries are plain words surrounded by spaces, %contains_regexps entries are regexps
-	my @prefixes
-		= uniq(map {quotemeta(s/^\s+|\s+$//gr)} grep {/\S/} map {split(/\|/, $_ // '')} ($from{$lc}, $of{$lc}));
-	push @prefixes, $contains_regexps{$lc} if defined $contains_regexps{$lc};
-	return $text unless @prefixes;
-	$text =~ s/${\compiled_regexp('^\s*(?:' . join('|', @prefixes) . ')\s+')}//i;
+	# %from and %of entries are plain words surrounded by spaces, e.g. " de la | de | d'"
+	# a word ending with an apostrophe is directly followed by the allergen: "d'oeuf", "dall'uovo"
+	my %prefix_regexps = ();
+	foreach my $words ($from{$lc}, $of{$lc}) {
+		next if not defined $words;
+		foreach my $word (split(/\|/, $words)) {
+			$word =~ s/^\s+|\s+$//g;
+			next if $word eq '';
+			my $space_after = ($word =~ /'$/) ? '\s*' : '\s+';
+			$prefix_regexps{quotemeta($word) . $space_after} = 1;
+		}
+	}
+	# %contains_regexps entries are regexps
+	if (defined $contains_regexps{$lc}) {
+		$prefix_regexps{'(?:' . $contains_regexps{$lc} . ')\s+'} = 1;
+	}
+	return $text if not %prefix_regexps;
+	my $prefixes_regexp = join('|', sort keys %prefix_regexps);
+	$text =~ s/${\compiled_regexp('^\s*(?:' . $prefixes_regexp . ')')}//i;
 	return $text;
+}
+
+# Returns 1 if an allergen that follows a "from" or "contains" word in parentheses
+# says nothing more than its parent ingredient, so that it can be turned into an allergen indication
+# instead of a sub-ingredient: "whey powder (from milk)", "lactose (from milk)", "tuorlo (dall'uovo)".
+# Only milk and eggs, and only when the parent is already known to be non-vegan:
+# - "lecithin (from soy)" or "vegetable oil (from soya)" keep their sub-ingredient,
+#   as it tells the ingredients analysis that the parent is vegetarian or palm oil free
+# - "lecithin (from egg)" keeps its sub-ingredient, as it tells the analysis that the parent is not vegan
+sub _from_allergen_is_redundant_with_parent ($lc, $parent_text, $allergen_text) {
+	my $allergen_id = canonicalize_taxonomy_tag($lc, "allergens", $allergen_text);
+	if (($allergen_id ne "en:milk") and ($allergen_id ne "en:eggs")) {
+		return 0;
+	}
+	my $parent_id = canonicalize_taxonomy_tag($lc, "ingredients", $parent_text);
+	my $parent_vegan = get_inherited_property("ingredients", $parent_id, "vegan:en");
+	if ((defined $parent_vegan) and ($parent_vegan eq "no")) {
+		return 1;
+	}
+	return 0;
 }
 
 # "huile végétale" -> "huile": the generic name of a plant parent, to compose it with its children.
@@ -2562,6 +2595,13 @@ Text to analyze
 					# The allergen may follow a "from" or "contains" word:
 					# whey powder (from milk), serwatka w proszku (z mleka), lactose (contains milk)
 					my $allergen_text = _remove_from_or_contains_prefix($ingredients_lc, $between);
+					# Keep the sub-ingredient if it tells more than the parent ingredient:
+					# lecithin (from soy) is a soy lecithin, which is vegetarian, while lecithin is maybe vegetarian
+					if (    ($allergen_text ne $between)
+						and (not _from_allergen_is_redundant_with_parent($ingredients_lc, $before, $allergen_text)))
+					{
+						$allergen_text = $between;
+					}
 					my $cano = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $allergen_text);
 					$log->debug("parse_ingredients_text - BEFORE $cano.")
 						if $log->is_debug();
