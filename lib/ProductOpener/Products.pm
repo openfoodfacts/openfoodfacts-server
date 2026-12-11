@@ -83,6 +83,7 @@ BEGIN {
 		&store_product
 		&product_name_brand
 		&product_name_brand_quantity
+		&product_titleid
 		&product_url
 		&product_action_url
 		&normalize_search_terms
@@ -3182,6 +3183,32 @@ sub product_name_brand_quantity ($ref) {
 	return $full_name;
 }
 
+=head2 product_titleid ( $ref )
+
+Returns a URL-safe slug for a product, derived from its name and first brand,
+truncated to at most 200 characters so generated product URLs stay within
+HTTP server and proxy URI limits.
+
+=head3 Parameters
+
+=head4 Reference to product object $ref
+
+=cut
+
+my $MAX_PRODUCT_TITLEID_LENGTH = 200;
+
+sub product_titleid ($ref) {
+	my $full_name = product_name_brand($ref);
+	my $titleid = get_string_id_for_lang($lc, $full_name);
+
+	if (length($titleid) > $MAX_PRODUCT_TITLEID_LENGTH) {
+		$titleid = substr($titleid, 0, $MAX_PRODUCT_TITLEID_LENGTH);
+		$titleid =~ s/-+$//;
+	}
+
+	return $titleid;
+}
+
 =head2 product_url ( $code_or_ref )
 
 Returns a relative URL for a product on the website.
@@ -3217,8 +3244,7 @@ sub product_url ($code_or_ref) {
 
 	my $titleid = '';
 	if (defined $ref) {
-		my $full_name = product_name_brand($ref);
-		$titleid = get_string_id_for_lang($lc, $full_name);
+		$titleid = product_titleid($ref);
 		if ($titleid ne '') {
 			$titleid = '/' . $titleid;
 		}

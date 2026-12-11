@@ -164,6 +164,24 @@ my @tests = (
 			ingredients_text => "Natural orange flavor, Lemon flavouring"
 		}
 	],
+	# flavour declarations on labels from India: "flavouring substance(s)", natural / nature identical / artificial
+	[
+		'en-india-flavouring-substances',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Refined wheat flour (maida), sugar, cocoa solids, iodised salt, flavours (natural, nature identical and artificial (vanilla) flavouring substances), nature-identical flavouring substance, artificial (butter) flavouring substance. Contains added flavours (nature identical & artificial flavouring substances)"
+		}
+	],
+	# colour declarations on labels from India: "permitted" colours, "food colour"
+	[
+		'en-india-permitted-colours',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Sugar, liquid glucose, permitted emulsifier (INS 322), food colour (INS 150d). Contains permitted natural colour (INS 160c) and permitted synthetic food colours (INS 102, INS 110)"
+		}
+	],
 	# test synonyms for emulsifier/emulsifying - also checking if synonyms are case sensitive
 	[
 		'en-emulsifier-synonyms',
@@ -2142,6 +2160,37 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'et-oils-and-fats',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, taimne rasv (palmi, kookos), taimne õli (rapsi), taimsed õlid (palmi, shea, palmituuma), taimsed rasvad (rapsi-, palmi-, kookos-), täielikult hüdrogeenitud taimne rasv (kookos), taimsed õlid muutuvas suhtes (rapsi, palmi), sool, kookos, vitamiinid (C, D, B9, K2, PP).",
+		}
+	],
+	[
+		'et-sh-sub-ingredients',
+		{
+			lc => "et",
+			ingredients_text =>
+				"emulgaator (letsitiin sh soja), vürtsid (sh sinep, must pipar), maitsetaimed sh seller, lõhna - ja maitseained (sh. vanilliin), vürtsid (sh.kaneel), sheaõli, sool.",
+		}
+	],
+	[
+		'et-sh-without-brackets',
+		{
+			lc => "et",
+			ingredients_text => "maitsetaimed sh seller, vürtsid, suhkur, maltodekstriin.",
+		}
+	],
+	[
+		'et-cocoa-claims',
+		{
+			lc => "et",
+			ingredients_text =>
+				"suhkur, kakaovõi, kakaomass. Kakao: vähemalt 30% piimašokolaadis. Šokolaadis kakaod vähemalt 47%. Piimašokolaad sisaldab lisaks kakaovõile ka teisi taimseid rasvu. Tume šokolaad Kakao sisaldus vähemalt 50%. Sisaldab fenüülalaniini allikat.",
+		}
+	],
+	[
 		'lv-frequent-unknown-ingredients',
 		{
 			lc => "lv",
@@ -2242,6 +2291,38 @@ puffed orange and caramelized unknown_fruit4.",
 			lc => "lv",
 			ingredients_text =>
 				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
+		}
+	],
+	[
+		'bg-frequent-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"чубрица, витамин с, витамин E, пастьоризиран яйчен меланж, суха суроватка, какаова глазура, растителна мазнина палмова, растителна палмова мазнина, сирище, мая за сирене, какаов крем, слънчогледово растително масло, палмово олио, суха сладка суроватка, цикламат, цикламати, брашно пшенично тип 500, крема сирене, пивоварен ечемик, млечна суроватка, хмелов екстракт, йогурт, вафлени кори, рафинирани растителни масла, сладка суроватка, тъмен шоколад, хидролизиран растителен протеин, сух яйчен жълтък, соев протеин изолат, дрожди, сирищни ензими с животински произход, лют червен пипер, зърнени култури, млечнокисели бактерии, корнфлейкс, дрождев екстракт, сирене моцарела, сирене гауда, пшеничен белтък, млян черен пипер, текстуриран грахов белтък, брашно от щир, яйчен меланж, сух яйчен меланж, сушен яйчен меланж, витамин в6, калциев d пантотенат, витамин в1, натриев стеароил 2 лактилат, e160а, глицеролови естери на дървесни смоли, карбоксиметил целулоза, натриев изоаскорбат, натриев дифосфат, полиглицеролови естери на мастните киселини, натриев кисел пирофосфат, стевиолови гликозиди от стевия, киселинен регулатор (E331), регулатори на киселинност (E331), влагозадържащи агенти (E422), овлажнител (E422), овлажнители (E422), агент за обработка на брашно (E300), агент за обработка на брашна (E300), агенти за обработка на брашно (E300), подобрител на брашното (E300), подобрител за брашно (E300), подобрители на брашно (E300), киселини (E330), антислепващи агенти (E551), антипенители (E900), пълнители (E1200), носител (E1520), носители (E1520), втвърдители (E509), пенообразувател (E999), пенообразуватели (E999), пенител (E999), желиращи агенти (E440), глазиращи агенти (E903), опаковъчни газове (E941), пропелент (E942), пропеленти (E942), комплексообразувател (E385), подобрител на вкуса (E621), подобрители на вкуса (E621). Продуктът може да съдържа следи от соя, сусамено семе, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, орехови ядки.",
+		}
+	],
+	[
+		'sv-frequent-unknown-ingredients',
+		{
+			lc => "sv",
+			ingredients_text =>
+				"kollagenhydrolysat, goudaost, kapris, cottage cheese, karamellsocker, potatisfibrer, växtoljor, sojaproteinisolat, vassleproteinisolat, fett från kyckling, fett från nötkött, vetegluten, galangal, galangarot, pistage, solrosfröolja, majsolja, nordhavsräkor, naturligt aromämne, sardeller, bladpersilja, sidfläsk av gris, kalvfond, naturlig vitlöksarom, mâchesallat, kromklorid, arabiskt gummi, riboflaviner, klorofyllinkopparkomplex, naturliga färgämnen (E100), antioxidanter (E306), bärare (E1520), förpackningsgaser (E941), drivgaser (E942), mineralämnen (E170). Kan innehålla spår av mjölk, kamutvete, sötmandel, pistaschnöt.",
+		}
+	],
+	[
+		'et-frequent-unknown-ingredients-round-2',
+		{
+			lc => "et",
+			ingredients_text =>
+				"naatriumvesinik glutamaat, tokoferoolide segu, kaaliumfosfaadid, modifitseeritud riisitärklis, sojavalgud, tapiokitärklis, sojavalgu kontsentraat, suhkruhernes, maasikad, musta porgandi mahlakontsentraat, kohupiim, piimavalk, porgandid, tekstureeritud hernevalk, riisi valk, pärmi ekstrakt, loorberilehed, rosinad, rasvata piimapulber, rasvata piima pulber, piimhappebakter, piimhappekultuur, sojaletsitiinid, roosuhkur, maisiõli, piimavadaku pulber, sheapähkliõli, võiseemikurasv, kookoserasv, palmituumarasv, päevalillerasv, vitamiin d3.",
+		}
+	],
+	[
+		'en-india-frequent-unknown-ingredients',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Bengal gram flour (besan), split pulse moong (moong dal), split pulse bengal gram (chana dal), moth dal, vanaspati, choco chips, popping corn, schezwan pepper",
 		}
 	],
 );

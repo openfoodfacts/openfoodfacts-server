@@ -2664,7 +2664,8 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 			}
 		}
 
-		foreach my $nid (keys %{$energy_from_nutrients{europe}}) {
+		# sort the nutrients so that the floating point sum is the same in every run
+		foreach my $nid (sort keys %{$energy_from_nutrients{europe}}) {
 
 			my $energy_per_gram = $energy_from_nutrients{europe}{$nid}{$lc_unit};
 			my $grams = 0;

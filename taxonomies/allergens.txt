@@ -8,10 +8,11 @@ stopwords:es: traza, trazas, y, de, que, contiene, contienen, otros, producto, p
 stopwords:fi: ja, muita, muuta, tehtaassa, valmistettu, saattaa, sisältää, pieniä, pienehköjä, määriä, jäämiä, ainesosia
 stopwords:fr: d'autres, autre, autres, ce, produit, est, fabriqué, élaboré, transformé, emballé, dans, un, atelier, une, usine, qui, utilise, aussi, également, céréale, céréales, farine, farines, extrait, extraits, graine, graines, trace, traces, éventuelle, éventuelles, possible, possibles, potentielle, potentielles, peut, pourrait, pouvant, contenir, contenant, contient, de, des, du, d', l', la, le, les, et, dérivés, à, base, ce, ces, hybrides, ou, produits, y, compris, contiennent, dont
 stopwords:hr: i, ili, može, sadržavati, sadrži, tragove, u tragovima, mogući tragovi
+stopwords:hu: tartalmazhat
 stopwords:is: í, snefilmagni
 stopwords:it: derivanti, del, di, de, la, e, tracce, contiene, una, fonte, di, puo, può, contenere, altra, contenenti, a, base, semi
 stopwords:lt: pėdsakų, pėdsakai, pėdsaku, kitų, rūšių, jų, produktų
-stopwords:lv: var, saturēt, saturet, saturét, saturët, varsaturēt, varsaturet, produkts, daļiņas, dalinas, citu, citus, dažādu
+stopwords:lv: var, saturēt, saturet, saturét, saturët, varsaturēt, varsaturet, produkts, produktu, daļiņas, dalinas, citu, citus, dažādu
 stopwords:pt: traços, vestígios, vestígio, a, e, uma, em, ou, de, que, com, contém, contêm, possível, eventual, outros, produto, produtos, derivado, derivados, incluido, incluidos, incluida, incluidas, fonte, pode, elaborado, onde, se, processa, grãos, possível, possíveis, este, feito, manofaturado, fabricado, fábrica, também, usa, subproduto, subprodutos, mín, min, mínimo, refinado
 stopwords:ru: может, могут, содержать, содержаться, следы, следов, следовые, следовых, количество, количества, количеств, незначительное, незначительного, незначительных, незначительные, остаточные, возможно, наличие, присутствие, содержание, где, используются, используется
 stopwords:sk: obsahuje, s obsahom, výrobky zo, výrobok zo, výrobky z, výrobok z, môže, obsahovať, obsahovat
@@ -51,7 +52,7 @@ zh: 无, 不含过敏原, 无过敏原, 无, 否, 无过敏原, 0
 
 en: gluten, cereals containing gluten, other cereals containing gluten, barley, barley malt flour, malted barley, malted barley extract, malted barley flour, kamut, rye, rye flour, spelt, speltflour, wheat, wheat flour, wheatflour, wheat semolina, oats, oat fiber
 ar: غلوتين
-bg: глутен, ечемик, ечемичен, ечемично-малцов, пшеница, пшенично, пшеничено, ръж, овес, спелта, камут, хоросан, вид едра твърда пшеница, лимец, булгур, пшеничен глутен
+bg: глутен, ечемик, ечемичен, ечемично-малцов, пшеница, пшенично, пшеничено, ръж, овес, спелта, камут, хоросан, вид едра твърда пшеница, лимец, булгур, пшеничен глутен, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури
 bs: gluten
 cs: lepek, pšenice, žito, ječmen, oves, špalda, kamut, obilovin obsahujících lepek, lepku, obiloviny obsahující lepek, pšenici
 da: gluten, hvede, durumhvede, rug, byg, havre, spelt, kamut, bygmalt, bygmaltmel, bygmaltekstrakt, havremel, hvedemel, durumhvedemel, fuldkornshvede, fuldkornshvedemel, havregryn, ruggryn, havreflager, speltflager, hvedeklid, hvedestivelse, hvedegluten, khorasanhvede, bygmalteddike, kornprodukter som indeholder gluten, fuldkornsrugmel, rugbrødsrasp, rugmel
@@ -70,7 +71,7 @@ is: glúten
 it: glutine, grano, segale, orzo, farro, kamut, frumento, farina di frumento, farina di frumento integrale
 ja: 小麦/そば, 小麦, 穀物, グルテン, コムギ, そば, ソバ
 lt: avižos, avižų, avižiniai, avižinės, glitimas, glitimo, glitimu, kamutas, kviečiai, kviečių, kvietiniai, kvietinės, miežiai, miežių, miežiniai, miežinės, rugiai, ruginiai, ruginės, rugių, spelta, manų
-lv: auzas, auzu, kvieši, kviešu, lipekli, manna, mieži, miežu, rudzi, speltas kvieši, triticum turgidum polonicum, satur lipekli saturošus graudaugus, kviešu daļiņas
+lv: auzas, auzu, kvieši, kviešu, lipekli, lipekļa, kviešu lipekļa, manna, mieži, miežu, rudzi, speltas kvieši, triticum turgidum polonicum, satur lipekli saturošus graudaugus, kviešu daļiņas
 mt: glutina, qamħ, segala, barli, ħafur, ispelt, kamut
 nb: gluten, hvete, durumhvete, hvetemel, spelt, rugmel, fullkornshvete, fullkornshvetemel, havre, havremel, havregryn, bygg, rug, rugklimel, hvetestivelse, hveteflak, havreflak, havrekli, rugflak, hvetekli, hvetegluten, byggmalt, byggmaltmel, byggmaltekstrakt, hvetemalt, hvetemaltmel kornslag som indeholder gluten, hvetekornet, paneringsmel, speltkli
 nl: gluten, tarwe, rogge, gerst, haver, spelt, kamut, tarwemeel, volkorentarwemeel, tarwezetmeel, tarwebloem
@@ -82,7 +83,7 @@ ru: глютен, пшеница, рожь, ячмень, овёс, полба (
 sk: pšenica, pšenica obyčajná, raž, jačmeň, ovos, pšenica, špalda, cirok, glutén, lepok, pšenicu, obilniny obsahujúce glutén, lepku
 sl: gluten, pšenica, pšenico, rž, ječmen, oves, pira, kamut, glutena, pšenice
 sr: pšenica, psenica, pšenično, psenicno, pšenični, psenicni, gluten, glutenom, glutenski, spelta, pšenični griz, glutena
-sv: gluten, vete, durumvete, råg, korn, havre, spelt, kamut, dinkel, dinkelvete, vetemjöl, durumvetemjöl, rågmjöl, kornmjöl, havremjöl, speltmjöl, kamutmjöl, havrekorn, vetekli, rågkli, kornkli, havrekli, speltkli, kamutkli, veteflingor, rågflingor, kornflingor, havreflingor, speltflingor, kamutflingor, dinkelflingor, fullkornsvete, fullkornsdurumvete, fullkornsråg, fullkornskorn, fullkornshavre, fullkornsspelt, fullkornskamut, fullkornsvetemjöl, fullkornsdurumvetemjöl, fullkornsrågmjöl, fullkornshavremjöl, fullkornsveteflingor, fullkornsrågflingor, fullkornshavreflingor, fullkornsspeltflingor, fullkornskamutflingor, fullkornsrågkross, malt, vetemalt, vetemaltextrakt, rågmalt, rågmaltextrakt, kornmalt, kornmaltextrakt, kornmaltsextrakt, havremalt, havremaltextrakt, speltmalt, speltmaltextrakt, kamutmalt, kamutmaltextrakt, dinkelmalt, vetegryn, råggryn, korngryn, havregryn, speltgryn, kamutgryn, vetegroddar, råggroddar, korngroddar, havregroddar, speltgroddar, kamutgroddar, vetefibrer, vetestärkelse, kornmaltvinäger, vetedextros, vetegluten, råggluten, korngluten, havreglute, sädesslag, andra sädesslag, spannmål som innehåller gluten, durum, durumkärnor, rågsikt, rågskållning, rågkärnor, havrefiber, veteknäckebröd, maltmjöl, vetegrits
+sv: gluten, vete, durumvete, råg, korn, havre, spelt, kamut, dinkel, dinkelvete, vetemjöl, durumvetemjöl, rågmjöl, kornmjöl, havremjöl, speltmjöl, kamutmjöl, havrekorn, vetekli, rågkli, kornkli, havrekli, speltkli, kamutkli, veteflingor, rågflingor, kornflingor, havreflingor, speltflingor, kamutflingor, dinkelflingor, fullkornsvete, fullkornsdurumvete, fullkornsråg, fullkornskorn, fullkornshavre, fullkornsspelt, fullkornskamut, fullkornsvetemjöl, fullkornsdurumvetemjöl, fullkornsrågmjöl, fullkornshavremjöl, fullkornsveteflingor, fullkornsrågflingor, fullkornshavreflingor, fullkornsspeltflingor, fullkornskamutflingor, fullkornsrågkross, malt, vetemalt, vetemaltextrakt, rågmalt, rågmaltextrakt, kornmalt, kornmaltextrakt, kornmaltsextrakt, havremalt, havremaltextrakt, speltmalt, speltmaltextrakt, kamutmalt, kamutmaltextrakt, dinkelmalt, vetegryn, råggryn, korngryn, havregryn, speltgryn, kamutgryn, vetegroddar, råggroddar, korngroddar, havregroddar, speltgroddar, kamutgroddar, vetefibrer, vetestärkelse, kornmaltvinäger, vetedextros, vetegluten, råggluten, korngluten, havreglute, sädesslag, andra sädesslag, spannmål som innehåller gluten, durum, durumkärnor, rågsikt, rågskållning, rågkärnor, havrefiber, veteknäckebröd, maltmjöl, vetegrits, kamutvete
 th: กลูเต็น, ข้าวสาลี, ข้าวไร, บาร์เลย์
 zh: 麸质
 wikidata:en: Q188251
@@ -121,7 +122,7 @@ zh: 甲壳亚门
 
 en: eggs, egg, barn egg, egg whites, egg white, egg yolks, egg yolk, whole eggs, whole egg
 ar: بيض, بيضة
-bg: яйца, яйце
+bg: яйца, яйце, яйчен меланж, яйчни продукти, яйчен протеин
 bs: jaja
 ca: ous, ou, clara d'ou, iema d'ou
 cs: vejce, vajec
@@ -267,7 +268,7 @@ wikidata:en: Q7157933
 
 en: soybeans, soya, soja, soia, soy, soya bean, soy flour, soya flour, soy lecithin, soy lecithins, soya lecithin, soya lecithins, soy lecithines, soy protein isolate, soya products, black soy bean, soy bean oil
 ar: فول الصويا
-bg: соя, соеви, соево
+bg: соя, соеви, соево, соев лецитин, соеви продукти
 ca: soia, lecitina de soia
 cs: sójové boby, sójové, sóji, sóju
 da: soja, sojalecitin, sojabønner, sojabønneolie, sojapulver
@@ -303,7 +304,7 @@ zh: 大豆类制品, 黄豆，大豆，酱油
 
 en: milk, lactose, whey, dairy, butter, buttermilk, cream, yogurt, cheese, yoghurt, parmigiano reggiano, grana padano, milk chocolate coating, milk powder, milk protein
 ar: حليبب, لاكتوز
-bg: суроватка, млечна, мляко, лактоза, млечни продукти
+bg: суроватка, млечна, мляко, лактоза, млечни продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини
 ca: llet, lactosa, mantega, formatge, iogurt
 cs: mléko, laktózy, mléka
 da: mælk, laktose, mælkepulver, skummetmælk, skummetmælkspulver, sødmælk, sødmælkspulver, komælk, fløde, piskefløde, mælkefedt, mælkeproteiner, mælkesukker, vallepulver, kærnemælk, letmælk, ost, emmentaler, cheddarost, ostepuler, vallepermeatpulver, mælkesyrekultur
@@ -339,7 +340,7 @@ zh: 乳, 乳糖, 奶油, 鮮奶油, 忌廉, 黃油, 奶油, 牛油
 
 en: nuts, almonds, hazelnuts, walnuts, cashews, cashew, pecan nuts, pecan, Brazil nuts, pistachio nuts, pistachio, macadamia, Macadamia nuts, Queensland nuts, tree nuts, treenuts, other nuts, other tree nuts
 ar: بندقة, الكاجو, المكاداميا, الفستقجوز, لوز
-bg: ядки, бадеми, лешници, орехи, кашу, пеканови ядки, бразилски орехи, шамфъстък, орехи макадамия, орехи Куинсленд, други ядки
+bg: ядки, бадеми, лешници, орехи, кашу, пеканови ядки, бразилски орехи, шамфъстък, орехи макадамия, орехи Куинсленд, други ядки, орехови ядки
 bs: bademe, lešnike
 ca: fruits de closca, nou, nous, ametlla, ametlles, avellana, avellanes, anacard, anacards, pacana, pacanes, castanya de Brasil, castanyes de Brasil, pistatxo, pistatxos
 cs: skořápkové plody, skořápko plodů, skořápkových plodů, jiných skořápkových plodů, mandle, lískové ořechy, vlašské ořechy, kešu ořechy, pekanové ořechy, para ořechy, pistácie, makadamie, ořechy, ořechů, mandlí, lískových ořechů, suché skořápkové plody, kešu ořechů
@@ -370,7 +371,7 @@ ru: орехи, миндаль, кешью, пекан, бразильский �
 sk: orechy, mandle, Amygdalus communis L., lieskové oriešky, Corylus avellana, vlašské orechy, Juglans regia, kešu oriešky, Anacardium occidentale, pekanové orechy, Carya illinoinensis, brazílske orechy, Bertholletia excelsa, pistáciové oriešky, Pistacia vera, makadamové orechy, queenslandské orechy, Macadamia ternifolia, orechov, škrupinové plody, lieskové orechy, iné orechy, iných orechov, mandlí
 sl: oreški, mandlji, lešniki, lešnike, orehi, indijski oreščki, ameriški orehi, brazilski oreščki, pistacija, makadamija, orehi Queensland, drugih oreškov, oreškov, oreščkov, lešnikov, mandljev, lupinasto sadje, lupinastega sadja, pistacije
 sr: jezgrasto voće, orasi, badem, badema, bademi, indijski orah, indijski orasi, pekan, pekan orasi, pistaći, makadamija, ostalog jezgrastog voća, jezgrastog voća, orašaste plodove, lešnika, lešnik
-sv: nötter, notter, mandel, mandlar, mandelprotein, hasselnöt, hasselnötter, hasselnötshalvor, hasselnötpasta, hasselnötssmör, valnöt, valnötter, cashewnöt, cashewnötter, pekannöt, pekannötter, paranöt, paranötter, pistachnöt, pistagenöt, pistagenötter, pistaschmandel, makadamianöt, makadamianötter, macadamianöt, macadamianötter, Queenslandsnöt, Queenslandsnötter, andra nötter, nötter (inga jordnötter)
+sv: nötter, notter, mandel, mandlar, mandelprotein, hasselnöt, hasselnötter, hasselnötshalvor, hasselnötpasta, hasselnötssmör, valnöt, valnötter, cashewnöt, cashewnötter, pekannöt, pekannötter, paranöt, paranötter, pistachnöt, pistagenöt, pistagenötter, pistaschmandel, makadamianöt, makadamianötter, macadamianöt, macadamianötter, Queenslandsnöt, Queenslandsnötter, andra nötter, nötter (inga jordnötter), sötmandel, pistaschnöt
 th: อัลมอนด์
 zh: 坚果, 扁桃仁, 坚果, 杏仁, 扁桃仁, 腰果, 榛子, 核桃, 松子, 榛仁, 核桃=核桃仁, 松子=松仁, 开心果=阿月浑子, 板栗, 白果, 银杏果, 开心果, 夏威夷果, 碧根果
 
@@ -449,7 +450,7 @@ wikidata:en: Q1937700
 
 en: sesame seeds, sesame
 ar: سمسم
-bg: сусамово семе
+bg: сусамово семе, сусамено семе
 ca: sèsam, grans de sèsam, llavor de sèsam
 cs: sezamová semena, sezamová semínka, semena sezamu, sezamová, sezamu, sezam, sezamových semen
 da: sesamfrø, sesam

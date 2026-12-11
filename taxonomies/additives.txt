@@ -169,6 +169,7 @@ en: E101, Riboflavins, riboflavin color
 xx: E101, 3a825
 hr: E101, Riboflavini
 sr: E101, riboflavini
+sv: E101, riboflaviner
 additives_classes:en: en:colour
 comment:en: E101 and E101(i) are generally the same thing, but E101(ii) means we need a parent, so using this as the concept of the vitamin/riboflavins, and E101(i) as "riboflavin" specifically.
 e_number:en: 101
@@ -1372,7 +1373,7 @@ pt: E141(ii), Complexos cúpricos de clorofilinas
 ro: E141(ii), Complexe de cupru ale clorofilinelor
 sk: E141(ii), Meďnaté komplexy chlorofylínov
 sl: E141(ii), Bakrovi kompleksi klorofilinov, natrijev bakrov klorofilin, kalijev bakrov klorofilin
-sv: E141(ii), Kopparkomplex av klorofylliner, natriumkopparklorofyllin
+sv: E141(ii), Kopparkomplex av klorofylliner, natriumkopparklorofyllin, klorofyllinkopparkomplex
 additives_classes:en: en:colour
 anses_additives_of_interest:en: yes
 # nl_be:E141(ii), Kopercomplexen van chlorofylinen, Natriumkoperchlorofyline, kaliumkoperchlorofyline
@@ -1989,7 +1990,7 @@ wikidata:en: Q191907
 #comment:en: E160a are mixed carotenes and E160b the beta-variants (put those there)
 en: E160a, carotene, carotene color
 xx: E160a
-bg: E160a, Каротин
+bg: E160a, Каротин, e160а
 ca: E160a, Carotè
 cs: E160a, karoteny, karoten
 da: E160a, Karotin, Karoten, Caroten
@@ -7401,7 +7402,7 @@ da: E306, Tocopherolrig ekstrakt
 de: E306, Stark tocopherolhaltige Extrakte, Tocopherol-haltige Extrakte, stark tocopherolhaltiger Extrakt
 el: E306, Εκχυλισμα πλουσιο σε τοκοφερολες
 es: E306, Extracto rico en tocoferoles, Extracto rico en tocoferol, mezcla de tocoferoles
-et: E306, Tokoferoolikontsentraat
+et: E306, Tokoferoolikontsentraat, tokoferoolide segu
 fi: E306, Tokoferoliuute, Tokoferoliuutetta
 fr: E306, Extrait riche en tocophérols, extraits riches en tocophérol, Extraits riches en tocophérols, extraits d'origine naturelle riches en tocophérols, mélange de tocophérols
 hr: E306, ekstrakt bogat tokoferolima, mješavina antioksidanta iz prirodnih tokoferola, mješavina tokoferola obogaćena
@@ -7873,7 +7874,7 @@ wikidata:en: Q424531
 en: E316, sodium erythorbate
 xx: E316
 ar: E316, إيريثوربات صوديوم
-bg: E316, Натриев ериторбат, натриев еритробат
+bg: E316, Натриев ериторбат, натриев еритробат, натриев изоаскорбат
 ca: E316, Eritorbat de sodi, eritorbat sòdic
 cs: E316, Erythorban sodný
 da: E316, Natriumerythorbat
@@ -9552,6 +9553,7 @@ ca: E340, Fosfat de potassi, fosfats de potassi
 cs: E340, fosforečnany draselné
 de: E340, Kaliumphosphat, Kaliumphosphate
 es: E340, Fosfatos de potasio, Fosfato de potasio, Fosfato potásico
+et: E340, kaaliumfosfaadid
 fi: E340, Kaliumfosfaatti, Kaliumfosfaattia, kaliumfosfaatit
 fr: E340, Orthophosphates de potassium, Orthophosphate de potassium, Phosphate de potassium, Phosphates de potassium
 hr: E340, kalijev fosfat, kalijevi fosfati
@@ -11436,7 +11438,7 @@ zh: E406, 洋菜
 additives_classes:en: en:carrier, en:emulsifier, en:humectant, en:stabiliser, en:thickener
 ciqual_food_code:en: 11084
 ciqual_food_name:en: Seaweed, agar, raw
-ciqual_food_name:fr: Agar (algue), cru
+ciqual_food_name:fr: Agar (algue), frais, cru
 # bpy:E406, আগার
 # crh:E406, Agar-agar
 # kk-arab:E406, اگار
@@ -11609,7 +11611,7 @@ ca: E410, Goma de garrofí, Goma de garrofer, goma de garrofi
 cs: E410, Guma karubin, karubin
 da: E410, Locust bean gum
 de: E410, Johannisbrotgummi
-el: E410, Κομμι χαρουπιων, κόμμι γκουάρ
+el: E410, Κομμι χαρουπιων
 es: E410, Goma garrofín, Goma de garrofín, goma de algarrobo, Goma de semillas de algarrobo, goma de garrofina, goma garrofín peruana
 eu: E410, algarrobo-goma
 fi: E410, Karobikumi, Karobikumia
@@ -11665,7 +11667,7 @@ ca: E412, Goma de guar
 cs: E412, Guma guar, Guma cyamopsis, Guarová guma, Guaranová guma
 da: E412, Guargummi
 de: E412, Guarkernmehl, Cyamopsis-Gummi, Guaran, Guakernmehl, Guarkernmehl
-el: E412, Κομμι γκουαρ, Κόμμι κυάμοψης
+el: E412, Κομμι γκουαρ, Κόμμι κυάμοψης, κόμμι γκουάρ
 es: E412, Goma guar, Goma de guar, Goma de Cyamopsis, Goma de jaguar, Harina de guar
 et: E412, Guarkummi, guargummi
 fi: E412, Guarkumi, Cyamopsiskumi, Guarkumia, Cyamopsiskumia, guarjauho
@@ -11783,7 +11785,7 @@ ru: E414, Гуммиарабик
 sk: E414, Arabská guma
 sl: E414, Akacijeva guma, gumi arabikum
 sr: E414, akacija guma
-sv: E414, gummi arabicum, akaciagummi, gummiarabikum
+sv: E414, gummi arabicum, akaciagummi, gummiarabikum, arabiskt gummi
 tr: E414, Arap zamkı
 uk: E414, Гуміарабік
 uz: E414, Aqoqiyo
@@ -11952,7 +11954,7 @@ ca: E418, Goma gellan
 cs: E418, Guma gellan
 da: E418, Gellangummi
 de: E418, Gellan, E 418
-el: E418, Κομμι τζελαν
+el: E418, Κομμι τζελαν, κόμμι τζελάν
 es: E418, Goma gellan, goma gellana, goma gelana, goma de gelana
 et: E418, Gellankummi
 fi: E418, Gellaanikumi, Gellaanikumia, gellaani
@@ -13146,7 +13148,7 @@ wikidata:en: Q410537
 
 en: E445, Glycerol esters of wood rosin, Glycerol ester of wood rosin, glyceryl abietate, ester gum
 xx: E445
-bg: E445, Глицеролови естери на дървесна смола
+bg: E445, Глицеролови естери на дървесна смола, глицеролови естери на дървесни смоли
 ca: E445, Èster glicèrid de la colofònia de fusta
 cs: E445, Glycerolestery dřevných pryskyřic
 da: E445, Glycerolestere af fyrreharpiks
@@ -13525,7 +13527,7 @@ en: E450, Diphosphates, Pyrophosphate, diphosphate, E-450, e 450, e450 stabilize
 xx: E450
 ar: E450, ثنائي الفوسفات
 az: E450, Difosfat
-bg: E450, Дифосфат, дифосфати, стабилизатор E450
+bg: E450, Дифосфат, дифосфати, стабилизатор E450, натриев дифосфат
 ca: E450, Difosfat
 cs: E450, Difosfát, difosforečnany
 da: E450, diphosphater
@@ -13583,7 +13585,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Pyrophosphate
 en: E450(i), Disodium diphosphate, Sodium Acid Pyrophosphate, sapp, disodium dihydrogen pyrophosphate, disodium pyrophosphate, sodium acid pyrophosphate, disodium diphosphate, disodium dihydrogen diphosphate
 xx: E450(i)
 ar: E450(i), بيروفوسفات ثنائي الصوديوم
-bg: E450(i), Динатриев дифосфат
+bg: E450(i), Динатриев дифосфат, натриев кисел пирофосфат
 ca: E450(i), difosfat de disodi
 cs: E450(i)diphosphate-disodique, Dihydrogendifosforečnan disodný
 da: E450(i), Dinatriumdiphosphat
@@ -14500,7 +14502,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Cellulose
 # description:en:Microcrystalline cellulose (MCC) is a term for refined wood pulp and is used as a texturizer, an anti-caking agent, a fat substitute, an emulsifier, an extender, and a bulking agent in food production.
 
 < en: E460
-en: E460(i), Microcrystalline cellulose
+en: E460(i), Microcrystalline cellulose, Cellulose gel
 xx: E460(i)
 bg: E460(i), Микрокристална целулоза
 cs: E460(i), Mikrokrystalická celulosa
@@ -14754,7 +14756,7 @@ wikidata:en: Q18579463
 en: E466, Sodium carboxy methyl cellulose, sodium carboxymethylcellulose, carboxy methyl cellulose, Carboxymethylcellulose, cellulose gum, carboxymethyl cellulose, CMC, NaCMC
 xx: E466
 ar: E466, كربوكسي ميثيل السليولوز
-bg: E466, Натриева карбокси метил целулоза, карбокси метил целулоза, целулозна гума, CMC, NaCMC
+bg: E466, Натриева карбокси метил целулоза, карбокси метил целулоза, целулозна гума, CMC, NaCMC, карбоксиметил целулоза
 ca: E466, Carboximetil cel·lulosa sòdica, Carboximetil cel·lulosa, Carboximetilcellulosa sòdica
 cs: E466, Sodná sůl karboxymethylcelulosy, karboxymethylcelulosa, celulosová guma, CMC, NaCMC, Karboxymethylcelulóza, Karboxymetylcelulóza, Karboxymetylcelulosa, E 466
 da: E466, Natriumcarboxymethylcellulose, carboxymethylcellulose, Cellulosegummi
@@ -15498,7 +15500,7 @@ ca: E473, Sucroèster d'àcids grassos
 cs: E473, Estery sacharosy s mastnými kyselinami, Estery sacharosy
 da: E473, Saccharoseestere af fedtsyrer
 de: E473, Zuckerester von Speisefettsäuren, Saccharoseester, Zuckerester, E 473, Saccharoseester von Speisefettsäuren
-el: E473, Εστερες λιπαρων οξεων με σακχαροζη, Εστεροσάκχαρα
+el: E473, Εστερες λιπαρων οξεων με σακχαροζη, Εστεροσάκχαρα, εστέρες λιπαρών οξέων με σακχαρόζη
 es: E473, Sucroésteres de ácidos grasos, Sucroésteres, Ésteres de sacarosa de los ácidos grasos
 et: E473, Rasvhapete sahharoosestrid
 fi: E473, Rasvahappojen sakkaroosiesterit, Sakkaroosiesterit, Rasvahappojen sakkaroosiestereitä, Sakkaroosiestereitä
@@ -15603,7 +15605,7 @@ wikidata:en: Q18608931
 # origin:en:pork:en:maybe
 en: E475, Polyglycerol esters of fatty acids, Polyglycerol fatty acid esters
 xx: E475
-bg: E475, Полиглицеролови естери на мастни киселини
+bg: E475, Полиглицеролови естери на мастни киселини, полиглицеролови естери на мастните киселини
 ca: E475, Èster poliglicèrid d'àcids grassos
 cs: E475, Estery polyglycerolu s mastnými kyselinami
 da: E475, Polyglycerolestere af fedtsyrer
@@ -15778,7 +15780,7 @@ vegetarian:en: maybe
 
 en: E481, Sodium stearoyl-2-lactylate, Sodium stearoyl lactylate
 xx: E481
-bg: E481, Натриев стераоил-2-лактилат, Натриев стеароил лактилат
+bg: E481, Натриев стераоил-2-лактилат, Натриев стеароил лактилат, натриев стеароил 2 лактилат
 ca: E481, Estearoïl-2-lactilat de sodi, estearoïl-2-lactilat sòdic
 cs: E481, Stearoyl-2-mléčnan sodný, Stearoyllaktylát sodný
 da: E481, Natriumstearoyllactylat, Natriumstearoyllactylat
@@ -19634,7 +19636,7 @@ de: E621, Mononatriumglutamat, Natriumglutamat
 el: E621, Οξινο γλουταμινικο νατριο, Γλουταμινικό νάτριο
 eo: E621, ununatria L-glutamato
 es: E621, Glutamato monosódico, Glutamato de monosodio, Glutamato de sodio, Glutamato
-et: E621, Naatriumvesinikglutamaat, mononaatriumglutamaat
+et: E621, Naatriumvesinikglutamaat, mononaatriumglutamaat, naatriumvesinik glutamaat
 fa: E621, مونوسدیم گلوتامات
 fi: E621, Mononatriumglutamaatti, Natriumglutamaatti, Mononatriumglutamaattia, Natriumglutamaattia
 fr: E621, Glutamate monosodique, glutamate de sodium, monoglutamate de sodium, monosodium glutamate, sodium glutamate, GMS, C5H8NNaO4, 6106-04-3, 142-47-2, Glutamate
@@ -21015,7 +21017,7 @@ ru: E904, Шеллак
 sh: E904, Šelak
 sk: E904, Šelak, Bielený šelak
 sl: E904, Šelak, beljeni šelak
-sv: E904, Shellack, Blekt shellack, Schellack
+sv: E904, shellack, blekt shellack, schellack, shellac
 te: E904, లక్క
 th: E904, เชลแล็ก
 tl: E904, shellac
@@ -21025,12 +21027,12 @@ vi: E904, Sơn cánh kiến
 zh: E904, 蟲膠
 #nds:E904, Schellack
 # yue:E904, 士叻
-e_number:en: 904
 #synchronised with wikidata 21-08-2020
+description:en: SHELLAC is a resin secreted by the female lac bug, on trees in the forests of India and Thailand. It is processed and sold as dry flakes (pictured) and dissolved in alcohol to make liquid shellac, which is used as a brush-on colorant, food glaze and wood finish.
+e_number:en: 904
 vegan:en: no
 vegetarian:en: no
 wikidata:en: Q429659
-# description:en:SHELLAC is a resin secreted by the female lac bug, on trees in the forests of India and Thailand. It is processed and sold as dry flakes (pictured) and dissolved in alcohol to make liquid shellac, which is used as a brush-on colorant, food glaze and wood finish.
 wikipedia:en: https://en.wikipedia.org/wiki/Shellac
 
 en: E905, Synthetic wax, Hydrocarbon wax, Fischer-Tropsch wax
@@ -23612,7 +23614,7 @@ pt: E954, Sacarina e seus sais de sódio potássio e cálcio, sacarina
 ro: E954, Saccharin and its na. k and ca salts, zaharină, zaharine, zaharinat de sodiu, zaharină sodică
 ru: E954, сахарин, Натрия сахаринат, сахаринат натрия
 sh: E954, saharin
-sk: E954, Sacharín a jeho soli na k a ca, sacharín
+sk: E954, Sacharín a jeho soli na k a ca, sacharín, sacharín sodný
 sl: E954, Saharin in njegove natrijeve kalijeve in kalcijeve soli, saharin
 sr: E954, сахарин
 sv: E954, sackarin, sackarinat, sackarinater, natriumsackarin
@@ -23951,7 +23953,7 @@ en: E960a, Steviol glycosides from Stevia
 xx: E960a
 ar: E960a, جليكوسيدات ستيفيول من ستيفيا
 az: E960a, Steviyadan Steviol qlikozidləri
-bg: E960a, Стевиол гликозиди от Стевия
+bg: E960a, Стевиол гликозиди от Стевия, стевиолови гликозиди от стевия
 ca: E960a, Glicòsids d'esteviol procedents d'estèvia
 cs: E960a, Steviol glykosidy ze Stévie
 da: E960a, Steviolglycosider fra Stevia

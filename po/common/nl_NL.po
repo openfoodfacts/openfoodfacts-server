@@ -692,7 +692,7 @@ msgstr "Doneer aan Open Food Facts"
 
 msgctxt "donate_link"
 msgid "https://world.openfoodfacts.org/donate-to-open-food-facts"
-msgstr "https://world-nl.openfoodfacts.org/doneer-aan-open-food-facts-nl"
+msgstr "https://nl.openfoodfacts.org/donate-to-open-food-facts"
 
 msgctxt "ecological_data_table"
 msgid "Ecological footprint"
@@ -1092,11 +1092,11 @@ msgstr "https://world-nl.openpetfoodfacts.org"
 # Do not translate Open Prices
 msgctxt "footer_op"
 msgid "Open Prices"
-msgstr "Open Prices"
+msgstr ""
 
 msgctxt "footer_op_link"
 msgid "https://prices.openfoodfacts.org/"
-msgstr "https://prices.openfoodfacts.org/"
+msgstr ""
 
 msgctxt "footer_pro"
 msgid "Open Food Facts for Producers"
@@ -1554,6 +1554,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/ontdek"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Terug"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr "Zoek een land…"
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "Missie: "
@@ -1745,7 +1753,7 @@ msgstr "Mediaan"
 
 msgctxt "nutrition_data_per_90"
 msgid "90th centile"
-msgstr "90e percentiel"
+msgstr "90<sup>e</sup> percentiel"
 
 msgctxt "nutrition_data_per_95"
 msgid "95<sup>th</sup> centile"
@@ -3122,6 +3130,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d producten met %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "De Europese Autoriteit voor voedselveiligheid (EFSA) heeft vastgesteld dat geen enkele bevolkingsgroep meer dan 5% van de leden het risico loopt meer te consumeren dan de aanvaardbare dagelijkse inname van <tag>."
@@ -3181,6 +3193,10 @@ msgstr "50% van de mensen of meer"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr "Lees meer op Wikipedia"
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4316,11 +4332,6 @@ msgstr "Wij hebben jouw steun nodig!"
 msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Doneer Alstublieft"
-
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr "Van <b>Open Food Facts</b>, de vrije voedseldatabase · sinds 2012 opgebouwd door vrijwilligers · gegevens hergebruikt door meer dan {apps_count} apps"
 
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
@@ -5468,7 +5479,7 @@ msgstr "Geen ingrediënt geassocieerd met een ontbossingsrisico."
 
 msgctxt "attribute_forest_footprint_b_description"
 msgid "Presence of one or more ingredients at risk of deforestation, but low risk given their quantity, origin and/or labels."
-msgstr "Aanwezigheid van een of meer ingrediënten met ontbossingsrisico, maar laag risico gezien de hoeveelheid, herkomst en/of labels."
+msgstr "Aanwezigheid van een of meer ingrediënten die risico lopen op ontbossing, maar een laag risico gezien hun hoeveelheid, herkomst en/of etikettering."
 
 msgctxt "attribute_forest_footprint_c_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with moderate risk given their quantity, origin and/or labels."
@@ -5484,7 +5495,7 @@ msgstr "Bosvoetafdruk niet berekend"
 
 msgctxt "attribute_forest_footprint_not_computed_description"
 msgid "Potential deforestation risk but not yet computed."
-msgstr "Potentieel ontbossingsrisico, maar nog niet berekend."
+msgstr "Potentieel risico op ontbossing, maar nog niet berekend."
 
 msgctxt "attribute_forest_footprint_a_description_short"
 msgid "No deforestation risk"
@@ -5504,7 +5515,7 @@ msgstr "Groot ontbossing risico"
 
 msgctxt "attribute_forest_footprint_not_computed_description_short"
 msgid "Potential deforestation risk not computed"
-msgstr "Potentieel ontbossingsrisico niet berekend"
+msgstr "Het potentiële risico op ontbossing is niet berekend."
 
 msgctxt "attribute_forest_footprint_unknown_title"
 msgid "Forest Footprint not available"
@@ -6315,6 +6326,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score niet van toepassing op deze productcategorie."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "Productcategorie moet gespecificeerd worden om de Nutri-Score te berekenen."
@@ -6589,7 +6605,7 @@ msgstr "Fase"
 
 msgctxt "environmental_cost_points_for_100g"
 msgid "Points for 100 g"
-msgstr "Punten voor 100 g"
+msgstr "Punten per 100 g"
 
 msgctxt "environmental_cost_points_for_100ml"
 msgid "Points for 100 ml"
@@ -6643,6 +6659,102 @@ msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "Totaal"
 
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr "Andere fasen"
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Delen"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr "Totale impact"
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr "Impact van elk ingrediënt"
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr "Productie, verwerking en transport van elk ingrediënt. Verpakking, distributie en gebruik worden voor het gehele product meegerekend."
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr "Ingrediënt"
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr "Hoeveelheid (g)"
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr "Overige ingrediënten ({number})"
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr "Positieve impact: ecosysteemdiensten"
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr "-{points} punten"
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr "Ecosysteemdienst"
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr "Heggen"
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr "Perceeloppervlakte"
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr "Gewasdiversiteit"
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr "Ingrediënten betrokken:"
+
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
@@ -6687,7 +6799,7 @@ msgstr "Kun je de ingrediëntenlijst toevoegen?"
 
 msgctxt "actions_add_nutrition_facts"
 msgid "Could you add the nutrition facts?"
-msgstr "Kun je de voedingswaarden toevoegen?"
+msgstr "Kunt u de voedingswaarden toevoegen?"
 
 msgctxt "actions_to_compute_nutriscore"
 msgid "Could you add the information needed to compute the Nutri-Score?"
@@ -7815,9 +7927,9 @@ msgctxt "f_add_product_to_our_database"
 msgid "Is {barcode} the barcode of a product you have? If so, please add it to the database. It only takes a few minutes."
 msgstr "Is {barcode} de streepjescode van een product dat u heeft? Zo ja, voeg deze dan toe aan de database. Het kost maar een paar minuten."
 
-# Please change get-it-on-nl.svg to get-it-on-XX.svg. check the url https://static.openfoodfacts.org/images/misc/f-droid/svg/get-it-on-XX.svg
+# Please change get-it-on-en.svg to get-it-on-XX.svg. check the url https://static.openfoodfacts.org/images/misc/f-droid/svg/get-it-on-XX.svg
 msgctxt "f_droid_app_icon_url"
-msgid "/images/misc/f-droid/svg/get-it-on-nl.svg"
+msgid "/images/misc/f-droid/svg/get-it-on-en.svg"
 msgstr "/images/misc/f-droid/svg/get-it-on-nl.svg"
 
 msgctxt "f_droid_app_icon_alt_text"
@@ -8252,7 +8364,7 @@ msgstr "Hoofd ingrediënt"
 
 msgctxt "forest_footprint_2026_origin_footprint"
 msgid "Forest Footprint for the origin"
-msgstr "Bosvoetafdruk voor de herkomst"
+msgstr "Bosvoetafdruk voor de oorsprong"
 
 msgctxt "forest_footprint_2026_label"
 msgid "Label"
@@ -8264,19 +8376,19 @@ msgstr "Onbekend"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_cocoa"
 msgid "Cocoa production, concentrated mainly in West Africa, contributes significantly to deforestation. For example, Côte d'Ivoire, the leading cocoa-producing country, has lost 90% of its forests since the 1960s."
-msgstr "De cacaoproductie, die voornamelijk geconcentreerd is in West-Afrika, draagt aanzienlijk bij aan ontbossing. Zo heeft Ivoorkust, het belangrijkste cacaoproducerende land, sinds de jaren zestig 90% van zijn bossen verloren."
+msgstr "De cacaoproductie, die zich voornamelijk in West-Afrika concentreert, draagt aanzienlijk bij aan ontbossing. Zo heeft Ivoorkust, het belangrijkste cacaoproducerende land, sinds de jaren zestig 90% van zijn bossen verloren."
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_palm_oil"
 msgid "Palm oil production, concentrated mainly in Indonesia and Malaysia, contributes significantly to deforestation. Borneo has lost more than half of its forests since the 1970s."
-msgstr "De palmolieproductie, die voornamelijk in Indonesië en Maleisië geconcentreerd is, draagt aanzienlijk bij aan ontbossing. Borneo heeft sinds de jaren zeventig meer dan de helft van zijn bossen verloren."
+msgstr "De palmolieproductie, die zich voornamelijk in Indonesië en Maleisië concentreert, draagt aanzienlijk bij aan ontbossing. Borneo heeft sinds de jaren zeventig meer dan de helft van zijn bossen verloren."
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_coffee"
 msgid "Coffee cultivation, concentrated mainly in Central and South America and Southeast Asia, is responsible for 130,000 hectares of deforestation each year since 2000."
-msgstr "De koffieteelt, die voornamelijk geconcentreerd is in Midden- en Zuid-Amerika en Zuidoost-Azië, is sinds 2000 verantwoordelijk voor 130.000 hectare ontbossing per jaar."
+msgstr "De koffieteelt, die zich voornamelijk concentreert in Midden- en Zuid-Amerika en Zuidoost-Azië, is sinds 2000 verantwoordelijk voor de ontbossing van 130.000 hectare per jaar."
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_chicken_and_eggs"
 msgid "Chicken and egg production, even when raised in France, contributes significantly to deforestation through their feed: soy. France imports two-thirds of its soy from Brazil, where its cultivation contributes to the destruction of the Amazon."
-msgstr "De productie van kip en eieren, zelfs wanneer ze in Frankrijk worden gehouden, draagt aanzienlijk bij aan ontbossing via hun voer: soja. Frankrijk importeert twee derde van zijn soja uit Brazilië, waar de teelt bijdraagt aan de vernietiging van de Amazone."
+msgstr "De productie van kip en eieren, zelfs wanneer deze in Frankrijk wordt gehuisvest, draagt aanzienlijk bij aan ontbossing door het voer dat ervoor wordt gebruikt: soja. Frankrijk importeert 2/3 van zijn soja uit Brazilië, waar de teelt ervan bijdraagt aan de vernietiging van het Amazonegebied."
 
 msgctxt "forest_footprint_2026_labels_description"
 msgid "The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers."
@@ -8285,6 +8397,10 @@ msgstr "De aanwezigheid van bepaalde keurmerken kan het risico op ontbossing aan
 msgctxt "related_categories"
 msgid "Related categories"
 msgstr "Gerelateerde categorieën"
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr "Waarom de NOVA-groep van sommige producten onbekend is"
 
 msgctxt "product_history_revision"
 msgid "Revision"
@@ -8308,7 +8424,7 @@ msgstr "Reactie"
 
 msgctxt "product_history_most_recent_changes"
 msgid "Only the most recent changes are shown."
-msgstr "Alleen de meest recente wijzigingen worden getoond."
+msgstr "Alleen de meest recente wijzigingen worden weergegeven."
 
 msgctxt "product_history_see_full_history"
 msgid "See the full changes history"
@@ -8316,7 +8432,7 @@ msgstr "Bekijk de volledige wijzigingsgeschiedenis"
 
 msgctxt "google_drive_import_title"
 msgid "Import photos from a Google Drive folder"
-msgstr "Foto's importeren uit een Google Drive-map"
+msgstr "Foto's importeren vanuit een Google Drive-map"
 
 msgctxt "google_drive_import_description"
 msgid "Share the Google Drive folder with \"Anyone with the link\", then copy its URL below. The photos of the folder and of its subfolders are processed in the order of their file names: a photo that does not have a barcode in its file name or in the image is added to the product of the previous photo."
@@ -8324,19 +8440,19 @@ msgstr ""
 
 msgctxt "google_drive_folder_url"
 msgid "Google Drive folder URL"
-msgstr "URL van Google Drive-map"
+msgstr "Google Drive-map-URL"
 
 msgctxt "google_drive_import_button"
 msgid "Import the photos"
-msgstr "Foto's importeren"
+msgstr "Importeer de foto's"
 
 msgctxt "google_drive_invalid_folder_url"
 msgid "This is not the URL of a Google Drive folder."
-msgstr "Dit is geen URL van een Google Drive-map."
+msgstr "Dit is niet de URL van een Google Drive-map."
 
 msgctxt "google_drive_no_api_key"
 msgid "Importing photos from Google Drive is not available: no Google Drive API key is configured on this server."
-msgstr "Foto's importeren uit Google Drive is niet beschikbaar: er is geen Google Drive API-sleutel geconfigureerd op deze server."
+msgstr "Het importeren van foto's vanuit Google Drive is niet mogelijk: er is geen Google Drive API-sleutel geconfigureerd op deze server."
 
 msgctxt "google_drive_folder_not_found"
 msgid "The Google Drive folder could not be found. Check that it is shared with \"Anyone with the link\"."
@@ -8348,11 +8464,11 @@ msgstr "De Google Drive-map bevat te veel bestanden."
 
 msgctxt "google_drive_api_error"
 msgid "Google Drive returned an error."
-msgstr "Google Drive heeft een fout geretourneerd."
+msgstr "Google Drive gaf een foutmelding."
 
 msgctxt "google_drive_import_listing"
 msgid "Listing the photos of the folder..."
-msgstr "Foto's in de map worden weergegeven..."
+msgstr "De foto's in de map weergeven..."
 
 msgctxt "google_drive_import_photos_in_folder"
 msgid "Photos in the folder"
@@ -8360,15 +8476,15 @@ msgstr "Foto's in de map"
 
 msgctxt "google_drive_import_skipped_files"
 msgid "Files that are not photos (e.g. videos), not imported"
-msgstr "Bestanden die geen foto's zijn (bijv. video's), niet geïmporteerd"
+msgstr "Bestanden die geen foto's zijn (bijvoorbeeld video's) worden niet geïmporteerd."
 
 msgctxt "google_drive_import_max_images"
 msgid "The folder contains too many photos, only the first ones are imported"
-msgstr "De map bevat te veel foto's, alleen de eerste worden geïmporteerd"
+msgstr "De map bevat te veel foto's; alleen de eerste foto's worden geïmporteerd."
 
 msgctxt "google_drive_import_photos_processed"
 msgid "Photos processed"
-msgstr "Verwerkte foto's"
+msgstr "Foto's verwerkt"
 
 msgctxt "job_not_found"
 msgid "The photo import job could not be found."
@@ -8388,4 +8504,5 @@ msgstr "Onbekende actie."
 
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
-msgstr "Er is al een import van foto's uit Google Drive bezig. Je kunt een nieuwe starten wanneer deze is voltooid."
+msgstr "Het importeren van foto's vanuit Google Drive is al bezig. Je kunt een nieuwe import starten zodra deze is voltooid."
+
