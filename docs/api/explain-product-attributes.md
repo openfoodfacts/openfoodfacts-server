@@ -39,7 +39,7 @@ Product Attributes are organized in sections:
   - Vegan
   - Vegetarian
   - Palm oil
-  - Unwanted ingredients (unwanted ingredients are specified by the user)
+  - Unwanted ingredients (user-specified list of ingredients to avoid; requires API v3.4+)
 - Labels
   - Organic
   - Fair trade
@@ -90,6 +90,10 @@ Apps can request Product Attributes through API queries (`/api/v3/product` or `/
 
 In September 2025, we introduced support for attributes that can be configured with parameters. The first is the **Unwanted ingredients** attribute that takes a list of canonical ingredients as a parameter.
 
+This feature is available on both:
+- **Open Food Facts** (food products): for filtering out unwanted ingredients based on dietary preferences, allergies, or personal choices
+- **Open Beauty Facts** (cosmetic products): for identifying unwanted ingredients in cosmetics
+
 In order not to break existing clients, this attribute is listed in the response of the API `/api/v3.4/attribute_groups` only when the version is at least 3.4:
 
 ```json
@@ -117,9 +121,13 @@ In order not to break existing clients, this attribute is listed in the response
 
 The response above indicates that the **Unwanted ingredients** attribute needs a `attribute_unwanted_ingredients_tags` parameter which is a list of comma separated canonical ingredients tags (e.g. "en:garlic,en:kiwi")
 
+##### Sending unwanted ingredients in requests
+
 This parameter can be sent in product read and search requests in 2 ways:
 - as a cookie with the name `attribute_unwanted_ingredients_tags`: this is used in particular on the website so that we do not have URLs with an extra query parameter.
 - as a query parameter in the URL (e.g. ?attribute_unwanted_ingredients_tags=en:garlic,en:kiwi)
+
+For detailed examples, ingredient suggestion endpoints, and response formats, see [How to implement the unwanted ingredients attribute](./how-to-implement-unwanted-ingredients-attribute.md).
 
 ### Response
 
