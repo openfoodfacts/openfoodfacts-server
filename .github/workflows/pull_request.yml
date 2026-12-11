@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
   # needed to pull the backend-deps image built by build_backend
   packages: read
 
