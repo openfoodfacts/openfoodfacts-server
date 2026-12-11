@@ -64,6 +64,65 @@ for my $case (
 	is([map {$_->{id}} @{$parent->{ingredients}}], \@child_ids, "$text children compose with its generic name");
 }
 
+# An allergen after a "from", "of" or "contains" word is an allergen indication, not a sub-ingredient
+for my $case (
+	['en', 'whey powder (from milk)', 'en:whey-powder', 'en:milk'],
+	['en', 'lactose (from milk)', 'en:lactose', 'en:milk'],
+	['pl', 'serwatka w proszku (z mleka)', 'en:whey-powder', 'en:milk'],
+	['da', 'vallepulver (af MÆLK)', 'en:whey-powder', 'en:milk'],
+	['sv', 'vasslepulver (från mjölk)', 'en:whey-powder', 'en:milk'],
+	['de', 'Molkenpulver (aus Milch)', 'en:whey-powder', 'en:milk'],
+	# a "from" word that ends with an apostrophe is directly followed by the allergen
+	['it', "tuorlo (dall'uovo)", 'en:egg-yolk', 'en:eggs'],
+	)
+{
+	my ($lc, $text, $parent_id, $allergen_id) = @$case;
+	my $product = {lc => $lc, ingredients_text => $text};
+	parse_ingredients_text_service($product, {}, []);
+	my $parent = $product->{ingredients}[0];
+	is($parent->{id}, $parent_id, "$text keeps its parent");
+	is($parent->{ingredients}, undef, "$text has no sub-ingredient");
+	like($product->{allergens_from_ingredients}, qr/$allergen_id/, "$text: $allergen_id is an allergen");
+}
+
+# A sub-ingredient after a "from" word that tells the ingredients analysis more than the parent is kept
+for my $case (
+	# lecithin is maybe vegetarian, soy lecithin is vegetarian
+	['pl', 'cukier, lecytyna (z soi)', 'en:soya', 'en:vegetarian'],
+	# vegetable oil may contain palm oil, soy oil does not
+	['en', 'sugar, vegetable oil (from soya)', 'en:soya', 'en:palm-oil-free'],
+	# lecithin is maybe vegan, egg lecithin is not vegan
+	['en', 'sugar, lecithin (from egg)', 'en:egg', 'en:non-vegan'],
+	)
+{
+	my ($lc, $text, $child_id, $analysis_tag) = @$case;
+	my $product = {lc => $lc, ingredients_text => $text};
+	extract_ingredients_from_text($product);
+	my $parent = $product->{ingredients}[1];
+	is($parent->{ingredients}[0]{id}, $child_id, "$text: child is $child_id");
+	ok((grep {$_ eq $analysis_tag} @{$product->{ingredients_analysis_tags}}), "$text is $analysis_tag")
+		or diag("ingredients_analysis_tags: @{$product->{ingredients_analysis_tags}}");
+}
+
+# Parents still compose with their children
+for my $case (
+	# a "from" word before a non-allergen still lets the parent compose with its child
+	['en', 'starch (from wheat)', 'en:starch', 'en:wheat-starch'],
+	# a more specific parent can still refine a broader child
+	['nl', 'E500i (e500)', 'en:e500i', 'en:e500i'],
+	# category parents still compose with their children
+	['en', 'vegetable oil (palm, rapeseed)', 'en:vegetable-oil', 'en:palm-oil'],
+	['fr', 'jus (pomme)', 'en:juice', 'en:apple-juice'],
+	)
+{
+	my ($lc, $text, $parent_id, $child_id) = @$case;
+	my $product = {lc => $lc, ingredients_text => $text};
+	parse_ingredients_text_service($product, {}, []);
+	my $parent = $product->{ingredients}[0];
+	is($parent->{id}, $parent_id, "$text keeps its parent");
+	is($parent->{ingredients}[0]{id}, $child_id, "$text: child is $child_id");
+}
+
 for my $case (
 	['lait origine France', 'en:milk', 'en:france'],
 	['lait entier origine France', 'en:whole-milk', 'en:france'],
