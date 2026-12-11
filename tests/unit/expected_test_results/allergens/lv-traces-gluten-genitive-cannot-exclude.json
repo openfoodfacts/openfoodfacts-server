@@ -1,0 +1,215 @@
+{
+   "allergens_tags" : [],
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 56.25,
+         "percent_max" : 100,
+         "percent_min" : 12.5,
+         "text" : "Cukurs",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "16030",
+         "ecobalyse_id" : "0ea5f5a0-51d9-41da-9ac4-cb60f3ddb86c",
+         "ecobalyse_name" : "Beurre de cacao par défaut -2025-",
+         "from_palm_oil" : "no",
+         "id" : "en:cocoa-butter",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.875,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "kakao sviests",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.9375,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "sāls",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "lv:lipekļa un olu daļiņas",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 5.46875,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "lipekļa un olu daļiņas"
+      },
+      {
+         "id" : "lv:Ražots darba vidē",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 2.734375,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "Ražots darba vidē"
+      },
+      {
+         "id" : "lv:lipekļa",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 1.3671875,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "lipekļa"
+      },
+      {
+         "id" : "lv:piena produktu",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 0.68359375,
+         "percent_max" : 14.2857142857143,
+         "percent_min" : 0,
+         "text" : "piena produktu"
+      },
+      {
+         "id" : "lv:sezama sēklu) ietekmi",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 0.68359375,
+         "percent_max" : 12.5,
+         "percent_min" : 0,
+         "text" : "sezama sēklu) ietekmi"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil-content-unknown" : [
+         "lv:lipekļa un olu daļiņas",
+         "lv:Ražots darba vidē",
+         "lv:lipekļa",
+         "lv:piena produktu",
+         "lv:sezama sēklu) ietekmi"
+      ],
+      "en:vegan-status-unknown" : [
+         "lv:lipekļa un olu daļiņas",
+         "lv:Ražots darba vidē",
+         "lv:lipekļa",
+         "lv:piena produktu",
+         "lv:sezama sēklu) ietekmi"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "lv:lipekļa un olu daļiņas",
+         "lv:Ražots darba vidē",
+         "lv:lipekļa",
+         "lv:piena produktu",
+         "lv:sezama sēklu) ietekmi"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "lv",
+   "ingredients_n" : 8,
+   "ingredients_n_tags" : [
+      "8",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:cocoa-butter",
+      "en:salt",
+      "lv:lipekļa un olu daļiņas",
+      "lv:Ražots darba vidē",
+      "lv:lipekļa",
+      "lv:piena produktu",
+      "lv:sezama sēklu) ietekmi"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:cocoa-butter",
+      "en:cocoa",
+      "en:vegetable-fat",
+      "en:plant",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:salt",
+      "lv:lipekļa un olu daļiņas",
+      "lv:Ražots darba vidē",
+      "lv:lipekļa",
+      "lv:piena produktu",
+      "lv:sezama sēklu) ietekmi"
+   ],
+   "ingredients_text" : "Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi.",
+   "ingredients_text_lv" : "Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi.",
+   "ingredients_text_with_allergens" : "Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un <span class=\"allergen\">olu</span> daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (<span class=\"allergen\">riekstu</span>, lipekļa, piena produktu, <span class=\"allergen\">sezama sēklu</span>) ietekmi.",
+   "ingredients_text_with_allergens_lv" : "Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un <span class=\"allergen\">olu</span> daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (<span class=\"allergen\">riekstu</span>, lipekļa, piena produktu, <span class=\"allergen\">sezama sēklu</span>) ietekmi.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 8,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "lv:Ražots darba vidē",
+      "lv:lipekļa",
+      "lv:lipekļa un olu daļiņas",
+      "lv:piena produktu",
+      "lv:sezama sēklu) ietekmi"
+   ],
+   "ingredients_without_ciqual_codes_n" : 5,
+   "ingredients_without_ecobalyse_ids" : [
+      "lv:Ražots darba vidē",
+      "lv:lipekļa",
+      "lv:lipekļa un olu daļiņas",
+      "lv:piena produktu",
+      "lv:sezama sēklu) ietekmi"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 5,
+   "known_ingredients_n" : 3,
+   "lang" : "lv",
+   "languages" : {
+      "en:latvian" : 1
+   },
+   "languages_codes" : {
+      "lv" : 1
+   },
+   "languages_hierarchy" : [
+      "en:latvian"
+   ],
+   "languages_tags" : [
+      "en:latvian",
+      "en:1"
+   ],
+   "lc" : "lv",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "tags_sources" : {
+      "allergens" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : []
+         }
+      },
+      "traces" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:eggs",
+               "en:nuts",
+               "en:sesame-seeds"
+            ]
+         }
+      }
+   },
+   "traces_tags" : [
+      "en:eggs",
+      "en:nuts",
+      "en:sesame-seeds"
+   ],
+   "unknown_ingredients_n" : 5
+}

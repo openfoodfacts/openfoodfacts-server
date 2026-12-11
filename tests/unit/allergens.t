@@ -415,6 +415,17 @@ my @tests = (
 		}
 	],
 
+	# Latvian traces: genitive "lipekļa" (gluten) followed by another allergen, "nevar izslēgt alergēnu" (cannot exclude allergens)
+	[
+		'lv-traces-gluten-genitive-cannot-exclude',
+		{
+			lc => "lv",
+			lang => "lv",
+			ingredients_text_lv =>
+				"Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi."
+		}
+	],
+
 	# Lithuanian traces: "Gali turėti", trailing "pėdsakų", "kitų", "produktų"
 	[
 		'lt-traces',
@@ -546,6 +557,48 @@ my @tests = (
 			lc => "sv",
 			lang => "sv",
 			ingredients_text_sv => "socker, salt. Kan innehålla spår av selleri, sötmandel, kamutvete, pistaschnöt."
+		}
+	],
+	# "may contain" without "traces"
+	[
+		'sl-may-contain-without-traces',
+		{
+			lc => "sl",
+			lang => "sl",
+			ingredients_text_sl => "Sladkor, kakavovo maslo. Lahko vsebuje mleko."
+		}
+	],
+	[
+		'el-may-contain-without-traces',
+		{
+			lc => "el",
+			lang => "el",
+			ingredients_text_el => "Ζάχαρη, βούτυρο κακάο. Μπορεί να περιέχει γάλα."
+		}
+	],
+	[
+		'de-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Gewürze (enthält Senf)."
+		}
+	],
+	[
+		'de-may-contain-starting-like-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Kakaobutter. Enthält möglicherweise Milch."
+		}
+	],
+	# a word before the "may contain" phrase
+	[
+		'cs-word-before-may-contain',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
 		}
 	]
 );

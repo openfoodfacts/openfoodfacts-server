@@ -2325,6 +2325,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"подправки и екстракти от подправки, жива закваска, слънчогледов тахан, млечен продукт, ароматизатор, ароматизатори, лимец, пушек от букова дървесина, жива ръжена закваска, яйца от кокошки, нискомаслено какао, обезмаслено какао, сух пшеничен квас, кувертюр, какаов кувертюр, кашкавал, обезмаслено какао на прах, каротени, e472е, в6, в12, в1, в5, в9. може да съдържа следи от мляко, млечен продукт.",
 		}
 	],
+	[
+		'en-india-frequent-unknown-ingredients',
+		{
+			lc => "en",
+			ingredients_text =>
+				"Bengal gram flour (besan), split pulse moong (moong dal), split pulse bengal gram (chana dal), moth dal, vanaspati, choco chips, popping corn, schezwan pepper",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
