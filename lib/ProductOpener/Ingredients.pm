@@ -8924,6 +8924,81 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	$text = develop_ingredients_categories_and_types($ingredients_lc, $text);
 
+	# vitamines A, B1, B2, B5, B6, B9, B12, C, D, H, PP et E
+	# vitamines (A, B1, B2, B5, B6, B9, B12, C, D, H, PP et E)
+
+	my @vitaminssuffixes = (
+		"a", "rétinol", "b", "b1",
+		"b2", "b3", "b4", "b5",
+		"b6", "b7", "b8", "b9",
+		"b10", "b11", "b12", "thiamine",
+		"riboflavine", "niacine", "pyridoxine", "cobalamine",
+		"biotine", "acide pantothénique", "acide folique", "c",
+		"acide ascorbique", "d", "d2", "d3",
+		"cholécalciférol", "e", "tocophérol", "alphatocophérol",
+		"alpha-tocophérol", "f", "h", "k",
+		"k1", "k2", "k3", "p",
+		"pp",
+	);
+	my $vitaminsprefixregexp = "vit|vit\.|vitamine|vitamines";
+
+	# Add synonyms in target language
+	if (defined $translations_to{vitamins}) {
+		foreach my $vitamin (keys %{$translations_to{vitamins}}) {
+			if (defined $translations_to{vitamins}{$vitamin}{$ingredients_lc}) {
+				my $vitamin_translation = $translations_to{vitamins}{$vitamin}{$ingredients_lc};
+				push @vitaminssuffixes, $vitamin_translation;
+				my $vitamin_translation_id = get_string_id_for_lang($ingredients_lc, $vitamin_translation);
+				if (
+					defined $synonyms_for{vitamins}
+					and defined $synonyms_for{vitamins}{$ingredients_lc}
+					and defined $synonyms_for{vitamins}{$ingredients_lc}{$vitamin_translation_id}
+				)
+				{
+					foreach my $synonym (@{$synonyms_for{vitamins}{$ingredients_lc}{$vitamin_translation_id}}) {
+	                 push @vitaminssuffixes, $synonym if defined $synonym && length $synonym;
+                    }
+				}
+			}
+		}
+	}
+
+	# Add synonyms in target language
+	my $vitamin_in_lc
+		= get_string_id_for_lang($ingredients_lc, display_taxonomy_tag($ingredients_lc, "ingredients", "en:vitamins"));
+	$vitamin_in_lc =~ s/^\w\w://;
+
+	if (    (defined $synonyms_for{ingredients})
+		and (defined $synonyms_for{ingredients}{$ingredients_lc})
+		and (defined $synonyms_for{ingredients}{$ingredients_lc}{$vitamin_in_lc}))
+	{
+		foreach my $synonym (@{$synonyms_for{ingredients}{$ingredients_lc}{$vitamin_in_lc}}) {
+			$vitaminsprefixregexp .= '|' . $synonym;
+		}
+	}
+
+	my $vitaminssuffixregexp = "";
+	foreach my $suffix (@vitaminssuffixes) {
+		$vitaminssuffixregexp .= '|' . $suffix;
+		# vitamines [E, thiamine (B1), riboflavine (B2), B6, acide folique)].
+		# -> also put (B1)
+		$vitaminssuffixregexp .= '|\(' . $suffix . '\)';
+
+		my $unaccented_suffix = unac_string_perl($suffix);
+		if ($unaccented_suffix ne $suffix) {
+			$vitaminssuffixregexp .= '|' . $unaccented_suffix;
+		}
+		if ($suffix =~ /[a-z]\d/) {
+
+			$suffix =~ s/([a-z])(\d)/$1 $2/;
+			$vitaminssuffixregexp .= '|' . $suffix;
+			$suffix =~ s/ /-/;
+			$vitaminssuffixregexp .= '|' . $suffix;
+
+		}
+
+	}
+	$vitaminssuffixregexp =~ s/^\|//;
 	# "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
 	$text = develop_dash_abbreviated_compound_words($ingredients_lc, $text, $and_without_spaces);
 
@@ -8932,16 +9007,8 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	# vitamines (B1, acide folique (B9)) <-- we need to match (B9) which is not followed by a \b boundary, hence the ((\s?((\)|\]))|\b)) in the regexp below
 
-	my $vitamins_regexp
-		= compiled_regexp('('
-			. $vitaminsprefixregexp
-			. ')(:|\(|\[|\s)+((('
-			. $vitaminssuffixregexp
-			. ')(\s|\/| \/ | - |,|, |'
-			. $vitamins_and . ')+)+('
-			. $vitaminssuffixregexp
-			. '))((\s?((\)|\]))|\b))');
-	$text =~ s/$vitamins_regexp/normalize_vitamins_enumeration($ingredients_lc,$3)/eg;
+	$text
+		=~ s/($vitaminsprefixregexp)(:|\(|\[| )+((($vitaminssuffixregexp)( |\/| \/ | - |,|, |$and)+)+($vitaminssuffixregexp))((\s?((\)|\]))|\b(?!-)))/normalize_vitamins_enumeration($ingredients_lc,$3)/ieg;
 
 	# Allergens and traces
 	# Traces de lait, d'oeufs et de soja.

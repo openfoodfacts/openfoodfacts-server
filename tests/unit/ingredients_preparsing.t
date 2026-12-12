@@ -350,6 +350,11 @@ my @tests = (
 		ingredients_text => 'Vitamiinit (B1, B2, B6)'
 	},
 	{
+		id => '235',
+		lc => 'fi',
+		ingredients_text => 'vitamiinit (pantoteenihappo, B6-vitamiini, biotiini, B12-vitamiini)'
+	},
+	{
 		id => '61',
 		lc => 'fi',
 		ingredients_text => 'mansikat 30%'
