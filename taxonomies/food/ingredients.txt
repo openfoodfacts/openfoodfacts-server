@@ -16513,7 +16513,7 @@ it: oli vegetali non idrogenati
 
 < en: hydrogenated oil
 < en: vegetable oil
-en: hydrogenated vegetable oil
+en: hydrogenated vegetable oil, vanaspati
 da: hærdet vegetabilsk olie
 de: pflanzliches Öl gehärtet
 es: aceite vegetal hidrogenado
@@ -17867,7 +17867,8 @@ sk: kokosový tuk
 sl: kokosova maščoba
 sr: kokosova mast, kokosova
 sv: kokosfett, kokosnötfett, kokosnöt fett
-agribalyse_food_code:en: 16040
+agribalyse_proxy_food_code:en: 16060
+agribalyse_proxy_food_name:fr: Huile ou graisse de coco (coprah), raffinée
 ciqual_food_code:en: 16040
 ciqual_food_name:en: Coconut fat or oil
 ciqual_food_name:fr: Huile ou graisse de coco, sans précision
@@ -20217,7 +20218,7 @@ pt: vinagre de álcool
 ro: oțet de alcool, oțet din alcool, oțet din alcool etilic
 sl: alkoholni kis
 sr: alkoholno sirće
-sv: ättiksprit
+sv: ättiksprit, alkohol vinäger
 ecobalyse_alias:en: vinegar-alcohol-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: DIVERS
@@ -20619,7 +20620,7 @@ bo: ཨ་རག་ཉིང་ཁུ།
 br: Etanol
 bs: Etanol
 ca: Etanol
-cs: ethanol
+cs: ethanol, ethylalkohol
 cy: Ethanol
 da: Ethanol
 de: Ethylalkohol, Ethanol
@@ -20671,9 +20672,9 @@ ru: этанол, спирт этиловый ректификованный и�
 sh: Alkohol
 si: එතනෝල්
 sk: Etanol
-sl: Etanol
+sl: Etanol, etilni alkohol
 sq: Etanoli
-sr: етанол, etanol
+sr: етанол, etanol, etil alkohol, etil-alkohol
 sv: Etanol
 sw: Ethanoli
 ta: எத்தனால்
@@ -31815,7 +31816,7 @@ nl: gemalen maïs
 pt: milho moído
 
 < en: corn
-en: popcorn
+en: popcorn, popping corn
 de: Popkorn
 fr: Popcorn
 hr: kukuruz kokičar
@@ -38269,7 +38270,7 @@ ciqual_food_name:en: Cocoa or chocolate powder, for beverages, with sugar(s)
 ciqual_food_name:fr: Poudre cacaotée ou au chocolat pour boisson, sucrée
 
 < en: chocolate
-en: chocolate chunk, chocolate chunks, chocolate pieces, chocolate chips, semisweet Chocolate Chips
+en: chocolate chunk, chocolate chunks, chocolate pieces, chocolate chips, semisweet Chocolate Chips, choco chips
 bg: парченца шоколад, шоколадов чипс, шоколадови парчета
 ca: xips de xocolata
 cs: kousky čokolády
@@ -40012,7 +40013,7 @@ ru: глютен пшеничный
 sk: pšeničny gluten
 sl: pšenični gluten
 sr: pšenični gluten
-sv: vetegluten, vete gluten
+sv: vetegluten
 ecobalyse_proxy_alias:en: soft-wheat-default
 ecobalyse_proxy_category:en: cereals
 ecobalyse_proxy_crop_group:en: BLE TENDRE
@@ -43201,7 +43202,8 @@ ru: груша конференция
 sk: konferencia
 sv: conferencepäron
 zh: 展會梨
-agribalyse_proxy_food_code:en: 13188
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13188
 ciqual_proxy_food_name:en: Pear, var. Conférence, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Conférence, chair sans peau, crue
@@ -43228,7 +43230,8 @@ sl: viljamovka
 sv: williamspäron
 tg: Вилямс (навъи нок)
 zh: 威廉斯梨
-agribalyse_proxy_food_code:en: 13189
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13189
 ciqual_proxy_food_name:en: Pear, var. Williams, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Williams, chair sans peau, crue
@@ -46239,9 +46242,8 @@ sv: mandarin
 sw: mchenza
 tr: mandalina
 uk: мандарин
-agribalyse_proxy_food_code:en: 13090
-agribalyse_proxy_food_name:en: Mandarin, pulp, raw
-agribalyse_proxy_food_name:fr: Mandarine, pulpe, crue
+agribalyse_food_code:en: 13024_1
+agribalyse_food_name:fr: Mandarine, pulpe, crue
 carbon_footprint_fr_foodges_ingredient:fr: Mandarine
 carbon_footprint_fr_foodges_value:fr: 1.3
 ecobalyse_alias:en: mandarin-non-eu-2025
@@ -53306,7 +53308,8 @@ fr: jus de raisin à base de concentré, jus de raisins à base de concentré
 hr: sok od grožđa iz koncentrata
 it: succo d'uva da concentrato
 pl: sok winogronowy z koncentratu soku winogronowego
-agribalyse_food_code:en: 2019
+agribalyse_proxy_food_code:en: 2016
+agribalyse_proxy_food_name:fr: Jus de raisin, pur jus
 ciqual_food_code:en: 2019
 ciqual_food_name:en: Grape juice, from concentrate
 ciqual_food_name:fr: Jus de raisin, à base de concentré
@@ -53722,7 +53725,8 @@ hr: šasele
 hu: saszla
 ja: シャセラ
 zh: 莎斯拉
-agribalyse_food_code:en: 13101
+agribalyse_proxy_food_code:en: 13112
+agribalyse_proxy_food_name:fr: Raisin, cru
 ciqual_food_code:en: 13101
 ciqual_food_name:en: Grape, Chasselas, raw
 ciqual_food_name:fr: Raisin Chasselas, cru
@@ -65380,7 +65384,7 @@ comment:en: Despite being called a pepper, it is more closely related to rues an
 wikidata:en: Q167881
 
 < en: spice
-en: Sichuan pepper, sichuan peppercorn, sichuan peppercorns, szechuan pepper
+en: Sichuan pepper, sichuan peppercorn, sichuan peppercorns, szechuan pepper, schezwan pepper
 ar: فلفل سشوان
 da: sichuanpeber
 hr: sečuanski papar
@@ -68281,7 +68285,7 @@ ecobalyse_transport_cooling:en: always
 wikidata:en: Q7635866
 
 < en: mung bean
-en: mung dal, moong dal
+en: mung dal, moong dal, split pulse moong
 description:en: Split mung bean
 
 < en: mung dal
@@ -68658,7 +68662,7 @@ nl: gerehydrateerde vermicelli van erwten
 ###################################################################################################
 
 < en: pulse
-en: moth bean, matki, mothbean, turkish gram, dew bean
+en: moth bean, matki, mothbean, turkish gram, dew bean, moth dal
 la: Vigna aconitifolia
 description:en: Moth beans (Vigna aconitifolia), also called mat beans or matki, originated in the Indian subcontinent, where they've been cultivated for centuries as a hardy, drought-resistant crop suited to arid regions. Small, olive-brown, and oblong, they carry an earthy, slightly nutty flavor with a firm bite once cooked. Across South Asia, they're prepared whole or sprouted—simmered into curries, stewed with spices, or featured in dishes like Maharashtra's misal; sprouted moth beans also appear in salads and street snacks. Globally, they're valued as a protein- and fiber-rich pulse, contributing iron, folate, and other minerals typical of legumes within diverse traditional cuisines.
 eurocode_2_group_2:en: 7.10
@@ -69412,7 +69416,7 @@ sk: namočený cícer
 
 < en: chickpea
 < en: pulse
-en: dried chickpea, Bengal gram
+en: dried chickpea, Bengal gram, chana dal, split pulse bengal gram
 cs: sušená cizrna
 fr: pois chiche secs
 hr: sušeni slanutak
@@ -69469,7 +69473,7 @@ it: ceci reidratati
 #category/chickpea flours
 < en: chickpea
 < en: flour
-en: chickpea flour, chick pea flour, gram flour, garbanzo bean flour, besan
+en: chickpea flour, chick pea flour, gram flour, garbanzo bean flour, besan, bengal gram flour
 ar: طحين حمص
 bg: брашно от нахут
 bn: বেসন
@@ -89676,8 +89680,9 @@ it: Tonno sott'olio, tonni sott'olio
 nl: Tonijn op olie
 pt: Atun em óleo
 ru: Консервированный тунец в масле
+agribalyse_food_code:en: 26180
+agribalyse_food_name:fr: Thon à l'huile, appertisé, égoutté
 # note Ciqual 26071 "Tuna in oil" was replaced, but it is still used for Agribalyse
-agribalyse_food_code:en: 26071
 ciqual_food_code:en: 26180
 ciqual_food_name:en: Tuna, whole slice, in sunflower oil, canned, drained
 ciqual_food_name:fr: Thon à l'huile de tournesol, entier, appertisé, égoutté
