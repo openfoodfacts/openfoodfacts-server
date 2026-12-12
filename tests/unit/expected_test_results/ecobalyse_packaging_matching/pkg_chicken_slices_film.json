@@ -1,0 +1,30 @@
+{
+   "categories_tags" : [
+      "en:meats-and-their-products",
+      "en:prepared-meats",
+      "en:cooked-charcuterie",
+      "en:chicken-and-its-products",
+      "en:prepared-poultry-meats",
+      "en:poultry-hams",
+      "en:prepared-chicken-meats",
+      "en:cooked-chicken-breast-slices"
+   ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "packaging" : {
+            "category" : "",
+            "ecs" : 2.724,
+            "id" : "3fe4c238-f3e3-4530-a711-333bdcaa7353",
+            "name" : "Sandwich, 190g | Packaging System, Proxy Pack, Plastic film {FR} U",
+            "name_fr" : "Film en plastique (PE) pour sandwich - 190g - Proxy"
+         }
+      }
+   },
+   "packagings" : [
+      {
+         "material" : "en:plastic",
+         "shape" : "en:film"
+      }
+   ],
+   "product_quantity" : 130
+}

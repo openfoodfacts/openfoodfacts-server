@@ -14,6 +14,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "6102",
          "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
          "ecobalyse_name" : "Viande de boeuf sans os par défaut",
          "id" : "en:beef",
@@ -94,10 +95,9 @@
    "ingredients_with_unspecified_percent_n" : 0,
    "ingredients_with_unspecified_percent_sum" : 0,
    "ingredients_without_ciqual_codes" : [
-      "en:beef",
       "en:fat"
    ],
-   "ingredients_without_ciqual_codes_n" : 2,
+   "ingredients_without_ciqual_codes_n" : 1,
    "ingredients_without_ecobalyse_ids" : [
       "en:fat",
       "en:fruit-juice"
