@@ -87,6 +87,7 @@ while (my $product_id = <$fh>) {
 		$products_collection->delete_one({"_id" => $product_ref->{_id}});
 	}
 	else {
+		make_sure_numbers_are_stored_as_numbers($product_ref);
 		$products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 	}
 	say "Product $product_id loaded into MongoDB.";

@@ -54,7 +54,7 @@ use ProductOpener::Users qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Lang qw/:all/;
 use ProductOpener::Mail qw/:all/;
-use ProductOpener::Products qw/product_path retrieve_product/;
+use ProductOpener::Products qw/make_sure_numbers_are_stored_as_numbers product_path retrieve_product/;
 use ProductOpener::Food qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::Images qw/:all/;
@@ -223,7 +223,7 @@ while (my $product_ref = $cursor->next) {
 			# Make sure product code is saved as string and not a number
 			# see bug #1077 - https://github.com/openfoodfacts/openfoodfacts-server/issues/1077
 			# make sure that code is saved as a string, otherwise mongodb saves it as number, and leading 0s are removed
-			$product_ref->{code} = $product_ref->{code} . '';
+			make_sure_numbers_are_stored_as_numbers($product_ref);
 			$products_collection->replace_one({"id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 		}
 

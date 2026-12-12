@@ -35,8 +35,14 @@ use ProductOpener::Users qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Lang qw/:all/;
 use ProductOpener::Mail qw/:all/;
-use ProductOpener::Products
-	qw/product_id_for_owner product_path_from_id retrieve_product product_id_from_path product_iter/;
+use ProductOpener::Products qw(
+	make_sure_numbers_are_stored_as_numbers
+	product_id_for_owner
+	product_path_from_id
+	retrieve_product
+	product_id_from_path
+	product_iter
+);
 use ProductOpener::Food qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::Images qw/:all/;
@@ -151,6 +157,7 @@ foreach my $code (@products) {
 		next if ((defined $product_ref->{empty}) and ($product_ref->{empty} == 1));
 		next if ((defined $product_ref->{deleted}) and ($product_ref->{deleted} eq 'on'));
 		print STDERR "updating product $code -- " . $product_ref->{code} . " \n";
+		make_sure_numbers_are_stored_as_numbers($product_ref);
 		my $return = $products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 		print STDERR "return $return\n";
 		$i++;

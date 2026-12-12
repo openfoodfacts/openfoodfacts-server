@@ -25,7 +25,7 @@ use utf8;
 
 #11872 Use PO Storable
 use ProductOpener::Store qw/retrieve_object/;
-use ProductOpener::Products qw/product_id_from_path product_iter/;
+use ProductOpener::Products qw/make_sure_numbers_are_stored_as_numbers product_id_from_path product_iter/;
 use Encode;
 use MongoDB;
 
@@ -82,6 +82,7 @@ foreach my $code_rev_ref (@products) {
 		print STDERR "updating product code $code -- rev $rev -- " . $product_ref->{code} . " \n";
 
 		$product_ref->{_id} = $code . "." . $rev;
+		make_sure_numbers_are_stored_as_numbers($product_ref);
 
 		my $return = $products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 		print STDERR "return $return\n";
