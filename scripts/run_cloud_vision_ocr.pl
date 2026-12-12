@@ -28,6 +28,7 @@ use ProductOpener::PerlStandards
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/get_ocr_json_path_for_image_path/;
 use ProductOpener::Images qw/@CLOUD_VISION_FEATURES_FULL send_image_to_cloud_vision/;
 use ProductOpener::Redis qw/push_ocr_ready_to_redis/;
 
@@ -72,9 +73,7 @@ sub send_file_to_ocr ($file) {
 	$json_url =~ s/\.([^\.]+)$//;
 	$json_url .= ".json";
 
-	my $json_file = $destination;
-	$json_file =~ s/\.([^\.]+)$//;
-	$json_file .= ".json.gz";
+	my $json_file = get_ocr_json_path_for_image_path($destination);
 
 	print $LOG "file: $file destination: $destination code: $code image_url: $image_url json_file: $json_file\n";
 	open(my $gv_logs, ">>:encoding(UTF-8)", "$BASE_DIRS{LOGS}/cloud_vision.log");

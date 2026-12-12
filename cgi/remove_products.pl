@@ -28,7 +28,8 @@ binmode(STDERR, ":encoding(UTF-8)");
 use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
-use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created/;
+use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/ensure_image_storage_dirs_created get_product_images_dir move_owner_images_dir/;
 use ProductOpener::Store qw/:all/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::Users qw/$Owner_id/;
@@ -83,7 +84,7 @@ elsif ($action eq "process") {
 	File::Copy::Recursive->import(qw( dirmove ));
 
 	my $deleted_dir = $BASE_DIRS{DELETED_PRIVATE_PRODUCTS} . "/" . $Owner_id . "." . time();
-	ensure_dir_created($BASE_DIRS{PRODUCTS_IMAGES}) or display_error_and_exit($request_ref, "Missing path", 503);
+	ensure_image_storage_dirs_created() or display_error_and_exit($request_ref, "Missing path", 503);
 
 	$log->debug("Moving data to deleted dir", {owner => $Owner_id, deleted_dir => $deleted_dir}) if $log->is_debug();
 
@@ -92,8 +93,8 @@ elsif ($action eq "process") {
 	dirmove("$BASE_DIRS{EXPORT_FILES}/$Owner_id", "$deleted_dir/export_files")
 		or print STDERR "Could not move $BASE_DIRS{EXPORT_FILES}/$Owner_id to $deleted_dir/export_files : $!\n";
 	move_object("$BASE_DIRS{PRODUCTS}/$Owner_id", "$deleted_dir/products");
-	dirmove("$BASE_DIRS{PRODUCTS_IMAGES}/$Owner_id", "$deleted_dir/images")
-		or print STDERR "Could not move $BASE_DIRS{PRODUCTS_IMAGES}/$Owner_id to $deleted_dir/images : $!\n";
+	move_owner_images_dir($Owner_id, "$deleted_dir/images")
+		or print STDERR "Could not move " . get_product_images_dir($Owner_id) . " to $deleted_dir/images : $!\n";
 
 }
 

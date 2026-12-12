@@ -26,7 +26,7 @@ use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Auth qw/access_to_protected_resource get_oidc_implementation_level/;
 use ProductOpener::Config qw/:all/;
-use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/rename_selected_image_files/;
 use ProductOpener::Store qw/get_string_id_for_lang/;
 use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
@@ -69,7 +69,6 @@ use Storable qw/dclone/;
 use Encode;
 use JSON::MaybeXS;
 use Log::Any qw($log);
-use File::Copy qw(move);
 use Data::Dumper;
 use Data::DeepAccess qw(deep_get deep_set deep_exists);
 
@@ -590,19 +589,8 @@ if (($action eq 'process') and (($type eq 'add') or ($type eq 'edit'))) {
 
 							my $path = product_path($product_ref);
 
-							foreach my $max ($thumb_size, $small_size, $display_size, "full") {
-								my $from_file
-									= "$BASE_DIRS{PRODUCTS_IMAGES}/$path/"
-									. $from_imageid . "."
-									. $rev . "."
-									. $max . ".jpg";
-								my $to_file
-									= "$BASE_DIRS{PRODUCTS_IMAGES}/$path/"
-									. $to_imageid . "."
-									. $rev . "."
-									. $max . ".jpg";
-								File::Copy::move($from_file, $to_file);
-							}
+							rename_selected_image_files($path, $from_imageid, $to_imageid, $rev,
+								[$thumb_size, $small_size, $display_size, "full"]);
 						}
 
 						delete $product_ref->{images}{selected}{$image_type}{$from_lc};

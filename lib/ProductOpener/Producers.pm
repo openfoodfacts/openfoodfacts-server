@@ -79,6 +79,7 @@ use vars @EXPORT_OK;
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created ensure_dir_created_or_die/;
+use ProductOpener::ImageStorage qw/ensure_image_storage_dirs_created_or_die get_products_images_root/;
 use ProductOpener::Store qw/get_string_id_for_lang retrieve store/;
 use ProductOpener::Tags qw/:all/;
 use ProductOpener::Products qw/:all/;
@@ -2073,7 +2074,7 @@ sub export_and_import_to_public_database ($args_ref) {
 	$args_ref->{allow_local_image_paths} = 1;
 	# The import runs on the public platform, whose product images directory is not the one
 	# of the producers platform: allow paths to the images of the producers platform.
-	$args_ref->{local_images_root} = $BASE_DIRS{PRODUCTS_IMAGES};
+	$args_ref->{local_images_root} = get_products_images_root();
 	$args_ref->{allow_any_source_fields} = 1;
 
 	$args_ref->{exported_t} = $started_t;
@@ -2343,7 +2344,7 @@ sub import_photos_from_google_drive_folder ($args_ref, $progress_callback = unde
 	$results_ref->{status} = "importing";
 	defined $progress_callback and $progress_callback->($results_ref);
 
-	ensure_dir_created_or_die($BASE_DIRS{PRODUCTS_IMAGES});
+	ensure_image_storage_dirs_created_or_die();
 	ensure_dir_created_or_die($BASE_DIRS{CACHE_TMP});
 	# Each import downloads to its own temporary directory, so that two imports never share a file
 	my $tmp_dir = tempdir("google_drive_import_XXXXXXXX", DIR => $BASE_DIRS{CACHE_TMP}, CLEANUP => 1);
