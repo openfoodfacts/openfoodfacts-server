@@ -1177,9 +1177,14 @@ sub create_environment_card_panel ($product_ref, $target_lc, $target_cc, $option
 	# Create the environment_card panel
 	$panel_data_ref->{packaging_image} = data_to_display_image($product_ref, "packaging", $target_lc);
 	if ($options_ref->{activate_knowledge_panels_ingredients_nutrition_first}) {
-		$panel_data_ref->{summary} = panel_titles_summary(
-			$product_ref->{"knowledge_panels_" . $target_lc},
-			qw(environmental_score carbon_footprint forest_footprint)
+		my $forest_grade = deep_get($product_ref, qw(forest_footprint_2026 grade)) // 'unknown';
+		$panel_data_ref->{summary} = join(
+			"\n",
+			panel_titles_summary(
+				$product_ref->{"knowledge_panels_" . $target_lc},
+				qw(environmental_score carbon_footprint packaging origins_of_ingredients threatened_species),
+				($forest_grade =~ /^(unknown|not_computed)$/) ? () : 'forest_footprint'
+			)
 		);
 	}
 	create_panel_from_json_template("environment_card", "api/knowledge-panels/environment/environment_card.tt.json",
@@ -1478,12 +1483,24 @@ sub create_manufacturing_place_panel ($product_ref, $target_lc, $target_cc, $opt
 
 =head2 panel_titles_summary ($panels_ref, @panel_ids)
 
-Join the titles of the existing panels among @panel_ids, to summarize a collapsed card in its subtitle.
+Titles of the existing panels among @panel_ids, to summarize a collapsed card in its subtitle.
+
+Skips panels with an unknown evaluation, and ingredients analysis panels with a good evaluation (e.g. "Vegan").
+The origins of ingredients panel gives its subtitle: its title is the same for every product.
 
 =cut
 
 sub panel_titles_summary ($panels_ref, @panel_ids) {
-	return join(' - ', grep {$_} map {deep_get($panels_ref, $_, qw(title_element title))} @panel_ids);
+	my @titles;
+	foreach my $panel_id (@panel_ids) {
+		my $panel_ref = $panels_ref->{$panel_id} or next;
+		my $evaluation = $panel_ref->{evaluation} // '';
+		next if $evaluation eq 'unknown';
+		next if $evaluation eq 'good' and $panel_id =~ /^ingredients_analysis_/;
+		push @titles,
+			deep_get($panel_ref, 'title_element', ($panel_id eq 'origins_of_ingredients') ? 'subtitle' : 'title');
+	}
+	return grep {$_} @titles;
 }
 
 =head2 create_health_card_panel ( $product_ref, $target_lc, $target_cc, $options_ref, $request_ref)
@@ -1603,7 +1620,17 @@ sub create_health_card_panel ($product_ref, $target_lc, $target_cc, $options_ref
 		return 0
 			if not grep {defined $panels_ref->{$_}}
 			qw(recommendation_health recommendation_health2 nutriscore nutriscore_2023 nova additives ingredients_analysis);
-		$panel_data_ref->{summary} = panel_titles_summary($panels_ref, qw(nutriscore_2023 nova));
+		my $additives_n = feature_enabled("additives") ? $product_ref->{additives_n} : 0;
+		$panel_data_ref->{summary} = join(
+			"\n",
+			panel_titles_summary($panels_ref, 'nutriscore_2023', $product_ref->{nova_group} ? 'nova' : ()),
+			$additives_n
+			? $additives_n . " " . lang_in_other_lc($target_lc, ($additives_n == 1) ? "additives_s" : "additives_p")
+			: (),
+			panel_titles_summary(
+				$panels_ref, map {"ingredients_analysis_$_"} @{$product_ref->{ingredients_analysis_tags} // []}
+			)
+		);
 	}
 
 	create_panel_from_json_template("health_card", "api/knowledge-panels/health/health_card.tt.json",
