@@ -9,6 +9,7 @@ use Storable qw(dclone);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Data qw/get_database/;
+use ProductOpener::Import qw/normalize_imported_timestamp/;
 use ProductOpener::ProductSchemaChanges qw/$current_schema_version/;
 use ProductOpener::Products qw(
 	coerce_integer_timestamp
@@ -161,6 +162,20 @@ my $product_ref = {
 		ecobalyse_results_t => 1794920917.3,
 		ecobalyse_stale_t => "1794920918.7",
 	},
+	future_timestamp_t => 1765000001.9,
+	optional_future_t => undef,
+	t_prefix_keep => 1.5,
+	score_t_middle => 2.5,
+	nested_section => {
+		inner_array => [
+			{
+				deep => {
+					custom_future_t => "1765000002.8",
+					keep_ratio => 0.125,
+				},
+			},
+		],
+	},
 };
 
 make_sure_numbers_are_stored_as_numbers($product_ref);
@@ -175,8 +190,28 @@ like($encoded_product, qr/"salt_100g":1\.25\b/, "nutriment float remains float")
 like($encoded_product, qr/"sugars_serving":3\.5\b/, "serving nutriment float remains float");
 like($encoded_product, qr/"completeness":0\.75\b/, "completeness float remains float");
 like($encoded_product, qr/"ecs_per_100g_or_100ml":0\.42\b/, "ecobalyse score float remains float");
+like($encoded_product, qr/"t_prefix_keep":1\.5\b/, "key starting with t_ remains untouched");
+like($encoded_product, qr/"score_t_middle":2\.5\b/, "key with _t not at end remains untouched");
+is($product_ref->{future_timestamp_t}, 1765000001, "arbitrary top-level _t field normalized recursively");
+is($product_ref->{optional_future_t}, undef, "undef _t field stays undef");
+is($product_ref->{nested_section}{inner_array}[0]{deep}{custom_future_t},
+	1765000002, "deeply nested array-of-hashes _t field normalized recursively");
+is($product_ref->{nested_section}{inner_array}[0]{deep}{keep_ratio},
+	0.125, "deeply nested unrelated numeric field untouched");
 is($product_ref->{product_name}, "Test Product", "product_name untouched");
 is($product_ref->{quantity}, "500 g", "quantity untouched");
+
+# Ensure cyclic/shared references do not trigger infinite recursion
+my $shared_node = {shared_t => "1765000003.4", keep_float => 4.25};
+my $cyclic_ref = {
+	first => $shared_node,
+	second => $shared_node,
+};
+$shared_node->{self} = $cyclic_ref;
+normalize_product_timestamps($cyclic_ref);
+is($shared_node->{shared_t}, 1765000003, "cyclic/shared ref _t field coerced once safely");
+is($shared_node->{keep_float}, 4.25, "cyclic/shared ref non-_t float untouched");
+delete $shared_node->{self};
 
 # Ensure missing optional keys are not created
 my $minimal_ref = {created_t => 1794920900.5};
@@ -215,6 +250,10 @@ my $cleanup_ok = eval {
 		1794920917, "nested environmental_impact.ecobalyse_results_t");
 	assert_bson_integer($probe_coll, "0012345678905", "environmental_impact.ecobalyse_stale_t",
 		1794920918, "nested environmental_impact.ecobalyse_stale_t");
+	assert_bson_integer($probe_coll, "0012345678905", "future_timestamp_t",
+		1765000001, "arbitrary top-level future_timestamp_t");
+	assert_bson_integer($probe_coll, "0012345678905", "nested_section.inner_array.0.deep.custom_future_t",
+		1765000002, "arbitrary nested array/hash custom_future_t");
 
 	# Negative control: verify an unnormalized fractional timestamp is persisted as BSON double
 	$probe_coll->replace_one(
@@ -359,5 +398,19 @@ die $err unless $cleanup_ok;
 	like($stored_json, qr/"last_updated_t":\d+\b/, "revision JSON encodes last_updated_t as integer");
 	unlike($stored_json, qr/"last_updated_t":\d+\.\d+/, "revision JSON last_updated_t has no fractional part");
 }
+
+# F. Import timestamp pre-validation (Import::normalize_imported_timestamp)
+is(normalize_imported_timestamp(1765000000), 1765000000, "imported integer timestamp preserved");
+is(normalize_imported_timestamp(1765000000.75), 1765000000, "imported float timestamp truncated to integer");
+is(normalize_imported_timestamp("1765000000"), 1765000000, "imported integer string coerced to integer");
+is(normalize_imported_timestamp("1765000000.75"), 1765000000, "imported float string coerced to integer");
+is(normalize_imported_timestamp("2025-06-01"), undef, "imported ISO date string maps to undef");
+is(normalize_imported_timestamp("abc"), undef, "imported alphabetic text maps to undef");
+is(normalize_imported_timestamp(""), undef, "imported empty string maps to undef");
+is(normalize_imported_timestamp("   "), undef, "imported whitespace string maps to undef");
+is(normalize_imported_timestamp(undef), undef, "imported undef stays undef");
+is(normalize_imported_timestamp("NaN"), undef, "imported NaN maps to undef");
+is(normalize_imported_timestamp("Inf"), undef, "imported Inf maps to undef");
+is(normalize_imported_timestamp(1e30), undef, "imported out-of-range numeric value maps to undef");
 
 done_testing();

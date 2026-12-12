@@ -1620,7 +1620,7 @@ while (my $product_ref = $cursor->next) {
 
 				# Set last modified time if something was changed
 				if ($any_change or $force_new_version) {
-					$product_ref->{last_updated_t} = int(time());
+					$product_ref->{last_updated_t} = time();
 				}
 				else {
 					# Initialise the last_updates_t if it is not currently set

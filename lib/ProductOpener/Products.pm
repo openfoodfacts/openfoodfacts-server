@@ -179,7 +179,7 @@ use ProductOpener::GeoIP;
 use Algorithm::CheckDigits;
 my $ean_check = CheckDigits('ean');
 
-use Scalar::Util qw(blessed looks_like_number);
+use Scalar::Util qw(blessed looks_like_number refaddr);
 
 # FFI::Platypus XS boot creates globals that trigger "Name used only once: possible typo"
 # warnings in scripts run with "perl -w" (global $^W), so load it with $^W off (see #15130)
@@ -218,106 +218,49 @@ sub coerce_integer_timestamp ($value) {
 
 =head2 normalize_product_timestamps ( $product_ref )
 
-C<normalize_product_timestamps()> enforces integer representation on known
-product Unix-seconds timestamp fields (both top-level and nested), without
-creating missing keys or altering non-timestamp fields.
+C<normalize_product_timestamps()> recursively walks C<$product_ref> across
+nested hash and array references and coerces every defined scalar value stored
+under a hash key ending in C<_t> to a whole-second integer via
+C<coerce_integer_timestamp()>. Missing keys, undef values, non-numeric values,
+and unrelated fields are preserved untouched.
 
 =cut
+
+# Recursively normalize /_t\z/ hash fields across nested hashes and arrays while tracking visited refs.
+sub _normalize_timestamps_in_ref ($value, $visited_ref) {
+	my $ref_type = ref($value);
+	return unless $ref_type;
+
+	my $addr = refaddr($value);
+	return if $visited_ref->{$addr}++;
+
+	if ($ref_type eq 'HASH') {
+		foreach my $key (keys %{$value}) {
+			my $entry = $value->{$key};
+			next unless defined $entry;
+
+			if (ref($entry)) {
+				_normalize_timestamps_in_ref($entry, $visited_ref);
+			}
+			elsif ($key =~ /_t\z/) {
+				$value->{$key} = coerce_integer_timestamp($entry);
+			}
+		}
+	}
+	elsif ($ref_type eq 'ARRAY') {
+		foreach my $item (@{$value}) {
+			next unless defined $item and ref($item);
+			_normalize_timestamps_in_ref($item, $visited_ref);
+		}
+	}
+
+	return;
+}
 
 sub normalize_product_timestamps ($product_ref) {
 	return if (not defined $product_ref) or (ref($product_ref) ne 'HASH');
 
-	my @top_level_timestamp_fields = qw(
-		created_t
-		last_modified_t
-		last_updated_t
-		last_image_t
-		last_checked_t
-		completed_t
-		last_exported_t
-	);
-
-	foreach my $field (@top_level_timestamp_fields) {
-		if (exists $product_ref->{$field} and defined $product_ref->{$field}) {
-			$product_ref->{$field} = coerce_integer_timestamp($product_ref->{$field});
-		}
-	}
-
-	if (defined $product_ref->{images} and ref($product_ref->{images}) eq 'HASH') {
-		if (defined $product_ref->{images}{uploaded} and ref($product_ref->{images}{uploaded}) eq 'HASH') {
-			foreach my $image_ref (values %{$product_ref->{images}{uploaded}}) {
-				if (    ref($image_ref) eq 'HASH'
-					and exists $image_ref->{uploaded_t}
-					and defined $image_ref->{uploaded_t})
-				{
-					$image_ref->{uploaded_t} = coerce_integer_timestamp($image_ref->{uploaded_t});
-				}
-			}
-		}
-
-		# Legacy schema (< 1002) stores uploaded images directly under images.<imgid>.
-		foreach my $image_key (keys %{$product_ref->{images}}) {
-			next if $image_key !~ /\A\d+\z/;
-			my $image_ref = $product_ref->{images}{$image_key};
-			if (    ref($image_ref) eq 'HASH'
-				and exists $image_ref->{uploaded_t}
-				and defined $image_ref->{uploaded_t})
-			{
-				$image_ref->{uploaded_t} = coerce_integer_timestamp($image_ref->{uploaded_t});
-			}
-		}
-	}
-
-	if (defined $product_ref->{tags_sources} and ref($product_ref->{tags_sources}) eq 'HASH') {
-		foreach my $field_sources_ref (values %{$product_ref->{tags_sources}}) {
-			next if ref($field_sources_ref) ne 'HASH';
-			foreach my $source_ref (values %{$field_sources_ref}) {
-				if (    ref($source_ref) eq 'HASH'
-					and exists $source_ref->{last_updated_t}
-					and defined $source_ref->{last_updated_t})
-				{
-					$source_ref->{last_updated_t} = coerce_integer_timestamp($source_ref->{last_updated_t});
-				}
-			}
-		}
-	}
-
-	if (    defined $product_ref->{nutrition}
-		and ref($product_ref->{nutrition}) eq 'HASH'
-		and defined $product_ref->{nutrition}{input_sets}
-		and ref($product_ref->{nutrition}{input_sets}) eq 'ARRAY')
-	{
-		foreach my $input_set_ref (@{$product_ref->{nutrition}{input_sets}}) {
-			if (    ref($input_set_ref) eq 'HASH'
-				and exists $input_set_ref->{last_updated_t}
-				and defined $input_set_ref->{last_updated_t})
-			{
-				$input_set_ref->{last_updated_t} = coerce_integer_timestamp($input_set_ref->{last_updated_t});
-			}
-		}
-	}
-
-	if (defined $product_ref->{sources} and ref($product_ref->{sources}) eq 'ARRAY') {
-		foreach my $source_ref (@{$product_ref->{sources}}) {
-			if (    ref($source_ref) eq 'HASH'
-				and exists $source_ref->{import_t}
-				and defined $source_ref->{import_t})
-			{
-				$source_ref->{import_t} = coerce_integer_timestamp($source_ref->{import_t});
-			}
-		}
-	}
-
-	if (defined $product_ref->{environmental_impact} and ref($product_ref->{environmental_impact}) eq 'HASH') {
-		foreach my $field (qw(ecobalyse_results_t ecobalyse_stale_t)) {
-			if (exists $product_ref->{environmental_impact}{$field}
-				and defined $product_ref->{environmental_impact}{$field})
-			{
-				$product_ref->{environmental_impact}{$field}
-					= coerce_integer_timestamp($product_ref->{environmental_impact}{$field});
-			}
-		}
-	}
+	_normalize_timestamps_in_ref($product_ref, {});
 
 	return;
 }
@@ -1686,7 +1629,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	# last_updated_t is the date of the last change of the product derived data (e.g. ingredient analysis, scores etc.)
 	$product_ref->{last_modified_by} = $user_id;
 	$product_ref->{last_modified_by_client} = $client_id if defined $client_id;
-	$product_ref->{last_modified_t} = int(time());
+	$product_ref->{last_modified_t} = time();
 	$product_ref->{last_updated_t} = $product_ref->{last_modified_t};
 	if (not exists $product_ref->{creator}) {
 		my $creator = $user_id;

@@ -73,6 +73,7 @@ BEGIN {
 		$IMPORT_MAX_IMAGE_REDIRECTS
 
 		&import_csv_file
+		&normalize_imported_timestamp
 		&import_products_categories_from_public_database
 		&list_product_images_files_in_dir
 		&get_local_image_path
@@ -1360,16 +1361,10 @@ sub import_tags_sources_fields (
 			}
 
 			# We should also have a last_updated_t field
-			my $last_updated_t = $imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"};
-			# Convert it to an integer timestamp (blank maps to undef so default time() applies)
-			if (defined $last_updated_t) {
-				if ($last_updated_t eq '') {
-					$last_updated_t = undef;
-				}
-				else {
-					$last_updated_t = coerce_integer_timestamp($last_updated_t);
-				}
-			}
+			# Map blank or malformed non-numeric values (e.g. 2025-06-01) to undef so default time() applies
+			my $last_updated_t
+				= normalize_imported_timestamp(
+				$imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"});
 
 			$log->debug(
 				"importing tags_sources field",
@@ -1657,6 +1652,30 @@ sub import_packaging_components (
 	# Update the packagings_complete_field
 
 	return;
+}
+
+=head2 normalize_imported_timestamp ( $value )
+
+C<normalize_imported_timestamp()> validates an imported Unix-seconds timestamp
+before coercion. Finite numeric inputs within signed 64-bit integer range are
+returned as whole-second integers; undefined, blank, non-numeric (such as
+C<2025-06-01> or C<abc>), or out-of-range values return undef so callers fall
+back to the current timestamp.
+
+=cut
+
+sub normalize_imported_timestamp ($value) {
+	return if (not defined $value) or ref($value);
+
+	my $candidate = "$value";
+	$candidate =~ s/^\s+//;
+	$candidate =~ s/\s+$//;
+	return if $candidate !~ /\A[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\z/;
+
+	my $coerced = coerce_integer_timestamp($candidate);
+	return if (not defined $coerced) or ($coerced !~ /\A-?\d+\z/);
+
+	return $coerced;
 }
 
 =head2 import_csv_file ( ARGUMENTS )

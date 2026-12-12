@@ -123,6 +123,8 @@ ok(defined $retrieved_ref, "seeded product retrieved");
 $retrieved_ref->{created_t} = 1794920900.42;
 $retrieved_ref->{last_checked_t} = 1794920910.89;
 $retrieved_ref->{completed_t} = 1794920920.77;
+$retrieved_ref->{future_timestamp_t} = 1765000123.45;
+$retrieved_ref->{custom_events} = [{event_t => 1765000456.78}];
 $retrieved_ref->{product_name_en} = "Cleaned timestamp product";
 store_product("bob", $retrieved_ref, "normalize fractional timestamps");
 
@@ -130,8 +132,11 @@ assert_mongo_integer_field($dirty_code, "created_t", "repaired product");
 assert_mongo_integer_field($dirty_code, "last_modified_t", "repaired product");
 assert_mongo_integer_field($dirty_code, "last_updated_t", "repaired product");
 assert_mongo_integer_field($dirty_code, "last_checked_t", "repaired product");
+assert_mongo_integer_field($dirty_code, "future_timestamp_t", "repaired product arbitrary _t");
+assert_mongo_integer_field($dirty_code, "custom_events.0.event_t", "repaired product nested array _t");
 
-# 4. CSV import with a fractional tags_sources.*.last_updated_t value
+# 4. CSV import with valid fractional and invalid/empty tags_sources.*.last_updated_t values
+my $before_import_t = time();
 my $tmp_dir = tempdir(CLEANUP => 1);
 my $csv_path = "$tmp_dir/import_timestamps.tsv";
 open(my $fh, '>:encoding(UTF-8)', $csv_path) or die("Cannot write $csv_path: $!");
@@ -140,6 +145,9 @@ print {$fh} join("\t",
 	"tags_sources.labels.packaging.tags",
 	"tags_sources.labels.packaging.last_updated_t") . "\n";
 print {$fh} join("\t", "2000000000552", "en", "Imported Timestamp Product", "en:organic", "1794920930.750838") . "\n";
+print {$fh} join("\t", "2000000000553", "en", "Imported ISO Date Product", "en:organic", "2025-06-01") . "\n";
+print {$fh} join("\t", "2000000000554", "en", "Imported Text Date Product", "en:organic", "abc") . "\n";
+print {$fh} join("\t", "2000000000555", "en", "Imported Blank Date Product", "en:organic", "") . "\n";
 close($fh);
 
 my $import_stats = import_csv_file(
@@ -159,5 +167,23 @@ assert_mongo_integer_field("2000000000552", "sources.0.import_t", "CSV import");
 my $imported_doc = $products_collection->find_one({_id => "2000000000552"});
 is($imported_doc->{tags_sources}{labels}{packaging}{last_updated_t},
 	1794920930, "CSV imported fractional tags_sources last_updated_t truncated to whole seconds");
+
+foreach my $fallback_case (
+	["2000000000553", "ISO date string"],
+	["2000000000554", "alphabetic text"],
+	["2000000000555", "empty string"],
+	)
+{
+	my ($fallback_code, $label) = @{$fallback_case};
+	assert_mongo_integer_field(
+		$fallback_code,
+		"tags_sources.labels.packaging.last_updated_t",
+		"CSV import fallback ($label)"
+	);
+	my $fallback_doc = $products_collection->find_one({_id => $fallback_code});
+	my $fallback_t = $fallback_doc->{tags_sources}{labels}{packaging}{last_updated_t};
+	like($fallback_t, qr/\A\d+\z/, "CSV import ($label) fell back to integer timestamp");
+	ok($fallback_t >= $before_import_t, "CSV import ($label) fell back to current time()");
+}
 
 done_testing();
