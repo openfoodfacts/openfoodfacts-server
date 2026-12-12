@@ -164,7 +164,7 @@ stopwords:da: og, eller, samt, av, af, blandt andet, bl a, inklusive, heraf, ind
 stopwords:de: Allergene Zutaten, aus, enthält, enthalten, Fullstoffe, in veränderlichen gewichtsanteilen, max, min, mit, mindestens, naturbelassen, und, von, wenig
 stopwords:el: περιέχει
 # example: "artificial flavouring substances", "natural and nature identical flavouring substances"
-stopwords:en: and, or, added to enhance freshness, added to maintain flavor and freshness, assorted, based, blend of, contains, contains less than 2% of the following, contains one or more of the following, contain, edible, for freshness, from, including, inter alia, in varying portions, in varying proportion, in varying proportions, less than 1% of:, may contain one or more of the following, minimum, possibly some, produced with, roasted in, substance, substances, with, with added, sachet, other, in, variable, varied, varying, various, proportion, proportions
+stopwords:en: and, or, added to enhance freshness, added to maintain flavor and freshness, assorted, based, blend of, contains, contains less than 2% of the following, contains one or more of the following, contain, edible, for freshness, from, in, including, inter alia, in varying amounts, in varying portions, in varying proportion, in varying proportions, less than 1% of:, may contain one or more of the following, minimum, possibly some, produced with, proportion, proportions, roasted in, sachet, substances, with, with added, other, variable, varied, varying, various
 stopwords:es: calibre, categoria, con, contener, contiene, contienen, controlada, de, de cultivo, de, e, en, el, equivalente, equivalel, la, las, los, min, minimo, maximo, nota, origen, por, produccion, puede, vereidad, variedad, y
 stopwords:fi: allergiatiedot, jossa, käymisen aikana muodostuva, koskenlaskija, muun muassa, noin, sisältää, snellmanin, valio
 stopwords:fr: aux, au, avec ajout, base, de, demeter, du, la, le, a, et, avec, ou, en, proportion, proportions, sachet, variable, variables, variée, variées, contient, élaboré avec, papier traité, marquants, minimum, MG/MS, filets tournants et filets, pour souleves, dont, avec, autres, d'autres, d', sachet, autre, d'autre
@@ -193,7 +193,7 @@ stopwords:ja: 等, その他
 stopwords:lt: iš, su, su pridėtiniu, mažiausiai, įskaitant
 stopwords:lv: no, skatīt uz iepakojuma, tostarp
 stopwords:nb: og, av, fra, bl a, blant annet, tilsatt
-stopwords:nl: aangezuurd, bevat, bevatten, behandeld papier, cacaobestanddelen, fruitgehalte, kort verhit, met, o.a, van, vervaardigd met, waaraan toegevoegd, waarvan, wat
+stopwords:nl: aangezuurd, bevat, bevatten, behandeld papier, cacaobestanddelen, fruitgehalte, herkomst, kort verhit, met, o.a, van, vervaardigd met, waaraan toegevoegd, waarvan, wat
 stopwords:nn: og, av
 stopwords:pl: w tym, zawiera, z, zawierają, łącznie z, jadalna, jadalne, inne
 stopwords:pt: de, da, do, das, dos, com, e, ou, em, do qual, dos quais, contém, produzido com, mínimo, máximo, min., mín., máx., max., incluindo, variedade, cultivo, de cultivo
@@ -4209,7 +4209,7 @@ ca: iogurt magre
 de: entrahmter Joghurt, entrahmtem Joghurt, Magermilchjoghurt, fettarmer Joghurt, Joghurt aus entrahmter Milch, Magermilch-Joghurt
 es: yogur desnatado, yogur magro
 fi: rasvaton jogurtti
-fr: Yaourt écrémé, yaourt maigre, yogourt maigre
+fr: Yaourt écrémé, yaourt maigre, yogourt maigre, yaourt 0% de matière grasse
 hr: obrani jogurt
 hu: sovány joghurt
 it: Yogurt magro
@@ -4232,7 +4232,7 @@ usda_ndb_code:en: 1118
 usda_ndb_name:en: Yogurt, plain, skim milk
 
 < en: yogurt
-en: whole milk yogurt
+en: whole milk yogurt, Full-fat YOGURT with live CULTURES
 ca: iogurt de llet sencera
 de: Vollmilchjoghurt, Joghurt mit natürlichem Fettgehalt, Joghurt aus Vollmilch
 es: yogur de leche entera
@@ -8618,7 +8618,7 @@ en: Pecorino, Pecorino cheese, pecorino medium fat hard cheese
 xx: pecorino
 bg: Пекорино
 cv: Пекорино
-de: Pecorino, Pecorino Romano Käse g.U.
+de: Pecorino, Pecorino Romano Käse g.U., Pecorino Hartkäse
 el: Πεκορίνο
 fr: pecorino, fromage pecorino
 he: פקורינו
@@ -10125,6 +10125,10 @@ hr: pahuljice morske soli
 it: fiocchi di sale marino
 sv: flinghavssalt, havssaltflingor, flingor av havssalt, flingsalt från havet
 
+< en: sea salt
+en: sodium reduced iodized sea salt
+nl: natriumgereduceerd gejodeerd zeezout
+
 < en: salt
 en: sodium iodide
 ar: يوديد الصوديوم
@@ -10438,7 +10442,7 @@ it: carne
 ja: 肉
 lv: gaļa
 nb: kjøtt
-nl: vlees
+nl: vlees, draadjesvlees
 pl: Mięso, mięsa, mięs
 pt: Carne
 ro: Carne
@@ -18929,7 +18933,7 @@ lt: sviestmedžių riebalai, sviestmedžio riebalai, taukmedžio riebalai
 lv: šī sviests
 ms: Mentega syea
 nb: sheasmør, shea, sheafett
-nl: sheaboter, shea, sheavet
+nl: sheaboter, shea, sheavet, shea olie
 pl: masło shea, shea, tłuszcz shea, tłuszcze shea, tłuszcze roślinne shea
 pt: ori, shea
 ro: unt de shea, shea
@@ -23726,6 +23730,9 @@ nl: peperaroma
 pl: aromat pieprzu
 sv: peppararom
 
+< en: pepper flavouring
+nl: natuurlijk peperaroma met andere natuurlijke aroma's
+
 < en: flavouring
 en: paprika flavouring
 bg: пипер аромат
@@ -24042,6 +24049,10 @@ ro: Aromă naturală de ceapă
 ru: натуральный луковый аромат
 sv: naturlig löksmak
 tr: doğal soğan aroması
+
+< en: natural onion flavouring
+en: natural onion flavouring with other natural flavours
+nl: natuurlijk uienaroma met andere natuurlijke aroma's
 
 # Note that all the vanilla flavourings are kept separate from en:vanilla (under plants)
 # As there is no guarantee that a vanilla flavor does implicate the vanilla plant.
@@ -36712,6 +36723,7 @@ fr: isolat de protéines de pois
 hr: izolat proteina graška
 hu: borsófehérje izolátum
 it: proteine isolate del pisello
+nl: erwteiwit-isolaat
 pl: izolowane białko grochowe
 ro: izolat proteic de mazăre
 sk: hrachový bielkovinový izolát
@@ -38793,7 +38805,7 @@ my: ရေ
 na: Ebok
 nb: Vann
 ne: पानी
-nl: water, opgiet
+nl: water, opgiet, drinkwater
 nn: Vatn
 no: vann, drikkevann
 nv: Tó
@@ -39271,7 +39283,7 @@ ml: സോഡാജലം
 mr: सोडा
 ms: Air berkarbonat, Air bergas, air seltzer, seltzer, air soda
 nb: Kullsyreholdig vann, kullsyret vann
-nl: Sodawater, gazeuse, bruiswater, spuitwater, koolzuurhoudend water, sprankelend water
+nl: Sodawater, gazeuse, bruiswater, spuitwater, koolzuurhoudend water, sprankelend water, licht koolzuurhoudend water
 pl: Woda gazowana
 pt: Água gaseificada
 ro: Sifon, Apa carbonatată, apa gazoasă, sifonul, apă carbogazoasă
@@ -41268,7 +41280,7 @@ fi: hedelmämehu tiivisteestä, hedelmämehut tiivisteestä, tiivisteestä valmi
 fr: jus de fruits à base de concentré, jus de fruits à base de concentrés, jus de fruits à base de jus concentrés
 hr: vočni sok iz koncentrata, voćnog soka od koncentriranog soka, soka više vrsta voća od koncentriranog soka
 it: succhi di frutta a base di concentrato, succhi di frutta a base di concentrati
-nl: vruchtsap van concentraat, vruchtensap uit concentraat
+nl: vruchtsap van concentraat, vruchtensap uit concentraat, vruchtensap gedeeltelijk uit concentraat
 pl: sok owocowy z koncentratu, soki owocowe z koncentratu, sok owocowy z koncentratu z, soki z soków zagęszczonych, soki z zagęszczonych soków, soki owocowe z zagęszczonych soków owocowych
 sv: fruktjuice från koncentrat, juicer framställd av koncentrat, juice från koncentrat, frukt juice från koncentrat
 agribalyse_proxy_food_code:en: 2069
@@ -48445,7 +48457,7 @@ la: Aronia
 lt: aronija
 lv: aronijas
 mk: аронија
-nl: appelbes
+nl: appelbes, aroniabes
 pl: aronia, aronii, aroniowa, aroniowy, aroniowe, owoc aronii, owoce aronii
 ru: арония
 sh: aronija
@@ -52935,6 +52947,11 @@ sv: Starlight-vindruva
 comment:en: https://goodfruitguide.co.uk/product/starlight-red-grape/
 season_in_country_eg:en: 6
 season_in_country_za:en: 1,2,12
+
+< en: red grape
+< en: white grape
+en: red and white grapes
+nl: rode en witte druiven
 
 < en: dried fruit
 < en: grape
@@ -74467,7 +74484,7 @@ it: erba, piante aromatiche, erbe aromatiche
 ja: ハーブ
 lv: zāle, garšaugi
 nb: urt, urte
-nl: Kruiden, kruidenmengsel
+nl: Kruiden, kruidenmengsel, kruiden mix
 pl: Zioło, zioła, ziół, mieszanka ziół, mieszanka ziołowa
 pt: plantas aromáticas, ervas, ervas aromáticas, erva aromática
 ro: Ierburi, plante aromatice, ierburi aromatice, verdeață, verdețuri
@@ -79099,7 +79116,7 @@ et: Harilik saialill
 eu: Ilen kultibatu
 fa: گل همیشه‌بهار
 fi: kehäkukka, tarhakehäkukka
-fr: souci, soucis, fleurs de calendula, calendula
+fr: souci, soucis, fleurs de calendula, calendula, fleur de souci
 ga: Ór Muire
 gl: Maravalla
 hr: neven, Calendula officinalis L.
@@ -79967,48 +79984,31 @@ hr: list ginka
 it: foglia di Ginkgo
 nl: ginkgoblad
 pt: folha de ginkgo biloba
+
 # description:en:GUARANA is a climbing plant in the maple family, Sapindaceae, native to the Amazon basin and especially common in Brazil.
 
 < en: plant
 en: guarana
+xx: guarana
 ar: غوارانا
 az: Quarana
 bg: гуарана
-bs: Guarana
 ca: guaranà
-cs: Guarana
-da: Guarana
 de: Guarana
 es: Guaraná
 et: Guaraana
 fa: گوارنا
-fi: guarana
-fr: guarana
 ga: Guaraná
 gl: Guaraná
 he: גוארנה
-hr: guarana
-hu: Guarana
-id: Guarana
-is: Guarana
-it: guaranà
 ja: ガラナ
 ka: გუარანა
 ko: 과라나
 la: Paullinia cupana
-lt: Guarana
-lv: Guarana
 mk: Гуарана
-ms: Guarana
-nb: Guarana
-nl: Guarana
 pl: Guarana, guarany
-ro: Guarana
 sh: Gvarana
-sl: Guarana
 sr: гварана
-sv: Guarana
-tr: Guarana
 uk: Гуарана
 zh: 瓜拿納
 # azb:قوارانا
@@ -80032,7 +80032,7 @@ fi: guaranauute
 fr: extrait de guarana
 hr: ekstrakt guarane
 it: estratto di guarana
-nl: guarana-extract
+nl: guarana-extract, guarana-infusie
 ro: extract din semințe de guarana, extract de guarana
 ru: экстракт гуараны
 sv: guaranaextrakt
@@ -81623,45 +81623,25 @@ wikipedia:en: https://en.wikipedia.org/wiki/Plantago_lanceolata
 
 < en: plant
 en: rooibos
-af: Rooibos
+xx: rooibos
 ar: رويبوس
 bg: ройбос
 br: Te ruz
-ca: Rooibos
-cs: Rooibos
-da: Rooibos
 de: Rooibos, Rotbusch
 eo: Rojbos-arbusto
-es: rooibos
 et: Rooibos, Tee-punapõõsas
-eu: Rooibos
 fa: راوند
 fi: rooibos, kapinroibospensas, kapinroibos, rooibos-pensaan lehti
-fr: rooibos
-gl: Rooibos
 he: רויבוש
 hr: afričkog crvenog grma, aspalanthus linearis, rooibos
 hu: Vörös fokföldirekettye
-id: Rooibos
-it: Rooibos
 ja: ルイボス
 kk: Ройбұш
 ko: 루이보스
 la: Aspalathus linearis
-lb: Rooibos
-lt: rooibos
 lv: rooibos tēja
-ms: Rooibos
-nb: Rooibos
-nl: rooibos
-pl: Rooibos
-pt: rooibos
-ro: Rooibos
 ru: Ройбос
-sl: Rooibos
 sr: Роибос
-sv: Rooibos
-tr: rooibos
 uk: Ройбуш
 vi: Chè Rooibos
 zh: 南非茶
@@ -81687,6 +81667,13 @@ hr: organski rooibos
 it: rooibos biologico
 nl: biologische rooibos
 
+#< en: rooibos
+< en: natural flavouring
+en: natural rooibos flavouring
+
+< en: rooibos
+en: strong infusions from rooibos
+
 # en:rose
 # fr:rose
 # pl:róża
@@ -81697,7 +81684,7 @@ en: rose petals
 de: rosenblatt
 es: pétalos de rosa
 fi: ruusun terälehdet
-fr: pétales de rose
+fr: pétales de rose, fleur de rose
 hr: ružine latice
 it: petalo di rosa
 pl: płatki róży, płatki róż
@@ -95767,7 +95754,7 @@ wikidata:en: Q858049
 wikipedia:en: https://en.wikipedia.org/wiki/Instant_coffee
 wiktionary:en: instant_coffee
 
-#processing:en: en:freeze dried
+#processing:en: en:   
 #<en:instant coffee
 #en:freeze-dried soluble coffee
 #fr:café soluble lyophilisé
@@ -98575,7 +98562,7 @@ nl: vrije-uitloopei-eiwitpoeder, vrije uitloopeiwitpoeder
 < en: powdered egg white
 de: Hühnerei-Trockeneiweiß, Hühnereiklarpulver, Hühnereieiweißpulver, Hühnereiweißpulver, Hühnereiweisspulver, Hühnereiweiss-pulver, Hühnertrockeneieiweiß, Hühnertrockeneieiweiss, Hühnerei-Eiweisspulver, Hühnerei-Eiweißpulver, Hühnertrockeneiweiß, Hühnertrockeneiweiss, Hühnereitrockeneiweiß
 fi: kananmunan valkuaisjauhe, kananmunanvalkuaisjauhe
-nl: kippenei-eiwitpoeder
+nl: kippenei-eiwitpoeder, vrije uitloopkippenei-eiwitpoeder
 
 < de: Hühnerei-Trockeneiweiß
 nl: scharrelkipeiwitpoeder
@@ -98822,7 +98809,7 @@ fi: ulkomunankeltuainen
 fr: Jaune d’œuf de poules élevées en liberté
 hr: žumanjak jaja slobodnog uzgoja
 it: tuorlo d'uovo di galline allevate a terra
-nl: scharreleigeel, vrije-uitloopeigeel, vrije uitloop eigeel, vrije uitloopEIgeel
+nl: scharreleigeel, vrije-uitloopeigeel, vrije uitloop eigeel, vrije uitloopEIgeel, eigeel van scharreleieren
 
 < en: egg yolk
 en: chicken egg yolk
@@ -99992,6 +99979,7 @@ sv: vörtextrakt
 # the word preparation - like berry preparation, for example - also correspond to previous definition of compound
 en: preparation
 da: præparat
+fr: mélange
 it: preparazione
 lv: sagatavošana
 nl: bereiding
