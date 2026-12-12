@@ -37,7 +37,8 @@ jobs:
       run: |
         echo branch=$(gh pr view $PR_NO --repo $REPO --json headRefName --jq '.headRefName') >> $GITHUB_OUTPUT
         echo owner=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner --jq '.headRepositoryOwner.login') >> $GITHUB_OUTPUT
-        echo repository=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner,headRepository --jq '.headRepositoryOwner.login + "/" + .headRepository.name')  >> $GITHUB_OUTPUT
+        echo repository=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner,headRepository --jq '.headRepositoryOwner.login + "/" + .headRepository.name') >> $GITHUB_OUTPUT
+        echo sha=$(gh pr view $PR_NO --repo $REPO --json headRefOid --jq '.headRefOid') >> $GITHUB_OUTPUT
       env:
         REPO: ${{ github.repository }}
         PR_NO: ${{ github.event.issue.number }}
@@ -50,7 +51,7 @@ jobs:
         # see https://github.com/stefanzweifel/git-auto-commit-action?tab=readme-ov-file#workflow-should-run-in-base-repository
         fetch-depth: 1
         repository: "${{ steps.get-branch.outputs.repository }}"
-        ref: "${{ steps.get-branch.outputs.branch }}"
+        ref: "${{ steps.get-branch.outputs.sha }}"
         # The linting and tests steps below run the code of the pull request, so no
         # credential may be left in the workspace: it would be readable from .git/config by
         # that code. The token of this workflow is only used to read the pull request.
