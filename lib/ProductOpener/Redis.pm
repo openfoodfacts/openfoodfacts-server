@@ -465,7 +465,7 @@ A product creation is considered as an update.
 
 =cut
 
-sub push_product_update_to_redis ($product_ref, $change_ref, $action) {
+sub push_product_update_to_redis ($product_ref, $change_ref, $action, $is_bulk = 0) {
 
 	if (!defined $product_ref->{code} || $product_ref->{code} eq '') {
 		$log->warn("Skipping Redis update for product with empty code") if $log->is_warn();
@@ -493,7 +493,7 @@ sub push_product_update_to_redis ($product_ref, $change_ref, $action) {
 			my $cv = AE::cv;
 			$redis_client->xadd(
 				# name of the Redis stream
-				$options{redis_stream_name_product_updates},
+				$options{redis_stream_name_product_updates} . ($is_bulk ? ':bulk' : ''),
 				# We do not add a MAXLEN
 				'MAXLEN', '~', '10000000',
 				# We let Redis generate the id
