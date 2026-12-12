@@ -1245,6 +1245,22 @@ $background-orange: #ff8714;
 $font-green: #008c8c;
 $border-pink: #ff6e78;
 
+.producer-badge {
+	align-items: center;
+	display: inline-flex;
+	gap: 0.35rem;
+
+	.badge-icon {
+		height: 1.5em;
+		width: 1.5em;
+	}
+
+	.badge-label {
+		color: $font-green;
+		font-weight: bold;
+	}
+}
+
 .off-days-banner {
   background-color: $section-cyan;
   background-size: contain;
