@@ -3768,7 +3768,6 @@ Text to analyze
 								'^F[öo](?:dd|tt)$'
 								,    # "Fött, uppfött och slaktat i Sverige" (born, raised and slaughtered in)
 								'^uppf[öo](?:dd|tt)\b',
-								'^Ingrediens(?:er)?$',    # list header followed by a full stop
 								'^Enstaka ben kan förekomma$',    # occasional bones may occur
 								'^inga jordnötter$',    # "Kan innehålla spår av nötter (inga jordnötter)"
 								'^Förvar(?:a|as|ing)\b',    # storage
