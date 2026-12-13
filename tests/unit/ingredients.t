@@ -2615,6 +2615,8 @@ foreach my $case (
 	['pl', 'syrop z buraków cukrowych', 'en:sugar-beet-syrup'],
 	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
 	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
+	['sv', 'ärtprotein', 'en:pea-protein'],
+	['sv', 'ärtstärkelse', 'en:pea-starch'],
 	)
 {
 	my ($lc, $text, $id) = @$case;
@@ -2622,5 +2624,40 @@ foreach my $case (
 	extract_ingredients_from_text($product_ref);
 	is([map {[$_->{id}, $_->{is_in_taxonomy}]} @{$product_ref->{ingredients}}], [[$id, 1]], "$lc: $text");
 }
+
+# An ungrouped alternation in %prepared_with must not match "är" inside Swedish ingredient names (#15858)
+my $sv_pea_protein = {
+	lc => 'sv',
+	product_type => 'food',
+	ingredients_text => 'vatten, ärtprotein, ärtstärkelse, salt',
+};
+extract_ingredients_from_text($sv_pea_protein);
+is(
+	[map {[$_->{id}, $_->{text}, $_->{is_in_taxonomy}]} @{$sv_pea_protein->{ingredients}}],
+	[
+		['en:water', 'vatten', 1],
+		['en:pea-protein', 'ärtprotein', 1],
+		['en:pea-starch', 'ärtstärkelse', 1],
+		['en:salt', 'salt', 1],
+	],
+	'sv: words starting with "är" are preserved as ingredients'
+);
+
+my $sv_prepared_with = {
+	lc => 'sv',
+	product_type => 'food',
+	ingredients_text => 'Lingon 50%, socker. med 50g lingon per 100g. Total mängd socker är 35 g per 100 g sylt.',
+};
+extract_ingredients_from_text($sv_prepared_with);
+is(
+	[map {[$_->{id}, $_->{text}]} @{$sv_prepared_with->{ingredients}}],
+	[['en:lingonberry', 'Lingon'], ['en:sugar', 'socker']],
+	'sv: "med" and "är" still extract specific_ingredients'
+);
+is(
+	[map {[$_->{id}, $_->{ingredient}, $_->{quantity}]} @{$sv_prepared_with->{specific_ingredients}}],
+	[['en:sugar', 'socker', '35 g'], ['en:lingonberry', 'lingon', '50 g']],
+	'sv: specific_ingredients keep expected ids and quantities'
+);
 
 done_testing();

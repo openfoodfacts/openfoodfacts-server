@@ -1067,8 +1067,8 @@ sub parse_specific_ingredients_from_text ($product_ref, $text, $percent_or_quant
 					(defined $prepared_with) and ($prepared_with ne "")
 					and (
 						$text =~ compiled_regexp(
-								  '((?:^|;|,|\.| - )\s*)'
-								. $prepared_with . '(?:'
+								  '((?:^|;|,|\.| - )\s*)(?:'
+								. $prepared_with . ')(?:'
 								. $of
 								. '|\s|:)+'
 								. $percent_or_quantity_regexp . '(?:'
