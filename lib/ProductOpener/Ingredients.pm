@@ -6247,7 +6247,7 @@ sub normalize_allergens_enumeration ($type, $lc, $before, $allergens_list, $afte
 
 	$log->debug("splitting allergens after removing stopwords", {input => $allergens_list}) if $log->is_debug();
 
-	my @allergens = split(/\(|\)|\/| \/ | - |, |,|$and/i, $allergens_list);
+	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |, |,|$and/i, $allergens_list);
 
 	my $split_allergens_list = " " . join(", ", map {normalize_allergen($type, $lc, $_)} @allergens) . ".";
 	# added ending . to facilite matching and removing when parsing ingredients
@@ -8980,22 +8980,33 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			# warning: we should remove a parenthesis at the end only if we remove one at the beginning
 			# e.g. contains (milk, eggs) -> contains milk, eggs
 			# chocolate (contains milk) -> chocolate (contains milk)
+			# e.g. may contain nuts (almonds, hazelnuts) and milk
+			my $allergens_in_parenthesis_regexp
+				= '(?:\s?\(_?(?:'
+				. $allergens_regexp
+				. ')_?\b(?:(?:,\s?|\s?\/\s?|'
+				. $and
+				. ')_?(?:'
+				. $allergens_regexp
+				. ')_?\b)*\))?';
 			my $allergens_enumeration_regexp
 				= compiled_regexp('([^,-\.;\(\)\/]*)\b('
 					. $contains_or_may_contain_regexp
 					. ')\b((:|\(|\[| |'
 					. $of
 					. ')+)((_?('
-					. $allergens_regexp
-					. ')_?\b((\s)('
+					. $allergens_regexp . ')_?\b'
+					. $allergens_in_parenthesis_regexp
+					. '((\s)('
 					. $stopwords
 					. ')\b)*( |\/| \/ | - |,|, |'
 					. $and . '|'
 					. $of . '|'
 					. $and_of
 					. ')+)*_?('
-					. $allergens_regexp
-					. ')_?)\b((\s)('
+					. $allergens_regexp . ')_?\b'
+					. $allergens_in_parenthesis_regexp
+					. ')((\s)('
 					. $stopwords
 					. ')\b)*(\s?(\)|\]))?');
 			$text
