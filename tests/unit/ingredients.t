@@ -2325,6 +2325,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"Bengal gram flour (besan), split pulse moong (moong dal), split pulse bengal gram (chana dal), moth dal, vanaspati, choco chips, popping corn, schezwan pepper",
 		}
 	],
+	[
+		'tr-oil-lists',
+		{
+			lc => "tr",
+			ingredients_text =>
+				"Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), bitkisel yağlar (palm çekirdek, hindistan cevizi), bitkisel yağ (palm, palm çekirdeği), bitkisel sıvı yağ (fındık, mısır, soya, kolza, susam), palm ve ayçiçek bitkisel yağı, tuz",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {

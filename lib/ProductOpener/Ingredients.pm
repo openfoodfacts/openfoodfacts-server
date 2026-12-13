@@ -5978,7 +5978,8 @@ sub normalize_a_of_b ($ingredients_lc, $a, $b, $of_bool, $alternate_names_ref = 
 		or ($ingredients_lc eq "pl")
 		or ($ingredients_lc eq "rs")
 		or ($ingredients_lc eq "sk")
-		or ($ingredients_lc eq "sv"))
+		or ($ingredients_lc eq "sv")
+		or ($ingredients_lc eq "tr"))
 	{
 		$a_of_b = $a . " " . $b;
 	}
@@ -8006,6 +8007,20 @@ my %ingredients_categories_and_types = (
 		},
 	],
 
+	tr => [
+		# oil
+		{
+			categories => ["bitkisel yağ", "bitkisel yağlar", "bitkisel sıvı yağ",],
+			# longer types first: "palm çekirdeği" before "palm çekirdek" before "palm"
+			types => [
+				"ayçiçek", "fındık", "hindistan cevizi", "kanola",
+				"kolza", "mısır", "palm çekirdeği", "palm çekirdek",
+				"palm", "pamuk", "soya", "susam",
+			],
+			alternate_names => ["<type> yağı"],
+		},
+	],
+
 );
 
 # Keyed by language: the patterns depend only on $ingredients_lc
@@ -8159,6 +8174,7 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 				or ($ingredients_lc eq "sk")
 				or ($ingredients_lc eq "sl")
 				or ($ingredients_lc eq "sv")
+				or ($ingredients_lc eq "tr")
 				or ($ingredients_lc eq "pl"))
 			{
 				# vegetable oil (palm, sunflower and olive) -> palm vegetable oil, sunflower vegetable oil, olive vegetable oil
@@ -8174,8 +8190,10 @@ sub develop_ingredients_categories_and_types ($ingredients_lc, $text) {
 
 				# ječmeni i pšenični slad (barley and wheat malt) -> ječmeni slad, pšenični slad
 				# Also handles German "A und B-C" where C is a category (e.g. "Palm und Kokosnuss-Pflanzenfett")
+				# Turkish adds a suffix to the category ("palm ve ayçiçek bitkisel yağı"), which would be left behind
 				$text
-					=~ s/$regexps_ref->{types_then_category}/normalize_enumeration($ingredients_lc,$2,$1,$of_bool, $categories_and_types_ref->{alternate_names},$categories_and_types_ref->{do_not_output_parent})/ieg;
+					=~ s/$regexps_ref->{types_then_category}/normalize_enumeration($ingredients_lc,$2,$1,$of_bool, $categories_and_types_ref->{alternate_names},$categories_and_types_ref->{do_not_output_parent})/ieg
+					unless $ingredients_lc eq "tr";
 			}
 			elsif ($ingredients_lc eq "fr") {
 				# arôme naturel de pomme avec d'autres âromes
