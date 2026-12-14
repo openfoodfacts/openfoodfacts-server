@@ -164,7 +164,7 @@ stopwords:da: og, eller, samt, av, af, blandt andet, bl a, inklusive, heraf, ind
 stopwords:de: Allergene Zutaten, aus, enthält, enthalten, Fullstoffe, in veränderlichen gewichtsanteilen, max, min, mit, mindestens, naturbelassen, und, von, wenig
 stopwords:el: περιέχει
 # example: "artificial flavouring substances", "natural and nature identical flavouring substances"
-stopwords:en: and, or, added to enhance freshness, added to maintain flavor and freshness, assorted, based, blend of, contains, contains less than 2% of the following, contains one or more of the following, contain, edible, for freshness, from, including, inter alia, in varying portions, in varying proportion, in varying proportions, less than 1% of:, may contain one or more of the following, minimum, possibly some, produced with, roasted in, substances, with, with added, sachet, other, in, variable, varied, varying, various, proportion, proportions
+stopwords:en: and, or, added to enhance freshness, added to maintain flavor and freshness, assorted, based, blend of, contains, contains less than 2% of the following, contains one or more of the following, contain, edible, for freshness, from, including, inter alia, in varying portions, in varying proportion, in varying proportions, less than 1% of:, may contain one or more of the following, minimum, possibly some, produced with, roasted in, substance, substances, with, with added, sachet, other, in, variable, varied, varying, various, proportion, proportions
 stopwords:es: calibre, categoria, con, contener, contiene, contienen, controlada, de, de cultivo, de, e, en, el, equivalente, equivalel, la, las, los, min, minimo, maximo, nota, origen, por, produccion, puede, vereidad, variedad, y
 stopwords:fi: allergiatiedot, jossa, käymisen aikana muodostuva, koskenlaskija, muun muassa, noin, sisältää, snellmanin, valio
 stopwords:fr: aux, au, avec ajout, base, de, demeter, du, la, le, a, et, avec, ou, en, proportion, proportions, sachet, variable, variables, variée, variées, contient, élaboré avec, papier traité, marquants, minimum, MG/MS, filets tournants et filets, pour souleves, dont, avec, autres, d'autres, d', sachet, autre, d'autre
@@ -1202,7 +1202,7 @@ hr: mljekarska kultura, mljekarske kulture, mlijekarske kulture, sirna kultura, 
 hu: tejsavbaktériumok, tejsavbaktérium, starterkultúra, starter kultúra, tejsavbaktérium-tenyészet, tejsavbaktérium kultúra, joghurtkultúra, joghurtkultúrák, sajtkultúra, sajtkultúrák, tejoltó enzim, tejsav baktérium kultúra
 it: fermenti lattici, coltura di batteri acidolattici, fermenti lattici vivi, fermenti latici vivi, fermenti lattici dello yogurt, fermenti lattici specifici vivi
 lt: jogurtinės bakterijos, pieno rūgšties bakterijų kultūros, pieno rūgšties bakterijos
-lv: pienskābes fermenti, pienskābes baktēriju ieraugs, Pienskābo baktēriju ieraugs
+lv: pienskābes fermenti, pienskābes baktēriju ieraugs, pienskābo baktēriju ieraugs, pienskābo baktēriju tīrkultūra
 nb: melkesyrekultur, starterkultur, yoghurtkultur, yoghurtbakterier, syrekultur
 nl: melkfermenten, melkkiemen, Melkzuurbacteriën, zuursel, yoghurtcultuur, yoghurtculturen
 pl: żywe kultury bakterii jogurtowych, bakterie fermentacji mlekowej, kultury bakterii mlekowych, kultury bakterii kwasu mlekowego, kultury bakterii jogurtowych, bakterie fermentacji kwasu mlekowego, bakterie kwasu mlekowego, żywe kultury bakterii mlekowych, kultury bakterii fermentacji mlekowej, kultury mleczarskie, żywe bakterie jogurtowe
@@ -13216,6 +13216,7 @@ it: pancetta, bacon, speck, pancetta suina, pancetta di suino
 ja: ベーコン
 kk: Бекон
 ko: 베이컨
+lv: speķis, cūku speķis
 mk: Сланина
 ml: പന്നിയിറച്ചി
 mo: Bacon
@@ -14578,6 +14579,7 @@ de: Rinderkollagen
 fr: collagène de bœuf, collagène de boeuf
 hr: goveđi kolagen
 it: collagene di manzo
+lv: liellopu kolagēns
 pl: kolagen wołowy
 ciqual_proxy_food_code:en: undef
 
@@ -16318,7 +16320,7 @@ sl: Rastlinska olja, rastlinsko olje, rastlinski olji
 sr: Биљно уље, biljno ulje, biljna ulja
 sv: vegetabilisk olja, vegetabiliska oljor, växtoljor
 th: น้ำมันพืช
-tr: Bitkisel yağ
+tr: Bitkisel yağ, bitkisel yağlar, bitkisel sıvı yağ
 uk: Рослинні жири й олії
 vi: Dầu thực vật
 zh: 植物油
@@ -16509,7 +16511,7 @@ it: oli vegetali non idrogenati
 
 < en: hydrogenated oil
 < en: vegetable oil
-en: hydrogenated vegetable oil
+en: hydrogenated vegetable oil, vanaspati
 da: hærdet vegetabilsk olie
 de: pflanzliches Öl gehärtet
 es: aceite vegetal hidrogenado
@@ -16838,6 +16840,7 @@ pt: Óleo de algodão
 ru: Хлопковое масло
 ta: பருத்தி விதை எண்ணெய்
 te: పత్తిగింజల నూనె
+tr: pamuk yağı, pamuk çekirdeği yağı
 uk: Бавовняна олія
 uz: Paxta moyi
 zh: 棉籽油
@@ -17540,6 +17543,7 @@ sk: palmojadrový olej
 sl: olje palminih koščic
 sv: palmkärnolja, palmkärna, palmkärn
 te: పామ్‌కెర్నల్‌ నూనె
+tr: palm çekirdek yağı, palm çekirdeği yağı
 uk: Пальмоядрова олія
 # usage:de:Pflanzenfett (Palm, Palmkern)
 agribalyse_proxy_food_code:en: 16150
@@ -17863,7 +17867,8 @@ sk: kokosový tuk
 sl: kokosova maščoba
 sr: kokosova mast, kokosova
 sv: kokosfett, kokosnötfett, kokosnöt fett
-agribalyse_food_code:en: 16040
+agribalyse_proxy_food_code:en: 16060
+agribalyse_proxy_food_name:fr: Huile ou graisse de coco (coprah), raffinée
 ciqual_food_code:en: 16040
 ciqual_food_name:en: Coconut fat or oil
 ciqual_food_name:fr: Huile ou graisse de coco, sans précision
@@ -18759,6 +18764,7 @@ sk: sójový olej
 sl: sojino olje
 sr: sojino ulje
 sv: sojabönsolja, sojaolja, sojaböns olja
+tr: soya yağı
 uk: соєва олія
 zh: 大豆油
 # zh-min-nan:Toā-tāu-iû
@@ -20161,6 +20167,7 @@ hr: vinski ocat
 hu: borecet
 it: aceto di vino
 ja: ワインビネガー
+lv: vīna etiķis
 nl: wijnazijn
 pl: ocet winny, octu winnego
 pt: vinagre de vinho
@@ -20213,7 +20220,7 @@ pt: vinagre de álcool
 ro: oțet de alcool, oțet din alcool, oțet din alcool etilic
 sl: alkoholni kis
 sr: alkoholno sirće
-sv: ättiksprit
+sv: ättiksprit, alkohol vinäger
 ecobalyse_alias:en: vinegar-alcohol-2025
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: DIVERS
@@ -20615,7 +20622,7 @@ bo: ཨ་རག་ཉིང་ཁུ།
 br: Etanol
 bs: Etanol
 ca: Etanol
-cs: ethanol
+cs: ethanol, ethylalkohol
 cy: Ethanol
 da: Ethanol
 de: Ethylalkohol, Ethanol
@@ -20667,9 +20674,9 @@ ru: этанол, спирт этиловый ректификованный и�
 sh: Alkohol
 si: එතනෝල්
 sk: Etanol
-sl: Etanol
+sl: Etanol, etilni alkohol
 sq: Etanoli
-sr: етанол, etanol
+sr: етанол, etanol, etil alkohol, etil-alkohol
 sv: Etanol
 sw: Ethanoli
 ta: எத்தனால்
@@ -21701,6 +21708,7 @@ fr: extrait de vin blanc
 hr: ekstrakt bijelog vina
 hu: fehérbor kivonat
 it: estratto di vino bianco
+lv: baltvīna ekstrakts
 nl: witte wijnextract
 sv: vitvinsextrakt
 
@@ -22970,6 +22978,10 @@ hu: természetes és mesterséges aromák
 it: Aroma naturale ed artificiale
 nl: Natuurlijke en kunstmatige smaakstoffen
 pl: Naturalne i sztuczne aromaty
+
+< en: artificial flavouring
+< en: nature identical flavouring
+en: nature identical and artificial flavouring, nature identical and artificial flavours, nature identical and artificial flavors, nature identical and artificial flavoring
 
 < en: natural flavouring
 en: with other natural flavouring, other natural flavours
@@ -26797,6 +26809,7 @@ hr: pšenični griz
 hu: búzadara
 it: semolino di frumento
 lt: kviečių manų kruopos, kvietiniai manų kruopos, kvietinės manų kruopos, kvietinis manų kruopos
+lv: kviešu manna
 nl: tarwegries, tarwegriesmeel
 pt: sêmola de trigo
 sl: pšenični zdrob
@@ -28654,6 +28667,7 @@ hr: integralno zobeno brašno
 hu: teljes kiőrlésű zabliszt
 it: farina di avena integrale
 lt: visų grūdo dalių avižiniai miltai
+lv: pilngraudu auzu milti
 nl: volkorenhavermeel
 pl: mąka owsiana pełnoziarnista
 pt: farinha de aveia integral
@@ -29135,6 +29149,7 @@ de: Roggenkörner
 es: granos de centeno, grañones completos de centeno
 hr: zrna raži
 it: chicchi di segale
+lv: rudzu pilngraudi
 nl: roggegraan, roggegranen
 sv: rågkorn
 description:en: Rye grain hails from Central and Eastern Europe and Western Asia, favored for its hardiness in cold, poor soils. It has an earthy, slightly sour, tangy flavor with subtle spice notes. It's most often milled into flour for dense breads like pumpernickel, used for crispbreads, or malted for whiskey and beer. Nutritionally, it's high in fiber and B vitamins, with a lower glycemic impact than wheat.
@@ -30294,6 +30309,7 @@ ca: farina integral
 cs: Celozrnná mouka
 da: fuldkornsmel
 de: Vollkornmehl
+el: αλεύρι ολικής αλέσεως, αλεύρι ολικής άλεσης
 es: harina integral
 fi: täysjyväjauho
 fr: farine complète
@@ -30324,7 +30340,7 @@ ca: farina integral de blat, farina de blat integral
 cs: celozrnná pšeničná mouka, celozrnna pšenična mouka, pšeničná mouka celozrnná, pšeničná celozrnná mouka
 da: hvedefuldkornsmel, fuldkornshvedemel
 de: Vollkornweizenmehl, Weizenvollkornmehl, Weizen-Vollkornmehl, Vollkorn-Weizenmehl
-el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου
+el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου, αλεύρι σίτου ολικής αλέσεως, αλεύρι ολικής αλέσεως σίτου, αλεύρι σιταριού ολικής άλεσης, αλεύρι σιταριού ολικής αλέσεως
 es: harina de trigo integral, harina integral de trigo
 et: täistera nisujahu, täisteranisujahu
 fi: täysjyvävehnäjauho
@@ -30560,6 +30576,7 @@ fr: farine de malt d'orge, farine d'orge malté
 hr: brašno od ječmenog slado, ječmeno sladno brašno, sladno ječmeno brašno
 hu: árpamalátaliszt
 it: farina di orzo maltato, farina d'orzo maltato, farina di malto d'orzo
+lv: miežu iesala milti
 nl: gerstemoutmeel
 pl: mąka ze słodu jęczmiennego, mąka jęczmienna słodowa
 sv: kornmaltmjöl, maltmjöl av korn
@@ -31331,7 +31348,7 @@ lb: mais
 li: meis
 ln: lisángú
 lt: kukurūzai, paprastasis kukurūzas
-lv: kukurūza
+lv: kukurūza, kukurūzas
 mg: katsaka
 mk: пченка
 ml: ചോളം
@@ -31800,7 +31817,7 @@ nl: gemalen maïs
 pt: milho moído
 
 < en: corn
-en: popcorn
+en: popcorn, popping corn
 de: Popkorn
 fr: Popcorn
 hr: kukuruz kokičar
@@ -32081,6 +32098,7 @@ pl: białko ryżowe, białko z ryżu
 < en: rice protein
 en: brown rice protein
 
+< en: plant protein isolate
 < en: rice protein
 en: rice protein isolate
 de: Reiseiweißisolat
@@ -36632,6 +36650,7 @@ vegetarian:en: yes
 en: rehydrated plant protein
 fr: protéines végétales réhydratées
 hu: rehidratált növényi fehérjék
+lv: rehidrētas augu olbaltumvielas
 nl: gehydrolyseerde plantaardige eiwitten, plantaardig eiwithydrolysaat
 
 < en: plant protein
@@ -36639,6 +36658,13 @@ en: textured plant protein
 de: texturiertes Pflanzenprotein
 it: proteine vegetali testurizzate
 ru: текстурированный растительный белок
+nova:en: 4
+
+< en: plant protein
+en: plant protein isolate, vegetable protein isolate
+de: Pflanzenproteinisolat
+fr: isolat de protéines végétales, protéines végétales isolées
+nova:en: 4
 
 < en: plant protein
 en: almond protein
@@ -36658,6 +36684,7 @@ sv: protein från mungböna, protein från mungbönor
 wikidata:en: Q96118746
 
 < en: mung bean protein
+< en: plant protein isolate
 en: mung bean protein isolate
 
 < en: plant protein
@@ -36675,7 +36702,7 @@ fr: protéines de pois, protéine de pois, matières protéiques de pois, matiè
 hr: bjelančevine graška, bjelančevina graška, protein graška, proteini graška
 hu: borsófehérje
 it: proteine di piselli
-lv: zirņu proteīns
+lv: zirņu proteīns, zirņu olbaltumvielas
 nb: erteprotein
 nl: boneneiwit, erwteiwit, erwteneiwit, erwteneiwitten
 pl: białko grochu, białka grochu, białka grochowego, białko grochowe
@@ -36688,6 +36715,7 @@ sv: Ärtprotein, protein från ärtor
 wikipedia:en: https://en.wikipedia.org/wiki/Pea_protein
 
 < en: pea protein
+< en: plant protein isolate
 en: pea protein isolate
 cs: izolovaný hrachový protein, izolovaná hrachová bílkovina
 de: Erbsenproteinisolat, Erbseneiweißisolat
@@ -36738,6 +36766,7 @@ ro: proteină de bob
 sv: bondbönsprotein, protein från bondböna
 
 < en: broad bean protein
+< en: plant protein isolate
 en: faba bean protein isolate, faba protein isolate, fava bean protein isolate, fava protein isolate
 
 < en: broad bean protein
@@ -36779,6 +36808,7 @@ fi: perunaproteiini
 fr: protéine de pomme de terre, protéines de pomme de terre
 hr: protein krumpira
 it: proteina di patata
+lv: kartupeļu olbaltumvielas
 nl: aardappeleiwit
 pl: białko ziemniaczane
 pt: Proteína de batata
@@ -36799,7 +36829,7 @@ fr: protéine végétale hydrolysée, protéines végétales hydrolysées
 hr: hidrolizirane biljne bjelančevine, hidrolizirane bjelančevine povrća
 hu: hidrolizált növényi fehérjék, hidolizált növényi fehérje
 it: proteine vegetali idrolizzate, proteina vegetale idrolizzata, Proteine vegetali idrolisse
-lv: hidrolizēts augu proteīns
+lv: hidrolizēts augu proteīns, hidrolizētas augu olbaltumvielas
 nb: hydrolysert vegetabilsk protein
 nl: gehydroliseerde plantaardige eiwit, gehydroliseerd plantaardig eiwit, gehydrolyseerd plantaardig eiwit, gehydroliseerde plantaardige eiwitten
 pl: Hydrolizowane białko roślinne, hydrolizat białka roślinnego, hydrolizowane białka roślinne
@@ -36901,13 +36931,13 @@ usda_fdc_code:en: 172447
 usda_ndb_code:en: 16121
 usda_ndb_name:en: Soy protein concentrate, produced by alcohol extraction
 
-< en: soy protein concentrate
+< en: soy protein isolate
 en: soy protein isolate (soy protein concentrate)
 usda_fdc_code:en: 174302
 usda_ndb_code:en: 16422
 usda_ndb_name:en: Soy protein isolate, potassium type
 
-< en: soy protein
+< en: textured soy protein
 en: rehydrated textured soy protein
 cs: rehydovaný sójový texturát, rehydrovaná texturovaná sojová bílkovina
 ciqual_food_code:en: 20591
@@ -36936,6 +36966,7 @@ hu: dehidratált szójafehérje
 it: proteine di soia disidratate
 
 < en: soy protein
+< en: textured plant protein
 en: textured soy protein, texturised soya protein
 cs: texturovaná sojová bílkovina
 de: texturiertes Sojaprotein, texturiertes Sojaeiweiss
@@ -36962,6 +36993,7 @@ it: proteine di soia reidratate
 nl: gerehydrateerd soja-eiwit, gerehydrateerde soja-eiwit
 sv: rehydrerat sojaprotein
 
+< en: plant protein isolate
 < en: soy protein
 en: soy protein isolate, soya protein isolate, isolated soy protein
 bg: соев протеин изолат
@@ -37036,6 +37068,7 @@ allergens:en: en:gluten
 description:en: Wheat protein is a concentrated protein ingredient derived from wheat, a cereal domesticated in the Fertile Crescent about 10,000 years ago. It is made industrially by separating gluten from wheat flour through water washing, then drying and milling it; further processing can yield higher-protein isolates or enzymatically hydrolyzed peptides. Its taste is neutral to mildly cereal-like, while hydrolysates can be savory. Worldwide, it is used in bread, noodles, meat analogues, snacks, pet food, and aquafeed. Nutritionally, it provides roughly 75-90% protein, with little fat and carbohydrate, and is low in lysine. It contains gluten.
 nova:en: 4
 
+< en: plant protein isolate
 < en: wheat protein
 en: wheat protein isolate, isolated wheat protein
 de: Weizenproteinisolat, isoliertes Weizenprotein
@@ -37057,6 +37090,7 @@ it: proteine del grano reidratate
 nl: gerehydrateerd tarwe-eiwit
 sv: rehydrerat veteprotein
 
+< en: textured plant protein
 < en: wheat protein
 en: textured wheat protein, textured wheat gluten
 da: textureret hvedeprotein
@@ -38238,7 +38272,7 @@ ciqual_food_name:en: Cocoa or chocolate powder, for beverages, with sugar(s)
 ciqual_food_name:fr: Poudre cacaotée ou au chocolat pour boisson, sucrée
 
 < en: chocolate
-en: chocolate chunk, chocolate chunks, chocolate pieces, chocolate chips, semisweet Chocolate Chips
+en: chocolate chunk, chocolate chunks, chocolate pieces, chocolate chips, semisweet Chocolate Chips, choco chips
 bg: парченца шоколад, шоколадов чипс, шоколадови парчета
 ca: xips de xocolata
 cs: kousky čokolády
@@ -39639,7 +39673,7 @@ ku: fasulyeya soyayê
 kw: faven soya
 la: glycine max
 lt: gauruotoji soja, sojų pupelės
-lv: sojas pupas
+lv: sojas pupas, sojas pupiņas
 ml: സോയാബീൻസ്
 mn: шар буурцаг
 mr: सोयबीन amit ामित
@@ -39981,7 +40015,7 @@ ru: глютен пшеничный
 sk: pšeničny gluten
 sl: pšenični gluten
 sr: pšenični gluten
-sv: vetegluten, vete gluten
+sv: vetegluten
 ecobalyse_proxy_alias:en: soft-wheat-default
 ecobalyse_proxy_category:en: cereals
 ecobalyse_proxy_crop_group:en: BLE TENDRE
@@ -41764,7 +41798,7 @@ ky: Банан
 la: Musa
 ln: Etabé
 lt: bananai
-lv: Banāni
+lv: Banāns, banāni
 mg: Akondro
 mk: Банана
 ml: വാഴ
@@ -42680,7 +42714,7 @@ it: pesca, pesche
 ja: もも, モモ, 桃, ピーチ
 kk: Шабдалы
 lb: Piisch
-lv: persiks
+lv: persiks, persiki
 nb: fersken
 nl: perziken, perzik
 oc: Persec
@@ -42988,7 +43022,7 @@ lb: Bir, Bier
 li: paer
 lo: ໝາກຈອງ
 lt: kriaušė
-lv: bumbieris
+lv: bumbieris, bumbieri
 mi: pea
 mk: кру́ша
 ml: പിയർ
@@ -43170,7 +43204,8 @@ ru: груша конференция
 sk: konferencia
 sv: conferencepäron
 zh: 展會梨
-agribalyse_proxy_food_code:en: 13188
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13188
 ciqual_proxy_food_name:en: Pear, var. Conférence, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Conférence, chair sans peau, crue
@@ -43197,7 +43232,8 @@ sl: viljamovka
 sv: williamspäron
 tg: Вилямс (навъи нок)
 zh: 威廉斯梨
-agribalyse_proxy_food_code:en: 13189
+agribalyse_proxy_food_code:en: 13037
+agribalyse_proxy_food_name:fr: Poire, pulpe et peau, crue
 ciqual_proxy_food_code:en: 13189
 ciqual_proxy_food_name:en: Pear, var. Williams, flesh without skin, raw
 ciqual_proxy_food_name:fr: Poire Williams, chair sans peau, crue
@@ -43850,7 +43886,7 @@ lb: Apel
 li: appel
 lo: ໝາກປົ່ມ
 lt: Obuolys, obuoliai
-lv: ābols, āboli
+lv: ābols, āboli, ābolu
 mg: Paoma
 mi: āporo
 mk: јаболко
@@ -46208,9 +46244,8 @@ sv: mandarin
 sw: mchenza
 tr: mandalina
 uk: мандарин
-agribalyse_proxy_food_code:en: 13090
-agribalyse_proxy_food_name:en: Mandarin, pulp, raw
-agribalyse_proxy_food_name:fr: Mandarine, pulpe, crue
+agribalyse_food_code:en: 13024_1
+agribalyse_food_name:fr: Mandarine, pulpe, crue
 carbon_footprint_fr_foodges_ingredient:fr: Mandarine
 carbon_footprint_fr_foodges_value:fr: 1.3
 ecobalyse_alias:en: mandarin-non-eu-2025
@@ -47166,6 +47201,7 @@ es: acerola, cerecita, manzanita, semeruco
 fi: akerola, acerola
 fr: acérola, cerise des Antilles, cerises des Antilles, cerise de la Barbade, cerises de la Barbade
 hr: acerola, acerole
+lv: acerola
 pl: acerola, aceroli
 ru: Ацерола
 eurocode_2_group_2:en: 9.25
@@ -47184,6 +47220,7 @@ fi: akerola-uute, acerola-uute
 fr: extrait d'acérola, jus concentré d'acérola, extrait sec d'acérola
 hr: sok od acerole
 it: estratto d'acerola
+lv: acerolas sula
 nl: acerola-extract
 pl: sok z aceroli
 ru: Сок ацеролы
@@ -47203,6 +47240,7 @@ es: jugo de acerola concentrado
 fr: jus d'acérola concentré
 hr: sok acerole iz koncentrata
 it: succo di acerola concentrato
+lv: acerolas sula no koncentrētas sulas, acerolas sula no koncentrāta
 nl: acerolajuice uit concentraat
 
 #processing:en: en:powdered
@@ -48422,7 +48460,7 @@ kk: қара жемісті итжүзім
 ko: 아로니아
 la: Aronia
 lt: aronija
-lv: aronijas
+lv: aronija, aronijas, aroniju ogas
 mk: аронија
 nl: appelbes
 pl: aronia, aronii, aroniowa, aroniowy, aroniowe, owoc aronii, owoce aronii
@@ -48470,6 +48508,7 @@ fi: marja-aroniamehutiiviste
 fr: Jus concentré d'aronia
 hr: koncentrirani sok od aronije
 it: succo concentrato di aronia
+lv: aroniju sulas koncentrāts
 pl: zagęszczony sok z aronii
 sv: aroniajuicekoncentrat
 
@@ -51088,7 +51127,7 @@ ja: パイナップル
 kg: Nanasi
 la: Ananas comosus
 lo: ໝາກນັດ
-lv: ananāss
+lv: ananāss, ananāsi
 mk: ананас
 nb: ananas
 nl: ananas
@@ -51714,7 +51753,7 @@ ko: 라즈베리
 kv: Ӧмидз
 lo: ໝາກຟະລຳບວດ
 lt: avietė, avietės
-lv: aveņu, avene
+lv: aveņu, avenes, avene
 mk: Малина
 mr: रास्पबेरी
 ms: Raspberi
@@ -52062,7 +52101,7 @@ ko: 로즈힙
 ky: Ит мурун
 lb: Spackelter
 lt: erškėtuogė, Erškėtis, erškėtuogių
-lv: mežrožu
+lv: mežrozīte, mežrozītes
 ml: റോസ് ഹിപ്
 nb: Nype
 nl: Rozenbottel, rozebottel, rozenbottels
@@ -53270,7 +53309,8 @@ fr: jus de raisin à base de concentré, jus de raisins à base de concentré
 hr: sok od grožđa iz koncentrata
 it: succo d'uva da concentrato
 pl: sok winogronowy z koncentratu soku winogronowego
-agribalyse_food_code:en: 2019
+agribalyse_proxy_food_code:en: 2016
+agribalyse_proxy_food_name:fr: Jus de raisin, pur jus
 ciqual_food_code:en: 2019
 ciqual_food_name:en: Grape juice, from concentrate
 ciqual_food_name:fr: Jus de raisin, à base de concentré
@@ -53686,7 +53726,8 @@ hr: šasele
 hu: saszla
 ja: シャセラ
 zh: 莎斯拉
-agribalyse_food_code:en: 13101
+agribalyse_proxy_food_code:en: 13112
+agribalyse_proxy_food_name:fr: Raisin, cru
 ciqual_food_code:en: 13101
 ciqual_food_name:en: Grape, Chasselas, raw
 ciqual_food_name:fr: Raisin Chasselas, cru
@@ -56345,7 +56386,7 @@ ku: tirşo
 ky: кызыл аткулак
 la: rumex acetosa
 lt: valgomoji rūgštynė
-lv: pļavas skābene
+lv: pļavas skābene, skābene, skābenes
 mk: киселец
 mr: चुका
 nb: engsyre
@@ -62191,6 +62232,7 @@ ja: タピオカ
 jv: tapioka
 kk: тапиока, tapïoka, تاپىيوكا
 ko: 타피오카
+lv: tapioka
 mt: tapjoka
 nb: tapioka, tapiokastivelse
 nl: tapiocazetmeel, tapioca zetmeel, tapioca, cassavezetmeel, cassave zetmeel
@@ -64481,7 +64523,7 @@ kk: бұрыш, паприка
 kn: ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ
 ko: 단고추
 lt: saldžioji paprika, saldžiosios paprikos
-lv: paprika (groente)
+lv: saldā paprika
 mg: sakaibe
 mk: бабура
 mr: ढोबळी मिरची
@@ -65344,7 +65386,7 @@ comment:en: Despite being called a pepper, it is more closely related to rues an
 wikidata:en: Q167881
 
 < en: spice
-en: Sichuan pepper, sichuan peppercorn, sichuan peppercorns, szechuan pepper
+en: Sichuan pepper, sichuan peppercorn, sichuan peppercorns, szechuan pepper, schezwan pepper
 ar: فلفل سشوان
 da: sichuanpeber
 hr: sečuanski papar
@@ -68245,7 +68287,7 @@ ecobalyse_transport_cooling:en: always
 wikidata:en: Q7635866
 
 < en: mung bean
-en: mung dal, moong dal
+en: mung dal, moong dal, split pulse moong
 description:en: Split mung bean
 
 < en: mung dal
@@ -68622,7 +68664,7 @@ nl: gerehydrateerde vermicelli van erwten
 ###################################################################################################
 
 < en: pulse
-en: moth bean, matki, mothbean, turkish gram, dew bean
+en: moth bean, matki, mothbean, turkish gram, dew bean, moth dal
 la: Vigna aconitifolia
 description:en: Moth beans (Vigna aconitifolia), also called mat beans or matki, originated in the Indian subcontinent, where they've been cultivated for centuries as a hardy, drought-resistant crop suited to arid regions. Small, olive-brown, and oblong, they carry an earthy, slightly nutty flavor with a firm bite once cooked. Across South Asia, they're prepared whole or sprouted—simmered into curries, stewed with spices, or featured in dishes like Maharashtra's misal; sprouted moth beans also appear in salads and street snacks. Globally, they're valued as a protein- and fiber-rich pulse, contributing iron, folate, and other minerals typical of legumes within diverse traditional cuisines.
 eurocode_2_group_2:en: 7.10
@@ -69376,7 +69418,7 @@ sk: namočený cícer
 
 < en: chickpea
 < en: pulse
-en: dried chickpea, Bengal gram
+en: dried chickpea, Bengal gram, chana dal, split pulse bengal gram
 cs: sušená cizrna
 fr: pois chiche secs
 hr: sušeni slanutak
@@ -69433,7 +69475,7 @@ it: ceci reidratati
 #category/chickpea flours
 < en: chickpea
 < en: flour
-en: chickpea flour, chick pea flour, gram flour, garbanzo bean flour, besan
+en: chickpea flour, chick pea flour, gram flour, garbanzo bean flour, besan, bengal gram flour
 ar: طحين حمص
 bg: брашно от нахут
 bn: বেসন
@@ -74124,6 +74166,7 @@ fi: Kokonainen mustapippuri, kokonaisia mustapippureita, kokonaiset mustapippuri
 fr: graines de poivre noir, poivre noir en grains
 hr: zrna crnog papra, papar crni zrno
 it: pepe nero in grani
+lv: melnie graudu pipari
 nl: zwarte peperkorrels
 
 < en: black pepper
@@ -75400,6 +75443,7 @@ ka: ჯავზის ხე
 kn: ಜಾಪತ್ರೆ
 ko: 육두구
 la: myristica fragrans
+lv: muskatrieksts, muskatrieksti
 ml: ജാതിക്ക
 mr: जायफळ
 ms: buah pala
@@ -75484,7 +75528,7 @@ hr: muškatni oraščić, muškatni orašćić
 it: noce moscata in polvere
 kk: мускат жаңғағы
 lt: muskatmedis
-lv: muskatrieksti
+lv: muskata rieksts
 mk: морско оревче
 mt: noċemuskata
 nb: muskatnøtts
@@ -78904,7 +78948,7 @@ ja: ラベージ
 kk: Сүйментамыр
 la: Levisticum officinale
 lt: Vaistinė gelsvė
-lv: Ārstniecības lupstājs
+lv: Ārstniecības lupstājs, lupstājs
 nb: Løpstikke
 nl: lavas
 oc: Api salvatge
@@ -81761,6 +81805,7 @@ ko: 로젤
 la: Hibiscus sabdariffa
 ln: Ngai ngai
 lt: Jamaikinė kinrožė
+lv: hibiskrožu ziedi
 ml: പുളിവെണ്ട
 mr: अंबाडी
 ms: Asam belanda
@@ -87753,7 +87798,7 @@ it: spratto
 ja: ヨーロピアンスプラット
 la: Sprattus Sprattus
 lt: šprotas
-lv: brētliņa
+lv: brētliņa, brētliņas, šprotes
 nl: sprot
 pl: szprot
 pt: espadilha
@@ -88268,7 +88313,7 @@ ja: ニシン
 kl: angmagssagssuaq
 ko: 대서양청어
 ln: Lamɛ́lɛ
-lv: reņģe
+lv: siļķe
 ms: Ikan hering
 nb: sild
 nl: haring
@@ -88348,7 +88393,7 @@ ja: タイセイヨウニシン
 la: Clupea harengus
 lb: Atlanteschen Hierk
 lt: Strimelė
-lv: strimala
+lv: atlantijas siļķe
 or: ହେରିଂଗ ସାଟନ
 pa: ਅਟਲਾਂਟਿਕ ਹੇਰਿੰਗ
 pl: śledź atlantycki, śledź oceaniczny, śledzia atlantyckiego, śledzia oceanicznego, śledzi atlantyckich, śledzi oceanicznych
@@ -88376,6 +88421,7 @@ en: Baltic herring
 hr: baltička haringa
 it: aringa baltica
 la: Clupea harengus membras
+lv: reņģes, reņģe
 nl: Oostzeeharing
 pl: śledź bałtycki, śledzia bałtyckiego, śledzie bałtyckie
 ru: балтийская сельдь
@@ -89670,8 +89716,9 @@ it: Tonno sott'olio, tonni sott'olio
 nl: Tonijn op olie
 pt: Atun em óleo
 ru: Консервированный тунец в масле
+agribalyse_food_code:en: 26180
+agribalyse_food_name:fr: Thon à l'huile, appertisé, égoutté
 # note Ciqual 26071 "Tuna in oil" was replaced, but it is still used for Agribalyse
-agribalyse_food_code:en: 26071
 ciqual_food_code:en: 26180
 ciqual_food_name:en: Tuna, whole slice, in sunflower oil, canned, drained
 ciqual_food_name:fr: Thon à l'huile de tournesol, entier, appertisé, égoutté
@@ -99742,6 +99789,7 @@ hr: pšenična vlakna
 hu: búzarost
 it: fibra di frumento, fibre di frumento
 lt: kviečių ląsteliena, kviečių skaidulos, kvietiniai ląsteliena, kvietiniai skaidulos, kvietinės ląsteliena, kvietinės skaidulos, kvietinis ląsteliena, kvietinis skaidulos
+lv: kviešu šķiedrvielas
 nl: tarwevezel, tarwevezels
 pl: błonnik pszenny, błonnik pszeniczny
 pt: fibras de trigo

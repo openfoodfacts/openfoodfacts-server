@@ -415,6 +415,17 @@ my @tests = (
 		}
 	],
 
+	# Latvian traces: genitive "lipekļa" (gluten) followed by another allergen, "nevar izslēgt alergēnu" (cannot exclude allergens)
+	[
+		'lv-traces-gluten-genitive-cannot-exclude',
+		{
+			lc => "lv",
+			lang => "lv",
+			ingredients_text_lv =>
+				"Cukurs, kakao sviests, sāls. Var saturēt kviešu lipekļa un olu daļiņas. Ražots darba vidē, kur nevar izslēgt alergēnu (riekstu, lipekļa, piena produktu, sezama sēklu) ietekmi."
+		}
+	],
+
 	# Lithuanian traces: "Gali turėti", trailing "pėdsakų", "kitų", "produktų"
 	[
 		'lt-traces',
@@ -522,6 +533,25 @@ my @tests = (
 			ingredients_text_cs => "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI."
 		}
 	],
+	# Bulgarian "и" (and) in the ingredients list and in the traces sentence:
+	# contained allergens stay allergens, "may contain" ones stay traces
+	[
+		'bg-and-allergens-and-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg =>
+				"захар, лешници и мляко на прах, какаово масло. Може да съдържа следи от фъстъци и сусамено семе."
+		}
+	],
+	[
+		'bg-and-traces-short-names',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да съдържа следи от фъстъчени ядки и сусам."
+		}
+	],
 	[
 		'bg-may-contain-may-have-traces',
 		{
@@ -546,6 +576,68 @@ my @tests = (
 			lc => "sv",
 			lang => "sv",
 			ingredients_text_sv => "socker, salt. Kan innehålla spår av selleri, sötmandel, kamutvete, pistaschnöt."
+		}
+	],
+	# "may contain" without "traces"
+	[
+		'sl-may-contain-without-traces',
+		{
+			lc => "sl",
+			lang => "sl",
+			ingredients_text_sl => "Sladkor, kakavovo maslo. Lahko vsebuje mleko."
+		}
+	],
+	[
+		'el-may-contain-without-traces',
+		{
+			lc => "el",
+			lang => "el",
+			ingredients_text_el => "Ζάχαρη, βούτυρο κακάο. Μπορεί να περιέχει γάλα."
+		}
+	],
+	[
+		'de-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Gewürze (enthält Senf)."
+		}
+	],
+	[
+		'de-may-contain-starting-like-contains',
+		{
+			lc => "de",
+			lang => "de",
+			ingredients_text_de => "Zucker, Kakaobutter. Enthält möglicherweise Milch."
+		}
+	],
+	# a word before the "may contain" phrase
+	[
+		'cs-word-before-may-contain',
+		{
+			lc => "cs",
+			lang => "cs",
+			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
+		}
+	],
+	# Croatian allergen forms in a traces sentence
+	[
+		'hr-traces-allergen-forms',
+		{
+			lc => "hr",
+			lang => "hr",
+			ingredients_text_hr =>
+				"šećer, kakaov maslac. Može sadržavati tragove soje, glutena od drugih žitarica, gluten od drugih žitarica, pšenica, raž, zob, zobi, pir, pira, psenica, psenice, psenicna, psenicne, psenicni, psenicno, razi, razeno, jecam, jecma, jecmeni, jecmeno, jecmenog, bjelanjak jajeta, indijske oraščice, indijske oraščiće, mekušci, mekušce, ribu, pistacija, oraha, ljuske orašastog voća te koštice, gorušica, sjemena sezama, iz pira."
+		}
+	],
+	# Estonian allergen forms in a traces sentence
+	[
+		'et-traces-allergen-forms',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
 		}
 	]
 );
@@ -633,6 +725,12 @@ my @may_contain_first_trace_tests = (
 		"naravna aroma, etilni alkohol. Lahko vsebuje sledi soje, volčjega boba, gorčice in sezama.",
 		["en:lupin", "en:mustard", "en:sesame-seeds", "en:soybeans"]
 	],
+	[
+		"tr",
+		"Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.",
+		["en:eggs", "en:nuts", "en:sesame-seeds"]
+	],
+	["tr", "Şeker, kakao yağı. İz miktarda süt içerebilir.", ["en:milk"]],
 );
 
 foreach my $test_ref (@may_contain_first_trace_tests) {
@@ -746,6 +844,10 @@ my %bg_allergen_forms = (
 	"млечни протеини" => "en:milk",
 	"орехови ядки" => "en:nuts",
 	"сусамено семе" => "en:sesame-seeds",
+	"сусам" => "en:sesame-seeds",
+	"фъстъчени ядки" => "en:peanuts",
+	"горчица" => "en:mustard",
+	"зърнени храни съдържащи глутен" => "en:gluten",
 );
 foreach my $form (sort keys %bg_allergen_forms) {
 	is(

@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>讓所有人都能免費使用食品資料庫。</h1>
           <span class="donate-need-tpl" hidden>我們仍需要 {amount}來完成 2026 年！</span>
-          <p class="donate-lead">Open Food Facts 是一個非營利組織。無廣告，無財團資助。460萬項產品、300多個應用程式和100多篇學術論文皆仰賴它，並由志工共同維持其開放。您的捐款將專款用於伺服器與一位工程師的開銷，絕無其他。</p>
+          <p class="donate-lead">Open Food Facts is a non-profit. For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). 無廣告，無財團資助。 460萬項產品、300多個應用程式和100多篇學術論文皆仰賴它，並由志工共同維持其開放。您的捐款將專款用於伺服器與一位工程師的開銷，絕無其他。</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>已籌得（2026年目標 {goal}）</span></div>
@@ -122,21 +122,21 @@
               <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相當於每月一整天的伺服器費用</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">最多人選擇</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相當於一整天的伺服器費用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">最多人選擇</span>&euro;50<small>可支援 12,500 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>可支援 25,000 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>可支援 50,000 次查詢</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>可支援 1,250 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>可支援 2,500 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">推薦</span>&euro;20<small>相當於一整天的伺服器費用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>可支援 12,500 次查詢</small></button>
             </div>
             <div class="donate-orow">
               <label for="donate-other-input" hidden>其他金額</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="其他金額" />
-              <label for="donate-cur" hidden>Currency</label>
+              <label for="donate-cur" hidden>幣別</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>最低 {amount}</p>
@@ -153,14 +153,15 @@
                 <p>The donation form is being loaded.<br>You can also access it by <a href="https://donorbox.org/help-open-food-facts-stay-afloat">clicking here</a>.</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">下一步：填寫您的姓名與電子郵件，接著前往付款頁面，該頁面也支援 Bancontact、Revolut Pay、Amazon Pay 及 SEPA。</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">可隨時取消。</span> 收據將以電子郵件寄送。</p>
           </div>
         </div>
         <div class="donate-photo">
           <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="The Open Food Facts team" />
           <div class="donate-photo-cap">
-            <b>專案背後的團隊</b> 精簡的核心成員與全球志工。您的贊助直接用於支持他們。
+            <b>The people behind it</b>
+            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
           </div>
           <div class="donate-trust">
             <span>自2012年成立的非營利組織</span>
@@ -181,12 +182,12 @@
           <div class="donate-budget">伺服器與基礎架構、一位全職工程師、軟體訂閱費用。財務狀況每年公開。</div>
         </div>
         <div class="donate-section-faq">
-          <h3>常見問题</h3>
+          <h3>常見問題</h3>
           <div class="donate-faq">
             <p><b>可以扣稅嗎？</b> 在法國享有66%的稅額扣抵。收據將以電子郵件寄發。</p>
-            <p><b>可以隨時停止每月定期定額贊助嗎？</b> 可以，每封收據郵件中皆附有終止連結。</p>
-            <p><b>捐款由誰接收？</b> 由 Open Food Facts 非營利協會接收。絕無食品工業或企業財團介入。</p>
-            <p><b>我已經捐過款了。</b> 非常感謝您的慷慨支持！ <button type="button" class="donate-link donate-hide-ask">一年內隱藏此提示</button><span class="donate-hide-ask-note" hidden>已隱藏一年。感謝您！</span></p>
+            <p><b>可以隨時停止每月定期定額贊助嗎？ </b> 可以，每封收據郵件中皆附有終止連結。</p>
+            <p><b>捐款由誰接收？ </b> 由 Open Food Facts 非營利協會接收。絕無食品工業或企業財團介入。</p>
+            <p><b>我已經捐過款了。 </b> 非常感謝您的慷慨支持！<button type="button" class="donate-link donate-hide-ask">一年內隱藏此提示</button><span class="donate-hide-ask-note" hidden>已隱藏一年。感謝您！ </span></p>
           </div>
         </div>
       </div>
