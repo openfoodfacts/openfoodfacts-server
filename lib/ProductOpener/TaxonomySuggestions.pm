@@ -492,20 +492,18 @@ sub _build_suggestions_index ($tagtype, $search_lc, $tags_ref, $with_category_pr
 		$entries{$canon_tagid} = {tag => $tag, synonyms => \@synonyms};
 
 		if ($with_category_prefix_index) {
-			my %seen_prefixes = ();
 			foreach my $synonym_pair_ref (@synonyms) {
 				my $normalized_synonym = $synonym_pair_ref->[0];
 				next if length($normalized_synonym) < 2;
 
 				my $prefix = substr($normalized_synonym, 0, 2);
-				next if $seen_prefixes{$prefix}++;
-				push @{$category_prefix_index{$prefix}}, $canon_tagid;
+				$category_prefix_index{$prefix}{$canon_tagid} = 1;
 			}
 		}
 	}
 
-	# The categories taxonomy has a stable order, so each prefix bucket can preserve the
-	# same ranking as $tags_ref while narrowing common-prefix searches to a smaller candidate set.
+	# Each prefix bucket is a set of canonical tagids whose normalized synonyms start with
+	# that two-character prefix; the scan still walks $tags_ref so each request keeps its own order.
 	$entries{__category_prefix_index} = \%category_prefix_index if $with_category_prefix_index;
 
 	return \%entries;
@@ -624,10 +622,12 @@ sub _filter_suggestions ($entries_ref, $tags_ref, $tagtype, $search_lc, $string,
 			my $candidate_tags_ref = $entries_ref->{__category_prefix_index}{$prefix};
 			if (defined $candidate_tags_ref) {
 				my @prefix_suggestions = ();
-				foreach my $canon_tagid (@$candidate_tags_ref) {
+				foreach my $canon_tagid (@$tags_ref) {
+					next if not exists $candidate_tags_ref->{$canon_tagid};
 					next if defined $just_synonyms{$tagtype}{$canon_tagid};
 
 					my $entry_ref = $entries_ref->{$canon_tagid};
+					next if not defined $entry_ref;
 					foreach my $synonym_pair_ref (@{$entry_ref->{synonyms}}) {
 						next if index($synonym_pair_ref->[0], $category_search_stringid) != 0;
 
