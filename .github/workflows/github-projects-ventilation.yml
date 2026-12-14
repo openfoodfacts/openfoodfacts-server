@@ -41,9 +41,22 @@ on:
     - review_request_removed
     - auto_merge_enabled
     - auto_merge_disabled
+
+  schedule:
+    - cron: '0 0,12 * * *'
+
+  workflow_dispatch:
+    inputs:
+      lookback_hours:
+        description: 'How many hours back to sync updated issues and PRs'
+        required: false
+        default: '24'
+        type: string
+
 jobs:
   add-to-projects:
     name: Ventilate issues to the right GitHub projects
+    if: github.event_name == 'issues' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/add-to-project@5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd # v2.0.0
@@ -178,3 +191,99 @@ jobs:
           github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
           labeled: JavaScript
           label-operator: OR
+
+  sync-to-projects:
+    name: Sync recent issues and PRs to GitHub projects
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
+          script: |
+            const lookbackHours = Number('${{ inputs.lookback_hours || 24 }}') || 24;
+            const since = new Date(Date.now() - lookbackHours * 3600 * 1000).toISOString();
+
+            const rules = [
+              { number: 12, labels: null },
+              { number: 11, labels: ['🎨 Mockup available', '🎨 Mockup required'] },
+              { number: 36, labels: ['🐾 Open Pet Food Facts'] },
+              { number: 43, labels: ['📸 Open Products Facts'] },
+              { number: 37, labels: ['🧴 Open Beauty Facts'] },
+              { number: 4, labels: ['📦 Packaging'] },
+              { number: 25, labels: ['📚 Documentation'] },
+              { number: 5, labels: ['🏷️ Folksonomy Project'] },
+              { number: 44, labels: ['🧽 Data quality'] },
+              { number: 82, labels: ['🔎 Search'] },
+              { number: 41, labels: ['🏭 Producers Platform'] },
+              { number: 19, labels: ['infrastructure'] },
+              { number: 92, labels: ['🚦 Nutri-Score'] },
+              { number: 132, labels: ['⭐ top issue', '👍 Top 10 Issue!'] },
+              { number: 57, labels: ['🎯 P0', '🎯 P1'] },
+              { number: 60, labels: ['API', 'API READ', 'API WRITE', '🔐 API auth', 'API v3', 'API tests', 'API Refactor', '🧽 API - Quality', 'API Read - Product', 'OpenAPI', '📚 OpenAPI'] },
+              { number: 136, labels: ['🌐 Translations', 'translations', 'i18n', 'Translations'] },
+              { number: 84, labels: ['matomo'] },
+              { number: 137, labels: ['JavaScript'] },
+            ];
+
+            const projectIds = new Map();
+            for (const rule of rules) {
+              try {
+                const res = await github.graphql(
+                  `query($org: String!, $number: Int!) {
+                    organization(login: $org) {
+                      projectV2(number: $number) { id }
+                    }
+                  }`,
+                  { org: 'openfoodfacts', number: rule.number }
+                );
+                const id = res?.organization?.projectV2?.id;
+                if (id) {
+                  projectIds.set(rule.number, id);
+                } else {
+                  core.warning(`Project #${rule.number} not found`);
+                }
+              } catch (err) {
+                core.warning(`Failed to resolve project #${rule.number}: ${err.message}`);
+              }
+            }
+
+            const items = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              sort: 'updated',
+              direction: 'desc',
+              since,
+              per_page: 100,
+            });
+
+            core.info(`Found ${items.length} issues/PRs updated since ${since}`);
+
+            let addedCount = 0;
+            for (const item of items) {
+              const itemLabels = new Set((item.labels || []).map((l) => l.name));
+              for (const rule of rules) {
+                if (rule.labels && !rule.labels.some((label) => itemLabels.has(label))) {
+                  continue;
+                }
+                const projectId = projectIds.get(rule.number);
+                if (!projectId) continue;
+
+                try {
+                  await github.graphql(
+                    `mutation($projectId: ID!, $contentId: ID!) {
+                      addProjectV2ItemById(input: { projectId: $projectId, contentId: $contentId }) {
+                        item { id }
+                      }
+                    }`,
+                    { projectId, contentId: item.node_id }
+                  );
+                  addedCount++;
+                } catch (err) {
+                  core.warning(`Failed to add #${item.number} to project #${rule.number}: ${err.message}`);
+                }
+              }
+            }
+
+            core.info(`Processed ${items.length} items with ${addedCount} project sync operations`);
