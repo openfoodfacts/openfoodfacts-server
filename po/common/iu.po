@@ -1449,7 +1449,7 @@ msgstr ""
 
 msgctxt "login_register_title"
 msgid "Sign-in"
-msgstr "Sign in"
+msgstr ""
 
 msgctxt "login_to_add_and_edit_products"
 msgid "Sign-in to add or edit products."
@@ -2284,7 +2284,7 @@ msgstr ""
 
 msgctxt "search_a_product_placeholder"
 msgid "Search a product"
-msgstr "Search for a product"
+msgstr ""
 
 msgctxt "search_button"
 msgid "Search"
@@ -2537,7 +2537,7 @@ msgstr ""
 
 msgctxt "select_lang"
 msgid "Language"
-msgstr "Languages"
+msgstr ""
 
 msgctxt "send_image"
 msgid "Send a picture..."
@@ -2573,7 +2573,7 @@ msgstr ""
 
 msgctxt "session_title"
 msgid "Sign-in"
-msgstr "Sign in"
+msgstr ""
 
 msgctxt "share"
 msgid "Share"
@@ -6700,6 +6700,11 @@ msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
 msgstr ""
 
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
+msgstr ""
+
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
 msgstr ""
@@ -7338,7 +7343,7 @@ msgstr ""
 
 msgctxt "nutriscore_component_sugars"
 msgid "Sugars"
-msgstr "Sugar"
+msgstr ""
 
 msgctxt "nutriscore_component_saturated_fat"
 msgid "Saturated fat"
