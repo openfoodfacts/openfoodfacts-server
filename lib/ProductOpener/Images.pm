@@ -1409,12 +1409,13 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 
 	# Deleting or relocating another contributor's uploaded image is a moderator action:
 	# do not rely on the caller having checked that.
-	if (not can_delete_image(undef, $user_id, $ownerid)) {
+	my $has_full_permission = can_delete_image(undef, $user_id, $ownerid);
+	if ((not $has_full_permission) and ($move_to ne "trash")) {
 		$log->warn(
-			"process_image_move - user does not have permission to move or delete images",
+			"process_image_move - user does not have permission to move images",
 			{user_id => $user_id, code => $code, imgids => $imgids, move_to => $move_to}
 		) if $log->is_warn();
-		return "error - no permission";
+		return "You must be a moderator to move images to another product.";
 	}
 
 	# move images only to trash or another valid barcode (number)
@@ -1432,6 +1433,28 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 
 	my $product_ref = retrieve_product($product_id);
 	defined $product_ref->{images} or $product_ref->{images} = {};
+
+	if (not $has_full_permission) {
+		my @check_queue = split(/,/, $imgids);
+		my $now = time();
+		foreach my $imgid (@check_queue) {
+			next if ($imgid !~ /^\d+$/);
+			if (defined $product_ref->{images}{uploaded}{$imgid}) {
+				my $image_info = $product_ref->{images}{uploaded}{$imgid};
+				my $uploader = $image_info->{uploader};
+				if ((not defined $user_id) or ($user_id eq "") or (not defined $uploader) or ($user_id ne $uploader)) {
+					return "You can only remove images uploaded by yourself.";
+				}
+				my $uploaded_t = $image_info->{uploaded_t};
+				if ((not defined $uploaded_t) or ($now - $uploaded_t > 86400)) {
+					return "Images uploaded more than 24 hours ago can only be removed by a moderator.";
+				}
+			}
+			else {
+				return "imgid $imgid not found in product $product_id";
+			}
+		}
+	}
 
 	# New product to which the images are moved
 	my $move_to_product_ref;
