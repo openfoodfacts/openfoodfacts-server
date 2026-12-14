@@ -13,7 +13,7 @@ use ProductOpener::Images qw/
 	data_to_display_image
 	normalize_generation_ref
 	process_image_move
-/;
+	/;
 use ProductOpener::Users qw/%User/;
 
 use File::Basename 'dirname';
@@ -392,8 +392,11 @@ is(normalize_generation_ref({}), undef, "normalize_generation_ref should return 
 
 	# Non-moderator trying to delete image uploaded by someone else -> error
 	my $err2 = process_image_move("user_a", "12345678", "2", "trash", "off");
-	is($err2, "You can only remove images uploaded by yourself.",
-		"non-moderator cannot delete image uploaded by someone else");
+	is(
+		$err2,
+		"You can only remove images uploaded by yourself.",
+		"non-moderator cannot delete image uploaded by someone else"
+	);
 
 	# Non-moderator with empty user_id -> error
 	my $err3 = process_image_move("", "12345678", "1", "trash", "off");
@@ -401,13 +404,19 @@ is(normalize_generation_ref({}), undef, "normalize_generation_ref should return 
 
 	# Non-moderator trying to delete image uploaded >24h ago -> error
 	my $err4 = process_image_move("user_a", "12345678", "3", "trash", "off");
-	is($err4, "Images uploaded more than 24 hours ago can only be removed by a moderator.",
-		"cannot delete image older than 24h");
+	is(
+		$err4,
+		"Images uploaded more than 24 hours ago can only be removed by a moderator.",
+		"cannot delete image older than 24h"
+	);
 
 	# Non-moderator trying to delete image with missing uploaded_t -> error
 	my $err_missing_t = process_image_move("user_a", "12345678", "5", "trash", "off");
-	is($err_missing_t, "Images uploaded more than 24 hours ago can only be removed by a moderator.",
-		"cannot delete image with missing uploaded_t");
+	is(
+		$err_missing_t,
+		"Images uploaded more than 24 hours ago can only be removed by a moderator.",
+		"cannot delete image with missing uploaded_t"
+	);
 
 	# Non-moderator trying to delete image uploaded <24h ago -> should succeed (no error)
 	my $err5 = process_image_move("user_a", "12345678", "4", "trash", "off");

@@ -250,6 +250,13 @@ my $data;
 if ($error) {
 	$response{error} = $error;
 	$response{status} = 'status not ok';
+	if (not can_delete_image()) {
+		my $err_data = encode_json(\%response);
+		print header(-status => 403, -type => 'application/json', -charset => 'utf-8') . $err_data;
+		$r->rflush;
+		$r->status(200);
+		exit(0);
+	}
 }
 
 $product_ref = retrieve_product($product_id);
