@@ -1,0 +1,22 @@
+{
+   "errors" : [
+      {
+         "field" : {
+            "id" : "body",
+            "value" : "[]"
+         },
+         "impact" : {
+            "id" : "failure",
+            "lc_name" : "Failure",
+            "name" : "Failure"
+         },
+         "message" : {
+            "id" : "invalid_type_must_be_object",
+            "lc_name" : "Invalid type: must be an object",
+            "name" : "Invalid type: must be an object"
+         }
+      }
+   ],
+   "status" : "failure",
+   "warnings" : []
+}

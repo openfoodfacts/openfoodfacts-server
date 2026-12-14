@@ -162,12 +162,13 @@
          "distribution" : "ambient",
          "ingredients" : [],
          "ingredients_coverage_percent" : 0,
+         "ingredients_total_mass" : 0,
          "packaging" : [
             {
                "category" : "en:eggs",
-               "id" : "a560affc-90ca-4219-b4a3-6520906e834c",
-               "name" : "Eggs, powder, 800g | Packaging System, Proxy Pack, Steel {FR} U",
-               "name_fr" : "Pot en acier pour œufs en poudre - 800g - Proxy"
+               "id" : "188604da-a21d-40ac-8378-86cfd690363f",
+               "name" : "Eggs, raw, 360g | Packaging System, Proxy Pack, Cardboard {FR} U",
+               "name_fr" : "Boîte en carton pour œufs frais - 360g - Proxy"
             }
          ],
          "reference_quantity" : 380,
@@ -176,16 +177,20 @@
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [],
-            "packaging" : [
+            "components" : [],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "packagings" : [
                {
                   "amount" : 1,
-                  "id" : "a560affc-90ca-4219-b4a3-6520906e834c"
+                  "processId" : "188604da-a21d-40ac-8378-86cfd690363f"
                }
-            ]
+            ],
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
       },
       "ecobalyse_skip_reason" : "insufficient_ingredients_coverage",
       "ecobalyse_skipped" : 1
