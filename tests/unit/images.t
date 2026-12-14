@@ -5,8 +5,16 @@ use ProductOpener::PerlStandards;
 use Test2::V0;
 use Log::Any::Adapter 'TAP';
 
-use ProductOpener::Images
-	qw/get_code_and_imagefield_from_file_name scan_code get_image_url get_image_in_best_language data_to_display_image normalize_generation_ref process_image_move/;
+use ProductOpener::Images qw/
+	get_code_and_imagefield_from_file_name
+	scan_code
+	get_image_url
+	get_image_in_best_language
+	data_to_display_image
+	normalize_generation_ref
+	process_image_move
+/;
+use ProductOpener::Users qw/%User/;
 
 use File::Basename 'dirname';
 use Data::Dumper;
@@ -329,7 +337,6 @@ is(normalize_generation_ref({}), undef, "normalize_generation_ref should return 
 
 # process_image_move permission tests
 {
-	use ProductOpener::Users qw/%User/;
 	my $now = time();
 	my $test_prod = {
 		code => "12345678",
@@ -339,8 +346,10 @@ is(normalize_generation_ref({}), undef, "normalize_generation_ref should return 
 				"1" => {uploader => "user_a", uploaded_t => $now - 100},
 				"2" => {uploader => "user_b", uploaded_t => $now - 100},
 				"3" => {uploader => "user_a", uploaded_t => $now - 90000},
-				"4" => {uploader => "user_a", uploaded_t => $now - 3600},    # 1 hour ago - should be deletable
-				"5" => {uploader => "user_a"},    # missing uploaded_t - must be rejected
+				# 1 hour ago - should be deletable
+				"4" => {uploader => "user_a", uploaded_t => $now - 3600},
+				# missing uploaded_t - must be rejected
+				"5" => {uploader => "user_a"},
 			}
 		}
 	};
@@ -379,8 +388,7 @@ is(normalize_generation_ref({}), undef, "normalize_generation_ref should return 
 	# Non-moderator trying to move image to another product -> error
 	local $User{moderator} = 0;
 	my $err1 = process_image_move("user_a", "12345678", "1", "87654321", "off");
-	is($err1, "You must be a moderator to move images to another product.",
-		"non-moderator cannot move image to another product");
+	is($err1, "error - no permission", "non-moderator cannot move image to another product");
 
 	# Non-moderator trying to delete image uploaded by someone else -> error
 	my $err2 = process_image_move("user_a", "12345678", "2", "trash", "off");

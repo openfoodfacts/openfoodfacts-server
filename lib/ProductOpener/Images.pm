@@ -1415,7 +1415,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 			"process_image_move - user does not have permission to move images",
 			{user_id => $user_id, code => $code, imgids => $imgids, move_to => $move_to}
 		) if $log->is_warn();
-		return "You must be a moderator to move images to another product.";
+		return "error - no permission";
 	}
 
 	# move images only to trash or another valid barcode (number)
