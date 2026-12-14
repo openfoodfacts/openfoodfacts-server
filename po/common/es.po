@@ -1078,7 +1078,7 @@ msgstr "Open Products Facts"
 
 msgctxt "footer_opf_link"
 msgid "https://world.openproductsfacts.org"
-msgstr "https://world-es.openproductsfacts.org"
+msgstr ""
 
 # Do not translate Open Pet Food Facts
 msgctxt "footer_opff"
@@ -1087,7 +1087,7 @@ msgstr "Open Pet Food Facts"
 
 msgctxt "footer_opff_link"
 msgid "https://world.openpetfoodfacts.org"
-msgstr "https://world-es.openpetfoodfacts.org"
+msgstr ""
 
 # Do not translate Open Prices
 msgctxt "footer_op"
@@ -6715,6 +6715,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
 msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_title"
