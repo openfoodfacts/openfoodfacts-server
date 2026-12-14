@@ -56,6 +56,7 @@ BEGIN {
 		$log_emails
 		$robotoff_url
 		$query_url
+		$search_a_licious_url
 		$events_url
 		$events_username
 		$events_password
@@ -271,6 +272,7 @@ $crowdin_project_key = $ProductOpener::Config2::crowdin_project_key;
 # enable an in-site robotoff-asker in the product page
 $robotoff_url = $ProductOpener::Config2::robotoff_url;
 $query_url = $ProductOpener::Config2::query_url;
+$search_a_licious_url = $ProductOpener::Config2::search_a_licious_url;
 
 # Set this to your instance of https://recipe-estimator.openfoodfacts.org/api/v3/estimate_recipe
 # to enable recipe estimation features in Product Opener

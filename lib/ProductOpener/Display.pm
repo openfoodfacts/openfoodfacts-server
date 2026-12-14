@@ -138,6 +138,8 @@ use ProductOpener::Texts qw(%texts);
 use ProductOpener::Lang qw(:all);
 use ProductOpener::Images qw(display_image data_to_display_image add_images_urls_to_product);
 use ProductOpener::Food qw(:all);
+use ProductOpener::Cursor;
+use ProductOpener::SearchALicious qw/can_use_search_a_licious execute_search_a_licious_query/;
 use ProductOpener::Ingredients qw(flatten_sub_ingredients);
 use ProductOpener::Products qw(:all);
 use ProductOpener::Missions qw(:all);
@@ -4894,6 +4896,60 @@ sub add_params_to_query ($params_ref, $query_ref) {
 	return;
 }
 
+# Fulfill a search query via Search-a-licious and hydrate the matching products
+# from MongoDB by barcode while preserving Search-a-licious ranking/sort order.
+# Returns ($count, $cursor) on success, or (undef, undef) to fall back to MongoDB.
+sub _hydrate_products_from_search_a_licious ($request_ref, $request_parameters_ref, $query_ref, $fields_ref, $sort_by,
+	$limit, $page)
+{
+	return (undef, undef)
+		unless can_use_search_a_licious($request_ref, $query_ref, \$request_ref->{data_debug});
+
+	set_request_stats_time_start($request_ref->{stats}, "search_a_licious_query");
+	my $sal_result
+		= execute_search_a_licious_query($request_ref, $query_ref, $sort_by, $limit, $page,
+		\$request_ref->{data_debug});
+	set_request_stats_time_end($request_ref->{stats}, "search_a_licious_query");
+
+	return (undef, undef) unless defined $sal_result;
+
+	my $codes_ref = $sal_result->{codes};
+	if (scalar @{$codes_ref} == 0) {
+		return ($sal_result->{count}, ProductOpener::Cursor->new([]));
+	}
+
+	my @ordered_products = ();
+	eval {
+		set_request_stats_time_start($request_ref->{stats}, "mongodb_hydrate_query");
+		my $hydrate_query_ref = {code => {'$in' => $codes_ref}};
+		my $cursor = execute_query(
+			sub {
+				return get_products_collection($request_parameters_ref)->query($hydrate_query_ref)->fields($fields_ref);
+			}
+		);
+
+		my %products_by_code = ();
+		while (my $product_ref = $cursor->next) {
+			$products_by_code{$product_ref->{code}} = $product_ref;
+		}
+
+		foreach my $code (@{$codes_ref}) {
+			if (exists $products_by_code{$code}) {
+				push @ordered_products, $products_by_code{$code};
+			}
+		}
+	};
+	set_request_stats_time_end($request_ref->{stats}, "mongodb_hydrate_query");
+
+	if ($@) {
+		$log->warn("MongoDB hydration error after Search-a-licious", {error => $@}) if $log->is_warn();
+		$request_ref->{data_debug} .= "search_a_licious hydration failed, falling back to MongoDB\n";
+		return (undef, undef);
+	}
+
+	return ($sal_result->{count}, ProductOpener::Cursor->new(\@ordered_products));
+}
+
 =head2 search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $page)
 
 Search products and return an HTML snippet that should be included in the webpage.
@@ -4995,6 +5051,7 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 	# otherwise use the sort order from the last_sort_by cookie
 	elsif (defined cookie('last_sort_by')) {
 		$sort_by = cookie('last_sort_by');
+		$request_ref->{sort_by_explicit} = 1;
 		$log->debug("sort_by was passed through last_sort_by cookie", {sort_by => $sort_by}) if $log->is_debug();
 	}
 	elsif (defined $sort_by) {
@@ -5238,7 +5295,9 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 		fields => $fields_ref,
 		sort => freeze($sort_ref),
 		limit => $limit,
-		skip => $skip
+		skip => $skip,
+		search_terms => ($request_ref->{search_terms} // ''),
+		search_a_licious => (single_param('search_a_licious') // ''),
 	];
 
 	my $key = generate_query_cache_key("search_products", $mongodb_query_ref, $request_ref);
@@ -5261,23 +5320,33 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 
 		my $cursor;
 
-		eval {
-			$count = estimate_result_count($request_ref, $query_ref, $cache_results_flag);
+		my ($sal_count, $sal_cursor)
+			= _hydrate_products_from_search_a_licious($request_ref, $request_parameters_ref, $query_ref, $fields_ref,
+			$sort_by, $limit, $page);
 
-			$log->debug("Executing MongoDB query",
-				{query => $query_ref, fields => $fields_ref, sort => $sort_ref, limit => $limit, skip => $skip})
-				if $log->is_debug();
+		if (defined $sal_cursor) {
+			$count = $sal_count;
+			$cursor = $sal_cursor;
+		}
+		else {
+			eval {
+				$count = estimate_result_count($request_ref, $query_ref, $cache_results_flag);
 
-			set_request_stats_time_start($request_ref->{stats}, "mongodb_query");
-			$cursor = execute_query(
-				sub {
-					return execute_product_query($request_parameters_ref, $query_ref, $fields_ref, $sort_ref, $limit,
-						$skip, \$request_ref->{data_debug});
-				}
-			);
-			$log->debug("MongoDB query ok", {error => $@}) if $log->is_debug();
-		};
-		set_request_stats_time_end($request_ref->{stats}, "mongodb_query");
+				$log->debug("Executing MongoDB query",
+					{query => $query_ref, fields => $fields_ref, sort => $sort_ref, limit => $limit, skip => $skip})
+					if $log->is_debug();
+
+				set_request_stats_time_start($request_ref->{stats}, "mongodb_query");
+				$cursor = execute_query(
+					sub {
+						return execute_product_query($request_parameters_ref, $query_ref, $fields_ref, $sort_ref,
+							$limit, $skip, \$request_ref->{data_debug});
+					}
+				);
+				$log->debug("MongoDB query ok", {error => $@}) if $log->is_debug();
+			};
+			set_request_stats_time_end($request_ref->{stats}, "mongodb_query");
+		}
 		if ($@) {
 			$log->warn("MongoDB error", {error => $@}) if $log->is_warn();
 		}
