@@ -63,9 +63,11 @@ use Log::Any qw($log);
 
 =head1 HARDCODED BRAND LISTS
 
-The module has 3 hardcoded lists of brands: @baby_food_brands, @cigarette_brands and @petfood_brands.
+The module has 2 hardcoded lists of brands: @baby_food_brands and @cigarette_brands.
 
-Beauty brands are loaded from the Open Beauty Facts brands taxonomy (F<taxonomies/beauty/brands.txt>).
+Beauty, petfood, and non-food product brands are loaded from their respective
+taxonomies (F<taxonomies/beauty/brands.txt>, F<taxonomies/petfood/brands.txt>,
+and F<taxonomies/product/brands.txt>).
 
 We will probably extend the brands taxonomy for the remaining lists at some point, which will allow us to remove them.
 
@@ -361,68 +363,6 @@ my @cigarette_brands = qw(
 	Zhongnanhai
 );
 
-my @petfood_brands = qw(
-	Affinity
-	Almo-nature
-	Animonda
-	Brekkies
-	Canaillou
-	Carnilove
-	Cesar
-	Compy
-	Coshida
-	Delikuit
-	Dreamies
-	Edgard-cooper
-	Feringa
-	Feringa-mit-viel-liebe-wie-hausgemacht
-	Fido
-	Friskies
-	Frolic
-	Greenies
-	Hill-s
-	Hills
-	Iams
-	Jacky
-	Josera
-	Juliet
-	Kitekat
-	Luckylou
-	Lycat
-	Lydog
-	Monge
-	Nutrivet
-	Orijen
-	Pedigree
-	Perfect-fit
-	Platinum
-	Premiere
-	Purina
-	Purina-one
-	Purizon
-	Real-nature
-	Riga
-	Rinti
-	Royal-canin
-	Saphir
-	Schesir
-	Select-gold
-	Sheba
-	Tetra
-	Tom-co
-	Trixie
-	Ultima
-	Versele-laga
-	Virbac
-	Vitakraft
-	Waltham
-	Whiskas
-	Wild-freedom
-	Winston
-	Yarrah
-	Zooroyal
-);
-
 my %baby_food_brands = ();
 
 foreach my $brand (@baby_food_brands) {
@@ -441,15 +381,6 @@ foreach my $brand (@cigarette_brands) {
 
 }
 
-my %petfood_brands = ();
-
-foreach my $brand (@petfood_brands) {
-
-	my $brandid = get_string_id_for_lang("no_language", $brand);
-	$petfood_brands{$brandid} = 1;
-
-}
-
 # Conglomerates or food-overlapping entries in taxonomies/beauty/brands.txt
 # that should not trigger cosmetic category detection on food products.
 my %non_exclusive_beauty_brands = (
@@ -465,21 +396,34 @@ my %non_exclusive_beauty_brands = (
 	'viva' => 1,
 );
 
+# Retailers, conglomerates, or food-overlapping entries in taxonomies/product/brands.txt
+# that should not trigger non-food product category detection on food products.
+my %non_exclusive_product_brands = (
+	'apoteket' => 1,
+	'auchan' => 1,
+	'auchan-baby' => 1,
+	'henkel' => 1,
+	'ren-e-voltaire' => 1,
+	'renee-voltaire' => 1,
+);
+
+my %petfood_brands = ();
 my %beauty_brands = ();
-my $beauty_brands_loaded = 0;
+my %product_brands = ();
+my $external_brands_loaded = 0;
 
-=head2 _load_beauty_brands( $taxonomy_file )
+=head2 _load_brands_from_taxonomy( $taxonomy_file )
 
-Loads beauty brand identifiers from the Open Beauty Facts brands taxonomy file
-(defaults to F<taxonomies/beauty/brands.txt>). Returns a hash mapping normalized
+Loads brand identifiers from a Product Opener brands taxonomy file
+(e.g. F<taxonomies/beauty/brands.txt>). Returns a hash mapping normalized
 brand IDs (without language prefix) to 1.
 
 =cut
 
-sub _load_beauty_brands ($taxonomy_file = "$BASE_DIRS{TAXONOMIES_SRC}/beauty/brands.txt") {
+sub _load_brands_from_taxonomy ($taxonomy_file) {
 	my %brands = ();
 	open(my $IN, "<:encoding(UTF-8)", $taxonomy_file) or do {
-		$log->warn("Could not open beauty brands taxonomy $taxonomy_file: $!") if $log->is_warn();
+		$log->warn("Could not open brands taxonomy $taxonomy_file: $!") if $log->is_warn();
 		return %brands;
 	};
 	while (my $line = <$IN>) {
@@ -498,9 +442,24 @@ sub _load_beauty_brands ($taxonomy_file = "$BASE_DIRS{TAXONOMIES_SRC}/beauty/bra
 	return %brands;
 }
 
+=head2 _ensure_external_brands_loaded()
+
+Loads the beauty, petfood, and product brand taxonomies once on demand (or at
+module initialization when PO_NO_LOAD_DATA is not set).
+
+=cut
+
+sub _ensure_external_brands_loaded () {
+	return if $external_brands_loaded;
+	%beauty_brands = _load_brands_from_taxonomy("$BASE_DIRS{TAXONOMIES_SRC}/beauty/brands.txt");
+	%petfood_brands = _load_brands_from_taxonomy("$BASE_DIRS{TAXONOMIES_SRC}/petfood/brands.txt");
+	%product_brands = _load_brands_from_taxonomy("$BASE_DIRS{TAXONOMIES_SRC}/product/brands.txt");
+	$external_brands_loaded = 1;
+	return;
+}
+
 if (!$ENV{PO_NO_LOAD_DATA}) {
-	%beauty_brands = _load_beauty_brands();
-	$beauty_brands_loaded = 1;
+	_ensure_external_brands_loaded();
 }
 
 =head1 FUNCTIONS
@@ -537,10 +496,7 @@ sub detect_categories ($product_ref) {
 		}
 	}
 
-	if (!$beauty_brands_loaded) {
-		%beauty_brands = _load_beauty_brands();
-		$beauty_brands_loaded = 1;
-	}
+	_ensure_external_brands_loaded();
 
 	if (defined $product_ref->{brands_tags}) {
 		foreach my $brandid (@{$product_ref->{brands_tags}}) {
@@ -558,6 +514,12 @@ sub detect_categories ($product_ref) {
 			}
 			if (defined $beauty_brands{$normalized_brandid} && !$non_exclusive_beauty_brands{$normalized_brandid}) {
 				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-beauty");
+			}
+			if (   defined $product_brands{$normalized_brandid}
+				&& !$non_exclusive_product_brands{$normalized_brandid}
+				&& !$beauty_brands{$normalized_brandid})
+			{
+				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-products");
 			}
 		}
 	}

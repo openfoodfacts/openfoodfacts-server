@@ -1996,6 +1996,30 @@ check_quality_and_test_product_has_quality_tag(
 	'Non-exclusive brands (Unilever, Dove) do not trigger beauty detection', 0
 );
 
+# Brands - Detected category from petfood brands taxonomy with xx: prefix
+$product_ref = {brands_tags => ["xx:Royal Canin"]};
+check_quality_and_test_product_has_quality_tag(
+	$product_ref,
+	'en:detected-category-from-brand-pet-foods',
+	'Detected category from brand - Pet Foods (xx: prefixed taxonomy brand)', 1
+);
+
+# Brands - Detected category from product brands taxonomy
+$product_ref = {brands_tags => ["xx:Makita"]};
+check_quality_and_test_product_has_quality_tag(
+	$product_ref,
+	'en:detected-category-from-brand-products',
+	'Detected category from brand - Products (xx: prefixed taxonomy brand)', 1
+);
+
+# Brands - Non-exclusive retailers and beauty brands should not trigger product detection
+$product_ref = {brands_tags => ["xx:auchan", "xx:Colgate"]};
+check_quality_and_test_product_has_quality_tag(
+	$product_ref,
+	'en:detected-category-from-brand-products',
+	'Non-exclusive retailer (Auchan) and beauty brand (Colgate) do not trigger product detection', 0
+);
+
 # Nutrition errors - sugar + starch > carbohydrates
 ## without "<" symbol
 $product_ref = {
