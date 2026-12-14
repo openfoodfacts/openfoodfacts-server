@@ -30,6 +30,7 @@
 # One property per FoodEx2 facet group. Values are bare FoodEx2 term codes (no "F28." prefix, no "$"),
 # several codes are separated by ", ". Only entries whose meaning clearly matches a FoodEx2 term are mapped.
 # Values are inherited from parents: a child entry has its own value only when it differs from its parents' value.
+# The value "undef" stops the inheritance, for children whose parents' facets do not apply.
 # Each property has a matching *_extended_name property with the FoodEx2 extended name of each code
 # (separated by "; "), so that reviewers can check the mapping.
 #
@@ -2755,6 +2756,8 @@ en: enriched with fat
 ca: enriquida en matèria grassa
 es: enriquecida en materia grasa
 fr: enrichi en matière grasse
+# undef: FoodEx2 "Fortified" (F10.A0F6C) is about vitamins and minerals, not added fat
+foodex2_qualitative_info:en: undef
 
 en: fortified
 es: fortificado, fortificada, fortificados, fortificadas
@@ -3937,6 +3940,9 @@ fr: concentré ou en poudre
 it: concentrato o in polvere
 nl: geconcentreerd of poeder
 pt: concentrado ou em pó
+# undef: it is one or the other, so the facets of the parents do not both apply
+foodex2_physical_state:en: undef
+foodex2_process:en: undef
 
 en: purified
 uk: очищений, очищена, очищене, очищені
