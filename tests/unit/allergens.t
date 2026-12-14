@@ -533,6 +533,25 @@ my @tests = (
 			ingredients_text_cs => "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI."
 		}
 	],
+	# Bulgarian "и" (and) in the ingredients list and in the traces sentence:
+	# contained allergens stay allergens, "may contain" ones stay traces
+	[
+		'bg-and-allergens-and-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg =>
+				"захар, лешници и мляко на прах, какаово масло. Може да съдържа следи от фъстъци и сусамено семе."
+		}
+	],
+	[
+		'bg-and-traces-short-names',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да съдържа следи от фъстъчени ядки и сусам."
+		}
+	],
 	[
 		'bg-may-contain-may-have-traces',
 		{
@@ -599,6 +618,26 @@ my @tests = (
 			lc => "cs",
 			lang => "cs",
 			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
+		}
+	],
+	# Croatian allergen forms in a traces sentence
+	[
+		'hr-traces-allergen-forms',
+		{
+			lc => "hr",
+			lang => "hr",
+			ingredients_text_hr =>
+				"šećer, kakaov maslac. Može sadržavati tragove soje, glutena od drugih žitarica, gluten od drugih žitarica, pšenica, raž, zob, zobi, pir, pira, psenica, psenice, psenicna, psenicne, psenicni, psenicno, razi, razeno, jecam, jecma, jecmeni, jecmeno, jecmenog, bjelanjak jajeta, indijske oraščice, indijske oraščiće, mekušci, mekušce, ribu, pistacija, oraha, ljuske orašastog voća te koštice, gorušica, sjemena sezama, iz pira."
+		}
+	],
+	# Estonian allergen forms in a traces sentence
+	[
+		'et-traces-allergen-forms',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
 		}
 	]
 );
@@ -686,6 +725,12 @@ my @may_contain_first_trace_tests = (
 		"naravna aroma, etilni alkohol. Lahko vsebuje sledi soje, volčjega boba, gorčice in sezama.",
 		["en:lupin", "en:mustard", "en:sesame-seeds", "en:soybeans"]
 	],
+	[
+		"tr",
+		"Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.",
+		["en:eggs", "en:nuts", "en:sesame-seeds"]
+	],
+	["tr", "Şeker, kakao yağı. İz miktarda süt içerebilir.", ["en:milk"]],
 );
 
 foreach my $test_ref (@may_contain_first_trace_tests) {
@@ -799,6 +844,10 @@ my %bg_allergen_forms = (
 	"млечни протеини" => "en:milk",
 	"орехови ядки" => "en:nuts",
 	"сусамено семе" => "en:sesame-seeds",
+	"сусам" => "en:sesame-seeds",
+	"фъстъчени ядки" => "en:peanuts",
+	"горчица" => "en:mustard",
+	"зърнени храни съдържащи глутен" => "en:gluten",
 );
 foreach my $form (sort keys %bg_allergen_forms) {
 	is(

@@ -1,5 +1,39 @@
 # Changelog
 
+## [2.132.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.1...v2.132.0) (2026-12-11)
+
+
+### Features
+
+* **foodture:** Viikki Food Design Factory partner for Finland ([#15798](https://github.com/openfoodfacts/openfoodfacts-server/issues/15798)) ([e0517e9](https://github.com/openfoodfacts/openfoodfacts-server/commit/e0517e90e3e6b69b61ffd026d56fa6df909a1d54))
+* show additive functions and their purpose in the additive panel ([#15573](https://github.com/openfoodfacts/openfoodfacts-server/issues/15573)) ([558a58e](https://github.com/openfoodfacts/openfoodfacts-server/commit/558a58ef516bcf01d2cfaaca4f4f5ff9beeb290f))
+
+
+### Bug Fixes
+
+* **ingredients:** "may contain" without "traces" in sl and el, German "enthält", first trace after a word ([#15738](https://github.com/openfoodfacts/openfoodfacts-server/issues/15738)) ([33221c1](https://github.com/openfoodfacts/openfoodfacts-server/commit/33221c1550bbd400f49c92c9c803e20491c83e36))
+* **ingredients:** Latvian gluten genitive and "nevar izslēgt alergēnu" in "may contain" sentences ([#15693](https://github.com/openfoodfacts/openfoodfacts-server/issues/15693)) ([5f4a23e](https://github.com/openfoodfacts/openfoodfacts-server/commit/5f4a23ea0637935b6f23426fd5834ef3ed184a57))
+* make uncached Docker builds install again (Test2::Harness pin, libffi-dev) ([#15829](https://github.com/openfoodfacts/openfoodfacts-server/issues/15829)) ([c33842a](https://github.com/openfoodfacts/openfoodfacts-server/commit/c33842ab1a2c4bab42f4d293006c2fd9bd0ba08c))
+* **make:** use NUMBER_OF_PROCESSORS for CPU_COUNT on Windows ([#15617](https://github.com/openfoodfacts/openfoodfacts-server/issues/15617)) ([06fa037](https://github.com/openfoodfacts/openfoodfacts-server/commit/06fa0379062061827fbbf397cf92b49d99c55fb5))
+* rename "Fresh mashed potatoes" to "Mashed potatoes made from fresh potatoes" ([#15821](https://github.com/openfoodfacts/openfoodfacts-server/issues/15821)) ([e043f6c](https://github.com/openfoodfacts/openfoodfacts-server/commit/e043f6c52222d7d82103f0332770f93004197c79))
+
+
+### Taxonomy
+
+* add "Cellulose gel" as an English name of E460(i) ([#15839](https://github.com/openfoodfacts/openfoodfacts-server/issues/15839)) ([4036a88](https://github.com/openfoodfacts/openfoodfacts-server/commit/4036a887b8ea2b74937af8e80bb076574e90d079))
+* categories - pestos silent modif ([#15842](https://github.com/openfoodfacts/openfoodfacts-server/issues/15842)) ([c0fae76](https://github.com/openfoodfacts/openfoodfacts-server/commit/c0fae7693cef77e3a28c5beed8b6213e346b5496))
+* **categories:** Fix some category names ([#15833](https://github.com/openfoodfacts/openfoodfacts-server/issues/15833)) ([23c603f](https://github.com/openfoodfacts/openfoodfacts-server/commit/23c603f7c585e726812157b9052aa860607ed786))
+* **categories:** FoodEx2 L1 codes for broad categories ([#15831](https://github.com/openfoodfacts/openfoodfacts-server/issues/15831)) ([4dbd357](https://github.com/openfoodfacts/openfoodfacts-server/commit/4dbd35767cf4272976d471c922c53c7d85d5e934))
+* fix AGRIBALYSE codes that are not in AGRIBALYSE 3.2 ([#15819](https://github.com/openfoodfacts/openfoodfacts-server/issues/15819)) ([cc8803c](https://github.com/openfoodfacts/openfoodfacts-server/commit/cc8803c32155aede73e30fad2793bc3997d6b886))
+* **ingredients:** Add alcohol and ethanol names ([#15832](https://github.com/openfoodfacts/openfoodfacts-server/issues/15832)) ([f08d01f](https://github.com/openfoodfacts/openfoodfacts-server/commit/f08d01f6a1d0b4a770dab6db3b86cb9e0b5018e4))
+* **ingredients:** Indian English synonyms for frequent unknown ingredients ([#15802](https://github.com/openfoodfacts/openfoodfacts-server/issues/15802)) ([cc0254f](https://github.com/openfoodfacts/openfoodfacts-server/commit/cc0254f055654348fc577635bffa661bf70783fc))
+* Swedish category name case and plurals, drop split "vete gluten" ([#15803](https://github.com/openfoodfacts/openfoodfacts-server/issues/15803)) ([6cf5b70](https://github.com/openfoodfacts/openfoodfacts-server/commit/6cf5b704721cc6e015a6fdf751e33b9a4f9691b1))
+
+
+### Technical
+
+* label staging server credentials in API references ([#15615](https://github.com/openfoodfacts/openfoodfacts-server/issues/15615)) ([50c48c5](https://github.com/openfoodfacts/openfoodfacts-server/commit/50c48c5b83eb862919517077abb75d6aa745fe9c))
+
 ## [2.131.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.0...v2.131.1) (2026-12-10)
 
 
