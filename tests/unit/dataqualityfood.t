@@ -1980,6 +1980,22 @@ check_quality_and_test_product_has_quality_tag(
 	'Detected category from brand - Beauty', 1
 );
 
+# Brands - Detected category from beauty brands taxonomy with xx: prefix and unnormalized name
+$product_ref = {brands_tags => ["xx:Fenty Beauty"]};
+check_quality_and_test_product_has_quality_tag(
+	$product_ref,
+	'en:detected-category-from-brand-beauty',
+	'Detected category from brand - Beauty (xx: prefixed taxonomy brand)', 1
+);
+
+# Brands - Non-exclusive conglomerates / food-overlapping brands should not trigger beauty detection
+$product_ref = {brands_tags => ["xx:unilever", "xx:dove"]};
+check_quality_and_test_product_has_quality_tag(
+	$product_ref,
+	'en:detected-category-from-brand-beauty',
+	'Non-exclusive brands (Unilever, Dove) do not trigger beauty detection', 0
+);
+
 # Nutrition errors - sugar + starch > carbohydrates
 ## without "<" symbol
 $product_ref = {

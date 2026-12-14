@@ -49,6 +49,7 @@ BEGIN {
 }
 
 use ProductOpener::Config qw(:all);
+use ProductOpener::Paths qw(%BASE_DIRS);
 use ProductOpener::Store qw(get_string_id_for_lang);
 use ProductOpener::Tags qw(:all);
 use ProductOpener::ProductsTags qw(:all);
@@ -62,9 +63,11 @@ use Log::Any qw($log);
 
 =head1 HARDCODED BRAND LISTS
 
-The module has 4 hardcoded lists of brands: @baby_food_brands, @cigarette_brands, @petfood_brands and @beauty_brands
+The module has 3 hardcoded lists of brands: @baby_food_brands, @cigarette_brands and @petfood_brands.
 
-We will probably create a brands taxonomy at some point, which will allow us to remove those hardcoded lists.
+Beauty brands are loaded from the Open Beauty Facts brands taxonomy (F<taxonomies/beauty/brands.txt>).
+
+We will probably extend the brands taxonomy for the remaining lists at some point, which will allow us to remove them.
 
 =cut
 
@@ -420,269 +423,6 @@ my @petfood_brands = qw(
 	Zooroyal
 );
 
-my @beauty_brands = qw(
-	A-derma
-	Acorelle
-	Adidas
-	Aleyria-cosmetiques
-	Alix-de-faure
-	Alterra
-	Alverde
-	Alverde-naturkosmetik
-	Aquafresh
-	Aroma-zone
-	Arrow
-	Aussie
-	Aveeno
-	Avene
-	Avon
-	Axe
-	Babylove
-	Balea
-	Balea-med
-	Balea-men
-	Babaria
-	Barnangen
-	Batiste
-	Beiersdorf
-	Bio-naia
-	Biocura
-	Bioderma
-	Biogaran
-	Biolane
-	Biopha
-	Biotherm
-	Blend-a-med
-	Boiron
-	Bourjois
-	Briochin
-	Brut
-	By-u
-	Byphasse
-	Cadum
-	Cattier
-	Caudalie
-	Cd
-	Centifolia
-	Cerave
-	Cetaphil
-	Chanel
-	Cien
-	Clarins
-	Clinique
-	Colgate
-	Colgate-palmolive
-	Cooper
-	Corine-de-farme
-	Coslys
-	Cosmia
-	Cosmia-baby
-	Cosmia-bio
-	Cosmo-naturel
-	Cottage
-	Cream-ly
-	Deliplus
-	Dentalux
-	Dentamyl
-	Dermaclay
-	Dermophil
-	Dessange
-	Dettol
-	Diadermine
-	Dior
-	Dontodent
-	Dop
-	Douce-nature
-	Dove
-	Dr-hauschka
-	Ducray
-	Durex
-	Eau-thermale-avene
-	q
-	Elmex
-	Elseve
-	Energie-fruit
-	Essence
-	Essie
-	Eucerin
-	Eugene-perma
-	Evoluderm
-	Fa
-	Florame
-	Fluocaril
-	For-women
-	Fragonard
-	Franck-provost
-	Fructis
-	Furterer
-	Garnier
-	Garnier-fructis
-	Garnier-skinactive
-	Gemey-maybelline
-	Gillette
-	Gifrer
-	Gsk
-	Guerlain
-	Gum
-	Head-shoulders
-	Henkel
-	Herbal-essences
-	Huggies
-	I-am
-	Inell
-	Instituto-espanol
-	Integral-8
-	John-frieda
-	Johnson
-	Johnson-johnson
-	Jonzac
-	Kiko
-	Keranove
-	Kerastase
-	Kiehl-s
-	Klorane
-	L-arbre-vert
-	L-occitane
-	L-occitane-en-provence
-	L-oreal
-	L-oreal-men-expert
-	L-oreal-paris
-	L-oreal-professionnel
-	La-roche-posay
-	Labell
-	Labello
-	Laboratoires-gilbert
-	Lacura
-	Laino
-	Lascad
-	Lavera
-	Lavera-naturkosmetik
-	Le-chat
-	Le-comptoir-du-bain
-	Le-petit-marseillais
-	Le-petit-olivier
-	Les-cosmetiques
-	Les-cosmetiques-design-paris
-	Les-savons-d-orely
-	Lifebuoy
-	Listerine
-	Logodent
-	Logona
-	Love-beauty-and-planet
-	Loreal
-	Loreal-paris
-	Lovea
-	Lush
-	Maitre-savon-de-marseille
-	Manava
-	Marius-fabre
-	Maybelline
-	Mennen
-	Meridol
-	Mixa
-	Mixa-bebe
-	Mixa-solaire
-	Mkl
-	Monsavon
-	Mustela
-	Mylan
-	N-a-e
-	Narta
-	Natessance
-	Natura-siberica
-	Nectar-of-beauty
-	Nectar-of-nature
-	Neutrogena
-	Nivea
-	Nivea-men
-	Nivea-sun
-	Nocibe
-	Novexpert
-	Nuxe
-	Nyx
-	Ogx
-	Old-spice
-	Ombia
-	Original-source
-	P-g
-	Palette
-	Palmer-s
-	Palmolive
-	Pampers
-	Pantene
-	Pantene-pro-v
-	Parodontax
-	Persavon
-	Persil
-	Petrole-hahn
-	Pierre-fabre
-	Pierre-fabre-oral-care
-	Playboy
-	Pantene
-	Pranarom
-	Procter-gamble
-	Puressentiel
-	Rampal-latour
-	Revlon
-	Revolution
-	Rexona
-	Rexona-men
-	Rimmel
-	Rituals
-	Roge-cavailles
-	Roger-gallet
-	Saforelle
-	Saint-algue
-	Sanex
-	Sanoflore
-	Sanogyl
-	Sanytol
-	Schauma
-	Schmidt-s
-	Scholl
-	Schwarzkopf
-	Schwarzkopf-henkel
-	Sebamed
-	Secrets-de-provence
-	Sensodyne
-	Sephora
-	Shiseido
-	Signal
-	Skip
-	So-bio
-	So-bio-etic
-	Sonett
-	Sooa
-	Sun-dance
-	Sundance
-	Svr
-	Syoss
-	Taft
-	Tahiti
-	Teraxyl
-	The-body-shop
-	The-ordinary
-	Timotei
-	Today
-	Tresemme
-	Ultra-doux
-	Uriage
-	Ushuaia
-	Vademecum
-	Vaseline
-	Veet
-	Venus
-	Vivelle-dop
-	Wella
-	White-now
-	Williams
-	Ysiance
-	Yves-rocher
-	Yves-saint-laurent
-	Zendium
-	Zenzitude
-);
-
 my %baby_food_brands = ();
 
 foreach my $brand (@baby_food_brands) {
@@ -710,13 +450,57 @@ foreach my $brand (@petfood_brands) {
 
 }
 
+# Conglomerates or food-overlapping entries in taxonomies/beauty/brands.txt
+# that should not trigger cosmetic category detection on food products.
+my %non_exclusive_beauty_brands = (
+	'apoteket' => 1,
+	'big-d' => 1,
+	'dove' => 1,
+	'estrella' => 1,
+	'henkel' => 1,
+	'ren-e-voltaire' => 1,
+	'renee-voltaire' => 1,
+	'spree' => 1,
+	'unilever' => 1,
+	'viva' => 1,
+);
+
 my %beauty_brands = ();
+my $beauty_brands_loaded = 0;
 
-foreach my $brand (@beauty_brands) {
+=head2 _load_beauty_brands( $taxonomy_file )
 
-	my $brandid = get_string_id_for_lang("no_language", $brand);
-	$beauty_brands{$brandid} = 1;
+Loads beauty brand identifiers from the Open Beauty Facts brands taxonomy file
+(defaults to F<taxonomies/beauty/brands.txt>). Returns a hash mapping normalized
+brand IDs (without language prefix) to 1.
 
+=cut
+
+sub _load_beauty_brands ($taxonomy_file = "$BASE_DIRS{TAXONOMIES_SRC}/beauty/brands.txt") {
+	my %brands = ();
+	open(my $IN, "<:encoding(UTF-8)", $taxonomy_file) or do {
+		$log->warn("Could not open beauty brands taxonomy $taxonomy_file: $!") if $log->is_warn();
+		return %brands;
+	};
+	while (my $line = <$IN>) {
+		chomp $line;
+		$line =~ s/\s+$//;
+		# Only parse language-prefixed brand entry lines (e.g. "xx: Nivea, Nivea Men")
+		next unless $line =~ /^[a-z]{2}:\s*(.+)$/;
+		my $names = $1;
+		foreach my $brand (split(/\s*,\s*/, $names)) {
+			next if $brand eq "";
+			my $brandid = get_string_id_for_lang("no_language", $brand);
+			$brands{$brandid} = 1 if $brandid ne "";
+		}
+	}
+	close($IN);
+	return %brands;
+}
+
+if (!$ENV{PO_NO_LOAD_DATA}) {
+	%beauty_brands = _load_beauty_brands();
+	$beauty_brands_loaded = 1;
 }
 
 =head1 FUNCTIONS
@@ -753,18 +537,26 @@ sub detect_categories ($product_ref) {
 		}
 	}
 
+	if (!$beauty_brands_loaded) {
+		%beauty_brands = _load_beauty_brands();
+		$beauty_brands_loaded = 1;
+	}
+
 	if (defined $product_ref->{brands_tags}) {
 		foreach my $brandid (@{$product_ref->{brands_tags}}) {
-			if (defined $baby_food_brands{$brandid}) {
+			my $normalized_brandid = $brandid;
+			$normalized_brandid =~ s/^[a-z]{2}://;
+			$normalized_brandid = get_string_id_for_lang("no_language", $normalized_brandid);
+			if (defined $baby_food_brands{$normalized_brandid}) {
 				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-baby-foods");
 			}
-			if (defined $cigarette_brands{$brandid}) {
+			if (defined $cigarette_brands{$normalized_brandid}) {
 				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-cigarettes");
 			}
-			if (defined $petfood_brands{$brandid}) {
+			if (defined $petfood_brands{$normalized_brandid}) {
 				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-pet-foods");
 			}
-			if (defined $beauty_brands{$brandid}) {
+			if (defined $beauty_brands{$normalized_brandid} && !$non_exclusive_beauty_brands{$normalized_brandid}) {
 				add_tag($product_ref, "data_quality_info", "en:detected-category-from-brand-beauty");
 			}
 		}
