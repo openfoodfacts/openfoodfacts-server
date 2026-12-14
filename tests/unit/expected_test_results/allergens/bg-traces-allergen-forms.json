@@ -64,8 +64,8 @@
    ],
    "ingredients_text" : "захар, какаово масло. Продуктът може да съдържа следи от ядки, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, млечен продукт, орехови ядки, сусамено семе.",
    "ingredients_text_bg" : "захар, какаово масло. Продуктът може да съдържа следи от ядки, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, яйчен меланж, яйчни продукти, яйчен протеин, соев лецитин, соеви продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини, млечен продукт, орехови ядки, сусамено семе.",
-   "ingredients_text_with_allergens" : "захар, какаово масло. Продуктът може да съдържа следи от ядки, <span class=\"allergen\">пшенично нишесте</span>, <span class=\"allergen\">зърнени култури съдържащи глутен</span>, <span class=\"allergen\">съдържащи глутен зърнени култури</span>, <span class=\"allergen\">яйчен меланж</span>, <span class=\"allergen\">яйчни продукти</span>, <span class=\"allergen\">яйчен протеин</span>, <span class=\"allergen\">соев лецитин</span>, <span class=\"allergen\">соеви продукти</span>, <span class=\"allergen\">мляко на прах</span>, <span class=\"allergen\">сухо мляко</span>, <span class=\"allergen\">суроватка на прах</span>, <span class=\"allergen\">млечни протеини</span>, <span class=\"allergen\">млечен продукт</span>, <span class=\"allergen\">орехови ядки</span>, <span class=\"allergen\">сусамено семе</span>.",
-   "ingredients_text_with_allergens_bg" : "захар, какаово масло. Продуктът може да съдържа следи от ядки, <span class=\"allergen\">пшенично нишесте</span>, <span class=\"allergen\">зърнени култури съдържащи глутен</span>, <span class=\"allergen\">съдържащи глутен зърнени култури</span>, <span class=\"allergen\">яйчен меланж</span>, <span class=\"allergen\">яйчни продукти</span>, <span class=\"allergen\">яйчен протеин</span>, <span class=\"allergen\">соев лецитин</span>, <span class=\"allergen\">соеви продукти</span>, <span class=\"allergen\">мляко на прах</span>, <span class=\"allergen\">сухо мляко</span>, <span class=\"allergen\">суроватка на прах</span>, <span class=\"allergen\">млечни протеини</span>, <span class=\"allergen\">млечен продукт</span>, <span class=\"allergen\">орехови ядки</span>, <span class=\"allergen\">сусамено семе</span>.",
+   "ingredients_text_with_allergens" : "захар, какаово масло. Продуктът може да съдържа следи от <span class=\"allergen\">ядки</span>, <span class=\"allergen\">пшенично нишесте</span>, <span class=\"allergen\">зърнени култури съдържащи глутен</span>, <span class=\"allergen\">съдържащи глутен зърнени култури</span>, <span class=\"allergen\">яйчен меланж</span>, <span class=\"allergen\">яйчни продукти</span>, <span class=\"allergen\">яйчен протеин</span>, <span class=\"allergen\">соев лецитин</span>, <span class=\"allergen\">соеви продукти</span>, <span class=\"allergen\">мляко на прах</span>, <span class=\"allergen\">сухо мляко</span>, <span class=\"allergen\">суроватка на прах</span>, <span class=\"allergen\">млечни протеини</span>, <span class=\"allergen\">млечен продукт</span>, <span class=\"allergen\">орехови ядки</span>, <span class=\"allergen\">сусамено семе</span>.",
+   "ingredients_text_with_allergens_bg" : "захар, какаово масло. Продуктът може да съдържа следи от <span class=\"allergen\">ядки</span>, <span class=\"allergen\">пшенично нишесте</span>, <span class=\"allergen\">зърнени култури съдържащи глутен</span>, <span class=\"allergen\">съдържащи глутен зърнени култури</span>, <span class=\"allergen\">яйчен меланж</span>, <span class=\"allergen\">яйчни продукти</span>, <span class=\"allergen\">яйчен протеин</span>, <span class=\"allergen\">соев лецитин</span>, <span class=\"allergen\">соеви продукти</span>, <span class=\"allergen\">мляко на прах</span>, <span class=\"allergen\">сухо мляко</span>, <span class=\"allergen\">суроватка на прах</span>, <span class=\"allergen\">млечни протеини</span>, <span class=\"allergen\">млечен продукт</span>, <span class=\"allergen\">орехови ядки</span>, <span class=\"allergen\">сусамено семе</span>.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 2,
@@ -104,11 +104,11 @@
          "ingredients" : {
             "last_updated_t" : "--ignore--",
             "tags" : [
+               "en:nuts",
                "en:gluten",
                "en:eggs",
                "en:soybeans",
                "en:milk",
-               "en:nuts",
                "en:sesame-seeds"
             ]
          }
