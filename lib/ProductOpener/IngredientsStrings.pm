@@ -436,6 +436,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and = (
 	en => " and ",
+	bg => " и ",
 	br => " ha | hag ",
 	ca => " i ",
 	cs => " a ",
@@ -495,6 +496,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and_or = (
 	en => " and | or | and/or | and / or ",
+	bg => " и | или | и/или | и / или ",
 	da => " og | eller | og/eller | og / eller ",
 	de => " und | oder | und/oder | und / oder ",
 	es => " y | e | o | y/o | y / o ",

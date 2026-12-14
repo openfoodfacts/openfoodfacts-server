@@ -2312,6 +2312,15 @@ puffed orange and caramelized unknown_fruit4.",
 				"augu tauki (saulespuķu, rapšu, palmu), augu eļļa (saulespuķu, rapšu sēklu), augu eļļas un tauki (saulespuķu, rapšu, palmu), augu tauki un eļļas (kokosriekstu, rapšu sēklu), sāls",
 		}
 	],
+	# Bulgarian "и" (and) and "или" (or) separate ingredients
+	[
+		'bg-and-in-lists',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"захар, палмово масло и слънчогледово масло, какаово масло, сол и вода, емулгатори: соев лецитин и E476, лешници или бадеми.",
+		}
+	],
 	[
 		'bg-frequent-unknown-ingredients',
 		{
