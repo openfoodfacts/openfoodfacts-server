@@ -133,6 +133,7 @@ use ProductOpener::ConfigEnv qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
 use ProductOpener::ImageStorage qw(
 	ensure_product_images_dir_created_or_die
+	ensure_product_images_parent_dir_created_or_die
 	get_product_images_dir
 	move_product_images_dir
 	product_images_dir_exists
@@ -1437,7 +1438,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 		$log->debug("creating product directories", {path => $path, prefix_path => $prefix_path}) if $log->is_debug();
 		# Create the directories for the product
 		# Not needed for products as store_object does this. ensure_dir_created_or_die("$BASE_DIRS{PRODUCTS}/$prefix_path");
-		ensure_product_images_dir_created_or_die($prefix_path);
+		ensure_product_images_parent_dir_created_or_die($product_ref);
 
 		# Check if we are updating the product in place:
 		# the code changed, but it is the same path
@@ -1465,10 +1466,10 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 			$log->error("cannot move product data, because the destination already exists",
 				{source => "$BASE_DIRS{PRODUCTS}/$old_path", destination => "$BASE_DIRS{PRODUCTS}/$path"});
 		}
-		elsif (product_images_dir_exists($path)) {
+		elsif (product_images_dir_exists($product_ref)) {
 			$log->error(
 				"cannot move product images data, because the destination already exists",
-				{source => get_product_images_dir($old_path), destination => get_product_images_dir($path)}
+				{source => get_product_images_dir($old_product_id), destination => get_product_images_dir($product_ref)}
 			);
 		}
 		else {
@@ -1477,16 +1478,16 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 			$log->debug(
 				"moving product images",
 				{
-					source => get_product_images_dir($old_path),
-					destination => get_product_images_dir($path)
+					source => get_product_images_dir($old_product_id),
+					destination => get_product_images_dir($product_ref)
 				}
 			) if $log->is_debug();
-			move_product_images_dir($old_path, $path)
+			move_product_images_dir($old_product_id, $product_ref)
 				or $log->error(
 				"could not move product images",
 				{
-					source => get_product_images_dir($old_path),
-					destination => get_product_images_dir($path),
+					source => get_product_images_dir($old_product_id),
+					destination => get_product_images_dir($product_ref),
 					error => $!
 				}
 				);
@@ -1512,7 +1513,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 
 	if ($rev < 1) {
 		# Create the directories for the product images
-		ensure_product_images_dir_created_or_die($path);
+		ensure_product_images_dir_created_or_die($product_ref);
 	}
 
 	# Check lock and previous version

@@ -689,7 +689,7 @@ sub export_csv ($args_ref) {
 						# include_image_paths() keys other images as "[code].other_[n]"
 						my $other_key = $product_ref->{code} . ".other_" . $other;
 						if (defined $other_images{$other_key}) {
-							$value = get_product_raw_image_path($product_path, $other_images{$other_key}{imgid});
+							$value = get_product_raw_image_path($product_ref, $other_images{$other_key}{imgid});
 						}
 					}
 
@@ -703,7 +703,7 @@ sub export_csv ($args_ref) {
 						my $imgid = deep_get($product_ref, ("images", "selected", $image_type, $image_lc, "imgid"));
 
 						if (defined $imgid) {
-							$value = get_product_raw_image_path($product_path, $imgid);
+							$value = get_product_raw_image_path($product_ref, $imgid);
 						}
 					}
 

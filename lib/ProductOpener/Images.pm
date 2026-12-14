@@ -140,7 +140,8 @@ use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
 use ProductOpener::ImageStorage qw(
 	ensure_product_images_dir_created_or_die
 	get_ocr_json_age
-	get_product_image_file_path
+	get_product_background_image_path
+	get_product_lock_path
 	get_product_ocr_json_path
 	get_product_original_image_path
 	get_product_raw_image_path
@@ -771,7 +772,7 @@ sub is_protected_image ($product_ref, $image_type, $image_lc) {
 	return 0;    # image should not be protected
 }
 
-=head2 generate_resized_images ($product_path, $filename, $image_source, $sizes_ref, @sizes)
+=head2 generate_resized_images ($product, $filename, $image_source, $sizes_ref, @sizes)
 
 This function generates resized images from the original image.
 
@@ -781,9 +782,9 @@ For selected images, we resize to 100, 200, and 400 pixels maximum width or heig
 
 =head3 Arguments
 
-=head4 $product_path
+=head4 $product
 
-The relative product path (e.g. C<300/000/000/0001>).
+The product reference, product ID, or product code.
 
 =head4 $filename
 
@@ -807,12 +808,14 @@ The function returns the error code from ImageMagick if there was an error writi
 
 =cut
 
-sub generate_resized_images ($product_path, $filename, $image_source, $sizes_ref, @sizes) {
+sub generate_resized_images ($product, $filename, $image_source, $sizes_ref, @sizes) {
 
 	my $full_width = $image_source->Get('width');
 	my $full_height = $image_source->Get('height');
 
 	$sizes_ref->{full} = {w => $full_width, h => $full_height};
+
+	ensure_product_images_dir_created_or_die($product, 'thumbnail');
 
 	my $imagemagick_error;    # returned to caller if we cannot write the resized images
 
@@ -840,7 +843,7 @@ sub generate_resized_images ($product_path, $filename, $image_source, $sizes_ref
 		);
 		_set_magickal_options($img, $w);
 
-		my $thumb_path = get_product_thumbnail_path($product_path, $filename, $max);
+		my $thumb_path = get_product_thumbnail_path($product, $filename, $max);
 		$imagemagick_error = $img->Write("jpeg:$thumb_path");
 		if (($imagemagick_error) and ($imagemagick_error =~ /(\d+)/) and ($1 >= 400))
 		{    # ImageMagick returns a string starting with a number greater than 400 for errors
@@ -1054,12 +1057,12 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 		# create them
 
 		# Create the directories for the product
-		ensure_product_images_dir_created_or_die($path);
+		ensure_product_images_dir_created_or_die($product_ref);
 
-		my $lock_path = get_product_image_file_path($path, "$imgid.lock");
-		while ((-e $lock_path) or (-e get_product_raw_image_path($path, $imgid))) {
+		my $lock_path = get_product_lock_path($product_ref, $imgid);
+		while ((-e $lock_path) or (-e get_product_raw_image_path($product_ref, $imgid))) {
 			$imgid++;
-			$lock_path = get_product_image_file_path($path, "$imgid.lock");
+			$lock_path = get_product_lock_path($product_ref, $imgid);
 		}
 
 		mkdir($lock_path, 0755)
@@ -1068,7 +1071,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 		local $log->context->{imgid} = $imgid;
 		$log->debug("new imgid: ", {imgid => $imgid, extension => $extension}) if $log->is_debug();
 
-		my $img_orig = get_product_original_image_path($path, $imgid, $extension);
+		my $img_orig = get_product_original_image_path($product_ref, $imgid, $extension);
 		$log->debug("writing the original image", {img_orig => $img_orig}) if $log->is_debug();
 		write_uploaded_filehandle($filehandle, $img_orig)
 			or $log->warn("could not open image path for saving", {path => $img_orig, error => $!});
@@ -1080,7 +1083,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 		if (($imagemagick_error) and ($imagemagick_error =~ /(\d+)/) and ($1 >= 400))
 		{    # ImageMagick returns a string starting with a number greater than 400 for errors
 			$log->error("cannot read image",
-				{path => get_product_image_file_path($path, "$imgid.$extension"), error => $imagemagick_error});
+				{path => get_product_raw_image_path($product_ref, $imgid, $extension), error => $imagemagick_error});
 			$$debug_string_ref .= " - could not read image: $imagemagick_error";
 			return -5;
 		}
@@ -1098,7 +1101,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 			$source = $bg;
 		}
 
-		my $img_jpg = get_product_raw_image_path($path, $imgid);
+		my $img_jpg = get_product_raw_image_path($product_ref, $imgid);
 
 		$source->Set('quality', 95);
 		$imagemagick_error = $source->Write("jpeg:$img_jpg");
@@ -1128,12 +1131,12 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 			# but we stored original PNG files before they were converted to JPG in [imgid].png
 			# We compare both the sizes of the original files and the converted files
 
-			my @existing_images = (get_product_raw_image_path($path, $i));
-			my $existing_orig = get_product_original_image_path($path, $i, $extension);
+			my @existing_images = (get_product_raw_image_path($product_ref, $i));
+			my $existing_orig = get_product_original_image_path($product_ref, $i, $extension);
 			if (-e $existing_orig) {
 				push @existing_images, $existing_orig;
 			}
-			my $existing_legacy = get_product_image_file_path($path, "$i.$extension");
+			my $existing_legacy = get_product_raw_image_path($product_ref, $i, $extension);
 			if (($extension ne "jpg") and (-e $existing_legacy)) {
 				push @existing_images, $existing_legacy;
 			}
@@ -1166,7 +1169,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 						# (e.g. during crashes)
 						if (deep_exists($product_ref, "images", "uploaded", $i)) {
 							$log->debug("unlinking image",
-								{imgid => $imgid, file => get_product_image_file_path($path, "$imgid.$extension")})
+								{imgid => $imgid, file => get_product_raw_image_path($product_ref, $imgid, $extension)})
 								if $log->is_debug();
 							unlink $img_orig;
 							unlink $img_jpg;
@@ -1190,7 +1193,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 				or (not defined $options{users_who_can_upload_small_images}{$user_id}))
 			)
 		{
-			unlink get_product_image_file_path($path, "$imgid.$extension");
+			unlink get_product_raw_image_path($product_ref, $imgid, $extension);
 			rmdir($lock_path);
 			$$debug_string_ref
 				.= " - image too small - width: " . $source->Get('width') . " - height: " . $source->Get('height');
@@ -1199,7 +1202,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 
 		# Generate resized versions
 		my $size_ref = {};
-		$imagemagick_error = generate_resized_images($path, $imgid, $source, $size_ref, $thumb_size, $crop_size);
+		$imagemagick_error = generate_resized_images($product_ref, $imgid, $source, $size_ref, $thumb_size, $crop_size);
 
 		if (not $imagemagick_error) {
 
@@ -1232,9 +1235,7 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 			# Create a link to the image in /new_images so that it can be batch processed by OCR
 			# and computer vision algorithms
 
-			my $code = $product_id;
-			$code =~ s/.*\///;
-			link_new_image_for_processing($img_jpg, $code, $imgid);
+			link_new_image_for_processing($product_ref, $imgid);
 
 			# Save the image file size so that we can skip the image before processing it if it is uploaded again
 			$images_ref->{$size_orig} = $imgid;
@@ -1290,10 +1291,7 @@ For selected images, the prefix is the image type and language code + the produc
 
 sub remove_images_by_prefix($product_ref, $prefix) {
 
-	my $code = $product_ref->{code};
-	my $path = product_path($product_ref);
-
-	move_product_images_by_prefix_to_deleted($path, $code, $prefix);
+	move_product_images_by_prefix_to_deleted($product_ref, $prefix);
 
 	return;
 }
@@ -1423,8 +1421,6 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 	$log->debug("process_image_move - start", {product_id => $product_id, imgids => $imgids, move_to_id => $move_to_id})
 		if $log->is_debug();
 
-	my $path = product_path_from_id($product_id);
-
 	my $product_ref = retrieve_product($product_id);
 	defined $product_ref->{images} or $product_ref->{images} = {};
 
@@ -1460,7 +1456,7 @@ sub process_image_move ($user_id, $code, $imgids, $move_to, $ownerid) {
 			my $new_imgid;
 			my $debug;
 
-			my $source_path = get_product_raw_image_path($path, $imgid);
+			my $source_path = get_product_raw_image_path($product_id, $imgid);
 
 			if ($move_to ne "trash") {
 				$ok = process_image_upload(
@@ -1712,8 +1708,6 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 		) if $log->is_debug();
 	}
 
-	my $path = product_path_from_id($product_id);
-
 	# Check that we are not selecting an image that is already selected with the same source image and selection parameters
 	my $already_selected_image_ref = deep_get($product_ref, "images", "selected", $image_type, $image_lc);
 	if (    (defined $already_selected_image_ref)
@@ -1732,7 +1726,7 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 
 	my $rev = $product_ref->{rev} + 1;    # For naming images
 
-	my $source_path = get_product_raw_image_path($path, $imgid);
+	my $source_path = get_product_raw_image_path($product_id, $imgid);
 
 	local $log->context->{code} = $code;
 	local $log->context->{product_id} = $product_id;
@@ -1854,7 +1848,8 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 
 		$background->Resize(geometry => "${w}x${h}!");
 
-		my $bg_path = get_product_image_file_path($path, "$imgid.${crop_size}.background.jpg");
+		ensure_product_images_dir_created_or_die($product_id, 'debug');
+		my $bg_path = get_product_background_image_path($product_id, $imgid, $crop_size);
 		$log->debug("writing background image to file", {width => $background->Get('width'), path => $bg_path})
 			if $log->is_debug();
 		$imagemagick_error = $background->Write("jpeg:${bg_path}");
@@ -1915,7 +1910,8 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 	$filename = $id . "." . $rev;
 
 	_set_magickal_options($source, undef);
-	my $full_path = get_product_selected_image_path($path, $filename);
+	ensure_product_images_dir_created_or_die($product_id, 'selected');
+	my $full_path = get_product_selected_image_path($product_id, $filename);
 	local $log->context->{full_path} = $full_path;
 	$imagemagick_error = $source->Write("jpeg:${full_path}");
 	($imagemagick_error)
@@ -1937,7 +1933,8 @@ sub process_image_crop ($user_id, $product_ref, $image_type, $image_lc, $imgid, 
 	# Generate resized versions
 
 	my $sizes_ref = {};
-	generate_resized_images($path, $filename, $cropped_source, $sizes_ref, $thumb_size, $small_size, $display_size);
+	generate_resized_images($product_id, $filename, $cropped_source, $sizes_ref, $thumb_size, $small_size,
+		$display_size);
 
 	# Create a new $generation_ref, so that we can put only values we want to keep
 	my $new_generation_ref = normalize_generation_ref(
@@ -2520,7 +2517,7 @@ sub extract_text_from_image ($product_ref, $image_type, $image_lc, $field, $requ
 		return;
 	}
 
-	my $image = get_product_selected_image_path($path, $filename);
+	my $image = get_product_selected_image_path($product_ref, $filename);
 	my $image_url = "$images_subdomain/images/products/$path/$filename.full.jpg";
 
 	my $text;
@@ -2569,7 +2566,8 @@ sub extract_text_from_image ($product_ref, $image_type, $image_lc, $field, $requ
 			return;
 		}
 
-		my $json_file = get_product_ocr_json_path($path, $filename);
+		ensure_product_images_dir_created_or_die($product_ref, 'ocr');
+		my $json_file = get_product_ocr_json_path($product_ref, $filename);
 		open(my $gv_logs, ">>:encoding(UTF-8)", "$BASE_DIRS{LOGS}/cloud_vision.log");
 		my $cloudvision_ref = send_image_to_cloud_vision($image, $json_file, \@CLOUD_VISION_FEATURES_TEXT, $gv_logs);
 		close $gv_logs;

@@ -29,7 +29,7 @@ use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
-use ProductOpener::ImageStorage qw/ensure_image_storage_dirs_created get_product_images_dir move_owner_images_dir/;
+use ProductOpener::ImageStorage qw/ensure_image_storage_dirs_created get_root_for_image_type move_owner_images_dir/;
 use ProductOpener::Store qw/:all/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::Users qw/$Owner_id/;
@@ -94,7 +94,7 @@ elsif ($action eq "process") {
 		or print STDERR "Could not move $BASE_DIRS{EXPORT_FILES}/$Owner_id to $deleted_dir/export_files : $!\n";
 	move_object("$BASE_DIRS{PRODUCTS}/$Owner_id", "$deleted_dir/products");
 	move_owner_images_dir($Owner_id, "$deleted_dir/images")
-		or print STDERR "Could not move " . get_product_images_dir($Owner_id) . " to $deleted_dir/images : $!\n";
+		or print STDERR "Could not move " . get_root_for_image_type('raw') . "/$Owner_id to $deleted_dir/images : $!\n";
 
 }
 

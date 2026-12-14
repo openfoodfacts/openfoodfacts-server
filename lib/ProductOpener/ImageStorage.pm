@@ -27,20 +27,28 @@ ProductOpener::ImageStorage - file system storage abstraction for product images
 =head1 SYNOPSIS
 
 	use ProductOpener::ImageStorage qw/
-		get_product_raw_image_path
+		get_image_type
+		get_root_for_image_type
+		get_image_path
+		get_thumbnail_filename
 		get_product_thumbnail_path
-		get_product_ocr_json_path
 		read_ocr_json_file
 		write_ocr_json_file
 	/;
 
 =head1 DESCRIPTION
 
-C<ProductOpener::ImageStorage> centralizes active file system path resolution and I/O
+C<ProductOpener::ImageStorage> centralizes active file system path computation,
+image artifact classification, logical per-type root resolution, and I/O
 operations for product images, resized thumbnails, and compressed OCR JSON files.
 
-All paths currently resolve under C<$BASE_DIRS{PRODUCTS_IMAGES}> to preserve existing
-storage layout while preparing for future storage hierarchy separation.
+Callers pass semantic inputs (product reference, product ID, or product code
+together with an image name, image ID, or stem) rather than manually computing
+product relative paths or concatenating storage roots.
+
+All logical roots currently resolve to C<$BASE_DIRS{PRODUCTS_IMAGES}> to
+preserve the existing storage layout while preparing for future storage
+hierarchy separation.
 
 =cut
 
@@ -52,22 +60,40 @@ use Exporter qw< import >;
 BEGIN {
 	use vars qw(@ISA @EXPORT_OK %EXPORT_TAGS);
 	@EXPORT_OK = qw(
-		&get_products_images_root
+		%IMAGE_TYPE_ROOTS
+
+		&get_image_type
+		&get_root_for_image_type
 		&get_image_storage_roots
+		&get_product_subpath
+
 		&ensure_image_storage_dirs_created
 		&ensure_image_storage_dirs_created_or_die
 		&get_product_images_dir
+		&get_product_images_dirs
 		&product_images_dir_exists
 		&ensure_product_images_dir_created_or_die
+		&ensure_product_images_parent_dir_created_or_die
 
-		&get_product_image_file_path
+		&get_raw_image_filename
+		&get_original_image_filename
+		&get_thumbnail_filename
+		&get_selected_image_filename
+		&get_ocr_json_filename
+		&get_image_lock_filename
+		&get_background_image_filename
+
+		&get_image_path
 		&product_image_file_exists
 		&get_product_raw_image_path
 		&get_product_original_image_path
 		&get_product_thumbnail_path
 		&get_product_selected_image_path
 		&get_product_ocr_json_path
+		&get_product_lock_path
+		&get_product_background_image_path
 		&get_ocr_json_path_for_image_path
+		&get_new_image_processing_link_path
 
 		&write_uploaded_filehandle
 		&read_image_bytes
@@ -93,170 +119,474 @@ use IO::Uncompress::Gunzip qw/$GunzipError/;
 use JSON::MaybeXS qw/decode_json encode_json/;
 use Log::Any qw($log);
 
-use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created ensure_dir_created_or_die/;
+use ProductOpener::Config qw/%server_options/;
+use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
+
+my @IMAGE_TYPE_ORDER = qw(raw original thumbnail selected ocr debug lock);
+
+# Logical root resolvers per image artifact type.
+# Each entry may be a coderef returning a directory path or a plain path string.
+# All entries currently resolve to $BASE_DIRS{PRODUCTS_IMAGES}.
+%IMAGE_TYPE_ROOTS = (
+	raw => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	original => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	thumbnail => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	selected => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	ocr => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	debug => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	lock => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+);
+
+sub _is_valid_product_code ($code) {
+	return '' if !defined $code;
+	my $code_without_leading_zeroes = $code;
+	$code_without_leading_zeroes =~ s/^0+//;
+	return $code_without_leading_zeroes =~ /^\d{4,40}$/;
+}
+
+sub _split_product_code ($code) {
+	if (!_is_valid_product_code($code)) {
+		$log->info("invalid code", {code => $code}) if $log->is_info();
+		return 'invalid';
+	}
+
+	$code =~ s/^0+//;
+	if (length($code) < 13) {
+		$code = ('0' x (13 - length($code))) . $code;
+	}
+
+	my $path = $code;
+	if ($code =~ /^(.{3})(.{3})(.{3})(.*)$/) {
+		$path = "$1/$2/$3/$4";
+	}
+	return $path;
+}
+
+sub _extract_product_code ($product) {
+	if (ref($product) eq 'HASH') {
+		if (defined $product->{code}) {
+			return $product->{code};
+		}
+		my $id = $product->{id} // $product->{_id};
+		return unless defined $id;
+		$id =~ s{^.*/}{};
+		return $id;
+	}
+	return unless defined $product;
+	my $code = $product;
+	$code =~ s{^.*/}{};
+	return $code;
+}
+
+sub _ensure_subdir_under_root ($root, $subpath = undef) {
+	return unless defined $root && -e $root;
+	return 1 unless defined $subpath && $subpath ne '';
+
+	my $current = $root;
+	foreach my $component (split(m{/}, $subpath)) {
+		next if $component eq '';
+		$current .= "/$component";
+		if (!-e $current) {
+			mkdir($current, oct(755));
+		}
+	}
+	return (-e $current);
+}
 
 =head1 FUNCTIONS
 
-=head2 get_products_images_root()
+=head2 get_image_type($image_name)
 
-Return the root directory used to store product images.
+Classify an image artifact filename (or path) into its logical storage type:
+C<ocr>, C<debug>, C<lock>, C<original>, C<thumbnail>, C<selected>, C<raw>, or C<unknown>.
+Return C<undef> if C<$image_name> is undefined or empty.
 
 =cut
 
-sub get_products_images_root () {
+sub get_image_type ($image_name) {
+	return unless defined $image_name && $image_name ne '';
+
+	my $name = $image_name;
+	$name =~ s{^.*/}{};
+	return unless $name ne '';
+
+	return 'ocr' if $name =~ /\.json(?:\.gz)?$/;
+	return 'debug' if $name =~ /\.background\.jpg$/;
+	return 'lock' if $name =~ /\.lock$/;
+	return 'original' if $name =~ /^\d+\.[^.\/]+\.orig$/;
+	return 'thumbnail' if $name =~ /\.(?:100|200|400)\.jpg$/;
+	return 'selected' if $name =~ /\.full\.jpg$/;
+	return 'raw' if $name =~ /^\d+\.[^.\/]+$/;
+	return 'unknown';
+}
+
+=head2 get_root_for_image_type($image_type)
+
+Return the configured storage root directory for the given logical C<$image_type>.
+Falls back to C<$BASE_DIRS{PRODUCTS_IMAGES}> for unknown or undefined types.
+
+=cut
+
+sub get_root_for_image_type ($image_type) {
+	if (defined $image_type && exists $IMAGE_TYPE_ROOTS{$image_type}) {
+		my $resolver = $IMAGE_TYPE_ROOTS{$image_type};
+		return ref($resolver) eq 'CODE' ? $resolver->() : $resolver;
+	}
 	return $BASE_DIRS{PRODUCTS_IMAGES};
 }
 
 =head2 get_image_storage_roots()
 
-Return the list of root directories managed for product image storage.
+Return the unique list of root directories managed for product image storage.
 
 =cut
 
 sub get_image_storage_roots () {
-	return ($BASE_DIRS{PRODUCTS_IMAGES});
+	my %seen;
+	my @roots;
+	foreach my $image_type (@IMAGE_TYPE_ORDER) {
+		my $root = get_root_for_image_type($image_type);
+		next unless defined $root && $root ne '';
+		if (!$seen{$root}++) {
+			push @roots, $root;
+		}
+	}
+	return @roots;
+}
+
+=head2 get_product_subpath($product)
+
+Compute the relative product directory path from a product hashref, product ID, or product code.
+Handles both public barcodes and private producers platform C<owner/code> identifiers.
+
+=cut
+
+sub get_product_subpath ($product) {
+	if (ref($product) eq 'HASH') {
+		my $code = _extract_product_code($product);
+		if ($server_options{private_products}) {
+			return $product->{owner} . '/' . _split_product_code($code);
+		}
+		return _split_product_code($code);
+	}
+	if ($server_options{private_products} && defined $product && $product =~ m{/}) {
+		my ($owner, $code) = split(m{/}, $product, 2);
+		return "$owner/" . _split_product_code($code);
+	}
+	return _split_product_code($product);
 }
 
 =head2 ensure_image_storage_dirs_created()
 
-Ensure the root product image storage directories exist.
-Return true on success, false otherwise.
+Ensure all configured product image storage root directories exist.
+Return true on success, false if any root directory is missing.
 
 =cut
 
 sub ensure_image_storage_dirs_created () {
-	return ensure_dir_created($BASE_DIRS{PRODUCTS_IMAGES});
+	foreach my $root (get_image_storage_roots()) {
+		return unless _ensure_subdir_under_root($root);
+	}
+	return 1;
 }
 
 =head2 ensure_image_storage_dirs_created_or_die()
 
-Ensure the root product image storage directories exist, or die on failure.
+Ensure all configured product image storage root directories exist, or die on failure.
 
 =cut
 
 sub ensure_image_storage_dirs_created_or_die () {
-	return ensure_dir_created_or_die($BASE_DIRS{PRODUCTS_IMAGES});
+	foreach my $root (get_image_storage_roots()) {
+		if (!_ensure_subdir_under_root($root)) {
+			die("Could not create target directory $root : $!\n");
+		}
+	}
+	return 1;
 }
 
-=head2 get_product_images_dir($product_path)
+=head2 get_product_images_dir($product, $image_type = 'raw')
 
-Return the directory path for a product's image files given its relative C<$product_path>.
+Return the directory path for a product's image files under the root for C<$image_type>.
 
 =cut
 
-sub get_product_images_dir ($product_path) {
-	return "$BASE_DIRS{PRODUCTS_IMAGES}/$product_path";
+sub get_product_images_dir ($product, $image_type = 'raw') {
+	my $root = get_root_for_image_type($image_type);
+	my $subpath = get_product_subpath($product);
+	return "$root/$subpath";
 }
 
-=head2 product_images_dir_exists($product_path)
+=head2 get_product_images_dirs($product)
 
-Return true if the product's image directory exists on disk.
+Return the unique list of product image directories across all active storage roots.
 
 =cut
 
-sub product_images_dir_exists ($product_path) {
-	return -e get_product_images_dir($product_path);
+sub get_product_images_dirs ($product) {
+	my $subpath = get_product_subpath($product);
+	return map {"$_/$subpath"} get_image_storage_roots();
 }
 
-=head2 ensure_product_images_dir_created_or_die($product_path)
+=head2 product_images_dir_exists($product)
 
-Ensure the product's image directory exists, or die on failure.
+Return true if the product's image directory exists under any configured storage root.
 
 =cut
 
-sub ensure_product_images_dir_created_or_die ($product_path) {
-	return ensure_dir_created_or_die(get_product_images_dir($product_path));
+sub product_images_dir_exists ($product) {
+	foreach my $dir (get_product_images_dirs($product)) {
+		return 1 if -e $dir;
+	}
+	return;
 }
 
-=head2 get_product_image_file_path($product_path, $filename)
+=head2 ensure_product_images_dir_created_or_die($product, $image_type = undef)
 
-Return the file system path for a named file inside a product's image directory.
+Ensure the product's image directory exists for C<$image_type> (or for all configured
+storage roots when C<$image_type> is omitted), or die on failure.
 
 =cut
 
-sub get_product_image_file_path ($product_path, $filename) {
-	return get_product_images_dir($product_path) . "/$filename";
+sub ensure_product_images_dir_created_or_die ($product, $image_type = undef) {
+	my $subpath = get_product_subpath($product);
+	my @roots = defined $image_type ? (get_root_for_image_type($image_type)) : get_image_storage_roots();
+	foreach my $root (@roots) {
+		if (!_ensure_subdir_under_root($root, $subpath)) {
+			die("Could not create target directory $root/$subpath : $!\n");
+		}
+	}
+	return 1;
 }
 
-=head2 product_image_file_exists($product_path, $filename)
+=head2 ensure_product_images_parent_dir_created_or_die($product)
 
-Return true if C<$filename> exists in the product's image directory.
+Ensure the parent directory of the product's image directory exists across all configured
+storage roots (used before moving a product directory on barcode change), or die on failure.
 
 =cut
 
-sub product_image_file_exists ($product_path, $filename) {
-	return -e get_product_image_file_path($product_path, $filename);
+sub ensure_product_images_parent_dir_created_or_die ($product) {
+	my $prefix_path = get_product_subpath($product);
+	$prefix_path =~ s{/[^/]+$}{};
+	foreach my $root (get_image_storage_roots()) {
+		if (!_ensure_subdir_under_root($root, $prefix_path)) {
+			die("Could not create target directory $root/$prefix_path : $!\n");
+		}
+	}
+	return 1;
 }
 
-=head2 get_product_raw_image_path($product_path, $imgid)
+=head2 get_raw_image_filename($imgid, $extension = 'jpg')
 
-Return the file system path for a processed raw uploaded JPEG image (C<E<lt>imgidE<gt>.jpg>).
+Return the filename for a raw uploaded image (default C<E<lt>imgidE<gt>.jpg>).
 
 =cut
 
-sub get_product_raw_image_path ($product_path, $imgid) {
-	return get_product_image_file_path($product_path, "$imgid.jpg");
+sub get_raw_image_filename ($imgid, $extension = 'jpg') {
+	return "$imgid.$extension";
 }
 
-=head2 get_product_original_image_path($product_path, $imgid, $extension)
+=head2 get_original_image_filename($imgid, $extension)
 
-Return the file system path for the original unmodified uploaded image (C<E<lt>imgidE<gt>.E<lt>extensionE<gt>.orig>).
+Return the filename for an unmodified original upload (C<E<lt>imgidE<gt>.E<lt>extensionE<gt>.orig>).
 
 =cut
 
-sub get_product_original_image_path ($product_path, $imgid, $extension) {
-	return get_product_image_file_path($product_path, "$imgid.$extension.orig");
+sub get_original_image_filename ($imgid, $extension) {
+	return "$imgid.$extension.orig";
 }
 
-=head2 get_product_thumbnail_path($product_path, $stem, $size)
+=head2 get_thumbnail_filename($stem, $size)
 
-Return the file system path for a resized thumbnail image (C<E<lt>stemE<gt>.E<lt>sizeE<gt>.jpg>),
+Return the filename for a resized thumbnail (C<E<lt>stemE<gt>.E<lt>sizeE<gt>.jpg>),
 where C<$stem> is either an uploaded C<imgid> or a selected image stem such as C<front_en.4>.
 
 =cut
 
-sub get_product_thumbnail_path ($product_path, $stem, $size) {
-	return get_product_image_file_path($product_path, "$stem.$size.jpg");
+sub get_thumbnail_filename ($stem, $size) {
+	return "$stem.$size.jpg";
 }
 
-=head2 get_product_selected_image_path($product_path, $stem)
+=head2 get_selected_image_filename($stem, $size = 'full')
 
-Return the file system path for a full-size selected and cropped image (C<E<lt>stemE<gt>.full.jpg>).
+Return the filename for a selected image (default C<E<lt>stemE<gt>.full.jpg>, or
+C<E<lt>stemE<gt>.E<lt>sizeE<gt>.jpg> when a thumbnail size is passed).
 
 =cut
 
-sub get_product_selected_image_path ($product_path, $stem) {
-	return get_product_image_file_path($product_path, "$stem.full.jpg");
+sub get_selected_image_filename ($stem, $size = 'full') {
+	return "$stem.$size.jpg";
 }
 
-=head2 get_product_ocr_json_path($product_path, $stem)
+=head2 get_ocr_json_filename($stem, $compressed = 1)
 
-Return the file system path for a compressed OCR JSON file (C<E<lt>stemE<gt>.json.gz>).
+Return the filename for an OCR JSON artifact (C<E<lt>stemE<gt>.json.gz> by default,
+or C<E<lt>stemE<gt>.json> when C<$compressed> is false).
 
 =cut
 
-sub get_product_ocr_json_path ($product_path, $stem) {
-	return get_product_image_file_path($product_path, "$stem.json.gz");
+sub get_ocr_json_filename ($stem, $compressed = 1) {
+	return $compressed ? "$stem.json.gz" : "$stem.json";
+}
+
+=head2 get_image_lock_filename($imgid)
+
+Return the filename for an image upload lock directory (C<E<lt>imgidE<gt>.lock>).
+
+=cut
+
+sub get_image_lock_filename ($imgid) {
+	return "$imgid.lock";
+}
+
+=head2 get_background_image_filename($imgid, $size)
+
+Return the filename for a white-magic background debug image
+(C<E<lt>imgidE<gt>.E<lt>sizeE<gt>.background.jpg>).
+
+=cut
+
+sub get_background_image_filename ($imgid, $size) {
+	return "$imgid.$size.background.jpg";
+}
+
+=head2 get_image_path($product, $image_name)
+
+Compute the full file system path for C<$image_name> belonging to C<$product>,
+deducing the logical image type from C<$image_name> and selecting the corresponding root.
+
+=cut
+
+sub get_image_path ($product, $image_name) {
+	my $image_type = get_image_type($image_name);
+	my $root = get_root_for_image_type($image_type);
+	my $subpath = get_product_subpath($product);
+	return "$root/$subpath/$image_name";
+}
+
+=head2 product_image_file_exists($product, $image_name)
+
+Return true if C<$image_name> exists on disk for C<$product>.
+
+=cut
+
+sub product_image_file_exists ($product, $image_name) {
+	return -e get_image_path($product, $image_name);
+}
+
+=head2 get_product_raw_image_path($product, $imgid, $extension = 'jpg')
+
+Return the file system path for a raw uploaded image (default C<E<lt>imgidE<gt>.jpg>).
+
+=cut
+
+sub get_product_raw_image_path ($product, $imgid, $extension = 'jpg') {
+	return get_image_path($product, get_raw_image_filename($imgid, $extension));
+}
+
+=head2 get_product_original_image_path($product, $imgid, $extension)
+
+Return the file system path for the original unmodified uploaded image.
+
+=cut
+
+sub get_product_original_image_path ($product, $imgid, $extension) {
+	return get_image_path($product, get_original_image_filename($imgid, $extension));
+}
+
+=head2 get_product_thumbnail_path($product, $stem, $size)
+
+Return the file system path for a resized thumbnail image.
+
+=cut
+
+sub get_product_thumbnail_path ($product, $stem, $size) {
+	return get_image_path($product, get_thumbnail_filename($stem, $size));
+}
+
+=head2 get_product_selected_image_path($product, $stem)
+
+Return the file system path for a full-size selected and cropped image.
+
+=cut
+
+sub get_product_selected_image_path ($product, $stem) {
+	return get_image_path($product, get_selected_image_filename($stem, 'full'));
+}
+
+=head2 get_product_ocr_json_path($product, $stem, $compressed = 1)
+
+Return the file system path for an OCR JSON artifact (compressed C<.json.gz> by default).
+
+=cut
+
+sub get_product_ocr_json_path ($product, $stem, $compressed = 1) {
+	return get_image_path($product, get_ocr_json_filename($stem, $compressed));
+}
+
+=head2 get_product_lock_path($product, $imgid)
+
+Return the file system path for an image upload lock directory.
+
+=cut
+
+sub get_product_lock_path ($product, $imgid) {
+	return get_image_path($product, get_image_lock_filename($imgid));
+}
+
+=head2 get_product_background_image_path($product, $imgid, $size)
+
+Return the file system path for a white-magic background debug image.
+
+=cut
+
+sub get_product_background_image_path ($product, $imgid, $size) {
+	return get_image_path($product, get_background_image_filename($imgid, $size));
 }
 
 =head2 get_ocr_json_path_for_image_path($image_path)
 
-Derive the compressed OCR JSON path (C<.json.gz>) corresponding to an existing image file path.
+Derive the compressed OCR JSON path (C<.json.gz>) corresponding to an existing image path.
+If C<$image_path> resides under a configured image storage root, the path is mapped onto
+the configured C<ocr> storage root.
 
 =cut
 
 sub get_ocr_json_path_for_image_path ($image_path) {
 	return unless defined $image_path;
+
 	my $json_file = $image_path;
+	my $ocr_root = get_root_for_image_type('ocr');
+	my @roots = sort {length($b) <=> length($a)} get_image_storage_roots();
+	foreach my $root (@roots) {
+		my $prefix = "$root/";
+		if (index($json_file, $prefix) == 0) {
+			substr($json_file, 0, length($root), $ocr_root);
+			last;
+		}
+	}
+
 	$json_file =~ s/\.[^.\/]+$//;
 	$json_file .= '.json.gz';
 	return $json_file;
 }
 
+=head2 get_new_image_processing_link_path($code, $imgid, $timestamp = time())
+
+Return the symbolic link path in C<$BASE_DIRS{CACHE_NEW_IMAGES}> used to queue
+a newly uploaded image for asynchronous processing (such as OCR).
+
+=cut
+
+sub get_new_image_processing_link_path ($code, $imgid, $timestamp = time()) {
+	return "$BASE_DIRS{CACHE_NEW_IMAGES}/$timestamp.$code.$imgid.jpg";
+}
+
 =head2 write_uploaded_filehandle($filehandle, $target_path)
 
 Stream the contents of C<$filehandle> to C<$target_path>.
-Return 1 on success, or C<undef> if opening C<$target_path> fails (preserving C<$!>).
+Return 1 on success, or C<undef> if opening or closing C<$target_path> fails (preserving C<$!>).
 
 =cut
 
@@ -323,7 +653,7 @@ sub read_ocr_json_file ($json_file) {
 =head2 write_ocr_json_file($json_file, $data_ref)
 
 Encode C<$data_ref> as JSON and write it gzipped to C<$json_file>.
-Return 1 on success, or C<undef> if opening C<$json_file> fails (preserving C<$!>).
+Return 1 on success, or C<undef> if opening or closing C<$json_file> fails (preserving C<$!>).
 
 =cut
 
@@ -338,95 +668,128 @@ sub write_ocr_json_file ($json_file, $data_ref) {
 	return 1;
 }
 
-=head2 link_new_image_for_processing($image_path, $code, $imgid, $timestamp = time())
+=head2 link_new_image_for_processing($product, $imgid, $timestamp = time())
 
-Create a symbolic link in C<$BASE_DIRS{CACHE_NEW_IMAGES}> pointing to C<$image_path>
-so asynchronous workers (such as OCR) can process the newly uploaded image.
+Create a symbolic link in C<$BASE_DIRS{CACHE_NEW_IMAGES}> pointing to the product's
+raw image so asynchronous workers (such as OCR) can process the newly uploaded image.
 
 =cut
 
-sub link_new_image_for_processing ($image_path, $code, $imgid, $timestamp = time()) {
+sub link_new_image_for_processing ($product, $imgid, $timestamp = time()) {
 	if (!-e $BASE_DIRS{CACHE_NEW_IMAGES}) {
 		mkdir($BASE_DIRS{CACHE_NEW_IMAGES}, oct(755));
 	}
-	my $link_path = "$BASE_DIRS{CACHE_NEW_IMAGES}/$timestamp.$code.$imgid.jpg";
+	my $code = _extract_product_code($product);
+	my $image_path = get_product_raw_image_path($product, $imgid);
+	my $link_path = get_new_image_processing_link_path($code, $imgid, $timestamp);
 	return symlink($image_path, $link_path);
 }
 
-=head2 move_product_images_by_prefix_to_deleted($product_path, $code, $prefix)
+=head2 move_product_images_by_prefix_to_deleted($product, $prefix)
 
-Move all image and OCR files matching C<$prefix.*> in a product's image directory
-into C<$BASE_DIRS{DELETED_IMAGES}/$code>. Return the number of files moved.
+Move all image and OCR files matching C<$prefix.*> across all active storage roots
+for C<$product> into C<$BASE_DIRS{DELETED_IMAGES}/E<lt>codeE<gt>>.
+Return the number of files moved.
 
 =cut
 
-sub move_product_images_by_prefix_to_deleted ($product_path, $code, $prefix) {
-	my $images_glob = get_product_image_file_path($product_path, "$prefix.*");
+sub move_product_images_by_prefix_to_deleted ($product, $prefix) {
+	my $code = _extract_product_code($product);
 	my $deleted_images_dir = "$BASE_DIRS{DELETED_IMAGES}/$code";
 	ensure_dir_created_or_die($deleted_images_dir);
 
-	$log->debug(
-		"moving images to deleted images directory",
-		{
-			images_glob => $images_glob,
-			destination_dir => $deleted_images_dir
-		}
-	) if $log->is_debug();
-
-	my @files = bsd_glob($images_glob);
 	my $moved = 0;
-	foreach my $file (@files) {
-		if (move($file, $deleted_images_dir)) {
-			$moved++;
+	foreach my $dir (get_product_images_dirs($product)) {
+		my $images_glob = "$dir/$prefix.*";
+		$log->debug(
+			"moving images to deleted images directory",
+			{
+				images_glob => $images_glob,
+				destination_dir => $deleted_images_dir
+			}
+		) if $log->is_debug();
+
+		my @files = bsd_glob($images_glob);
+		foreach my $file (@files) {
+			if (move($file, $deleted_images_dir)) {
+				$moved++;
+			}
 		}
 	}
 
 	return $moved;
 }
 
-=head2 move_product_images_dir($old_product_path, $new_product_path)
+=head2 move_product_images_dir($old_product, $new_product)
 
-Move a product's image directory when its barcode path changes.
-Return the result of C<dirmove>.
+Move a product's image directories across all active storage roots when its barcode changes.
+Return true if at least one source directory existed and all moves succeeded, false otherwise.
 
 =cut
 
-sub move_product_images_dir ($old_product_path, $new_product_path) {
-	return dirmove(get_product_images_dir($old_product_path), get_product_images_dir($new_product_path));
+sub move_product_images_dir ($old_product, $new_product) {
+	my $old_subpath = get_product_subpath($old_product);
+	my $new_subpath = get_product_subpath($new_product);
+
+	my $found_any = 0;
+	my $all_ok = 1;
+	foreach my $root (get_image_storage_roots()) {
+		my $src = "$root/$old_subpath";
+		my $dst = "$root/$new_subpath";
+		next unless -e $src;
+		$found_any = 1;
+		if (!dirmove($src, $dst)) {
+			$all_ok = 0;
+		}
+	}
+
+	return ($found_any && $all_ok) ? 1 : 0;
 }
 
 =head2 move_owner_images_dir($owner_id, $destination_dir)
 
-Move all image directories for a producers platform owner to C<$destination_dir>.
-Return the result of C<dirmove>.
+Move all image directories for a producers platform owner across all active storage roots
+into C<$destination_dir>.
+Return true if at least one source directory existed and all moves succeeded, false otherwise.
 
 =cut
 
 sub move_owner_images_dir ($owner_id, $destination_dir) {
-	return dirmove(get_product_images_dir($owner_id), $destination_dir);
+	my $found_any = 0;
+	my $all_ok = 1;
+	foreach my $root (get_image_storage_roots()) {
+		my $src = "$root/$owner_id";
+		next unless -e $src;
+		$found_any = 1;
+		if (!dirmove($src, $destination_dir)) {
+			$all_ok = 0;
+		}
+	}
+
+	return ($found_any && $all_ok) ? 1 : 0;
 }
 
-=head2 rename_selected_image_files($product_path, $from_imageid, $to_imageid, $rev, $sizes_ref)
+=head2 rename_selected_image_files($product, $from_imageid, $to_imageid, $rev, $sizes_ref)
 
 Rename selected image files across all requested sizes (including C<full> and resized thumbnails)
 when a selected image is reassigned to a different language.
+Return true if all existing source files were renamed cleanly, false if any move failed.
 
 =cut
 
-sub rename_selected_image_files ($product_path, $from_imageid, $to_imageid, $rev, $sizes_ref) {
+sub rename_selected_image_files ($product, $from_imageid, $to_imageid, $rev, $sizes_ref) {
+	my $all_ok = 1;
 	foreach my $size (@{$sizes_ref}) {
-		my ($from_file, $to_file);
-		if ($size eq 'full') {
-			$from_file = get_product_selected_image_path($product_path, "$from_imageid.$rev");
-			$to_file = get_product_selected_image_path($product_path, "$to_imageid.$rev");
+		my $from_file = get_image_path($product, get_selected_image_filename("$from_imageid.$rev", $size));
+		my $to_file = get_image_path($product, get_selected_image_filename("$to_imageid.$rev", $size));
+		next unless -e $from_file;
+		if (!move($from_file, $to_file)) {
+			$log->warn("could not rename selected image file", {from => $from_file, to => $to_file, error => $!})
+				if $log->is_warn();
+			$all_ok = 0;
 		}
-		else {
-			$from_file = get_product_thumbnail_path($product_path, "$from_imageid.$rev", $size);
-			$to_file = get_product_thumbnail_path($product_path, "$to_imageid.$rev", $size);
-		}
-		move($from_file, $to_file);
 	}
-	return;
+	return $all_ok;
 }
 
 1;

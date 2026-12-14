@@ -587,9 +587,7 @@ if (($action eq 'process') and (($type eq 'add') or ($type eq 'edit'))) {
 
 							# Rename the images
 
-							my $path = product_path($product_ref);
-
-							rename_selected_image_files($path, $from_imageid, $to_imageid, $rev,
+							rename_selected_image_files($product_ref, $from_imageid, $to_imageid, $rev,
 								[$thumb_size, $small_size, $display_size, "full"]);
 						}
 
