@@ -7459,6 +7459,78 @@ sub develop_dash_abbreviated_compound_words ($ingredients_lc, $text, $and_withou
 	return $text;
 }
 
+=head2 develop_coordinated_modifiers_with_shared_noun ( $ingredients_lc, $text, $and_without_spaces )
+
+"rode en witte druiven" -> "rode druiven, witte druiven", "red and white grapes" -> "red grapes, white grapes"
+
+Several coordinated modifiers (e.g. adjectives) can share the last word (the noun) of an ingredient.
+The noun is repeated for each modifier, but only if every "modifier noun" combination is a known
+ingredient in the taxonomy, so that e.g. "zoute en zoete drop" is left unchanged.
+
+Lists of modifiers separated by commas ("rode, witte en gele druiven") are not expanded:
+the comma is an ingredients separator, so the match starts after it.
+
+Returns the modified $text.
+
+=cut
+
+sub develop_coordinated_modifiers_with_shared_noun ($ingredients_lc, $text, $and_without_spaces) {
+
+	# work on one ingredient at a time: the shared noun is the last word before a separator, a percentage or the end
+	# named captures, as $separators contains capturing groups
+	$text =~ s/
+		(?<prefix>^|$separators\s*)
+		(?<modifiers>(?:\p{L}{2,}\s+)+?)
+		($and_without_spaces)(?!\p{L})\s+
+		(?<last_modifier>\p{L}{2,})\s+
+		(?<noun>\p{L}{2,})
+		(?=$separators|\d|$)
+		/expand_coordinated_modifiers_with_shared_noun($ingredients_lc, $+{prefix}, $+{modifiers}, $+{last_modifier}, $+{noun}, $&)/igex;
+
+	return $text;
+}
+
+=head2 expand_coordinated_modifiers_with_shared_noun ( $ingredients_lc, $prefix, $modifiers, $last_modifier, $noun, $original )
+
+Callback for develop_coordinated_modifiers_with_shared_noun():
+"rode en witte druiven" -> "rode druiven, witte druiven"
+
+Returns $original unchanged if:
+
+- the whole phrase is a known ingredient,
+- one of the modifiers is a known ingredient on its own: in "fish and fish derivatives", "egg and egg yolk",
+"sugar and glucose syrup" or "milk and cocoa powder", the words before "and" are ingredients, not modifiers,
+- or one of the "modifier noun" combinations is not a known ingredient.
+
+=cut
+
+sub expand_coordinated_modifiers_with_shared_noun ($ingredients_lc, $prefix, $modifiers, $last_modifier, $noun,
+	$original)
+{
+
+	# the phrase without the separator before it, e.g. "rode en witte druiven"
+	my $phrase = substr($original, length($prefix));
+	if (exists_taxonomy_entry($ingredients_lc, "ingredients", $phrase)) {
+		return $original;
+	}
+
+	my @modifiers = (split(/\s+/, $modifiers), $last_modifier);
+	my @expanded_words = ();
+	foreach my $modifier (@modifiers) {
+		next if $modifier eq '';
+		if (exists_taxonomy_entry($ingredients_lc, "ingredients", $modifier)) {
+			return $original;
+		}
+		my $expanded_word = "$modifier $noun";
+		if (not exists_taxonomy_entry($ingredients_lc, "ingredients", $expanded_word)) {
+			return $original;
+		}
+		push @expanded_words, $expanded_word;
+	}
+	# if all the expanded words are the same ingredient, keep the first one rather than the bare noun
+	return $prefix . join_expanded_compound_words($ingredients_lc, $expanded_words[0], @expanded_words);
+}
+
 # additive class + additive (e.g. "colour caramel" -> "colour : caramel"
 # warning: the additive class may also be the start of the name of an additive.
 # e.g. "regulatory kwasowości: kwas cytrynowy i cytryniany sodu." -> "kwas" means acid / acidifier.
@@ -9044,6 +9116,9 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	# "rogge- en tarwebloem" -> "roggebloem, tarwebloem", "tarwekiemen en -zemelen" -> "tarwekiemen, tarwezemelen"
 	$text = develop_dash_abbreviated_compound_words($ingredients_lc, $text, $and_without_spaces);
+
+	# "rode en witte druiven" -> "rode druiven, witte druiven"
+	$text = develop_coordinated_modifiers_with_shared_noun($ingredients_lc, $text, $and_without_spaces);
 
 	#$log->debug("vitamins regexp", { regex => "s/($vitaminsprefixregexp)(:|\(|\[| )?(($vitaminssuffixregexp)(\/| \/ | - |,|, | et | and | y ))+/" }) if $log->is_debug();
 	#$log->debug("vitamins text", { vitaminssuffixregexp => $vitaminssuffixregexp }) if $log->is_debug();
