@@ -1469,7 +1469,10 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 		elsif (product_images_dir_exists($product_ref)) {
 			$log->error(
 				"cannot move product images data, because the destination already exists",
-				{source => get_product_images_dir($old_product_id), destination => get_product_images_dir($product_ref)}
+				{
+					source => get_product_images_dir($old_product_id),
+					destination => get_product_images_dir($product_ref)
+				}
 			);
 		}
 		else {

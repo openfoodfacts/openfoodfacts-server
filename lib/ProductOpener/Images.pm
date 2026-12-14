@@ -1168,9 +1168,10 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 						# product, it is sometimes missing
 						# (e.g. during crashes)
 						if (deep_exists($product_ref, "images", "uploaded", $i)) {
-							$log->debug("unlinking image",
-								{imgid => $imgid, file => get_product_raw_image_path($product_ref, $imgid, $extension)})
-								if $log->is_debug();
+							$log->debug(
+								"unlinking image",
+								{imgid => $imgid, file => get_product_raw_image_path($product_ref, $imgid, $extension)}
+							) if $log->is_debug();
 							unlink $img_orig;
 							unlink $img_jpg;
 							rmdir($lock_path);
