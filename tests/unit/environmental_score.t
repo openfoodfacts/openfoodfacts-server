@@ -27,6 +27,33 @@ load_environmental_score_data();
 
 init_packaging_taxonomies_regexps();
 
+foreach my $test_case (
+	{
+		description => "aluminium with missing shape defaults to light",
+		packaging => {material => "en:aluminium"},
+		expected_material => "en:light-aluminium",
+	},
+	{
+		description => "aluminium with unknown shape defaults to light",
+		packaging => {material => "en:aluminium", shape => "en:unknown"},
+		expected_material => "en:light-aluminium",
+	},
+	{
+		description => "aluminium with known shape without weight defaults to heavy",
+		packaging => {material => "en:aluminium", shape => "en:box"},
+		expected_material => "en:heavy-aluminium",
+	},
+	)
+{
+	my $product_ref = {packagings => [$test_case->{packaging}]};
+	ProductOpener::EnvironmentalScore::compute_environmental_score_packaging_adjustment($product_ref);
+	is(
+		$product_ref->{environmental_score_data}{adjustments}{packaging}{packagings}[0]{material},
+		$test_case->{expected_material},
+		$test_case->{description},
+	);
+}
+
 # Taxonomy tags used by EnvironmentalScore that should not be renamed
 # (or that should be renamed in the code and tests as well).
 
