@@ -744,6 +744,46 @@ foreach my $test_ref (@may_contain_first_trace_tests) {
 	is($product_ref->{traces_tags}, $expected_traces, "first allergen after may contain is a trace ($lc)");
 }
 
+# A list in parentheses inside a "may contain" sentence belongs to the traces, not to the ingredient before it
+# [lc, ingredients text, expected traces, expected number of ingredients]
+my @may_contain_parenthesis_tests = (
+	["en", "sugar, cinnamon. May contain traces of nuts (almonds, hazelnuts).", ["en:nuts"], 2],
+	[
+		"fr",
+		"sucre, cannelle. Peut contenir des traces de fruits à coque (noisettes, amandes) et de lait.",
+		["en:milk", "en:nuts"], 2
+	],
+	[
+		"sl",
+		"sladkor, cimet. Lahko vsebuje sledi zrnja soje, jajc, oreškov (mandlji, lešniki, pistacija).",
+		["en:eggs", "en:nuts", "en:soybeans"], 2
+	],
+	[
+		"sr",
+		"šećer, prirodne arome. Može sadržati tragove kikirikija, soje i glutena (pšenica).",
+		["en:gluten", "en:peanuts", "en:soybeans"], 2
+	],
+	[
+		"pt",
+		"açúcar, sal. Pode conter: nozes (amêndoa, avelã), ovo, amendoim, soja.",
+		["en:eggs", "en:nuts", "en:peanuts", "en:soybeans"], 2
+	],
+);
+
+foreach my $test_ref (@may_contain_parenthesis_tests) {
+	my ($lc, $ingredients_text, $expected_traces, $expected_ingredients_n) = @{$test_ref};
+	my $product_ref = {lc => $lc, lang => $lc, "ingredients_text_$lc" => $ingredients_text};
+
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+
+	is($product_ref->{traces_tags}, $expected_traces, "may contain list in parentheses: traces ($lc)");
+	is($product_ref->{allergens_tags}, [], "may contain list in parentheses: no allergens ($lc)");
+	is($product_ref->{ingredients_n}, $expected_ingredients_n, "may contain list in parentheses: ingredients ($lc)")
+		or diag Dumper $product_ref->{ingredients};
+}
+
 # Norwegian "inneholder" (contains) in parentheses is an allergen, not an ingredient
 my $nb_contains_ref = {lc => "nb", lang => "nb", ingredients_text_nb => "aroma (inneholder melk), salt."};
 compute_languages($nb_contains_ref);
