@@ -202,12 +202,13 @@ $symbols_regexp = join('|', @symbols);
 		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|moguće je prisustvo|moguce je prisustvo|može da sadrži|može sadržati|može sadržavati",
 	sv =>
 		"denna produkt kan innet?h[åa]lla sp[åa]r av|kan innehålla små mängder|kan innehålla spår av|innehåller spår av|kan innehålla spår|kan innehålla",
+	tr => "eser miktarda|[iİ]z miktarda",
 );
 
 # Languages where the "may contain" statement comes after the allergens
 # e.g. Hungarian: "Földimogyorót, szóját és tejet tartalmazhat."
 # (for the languages in %may_contain_regexps, it comes before: "May contain peanuts")
-%may_contain_suffix_regexps = (hu => "tartalmazhat",);
+%may_contain_suffix_regexps = (hu => "tartalmazhat", tr => "[iİ]çerebilir",);
 
 %contains_regexps = (
 

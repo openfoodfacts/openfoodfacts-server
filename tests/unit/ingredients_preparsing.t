@@ -1418,6 +1418,17 @@ my @tests = (
 		id => 'hu-traces-stop-word-at-end-after-sentence',
 		lc => 'hu',
 		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
+	},
+	# Turkish traces: "eser miktarda" before the allergens, "içerebilir" after them
+	{
+		id => 'tr-traces-prefix-and-suffix',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.'
+	},
+	{
+		id => 'tr-traces-suffix-only',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
 	}
 );
 
