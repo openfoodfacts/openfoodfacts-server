@@ -629,6 +629,16 @@ my @tests = (
 			ingredients_text_hr =>
 				"šećer, kakaov maslac. Može sadržavati tragove soje, glutena od drugih žitarica, gluten od drugih žitarica, pšenica, raž, zob, zobi, pir, pira, psenica, psenice, psenicna, psenicne, psenicni, psenicno, razi, razeno, jecam, jecma, jecmeni, jecmeno, jecmenog, bjelanjak jajeta, indijske oraščice, indijske oraščiće, mekušci, mekušce, ribu, pistacija, oraha, ljuske orašastog voća te koštice, gorušica, sjemena sezama, iz pira."
 		}
+	],
+	# Estonian allergen forms in a traces sentence
+	[
+		'et-traces-allergen-forms',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
+		}
 	]
 );
 
