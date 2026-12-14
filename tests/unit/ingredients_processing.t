@@ -2667,6 +2667,41 @@ my @tests = (
 		]
 	],
 
+	# French baked (en:baked), as found in ingredients lists
+	[
+		{
+			lc => "fr",
+			ingredients_text =>
+				"aubergines cuites au four, poivron cuit au four, champignons de Paris cuits au four, filet de dinde cuit au four",
+		},
+		[
+			{
+				'id' => 'en:aubergine',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'aubergines'
+			},
+			{
+				'id' => 'en:bell-pepper',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'poivron'
+			},
+			{
+				'id' => 'en:champignon',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'champignons de Paris'
+			},
+			{
+				'id' => 'en:turkey-breast',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'filet de dinde'
+			}
+		],
+	],
+
 	# Greek
 
 	[

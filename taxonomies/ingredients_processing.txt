@@ -29,7 +29,7 @@
 # EFSA FoodEx2 facet terms (MTX catalogue 17.0, 2026-01-30) that describe the processing.
 # One property per FoodEx2 facet group. Values are bare FoodEx2 term codes (no "F28." prefix, no "$"),
 # several codes are separated by ", ". Only entries whose meaning clearly matches a FoodEx2 term are mapped.
-# Values are set explicitly on each entry: they are not meant to be inherited from parents.
+# Values are inherited from parents: a child entry has its own value only when it differs from its parents' value.
 # Each property has a matching *_extended_name property with the FoodEx2 extended name of each code
 # (separated by "; "), so that reviewers can check the mapping.
 #
@@ -346,8 +346,6 @@ hu: vastagon vágott, vastag vágás
 ja: 厚切り
 pl: grubo krojony, grubo krojone, grubo krojona, grubo pokrojony, grubo pokrojone, grubo pokrojona
 pt: corte crosso, cortado grosso, cortes grossos, cortados grossos
-foodex2_process:en: A07KY
-foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 # <en:cut
 de: mittelfein geschnittenen
@@ -359,8 +357,6 @@ hr: fino sjeckana
 hu: vékonyan vágott, vékony vágás
 pl: drobno krojony, drobno krojone, drobno krojona, drobno pokrojony, drobno pokrojone, drobno pokrojona
 pt: cortado fino, cortada fina, cortados finos, cortadas finas
-foodex2_process:en: A07KY
-foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 de: feingeschnitten, fein geschnittenen, feingeschnittener, feingeschnittenes
 
@@ -434,8 +430,6 @@ sv: hackad, hackat, hackade
 uk: рублений, рублена, рублене, рублені
 # nl:parse:gehakte_$
 description:en: Cut or diced into small pieces
-foodex2_process:en: A07KY
-foodex2_process_extended_name:en: Mincing / chopping / cutting
 wikidata:en: Q104439353
 # en:wiktionary:chopped
 
@@ -444,8 +438,6 @@ en: finely chopped
 da: finhakket, finhakkede
 fr: finement hachées, finement hachée, finement hachés, finement haché, haché finement, hachée finement, hachés finement, hachées finement, ciselé, ciselée, ciselés, ciselées
 sv: finhackad, finhackat, finhackade
-foodex2_process:en: A07KY
-foodex2_process_extended_name:en: Mincing / chopping / cutting
 wikidata:en: Q26883106
 
 en: cubes, cubed
@@ -518,8 +510,6 @@ wikidata:en: Q2991605
 < en: crushed
 en: finely crushed
 sv: finkrossad, finkrossat, finkrossade
-foodex2_process:en: A07LA
-foodex2_process_extended_name:en: Grinding / milling / crushing
 
 #description:en: Special shaping by compression through a die
 en: pellet, pelleted, agglomerated
@@ -570,8 +560,6 @@ foodex2_process_extended_name:en: Grating
 < en: grated
 en: freshly grated
 fr: fraîchement râpé, fraîchement râpée, fraîchement râpés, fraîchement râpées, fraichement rapé, fraichement rapée, fraichement rapés, fraichement rapées, fraîchement rapé, fraîchement rapée, fraichement râpé, fraichement râpée
-foodex2_process:en: A07KZ
-foodex2_process_extended_name:en: Grating
 
 en: rubbed
 description:en: Generally herbs, dried then rubbed against each other and the stems/stalks discarded
@@ -641,8 +629,6 @@ hr: fino mljeveno
 hu: finomra őrölt
 pl: drobno mielona, drobno mielone, drobno mielony
 sv: finmalen, finmald, finmalet, finmalt, finmalna, finmalda
-foodex2_process:en: A07LA
-foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: coarsely ground
@@ -650,8 +636,6 @@ de: grob gemahlen, grob gemahlene, grob gemahlener, grob gemahlenes
 hr: grublje mljeveno, grubo mljeveni
 hu: durvára őrölt
 sv: grovmalen, grovmald, grovmalet, grovmalt, grovmalna, grovmalda
-foodex2_process:en: A07LA
-foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: freshly ground
@@ -659,8 +643,6 @@ de: frischgemahlen, frischgemahlene, frischgemahlener, frischgemahlenes
 # "poivre du moulin" (pepper from the mill) means freshly ground pepper in recipes
 fr: fraîchement moulu, fraîchement moulue, fraîchement moulus, fraîchement moulues, fraichement moulu, fraichement moulue, fraichement moulus, fraichement moulues, du moulin, au moulin
 hu: frissen őrölt
-foodex2_process:en: A07LA
-foodex2_process_extended_name:en: Grinding / milling / crushing
 
 < en: ground
 en: partially milled
@@ -706,10 +688,6 @@ ro: piure, piure de, pasat, pasată, pasate
 sk: pyré
 sv: puré, puread, pureat, pureade
 uk: пюре
-foodex2_physical_state:en: A06JG
-foodex2_physical_state_extended_name:en: Puree-type
-foodex2_process:en: A0C6N
-foodex2_process_extended_name:en: Pulping / mashing
 # da:parsing:$pure
 # de:parsing:$püree, püree$
 # fi:parsing:$sose
@@ -737,8 +715,6 @@ pl: puree skoncentrowane, puree z skoncentrowane
 pt: pure concentrado, pure de concentrado
 sv: koncentrerad puré, puré av koncentrerad
 uk: концентроване пюре, пюре концентроване
-foodex2_physical_state:en: A06JG
-foodex2_physical_state_extended_name:en: Puree-type
 foodex2_process:en: A0C6N, A07KF
 foodex2_process_extended_name:en: Pulping / mashing; Concentration / evaporation
 
@@ -966,8 +942,6 @@ wikidata:en: Q2908004
 < en: powder
 en: soluble powder
 fr: poudre soluble, en poudre soluble, poudre soluble de
-foodex2_physical_state:en: A06JD
-foodex2_physical_state_extended_name:en: Powder
 
 #comment:en:Not all languages use (have?) a separate word for flour, but use powder instead
 #< en:powdered
@@ -1103,8 +1077,6 @@ ro: decojit, decojită, decojiți, decojite, curățat, curățată, curățate
 sl: oluščen, oluščena, oluščeno, oluščeni, oluščene, olupljen, olupljena, olupljeno, olupljeni, olupljene
 uk: чищений, чищена, чищене, чищені
 description:en: With the outermost layer or skin removed
-foodex2_process:en: A07LC
-foodex2_process_extended_name:en: Removal of external layer
 wikidata:en: Q23022934
 # en:wiktionary:peeled
 
@@ -1122,8 +1094,6 @@ pl: łuskany, łuskana, łuskane, obłuskany, obłuskana, obłuskane
 pt: descascado, descascada, descascados, descascadas, sem casca, sem cascas
 uk: лущений, лущена, лущене, лущені
 description:en: To remove the outer covering or shell of something
-foodex2_process:en: A07LC
-foodex2_process_extended_name:en: Removal of external layer
 
 < en: unpeeled or unshelled
 en: unshelled, in shell
@@ -1764,8 +1734,6 @@ pl: częściowo uwodnione, częściowo uwodniony, częściowo uwodniona
 pt: parcialmente reidratado, parcialmente reidratada, parcialmente reidratados, parcialmente reidratadas
 sv: delvis rehydrerat, delvis rehydrerad, delvis rehydrerade
 uk: частково регідратований, частково регідратована, частково регідратоване, частково регідратовані, частково регідрована, частково регідрований, частково регідроване, частково регідровані
-foodex2_process:en: A07MR
-foodex2_process_extended_name:en: Reconstitution from concentrate, powder or other dehydrated form
 
 en: hydrated
 bg: хидратирано, хидратирана, хидратиран, хидратирани
@@ -2007,8 +1975,6 @@ it: prima spremitura a freddo, prima pressione a freddo
 pl: pierwsze tłoczenie na zimno, pierwsza tłoczona na zimno, pierwsze tłoczenia na zimno
 pt: primeira prensagem a frio, primeira prensada a frio
 sv: första kallpressad
-foodex2_process:en: A0BZN
-foodex2_process_extended_name:en: Pressing
 
 # Used for meat
 en: mechanically separated
@@ -2209,8 +2175,6 @@ da: dybfrossen, dybfrosne
 nb: dybfryst
 sv: djupfryst, djupfrysta
 uk: глибокої заморозки
-foodex2_process:en: A07KQ
-foodex2_process_extended_name:en: Freezing
 
 # “pieces” here can either be whole pieces (like individual berries) or cut up pieces like `en:chopped`, `en:pieces`, etc.
 < en: frozen
@@ -2219,8 +2183,6 @@ da: løsfrossen, løsfrosne
 fi: irtopakastettu
 nb: løsfryste
 sv: styckfryst, styckfrysta
-foodex2_process:en: A07KQ
-foodex2_process_extended_name:en: Freezing
 
 en: unfrozen
 bg: размразено, размразен, размразена, размразени
@@ -2617,6 +2579,7 @@ wikidata:en: Q4865573
 en: baked
 da: bagt, bagte
 el: στο φούρνο
+fr: cuit au four, cuits au four, cuite au four, cuites au four
 nl: gebakken
 ro: copt, coaptă, copți, coapte, copt la cuptor
 sv: bakad
@@ -2786,8 +2749,6 @@ pl: wzbogacany, wzbogacana, wzbogacane, wzbogacanej, wzbogacanego, wzbogacanych,
 pt: enriquecido, enriquecida, enriquecidos, enriquecidas, enriquecido com, enriquecida com, enriquecidos com, enriquecidas com, enriquecido em, enriquecida em, enriquecidos em, enriquecidas em
 ro: îmbogățit, îmbogățită, îmbogățiți, îmbogățite
 sv: berikad, berikat, berikade
-foodex2_qualitative_info:en: A0F6C
-foodex2_qualitative_info_extended_name:en: Fortified
 
 < en: enriched
 en: enriched with fat
@@ -2878,16 +2839,12 @@ fr: salé au sel de mer, salée au sel de mer, salés au sel de mer, salées au 
 it: con sale marino, salato con sale marino, salata con sale marino, salati con sale marino, salate con sale marino, salato con sale di mare, salata con sale di mare, salati con sale di mare, salate con sale di mare
 nl: met zeezout, met zee zout
 pt: com sal marinho, sem sal marinho
-foodex2_qualitative_info:en: A0CJK
-foodex2_qualitative_info_extended_name:en: With added salt
 
 < en: lightly salted
 #<en:sea salted
 #<en:lightly salted
 < en: sea salted
 en: lightly sea salted
-foodex2_qualitative_info:en: A0CJK
-foodex2_qualitative_info_extended_name:en: With added salt
 
 #<en:salted
 < en: salted
@@ -2900,8 +2857,6 @@ nl: lichtgezouten, licht gezouten
 pl: lekko solone
 pt: levemente salgado, levemente salgada, levemente salgados, levemente salgadas, com pouco sal
 sv: lättsaltad, lättsaltat, lättsaltade
-foodex2_qualitative_info:en: A0CJK
-foodex2_qualitative_info_extended_name:en: With added salt
 
 #<en:salted
 < en: salted
@@ -2913,8 +2868,6 @@ fr: mi-salé, mi-salée
 it: mezzo salato, mezza salata
 nl: halfgezouten, half-gezouten
 pt: com meio-sal
-foodex2_qualitative_info:en: A0CJK
-foodex2_qualitative_info_extended_name:en: With added salt
 
 #< en:salted
 en: desalted
@@ -3555,8 +3508,6 @@ fr: doublement fumé, fumé deux fois
 hu: duplán füstölt
 it: affumicato due volte
 pt: defumado duplo, defumada dupla
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3567,8 +3518,6 @@ hu: természetes módon füstölt, természetes úton füstölt
 it: affumicato naturalmente, affumicata naturalmente, affumicati naturalmente, affumicate naturalmente
 pt: fumado ao natural, fumada ao natural, fumados ao natural, fumadas ao natural, defumado ao natural, defumada ao natural, defumados ao natural, defumadas ao natural
 sv: naturligt rökt, naturligt rökta
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3579,8 +3528,6 @@ it: leggermente affumicato, leggermente affumicata, leggermente affumicati, legg
 nb: lettrøkt, lettrøkte
 pl: podwędzany, podwędzane, podwędzana
 pt: levemente fumado, levemente fumada, levemente fumados, levemente fumadas, levemente defumado, levemente defumada, levemente defumados, levemente defumadas
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3593,34 +3540,24 @@ nl: droog gerookt, droog gerookte, droog gerooktes, droog gerookten
 pl: wędzony na sucho, wędzona na sucho, wędzone na sucho, wędzone na sucho
 pt: fumado a seco, fumada a seco, fumados a seco, fumadas a seco, defumado a seco, defumada a seco, defumados a seco, defumadas a seco
 uk: холодного копчення
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
 en: wood smoked
 es: humo de leña
 pt: fumado a lenha, fumada a lenha, fumados a lenha, fumadas a lenha, defumado a lenha, defumada a lenha, defumados a lenha, defumadas a lenha
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 < en: wood smoked
 en: hardwood smoked
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: hardwood smoked
 en: natural hardwood smoked, naturally wood smoked
 es: humo natural, humo de maderas nobles
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
 en: chardonnay smoked
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:smoked
 < en: smoked
@@ -3651,8 +3588,6 @@ it: affumicato di ontano
 nl: gerookt op elsenhout
 pt: defumado de madeira de amieiro
 sv: rökt över alved, rökta över alved
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3665,8 +3600,6 @@ it: affumicato di melo
 nl: gerookt op appelhout
 pt: defumado de madeira de macieira
 sv: rökt över äppelved, rökta över äppelved
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
@@ -3678,14 +3611,10 @@ it: affumicato di faggio
 nl: gerookt op beukenhout
 pt: defumado de faia
 sv: bokspånsrökt, bokspånsrökta
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:beech smoked
 < en: beech smoked
 en: natural beech smoked
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
@@ -3695,8 +3624,6 @@ fr: fumé au bois de cerisier
 hu: cseresznyefa füstölt
 nl: gerookt op kersenhout
 pt: defumado de madeira de cerejeira
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #< en:wood smoked
 de: edelholzrauch
@@ -3710,27 +3637,19 @@ sv: rökt över ädellut, rökta över ädellut
 #<en:wood smoked
 < en: wood smoked
 en: fruitwood smoked
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:wood smoked
 < en: wood smoked
 en: hickory smoked, hot smoked from hickory
 fr: fumé au bois de caryer
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:hickory smoked
 < en: hickory smoked
 en: natural hickory smoked
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 #<en:hickory smoked
 < en: hickory smoked
 en: hickory smoked cured with water
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3740,8 +3659,6 @@ it: affumicato di acero
 nl: gerookt op esdoornhout
 pt: defumado de bordo
 sv: rökt över lönnved, rökta över lönnved
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3753,8 +3670,6 @@ it: affumicato di mesquite
 nl: gerookt op mesquitehout
 pt: defumado de mesquite
 sv: rökt över mesquiteved, rökta över mesquiteved
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 < en: wood smoked
@@ -3767,8 +3682,6 @@ it: affumicato di quercia
 nl: gerookt op eikenhout
 pt: defumado de carvalho
 sv: rökt över ekved, rökta över ekved
-foodex2_process:en: A07JV
-foodex2_process_extended_name:en: Smoking
 
 # <en:wood smoked
 
@@ -3895,8 +3808,6 @@ pl: całkowicie uwodorniony, całkowicie uwodorniona, całkowicie uwodornione, c
 ro: total hidrogenat, total hidrogenată, total hidrogenate, complet hidrogenat, complet hidrogenată, complet hidrogenate
 sl: popolnoma hidrogeniran, popolnoma hidrogenirana, popolnoma hidrogenirano, popolnoma hidrogenirani, popolnoma hidrogenirane
 sv: fullhärdad, fullhärdat, fullhärdade
-foodex2_process:en: A07LT
-foodex2_process_extended_name:en: Hydrogenation
 nova:en: 4
 
 < en: hydrogenated
@@ -3916,8 +3827,6 @@ pl: częściowo uwodorniony, częściowo uwodorniona, częściowo uwodornione, c
 pt: parcialmente hidrogenada
 ro: parțial hidrogenate, parțial hidrogenat, parțial hidrogenată, parțial hidrogenați
 sv: delvis härdad, delvis härdat, delvis härdade
-foodex2_process:en: A07LT
-foodex2_process_extended_name:en: Hydrogenation
 nova:en: 4
 
 en: textured
@@ -3987,16 +3896,12 @@ foodex2_process_extended_name:en: Brewing / infusion
 < en: brewed
 en: cold-brewed, cold brewed
 fr: infusé à froid, infusée à froid, infusées à froid, infusés à froid
-foodex2_process:en: A07MK
-foodex2_process_extended_name:en: Brewing / infusion
 
 < en: brewed
 en: freshly brewed
 de: frisch gebrühter
 fr: fraîchement infusé, fraîchement infusée, fraîchement infusés, fraîchement infusées, fraîchement brassé, fraîchement brassée, fraîchement brassés, fraîchement brassées
 nl: vers gezette
-foodex2_process:en: A07MK
-foodex2_process_extended_name:en: Brewing / infusion
 
 en: prepared
 de: zubereitet, zubereitete, zubereiteter, zubereitetes, zubereiteten, zubereitetem
