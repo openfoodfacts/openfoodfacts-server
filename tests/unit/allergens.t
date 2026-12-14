@@ -600,6 +600,16 @@ my @tests = (
 			lang => "cs",
 			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
 		}
+	],
+	# Croatian allergen forms in a traces sentence
+	[
+		'hr-traces-allergen-forms',
+		{
+			lc => "hr",
+			lang => "hr",
+			ingredients_text_hr =>
+				"šećer, kakaov maslac. Može sadržavati tragove soje, glutena od drugih žitarica, gluten od drugih žitarica, pšenica, raž, zob, zobi, pir, pira, psenica, psenice, psenicna, psenicne, psenicni, psenicno, razi, razeno, jecam, jecma, jecmeni, jecmeno, jecmenog, bjelanjak jajeta, indijske oraščice, indijske oraščiće, mekušci, mekušce, ribu, pistacija, oraha, ljuske orašastog voća te koštice, gorušica, sjemena sezama, iz pira."
+		}
 	]
 );
 
