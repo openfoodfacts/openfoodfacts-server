@@ -1925,6 +1925,16 @@ puffed orange and caramelized unknown_fruit4.",
 			ingredients_text => "Leite, vitaminas (B1, B2, B6, B12, C, D3), vitaminas A e E",
 		}
 	],
+	# a single vitamin followed by an elided word must not be split into an enumeration
+	# (the "d" of "d'origine" is not vitamin D)
+	[
+		'fr-vitamin-d3-d-origine',
+		{
+			lc => "fr",
+			ingredients_text =>
+				"Huile de colza vierge, Vitamine D3 d'origine végétale, vitamine E d’origine végétale, vitamines B6 et D, extrait riche en tocophérol.",
+		}
+	],
 	# IT - frequent unknown Italian ingredients (cereals, sugars, fats, fibres)
 	[
 		'it-cereals-sugars-fats-fibres',
