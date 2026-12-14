@@ -175,11 +175,8 @@ my @en_fr_fresh
 	= map {$_->{tag}}
 	get_taxonomy_suggestions_with_synonyms("en:world", "categories", "en", "fr:ch", {}, {limit => 10});
 
-is(
-	\@en_fr_after_fr,
-	\@en_fr_fresh,
-	"categories prefix index keeps lc=en fr:ch order identical whether or not lc=fr warmed the index"
-);
+is(\@en_fr_after_fr, \@en_fr_fresh,
+	"categories prefix index keeps lc=en fr:ch order identical whether or not lc=fr warmed the index");
 
 # Also verify the category prefix fast path and fallback directly with reversed tag orders
 
@@ -200,11 +197,7 @@ my @cat_unindexed
 	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_reversed_order, 0),
 	\@cat_reversed_order, "categories", "en", "ch", {limit => 2});
 
-is(
-	\@cat_reused,
-	\@cat_unindexed,
-	"categories prefix fast path follows the request order rather than the build order"
-);
+is(\@cat_reused, \@cat_unindexed, "categories prefix fast path follows the request order rather than the build order");
 
 my @cat_fallback_reused
 	= map {$_->{tag}}
@@ -216,11 +209,8 @@ my @cat_fallback_unindexed
 	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_reversed_order, 0),
 	\@cat_reversed_order, "categories", "en", "cho", {limit => 2});
 
-is(
-	\@cat_fallback_reused,
-	\@cat_fallback_unindexed,
-	"categories prefix fallback matches the full scan when fewer than limit prefix matches exist"
-);
+is(\@cat_fallback_reused, \@cat_fallback_unindexed,
+	"categories prefix fallback matches the full scan when fewer than limit prefix matches exist");
 
 clear_suggestions_index();
 
