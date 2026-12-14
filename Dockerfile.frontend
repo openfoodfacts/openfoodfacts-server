@@ -5,7 +5,7 @@ ARG USER_GID=1000
 # Cache busting argument to force rebuilds when needed
 ARG CACHE_BUST=""
 
-FROM node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS builder
+FROM node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS builder
 ARG USER_UID
 ARG USER_GID
 ARG CACHE_BUST
