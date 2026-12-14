@@ -8594,6 +8594,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			if (defined $translations_to{vitamins}{$vitamin}{$ingredients_lc}) {
 				push @vitaminssuffixes, $translations_to{vitamins}{$vitamin}{$ingredients_lc};
 			}
+			push @vitaminssuffixes, get_taxonomy_tag_synonyms($ingredients_lc, 'vitamins', $vitamin);
 		}
 	}
 
@@ -8940,7 +8941,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			. ')(\s|\/| \/ | - |,|, |'
 			. $vitamins_and . ')+)+('
 			. $vitaminssuffixregexp
-			. '))((\s?((\)|\]))|\b))');
+			. '))((\s?((\)|\]))|\b))(?!-)');
 	$text =~ s/$vitamins_regexp/normalize_vitamins_enumeration($ingredients_lc,$3)/eg;
 
 	# Allergens and traces
