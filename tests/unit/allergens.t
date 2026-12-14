@@ -545,6 +545,14 @@ my @tests = (
 		}
 	],
 	[
+		'bg-and-traces-short-names',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да съдържа следи от фъстъчени ядки и сусам."
+		}
+	],
+	[
 		'bg-may-contain-may-have-traces',
 		{
 			lc => "bg",
@@ -810,6 +818,10 @@ my %bg_allergen_forms = (
 	"млечни протеини" => "en:milk",
 	"орехови ядки" => "en:nuts",
 	"сусамено семе" => "en:sesame-seeds",
+	"сусам" => "en:sesame-seeds",
+	"фъстъчени ядки" => "en:peanuts",
+	"горчица" => "en:mustard",
+	"зърнени храни съдържащи глутен" => "en:gluten",
 );
 foreach my $form (sort keys %bg_allergen_forms) {
 	is(
