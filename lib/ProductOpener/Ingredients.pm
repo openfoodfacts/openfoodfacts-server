@@ -8934,6 +8934,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 
 	# The last vitamin must not be followed by an apostrophe (elided word):
 	# "vitamine D3 d'origine végétale" is not "vitamines D3, D"
+	# (’ has already been changed to ' above, so we only check for ')
 
 	my $vitamins_regexp
 		= compiled_regexp('('
@@ -8943,7 +8944,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			. ')(\s|\/| \/ | - |,|, |'
 			. $vitamins_and . ')+)+('
 			. $vitaminssuffixregexp
-			. '))((\s?((\)|\]))|\b))(?![\x{27}\x{2019}])');
+			. '))((\s?((\)|\]))|\b))(?!\')');
 	$text =~ s/$vitamins_regexp/normalize_vitamins_enumeration($ingredients_lc,$3)/eg;
 
 	# Allergens and traces
