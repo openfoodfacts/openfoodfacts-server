@@ -358,6 +358,7 @@ foreach my $ingredients_nutrition_first (0, 1) {
 		ok(!$panels_ref->{health_card}{expanded}, "health card collapsed");
 		ok(!$panels_ref->{environment_card}{expanded}, "environment card collapsed");
 		ok(!$panels_ref->{report_problem_card}{expanded}, "report a problem card collapsed");
+		ok(!$panels_ref->{product_card}{expanded}, "product card collapsed");
 		like(
 			$panels_ref->{health_card}{title_element}{subtitle},
 			qr/^Nutri-Score [^\n]+\n\S/,
@@ -369,6 +370,7 @@ foreach my $ingredients_nutrition_first (0, 1) {
 		is(\@root_ids, [qw/health_card environment_card report_problem_card product_card/], "default root panel order");
 		ok(!defined $panels_ref->{ingredients_card}, "no ingredients card by default");
 		ok(!defined $panels_ref->{nutrition_card}, "no nutrition card by default");
+		ok($panels_ref->{product_card}{expanded}, "product card expanded by default");
 		ok(!defined $panels_ref->{health_card}{title_element}{subtitle}, "no health card summary by default");
 		is($health_lists_ingredients, 1, "ingredients in the health card by default");
 	}
