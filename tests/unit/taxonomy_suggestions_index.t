@@ -160,7 +160,8 @@ my @built_here
 is(join("|", @reused), join("|", @built_here), "a reused index answers the same as an index built for this request");
 
 # Category prefix index must preserve the request's own tag order even when another
-# request built the shared index in a different order (e.g. lc=fr "ch" then lc=en "fr:ch").
+# request built the shared index in a different order (e.g. lc=fr "ch" then lc=en "fr:ch",
+# and the reverse order lc=en "fr:ch" then lc=fr "ch").
 
 clear_suggestions_index();
 
@@ -178,13 +179,43 @@ my @en_fr_fresh
 is(\@en_fr_after_fr, \@en_fr_fresh,
 	"categories prefix index keeps lc=en fr:ch order identical whether or not lc=fr warmed the index");
 
-# Also verify the category prefix fast path and fallback directly with reversed tag orders
+# Reverse warming order: lc=en "fr:ch" warms the shared ("categories", "fr") entries first,
+# then lc=fr "ch" builds the ordered prefix index in fr order.
+my @fr_after_en_fr
+	= map {$_->{tag}} get_taxonomy_suggestions_with_synonyms("en:world", "categories", "fr", "ch", {}, {limit => 10});
+
+clear_suggestions_index();
+
+my @fr_fresh
+	= map {$_->{tag}} get_taxonomy_suggestions_with_synonyms("en:world", "categories", "fr", "ch", {}, {limit => 10});
+
+is(\@fr_after_en_fr, \@fr_fresh,
+	"categories prefix index keeps lc=fr ch order identical whether or not lc=en fr:ch warmed the index");
+
+# Also verify the category prefix fast path (ordered bucket), arbitrary tag order without $order_lc,
+# and fallback directly.
 
 clear_suggestions_index();
 
 my @cat_first_order = ("en:chocolates", "en:cheeses", "en:chips-and-fries");
 my $cat_shared_index_ref
 	= ProductOpener::TaxonomySuggestions::_get_suggestions_index("categories", "en", \@cat_first_order);
+
+my @cat_fast_path
+	= map {$_->{tag}}
+	ProductOpener::TaxonomySuggestions::_filter_suggestions($cat_shared_index_ref, \@cat_first_order, "categories",
+	"en", "ch", {limit => 2}, "en");
+my @cat_first_unindexed
+	= map {$_->{tag}}
+	ProductOpener::TaxonomySuggestions::_filter_suggestions(
+	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_first_order),
+	\@cat_first_order, "categories", "en", "ch", {limit => 2});
+
+is(\@cat_fast_path, \@cat_first_unindexed,
+	"categories prefix fast path returns the same ordered results as the full scan");
+is(ref($cat_shared_index_ref->{__category_prefix_index}{ch}),
+	"ARRAY", "categories prefix bucket is stored as an ordered array");
+
 my @cat_reversed_order = reverse @cat_first_order;
 
 my @cat_reused
@@ -194,20 +225,21 @@ my @cat_reused
 my @cat_unindexed
 	= map {$_->{tag}}
 	ProductOpener::TaxonomySuggestions::_filter_suggestions(
-	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_reversed_order, 0),
+	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_reversed_order),
 	\@cat_reversed_order, "categories", "en", "ch", {limit => 2});
 
-is(\@cat_reused, \@cat_unindexed, "categories prefix fast path follows the request order rather than the build order");
+is(\@cat_reused, \@cat_unindexed,
+	"categories filter without order_lc follows the request order rather than the build order");
 
 my @cat_fallback_reused
 	= map {$_->{tag}}
-	ProductOpener::TaxonomySuggestions::_filter_suggestions($cat_shared_index_ref, \@cat_reversed_order, "categories",
-	"en", "cho", {limit => 2});
+	ProductOpener::TaxonomySuggestions::_filter_suggestions($cat_shared_index_ref, \@cat_first_order, "categories",
+	"en", "cho", {limit => 2}, "en");
 my @cat_fallback_unindexed
 	= map {$_->{tag}}
 	ProductOpener::TaxonomySuggestions::_filter_suggestions(
-	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_reversed_order, 0),
-	\@cat_reversed_order, "categories", "en", "cho", {limit => 2});
+	ProductOpener::TaxonomySuggestions::_build_suggestions_index("categories", "en", \@cat_first_order),
+	\@cat_first_order, "categories", "en", "cho", {limit => 2});
 
 is(\@cat_fallback_reused, \@cat_fallback_unindexed,
 	"categories prefix fallback matches the full scan when fewer than limit prefix matches exist");

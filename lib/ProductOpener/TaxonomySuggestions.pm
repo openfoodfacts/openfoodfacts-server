@@ -165,15 +165,21 @@ sub get_taxonomy_suggestions_with_synonyms ($country, $tagtype, $search_lc, $str
 	if (not defined $results_ref) {
 		$log->debug("suggestions are not cached", {key => $key}) if $log->is_debug();
 
-		my @tags = generate_sorted_list_of_taxonomy_entries($country, $tagtype, $search_lc, $context_ref);
-		my $tags_ref = \@tags;
+		my $tags_ref;
+		if (($tagtype eq "packaging_shapes") or ($tagtype eq "packaging_materials")) {
+			my @tags = _generate_sorted_list_of_taxonomy_entries($country, $tagtype, $search_lc, $context_ref);
+			$tags_ref = \@tags;
+		}
+		else {
+			$tags_ref = _get_sorted_entries($country, $tagtype, $search_lc, $context_ref);
+		}
 
 		# The entry list is the process's own, so the index can be kept and reused between
 		# requests; it is dropped by clear_suggestions_index() when the taxonomies are rebuilt
 		my ($effective_lc, $effective_string) = _search_lc_and_string($search_lc, $string);
 
 		my @filtered_tags = _filter_suggestions(_get_suggestions_index($tagtype, $effective_lc, $tags_ref),
-			$tags_ref, $tagtype, $effective_lc, $effective_string, $options_ref);
+			$tags_ref, $tagtype, $effective_lc, $effective_string, $options_ref, $search_lc);
 		$results_ref = \@filtered_tags;
 
 		$log->debug("storing suggestions in cache", {key => $key}) if $log->is_debug();
@@ -469,10 +475,9 @@ sub _search_lc_and_string ($search_lc, $string) {
 # suggestion work (resolving the display name and normalizing the synonyms) does not depend on
 # the context, so it can be shared between requests; the order the entries are scanned in does,
 # so the order is taken from the list of entries the request came in with instead.
-sub _build_suggestions_index ($tagtype, $search_lc, $tags_ref, $with_category_prefix_index = 0) {
+sub _build_suggestions_index ($tagtype, $search_lc, $tags_ref) {
 
 	my %entries = ();
-	my %category_prefix_index = ();
 
 	foreach my $canon_tagid (@$tags_ref) {
 
@@ -490,23 +495,35 @@ sub _build_suggestions_index ($tagtype, $search_lc, $tags_ref, $with_category_pr
 		);
 
 		$entries{$canon_tagid} = {tag => $tag, synonyms => \@synonyms};
+	}
 
-		if ($with_category_prefix_index) {
-			foreach my $synonym_pair_ref (@synonyms) {
-				my $normalized_synonym = $synonym_pair_ref->[0];
-				next if length($normalized_synonym) < 2;
+	return \%entries;
+}
 
-				my $prefix = substr($normalized_synonym, 0, 2);
-				$category_prefix_index{$prefix}{$canon_tagid} = 1;
-			}
+# Build a two-character prefix index for the categories taxonomy in the order of $tags_ref.
+# Only built when the request's sort order matches the index language ($order_lc eq $search_lc),
+# so each bucket is an ordered list of canonical tagids and the fast path never scans @$tags_ref.
+sub _build_category_prefix_index ($entries_ref, $tags_ref) {
+
+	my %category_prefix_index = ();
+
+	foreach my $canon_tagid (@$tags_ref) {
+		next if defined $just_synonyms{categories}{$canon_tagid};
+		my $entry_ref = $entries_ref->{$canon_tagid};
+		next if not defined $entry_ref;
+
+		my %seen_prefix = ();
+		foreach my $synonym_pair_ref (@{$entry_ref->{synonyms}}) {
+			my $normalized_synonym = $synonym_pair_ref->[0];
+			next if length($normalized_synonym) < 2;
+
+			my $prefix = substr($normalized_synonym, 0, 2);
+			next if $seen_prefix{$prefix}++;
+			push @{$category_prefix_index{$prefix}}, $canon_tagid;
 		}
 	}
 
-	# Each prefix bucket is a set of canonical tagids whose normalized synonyms start with
-	# that two-character prefix; the scan still walks $tags_ref so each request keeps its own order.
-	$entries{__category_prefix_index} = \%category_prefix_index if $with_category_prefix_index;
-
-	return \%entries;
+	return \%category_prefix_index;
 }
 
 sub _get_suggestions_index ($tagtype, $search_lc, $tags_ref) {
@@ -515,7 +532,7 @@ sub _get_suggestions_index ($tagtype, $search_lc, $tags_ref) {
 
 	if (not exists $suggestions_index{$key}) {
 
-		$suggestions_index{$key} = _build_suggestions_index($tagtype, $search_lc, $tags_ref, $tagtype eq "categories");
+		$suggestions_index{$key} = _build_suggestions_index($tagtype, $search_lc, $tags_ref);
 		push @suggestions_index_order, $key;
 
 		# keep the memory bounded: drop the index that was added first
@@ -581,7 +598,7 @@ sub filter_suggestions_matching_string_with_synonyms ($tags_ref, $tagtype, $sear
 		$tags_ref, $tagtype, $effective_lc, $effective_string, $options_ref);
 }
 
-sub _filter_suggestions ($entries_ref, $tags_ref, $tagtype, $search_lc, $string, $options_ref) {
+sub _filter_suggestions ($entries_ref, $tags_ref, $tagtype, $search_lc, $string, $options_ref, $order_lc = undef) {
 
 	my $original_lc = $search_lc;
 
@@ -608,24 +625,24 @@ sub _filter_suggestions ($entries_ref, $tags_ref, $tagtype, $search_lc, $string,
 	}
 
 	my $category_search_stringid;
-	if ($tagtype eq "categories" and exists $entries_ref->{__category_prefix_index}) {
+	if ($tagtype eq "categories" and defined $order_lc and $order_lc eq $search_lc) {
 		$category_search_stringid = get_string_id_for_lang($search_lc, $string);
 		$category_search_stringid =~ s/^-//;
 		$category_search_stringid =~ s/^-$//;
 
-		# The prefix index only includes synonyms with this two-character prefix. If it
-		# contains enough exact prefix matches, they are the complete result set: the existing
-		# algorithm also stops once it has found $limit start matches. Otherwise, fall through
-		# to the complete scan so contains and fuzzy matches keep their existing behaviour.
+		# The prefix index only includes synonyms with this two-character prefix, stored in
+		# $order_lc order. If it contains enough exact prefix matches, they are the complete
+		# result set: the existing algorithm also stops once it has found $limit start matches.
+		# Otherwise, fall through to the complete scan so contains and fuzzy matches keep their
+		# existing behaviour.
 		if (length($category_search_stringid) >= 2 and $limit > 0) {
+			my $prefix_index_ref = $entries_ref->{__category_prefix_index}
+				//= _build_category_prefix_index($entries_ref, $tags_ref);
 			my $prefix = substr($category_search_stringid, 0, 2);
-			my $candidate_tags_ref = $entries_ref->{__category_prefix_index}{$prefix};
+			my $candidate_tags_ref = $prefix_index_ref->{$prefix};
 			if (defined $candidate_tags_ref) {
 				my @prefix_suggestions = ();
-				foreach my $canon_tagid (@$tags_ref) {
-					next if not exists $candidate_tags_ref->{$canon_tagid};
-					next if defined $just_synonyms{$tagtype}{$canon_tagid};
-
+				foreach my $canon_tagid (@$candidate_tags_ref) {
 					my $entry_ref = $entries_ref->{$canon_tagid};
 					next if not defined $entry_ref;
 					foreach my $synonym_pair_ref (@{$entry_ref->{synonyms}}) {
