@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -17,12 +17,33 @@ use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
 my @tests = (
+	# Spanish sodium isoascorbate and sodium citrate (issue #8138; "citrato de sodio" is a minerals synonym, so not added here)
+	[
+		'es-isoascorbato-de-sodio',
+		{
+			lc => "es",
+			ingredients_text => "Agua, antioxidante: isoascorbato de sodio."
+		}
+	],
+
 	# Spanish vitamins test
 	[
 		'es-vitamins',
 		{
 			lc => "es",
 			ingredients_text => "Agua, vitaminas (B1, C y E), Vitamina B2"
+		}
+	],
+
+	# emphasis underscores are allergen markup ("_lait_"): the ingredients
+	# text cleaning must keep them in the stored text, and they must not
+	# create junk additive tags
+	[
+		'fr-emphasis-underscores',
+		{
+			lc => "fr",
+			ingredients_text => "farine, _sucre_, sel",
+			ingredients_text_fr => "farine, _sucre_, sel"
 		}
 	],
 

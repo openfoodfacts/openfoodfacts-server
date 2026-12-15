@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -15,6 +15,42 @@ my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init
 
 is(convert_salt_to_sodium(2.5), 1);
 is(convert_sodium_to_salt(1), 2.5);
+
+{
+	my $aggregated_set = generate_nutrient_aggregated_set_from_sets(
+		[
+			{
+				preparation => "as_sold",
+				per => "serving",
+				per_quantity => 3,
+				per_unit => "g",
+				source => "packaging",
+				nutrients => {
+					sugars => {value => 1, unit => "g"},
+				}
+			}
+		]
+	);
+	is($aggregated_set, undef, "small serving nutrition is not used as an aggregated set");
+}
+
+{
+	my $product_ref = {
+		nutrition => {
+			input_sets => [
+				{
+					per => "serving",
+					per_quantity => 3,
+					per_unit => "g",
+					nutrients => {sugars => {value => 1, unit => "g"}},
+				}
+			],
+			aggregated_set => {per => "serving", nutrients => {sugars => {value => 1, unit => "g"}}},
+		}
+	};
+	generate_nutrient_aggregated_set($product_ref);
+	ok(!exists $product_ref->{nutrition}{aggregated_set}, "stale serving aggregate is removed");
+}
 
 # Test the generation of the aggregated set from input sets
 
@@ -1188,6 +1224,83 @@ my @tests = (
 								unit => "g",
 							},
 
+						}
+					}
+				]
+			}
+		},
+	],
+	# pH and glycemic-index per serving (not 100g) should be kept as-is in aggregated set
+	[
+		"ph_and_glycemic_index_per_serving_kept_as_is",
+		{
+			nutrition => {
+				input_sets => [
+					{
+						preparation => "as_sold",
+						per => "serving",
+						per_quantity => "250",
+						per_unit => "g",
+						source => "packaging",
+						nutrients => {
+							ph => {
+								value_string => "6.5",
+								value => 6.5,
+								unit => "",
+							},
+							"glycemic-index" => {
+								value_string => "45",
+								value => 45,
+								unit => "",
+							}
+						}
+					}
+				]
+			}
+		}
+	],
+	# alcohol (% vol) per serving should be kept as-is in aggregated set
+	[
+		"alcohol_per_serving_kept_as_is",
+		{
+			nutrition => {
+				input_sets => [
+					{
+						preparation => "as_sold",
+						per => "serving",
+						per_quantity => "250",
+						per_unit => "ml",
+						source => "packaging",
+						nutrients => {
+							alcohol => {
+								value_string => "5.0",
+								value => 5.0,
+								unit => "% vol",
+							}
+						}
+					}
+				]
+			}
+		}
+	],
+	# fruits-vegetables-nuts (%) per serving should be kept as-is in aggregated set
+	[
+		"fruits_vegetables_nuts_per_serving_kept_as_is",
+		{
+			nutrition => {
+				input_sets => [
+					{
+						preparation => "as_sold",
+						per => "serving",
+						per_quantity => "100",
+						per_unit => "g",
+						source => "packaging",
+						nutrients => {
+							"fruits-vegetables-nuts" => {
+								value_string => "80",
+								value => 80,
+								unit => "%",
+							}
 						}
 					}
 				]

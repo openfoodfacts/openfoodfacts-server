@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -10,6 +10,7 @@ $Data::Dumper::Sortkeys = 1;
 $Data::Dumper::Indent = 1;
 
 use Log::Any::Adapter 'TAP';
+use CGI qw/Delete param/;
 
 use ProductOpener::Products qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
@@ -281,6 +282,25 @@ is(preprocess_product_field('packaging', 'Aluminium, Can, abc@gmail.com'), 'Alum
 is(preprocess_product_field('labels', 'email@example.com, Green Dot'), ', Green Dot');
 is(preprocess_product_field('stores', 'Carrefour, abc@gmail.com'), 'Carrefour, ');
 
+# Test edit rules for product names
+Delete('product_name');
+param('product_name', 'Produit inconnu');
+ok(process_product_edit_rules({code => '1234567890123'}), 'placeholder product name should not block the edit');
+ok(!defined param('product_name'), 'placeholder product name should be ignored');
+
+Delete('product_name_fr');
+param('product_name_fr', '  produit inconnu  ');
+ok(
+	process_product_edit_rules({code => '1234567890123'}),
+	'localized placeholder product name should not block the edit'
+);
+ok(!defined param('product_name_fr'), 'localized placeholder product name should be ignored');
+
+param('product_name', 'Pate a tartiner noisette');
+ok(process_product_edit_rules({code => '1234567890123'}), 'real product name should not block the edit');
+is(param('product_name'), 'Pate a tartiner noisette', 'real product name should be kept');
+Delete('product_name');
+
 is(split_code("26153689"), "000/002/615/3689");
 
 # test review_product_type, to migrate product in other flavor if category tag is provided
@@ -440,5 +460,25 @@ foreach my $test_ref (@uploaded_images_misc_tags_tests) {
 	is([grep {/^en:number-of-uploaded-images-/} @{$product_ref->{states_tags}}],
 		[], 'uploaded image count tags are not exposed as product states');
 }
+
+# Test product_titleid and product_url length capping
+is(product_titleid({code => '7290098414916'}), '', 'empty product name and brand yields empty titleid');
+is(product_url({code => '7290098414916'}), '/product/7290098414916', 'product_url omits slug when titleid is empty');
+is(product_titleid({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'nutella-ferrero', 'normal product name and brand are kept intact in titleid');
+is(
+	product_url({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'/product/7290098414916/nutella-ferrero',
+	'normal product_url includes full titleid'
+);
+is(product_titleid({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'z' x 200, 'overlong product titleid is truncated to 200 characters');
+is(
+	product_url({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'/product/7290098414916/' . ('z' x 200),
+	'product_url truncates overlong slug to 200 characters'
+);
+is(product_titleid({code => '7290098414916', product_name => 'a' x 199, brands => 'bb'}),
+	'a' x 199, 'trailing hyphen after truncation is stripped from titleid');
 
 done_testing();
