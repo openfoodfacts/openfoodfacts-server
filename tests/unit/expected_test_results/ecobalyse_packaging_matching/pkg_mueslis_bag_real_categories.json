@@ -1,0 +1,30 @@
+{
+   "categories_tags" : [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:breakfasts",
+      "en:cereals-and-potatoes",
+      "en:cereals-and-their-products",
+      "en:breakfast-cereals",
+      "en:mueslis"
+   ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "packaging" : {
+            "category" : "en:mueslis",
+            "ecs" : 12.73,
+            "id" : "46e095ab-2593-4b96-9380-a6f5bbb4a40e",
+            "name" : "Muesli, 500g | Packaging System, Proxy Pack, Plastic film {FR} U",
+            "name_fr" : "Sachet en plastique (PE) pour muesli - 500g - Proxy"
+         }
+      }
+   },
+   "packagings" : [
+      {
+         "material" : "en:plastic",
+         "quantity_per_unit" : 500,
+         "shape" : "en:bag"
+      }
+   ],
+   "product_quantity" : 500
+}

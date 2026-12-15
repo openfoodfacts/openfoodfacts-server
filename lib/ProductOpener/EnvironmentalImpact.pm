@@ -78,7 +78,7 @@ use Encode qw(decode_utf8 encode_utf8);
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::HTTP qw/create_user_agent/;
-use ProductOpener::Tags qw/is_a get_taxonomy_tag_level get_property/;
+use ProductOpener::Tags qw/is_a get_taxonomy_tag_depth get_property get_inherited_property/;
 use ProductOpener::ProductsTags qw/get_inherited_property_from_categories_tags add_tag remove_tag/;
 use File::Basename qw/dirname/;
 use Scalar::Util qw/looks_like_number/;
@@ -86,22 +86,34 @@ use Time::HiRes qw/clock_gettime CLOCK_MONOTONIC/;
 use List::Util qw/sum/;
 use Data::DeepAccess qw(deep_exists deep_get);
 
-my $ecobalyse_version
-	= "food";    # "food" or "food2" (the Ecobalyse food2 API is newer and more complete, but not yet fully documented)
+# Ecobalyse food2 API (generic simulator for the food2 scope)
+my $ecobalyse_api_url = "https://ecobalyse.beta.gouv.fr/api/food2/simulator";
 
-# Mapping of OFF storage conditions (inherited from categories) to Ecobalyse food API distribution values
-# (Ecobalyse accepts only "ambient", "fresh" and "frozen")
+# Mapping of OFF storage conditions (inherited from categories) to distribution values
 my %ecobalyse_distribution_for_storage_conditions = (
 	"en:ambient" => "ambient",
 	"en:refrigerated" => "fresh",
 	"en:frozen" => "frozen",
 );
 
+# Ecobalyse food2 distribution processes (retail sale of dry, fresh and frozen products)
+my %ecobalyse_distribution_process_ids = (
+	"ambient" => "29118025-efa0-47bb-94e2-f5ccba31a903",
+	"fresh" => "be66b80b-1500-4e3b-bfd2-87a89ff54031",
+	"frozen" => "a7b3d399-4c7b-4556-9826-a79f952feb7f",
+);
+
 # Products that are refrigerated or frozen at the distributor are also kept in the fridge or freezer by the consumer:
-# Ecobalyse food API preparation (consumption step) values for each distribution value
+# consumer preparation (consumption step) for each distribution value
 my %ecobalyse_preparation_for_distribution = (
 	"fresh" => "refrigeration",
 	"frozen" => "freezing",
+);
+
+# Ecobalyse food2 consumption processes for each consumer preparation
+my %ecobalyse_consumption_process_ids = (
+	"refrigeration" => "b4642cec-b72e-4116-81c5-5dbfccb46055",
+	"freezing" => "0048f6f5-5f8f-4a34-acde-4e0d909883d4",
 );
 
 =head1 FUNCTIONS
@@ -173,37 +185,41 @@ for the whole product, so that the returned impacts are consistent for the whole
 The impacts per 100 g or 100 ml are then computed from the impacts for the whole product.
 
 The reference quantity is:
-- the product quantity (in g or ml) if it is known,
+- the product quantity (in g or ml) if it is known and plausible,
 - otherwise 100 g or 100 ml (depending on the nutrition data of the product)
-and in that case we do not send the packaging, and we compute only the impacts per 100 g or 100 ml.
+and in that case we do not call the Ecobalyse API (the request is prepared, for analysis, without the packaging).
+
+A product quantity is implausible when it is outside of the range set by the ecobalyse_min_product_quantity
+and ecobalyse_max_product_quantity options (e.g. a juice shot with a quantity of 1 ml). As the packaging is
+for a whole package, the environmental cost per 100 g or 100 ml would be meaningless (e.g. 15 290 pts/kg).
 
 =head3 Return values
 
 ($quantity, $unit, $source) with $unit = "g" or "ml",
-and $source = "product_quantity" or "default"
+and $source = "product_quantity", "default" (unknown product quantity)
+or "implausible_product_quantity" (100 g or 100 ml, as the product quantity is implausible)
 
 =cut
 
-# Product quantities outside of this range are likely to be errors
-my $min_reference_quantity = 1;
-my $max_reference_quantity = 50000;
-
 sub get_ecobalyse_reference_quantity ($product_ref) {
 
+	my $source = "default";
 	my $product_quantity = $product_ref->{product_quantity};
 	my $product_quantity_unit = $product_ref->{product_quantity_unit} // '';
-	if (    (looks_like_number($product_quantity))
-		and ($product_quantity_unit =~ /^(g|ml)$/)
-		and ($product_quantity >= $min_reference_quantity)
-		and ($product_quantity <= $max_reference_quantity))
-	{
-		return ($product_quantity + 0, $product_quantity_unit, "product_quantity");
+	if ((looks_like_number($product_quantity)) and ($product_quantity_unit =~ /^(g|ml)$/)) {
+		# Product quantities outside of this range are likely to be errors
+		my $min_product_quantity = $options{ecobalyse_min_product_quantity} // 10;
+		my $max_product_quantity = $options{ecobalyse_max_product_quantity} // 50000;
+		if (($product_quantity >= $min_product_quantity) and ($product_quantity <= $max_product_quantity)) {
+			return ($product_quantity + 0, $product_quantity_unit, "product_quantity");
+		}
+		$source = "implausible_product_quantity";
 	}
 
-	# Unknown product quantity: ingredients quantities are estimated for 100 g or 100 ml of product,
+	# Unknown or implausible product quantity: ingredients quantities are estimated for 100 g or 100 ml of product,
 	# depending on the nutrition data
 	my $nutrition_per = deep_get($product_ref, qw(nutrition aggregated_set per)) // '';
-	return (100, ($nutrition_per eq "100ml" ? "ml" : "g"), "default");
+	return (100, ($nutrition_per eq "100ml" ? "ml" : "g"), $source);
 }
 
 =head2 format_ecs_value ($value)
@@ -264,17 +280,31 @@ sub ecobalyse_api_call_enabled () {
 }
 
 # Previous environmental impact data has Ecobalyse results if it has an ECS value
+# computed with the current Ecobalyse API (results from the previous food API have a different structure,
+# and they contain data that we cannot keep, so they are not reused)
 sub _has_ecobalyse_results ($environmental_impact_ref) {
-	return ((defined $environmental_impact_ref)
-			and looks_like_number($environmental_impact_ref->{ecs_per_100g_or_100ml}));
+	return (    (defined $environmental_impact_ref)
+			and looks_like_number($environmental_impact_ref->{ecs_per_100g_or_100ml})
+			and ((deep_get($environmental_impact_ref, qw(ecobalyse_request url)) // '') eq $ecobalyse_api_url));
 }
 
 # Copy of a data structure with all numeric values as numbers,
 # as numbers may become strings (or the reverse) when the product is stored and loaded
+# (booleans are objects that may also change when the product is stored and loaded, they become 0 or 1)
 sub _normalize_numbers ($value) {
 	return {map {$_ => _normalize_numbers($value->{$_})} keys %$value} if ref($value) eq 'HASH';
 	return [map {_normalize_numbers($_)} @$value] if ref($value) eq 'ARRAY';
+	return ($value ? 1 : 0) if ref($value);
 	return looks_like_number($value) ? $value + 0 : $value;
+}
+
+# The impacts returned by Ecobalyse are for the reference quantity of product (the product quantity)
+sub _set_ecs_values ($product_ref, $ecs_value, $reference_quantity, $reference_quantity_unit) {
+	return unless looks_like_number($ecs_value);
+	$product_ref->{environmental_impact}{ecs_per_product} = $ecs_value;
+	$product_ref->{environmental_impact}{ecs_per_100g_or_100ml} = $ecs_value * 100 / $reference_quantity;
+	$product_ref->{environmental_impact}{ecs_per} = "100" . $reference_quantity_unit;
+	return;
 }
 
 sub _same_ecobalyse_request ($request1_ref, $request2_ref) {
@@ -282,9 +312,6 @@ sub _same_ecobalyse_request ($request1_ref, $request2_ref) {
 	state $json = JSON->new->canonical;
 	return $json->encode(_normalize_numbers($request1_ref)) eq $json->encode(_normalize_numbers($request2_ref));
 }
-
-# Fields of the environmental_impact structure that contain the results of a successful Ecobalyse API call
-my @ecobalyse_results_fields = qw(ecobalyse_response ecs_per_product ecs_per_100g_or_100ml ecs_per ecobalyse_results_t);
 
 =head2 keep_previous_ecobalyse_results_as_stale ($product_ref, $previous_environmental_impact_ref)
 
@@ -351,78 +378,112 @@ sub estimate_environmental_impact_service (
 	# If undefined ingredients, do nothing
 	return if not defined $product_ref->{ingredients};
 
-	# Example Ecobalyse food API request:
-
-	# {
-	# 	"ingredients": [
-	# 		{
-	# 		"id": "5fc8032f-ca1c-4497-844b-f9213075eab3",
-	# 		"mass": 100
-	# 		}
-	# 	],
-	# 	"transform": {
-	# 		"id": "a2836bb8-7f45-5cfa-bb00-8b38046291cf",
-	# 		"mass": 100
-	# 	},
-	# 	"packaging": [
-	# 		{
-	# 		"id": "6bc3e083-e989-4bb0-bf49-99a8e68694a4",
-	# 		"amount": 1
-	# 		}
-	# 	],
-	# 	"distribution": "frozen"
-	# }
-
 	# Example Ecobalyse food2 API request:
 	#
 	# {
 	#   "components": [
 	#     {
-	#       "quantity": 100,
-	#       "custom": {
-	#         "name": "Sucre de betterave par défaut (2025)",
-	#         "elements": [
-	#           {
-	#             "amount": 1,
-	#             "material": {
-	#               "id": "5fc8032f-ca1c-4497-844b-f9213075eab3"
-	#             },
-	#             "transforms": []
-	#           }
-	#         ]
-	#       }
+	#       "quantity": 1,
+	#       "name": "viande de boeuf",
+	#       "elements": [
+	#         {
+	#           "amount": 0.036,
+	#           "material": {"id": "22179caa-eb41-49c0-ae04-49eda23da4da"},
+	#           "transforms": ["e297d2a0-1945-4f48-838f-fbbb4a6cde72"]
+	#         }
+	#       ]
 	#     }
 	#   ],
-	#   "recyclable": true
+	#   "packagings": [{"amount": 1, "processId": "d00ac9f1-59a3-436f-b91e-24dceace830c"}],
+	#   "distribution": "be66b80b-1500-4e3b-bfd2-87a89ff54031",
+	#   "consumptions": ["b4642cec-b72e-4116-81c5-5dbfccb46055"],
+	#   "transportOptions": {"cooling": true}
 	# }
+	#
+	# Each ingredient is sent as a separate component, so that the response contains the score of each ingredient
+	# (in the "composition" field). The total score is the same as with a single component containing all ingredients.
 
 	# Initialisation of the payload structure
-	my $payload_ref = {ingredients => [],};
+	my $payload_ref = {components => [],};
 
 	# Keep a separate structure with more information for debugging and analysis
-	$product_ref->{environmental_impact}{ecobalyse_input}{ingredients} = [];
+	my $input_ref = $product_ref->{environmental_impact}{ecobalyse_input} = {ingredients => []};
 
 	# Reference quantity of product for which we send the ingredients and packaging to Ecobalyse
 	my ($reference_quantity, $reference_quantity_unit, $reference_quantity_source)
 		= get_ecobalyse_reference_quantity($product_ref);
-	$product_ref->{environmental_impact}{ecobalyse_input}{reference_quantity} = $reference_quantity;
-	$product_ref->{environmental_impact}{ecobalyse_input}{reference_quantity_unit} = $reference_quantity_unit;
-	$product_ref->{environmental_impact}{ecobalyse_input}{reference_quantity_source} = $reference_quantity_source;
-	my $reference_quantity_source_tag = $reference_quantity_source =~ s/_/-/gr;
-	add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-$reference_quantity_source_tag");
+	$input_ref->{reference_quantity} = $reference_quantity;
+	$input_ref->{reference_quantity_unit} = $reference_quantity_unit;
+	$input_ref->{reference_quantity_source} = $reference_quantity_source;
+	# When the product quantity is unknown or implausible, the reference quantity is the default one (100 g or 100 ml),
+	# and we do not call the Ecobalyse API (see below)
+	my $unknown_reference_quantity_reason;
+	if ($reference_quantity_source eq "product_quantity") {
+		add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-product-quantity");
+	}
+	else {
+		add_tag($product_ref, "misc", "en:ecobalyse-reference-quantity-from-default");
+		if ($reference_quantity_source eq "implausible_product_quantity") {
+			add_tag($product_ref, "misc", "en:ecobalyse-implausible-product-quantity");
+			$unknown_reference_quantity_reason = "implausible_product_quantity";
+		}
+		else {
+			$unknown_reference_quantity_reason = "unknown_product_quantity";
+		}
+	}
 
 	# Ingredients quantities (in g) are estimated for 100 g or 100 ml of product
 	# (depending on the nutrition data, which is used to estimate the ingredients percentages):
-	# we scale them to the reference quantity
+	# we scale them to the reference quantity.
+	# Quantities estimated by the recipe estimator are the quantities of ingredients before cooking:
+	# their sum can be greater than 100 g when water evaporates during cooking.
 	my $quantity_factor = $reference_quantity / 100;
+
+	# Transformations / processing, applied to each ingredient
+	my @transformation_entries = get_ecobalyse_transformation_entries($product_ref);
+	if (@transformation_entries) {
+		$input_ref->{transformations}
+			= [map {{id => $_->{id}, name => $_->{name}, name_fr => $_->{name_fr}}} @transformation_entries];
+	}
 
 	# Add ingredients
 	# We only add leaf ingredients (without their parents)
+	# Leaf ingredients that are listed more than once (e.g. water in the main recipe and in a sub-recipe)
+	# are merged if they are the same OFF ingredient with the same Ecobalyse id
 
 	my $ingredients_quantities_ref = get_ecobalyse_ingredients_quantities($product_ref);
 	my $total_ingredients_quantity = $ingredients_quantities_ref->{total_quantity};
 	my $total_ingredients_quantity_with_ecobalyse_id = $ingredients_quantities_ref->{total_quantity_with_ecobalyse_id};
 
+	# Ingredients coverage: share of the quantity of the ingredients that have an Ecobalyse id (or proxy id)
+	my $ingredients_coverage_percent = 0;
+	if ($total_ingredients_quantity > 0) {
+		$ingredients_coverage_percent
+			= int(($total_ingredients_quantity_with_ecobalyse_id / $total_ingredients_quantity) * 100);
+	}
+	$input_ref->{ingredients_coverage_percent} = $ingredients_coverage_percent;
+
+	# We call the Ecobalyse API only if enough ingredients have an Ecobalyse id
+	my $threshold = $options{ecobalyse_min_ingredients_coverage_percent} // 80;
+
+	# Ingredients without an Ecobalyse id are not sent to Ecobalyse:
+	# we scale the quantities of the ingredients that are sent, so that their total is the total quantity
+	# of all ingredients (e.g. 100 g of ingredients for 100 g of product, or more for cooked products
+	# where water evaporates during cooking), instead of underestimating the impacts of the product.
+	# The ingredients coverage percent indicates the share of the ingredients that are matched.
+	my $ingredients_scaling_factor = 1;
+	if (    ($ingredients_coverage_percent >= $threshold)
+		and ($total_ingredients_quantity_with_ecobalyse_id > 0)
+		and ($total_ingredients_quantity > $total_ingredients_quantity_with_ecobalyse_id))
+	{
+		$ingredients_scaling_factor = $total_ingredients_quantity / $total_ingredients_quantity_with_ecobalyse_id;
+		# Mass of the matched ingredients before scaling, for the reference quantity of product
+		$input_ref->{ingredients_matched_mass} = $total_ingredients_quantity_with_ecobalyse_id * $quantity_factor;
+		$input_ref->{ingredients_scaling_factor} = sprintf("%.4f", $ingredients_scaling_factor) + 0;
+	}
+
+	my %input_ingredients = ();
+	my %units = ();
 	foreach my $leaf_ref (@{$ingredients_quantities_ref->{ingredients}}) {
 		my $quantity = $leaf_ref->{quantity};
 		my $id = $leaf_ref->{ecobalyse_id};
@@ -431,94 +492,84 @@ sub estimate_environmental_impact_service (
 		next unless defined $quantity and defined $id and $quantity > 0;
 
 		my $ingredient_ref = $leaf_ref->{ingredient};
-		push @{$payload_ref->{ingredients}},
-			{
-			id => $id,
-			mass => $quantity * $quantity_factor,
+		my $key = $id . " " . ($ingredient_ref->{id} // $ingredient_ref->{text} // '');
+		my $input_ingredient_ref = $input_ingredients{$key};
+		if (not defined $input_ingredient_ref) {
+			$input_ingredient_ref = $input_ingredients{$key} = {
+				id => $id,
+				# mass is computed below (sum of the quantities of the merged leaf ingredients)
+				mass => 0,
+				name => $ingredient_ref->{text} // '',
+				ecobalyse_name => $ingredient_ref->{ecobalyse_name} || $ingredient_ref->{ecobalyse_proxy_name} // '',
 			};
-		# Also store the ingredient in the ecobalyse_input structure for debugging and analysis
-		push @{$product_ref->{environmental_impact}{ecobalyse_input}{ingredients}},
-			{
-			id => $id,
-			mass => $quantity * $quantity_factor,
-			name => $ingredient_ref->{text} // '',
-			ecobalyse_name => $ingredient_ref->{ecobalyse_name} || $ingredient_ref->{ecobalyse_proxy_name} // '',
-			};
+			# Unit of the Ecobalyse ingredient: kg for most ingredients, L for some liquids
+			# (the unit property is in the ingredients taxonomy only for ingredients that are not in kg)
+			my $prefix = $ingredient_ref->{ecobalyse_id} ? "ecobalyse" : "ecobalyse_proxy";
+			$units{$key} = $ingredient_ref->{$prefix . "_unit"} // "kg";
+			push @{$input_ref->{ingredients}}, $input_ingredient_ref;
+			$input_ingredient_ref->{key} = $key;
+		}
+		$input_ingredient_ref->{mass} += $quantity * $quantity_factor * $ingredients_scaling_factor;
 	}
 
-	# Compute ingredients coverage percentage and set misc_tags
-	my $ingredients_coverage_percent = 0;
-	if ($total_ingredients_quantity > 0) {
-		$ingredients_coverage_percent
-			= int(($total_ingredients_quantity_with_ecobalyse_id / $total_ingredients_quantity) * 100);
+	my $ingredients_total_mass = 0;
+	my @sent_ingredients = ();
+	foreach my $input_ingredient_ref (@{$input_ref->{ingredients}}) {
+		my $unit = $units{delete $input_ingredient_ref->{key}};
+		# Amounts are sent in kg (or L) with 6 decimals: ingredients of less than 0.5 mg would be sent
+		# with an amount of 0, which Ecobalyse rejects. We skip them, also in ecobalyse_input,
+		# as the knowledge panel matches the components of the response with the ingredients of ecobalyse_input
+		my $amount = sprintf("%.6f", $input_ingredient_ref->{mass} / 1000) + 0;
+		next if $amount == 0;
+		push @sent_ingredients, $input_ingredient_ref;
+		$ingredients_total_mass += $input_ingredient_ref->{mass};
+		# Amounts are in the unit of the Ecobalyse material: kg for most ingredients, L for some liquids
+		# (for which we consider that 1 g is 1 ml)
+		# Transformations are in kg, and they can only be applied to materials in kg
+		push @{$payload_ref->{components}},
+			{
+			quantity => 1,
+			name => $input_ingredient_ref->{name}
+				|| $input_ingredient_ref->{ecobalyse_name}
+				|| $input_ingredient_ref->{id},
+			elements => [
+				{
+					amount => $amount,
+					material => {id => $input_ingredient_ref->{id}},
+					transforms => [$unit eq "kg" ? (map {$_->{id}} @transformation_entries) : ()],
+				}
+			],
+			};
 	}
-	$product_ref->{environmental_impact}{ecobalyse_input}{ingredients_coverage_percent} = $ingredients_coverage_percent;
+	$input_ref->{ingredients} = \@sent_ingredients;
+	# Total mass of the ingredients sent to Ecobalyse, for the reference quantity of product
+	# (after scaling, see ingredients_scaling_factor above)
+	$input_ref->{ingredients_total_mass} = $ingredients_total_mass;
 
+	# Set misc_tags for the ingredients coverage (computed above)
 	set_ecobalyse_coverage_misc_tags($product_ref);
 
-	# Add transformations / processing
-	my @transformation_entries = get_ecobalyse_transformation_entries($product_ref);
-	if (@transformation_entries) {
-		# Note: the food2 API allows multiple transformations, but the food API only allows one transformation in the "transform" field.
-		# We use the food API for now, so we only take the first transformation entry.
-		if ($ecobalyse_version eq "food") {
-			@transformation_entries = ($transformation_entries[0]);
-			$payload_ref->{transform} = {
-				id => $transformation_entries[0]->{id},
-				mass => $total_ingredients_quantity * $quantity_factor,
-			};
-			$product_ref->{environmental_impact}{ecobalyse_input}{transform} = {
-				id => $transformation_entries[0]->{id},
-				name => $transformation_entries[0]->{name},
-				name_fr => $transformation_entries[0]->{name_fr},
-				mass => $total_ingredients_quantity * $quantity_factor,
-			};
-		}
-		else {
-			# For the food2 API, we can keep all transformation entries
-			$payload_ref->{transformations} = [];
-			$product_ref->{environmental_impact}{ecobalyse_input}{transformations} = [];
-
-			foreach my $entry (@transformation_entries) {
-				push @{$payload_ref->{transformations}},
-					{
-					id => $entry->{id},
-					mass => $total_ingredients_quantity * $quantity_factor,
-					};
-				push @{$product_ref->{environmental_impact}{ecobalyse_input}{transformations}},
-					{
-					id => $entry->{id},
-					name => $entry->{name},
-					name_fr => $entry->{name_fr},
-					mass => $total_ingredients_quantity * $quantity_factor,
-					};
-			}
-		}
-
-	}
-
 	# Add packaging
-	# The Ecobalyse packaging entries are for a whole package,
-	# so we send the packaging only if we know the product quantity
+	# The Ecobalyse packaging entries are for a whole package (e.g. a 500 g tray), and we send 1 package.
+	# The ingredients are sent for the reference quantity (see get_ecobalyse_reference_quantity()):
+	# - if it is the product quantity, the ingredients and the package are for the same whole product
+	# - otherwise (unknown product quantity), the ingredients are for 100 g or 100 ml of product:
+	#   adding a whole package to them would overestimate the impact of the packaging, so we skip it
 	my $packaging_entry_ref = get_ecobalyse_packaging_entry($product_ref);
-	if ((defined $packaging_entry_ref) and ($reference_quantity_source ne "product_quantity")) {
-		$product_ref->{environmental_impact}{ecobalyse_input}{packaging_skip_reason} = "unknown_product_quantity";
+	if ((defined $packaging_entry_ref) and (defined $unknown_reference_quantity_reason)) {
+		$input_ref->{packaging_skip_reason} = $unknown_reference_quantity_reason;
 	}
 	elsif (defined $packaging_entry_ref) {
-		$payload_ref->{packaging} = [];
-		$product_ref->{environmental_impact}{ecobalyse_input}{packaging} = [];
-		push @{$payload_ref->{packaging}}, {
-			id => $packaging_entry_ref->{id},
-			amount =>
-				1 # The packaging entries in Ecobalyse are already normalized to the product quantity, so we always use amount=1 here (only raw materials need a mass)
-		};
-		push @{$product_ref->{environmental_impact}{ecobalyse_input}{packaging}},
+		# The packaging entries in Ecobalyse are for a whole package (unit "Item(s)"), so the amount is always 1
+		$payload_ref->{packagings} = [{amount => 1, processId => $packaging_entry_ref->{id}}];
+		$input_ref->{packaging} = [
 			{
-			id => $packaging_entry_ref->{id},
-			name => $packaging_entry_ref->{activityName},
-			name_fr => $packaging_entry_ref->{displayName},
-			category => $packaging_entry_ref->{categories_tagid},
-			};
+				id => $packaging_entry_ref->{id},
+				name => $packaging_entry_ref->{activityName},
+				name_fr => $packaging_entry_ref->{displayName},
+				category => $packaging_entry_ref->{categories_tagid},
+			}
+		];
 	}
 
 	# Add distribution
@@ -530,30 +581,40 @@ sub estimate_environmental_impact_service (
 		|| "en:ambient";
 	$storage_conditions = "en:" . $storage_conditions if $storage_conditions !~ /^[a-z]{2}:/;
 	my $distribution = $ecobalyse_distribution_for_storage_conditions{$storage_conditions} // "ambient";
-	$payload_ref->{distribution} = $distribution;
-	$product_ref->{environmental_impact}{ecobalyse_input}{distribution} = $distribution;
+	$payload_ref->{distribution} = $ecobalyse_distribution_process_ids{$distribution};
+	$input_ref->{distribution} = $distribution;
+	# Refrigerated or frozen products are transported cooled to the distributor
+	$payload_ref->{transportOptions} = {cooling => ($distribution ne "ambient") ? JSON::true : JSON::false};
 
 	# Add consumer preparation (consumption step)
+	# We always send the consumptions (possibly empty), so that Ecobalyse does not apply default ones
 	my $preparation = $ecobalyse_preparation_for_distribution{$distribution};
+	$payload_ref->{consumptions} = [];
 	if (defined $preparation) {
-		$payload_ref->{preparation} = [$preparation];
-		$product_ref->{environmental_impact}{ecobalyse_input}{preparation} = [$preparation];
+		push @{$payload_ref->{consumptions}}, $ecobalyse_consumption_process_ids{$preparation};
+		$input_ref->{preparation} = [$preparation];
 	}
 
-	# API URL
-	my $url_recipe = "https://ecobalyse.beta.gouv.fr/api/food";
-
-	my $request_ref = {url => $url_recipe, data => $payload_ref};
+	my $request_ref = {url => $ecobalyse_api_url, data => $payload_ref};
 	$product_ref->{environmental_impact}{ecobalyse_request} = $request_ref;
 
-	# Check ingredients coverage threshold ($ingredients_coverage_percent was computed above)
-	my $threshold = $options{ecobalyse_min_ingredients_coverage_percent} // 80;
-
+	# Check ingredients coverage threshold ($ingredients_coverage_percent and $threshold were computed above)
 	if ($ingredients_coverage_percent < $threshold) {
 		$log->info(
 			"Skipping Ecobalyse API call: ingredients coverage ${ingredients_coverage_percent}% < ${threshold}%");
 		$product_ref->{environmental_impact}{ecobalyse_skipped} = 1;
 		$product_ref->{environmental_impact}{ecobalyse_skip_reason} = "insufficient_ingredients_coverage";
+		add_tag($product_ref, "misc", "en:ecobalyse-api-not-called");
+		return;
+	}
+
+	# We call the Ecobalyse API only if we know the product quantity: the impacts of the packaging
+	# are for a whole package, and an environmental cost for 100 g or 100 ml without the packaging
+	# would not be comparable with the one of products with a known quantity
+	if (defined $unknown_reference_quantity_reason) {
+		$log->info("Skipping Ecobalyse API call: $unknown_reference_quantity_reason");
+		$product_ref->{environmental_impact}{ecobalyse_skipped} = 1;
+		$product_ref->{environmental_impact}{ecobalyse_skip_reason} = $unknown_reference_quantity_reason;
 		add_tag($product_ref, "misc", "en:ecobalyse-api-not-called");
 		return;
 	}
@@ -564,10 +625,14 @@ sub estimate_environmental_impact_service (
 		and _same_ecobalyse_request($previous_environmental_impact_ref->{ecobalyse_request}, $request_ref))
 	{
 		$log->debug("Same Ecobalyse API request as for the previous results, reusing them") if $log->is_debug();
-		foreach my $field (@ecobalyse_results_fields) {
+		foreach my $field (qw(ecobalyse_response ecobalyse_results_t)) {
 			$product_ref->{environmental_impact}{$field} = $previous_environmental_impact_ref->{$field}
 				if defined $previous_environmental_impact_ref->{$field};
 		}
+		# The values per product and per 100 g or 100 ml are computed again from the response,
+		# as the reference quantity and its unit are not part of the request
+		_set_ecs_values($product_ref, deep_get($product_ref->{environmental_impact}, qw(ecobalyse_response score ecs)),
+			$reference_quantity, $reference_quantity_unit);
 		add_tag($product_ref, "misc", "en:ecobalyse-api-not-called-same-request");
 		return;
 	}
@@ -575,7 +640,7 @@ sub estimate_environmental_impact_service (
 	if ($skip_ecobalyse_call) {
 		$log->debug(
 			"Skipping Ecobalyse API call, only preparing request payload",
-			{endpoint => $url_recipe, payload => $payload_ref}
+			{endpoint => $ecobalyse_api_url, payload => $payload_ref}
 		) if $log->is_debug();
 		add_tag($product_ref, "misc", "en:ecobalyse-api-skipped");
 		# The previous results do not correspond to the current product data anymore
@@ -585,14 +650,14 @@ sub estimate_environmental_impact_service (
 	else {
 
 		# Debug information for the request
-		$log->debug("Send Ecobalyse API request", {endpoint => $url_recipe, payload => $payload_ref})
+		$log->debug("Send Ecobalyse API request", {endpoint => $ecobalyse_api_url, payload => $payload_ref})
 			if $log->is_debug();
 
 		# Send the request and get the response
 		# For tests, we pass a testid to call_ecobalyse() so that the mock response is used instead of a real API call.
 		add_tag($product_ref, "misc", "en:ecobalyse-api-called");
 		my ($response_content, $is_success, $response_code)
-			= (call_ecobalyse($url_recipe, $payload_ref, $product_ref->{testid}));
+			= (call_ecobalyse($ecobalyse_api_url, $payload_ref, $product_ref->{testid}));
 
 		# Parse the JSON response
 		my $response_data_ref;
@@ -604,7 +669,7 @@ sub estimate_environmental_impact_service (
 		if ($@) {
 			$json_decoded = 0;
 			$log->error("Failed to decode JSON response from Ecobalyse API",
-				{endpoint => $url_recipe, payload => $payload_ref, response => $response_content, error => $@})
+				{endpoint => $ecobalyse_api_url, payload => $payload_ref, response => $response_content, error => $@})
 				if $log->is_error();
 			$response_data_ref = {error => "Failed to decode JSON response: $@"};
 		}
@@ -613,7 +678,7 @@ sub estimate_environmental_impact_service (
 		}
 
 		# Access the specific "ecs" value
-		my $ecs_value = $json_decoded ? deep_get($response_data_ref, 'results', 'total', 'ecs') : undef;
+		my $ecs_value = $json_decoded ? deep_get($response_data_ref, 'score', 'ecs') : undef;
 
 		# Handle the response based on success or failure
 		# We consider the call successful only if we got a valid JSON response with an ecs value
@@ -621,19 +686,14 @@ sub estimate_environmental_impact_service (
 
 			add_tag($product_ref, "misc", "en:ecobalyse-api-success");
 
-			# The impacts returned by Ecobalyse are for the reference quantity of product
-			if ($reference_quantity_source ne "default") {
-				$product_ref->{environmental_impact}{ecs_per_product} = $ecs_value;
-			}
-			$product_ref->{environmental_impact}{ecs_per_100g_or_100ml} = $ecs_value * 100 / $reference_quantity;
-			$product_ref->{environmental_impact}{ecs_per} = "100" . $reference_quantity_unit;
+			_set_ecs_values($product_ref, $ecs_value, $reference_quantity, $reference_quantity_unit);
 			$product_ref->{environmental_impact}{ecobalyse_results_t} = time();
 			$product_ref->{environmental_impact}{ecobalyse_response} = $response_data_ref;
 		}
 		else {
 			# If the request failed, log the error
 			$log->error("Ecobalyse API request failed or returned no ecs value",
-				{endpoint => $url_recipe, payload => $payload_ref, response => $response_content})
+				{endpoint => $ecobalyse_api_url, payload => $payload_ref, response => $response_content})
 				if $log->is_error();
 			# Add error misc tag
 			add_tag($product_ref, "misc", "en:ecobalyse-api-error");
@@ -836,10 +896,12 @@ sub call_ecobalyse($url, $payload_ref, $testid) {
 	$log->info("Ecobalyse API call", {duration => sprintf("%.3f", $duration), code => $response->code})
 		if $log->is_info();
 
-	return ($response->decoded_content, $response->is_success, $response->code);
+	# The response is returned as UTF-8 bytes, for decode_json()
+	# (the names of the ingredients in the response can contain non ASCII characters)
+	return ($response->decoded_content(charset => 'none'), $response->is_success, $response->code);
 }
 
-# Packaging data from Ecobalyse is stored in a JSON file (processes_packaging_matched.json) that is loaded and indexed on first call.
+# Packaging data from Ecobalyse is stored in a JSON file (processes_packaging_food2_matched.json) that is loaded and indexed on first call.
 
 # Load and index the Ecobalyse packaging data. Cached on first call in a state variable.
 # The packaging material/shape fields in the data have already been canonicalized to
@@ -849,7 +911,7 @@ sub _load_ecobalyse_packaging_data () {
 	state $cache;
 	return $cache if defined $cache;
 
-	my $file = $data_root . "/external-data/ecobalyse/processes_packaging_matched.json";
+	my $file = $data_root . "/external-data/ecobalyse/processes_packaging_food2_matched.json";
 	open(my $fh, '<:encoding(UTF-8)', $file)
 		or die "Could not open Ecobalyse packaging data file $file: $!\n";
 	my $json = JSON->new->canonical;
@@ -975,14 +1037,40 @@ categories, packaging materials, shapes and quantity.
 The match is scored with the following weighted factors:
 - Material match: 100 (exact), 80 (is_a parent/child in either direction), 0
 - Shape match: 70 (exact), 56 (is_a parent/child in either direction), 0
-- Category specificity: raw taxonomy level (0-10) of the matched category,
-  via get_taxonomy_tag_level() (0 for category-less entries)
-- Quantity distance: 0-5, only counted if material and shape both match
-- ECS tiebreaker: higher ecs wins when total scores are equal
+- Category specificity: taxonomy depth of the matched category, capped at 10,
+  via get_taxonomy_tag_depth() (0 for category-less entries): the most specific category wins
+- Quantity: 0-5, see _quantity_match_score()
+- Tiebreaker: when total scores are equal, the entry with the closest quantity wins,
+  then the entry with the smallest id (so that the result does not depend on the order of the candidates)
+
+Minor packaging components (caps, lids, seals, labels... with the minor_packaging_part:en property
+in the packaging_shapes taxonomy) are not used to match materials and shapes: e.g. a plastic cap on a brick
+says nothing about the main packaging, and matching it selected large plastic bottle entries.
 
 The selected entry (or undef when no candidate matched) is returned as a hashref.
 
 =cut
+
+# Return 1 if a packaging component is a minor part of the packaging (cap, lid, seal, label...),
+# according to the minor_packaging_part:en property of its shape (or of a parent shape), 0 otherwise.
+sub _is_minor_packaging_component ($packaging_component_ref) {
+	my $shape = $packaging_component_ref->{shape};
+	return 0 if not defined $shape;
+	my $minor = get_inherited_property('packaging_shapes', $shape, 'minor_packaging_part:en') // '';
+	return ($minor eq 'yes') ? 1 : 0;
+}
+
+# Score the match between the quantity of the product and the quantity of an Ecobalyse
+# packaging entry (both in g or ml). Returns 5 * (smaller quantity / larger quantity):
+# 5 for the same quantity, 2.5 when one is twice the other, and 0 if a quantity is unknown.
+sub _quantity_match_score ($product_quantity, $entry_quantity) {
+	return 0 if (not looks_like_number($product_quantity)) or (not looks_like_number($entry_quantity));
+	return 0 if ($product_quantity <= 0) or ($entry_quantity <= 0);
+	if ($product_quantity < $entry_quantity) {
+		return 5 * $product_quantity / $entry_quantity;
+	}
+	return 5 * $entry_quantity / $product_quantity;
+}
 
 sub get_ecobalyse_packaging_entry ($product_ref) {
 
@@ -991,7 +1079,12 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	my %proxies_categoryless = %{$cache->{proxies_categoryless}};
 	my %proxies_manual = %{$cache->{proxies_manual}};
 
-	my @packagings = @{$product_ref->{packagings} // []};
+	# Minor packaging components (caps, lids...) are not used to match materials and shapes
+	my @packagings = ();
+	foreach my $packaging_component_ref (@{$product_ref->{packagings} // []}) {
+		next if _is_minor_packaging_component($packaging_component_ref);
+		push @packagings, $packaging_component_ref;
+	}
 
 	my @categories_tags = @{$product_ref->{categories_tags} // []};
 	my $product_quantity = $product_ref->{product_quantity} // 0;
@@ -1018,7 +1111,7 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 	# Score each candidate
 	my $best_score = -1;
 	my $best_entry_ref;
-	my $highest_ecs = -1;
+	my $best_quantity_score = -1;
 
 	for my $entry_ref (@candidates) {
 		my $best_material = 0;
@@ -1037,10 +1130,12 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 			}
 		}
 
-		# Category specificity: raw taxonomy level (0 for category-less entries)
+		# Category specificity: taxonomy depth, higher for more specific categories (0 for category-less entries)
+		# Capped at 10 so that it cannot outweigh a difference in material or shape match
 		my $cat_level = 0;
 		if ($entry_ref->{categories_tagid} and $entry_ref->{categories_tagid} ne '') {
-			$cat_level = get_taxonomy_tag_level('categories', $entry_ref->{categories_tagid});
+			$cat_level = get_taxonomy_tag_depth('categories', $entry_ref->{categories_tagid});
+			$cat_level = 10 if $cat_level > 10;
 		}
 
 		# Skip category less entries if there was no match on material and shape
@@ -1048,25 +1143,26 @@ sub get_ecobalyse_packaging_entry ($product_ref) {
 			next;
 		}
 
-		# Quantity distance: only counted if material and shape both match at all
-		my $quantity_score = 0;
-		if ($best_material > 0 and $best_shape > 0 and $product_quantity) {
-			my $entry_quantity = $entry_ref->{quantity} // 0;
-			if ($entry_quantity > 0) {
-				my $diff = abs($entry_quantity - $product_quantity);
-				$quantity_score = 5 * (1 - $diff / $entry_quantity);
-				$quantity_score = 0 if $quantity_score < 0;
-			}
-		}
+		my $quantity_score = _quantity_match_score($product_quantity, $entry_ref->{quantity});
 
 		my $total = $best_material + $best_shape + $cat_level + $quantity_score;
 
-		# ECS tiebreaker: on equal total scores, prefer the higher-impact entry
-		if ($total > $best_score
-			or ($total == $best_score and ($entry_ref->{ecs} // 0) > $highest_ecs))
-		{
+		# Tiebreakers on equal total scores: closest quantity (higher quantity score), then smallest id
+		my $is_better = 0;
+		if ($total > $best_score) {
+			$is_better = 1;
+		}
+		elsif ($total == $best_score) {
+			if ($quantity_score > $best_quantity_score) {
+				$is_better = 1;
+			}
+			elsif (($quantity_score == $best_quantity_score) and ($entry_ref->{id} lt $best_entry_ref->{id})) {
+				$is_better = 1;
+			}
+		}
+		if ($is_better) {
 			$best_score = $total;
-			$highest_ecs = $entry_ref->{ecs} // 0;
+			$best_quantity_score = $quantity_score;
 			$best_entry_ref = $entry_ref;
 		}
 	}
@@ -1093,20 +1189,26 @@ A transformation that includes another one (e.g. canning includes cooking) super
 
 sub get_ecobalyse_transformation_entries ($product_ref) {
 
-	my $cooking_id = 'a2836bb8-7f45-5cfa-bb00-8b38046291cf';
-	my $canning_id = 'a83c94af-6e31-5599-8022-7ae795862a99';
+	# Generic Ecobalyse food2 transformations, that can be applied to all ingredients.
+	# Note: Ecobalyse also has cooking transformations for specific types of ingredients (e.g. "Cuisson des viandes rouges"),
+	# but they include a mass variation (e.g. 1 kg of cooked rice from 0.44 kg of raw rice), and they consider that
+	# the amount of the ingredient is the amount after cooking.
+	# We send the amounts of the ingredients before cooking (e.g. as estimated by the recipe estimator),
+	# so we use the generic transformations, which do not change the mass.
+	my $cooking_id = 'e297d2a0-1945-4f48-838f-fbbb4a6cde72';
+	my $canning_id = 'b797d2cc-1ecb-4fa0-b049-48b44a88e283';
 
 	my %transforms = (
 		$cooking_id => {
 			id => $cooking_id,
-			name => 'Cooking, industrial, 1kg of cooked product {FR} U',
+			name => 'Cooking',
 			name_fr => 'Cuisson',
-			ecs => 17.42,
+			ecs => 17.49,
 			unit => 'kg',
 		},
 		$canning_id => {
 			id => $canning_id,
-			name => 'Canning fruits or vegetables, industrial, 1kg of canned product {FR} U',
+			name => 'Canning',
 			name_fr => 'Mise en conserve',
 			ecs => 19.54,
 			unit => 'kg',
@@ -1158,61 +1260,72 @@ sub get_ecobalyse_transformation_entries ($product_ref) {
 
 =head2 filter_ecobalyse_response_for_open_data ( $response_ref )
 
-Filter an Ecobalyse API response so that only the data suitable for the
-OFF open-data database is retained.
+Filter an Ecobalyse food2 API response so that only the data that we can store
+in the OFF open-data database is retained.
 
-The following transformations are applied:
+Only the scores in points are kept (whitelist), so that new fields added by Ecobalyse
+are not stored unless we explicitly decide to keep them:
 
-- The C<query> key is removed (it is already stored separately in
-C<ecobalyse_input>).
+- C<error>: the error message, if any
+- C<score>: C<ecs> (total environmental cost) and C<complements> (total of the complements, negative values decrease the cost)
+- C<stages>: environmental cost of each life cycle stage (materials, transform, packaging, transports etc.)
+- C<complements>: points of each complement (hedges, permanent pastures, plot size, crop diversity)
+- C<productMass>: mass of the product in kg
+- C<composition>: for each component (one for each ingredient), its C<name>, C<mass>, C<score> and C<complements>
 
-- Only the contents of the C<results> key are kept; all other
-top-level keys (C<description>, C<webUrl>, …) are dropped.
-
-- For every hash that contains an C<ecs> key, all other keys are
-removed so that only C<ecs> remains.  This pruning is applied recursively
-throughout the C<results> sub-structure.
+The other fields are removed, in particular the subscores (C<subscores>) and the physical impacts
+(C<impacts>, also in each item of C<composition>), that we are not allowed to redistribute,
+and the request (C<query>, already stored separately) and the C<webUrl> and C<description>.
 
 The original hash is not modified; a new hash reference is returned.
 
 =cut
 
+my @ecobalyse_stages = qw(materials transform assembly packaging transports distribution usage endOfLife);
+my @ecobalyse_complements = qw(permanentPasture hedges plotSize cropDiversity);
+
 sub filter_ecobalyse_response_for_open_data ($response_ref) {
 	return unless ref($response_ref) eq 'HASH';
-
-	# Keep only what's inside "error" and "results"; remove query, description, webUrl, etc.
 
 	my $filtered_response_ref = {};
 	if (exists $response_ref->{error}) {
 		$filtered_response_ref->{error} = $response_ref->{error};
 	}
-	if (exists $response_ref->{results}) {
-		$filtered_response_ref->{results} = _filter_ecobalyse_results_for_open_data($response_ref->{results});
+	if (ref($response_ref->{score}) eq 'HASH') {
+		$filtered_response_ref->{score} = _keep_ecobalyse_points($response_ref->{score}, qw(ecs complements));
+	}
+	if (ref($response_ref->{stages}) eq 'HASH') {
+		$filtered_response_ref->{stages} = _keep_ecobalyse_points($response_ref->{stages}, @ecobalyse_stages);
+	}
+	if (ref($response_ref->{complements}) eq 'HASH') {
+		$filtered_response_ref->{complements}
+			= _keep_ecobalyse_points($response_ref->{complements}, @ecobalyse_complements);
+	}
+	if (looks_like_number($response_ref->{productMass})) {
+		$filtered_response_ref->{productMass} = $response_ref->{productMass};
+	}
+	if (ref($response_ref->{composition}) eq 'ARRAY') {
+		$filtered_response_ref->{composition} = [
+			map {
+				my $item_ref = ref($_) eq 'HASH' ? $_ : {};
+				{
+					name => $item_ref->{name},
+					mass => $item_ref->{mass},
+					score => _keep_ecobalyse_points($item_ref->{score} // {}, qw(ecs complements)),
+					complements => _keep_ecobalyse_points($item_ref->{complements} // {}, @ecobalyse_complements),
+				}
+			} @{$response_ref->{composition}}
+		];
 	}
 
 	return $filtered_response_ref;
 }
 
-sub _filter_ecobalyse_results_for_open_data ($value_ref) {
-	# Hash reference: if it has an "ecs" key, keep only that key
-	if (ref($value_ref) eq 'HASH') {
-		if (exists $value_ref->{ecs}) {
-			return {ecs => $value_ref->{ecs}};
-		}
-		my %filtered = ();
-		for my $key (keys %$value_ref) {
-			$filtered{$key} = _filter_ecobalyse_results_for_open_data($value_ref->{$key});
-		}
-		return \%filtered;
-	}
-
-	# Array reference: recurse into each element
-	if (ref($value_ref) eq 'ARRAY') {
-		return [map {_filter_ecobalyse_results_for_open_data($_)} @$value_ref];
-	}
-
-	# Scalar or undef: return as-is
-	return $value_ref;
+# Copy of a hash with only the given keys that have numeric values (points)
+# (new fields added by Ecobalyse are not kept until they are explicitly added to the list of keys)
+sub _keep_ecobalyse_points ($hash_ref, @keys) {
+	return {} unless ref($hash_ref) eq 'HASH';
+	return {map {$_ => $hash_ref->{$_}} grep {looks_like_number($hash_ref->{$_})} @keys};
 }
 
 1;

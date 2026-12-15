@@ -45,26 +45,51 @@
             }
          ],
          "ingredients_coverage_percent" : 100,
+         "ingredients_total_mass" : 100,
          "reference_quantity" : 100,
          "reference_quantity_source" : "default",
          "reference_quantity_unit" : "g"
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6",
-                  "mass" : 95
+                  "elements" : [
+                     {
+                        "amount" : 0.095,
+                        "material" : {
+                           "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "Water",
+                  "quantity" : 1
                },
                {
-                  "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
-                  "mass" : 5
+                  "elements" : [
+                     {
+                        "amount" : 0.005,
+                        "material" : {
+                           "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "sugar",
+                  "quantity" : 1
                }
-            ]
+            ],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
-      }
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
+      "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
    "food_groups" : "en:sweetened-beverages",
@@ -158,7 +183,7 @@
       "en:nutriscore-2021-e-2023-e",
       "en:ecobalyse-reference-quantity-from-default",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
-      "en:ecobalyse-api-skipped",
+      "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a",
       "en:nutrition-data-per-100g"
@@ -522,7 +547,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 4.99
+               "value" : 4.985
             },
             "cholesterol" : {
                "modifier" : "~",
@@ -546,7 +571,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0.0962
+               "value" : 0.0164
             },
             "docosahexaenoic-acid" : {
                "modifier" : "~",
@@ -578,7 +603,7 @@
                "source_per" : "100g",
                "unit" : "kcal",
                "value" : 19.95,
-               "value_computed" : 19.96
+               "value_computed" : 19.94
             },
             "energy-kj" : {
                "source" : "packaging",
@@ -623,14 +648,6 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "%",
-               "value" : 0
-            },
-            "galactose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
                "value" : 0
             },
             "glucose" : {
@@ -813,7 +830,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 7.25e-07
+               "value" : 2.5e-07
             },
             "sodium" : {
                "source" : "packaging",
@@ -844,7 +861,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 4.99
+               "value" : 4.985
             },
             "sugars" : {
                "source" : "packaging",
@@ -893,14 +910,6 @@
                "unit" : "g",
                "value" : 0
             },
-            "vitamin-b9" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 1,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
-            },
             "vitamin-c" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -910,6 +919,22 @@
                "value" : 0
             },
             "vitamin-d" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 1,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d3" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 1,
@@ -939,7 +964,7 @@
                "source_index" : 1,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 95.0085
+               "value" : 95.0115
             },
             "zinc" : {
                "modifier" : "~",
@@ -1060,8 +1085,8 @@
                "carbohydrates" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "cholesterol" : {
                   "modifier" : "~",
@@ -1078,8 +1103,8 @@
                "crude-ash" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0.0962,
-                  "value_string" : "0.0962"
+                  "value" : 0.0164,
+                  "value_string" : "0.0164"
                },
                "docosahexaenoic-acid" : {
                   "modifier" : "~",
@@ -1103,14 +1128,14 @@
                   "modifier" : "~",
                   "unit" : "kcal",
                   "value" : 19.95,
-                  "value_computed" : 19.96,
+                  "value_computed" : 19.94,
                   "value_string" : "19.95"
                },
                "energy-kj" : {
                   "modifier" : "~",
                   "unit" : "kJ",
                   "value" : 85,
-                  "value_computed" : 84.83,
+                  "value_computed" : 84.745,
                   "value_string" : "85"
                },
                "fat" : {
@@ -1140,12 +1165,6 @@
                "fruits-vegetables-nuts" : {
                   "modifier" : "~",
                   "unit" : "%",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
-               "galactose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
                   "value" : 0,
                   "value_string" : "0"
                },
@@ -1285,8 +1304,8 @@
                "selenium" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 7.25e-07,
-                  "value_string" : "7.25e-07"
+                  "value" : 2.5e-07,
+                  "value_string" : "2.5e-07"
                },
                "sodium" : {
                   "modifier" : "~",
@@ -1310,14 +1329,14 @@
                "sucrose" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "sugars" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 4.99,
-                  "value_string" : "4.99"
+                  "value" : 4.985,
+                  "value_string" : "4.985"
                },
                "vitamin-a" : {
                   "modifier" : "~",
@@ -1349,12 +1368,6 @@
                   "value" : 0,
                   "value_string" : "0"
                },
-               "vitamin-b9" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
-               },
                "vitamin-c" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1362,6 +1375,18 @@
                   "value_string" : "0"
                },
                "vitamin-d" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0,
@@ -1382,8 +1407,8 @@
                "water" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 95.0085,
-                  "value_string" : "95.0085"
+                  "value" : 95.0115,
+                  "value_string" : "95.0115"
                },
                "zinc" : {
                   "modifier" : "~",
