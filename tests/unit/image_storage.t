@@ -449,7 +449,7 @@ subtest 'simulated separate storage roots by image type' => sub {
 	ok(-e "$selected_root/$moved_sub/front_en.2.full.jpg", 'selected image moved to new barcode under selected root');
 	ok(-e "$thumb_root/$moved_sub/front_en.2.200.jpg", 'thumbnail moved to new barcode under thumbnail root');
 
-	# Owner move merges across split roots into single destination
+	# Owner move keeps split roots separated under per-type destination directories
 	my $split_owner = 'org-split';
 	mkdir("$raw_root/$split_owner", oct(755)) or die $!;
 	mkdir("$thumb_root/$split_owner", oct(755)) or die $!;
@@ -461,9 +461,12 @@ subtest 'simulated separate storage roots by image type' => sub {
 	close($tfh);
 
 	my $split_owner_dest = "$tmp_root/deleted_split_owner";
-	ok(move_owner_images_dir($split_owner, $split_owner_dest), 'owner move merges across split roots');
-	ok(-e "$split_owner_dest/1.jpg", 'raw file moved from raw root');
-	ok(-e "$split_owner_dest/1.100.jpg", 'thumbnail file moved from thumbnail root');
+	ok(move_owner_images_dir($split_owner, $split_owner_dest), 'owner move succeeds across split roots');
+	ok(!-e "$raw_root/$split_owner", 'raw owner directory moved out of raw root');
+	ok(!-e "$thumb_root/$split_owner", 'thumbnail owner directory moved out of thumbnail root');
+	ok(-e "$split_owner_dest/raw/1.jpg", 'raw file moved into per-type raw destination');
+	ok(-e "$split_owner_dest/thumbnail/1.100.jpg", 'thumbnail file moved into per-type thumbnail destination');
+	ok(!-e "$split_owner_dest/1.jpg", 'split roots are not merged directly into destination root');
 };
 
 done_testing();

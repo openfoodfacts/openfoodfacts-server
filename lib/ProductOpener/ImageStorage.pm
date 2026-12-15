@@ -137,29 +137,12 @@ my @IMAGE_TYPE_ORDER = qw(raw original thumbnail selected ocr debug lock);
 	lock => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 );
 
-sub _is_valid_product_code ($code) {
-	return '' if !defined $code;
-	my $code_without_leading_zeroes = $code;
-	$code_without_leading_zeroes =~ s/^0+//;
-	return $code_without_leading_zeroes =~ /^\d{4,40}$/;
-}
-
+# Load ProductOpener::Products lazily to avoid a compile-time circular dependency
+# (Products.pm imports from ImageStorage.pm), while delegating to split_code()
+# so product code splitting logic cannot drift.
 sub _split_product_code ($code) {
-	if (!_is_valid_product_code($code)) {
-		$log->info("invalid code", {code => $code}) if $log->is_info();
-		return 'invalid';
-	}
-
-	$code =~ s/^0+//;
-	if (length($code) < 13) {
-		$code = ('0' x (13 - length($code))) . $code;
-	}
-
-	my $path = $code;
-	if ($code =~ /^(.{3})(.{3})(.{3})(.*)$/) {
-		$path = "$1/$2/$3/$4";
-	}
-	return $path;
+	require ProductOpener::Products;
+	return ProductOpener::Products::split_code($code);
 }
 
 sub _extract_product_code ($product) {
@@ -750,18 +733,34 @@ sub move_product_images_dir ($old_product, $new_product) {
 
 Move all image directories for a producers platform owner across all active storage roots
 into C<$destination_dir>.
+When multiple distinct storage roots are configured, each root is moved into a separate
+per-type directory under C<$destination_dir> (for example C<$destination_dir/raw> and
+C<$destination_dir/thumbnail>) so separated roots do not collide.
 Return true if at least one source directory existed and all moves succeeded, false otherwise.
 
 =cut
 
 sub move_owner_images_dir ($owner_id, $destination_dir) {
+	my %seen;
+	my @root_entries;
+	foreach my $image_type (@IMAGE_TYPE_ORDER) {
+		my $root = get_root_for_image_type($image_type);
+		next unless defined $root && $root ne '';
+		if (!$seen{$root}++) {
+			push @root_entries, [$image_type, $root];
+		}
+	}
+
+	my $multi_root = scalar(@root_entries) > 1;
 	my $found_any = 0;
 	my $all_ok = 1;
-	foreach my $root (get_image_storage_roots()) {
+	foreach my $entry (@root_entries) {
+		my ($image_type, $root) = @{$entry};
 		my $src = "$root/$owner_id";
 		next unless -e $src;
 		$found_any = 1;
-		if (!dirmove($src, $destination_dir)) {
+		my $dst = $multi_root ? "$destination_dir/$image_type" : $destination_dir;
+		if (!dirmove($src, $dst)) {
 			$all_ok = 0;
 		}
 	}
