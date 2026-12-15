@@ -353,7 +353,7 @@ foreach my $ingredients_nutrition_first (0, 1) {
 		[map {$panels_ref->{$_}{title_element}{icon_url}} qw(nutriscore_2023 nova)],
 		"health card shows the Nutri-Score and NOVA icons"
 	);
-	ok(!defined $panels_ref->{environment_card}{title_element}{icon_urls}, "environment card shows one icon");
+	ok(!defined $panels_ref->{environment_card}{title_element}{icon_urls}, "environment card has no icon list");
 
 	if ($ingredients_nutrition_first) {
 		is(
