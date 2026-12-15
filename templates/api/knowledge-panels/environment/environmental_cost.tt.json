@@ -38,6 +38,15 @@
             }
         },
         [% END %]
+        [% FOREACH assumption IN panel.assumptions %]
+        {
+            "element_type": "text",
+            "text_element": {
+                "type": "warning",
+                "html": "[% edq(lang(assumption)) %]"
+            }
+        },
+        [% END %]
         [% IF panel.has_complements %]
         {
             "element_type": "text",

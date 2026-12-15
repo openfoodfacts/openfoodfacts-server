@@ -35,6 +35,9 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country"
+         ],
          "distribution" : "frozen",
          "ingredients" : [
             {
@@ -136,6 +139,7 @@
    "misc_tags" : [
       "en:estimated-ingredients-with-product-opener",
       "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-api-not-called"
    ],
