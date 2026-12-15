@@ -396,6 +396,10 @@
             "expanded" : true,
             "title_element" : {
                "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg",
+               "icon_urls" : [
+                  "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg",
+                  "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-1.svg"
+               ],
                "title" : "Health"
             },
             "topics" : [

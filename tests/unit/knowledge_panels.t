@@ -348,6 +348,12 @@ foreach my $ingredients_nutrition_first (0, 1) {
 		ok(defined $icon_url, "$card_badge{$card} panel has an icon");
 		is($panels_ref->{$card}{title_element}{icon_url}, $icon_url, "$card shows the $card_badge{$card} icon");
 	}
+	is(
+		$panels_ref->{health_card}{title_element}{icon_urls},
+		[map {$panels_ref->{$_}{title_element}{icon_url}} qw(nutriscore_2023 nova)],
+		"health card shows the Nutri-Score and NOVA icons"
+	);
+	ok(!defined $panels_ref->{environment_card}{title_element}{icon_urls}, "environment card shows one icon");
 
 	if ($ingredients_nutrition_first) {
 		is(
@@ -420,6 +426,14 @@ foreach my $test_ref (
 		$health_ref, "$name: health card summary");
 	is([split(/\n/, $panels_ref->{environment_card}{title_element}{subtitle} // '')],
 		$environment_ref, "$name: environment card summary");
+	is(
+		$panels_ref->{health_card}{title_element}{icon_urls},
+		[
+			map {$panels_ref->{$_}{title_element}{icon_url}}
+				('nutriscore_2023', $fields_ref->{ingredients_text} ? 'nova' : ())
+		],
+		"$name: health card icons"
+	);
 }
 
 # Open Products Facts: no empty health card for products like toilet paper or batteries

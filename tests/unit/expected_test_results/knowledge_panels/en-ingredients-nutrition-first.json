@@ -1496,6 +1496,10 @@
          "expanded" : false,
          "title_element" : {
             "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+            "icon_urls" : [
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-4.svg"
+            ],
             "subtitle" : "Nutri-Score D\nUltra-processed foods\n1 additive\nPalm oil\nMaybe vegan",
             "title" : "Health"
          },
