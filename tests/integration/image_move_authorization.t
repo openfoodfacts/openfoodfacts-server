@@ -162,7 +162,6 @@ my $self_trash_response = post_move(
 );
 is($self_trash_response->code, 200, 'non-moderator - can trash own recently uploaded image');
 my $after_self_trash = retrieve_product($code);
-ok((not defined $after_self_trash->{images}{uploaded}{$self_imgid}),
-	'non-moderator - own recently uploaded image was removed from the product');
+ok((not defined $after_self_trash->{images}{uploaded}{$self_imgid}), 'non-moderator - own image was removed');
 
 done_testing();
