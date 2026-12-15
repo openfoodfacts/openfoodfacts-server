@@ -74,6 +74,7 @@ BEGIN {
 		&default_unit_for_nid
 		&add_misc_tags_for_input_nutrition_data_pers
 		&sort_sets_by_priority
+		&apply_default_nutrition_input_sets
 
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
@@ -770,6 +771,31 @@ sub get_nutrition_input_sets_in_a_hash($product_ref) {
 		if $log->is_debug();
 
 	return $input_sets_hash_ref;
+}
+
+=head2 apply_default_nutrition_input_sets ($input_sets_ref, $product_ref)
+
+Populates default shown columns in $input_sets_ref for the product edit form:
+- If no as_sold input set exists, marks the product's default as_sold column (100g or 100ml) as shown.
+- If no prepared input set exists and the product is in a category that should have prepared
+  nutrition data, marks the default prepared column as shown.
+
+=cut
+
+sub apply_default_nutrition_input_sets ($input_sets_ref, $product_ref) {
+	if (not deep_exists($input_sets_ref, 'as_sold')) {
+		my $default_per = get_default_per_for_product($product_ref);
+		$input_sets_ref->{'as_sold'}{$default_per}{'shown'} = 1;
+	}
+
+	if (not deep_exists($input_sets_ref, 'prepared')) {
+		if (has_category_that_should_have_prepared_nutrition_data($product_ref)) {
+			my $default_prepared_per = get_default_per_for_product($product_ref, "prepared");
+			$input_sets_ref->{'prepared'}{$default_prepared_per}{'shown'} = 1;
+		}
+	}
+
+	return $input_sets_ref;
 }
 
 =head2 convert_nutrition_input_sets_hash_to_array ($input_sets_hash_ref, $product_ref)
