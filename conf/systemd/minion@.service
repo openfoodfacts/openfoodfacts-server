@@ -15,6 +15,10 @@ Environment="PERL5LIB=/srv/%i/lib"
 EnvironmentFile=/srv/%i/env/env.%i
 ExecStart=/srv/%i/scripts/minion_producers.pl minion worker -m production
 KillMode=process
+# Restart the workers if they die, e.g. when the connection to PostgreSQL is lost:
+# without this, all the jobs stay queued until someone restarts the service by hand
+Restart=on-failure
+RestartSec=30
 
 [Install]
 WantedBy=multi-user.target
