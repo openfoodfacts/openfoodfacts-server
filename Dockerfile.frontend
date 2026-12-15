@@ -5,7 +5,7 @@ ARG USER_GID=1000
 # Cache busting argument to force rebuilds when needed
 ARG CACHE_BUST=""
 
-FROM node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS builder
+FROM node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS builder
 ARG USER_UID
 ARG USER_GID
 ARG CACHE_BUST
@@ -34,7 +34,7 @@ COPY --chown=node:node .snyk /opt/product-opener/
 RUN find . -xtype l | xargs -I {} sh -c "origin=\$(readlink {} | tr '\\\\\\\\' '/') && ln -sf \$origin {}"
 RUN npm run build
 
-FROM nginx:stable@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+FROM nginx:stable@sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03
 ARG CACHE_BUST
 WORKDIR /opt/product-opener
 ARG USER_UID
