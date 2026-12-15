@@ -54650,7 +54650,7 @@ description:en: Cichorium endivia is a species of flowering plant belonging to t
 ecobalyse_alias:en: endive-non-eu
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 205c2e78-6fd8-5f7f-a6b0-ce4b13b068f4
 ecobalyse_labels_en_organic_origins_en_france_alias:en: endive-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -54671,6 +54671,7 @@ ecobalyse_origins_en_france_scenario:en: reference
 ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.10.10
+season_in_country_fr:en: 1,2,3,4,10,11,12
 usda_ndb_proxy_code:en: 11213
 usda_ndb_proxy_name:en: Endive, raw
 wikidata:en: Q178547
@@ -56083,6 +56084,7 @@ ciqual_food_code:en: 20111
 ciqual_food_name:en: Sorrel, raw
 ciqual_food_name:fr: Oseille, crue
 eurocode_2_group_3:en: 8.10.50
+season_in_country_fr:en: 3,4,5,6,9,10
 # azb:عادی او‌لیک
 # csb:kwasné zelé
 # diq:amênvaş
@@ -56220,7 +56222,7 @@ description:en: PARSLEY or garden parsley (Petroselinum crispum) is a species of
 ecobalyse_alias:en: parsley-fresh-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: AUTRES CULTURES INDUSTRIELLES
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: e09e5d3e-d50c-545d-982f-d48ee9f450ec
 ecobalyse_name:fr: Persil frais Origine Inconnue
 ecobalyse_origins_en_europe_and_maghreb_alias:en: parsley-fresh-eu
@@ -56240,6 +56242,7 @@ eurocode_2_group_2:en: 8.10
 eurocode_2_group_3:en: 8.10.60
 ifct_food_code:en: C028
 ifct_food_name:en: Parsley
+season_in_country_fr:en: 1,2,3,4,5,6,9,10,11,12
 usda_fdc_2_code:en: 170486
 usda_fdc_3_code:en: 170930
 usda_fdc_code:en: 170416
@@ -56502,6 +56505,7 @@ average_weight_per_unit:en: 600
 ciqual_food_code:en: 20280
 ciqual_food_name:en: Romanesco cauliflower or romanesco broccoli, raw
 ciqual_food_name:fr: Chou romanesco ou brocoli à pomme, cru
+season_in_country_fr:en: 9,10,11,12,1,2,3
 wikidata:en: Q1775431
 
 < en: brassica
@@ -56858,7 +56862,7 @@ description:en: Native to coastal Europe and cultivated worldwide since antiquit
 ecobalyse_alias:en: red-cabbage-non-eu-2025
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 28f7c945-14d0-4d83-b04d-ea09f48a05b2
 ecobalyse_labels_en_organic_origins_en_france_alias:en: red-cabbage-organic-2025
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -56880,6 +56884,7 @@ eurocode_2_group_3:en: 8.15.24
 # vec:Càvorlo roso
 ifct_food_code:en: C016
 ifct_food_name:en: Cabbage, violet
+season_in_country_fr:en: 1,2,3,10,11,12
 usda_fdc_code:en: 169977
 usda_ndb_code:en: 11112
 usda_ndb_name:en: Cabbage, red, raw
@@ -56979,7 +56984,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Chinese_cabbage
 
 # description:en:Bok choy, pak choi or pok choi (Chinese:上海青; pinyin:Shànghǎi qīng; literally:"Shanghai Green"; Brassica rapa subsp. chinensis) is a type of Chinese cabbage.
 
-< en: chinese cabbage
+< en: Chinese cabbage
 en: pak choi, bok choy, pok choi
 ar: ملفوف صيني
 bo: ཚལ་དཀར་ཆེ་བ།
@@ -57018,6 +57023,7 @@ ciqual_food_name:en: Chinese cabbage (nappa cabbage or bok choy), raw
 ciqual_food_name:fr: Chou chinois ou pak-choi ou pé-tsai, cru
 description:en: Bok choy, pak choi or pok choi (Chinese:上海青; pinyin:Shànghǎi qīng; literally:"Shanghai Green"; Brassica rapa subsp. chinensis) is a type of Chinese cabbage.
 eurocode_2_group_3:en: 8.15.28
+season_in_country_fr:en: 1,2,3,4,5,9,10,11,12
 #arz:ملفوف صينى
 #yue:白菜
 usda_fdc_code:en: 170390
@@ -57426,7 +57432,7 @@ description:en: Green cabbage (Brassica oleracea var. capitata) originated in th
 ecobalyse_alias:en: green-cabbage-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 0571c52e-d806-5faa-8105-8ae0d5726400
 ecobalyse_labels_en_organic_origins_en_france_alias:en: green-cabbage-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -57449,6 +57455,7 @@ ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.15.20
 ifct_food_code:en: C015
 ifct_food_name:en: Cabbage, green
+season_in_country_fr:en: 1,2,3,4,10,11,12
 wikidata:en: Q154013
 wikipedia:en: https://en.wikipedia.org/wiki/Savoy_cabbage
 
@@ -58126,6 +58133,7 @@ pt: chicória
 sv: cikoria
 ciqual_food_code:en: 20026
 ciqual_food_name:en: Chicory, raw
+season_in_country_fr:en: 1,2,3,10,11,12
 
 < en: chicory
 en: chicory root
@@ -60355,6 +60363,7 @@ ur: لہسن دُب
 vi: tỏi gấu
 wa: a des tchamps
 zh: 熊葱
+season_in_country_fr:en: 3,4,5
 # als:bärlauch
 # ang:hramsa
 # ast:allium ursinum
@@ -60543,7 +60552,7 @@ ciqual_proxy_food_name:fr: Ciboule ou Ciboulette, fraîche
 ecobalyse_alias:en: chive-non-eu
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 714bfa3b-e8b7-5e26-82f0-477e20cea04b
 ecobalyse_labels_en_organic_origins_en_france_alias:en: chive-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -60564,6 +60573,7 @@ ecobalyse_origins_en_france_scenario:en: reference
 ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.30.50
+season_in_country_fr:en:  3,4,5,6,7,8,9,10
 usda_ndb_proxy_code:en: 11156
 usda_ndb_proxy_name:en: Chives, raw
 #plant: wikidata:en:Q51148
@@ -61467,6 +61477,7 @@ ecobalyse_origins_en_france_scenario:en: reference
 ecobalyse_scenario:en: reference
 ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.38.30
+season_in_country_fr:en: 1,2,3,4,9,10,11,12
 usda_ndb_proxy_code:en: 11141
 usda_ndb_proxy_name:en: Celeriac, raw
 wikidata:en: Q575174
@@ -61658,7 +61669,7 @@ description:en: A sweet potato is a starchy root vegetable. It grows underground
 ecobalyse_alias:en: sweet-potato-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 3e7fc827-4685-542c-ab4c-66732fac4390
 ecobalyse_labels_en_organic_origins_en_france_alias:en: sweet-potato-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -61680,6 +61691,7 @@ ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.34.30
 nutriscore_fruits_vegetables_nuts:en: no
+season_in_country_fr:en: 1,2,3,9,10,11,12
 usda_fdc_2_code:en: 169306
 usda_fdc_code:en: 168482
 usda_ndb_2_code:en: 11516
@@ -62795,7 +62807,7 @@ ciqual_proxy_food_name:fr: Cardon, cru
 ecobalyse_alias:en: cardoon-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: e06b94ec-a1f6-53f9-8e31-a338e0ddfb29
 ecobalyse_labels_en_organic_origins_en_france_alias:en: cardoon-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -62810,6 +62822,7 @@ ecobalyse_origins_en_europe_and_maghreb_name:fr: Cardoon UE
 ecobalyse_origins_en_europe_and_maghreb_scenario:en: import
 ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
+season_in_country_fr:en: 1,2,11,12
 usda_ndb_proxy_code:en: 11122
 usda_ndb_proxy_name:en: Cardoon, raw
 wikidata:en: Q7223635
@@ -63756,6 +63769,7 @@ pl: rzodkiew czarna
 ciqual_food_code:en: 20089
 ciqual_food_name:en: Radish, black, raw
 ciqual_food_name:fr: Radis noir, cru
+season_in_country_fr:en: 1,2,3,10,11,12
 
 < en: radish
 en: red radish
@@ -65954,7 +65968,7 @@ ciqual_food_name:fr: Rutabaga, cru
 ecobalyse_alias:en: rutabaga-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 020de0fa-d979-5199-85ee-f29ed211e200
 ecobalyse_labels_en_organic_origins_en_france_alias:en: rutabaga-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -65970,6 +65984,7 @@ ecobalyse_origins_en_france_scenario:en: reference
 ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
 eurocode_2_group_3:en: 8.38.42
+season_in_country_fr:en: 1,2,3,10,11,12
 usda_fdc_code:en: 168454
 usda_ndb_code:en: 11435
 usda_ndb_name:en: Rutabagas, raw
@@ -66394,7 +66409,7 @@ ciqual_food_name:fr: Courge musquée, pulpe, crue
 ecobalyse_alias:en: squash-with-skin-raw-default
 ecobalyse_category:en: fruits_and_vegetables
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 512f4085-3c26-562a-8a2f-3958ae9fb45a
 ecobalyse_labels_en_organic_origins_en_france_alias:en: squash-with-skin-raw-organic
 ecobalyse_labels_en_organic_origins_en_france_default_origin:en: FR
@@ -66416,6 +66431,7 @@ ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: always
 #696 @2021-12-01
 eurocode_2_group_3:en: 8.40.49
+season_in_country_fr:en: 1,2,9,10,11,12
 wikidata:en: Q4169287
 
 < en: fruit vegetable
@@ -76800,7 +76816,7 @@ description:en: dill (anethum graveolens) is an annual herb in the celery family
 ecobalyse_alias:en: dill-fresh-non-eu
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: LEGUMES-FLEURS
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: e849f2db-b8d3-5456-a771-bd23d88b1e66
 ecobalyse_name:fr: Aneth, frais HORS UE
 ecobalyse_origins_en_europe_and_maghreb_alias:en: dill-fresh-eu
@@ -76817,6 +76833,7 @@ ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: none
 eurocode_2_group_2:en: 12.20
 eurocode_2_group_3:en: 12.20.32
+season_in_country_fr:en: 5,6,7,8,9
 usda_fdc_2_code:en: 171322
 usda_fdc_code:en: 172233
 usda_ndb_2_code:en: 2017
@@ -77232,7 +77249,7 @@ ciqual_food_name:fr: Menthe, fraîche
 ecobalyse_alias:en: mint-non-eu
 ecobalyse_category:en: other_food_items
 ecobalyse_crop_group:en: AUTRES CULTURES INDUSTRIELLES
-ecobalyse_default_origin:en:
+ecobalyse_default_origin:en: 
 ecobalyse_id:en: 51b817e2-be00-55d1-b9ff-9b8a7dad8af8
 ecobalyse_name:fr: Menthe HORS UE
 ecobalyse_origins_en_europe_and_maghreb_alias:en: mint-eu
@@ -77249,6 +77266,7 @@ ecobalyse_scenario:en: import
 ecobalyse_transport_cooling:en: none
 eurocode_2_group_2:en: 12.20
 eurocode_2_group_3:en: 12.20.54
+season_in_country_fr:en: 4,5,6,7,8,9,10
 # ang:minte
 # arc:ܢܢܥܐ
 # ast:mentha
@@ -78199,6 +78217,7 @@ ciqual_proxy_food_name:en: Basil, fresh
 ciqual_proxy_food_name:fr: Basilic, frais
 eurocode_2_group_2:en: 12.20
 eurocode_2_group_3:en: 12.20.12
+season_in_country_fr:en: 6,7,8,9
 usda_ndb_proxy_code:en: 2044
 usda_ndb_proxy_name:en: Basil, fresh
 wikidata:en: Q38859
@@ -78335,6 +78354,7 @@ ciqual_proxy_food_name:en: Chervil, fresh
 ciqual_proxy_food_name:fr: Cerfeuil, frais
 eurocode_2_group_2:en: 12.20
 eurocode_2_group_3:en: 12.20.22
+season_in_country_fr:en: 3,4,5,6,9,10,11
 usda_ndb_proxy_code:en: 2008
 usda_ndb_proxy_name:en: Spices, chervil, dried
 wikidata:en: Q21281535
@@ -99843,6 +99863,7 @@ hr: tijesto za pizzu
 it: impasto per pizza
 nl: pizzadeeg
 sv: pizzadeg
+average_weight_per_unit:en: 250
 ciqual_food_code:en: 23403
 ciqual_food_name:en: Pizza pastry base
 ciqual_food_name:fr: Préparation pour pâte à pizza
@@ -100587,6 +100608,7 @@ nl: kruimeldeeg
 nn: mørdeig
 pt: massa quebrada
 sv: pajdeg
+average_weight_per_unit:en: 230
 ciqual_food_code:en: 23410
 ciqual_food_name:en: Short crust pastry, raw
 ciqual_food_name:fr: Pâte brisée, crue
@@ -100610,6 +100632,7 @@ fr: pâte feuilletée
 hr: lisnato tijesto
 it: pasta sfoglia
 nl: bladerdeeg
+average_weight_per_unit:en: 250
 carbon_footprint_fr_foodges_ingredient:fr: Pâte à tarte
 carbon_footprint_fr_foodges_value:fr: 7.3
 ciqual_food_code:en: 23420
