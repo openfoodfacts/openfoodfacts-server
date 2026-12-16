@@ -43,9 +43,21 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
-         "ingredients" : [],
-         "ingredients_coverage_percent" : 0,
+         "ingredients" : [
+            {
+               "ecobalyse_name" : "Aneth, frais HORS UE",
+               "id" : "e849f2db-b8d3-5456-a771-bd23d88b1e66",
+               "mass" : 100,
+               "name" : "dill"
+            }
+         ],
+         "ingredients_coverage_percent" : 100,
+         "ingredients_total_mass" : 100,
          "packaging_skip_reason" : "unknown_product_quantity",
          "reference_quantity" : 100,
          "reference_quantity_source" : "default",
@@ -53,12 +65,30 @@
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : []
+            "components" : [
+               {
+                  "elements" : [
+                     {
+                        "amount" : 0.1,
+                        "material" : {
+                           "id" : "e849f2db-b8d3-5456-a771-bd23d88b1e66"
+                        },
+                        "transforms" : []
+                     }
+                  ],
+                  "name" : "dill",
+                  "quantity" : 1
+               }
+            ],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
+            }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
       },
-      "ecobalyse_skip_reason" : "insufficient_ingredients_coverage",
+      "ecobalyse_skip_reason" : "unknown_product_quantity",
       "ecobalyse_skipped" : 1
    },
    "estimate_ingredients_percent_service" : "product_opener",
@@ -72,6 +102,8 @@
    "ingredients" : [
       {
          "ciqual_food_code" : "11093",
+         "ecobalyse_id" : "e849f2db-b8d3-5456-a771-bd23d88b1e66",
+         "ecobalyse_name" : "Aneth, frais HORS UE",
          "id" : "en:dill",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 100,
@@ -111,10 +143,8 @@
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [],
    "ingredients_without_ciqual_codes_n" : 0,
-   "ingredients_without_ecobalyse_ids" : [
-      "en:dill"
-   ],
-   "ingredients_without_ecobalyse_ids_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
    "known_ingredients_n" : 1,
    "lc" : "en",
    "minerals_tags" : [],
@@ -136,7 +166,9 @@
       "en:nutriscore-2021-same-as-2023",
       "en:nutriscore-2021-a-2023-a",
       "en:ecobalyse-reference-quantity-from-default",
-      "en:ecobalyse-ingredients-matched-between-0-and-9",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
+      "en:ecobalyse-ingredients-matched-between-90-and-100",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a"
@@ -179,11 +211,13 @@
             "is_fat" : 0,
             "is_water" : 0,
             "negative_points" : 0,
+            "negative_points_max" : 0,
             "positive_points" : 10,
+            "positive_points_max" : 0,
             "proteins" : 3.93,
             "proteins_points" : 2,
             "proteins_value" : 3.93,
-            "saturated_fat" : 0.27,
+            "saturated_fat" : 0.34,
             "saturated_fat_points" : 0,
             "saturated_fat_value" : 0.3,
             "sodium" : 27,
@@ -225,7 +259,7 @@
                      "points" : 0,
                      "points_max" : 10,
                      "unit" : "g",
-                     "value" : 0.27
+                     "value" : 0.34
                   },
                   {
                      "id" : "salt",
@@ -313,7 +347,7 @@
                "points" : 0,
                "points_max" : 10,
                "unit" : "g",
-               "value" : 0.27
+               "value" : 0.34
             },
             {
                "id" : "salt",
@@ -398,15 +432,15 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.0087
+               "value" : 0.011
             },
-            "beta-carotene" : {
+            "butyric-acid" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.000696
+               "value" : 0
             },
             "calcium" : {
                "modifier" : "~",
@@ -415,6 +449,14 @@
                "source_per" : "100g",
                "unit" : "g",
                "value" : 0.202
+            },
+            "caproic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "carbohydrates" : {
                "modifier" : "~",
@@ -447,6 +489,22 @@
                "source_per" : "100g",
                "unit" : "%",
                "value" : 2.5
+            },
+            "docosahexaenoic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "eicosapentaenoic-acid" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
             },
             "energy" : {
                "modifier" : "~",
@@ -491,14 +549,6 @@
                "unit" : "g",
                "value" : 3.5
             },
-            "fructose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.25
-            },
             "fruits-vegetables-legumes" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -514,22 +564,6 @@
                "source_per" : "100g",
                "unit" : "%",
                "value" : 100
-            },
-            "galactose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.19
-            },
-            "glucose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.15
             },
             "iodine" : {
                "modifier" : "~",
@@ -547,14 +581,6 @@
                "unit" : "g",
                "value" : 0.0055
             },
-            "lactose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.1
-            },
             "lauric-acid" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -569,7 +595,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.056
+               "value" : 0.07
             },
             "magnesium" : {
                "modifier" : "~",
@@ -578,14 +604,6 @@
                "source_per" : "100g",
                "unit" : "g",
                "value" : 0.028
-            },
-            "maltose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.1
             },
             "manganese" : {
                "modifier" : "~",
@@ -601,7 +619,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.54
+               "value" : 0.68
             },
             "myristic-acid" : {
                "modifier" : "~",
@@ -617,7 +635,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.54
+               "value" : 0.68
             },
             "palmitic-acid" : {
                "modifier" : "~",
@@ -643,14 +661,6 @@
                "unit" : "g",
                "value" : 0.0519
             },
-            "phylloquinone" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.000152
-            },
             "polyols" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -665,7 +675,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.064
+               "value" : 0.08
             },
             "potassium" : {
                "modifier" : "~",
@@ -698,7 +708,7 @@
                "source_index" : 0,
                "source_per" : "100g",
                "unit" : "g",
-               "value" : 0.27
+               "value" : 0.34
             },
             "selenium" : {
                "modifier" : "~",
@@ -717,14 +727,6 @@
                "value" : 0.027,
                "value_computed" : 0.06
             },
-            "starch" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.18
-            },
             "stearic-acid" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -733,14 +735,6 @@
                "unit" : "g",
                "value" : 0.008
             },
-            "sucrose" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.35
-            },
             "sugars" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -748,14 +742,6 @@
                "source_per" : "100g",
                "unit" : "g",
                "value" : 1.2
-            },
-            "vitamin-a" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0
             },
             "vitamin-b1" : {
                "modifier" : "~",
@@ -789,14 +775,6 @@
                "unit" : "g",
                "value" : 0.0003
             },
-            "vitamin-b9" : {
-               "modifier" : "~",
-               "source" : "estimate",
-               "source_index" : 0,
-               "source_per" : "100g",
-               "unit" : "g",
-               "value" : 0.000116
-            },
             "vitamin-c" : {
                "modifier" : "~",
                "source" : "estimate",
@@ -806,6 +784,22 @@
                "value" : 0.07
             },
             "vitamin-d" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d2" : {
+               "modifier" : "~",
+               "source" : "estimate",
+               "source_index" : 0,
+               "source_per" : "100g",
+               "unit" : "g",
+               "value" : 0
+            },
+            "vitamin-d3" : {
                "modifier" : "~",
                "source" : "estimate",
                "source_index" : 0,
@@ -867,20 +861,26 @@
                "alpha-linolenic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.0087,
-                  "value_string" : "0.0087"
+                  "value" : 0.011,
+                  "value_string" : "0.011"
                },
-               "beta-carotene" : {
+               "butyric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.000696,
-                  "value_string" : "0.000696"
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "calcium" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.202,
                   "value_string" : "0.202"
+               },
+               "caproic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "carbohydrates" : {
                   "modifier" : "~",
@@ -905,6 +905,18 @@
                   "unit" : "%",
                   "value" : 2.5,
                   "value_string" : "2.5"
+               },
+               "docosahexaenoic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "eicosapentaenoic-acid" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
                },
                "energy" : {
                   "modifier" : "~",
@@ -938,12 +950,6 @@
                   "value" : 3.5,
                   "value_string" : "3.5"
                },
-               "fructose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.25,
-                  "value_string" : "0.25"
-               },
                "fruits-vegetables-legumes" : {
                   "modifier" : "~",
                   "unit" : "%",
@@ -955,18 +961,6 @@
                   "unit" : "%",
                   "value" : 100,
                   "value_string" : "100"
-               },
-               "galactose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.19,
-                  "value_string" : "0.19"
-               },
-               "glucose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.15,
-                  "value_string" : "0.15"
                },
                "iodine" : {
                   "modifier" : "~",
@@ -980,12 +974,6 @@
                   "value" : 0.0055,
                   "value_string" : "0.0055"
                },
-               "lactose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.1,
-                  "value_string" : "0.1"
-               },
                "lauric-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -995,20 +983,14 @@
                "linoleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.056,
-                  "value_string" : "0.056"
+                  "value" : 0.07,
+                  "value_string" : "0.07"
                },
                "magnesium" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.028,
                   "value_string" : "0.028"
-               },
-               "maltose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.1,
-                  "value_string" : "0.1"
                },
                "manganese" : {
                   "modifier" : "~",
@@ -1019,8 +1001,8 @@
                "monounsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.54,
-                  "value_string" : "0.54"
+                  "value" : 0.68,
+                  "value_string" : "0.68"
                },
                "myristic-acid" : {
                   "modifier" : "~",
@@ -1031,8 +1013,8 @@
                "oleic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.54,
-                  "value_string" : "0.54"
+                  "value" : 0.68,
+                  "value_string" : "0.68"
                },
                "palmitic-acid" : {
                   "modifier" : "~",
@@ -1052,12 +1034,6 @@
                   "value" : 0.0519,
                   "value_string" : "0.0519"
                },
-               "phylloquinone" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.000152,
-                  "value_string" : "0.000152"
-               },
                "polyols" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1067,8 +1043,8 @@
                "polyunsaturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.064,
-                  "value_string" : "0.064"
+                  "value" : 0.08,
+                  "value_string" : "0.08"
                },
                "potassium" : {
                   "modifier" : "~",
@@ -1092,8 +1068,8 @@
                "saturated-fat" : {
                   "modifier" : "~",
                   "unit" : "g",
-                  "value" : 0.27,
-                  "value_string" : "0.27"
+                  "value" : 0.34,
+                  "value_string" : "0.34"
                },
                "selenium" : {
                   "modifier" : "~",
@@ -1108,35 +1084,17 @@
                   "value_computed" : 0.06,
                   "value_string" : "0.027"
                },
-               "starch" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.18,
-                  "value_string" : "0.18"
-               },
                "stearic-acid" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0.008,
                   "value_string" : "0.008"
                },
-               "sucrose" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.35,
-                  "value_string" : "0.35"
-               },
                "sugars" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 1.2,
                   "value_string" : "1.2"
-               },
-               "vitamin-a" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0,
-                  "value_string" : "0"
                },
                "vitamin-b1" : {
                   "modifier" : "~",
@@ -1162,12 +1120,6 @@
                   "value" : 0.0003,
                   "value_string" : "0.0003"
                },
-               "vitamin-b9" : {
-                  "modifier" : "~",
-                  "unit" : "g",
-                  "value" : 0.000116,
-                  "value_string" : "0.000116"
-               },
                "vitamin-c" : {
                   "modifier" : "~",
                   "unit" : "g",
@@ -1175,6 +1127,18 @@
                   "value_string" : "0.07"
                },
                "vitamin-d" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d2" : {
+                  "modifier" : "~",
+                  "unit" : "g",
+                  "value" : 0,
+                  "value_string" : "0"
+               },
+               "vitamin-d3" : {
                   "modifier" : "~",
                   "unit" : "g",
                   "value" : 0,

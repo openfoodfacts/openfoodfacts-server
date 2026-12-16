@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -300,7 +300,9 @@ my @tests = (
 		{lc => 'fr', ingredients_text => 'vitamine E 105 mg, E 330, E-160a(ii), INS 471'},
 		['en:e330', 'en:e160aii', 'en:e471']
 	],
+	[{lc => 'en', ingredients_text => 'water, cellulose gel, salt'}, ['en:e460i']],
 	[{lc => 'ru', ingredients_text => 'е 330'}, ['en:e330']],
+	[{lc => 'ru', ingredients_text => 'подсластитель эритритол'}, ['en:e968']],
 	# 3b405 was moved to the minerals taxonomy: no additive tag for it
 	[{lc => 'fr', ingredients_text => '3B 405, 3B 202, 1b 306(i)'}, ['en:e916', 'en:e306']],
 	[{lc => 'fr', ingredients_text => 'E 330 105 mg, 3b 405 7,2 mg'}, ['en:e330']],

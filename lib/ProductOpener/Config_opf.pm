@@ -23,7 +23,7 @@
 package ProductOpener::Config;
 
 use utf8;
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use Exporter qw< import >;
 
 BEGIN {
@@ -647,6 +647,10 @@ $options{attribute_default_preferences_json}
 	},
 
 );
+
+# This flavor has no producers platform of its own:
+# link to the one of this product type (see product_types_domains in Config.pm)
+$options{producers_platform_product_type} = "food";
 
 $options{no_nutrition_table} = 1;
 
