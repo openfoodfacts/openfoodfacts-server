@@ -297,7 +297,7 @@ my %gs1_maps = (
 
 	# http://apps.gs1.org/GDD/Pages/clDetails.aspx?semanticURN=urn:gs1:gdd:cl:PackagingMarkedLabelAccreditationCode
 	packagingMarkedLabelAccreditationCode => {
-		"ADCCPA" => "fr:produit-certifie",
+		"ADCCPA" => "en:certified-product",
 		"AGENCE_BIO" => "fr:ab-agriculture-biologique",
 		"AB_FRANCE" => "fr:ab-agriculture-biologique",
 		"AGRICULTURE_BIOLOGIQUE" => "en:organic",
