@@ -6597,15 +6597,15 @@ msgstr "Denne miljøomkostning blev beregnet før de seneste ændringer af produ
 
 msgctxt "environmental_cost_assumption_ambient_storage"
 msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
-msgstr ""
+msgstr "Opbevaringsforholdene for produktet er ukendt: Vi gik ud fra, at det opbevares ved stuetemperatur (ikke nedkølet eller frosset)."
 
 msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
 msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
-msgstr ""
+msgstr "Det land, hvor produktet er fremstillet, er ukendt: Ecobalyse bruger standard transportafstande for en ukendt oprindelse."
 
 msgctxt "environmental_cost_assumption_transformations_in_france"
 msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
-msgstr ""
+msgstr "Stedet, hvor produktet blev fremstillet, er ukendt: vi antog, at dets forarbejdning (f.eks. kogning eller konservering) fandt sted i Frankrig."
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
@@ -6733,7 +6733,7 @@ msgstr "{ingredients_mass} g ingredienser før tilberedning, inklusive {water_lo
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_coverage"
 msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
-msgstr ""
+msgstr "Estimeret ud fra de ingredienser, der repræsenterer {percent}% af produktet: mængderne af de andre ingredienser, som endnu ikke er i Ecobalyse, er fordelt på disse ingredienser."
 
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
