@@ -29,6 +29,7 @@
 # EFSA FoodEx2 facet terms (MTX catalogue 17.0, 2026-01-30) that describe the processing.
 # One property per FoodEx2 facet group. Values are bare FoodEx2 term codes (no "F28." prefix, no "$"),
 # several codes are separated by ", ". Only entries whose meaning clearly matches a FoodEx2 term are mapped.
+# The mapping is not 1:1: the same FoodEx2 code can be used for several entries (e.g. A07KY Mincing / chopping / cutting for both "cut" and "minced"), and children inherit their parent's codes.
 # Values are inherited from parents: a child entry has its own value only when it differs from its parents' value.
 # The value "undef" stops the inheritance, for children whose parents' facets do not apply.
 # Each property has a matching *_extended_name property with the FoodEx2 extended name of each code
@@ -364,12 +365,10 @@ de: feingeschnitten, fein geschnittenen, feingeschnittener, feingeschnittenes
 # <en:cut
 nl: zeer fijn gesneden
 
-# <en: cut
+< en: cut
 en: hand-cut
 de: handgeschnitten, handgeschnittene
 hu: kézzel vágott
-foodex2_process:en: A07KY
-foodex2_process_extended_name:en: Mincing / chopping / cutting
 
 de: zerkleinert, zerkleinerte, zerkleinerter, zerkleinertes
 
