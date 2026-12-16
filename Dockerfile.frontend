@@ -29,8 +29,9 @@ RUN npm_version="$(node -p 'require("./package.json").packageManager || ""')" &&
     npm install --global --ignore-scripts "$npm_version"
 USER node
 RUN --mount=type=cache,id=npm-cacache,target=/home/node/.npm/_cacache,uid=$USER_UID,gid=$USER_GID \
-    npm ci --ignore-scripts && npm run snyk-protect
+    npm ci --ignore-scripts
 ENV PATH="/opt/product-opener/node_modules/.bin:${PATH}"
+RUN snyk-protect
 
 COPY --chown=node:node html /opt/product-opener/html
 COPY --chown=node:node icons /opt/product-opener/icons
