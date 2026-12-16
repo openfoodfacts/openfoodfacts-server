@@ -1,0 +1,114 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "19023",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 3.5,
+         "id" : "en:whole-milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 62.5,
+         "percent_max" : 100,
+         "percent_min" : 25,
+         "text" : "volle melk",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19402",
+         "ecobalyse_proxy_id" : "2cced940-3abf-439d-b2f1-e6241ffb31fd",
+         "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
+         "fat_percent" : 35,
+         "id" : "en:cream",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 18.75,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "room",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "12736",
+         "ecobalyse_id" : "3f58df47-c0b2-4cf0-be16-da9d64934665",
+         "ecobalyse_name" : "Fromage à pâte dure Origine inconnue",
+         "fat_in_dry_matter_percent" : 48,
+         "id" : "en:gouda",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 9.375,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "Gouda",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "12999",
+         "ecobalyse_id" : "c137c5b5-ec74-45b5-a270-30cfe74f5924",
+         "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
+         "fat_in_dry_matter_percent" : 48,
+         "id" : "en:cheese",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 9.375,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "kaas",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegetarian" : [
+         "en:gouda",
+         "en:cheese"
+      ],
+      "en:non-vegan" : [
+         "en:whole-milk",
+         "en:cream",
+         "en:gouda",
+         "en:cheese"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:maybe-vegetarian"
+   ],
+   "ingredients_lc" : "nl",
+   "ingredients_n" : 4,
+   "ingredients_n_tags" : [
+      "4",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:whole-milk",
+      "en:cream",
+      "en:gouda",
+      "en:cheese"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:whole-milk",
+      "en:milk",
+      "en:dairy",
+      "en:cream",
+      "en:gouda",
+      "en:cheese"
+   ],
+   "ingredients_text" : "volle melk met een vetgehalte van 3,5%, room 35% vet, Gouda 48+, kaas 48% vet i.d.s.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 4,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 4,
+   "lc" : "nl",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

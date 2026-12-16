@@ -42,6 +42,13 @@ my $tests_ref = [
 		expected_status_code => 400,
 	},
 	{
+		test_case => 'patch-array-json-body',
+		method => 'PATCH',
+		path => '/api/v3/product/1234567890003',
+		body => '[]',
+		expected_status_code => 400,
+	},
+	{
 		test_case => 'patch-no-product',
 		method => 'PATCH',
 		path => '/api/v3/product/1234567890004',

@@ -1,0 +1,37 @@
+{
+   "categories_tags" : [
+      "en:beverages-and-beverages-preparations",
+      "en:plant-based-foods-and-beverages",
+      "en:beverages",
+      "en:plant-based-foods",
+      "en:legumes-and-their-products",
+      "en:dairy-substitutes",
+      "en:milk-substitutes",
+      "en:plant-based-beverages",
+      "en:plant-based-milk-alternatives",
+      "en:legume-based-drinks",
+      "en:soy-based-drinks"
+   ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "packaging" : {
+            "category" : "",
+            "ecs" : 7.373,
+            "id" : "0bdd4a5c-78ae-4e24-8158-f6b708391afa",
+            "name" : "Milk from cow, liquid (not concentrated), 1000g | Packaging System, N0, All, Brick {FR} U",
+            "name_fr" : "Brique multimatériaux pour lait - 1L"
+         }
+      }
+   },
+   "packagings" : [
+      {
+         "material" : "en:plastic",
+         "shape" : "en:bottle-cap"
+      },
+      {
+         "material" : "en:tetra-pak",
+         "shape" : "en:brick"
+      }
+   ],
+   "product_quantity" : 1000
+}

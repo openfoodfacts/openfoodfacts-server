@@ -2452,6 +2452,54 @@ my @tests = (
 			},
 		}
 	],
+	# Dried beans are in the en:seeds category (through en:legume-seeds),
+	# but pulses are not part of the fats, oils, nuts and seeds category
+	[
+		"dried-haricot-beans",
+		{
+			lc => "fr",
+			categories => "haricots blancs secs",
+			nutrition => {
+				input_sets => [
+					{
+						nutrients => {
+							"energy-kj" => {
+								unit => "kJ",
+								value => 437
+							},
+							fat => {
+								unit => "g",
+								value => 0.3
+							},
+							"saturated-fat" => {
+								unit => "g",
+								value => 0.1
+							},
+							sugars => {
+								unit => "g",
+								value => 0.7
+							},
+							salt => {
+								unit => "g",
+								value => 0.2
+							},
+							fiber => {
+								unit => "g",
+								value => 6.3
+							},
+							proteins => {
+								unit => "g",
+								value => 8.4
+							}
+						},
+						source => "packaging",
+						per => "100g",
+						preparation => "as_sold"
+					}
+				],
+			},
+		}
+	],
 );
 
 my $json = JSON->new->allow_nonref->canonical;
@@ -2474,6 +2522,52 @@ foreach my $test_ref (@tests) {
 }
 
 is(compute_nutriscore_grade(1.56, 1, 0), "c");
+
+# Tests for the fats, oils, nuts and seeds category of the 2023 Nutri-Score
+# The en:seeds category also contains cereal grains and pulses, which are not in this category.
+# Nuts and seeds are identified with the HS codes (wco_hs_heading:en and wco_hs_code:en) of the categories.
+my @fat_oil_nuts_seeds_tests = (
+	# [ lc, categories, expected result ]
+	["en", "olive oils", 1],
+	["en", "butters", 1],
+	["en", "walnuts", 1],
+	["en", "chestnuts", 0],
+	["en", "peanuts", 1],
+	["en", "peanut butters", 1],
+	["en", "flavoured peanut butters", 1],
+	["en", "sunflower seeds", 1],
+	["en", "roasted sunflower seeds", 1],
+	["en", "flax seeds", 1],
+	["en", "flax seed flours", 1],
+	["en", "chia seeds", 1],
+	["en", "pumpkin seeds", 1],
+	["en", "sesame seeds", 1],
+	["en", "hemp seeds", 1],
+	["en", "mixed seeds", 1],
+	["en", "tahini", 1],
+	["en", "sunflower seed butters", 1],
+	# cereal grains and pulses are under en:seeds, but are not oil seeds
+	["fr", "haricots blancs secs", 0],
+	["en", "lentils", 0],
+	["en", "chickpeas", 0],
+	["en", "soy beans", 0],
+	["en", "rices", 0],
+	["en", "quinoa", 0],
+	["en", "oat flakes", 0],
+	# starchy seeds and spices
+	["en", "lotus seeds", 0],
+	["en", "fennel seeds", 0],
+	["en", "cereal butters", 0],
+);
+
+foreach my $test_ref (@fat_oil_nuts_seeds_tests) {
+	my ($lc, $categories, $expected) = @$test_ref;
+	my $product_ref = {lc => $lc, categories => $categories};
+	compute_field_tags($product_ref, $lc, "categories");
+	is(is_fat_oil_nuts_seeds_for_nutrition_score($product_ref),
+		$expected, "is_fat_oil_nuts_seeds_for_nutrition_score for categories: $categories")
+		or diag(explain($product_ref->{categories_tags}));
+}
 
 # Tests for detecting possible improvements
 
