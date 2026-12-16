@@ -30,6 +30,9 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country"
+         ],
          "distribution" : "fresh",
          "ingredients" : [
             {
@@ -286,6 +289,7 @@
       "en:nutriscore-2021-same-as-2023",
       "en:nutriscore-2021-c-2023-c",
       "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-api-not-called",
       "en:forest-footprint-not-computed",
