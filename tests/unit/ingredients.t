@@ -2253,6 +2253,67 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'fat-content-sl',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"mleko (3,5% m.m.), smetana 30% mlečne maščobe, jogurt z najmanj 3,2% mlečne maščobe, sir 45% maščobe v suhi snovi, lešniki najmanj 13%",
+		}
+	],
+	[
+		'fat-content-sr',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"mleko (2,8% m.m.), pavlaka 20% mlečne masti, sir 45% masti u suvoj materiji, mleko sa 3,2% mlečne masti",
+		}
+	],
+	[
+		'fat-content-lt',
+		{
+			lc => "lt",
+			ingredients_text => "pienas (2,5% riebumo), grietinė 30% riebalų, sūris 45% riebalų sausosiose medžiagose"
+		}
+	],
+	[
+		'fat-content-lv',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"piens (2% tauku), krējums 30% tauku, siers 45% tauku sausnā, piens ar tauku saturu 3,2%"
+		}
+	],
+	[
+		'fat-content-et',
+		{
+			lc => "et",
+			ingredients_text =>
+				"piim (2,5% rasva), koor 35% rasva, juust 45% rasva kuivaines, piim rasvasisaldusega 3,5%"
+		}
+	],
+	[
+		'fat-content-sk',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"mlieko (3,5% tuku), smotana 33% tuku, syr (tuk v sušine 45%), mlieko s obsahom tuku 1,5%"
+		}
+	],
+	[
+		'fat-content-bg',
+		{
+			lc => "bg",
+			ingredients_text => "прясно мляко 3% масленост, сметана (30% мазнини), сирене 45% мазнини в сухото вещество"
+		}
+	],
+	[
+		'fat-content-nb',
+		{
+			lc => "nb",
+			ingredients_text => "melk (3,5% fett), fløte 38% fett, ost 45% fett i tørrstoff, melk med fettinnhold 1,5%"
+		}
+	],
+	[
 		'nb-frequent-unknown-ingredients',
 		{
 			lc => "nb",
