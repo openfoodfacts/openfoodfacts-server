@@ -700,4 +700,101 @@ is(
 	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
 }
 
+# Product revision history: clickable UUID deeplink for anonymous app users (moderators only)
+{
+	my @mock_changes = (
+		{
+			rev => 1,
+			t => 1797244265,
+			userid => 'stephane',
+			diffs => {fields => {add => ['product_name']}},
+			comment => 'regular edit',
+		},
+		{
+			rev => 2,
+			t => 1797244365,
+			userid => 'stephane',
+			app_uuid => '8dffad1f0ae3413e',
+			diffs => {fields => {change => ['product_name']}},
+			comment => 'logged-in app edit',
+		},
+		{
+			rev => 3,
+			t => 1797244465,
+			userid => 'kiliweb',
+			diffs => {fields => {change => ['brands']}},
+			comment => 'User : WjR3OExvb3M5dWNobU1Za29EUHJvdmtwN0p1SVh6MjNDZGdySVE9PQ',
+		},
+		{
+			rev => 4,
+			t => 1797244565,
+			userid => 'smoothie-app',
+			app_uuid => '8dffad1f0ae3413e',
+			diffs => {fields => {change => ['quantity']}},
+			comment => 'anonymous smoothie edit',
+		},
+	);
+
+	my $store_mock = mock 'ProductOpener::Display' => (
+		override => [
+			retrieve_object => sub {
+				return \@mock_changes;
+			},
+		],
+	);
+
+	my $history_product_ref = {
+		code => '3300000000001',
+		product_name => 'Test Product',
+		product_type => 'food',
+		rev => 4,
+	};
+
+	my $smoothie_slug = 'smoothie-app.8dffad1f0ae3413e';
+	my $yuka_slug = 'yuka.WjR3OExvb3M5dWNobU1Za29EUHJvdmtwN0p1SVh6MjNDZGdySVE9PQ';
+	my $smoothie_user_link = qq{<a href="/facets/editors/$smoothie_slug" lang="no_language">smoothie-app - user</a>};
+	my $smoothie_uuid_link = qq{<a href="/facets/editors/$smoothie_slug">8dffad1f0ae3413e</a>};
+
+	my $mod_html
+		= display_product_history({moderator => 1, lc => 'en', cc => 'world'}, '3300000000001', $history_product_ref);
+	like(
+		$mod_html,
+		qr{\Q$smoothie_user_link (UUID: \E\Q$smoothie_uuid_link)\E},
+		'moderator sees clickable UUID deeplink for anonymous smoothie-app edit'
+	);
+	like(
+		$mod_html,
+		qr{<a href="/facets/editors/\Q$yuka_slug\E" lang="no_language">yuka - user</a>},
+		'moderator sees clickable yuka.<uuid> editor link'
+	);
+	like(
+		$mod_html,
+		qr{<a href="/facets/editors/stephane" lang="no_language">stephane</a> \(UUID: 8dffad1f0ae3413e\)},
+		'logged-in user edit with app_uuid keeps plain-text UUID and regular user link'
+	);
+	like(
+		$mod_html,
+		qr{<a href="/facets/editors/stephane" lang="no_language">stephane</a>\s+Data},
+		'regular logged-in user revision link is preserved'
+	);
+
+	my $non_mod_html = display_product_history({moderator => 0, admin => 0, lc => 'en', cc => 'world'},
+		'3300000000001', $history_product_ref);
+	like(
+		$non_mod_html,
+		qr{\Q$smoothie_user_link (UUID: 8dffad1f0ae3413e)\E},
+		'non-moderator sees plain-text UUID without UUID deeplink'
+	);
+	unlike(
+		$non_mod_html,
+		qr{<a href="/facets/editors/smoothie-app\.8dffad1f0ae3413e">8dffad1f0ae3413e</a>},
+		'non-moderator does not get clickable UUID link'
+	);
+	like(
+		$non_mod_html,
+		qr{<a href="/facets/editors/stephane" lang="no_language">stephane</a>\s+Data},
+		'non-moderator sees regular user revision link without regressions'
+	);
+}
+
 done_testing();
