@@ -1,0 +1,100 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "19501",
+         "ecobalyse_id" : "c137c5b5-ec74-45b5-a270-30cfe74f5924",
+         "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
+         "fat_in_dry_matter_percent" : 45,
+         "id" : "en:quark",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 62.5,
+         "percent_max" : 80,
+         "percent_min" : 45,
+         "text" : "túró",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 2.8,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 23.75,
+         "percent_max" : 45,
+         "percent_min" : 10,
+         "text" : "tej",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "18100",
+         "ecobalyse_id" : "3d7f808b-77c5-4207-968d-feea6dfd9496",
+         "ecobalyse_name" : "Poudre de cacao par défaut -2025-",
+         "id" : "en:fat-reduced-cocoa-powder",
+         "is_in_taxonomy" : 1,
+         "percent" : 10,
+         "percent_estimate" : 13.75,
+         "percent_max" : 10,
+         "percent_min" : 10,
+         "text" : "zsírszegény kakaópor",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegetarian" : [
+         "en:quark"
+      ],
+      "en:non-vegan" : [
+         "en:quark",
+         "en:milk"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:maybe-vegetarian"
+   ],
+   "ingredients_lc" : "hu",
+   "ingredients_n" : 3,
+   "ingredients_n_tags" : [
+      "3",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:quark",
+      "en:milk",
+      "en:fat-reduced-cocoa-powder"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:quark",
+      "en:cheese",
+      "en:dairy",
+      "en:milk",
+      "en:fat-reduced-cocoa-powder",
+      "en:cocoa-powder",
+      "en:fat-reduced-cocoa",
+      "en:cocoa",
+      "en:plant"
+   ],
+   "ingredients_text" : "túró (zsírtartalom a szárazanyagban: 45%), tej (2,8% zsírtartalom), zsírszegény kakaópor 10%",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 10,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 86.25,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 3,
+   "lc" : "hu",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}
