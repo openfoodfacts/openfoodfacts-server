@@ -2208,7 +2208,7 @@ sub write_off_csv_file ($csv_file, $products_ref) {
 	foreach my $product_ref (
 		sort {
 			($b->{"sources_fields:org-gs1:publicationDateTime"} // $b->{"sources_fields:org-gs1:lastChangeDateTime"})
-				cmp($a->{"sources_fields:org-gs1:publicationDateTime"}
+				cmp ($a->{"sources_fields:org-gs1:publicationDateTime"}
 					// $a->{"sources_fields:org-gs1:lastChangeDateTime"})
 		} @$products_ref
 		)
