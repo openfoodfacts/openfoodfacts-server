@@ -212,7 +212,8 @@ sub update_tags_fields ($request_ref, $product_ref, $field, $add_to_existing_tag
 
 	my $request_body_ref = $request_ref->{body_json};
 	my $response_ref = $request_ref->{api_response};
-	my $source = get_source_for_site_and_org($request_ref->{org_id});
+	my $source = $options{users_tags_sources}{$request_ref->{user_id} // ''}
+		// get_source_for_site_and_org($request_ref->{org_id});
 
 	if (ref($value) ne 'ARRAY') {
 		add_error(

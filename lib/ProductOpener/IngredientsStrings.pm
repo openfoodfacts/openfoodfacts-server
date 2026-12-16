@@ -56,6 +56,7 @@ BEGIN {
 		$symbols_regexp
 
 		%may_contain_regexps
+		%may_contain_suffix_regexps
 		%contains_regexps
 		%contains_or_may_contain_regexps
 
@@ -69,11 +70,15 @@ BEGIN {
 		%per
 		$one_hundred_grams_or_ml
 		%of_finished_product
+		%non_ingredient_statements
 
 		%prepared_with
 		%min_regexp
 		%max_regexp
 		%ignore_strings_after_percent
+		%fat_content_strings
+		%including
+		%variable_proportions
 		%numbers_in_words_regexp
 
 		&convert_text_value_to_number
@@ -157,14 +162,15 @@ $symbols_regexp = join('|', @symbols);
 
 	en =>
 		"made in a facility that processes foods containing|made in a facility that handles|Produced in a factory handling|it may contain traces of|may contain traces of|may also contain|also may contain|possible traces|may be present|may contain|traces",
-	bg => "продуктът може да съдържа следи от|mоже да съдържа следи от|може да съдържа|може да съдържа следи от",
+	bg =>
+		"продуктът може да съдържа следи от|може да съдържа следи от|mоже да съдържа следи от|може да има следи от|може да има следи|може да съдържа",
 	bs => "može da sadrži",
 	ca => "pot contenir",
-	cs => "může obsahovat|může obsahovat stopy",
+	cs => "může obsahovat stopy|může obsahovat|muže obsahovat stopy|muže obsahovat|muze obsahovat stopy|muze obsahovat",
 	da =>
 		"produktet kan indeholde|kan også indeholde bestanddele fra|kan indeholde spor af|kan indeholde spor|eventuelle spor|kan indeholde|mulige spor",
 	de => "Kann enthalten|Kann Spuren|Spuren|Kann Anteile|Anteile|Kann auch|Kann|Enthält möglicherweise",
-	el => "Μπορεί να περιέχει ίχνη από",
+	el => "Μπορεί να περιέχει ίχνη από|Μπορεί να περιέχει|Μπορει να περιεχει",
 	es => "puede contener huellas de|puede contener trazas de|puede contener|trazas|traza",
 	et => "võib sisaldada vähesel määral|võib sisaldada|võib sisalda|osakesi",
 	fi =>
@@ -177,8 +183,9 @@ $symbols_regexp = join('|', @symbols);
 	is => "getur innihaldið leifar|gæti innihaldið snefil|getur innihaldið",
 	it =>
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
-	lt => "sudėtyje gali būti|Taip pat, gali būti|gali būti|dalių",
-	lv => "alergēni|kupātdesiņa var|pārpalikumi|produkts var|dalinas|sastāva var but|var saturé|var satur[ēé]t",
+	lt => "sudėtyje gali būti|Taip pat, gali būti|gali turėti|gali būti",
+	lv =>
+		"alergēni|iespējama šādu alergēnu klātbūtne|nevar izslēgt alergēnu|kupātdesiņa var|pārpalikumi|produkts var|dalinas|sastāva var but|var saturé|var ?satur[eēéë]t",
 	mk => "Производот може да содржи|може да содржи",
 	nl =>
 		"Dit product kan sporen van|bevat mogelijk sporen van|Kan sporen bevatten van|Kan sporen van|bevat mogelijk|sporen van|Geproduceerd in ruimtes waar|Kan ook",
@@ -188,14 +195,21 @@ $symbols_regexp = join('|', @symbols);
 		"może zawierać śladowe ilości|produkt może zawierać|może zawierać alergeny|może zawierać ślady|może zawierać|możliwa obecność|w produkcie możliwa obecność|wyprodukowano w zakładzie przetwarzającym|w zakładzie przetwarzane są również|w związku z używaniem w zakładzie",
 	pt => "pode conter vestígios de|pode conter",
 	ro => "poate con[țţt]ine urme de|poate con[țţt]ine|poate con[țţt]in|produsul poate conţine urme de",
-	ru => "Могут содержаться следы",
-	sk => "výrobok môže obsahovat|môže obsahovať",
-	sl => "lahko vsebuje sledi|lahko vsebuje sledove",
+	ru =>
+		"может содержать незначительное количество|может содержать остаточные следы|может содержать следовые количества|может содержать следы|может содержать|возможно наличие незначительного количества|возможно наличие незначительных количеств|возможно наличие следовых количеств|возможно наличие следов|возможно наличие|возможно незначительное содержание|возможно незначительное количество|возможно незначительное наличие|возможно незначительное присутствие|возможно присутствие незначительного количества|возможно присутствие следов|возможно содержание|могут содержаться незначительные следы|могут содержаться следы|возможность содержания в наших продуктах следов следующих аллергенов|на предприятии|при производстве не использовались",
+	sk => "výrobok môže obsahovat|môže obsahovať stopy|môže obsahovať",
+	sl => "lahko vsebuje sledi|lahko vsebuje sledove|lahko vsebujejo|lahko vsebuje",
 	sr =>
-		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|može da sadrži|može sadržati|može sadržavati",
+		"može da sadrži tragove|može da sadrži u tragovima|može sadržati u tragovima|može sadržati tragove|može sadrzati tragove|moguće je prisustvo|moguce je prisustvo|može da sadrži|može sadržati|može sadržavati",
 	sv =>
 		"denna produkt kan innet?h[åa]lla sp[åa]r av|kan innehålla små mängder|kan innehålla spår av|innehåller spår av|kan innehålla spår|kan innehålla",
+	tr => "eser miktarda|[iİ]z miktarda",
 );
+
+# Languages where the "may contain" statement comes after the allergens
+# e.g. Hungarian: "Földimogyorót, szóját és tejet tartalmazhat."
+# (for the languages in %may_contain_regexps, it comes before: "May contain peanuts")
+%may_contain_suffix_regexps = (hu => "tartalmazhat", tr => "[iİ]çerebilir",);
 
 %contains_regexps = (
 
@@ -204,12 +218,14 @@ $symbols_regexp = join('|', @symbols);
 	ca => "conté",
 	cs => "obsahují",
 	da => "indeholder",
+	de => "enthält(?! möglicherweise)",
 	es => "contiene",
 	et => "sisaldab",
-	fr => "contient",
+	fr => "contiennent|contient",
 	hr => "sadrže",
 	it => "contengono",
 	lt => "yra",
+	nb => "inneholder",
 	nl => "bevat",
 	pl => "zawiera|zawierają",
 	ro => "con[țţt]ine|con[țţt]in",
@@ -273,15 +289,27 @@ $symbols_regexp = join('|', @symbols);
 		["mind.", "mindestens"],
 		["min.", "mindestens"],
 		["max.", "maximal"],
+		# fat in dry matter: "Speisequark 40 % Fett i. Tr."
+		# (no final dot: the dot stays, it can end the ingredient: "Käse 45 % Fett i. Tr. Zutaten: ...")
+		["i. Tr", "in der Trockenmasse"],
 	],
 
-	es => [["vit.", "vitamina"], ["m.g.", "materia grasa"]],
+	es => [
+		["vit.", "vitamina"],
+		["m.g.", "materia grasa"],
+		# fat in dry matter: "queso (45% m.g. s/e.s.)"
+		["s/e.s", "sobre extracto seco"],
+		["e.s", "extracto seco"],
+	],
 
 	fi => [["mikro.", "mikrobiologinen"], ["mm.", "muun muassa"], ["sis.", "sisältää"], ["n.", "noin"],],
 
 	fr => [
 		["vit.", "Vitamine"],
 		["Mat. Gr.", "Matières Grasses"],
+		# fat content: "lait (3,6% M.G.)", fat in dry matter: "fromage à 45% MG sur E.S."
+		["M.G", "matières grasses"],
+		["E.S", "extrait sec"],
 		# Spoons in cooking recipes
 		["c. à s.", "cuillère à soupe"],
 		["c.à.s.", "cuillère à soupe"],
@@ -320,6 +348,8 @@ $symbols_regexp = join('|', @symbols);
 	],
 
 	it => [
+		# fat in dry matter: "formaggio 45% di grassi s.s."
+		["s.s", "sostanza secca"],
 		# minimum / maximum before a percent: "pomodoro min. 60%"
 		["min.", "minimo"],
 		["max.", "massimo"],
@@ -339,12 +369,16 @@ $symbols_regexp = join('|', @symbols);
 	],
 
 	nl => [
+		# fat in dry matter: "Goudse kaas 48% vet i.d.s."
+		["i.d.s", "in de droge stof"],
 		# minimum / maximum before a percent: "zout max. 1%"
 		["min.", "minimaal"],
 		["max.", "maximaal"],
 	],
 
 	pt => [
+		# fat content: "natas m.g. 35%" (the final dot is part of the abbreviation, the percent follows)
+		["m.g.", "matéria gorda"],
 		# minimum / maximum before a percent: "avelãs mín. 10%"
 		["mín.", "mínimo"],
 		["min.", "mínimo"],
@@ -361,6 +395,14 @@ $symbols_regexp = join('|', @symbols);
 	ru => [
 		["в/с", "высшего сорта"],    # or "высший сорт". = top grade, superfine. applied to flour.
 		["х/п", "хлебопекарная"],    # bakery/baking, also for flour.
+									 # fat content: "Творог м. д. ж. 9%"
+		["м.д.ж.", "массовая доля жира"],
+	],
+
+	sr => [
+		# minimum / maximum before a percent: "so max. 1.5%"
+		["min.", "minimum"],
+		["max.", "maksimum"],
 	],
 
 	sv => [
@@ -415,6 +457,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and = (
 	en => " and ",
+	bg => " и ",
 	br => " ha | hag ",
 	ca => " i ",
 	cs => " a ",
@@ -447,6 +490,7 @@ $symbols_regexp = join('|', @symbols);
 	sk => " a ",
 	sl => " in ",
 	sq => " dhe ",
+	sr => " i ",
 	sv => " och ",
 	tl => " at ",
 	tr => " ve ",
@@ -473,6 +517,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and_or = (
 	en => " and | or | and/or | and / or ",
+	bg => " и | или | и/или | и / или ",
 	da => " og | eller | og/eller | og / eller ",
 	de => " und | oder | und/oder | und / oder ",
 	es => " y | e | o | y/o | y / o ",
@@ -531,6 +576,15 @@ $one_hundred_grams_or_ml = '100\s*(?:g|gr|ml)';
 	sv => " sylt",
 );
 
+# Statements on the label that are not ingredients, removed from the ingredients list
+# e.g. "Содержит сахара природного (естественного) происхождения." (contains naturally occurring sugars)
+# groups need to be non-capturing: prefixed with (?:
+
+%non_ingredient_statements
+	= (ru =>
+		'содерж(?:ит|ат|атся)\s+(?:только\s+)?сахара\s+(?:только\s+)?(?:природного|естественного)\s*(?:\(\s*(?:природного|естественного)\s*\)\s*)?происхождения',
+	);
+
 =head1 FUNCTIONS
 
 =head2 init_percent_or_quantity_regexps($ingredients_lc) - initialize regular expressions needed for ingredients parsing
@@ -559,7 +613,7 @@ including localized strings like "minimum"
 	de => "min|min\.|mind\.|mindestens",
 	es => "min|min\.|mín|mín\.|mínimo|minimo|minimum",
 	fr => "min|min\.|mini|minimum",
-	hr => "min|min\.|mini|minimum",
+	hr => "min|min\.|mini|minimum|najmanje",
 	hu => "min|min\.|minimum|legalább",
 	it => "min|min\.|minimo|minima",
 	nb => "min\.|minimum",
@@ -567,8 +621,10 @@ including localized strings like "minimum"
 	nn => "min\.|minimum",
 	no => "min\.|minimum",
 	pl => "min|min\.|minimum",
+	ru => "не менее|минимум",
 	pt => "min|min\.|mín|mín\.|mínimo|minimo|no mínimo",
 	ro => "min|min\.|minim|minimum",
+	sr => "min|min\.|minimum|najmanje",
 	sv => "minimum|minst",
 );
 
@@ -580,7 +636,7 @@ including localized strings like "minimum"
 	de => "max|max\.|maximal|höchstens",
 	es => "max|max\.|máximo",
 	fr => "max|max\.|maxi|maximum",
-	hr => "max|max\.|maxi|maximum",
+	hr => "max|max\.|maxi|maximum|maksimum|najviše",
 	hu => "max|max\.|maximum|legfeljebb",
 	it => "max|max\.|massimo|massima",
 	nb => "maks\.|maksimum",
@@ -590,6 +646,7 @@ including localized strings like "minimum"
 	pl => "max|max\.|maximum",
 	pt => "max|max\.|máx|máx\.|máximo|maximo",
 	ro => "max|max\.|maxim|maximum",
+	sr => "max|max\.|maksimum|najviše",
 	sv => "max|maximum|högst",
 );
 
@@ -602,8 +659,247 @@ including localized strings like "minimum"
 	es => "(?:en el chocolate(?: con leche)?)",
 	fi => "jauhojen määrästä",
 	fr => "(?:dans le chocolat(?: (?:blanc|noir|au lait))?)|(?:du poids total|du poids)",
-	sv => "fetthalt",
+	it => "(?:sul|del|nel) prodotto finito",    # "farina di mais 7% sul prodotto finito"
 );
+
+=head2 %fat_content_strings
+
+Words used to state the fat content of an ingredient, by language, used by
+extract_fat_content_from_ingredient() in Ingredients.pm.
+
+e.g. "lait à 3,5 % de matières grasses", "Vollmilch 3,5 % Fett", "cream (35% fat)",
+"Speisequark 40 % Fett i. Tr.", "Творог массовая доля жира 9%"
+
+Each language can have:
+
+=over
+
+=item fat - words for fat, that can follow the percent: "3,5 % Fett", "35% fat"
+
+=item fat_content - words that say that the number is a fat content: "Fettgehalt", "vetgehalte"
+
+They can be before or after the percent: "Fettgehalt 3,5 %", "3,5 % Fettgehalt"
+
+=item with - words that link the ingredient and its fat content: "à", "with", "mit", "con"
+
+=item of - words between the percent and the fat words: "de", "of", "di"
+
+=item dry_matter - words that say that the fat content is in dry matter: "i. Tr.", "sur extrait sec"
+
+=item dry_matter_plus - 1 if "48+" is a fat in dry matter content (Dutch and Danish cheeses)
+
+=item min - words for a minimum, in addition to %min_regexp: "au moins 3,8 %"
+
+=item max - words for a maximum, in addition to %max_regexp: "moins de 15 %"
+
+=item reduced - words for "reduced", that make a fat content word part of the name of the ingredient
+
+"kakaový prášek se sníženým obsahem tuku 10%" is 10% of fat reduced cocoa powder
+
+=back
+
+All values are regexps, groups need to be non-capturing.
+Dotted abbreviations (e.g. "i. Tr.", "м. д. ж.") are expanded with %abbreviations
+before the text is split, as ". " is an ingredients separator.
+
+=cut
+
+%fat_content_strings = (
+	bg => {
+		fat => "мазнини|масленост",
+		fat_content => "масленост",
+		with => "с",
+		dry_matter => "в сухото вещество",
+	},
+	ca => {
+		fat => "mat[eè]ria grassa|greix",
+		with => "amb|a",
+		of => "de",
+		dry_matter => "sobre (?:l'?)?extracte sec",
+	},
+	cs => {
+		fat => "tuku",
+		fat_content => "obsah(?:em)? tuku|tuk(?= v sušině)",
+		with => "s|se",
+		reduced => "sn[ií]žen\\p{L}*",
+		dry_matter => "v sušině",
+	},
+	da => {
+		fat => "fedt|mælkefedt",
+		fat_content => "fedtindhold",
+		with => "med",
+		dry_matter => "i tørstof(?:fet)?",
+		dry_matter_plus => 1,
+	},
+	de => {
+		fat => "Fett",
+		fat_content => "Fettgehalt|Fettanteil|Fett(?= in der Trockenmasse)",
+		with => "mit",
+		reduced => "reduziert\\p{L}*|vermindert\\p{L}*",
+		dry_matter => "in der Trockenmasse",
+		dry_matter_plus => 1,
+	},
+	el => {
+		fat => "λιπαρά|λιπαρών|λίπος",
+		with => "με",
+		dry_matter => "επί ξηρού|στην ξηρά ουσία",
+	},
+	en => {
+		fat => "fat|milk ?fat|butter ?fat",
+		fat_content => "fat content",
+		with => "with",
+		reduced => "reduced",
+		max => "less than|not more than",
+		of => "of",
+		dry_matter => "(?:in|on) (?:the )?dry matter|fdm",
+	},
+	es => {
+		fat => "materia grasa(?: láctea)?|grasa|m\\.g\\.?",
+		fat_content => "contenido (?:en|de) grasa|contenido graso",
+		with => "con|al|a",
+		of => "de",
+		dry_matter => "(?:sobre|en) (?:el )?extracto seco|(?:sobre|en) (?:la )?materia seca|(?:s/|/)?e\\.s\\.?",
+	},
+	et => {
+		fat => "rasva|rasvasisaldus(?:ega)?",
+		fat_content => "rasvasisaldus(?:ega)?",
+		dry_matter => "kuivaines",
+	},
+	fi => {
+		fat => "rasvaa|rasva",
+		fat_content => "rasvapitoisuus",
+		dry_matter => "kuiva-aineessa|kuiva-aineesta",
+	},
+	fr => {
+		fat => "mati[èe]res?\\s+grasses?(?:\\s+laiti[èe]res?)?|m\\.?\\s?g\\.?",
+		fat_content => "(?:taux|teneur) (?:de|en) mati[èe]res? grasses?",
+		with => "à|a|avec|soit",
+		min => "au moins",
+		max => "moins de",
+		of => "de|d'",
+		dry_matter =>
+			"sur (?:l'?)?extrait sec|sur (?:la )?mati[èe]re s[èe]che|dans (?:l'?)?extrait sec|(?:s/|/)?e\\.?s\\.?",
+	},
+	hr => {
+		fat => "mliječne masti|masti|m\\.m\\.?",
+		fat_content => "udio (?:mliječne )?masti",
+		with => "sa|s",
+		dry_matter => "u suhoj tvari",
+	},
+	hu => {
+		fat => "zsír|zsírtartalom|zsírtartalmú|zsírtartalommal",
+		fat_content => "zsírtartalom|zsírtartalmú|zsírtartalommal",
+		min => "legalább",
+		dry_matter => "(?:a )?szárazanyagban",
+	},
+	it => {
+		fat => "grassi|grasso|materia grassa",
+		fat_content => "contenuto di grassi|tenore di grassi",
+		with => "con|al|a",
+		of => "di",
+		reduced => "ridott\\p{L}*",
+		dry_matter => "(?:sulla|nella) sostanza secca|(?:sull'|nell')?estratto secco|s\\.s\\.?",
+	},
+	lt => {
+		fat => "riebumo|riebalų",
+		fat_content => "riebumas|riebumo",
+		dry_matter => "sausosiose medžiagose",
+	},
+	lv => {
+		fat => "tauku",
+		fat_content => "tauku saturs|tauku saturu",
+		with => "ar",
+		reduced => "samazināt\\p{L}*",
+		dry_matter => "sausnā",
+	},
+	nb => {
+		fat => "fett",
+		fat_content => "fettinnhold",
+		with => "med",
+		dry_matter => "i tørrstoff(?:et)?",
+	},
+	nl => {
+		fat => "vet",
+		fat_content => "vetgehalte(?: van)?",
+		with => "met(?: een)?",
+		dry_matter => "in de droge stof",
+		dry_matter_plus => 1,
+	},
+	pl => {
+		fat => "tłuszczu|tłuszcz",
+		fat_content => "zawartoś(?:ć|ci) tłuszczu",
+		reduced => "obniżon\\p{L}*",
+		with => "o|z",
+		dry_matter => "w suchej masie",
+	},
+	pt => {
+		fat => "gordura|mat[ée]ria gorda|m\\.\\s?g\\.?",
+		fat_content => "teor de gordura|m\\.\\s?g\\.?|mat[ée]ria gorda",
+		with => "com|a",
+		of => "de",
+		dry_matter => "(?:no|sobre o) extrato seco|(?:na|sobre a) mat[ée]ria seca|(?:s/|/)?e\\.s\\.?",
+	},
+	ro => {
+		fat => "gr[ăa]sime",
+		fat_content => "con[țţt]inut de gr[ăa]sime",
+		reduced => "redus\\p{L}*|sc[ăa]zut\\p{L}*",
+		with => "cu",
+		dry_matter => "(?:[îi]n|din) substan[țţt]a usc[ăa]t[ăa]",
+	},
+	ru => {
+		fat => "жира|жирности",
+		fat_content => "массов\\p{L}*\\s+дол\\p{L}*\\s+жира|жирност\\p{L}*",
+		with => "с",
+		reduced => "пониженн\\p{L}*|сниженн\\p{L}*",
+		dry_matter => "в сухом веществе|в пересч[её]те на сухое вещество",
+	},
+	sk => {
+		fat => "tuku",
+		fat_content => "obsah(?:om)? tuku|tuk(?= v sušine)",
+		with => "s|so",
+		reduced => "zn[ií]žen\\p{L}*",
+		dry_matter => "v sušine",
+	},
+	sl => {
+		fat => "maščobe|mlečne maščobe|m\\.m\\.?",
+		fat_content => "vsebnost(?:jo)? (?:mlečne )?maščob[ea]?",
+		with => "z|s",
+		reduced => "zmanjšan\\p{L}*",
+		min => "najmanj",
+		dry_matter => "v suhi snovi",
+	},
+	sr => {
+		fat => "mlečne masti|masti",
+		fat_content => "udeo (?:mlečne )?masti",
+		with => "sa|s",
+		dry_matter => "u suvoj materiji",
+	},
+	uk => {
+		fat => "жиру|жирності",
+		fat_content => "масов\\p{L}*\\s+част\\p{L}*\\s+(?:молочного\\s+)?жиру|жирніст\\p{L}*",
+		with => "з|із",
+		reduced => "знижен\\p{L}*",
+		dry_matter => "(?:у|в) сухій речовині",
+	},
+	sv => {
+		fat => "fett|fetthalt",
+		fat_content => "fetthalt",
+		with => "med",
+		dry_matter => "i torrsubstans(?:en)?",
+	},
+);
+
+# Words for "including" that introduce sub-ingredients of the preceding ingredient
+# e.g. "vürtsid (sh sinep)" -> "vürtsid (sinep)"
+# groups need to be non-capturing: prefixed with (?:
+
+%including = (et => 'sh\.?',);
+
+# "In variable proportions", removed from the ingredients list
+# e.g. "taimsed rasvad muutuvas suhtes (palmi, kookose)" -> "taimsed rasvad (palmi, kookose)"
+# groups need to be non-capturing: prefixed with (?:
+
+%variable_proportions = (et => '(?:muutuvas|varieeruvas) suhtes',);
 
 # Numbers from 1 to 12 in words, as regexps: the first element is 1, the second is 2 etc.
 # Used to parse "a pinch of salt", "une pincée de sel", "deux carottes" etc.
@@ -694,8 +990,14 @@ my @UNIT_MASS_NUMERATORS = ('mg', 'mcg', 'µg', 'ug', 'g');
 # ingredient-list and sentence parsing.
 # Colony-forming units: UFC / CFU
 my @UNIT_ACTIVITY_NUMERATORS = ('i\.?u', 'u\.?i', 'i\.?e', 'ufc', 'cfu');
-# Denominators after solidus (100 g before bare g)
-my @UNIT_DENOMINATORS = ('100\s*g', 'kg', 'g');
+# Denominators after solidus (100 g before bare g, 100 ml before ml):
+# per mass (mg/kg, UFC/g) and per volume (mineral water "Calcium 80 mg/l",
+# "Extraktgehalt: 1,2 g/l", "UFC/ml"). Without the volume denominators the
+# solidus splits the list and leaves an orphan "l" ingredient.
+my @UNIT_DENOMINATORS = ('100\s*g', '100\s*ml', 'kg', 'g', 'ml', 'cl', 'dl', 'l');
+# A denominator must not be the start of a longer word ("g/lait", "mg/litre")
+# or of an elided article ("hareng/l'huile")
+my $UNIT_DENOMINATOR_END_REGEXP = '(?![\p{L}\'\N{U+2019}])';
 
 =head2 _compound_unit_regexp_alternatives ()
 
@@ -710,7 +1012,8 @@ sub _compound_unit_regexp_alternatives() {
 	my @alternatives;
 	foreach my $numerator (@numerators) {
 		foreach my $denominator (@UNIT_DENOMINATORS) {
-			push @alternatives, $numerator . '\s*' . $UNIT_SOLIDUS_REGEXP . '\s*' . $denominator;
+			push @alternatives,
+				$numerator . '\s*' . $UNIT_SOLIDUS_REGEXP . '\s*' . $denominator . $UNIT_DENOMINATOR_END_REGEXP;
 		}
 	}
 	return @alternatives;
@@ -735,7 +1038,9 @@ sub protect_compound_unit_slashes ($text) {
 	my $denominators = join('|', @UNIT_DENOMINATORS);
 
 	# Only real solidus characters here (not U+2044): we replace them with U+2044.
+	# The numerator must start a token: "Sellerie/L-Cystein" is not "ie/l"
 	$text =~ s{
+		(?<!\p{L})
 		(
 			(?:$numerators)
 			\s*
@@ -744,6 +1049,7 @@ sub protect_compound_unit_slashes ($text) {
 			(?:$denominators)
 		)
 		\b
+		$UNIT_DENOMINATOR_END_REGEXP
 	}{
 		my $unit = $1;
 		$unit =~ s{(?:/|\N{U+FF0F})}{\N{U+2044}}g;
