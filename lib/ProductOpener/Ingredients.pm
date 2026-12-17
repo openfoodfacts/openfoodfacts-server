@@ -8145,7 +8145,7 @@ my %ingredients_categories_and_types = (
 				"stéarine de <type>"
 			],
 		},
-		# graisses: only fat names, a fat with no fat name stays unknown instead of becoming an oil
+		# graisses: fat names first, the oil only for a type with no fat name
 		{
 			categories => ['(?:graisse|stéarine|matière\s? grasse)s?' . $fr_oil_and_fat_modifiers,],
 			types => [@fr_oil_and_fat_types],
@@ -8154,7 +8154,9 @@ my %ingredients_categories_and_types = (
 				"graisse d'<type>",
 				"matière grasse de <type>",
 				"matière grasse d'<type>",
-				"stéarine de <type>"
+				"stéarine de <type>",
+				"huile de <type>",
+				"huile d'<type>"
 			],
 		},
 		# (natural) extract

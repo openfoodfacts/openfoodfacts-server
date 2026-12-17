@@ -1434,7 +1434,7 @@ my @tests = (
 		id => 'fr-oil-and-fat-lists',
 		lc => 'fr',
 		ingredients_text =>
-			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), huile végétale (palme)'
+			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
 	}
 );
 
