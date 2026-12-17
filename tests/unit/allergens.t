@@ -759,9 +759,9 @@ my @may_contain_parenthesis_tests = (
 		"sucre, cannelle. Peut contenir des traces de fruits à coque (noisettes, amandes) et de lait.",
 		["en:milk", "en:nuts"], 2
 	],
+	["id", "gula, garam. Dapat Mengandung: susu dan kacang tanah.", ["en:milk", "en:peanuts"], 2],
 	[
-		"id",
-		"gula, garam. Dapat mengandung: kacang pohon (kacang hazel, kacang mete), telur.",
+		"id", "gula, garam. Dapat mengandung: kacang pohon (kacang hazel, kacang mete), telur.",
 		["en:eggs", "en:nuts"], 2
 	],
 	[
@@ -807,7 +807,8 @@ is($nb_contains_ref->{unknown_ingredients_n}, 0, "nb inneholder: no unknown ingr
 my $id_contains_ref = {
 	lc => "id",
 	lang => "id",
-	ingredients_text_id => "cokelat hitam (mengandung susu), gula. Mengandung alergen, lihat daftar bahan yang dicetak tebal."
+	ingredients_text_id =>
+		"cokelat hitam (mengandung susu), gula. Mengandung alergen, lihat daftar bahan yang dicetak tebal."
 };
 compute_languages($id_contains_ref);
 extract_ingredients_from_text($id_contains_ref);
