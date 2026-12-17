@@ -708,6 +708,11 @@ my @may_contain_first_trace_tests = (
 		"gula, kakao bubuk. Mungkin mengandung kacang tanah, susu dan kedelai.",
 		["en:milk", "en:peanuts", "en:soybeans"]
 	],
+	[
+		"id",
+		"gula, garam. Dapat mengandung: telur, kacang hazel, dan kacang tanah.",
+		["en:eggs", "en:nuts", "en:peanuts"]
+	],
 	["id", "gula, garam. Diproduksi menggunakan peralatan yang juga memproses telur dan ikan.", ["en:eggs", "en:fish"]],
 	["is", "sykur, salt. Getur innihaldið hnetur í snefilmagni.", ["en:nuts"]],
 	[
@@ -816,6 +821,23 @@ detect_allergens_from_text($id_contains_ref);
 is($id_contains_ref->{allergens_tags}, ["en:milk"], "id mengandung: allergen");
 is($id_contains_ref->{unknown_ingredients_n}, 0, "id mengandung: no unknown ingredient")
 	or diag Dumper $id_contains_ref->{ingredients};
+
+# [ingredients text, expected allergens, expected traces]
+my @id_contains_tests = (
+	["cokelat hitam (mengandung alergen susu), gula.", ["en:milk"], []],
+	["gula, cokelat hitam. Tidak mengandung gluten.", [], []],
+	["gula, cokelat hitam. Mungkin mengandung serealia yang mengandung gluten dan susu.", [], ["en:gluten", "en:milk"]],
+);
+foreach my $test_ref (@id_contains_tests) {
+	my ($ingredients_text, $expected_allergens, $expected_traces) = @{$test_ref};
+	my $product_ref = {lc => "id", lang => "id", ingredients_text_id => $ingredients_text};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, $expected_allergens, "id contains: allergens - $ingredients_text")
+		or diag Dumper $product_ref->{ingredients};
+	is($product_ref->{traces_tags}, $expected_traces, "id contains: traces - $ingredients_text");
+}
 
 # French "contiennent" (plural of "contient", contains) is an allergen mention, not an ingredient
 # [ingredients text, expected allergens]

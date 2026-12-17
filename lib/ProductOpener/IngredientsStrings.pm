@@ -225,8 +225,9 @@ $symbols_regexp = join('|', @symbols);
 	et => "sisaldab",
 	fr => "contiennent|contient",
 	hr => "sadrže",
-	# not after "mungkin" / "dapat" / "bisa" (may contain)
-	id => "mengandung(?<!ungkin [Mm]engandung)(?<!apat [Mm]engandung)(?<!isa [Mm]engandung)(?: bahan)?(?: alergen)?",
+	# not after "mungkin" / "dapat" / "bisa" (may contain) or "tidak" (does not contain)
+	id =>
+		"mengandung(?<!\\b[Mm]ungkin [Mm]engandung)(?<!\\b[Dd]apat [Mm]engandung)(?<!\\b[Bb]isa [Mm]engandung)(?<!\\b[Tt]idak [Mm]engandung)(?: bahan)?(?: alergen)?",
 	it => "contengono",
 	lt => "yra",
 	nb => "inneholder",
