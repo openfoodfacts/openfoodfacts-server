@@ -6551,6 +6551,7 @@ sub normalize_vitamin ($lc, $a) {
 }
 
 my %vitamins_word = (
+	ar => "فيتامينات",
 	bg => "витамини",
 	ca => "vitamines",
 	cs => "vitamíny",
@@ -9479,13 +9480,13 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			my $allergens_in_parenthesis_regexp
 				= '(?:\s?\(_?(?:'
 				. $allergens_regexp
-				. ')_?\b(?:(?:,\s?|\s?\/\s?|'
+				. ')_?\b(?:(?:,\s?|\x{060C}\s?|\s?\/\s?|'
 				. $and
 				. ')_?(?:'
 				. $allergens_regexp
 				. ')_?\b)*\))?';
 			my $allergens_enumeration_regexp
-				= compiled_regexp('([^,-\.;\(\)\/]*)\b('
+				= compiled_regexp('([^,-\.;\(\)\/\x{060C}]*)\b('
 					. $contains_or_may_contain_regexp
 					. ')\b((:|\(|\[| |'
 					. $of
@@ -9494,7 +9495,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 					. $allergens_in_parenthesis_regexp
 					. '((\s)('
 					. $stopwords
-					. ')\b)*( |\/| \/ | - |,|, |'
+					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|'
 					. $and . '|'
 					. $of . '|'
 					. $and_of
@@ -10440,7 +10441,7 @@ sub detect_allergens_from_text ($product_ref) {
 			# match at least 3 characters so that we don't match the separator
 			# Farine de blé 97% -> make numbers be separators
 			$text
-				=~ s/(^| - |_|\(|\[|\)|\]|,|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
+				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
 
 			# some allergens can be recognized in multiple ways.
 			# e.g. _CELERY_ -> <span class="allergen"><span class="allergen"><span class="allergen">CELERI</span></span></span>
