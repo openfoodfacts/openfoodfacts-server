@@ -58,7 +58,9 @@ BEGIN {
 		%may_contain_regexps
 		%may_contain_suffix_regexps
 		%contains_regexps
+		%contains_suffix_regexps
 		%contains_or_may_contain_regexps
+		%contains_or_may_contain_suffix_regexps
 
 		%abbreviations
 		%of
@@ -235,6 +237,15 @@ $symbols_regexp = join('|', @symbols);
 %contains_or_may_contain_regexps = (
 	allergens => \%contains_regexps,
 	traces => \%may_contain_regexps,
+);
+
+# Languages where the "contains" statement comes after the allergens
+# e.g. Turkish: "Buğday unu (gluten içerir)"
+%contains_suffix_regexps = (tr => "[iİ]çerir",);
+
+%contains_or_may_contain_suffix_regexps = (
+	allergens => \%contains_suffix_regexps,
+	traces => \%may_contain_suffix_regexps,
 );
 
 # Abbreviations that contain dots.

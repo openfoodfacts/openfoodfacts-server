@@ -639,6 +639,16 @@ my @tests = (
 			ingredients_text_et =>
 				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
 		}
+	],
+	# Turkish: "içerir" (contains) after the allergens, also in a parenthesis after an ingredient
+	[
+		'tr-contains-suffix',
+		{
+			lc => "tr",
+			lang => "tr",
+			ingredients_text_tr =>
+				"Buğday unu (gluten içerir), şeker, aroma vericiler (süt içerir). Yer fıstığı ve soya içerir. Fenilalanin kaynağı içerir. Bu ürün 8 porsiyon içerir."
+		}
 	]
 );
 
