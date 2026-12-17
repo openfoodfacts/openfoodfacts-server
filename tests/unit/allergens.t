@@ -751,6 +751,8 @@ my @may_contain_first_trace_tests = (
 		["en:eggs", "en:nuts", "en:sesame-seeds"]
 	],
 	["tr", "Şeker, kakao yağı. İz miktarda süt içerebilir.", ["en:milk"]],
+	["ar", "سكر، ملح. قد يحتوي على آثار من الحليب و البندق.", ["en:milk", "en:nuts"]],
+	["ar", "دقيق القمح، سكر. يحتوي على: الحليب. قد يحتوي على الفول السوداني.", ["en:peanuts"]],
 );
 
 foreach my $test_ref (@may_contain_first_trace_tests) {
@@ -762,6 +764,30 @@ foreach my $test_ref (@may_contain_first_trace_tests) {
 	detect_allergens_from_text($product_ref);
 
 	is($product_ref->{traces_tags}, $expected_traces, "first allergen after may contain is a trace ($lc)");
+}
+
+# Allergens of an Arabic "contains" list separated by Arabic commas
+{
+	my $product_ref = {lc => "ar", lang => "ar", ingredients_text_ar => "سكر. يحتوي على: قمح، غلوتين، حليب."};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, ["en:gluten", "en:milk"], "Arabic comma separates allergens (ar)");
+}
+
+# Arabic "contains" statement after a colon, and allergens between Arabic commas in the ingredients list
+{
+	my $product_ref
+		= {lc => "ar", lang => "ar", ingredients_text_ar => "سكر، حليب، ملح. مسببات الحساسية: يحتوي على السمسم."};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, ["en:milk", "en:sesame-seeds"], "contains statement after a colon (ar)");
+	like(
+		$product_ref->{ingredients_text_with_allergens_ar},
+		qr/<span class="allergen">حليب<\/span>/,
+		"allergen between Arabic commas (ar)"
+	);
 }
 
 # A list in parentheses inside a "may contain" sentence belongs to the traces, not to the ingredient before it
