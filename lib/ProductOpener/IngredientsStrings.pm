@@ -180,6 +180,8 @@ $symbols_regexp = join('|', @symbols);
 	hr =>
 		"mogući ostaci|mogući sadržaj|mogući tragovi|može sadržavati|može sadržavati alergene u tragovima|može sadržavati tragove|može sadržavati u tragovima|može sadržati|može sadržati tragove|proizvod može sadržavati|proizvod može sadržavati tragove",
 	hu => "nyomokban|tartalmazhat",
+	id =>
+		"diproduksi menggunakan peralatan yang juga memproses|mungkin mengandung alergen|dapat mengandung alergen|mungkin mengandung|dapat mengandung|bisa mengandung",
 	is => "getur innihaldið leifar|gæti innihaldið snefil|getur innihaldið",
 	it =>
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
@@ -223,6 +225,8 @@ $symbols_regexp = join('|', @symbols);
 	et => "sisaldab",
 	fr => "contiennent|contient",
 	hr => "sadrže",
+	# not after "mungkin" / "dapat" / "bisa" (may contain)
+	id => "mengandung(?<!ungkin [Mm]engandung)(?<!apat [Mm]engandung)(?<!isa [Mm]engandung)(?: bahan)?(?: alergen)?",
 	it => "contengono",
 	lt => "yra",
 	nb => "inneholder",
