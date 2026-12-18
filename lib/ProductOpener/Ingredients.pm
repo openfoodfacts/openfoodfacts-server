@@ -9511,24 +9511,30 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		}
 	}
 
-	# Traces statements where the "may contain" words come after the allergens
+	# Allergens and traces statements where the "contains" or "may contain" words come after the allergens
 	# e.g. Hungarian: Nyomokban földimogyorót, dióféléket és glutént tartalmazhat.
-	if ((defined $may_contain_suffix_regexps{$ingredients_lc}) and (defined $allergens_regexps{$ingredients_lc})) {
+	# e.g. Turkish: Buğday unu (gluten içerir)
+	foreach my $allergens_type ("allergens", "traces") {
+
+		my $suffix_regexp = $contains_or_may_contain_suffix_regexps{$allergens_type}{$ingredients_lc};
+		next if ((not defined $suffix_regexp) or (not defined $allergens_regexps{$ingredients_lc}));
 
 		my $allergens_regexp = $allergens_regexps{$ingredients_lc};
-		my $suffix_regexp = $may_contain_suffix_regexps{$ingredients_lc};
-		my $prefix_regexp = $may_contain_regexps{$ingredients_lc} || "";
+		my $prefix_regexp = $contains_or_may_contain_regexps{$allergens_type}{$ingredients_lc} || "";
 
-		# optional "may contain" words before the list, then the allergens, then the "may contain" suffix
+		# optional "contains" or "may contain" words before the list, then the allergens, then the suffix
 		my $separators = '(?: |\/| \/ | - |,|, |' . $and . '|' . $of . '|' . $and_of . ')+';
 		my $list_regexp = '((?:(?:' . $allergens_regexp . ')' . $separators . ')*(?:' . $allergens_regexp . '))';
 		# the statement must start the text or a sentence (not after a comma), otherwise the list would
 		# grow back over the ingredients that come before it: sugar, milk, peanuts may contain
-		my $prefix_part_regexp = '(^\s*|[.;:]\s+)(?:(?:' . $prefix_regexp . ')\s+)?';
+		# a "contains" statement may also qualify an ingredient in parenthesis: wheat flour (contains gluten)
+		my $start_regexp = ($allergens_type eq "allergens") ? '(^\s*|[.;:]\s+|\(\s*)' : '(^\s*|[.;:]\s+)';
+		my $prefix_part_regexp = $start_regexp . '(?:(?:' . $prefix_regexp . ')\s+)?';
 		my $suffix_part_regexp = '\s+(?:' . $suffix_regexp . ')\b';
-		my $suffix_traces_regexp = compiled_regexp($prefix_part_regexp . $list_regexp . $suffix_part_regexp);
+		my $suffix_allergens_regexp = compiled_regexp($prefix_part_regexp . $list_regexp . $suffix_part_regexp);
 
-		$text =~ s/$suffix_traces_regexp/$1 . normalize_allergens_enumeration("traces",$ingredients_lc,"",$2,"")/eg;
+		$text
+			=~ s/$suffix_allergens_regexp/$1 . normalize_allergens_enumeration($allergens_type,$ingredients_lc,"",$2,"")/eg;
 		# we may have added an extra dot in order to make sure we have at least one
 		$text =~ s/\.\./\./g;
 	}
@@ -10411,6 +10417,12 @@ sub detect_allergens_from_text ($product_ref) {
 				$traces_regexp = $may_contain_regexps{$language};
 			}
 
+			# "contains" words after the allergens end the allergen: "Buğday unu (gluten içerir)"
+			my $contains_suffix_regexp = '';
+			if (defined $contains_suffix_regexps{$language}) {
+				$contains_suffix_regexp = '|\s+(?:' . $contains_suffix_regexps{$language} . ')\b';
+			}
+
 			$text =~ s/\&quot;/"/g;
 
 			# allergens between underscores
@@ -10440,7 +10452,7 @@ sub detect_allergens_from_text ($product_ref) {
 			# match at least 3 characters so that we don't match the separator
 			# Farine de blé 97% -> make numbers be separators
 			$text
-				=~ s/(^| - |_|\(|\[|\)|\]|,|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
+				=~ s/(^| - |_|\(|\[|\)|\]|,|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|$and|;|\.|\b($traces_regexp)\b$contains_suffix_regexp|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
 
 			# some allergens can be recognized in multiple ways.
 			# e.g. _CELERY_ -> <span class="allergen"><span class="allergen"><span class="allergen">CELERI</span></span></span>

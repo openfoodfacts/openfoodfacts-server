@@ -1429,6 +1429,13 @@ my @tests = (
 		id => 'tr-traces-suffix-only',
 		lc => 'tr',
 		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
+	},
+	# Turkish allergens: "içerir" after the allergens, in a parenthesis or at the start of a sentence
+	{
+		id => 'tr-contains-suffix',
+		lc => 'tr',
+		ingredients_text =>
+			'Buğday unu (Gluten İçerir), şeker. Süt ürünü ve soya proteini içerir. Bu ürün 8 porsiyon içerir.'
 	}
 );
 
