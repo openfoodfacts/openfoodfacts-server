@@ -100,7 +100,7 @@
         <div class="donate-intro">
           <h1>Pidetään ruokatietokanta avoimena ja ilmaisena kaikille.</h1>
           <span class="donate-need-tpl" hidden>Tarvitsemme vielä {amount} vuoden 2026 loppuun saattamiseksi!</span>
-          <p class="donate-lead">Open Food Facts on voittoa tavoittelematon yhdistys. Ei mainoksia, ei teollisuuden rahoitusta. 4,6 miljoonaa tuotetta, yli 300 sovellusta ja yli 100 tutkimusta luottavat siihen, ja vapaaehtoiset pitävät sen avoimena. Lahjoituksesi maksaa palvelimet ja yhden kehittäjän, ei mitään muuta.</p>
+          <p class="donate-lead">Open Food Facts on voittoa tavoittelematon. No ads, no industry money. 4.6 million products, 300+ apps and 100+ research papers rely on it, and volunteers keep it open. Your gift pays for servers and one engineer, nothing else.</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>kerätty {goal} tavoitteesta vuodelle 2026</span></div>
@@ -116,27 +116,24 @@
               <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">Kertalahjoitus</button>
             </div>
             <div class="donate-tiers" data-tier-set="recurring">
-              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>750 hakua kuukaudessa</small></button>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">Suosituin</span>&euro;5<small>1 250 hakua kuukaudessa</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2 500 hakua kuukaudessa</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>päivä palvelimia joka kuukausi</small></button>
+              <button type=\"button\" class=\"donate-tier\" data-amount=\"3\" aria-pressed=\"false\">&euro;3<small>750 hakua</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"5\" aria-pressed=\"true\"><span class=\"donate-pop\">Suosituin</span>&euro;5<small>1 250 hakua</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"10\" aria-pressed=\"false\">&euro;10<small>2 500 hakua</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"20\" aria-pressed=\"false\">&euro;20<small>päivä palvelimia</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Suosituin</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>päivä palvelimia</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Suosituin</span>&euro;50<small>12 500 hakua</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25 000 hakua</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50 000 hakua</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
-              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suggested</span>&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1 250 hakua</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2 500 hakua</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Suositeltu</span>&euro;20<small>päivä palvelimia</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12 500 hakua</small></button>
             </div>
             <div class="donate-orow">
               <label for="donate-other-input" hidden>Muu summa</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Muu summa" />
-              <label for="donate-cur" hidden>Currency</label>
+              <label for="donate-cur" hidden>Valuutta</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
             </div>
             <p class="donate-other-min" hidden>Vähintään {amount}</p>
@@ -153,14 +150,15 @@
                 <p>Lahjoituslomaketta ladataan.<br>Pääset siihen myös <a href="https://donorbox.org/help-open-food-facts-stay-afloat">napsauttamalla tästä</a>.</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">Seuraavaksi: nimesi ja sähköpostiosoitteesi, sitten maksusivu, jossa on myös Bancontact, Revolut Pay, Amazon Pay ja SEPA.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">Voit peruuttaa milloin tahansa.</span> Kuitti sähköpostilla.</p>
           </div>
         </div>
         <div class="donate-photo">
           <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Open Food Facts" />
           <div class="donate-photo-cap">
-            <b>Hankkeen taustatiimi</b> Pieni ydintiimi ja vapaaehtoiset ympäri maailmaa. Lahjoituksesi menee suoraan heille.
+            <b>The people behind it</b>
+            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
           </div>
           <div class="donate-trust">
             <span>Voittoa tavoittelematon yhdistys vuodesta 2012</span>

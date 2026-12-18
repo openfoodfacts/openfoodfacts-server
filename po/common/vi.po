@@ -403,9 +403,9 @@ msgctxt "android_apk_app_icon_alt_text"
 msgid "Android APK"
 msgstr ""
 
-# Please change GetItOnGooglePlay_Badge_Web_color_Vietnamese.svg to GetItOnGooglePlay_Badge_Web_color_<Language>.svg. check the url https://static.openfoodfacts.org/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_<Language>.svg . Note remove '<' and '>'. Also first letter of language should be capital.
+# Please change GetItOnGooglePlay_Badge_Web_color_English.svg to GetItOnGooglePlay_Badge_Web_color_<Language>.svg. check the url https://static.openfoodfacts.org/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_<Language>.svg . Note remove '<' and '>'. Also first letter of language should be capital.
 msgctxt "android_app_icon_url"
-msgid "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_Vietnamese.svg"
+msgid "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_English.svg"
 msgstr "/images/misc/playstore/img/latest/GetItOnGooglePlay_Badge_Web_color_Vietnamese.svg"
 
 msgctxt "android_app_icon_alt_text"
@@ -977,7 +977,7 @@ msgstr "Câu hỏi thường gặp"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr "/faq"
+msgstr ""
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1554,6 +1554,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Quay lại"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "Nhiệm vụ: "
@@ -1796,7 +1804,7 @@ msgstr "Lớp dinh dưỡng"
 # Do not translate
 msgctxt "nutriscore_p"
 msgid "Nutri-Score"
-msgstr "Nutri-Score"
+msgstr ""
 
 # Do not translate
 msgctxt "nutriscore_s"
@@ -3123,6 +3131,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d sản phẩm với %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "Cơ quan an toàn thực phẩm châu Âu (EFSA) đã xác định rằng không có nhóm dân số nào có hơn 5% thành viên có nguy cơ tiêu thụ nhiều hơn lượng uống hàng ngày chấp nhận được là <tag>."
@@ -3182,6 +3194,10 @@ msgstr "50% số người trở lên"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4186,17 +4202,17 @@ msgstr "Điểm dinh dưỡng"
 # Do not translate
 msgctxt "nutriscore_grade"
 msgid "Nutri-Score"
-msgstr "Nutri-Score"
+msgstr ""
 
 # This is not the Nutri-Score grade with letters, but the Nutri-Score number score used to compute the grade. Translate score but not Nutri-Score.
 msgctxt "nutriscore_score_producer"
 msgid "Nutri-Score score"
-msgstr "Nutri-Score"
+msgstr "Điểm Nutri-Score"
 
 # Do not translate
 msgctxt "nutriscore_grade_producer"
 msgid "Nutri-Score"
-msgstr "Nutri-Score"
+msgstr ""
 
 # free as in not costing something
 msgctxt "donate_free_and_independent"
@@ -4318,11 +4334,6 @@ msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Xin hãy quyên góp"
 
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr ""
-
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
 msgstr "Kiểm duyệt nền tảng của nhà sản xuất"
@@ -4372,19 +4383,19 @@ msgstr "Nhập Danh Mục"
 
 msgctxt "nutri_score_score_from_producer"
 msgid "Nutri-Score score from producer"
-msgstr "Nutri-Score từ nhà sản xuất"
+msgstr "Điểm Nutri-Score từ nhà sản xuất"
 
 msgctxt "nutri_score_score_calculated"
 msgid "Calculated Nutri-Score score"
-msgstr "Nutri-Score được tính"
+msgstr "Điểm Nutri-Score được tính"
 
 msgctxt "nutri_score_grade_from_producer"
 msgid "Nutri-Score grade from producer"
-msgstr "Nutri-Score từ nhà sản xuất"
+msgstr "Mức Nutri-Score từ nhà sản xuất"
 
 msgctxt "nutri_score_grade_calculated"
 msgid "Calculated Nutri-Score grade"
-msgstr "Nutri-Score được tính"
+msgstr "Mức Nutri-Score được tính"
 
 msgctxt "scanned_code"
 msgid "Scanned code"
@@ -4735,7 +4746,7 @@ msgstr "Chất lượng dinh dưỡng"
 
 msgctxt "attribute_nutriscore_name"
 msgid "Nutri-Score"
-msgstr "Nutri-Score"
+msgstr ""
 
 msgctxt "attribute_nutriscore_setting_name"
 msgid "Good nutritional quality (Nutri-Score)"
@@ -4986,7 +4997,7 @@ msgstr "Môi trường"
 
 msgctxt "attribute_environmental_score_name"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "attribute_environmental_score_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -4999,7 +5010,7 @@ msgstr "Điểm Xanh (Green-Score) là thang điểm đánh giá môi trường 
 # Note: the Eco-Score is renamed to Green-Score, but we keep the ecoscore identifier as it is stored in clients
 msgctxt "attribute_ecoscore_name"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "attribute_ecoscore_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5198,12 +5209,12 @@ msgstr "Tác động môi trường"
 # Numerical score for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_score"
 msgid "Green-Score score"
-msgstr "Green-Score"
+msgstr "Điểm số Green-Score"
 
 # Letter grade from A to E for the Green-Score (do not translate Green-Score)
 msgctxt "environmental_score_grade"
 msgid "Green-Score grade"
-msgstr "Green-Score"
+msgstr "Xếp hạng Green-Score"
 
 # do not translate Green-Score
 msgctxt "environmental_score_calculation_details"
@@ -5250,15 +5261,15 @@ msgstr "Thiếu thông tin dinh dưỡng cho sản phẩm đã chế biến"
 
 msgctxt "ecoscore_p"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "ecoscore_s"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "environmental_score_p"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "environmental_score_s"
 msgid "Green-Score"
@@ -5737,7 +5748,7 @@ msgstr "Một số dữ liệu cho sản phẩm của %s đến từ %s."
 
 msgctxt "data_source_database_note_about_the_producers_platform"
 msgid "Manufacturers can use the Open Food Facts <a href=\"<producers_platform_url>\">free plaform for producers</a> to access and complete this data, and to obtain reports, analysis and product improvements opportunities (e.g. better Nutri-Score)."
-msgstr "Các nhà sản xuất có thể sử dụng <a href=\"<producers_platform_url>\"> nền tảng miễn phí dành cho các nhà sản xuất</a> của Open Food Facts để truy cập và hoàn thành dữ liệu này, đồng thời có thêm các báo cáo, phân tích và cơ hội cải tiến sản phẩm (ví dụ: Nutri-Score tốt hơn)."
+msgstr "Các nhà sản xuất có thể sử dụng <a href=\"<producers_platform_url>\">nền tảng miễn phí dành cho các nhà sản xuất</a> của Open Food Facts để truy cập và hoàn thành dữ liệu này, đồng thời có thêm các báo cáo, phân tích và cơ hội cải tiến sản phẩm (ví dụ: Nutri-Score tốt hơn)."
 
 # variable names between { } must not be translated
 msgctxt "f_data_source_database_provider"
@@ -5926,7 +5937,7 @@ msgstr "Thông tin về bao bì của sản phẩm này không đủ chính xác
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
 msgid "For a more precise calculation of the Green-Score, you can modify the product page and add them."
-msgstr "Để tính toán chính xác hơn Green-Score, bạn có thể chỉnh sửa và bổ sung thêm trang thông tin về sản phẩm."
+msgstr "Để tính toán chính xác hơn Green-Score, bạn có thể sửa đổi và thêm trang thông tin sản phẩm."
 
 # duplicate
 msgctxt "environmental_score_edit_for_more_precise_environmental_score"
@@ -6316,6 +6327,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score không áp dụng cho danh mục sản phẩm này."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "Danh mục của sản phẩm phải được xác định để tính Nutri-Score."
@@ -6643,6 +6659,102 @@ msgstr "Chuẩn bị"
 msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "Tổng cộng"
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -8287,6 +8399,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr ""
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr ""
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr ""
@@ -8390,3 +8506,4 @@ msgstr ""
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr ""
+

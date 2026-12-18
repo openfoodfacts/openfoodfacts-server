@@ -99,6 +99,7 @@ BEGIN {
 		&generate_query_cache_key
 
 		&process_template
+		&donate_link
 
 		@search_series
 
@@ -125,6 +126,7 @@ BEGIN {
 
 use vars @EXPORT_OK;
 
+use Scalar::Util qw(looks_like_number);
 use ProductOpener::HTTP
 	qw(set_http_response_header write_http_response_headers get_http_request_header extension_and_query_parameters_to_redirect_url redirect_to_url single_param request_param create_user_agent);
 use ProductOpener::Store qw(get_string_id_for_lang retrieve retrieve_object);
@@ -141,7 +143,7 @@ use ProductOpener::Ingredients qw(flatten_sub_ingredients);
 use ProductOpener::Products qw(:all);
 use ProductOpener::Missions qw(:all);
 use ProductOpener::MissionsConfig qw(:all);
-use ProductOpener::URL qw(format_subdomain get_owner_pretty_path);
+use ProductOpener::URL qw(format_subdomain get_owner_pretty_path get_producers_platform_url);
 use ProductOpener::Data qw(:all);
 use ProductOpener::Numbers qw/$number_regexp/;
 use ProductOpener::Text
@@ -408,6 +410,20 @@ $images_subdomain = format_subdomain('images');
 
 =head1 FUNCTIONS
 
+=head2 donate_link ( $request_ref )
+
+Returns the donate page URL on the host of the request. On Android, a link to another host of the same domain
+is opened in the app, which cannot show the donate page.
+
+=cut
+
+sub donate_link ($request_ref) {
+	my $link = lang("donate_link");
+	my $formatted_subdomain = $request_ref->{formatted_subdomain};
+	$link =~ s{^https?://[^/]+\.\Q$server_domain\E(?=/)}{$formatted_subdomain} if $formatted_subdomain;
+	return $link;
+}
+
 =head2 process_template ( $template_filename , $template_data_ref , $result_content_ref, $request_ref = {} )
 
 Add some functions and variables needed by many templates and process the template with template toolkit.
@@ -428,6 +444,7 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{static_subdomain} = $static_subdomain;
 	$template_data_ref->{images_subdomain} = $images_subdomain;
 	$template_data_ref->{formatted_subdomain} = $request_ref->{formatted_subdomain};
+	$template_data_ref->{donate_link} = donate_link($request_ref);
 	(not defined $template_data_ref->{user_id}) and $template_data_ref->{user_id} = $User_id;
 	#12279 TODO: Rather than use %User we should add specific fields so that templates don't assume they can access every single user field
 	(not defined $template_data_ref->{user}) and $template_data_ref->{user} = \%User;
@@ -783,19 +800,14 @@ sub init_request ($request_ref = {}) {
 	$request_ref->{original_subdomain} = $original_subdomain;
 	$request_ref->{subdomain} = $subdomain;
 	$request_ref->{formatted_subdomain} = format_subdomain($subdomain);
-	my $producers_platform_url = $request_ref->{formatted_subdomain} . '/';
 	my $public_platform_url = $request_ref->{formatted_subdomain} . '/';
 
-	# If we are not already on the producers platform: add .pro
-	if ($producers_platform_url !~ /\.pro\.open/) {
-		$producers_platform_url =~ s/\.open/\.pro\.open/;
-	}
-	# and the contrary for public platform
+	# If we are on the producers platform: remove .pro
 	if ($public_platform_url =~ /\.pro\.open/) {
 		$public_platform_url =~ s/\.pro\.open/\.open/;
 	}
 
-	$request_ref->{producers_platform_url} = $producers_platform_url;
+	$request_ref->{producers_platform_url} = get_producers_platform_url($subdomain);
 	$request_ref->{public_platform_url} = $public_platform_url;
 
 	$log->debug(
@@ -7073,6 +7085,12 @@ The traceability code
 
 =cut
 
+sub _is_valid_coordinate ($coord, $min, $max) {
+	return 0 unless defined $coord && looks_like_number($coord);
+	return 0 if $coord =~ /^(?:[-+]?inf|nan)$/i;
+	return $coord >= $min && $coord <= $max;
+}
+
 sub get_packager_code_coordinates ($emb_code) {
 
 	my $lat;
@@ -7084,8 +7102,8 @@ sub get_packager_code_coordinates ($emb_code) {
 			# some lat/lng have , for floating point numbers
 			$lat = $emb_code_data{lat};
 			$lng = $emb_code_data{lng};
-			$lat =~ s/,/\./g;
-			$lng =~ s/,/\./g;
+			$lat =~ s/,/\./g if defined $lat;
+			$lng =~ s/,/\./g if defined $lng;
 		}
 		elsif (exists $emb_code_data{fsa_rating_business_geo_lat}) {
 			$lat = $emb_code_data{fsa_rating_business_geo_lat};
@@ -7101,6 +7119,12 @@ sub get_packager_code_coordinates ($emb_code) {
 		}
 	}
 
+	# treat empty or invalid coordinates as missing so fallback to city coordinates can be used
+	if (!_is_valid_coordinate($lat, -90, 90) || !_is_valid_coordinate($lng, -180, 180)) {
+		$lat = undef;
+		$lng = undef;
+	}
+
 	my $city_code = get_city_code($emb_code);
 
 	init_emb_codes() unless %emb_codes_geo;
@@ -7109,17 +7133,16 @@ sub get_packager_code_coordinates ($emb_code) {
 		# some lat/lng have , for floating point numbers
 		$lat = $emb_codes_geo{$city_code}[0];
 		$lng = $emb_codes_geo{$city_code}[1];
-		$lat =~ s/,/\./g;
-		$lng =~ s/,/\./g;
+		$lat =~ s/,/\./g if defined $lat;
+		$lng =~ s/,/\./g if defined $lng;
 	}
 
-	# filter out empty coordinates
-	if ((not defined $lat) or (not defined $lng)) {
+	# filter out empty or invalid coordinates
+	if (!_is_valid_coordinate($lat, -90, 90) || !_is_valid_coordinate($lng, -180, 180)) {
 		return (undef, undef);
 	}
 
 	return ($lat, $lng);
-
 }
 
 # an iterator over a cursor to unify cases between mongodb and external data (like filtered jsonl)
@@ -7606,7 +7629,7 @@ sub display_page ($request_ref) {
 	}
 
 	my $image_banner = "";
-	my $link = lang("donate_link");
+	my $link = donate_link($request_ref);
 	my $image;
 	my @banners = qw(independent personal research);
 	my $banner = $banners[time() % @banners];
