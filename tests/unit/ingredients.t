@@ -2467,6 +2467,14 @@ puffed orange and caramelized unknown_fruit4.",
 				"Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), bitkisel yağlar (palm çekirdek, hindistan cevizi), bitkisel yağ (palm, palm çekirdeği), bitkisel sıvı yağ (fındık, mısır, soya, kolza, susam), palm ve ayçiçek bitkisel yağı, tuz",
 		}
 	],
+	[
+		'bg-held-unknown-ingredients',
+		{
+			lc => "bg",
+			ingredients_text =>
+				"подправки и екстракти от подправки, жива закваска, слънчогледов тахан, млечен продукт, ароматизатор, ароматизатори, лимец, пушек от букова дървесина, жива ръжена закваска, яйца от кокошки, нискомаслено какао, обезмаслено какао, сух пшеничен квас, кувертюр, какаов кувертюр, кашкавал, обезмаслено какао на прах, каротени, e472е, в6, в12, в1, в5, в9. може да съдържа следи от мляко, млечен продукт.",
+		}
+	],
 );
 
 foreach my $test_ref (@tests) {
