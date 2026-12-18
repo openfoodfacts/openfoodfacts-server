@@ -25,6 +25,7 @@ use ProductOpener::PerlStandards;
 use Test2::V0;
 
 use ProductOpener::Display qw/process_template/;
+use ProductOpener::Nutrition qw/apply_default_nutrition_input_sets/;
 
 # The nutrition section of the product edit form is displayed only for products for which
 # the nutrition feature is enabled (e.g. food products), or for products that already have
@@ -92,5 +93,61 @@ my $form_with_legacy_packaging = render_product_edit_form(1, 0, $legacy_packagin
 like($form_with_legacy_packaging, qr{name="packaging"},
 	'edit form includes legacy packaging input when display_field_packaging_legacy is provided');
 like($form_with_legacy_packaging, qr{legacy-box}, 'edit form includes legacy packaging value');
+
+subtest 'apply_default_nutrition_input_sets' => sub {
+	my $needs_prepared = 0;
+	my $mock_nutrition = mock 'ProductOpener::Nutrition' => (
+		override => [
+			get_default_per_for_product => sub {
+				return '100g';
+			},
+			has_category_that_should_have_prepared_nutrition_data => sub {
+				return $needs_prepared;
+			},
+		]
+	);
+
+	my $product_ref = {code => '123456'};
+
+	# Issue #14427: serving-only as_sold data must not re-enable 100g
+	my %serving_only = (as_sold => {serving => {shown => 1}});
+	apply_default_nutrition_input_sets(\%serving_only, $product_ref);
+	is(
+		\%serving_only,
+		{as_sold => {serving => {shown => 1}}},
+		'as_sold serving-only input set does not force-enable default 100g'
+	);
+
+	# Empty input_sets gets default as_sold 100g column
+	my %empty_sets = ();
+	apply_default_nutrition_input_sets(\%empty_sets, $product_ref);
+	is(\%empty_sets, {as_sold => {'100g' => {shown => 1}}}, 'empty input_sets enables default as_sold 100g');
+
+	# Prepared category with serving-only as_sold keeps serving-only and adds default prepared
+	$needs_prepared = 1;
+	my %prepared_cat_serving = (as_sold => {serving => {shown => 1}});
+	apply_default_nutrition_input_sets(\%prepared_cat_serving, $product_ref);
+	is(
+		\%prepared_cat_serving,
+		{
+			as_sold => {serving => {shown => 1}},
+			prepared => {'100g' => {shown => 1}},
+		},
+		'prepared category adds default prepared column without re-enabling as_sold 100g'
+	);
+
+	# Existing prepared data with missing as_sold adds default as_sold
+	$needs_prepared = 0;
+	my %prepared_only = (prepared => {'100g' => {shown => 1}});
+	apply_default_nutrition_input_sets(\%prepared_only, $product_ref);
+	is(
+		\%prepared_only,
+		{
+			as_sold => {'100g' => {shown => 1}},
+			prepared => {'100g' => {shown => 1}},
+		},
+		'prepared-only input_sets enables default as_sold 100g'
+	);
+};
 
 done_testing();
