@@ -1429,6 +1429,12 @@ my @tests = (
 		id => 'tr-traces-suffix-only',
 		lc => 'tr',
 		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
+	},
+	{
+		id => 'fr-oil-and-fat-lists',
+		lc => 'fr',
+		ingredients_text =>
+			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
 	}
 );
 
