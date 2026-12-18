@@ -1,4 +1,5 @@
 stopwords:en: and, byproducts, other, of, this, product, made, manufactured, in, a, factory, which, also, uses, trace, traces, possible, eventual, potential, including
+stopwords:ar: من, آثار, أثار
 stopwords:bg: и, следи от, други, може да съдържа, може да съдържа следи от , може да има следи от, съдържа, възможни са следи от
 stopwords:ca: altres
 stopwords:cs: jiné, výrobek, ostatní
@@ -52,7 +53,7 @@ th: ไม่มี, ปราศจากสารก่อภูมิแพ�
 zh: 无, 不含过敏原, 无过敏原, 无, 否, 无过敏原, 0
 
 en: gluten, cereals containing gluten, other cereals containing gluten, barley, barley malt flour, malted barley, malted barley extract, malted barley flour, kamut, rye, rye flour, spelt, speltflour, wheat, wheat flour, wheatflour, wheat semolina, oats, oat fiber
-ar: غلوتين
+ar: غلوتين, الغلوتين, جلوتين, الجلوتين, الكلوتين, القلوتين, قمح, القمح, شعير, الشعير
 bg: глутен, ечемик, ечемичен, ечемично-малцов, пшеница, пшенично, пшеничено, ръж, овес, спелта, камут, хоросан, вид едра твърда пшеница, лимец, булгур, пшеничен глутен, пшенично нишесте, зърнени култури съдържащи глутен, съдържащи глутен зърнени култури, зърнени храни съдържащи глутен
 bs: gluten
 cs: lepek, pšenice, žito, ječmen, oves, špalda, kamut, obilovin obsahujících lepek, lepku, obiloviny obsahující lepek, pšenici
@@ -124,7 +125,7 @@ tr: kabuklular, kabuklu deniz ürünleri, karides, yengeç, ıstakoz
 zh: 甲壳亚门
 
 en: eggs, egg, barn egg, egg whites, egg white, egg yolks, egg yolk, whole eggs, whole egg
-ar: بيض, بيضة
+ar: بيض, بيضة, البيض
 bg: яйца, яйце, яйчен меланж, яйчни продукти, яйчен протеин
 bs: jaja
 ca: ous, ou, clara d'ou, iema d'ou
@@ -236,7 +237,7 @@ en: matsutake
 ja: まつたけ, 松茸, マツタケ
 
 en: peanuts, peanut, arachis hypogaea, groundnut, groundnuts
-ar: فول سوداني
+ar: فول سوداني, الفول السوداني
 bg: фъстъци, фъстъчени ядки, arachis hypogaea
 ca: cacauets, cacauet
 cs: jádra podzemnice olejné, arašídů, arašídy, arachis hypogaea
@@ -273,7 +274,7 @@ zh: 花生
 wikidata:en: Q7157933
 
 en: soybeans, soya, soja, soia, soy, soya bean, soy flour, soya flour, soy lecithin, soy lecithins, soya lecithin, soya lecithins, soy lecithines, soy protein isolate, soya products, black soy bean, soy bean oil
-ar: فول الصويا
+ar: فول الصويا, صويا, الصويا, الصوجا, صوجا
 bg: соя, соеви, соево, соев лецитин, соеви продукти
 ca: soia, lecitina de soia
 cs: sójové boby, sójové, sóji, sóju
@@ -310,7 +311,7 @@ tr: soya, soya ürünü, soya ürünleri, soya fasulyesi, soya proteini, soya le
 zh: 大豆类制品, 黄豆，大豆，酱油
 
 en: milk, lactose, whey, dairy, butter, buttermilk, cream, yogurt, cheese, yoghurt, parmigiano reggiano, grana padano, milk chocolate coating, milk powder, milk protein
-ar: حليبب, لاكتوز
+ar: حليب, لاكتوز, الحليب, اللاكتوز, حليب بقري, حليب البقر, منتجات الحليب, مشتقات الحليب
 bg: суроватка, млечна, мляко, лактоза, млечни продукти, мляко на прах, сухо мляко, суроватка на прах, млечни протеини
 ca: llet, lactosa, mantega, formatge, iogurt
 cs: mléko, laktózy, mléka
@@ -347,7 +348,7 @@ tr: süt, süt ürünü, süt ürünleri, süt tozu, laktoz, peynir altı suyu, 
 zh: 乳, 乳糖, 奶油, 鮮奶油, 忌廉, 黃油, 奶油, 牛油
 
 en: nuts, almonds, hazelnuts, walnuts, cashews, cashew, pecan nuts, pecan, Brazil nuts, pistachio nuts, pistachio, macadamia, Macadamia nuts, Queensland nuts, tree nuts, treenuts, other nuts, other tree nuts
-ar: بندقة, الكاجو, المكاداميا, الفستقجوز, لوز
+ar: بندقة, الكاجو, المكاداميا, فستق, الفستق, لوز, اللوز, بندق, البندق, مكسرات, المكسرات, مكسرات أخرى, المكسرات الأخرى, فواكه ذات قشور صلبة, الفواكه ذات القشور الصلبة, الفواكه ذات القشور
 bg: ядки, бадеми, лешници, орехи, кашу, пеканови ядки, бразилски орехи, шамфъстък, орехи макадамия, орехи Куинсленд, други ядки, орехови ядки
 bs: bademe, lešnike
 ca: fruits de closca, nou, nous, ametlla, ametlles, avellana, avellanes, anacard, anacards, pacana, pacanes, castanya de Brasil, castanyes de Brasil, pistatxo, pistatxos
@@ -423,7 +424,7 @@ zh: 旱芹
 wikidata:en: Q28298
 
 en: mustard, brassica
-ar: خردل
+ar: خردل, الخردل
 bg: синап, бял синап, горчица
 ca: mostassa, llavors de mostassa
 cs: hořčice, hořčiči, hořčici
@@ -460,7 +461,7 @@ zh: 芥末醬
 wikidata:en: Q1937700
 
 en: sesame seeds, sesame
-ar: سمسم
+ar: سمسم, السمسم, حبوب السمسم
 bg: сусамово семе, сусамено семе, сусам
 ca: sèsam, grans de sèsam, llavor de sèsam
 cs: sezamová semena, sezamová semínka, semena sezamu, sezamová, sezamu, sezam, sezamových semen
@@ -503,7 +504,7 @@ wikidata:en: Q20026786
 # 2018/11/30: added back bisulfite, metabisulfite, metabisulphite
 
 en: sulphur dioxide and sulphites, sulphur dioxide, sulphites, sulfites
-ar: ثاني أكسيد الكبريت والكبريتات, ثاني أكسيد الكبريت, الكبريتات
+ar: ثاني أكسيد الكبريت والكبريتات, ثاني أكسيد الكبريت, الكبريتات, السولفيت
 bg: серен диоксид и сулфити, серен диоксид, сулфити
 cs: oxid siřičitý a siřičitany, oxid siřičitý, siřičitany, oxidu siřičitého, siřičitanů
 da: svovldioxid og sulfitter, svovldioxid, sulfitter, natriumsulfit

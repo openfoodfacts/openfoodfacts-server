@@ -162,6 +162,8 @@ $symbols_regexp = join('|', @symbols);
 
 	en =>
 		"made in a facility that processes foods containing|made in a facility that handles|Produced in a factory handling|it may contain traces of|may contain traces of|may also contain|also may contain|possible traces|may be present|may contain|traces",
+	ar =>
+		'قد [يت]حتو[يى] على [آأا]ثار ضئيلة من|قد [يت]حتو[يى] على كميات ضئيلة من|يمكن [أا]ن [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار من|يمكن [أا]ن [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار|قد [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار|يمكن [أا]ن [يت]حتو[يى] على [آأا]ثار من|يمكن [أا]ن [يت]حتو[يى] على [آأا]ثار|قد [يت]حتو[يى] على [آأا]ثار من|قد [يت]حتو[يى] على [آأا]ثار|إمكانية وجود [آأا]ثار|يمكن [أا]ن [يت]حتو[يى] على|قد [يت]حتو[يى] على',
 	bg =>
 		"продуктът може да съдържа следи от|може да съдържа следи от|mоже да съдържа следи от|може да има следи от|може да има следи|може да съдържа",
 	bs => "može da sadrži",
@@ -214,6 +216,9 @@ $symbols_regexp = join('|', @symbols);
 %contains_regexps = (
 
 	en => "contains",
+	# only at the start of a statement, not in "قد يحتوي على" (may contain) or "حبوب تحتوي على" (cereals containing)
+	ar =>
+		'(?<![^,،.;:؛()\/ -])(?<![^,،.;:؛()\/ -] )(?:هذا المنتو?ج [يت]حتو[يى] على|[يت]حتو[يى] هذا المنتو?ج على|[يت]حتو[يى] المنتو?ج على|[يت]حتو[يى] على)',
 	bg => "съдържа",
 	ca => "conté",
 	cs => "obsahují",
@@ -457,6 +462,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and = (
 	en => " and ",
+	ar => " و ",
 	bg => " и ",
 	br => " ha | hag ",
 	ca => " i ",
