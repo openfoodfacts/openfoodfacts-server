@@ -2757,6 +2757,7 @@ foreach my $case (
 	['pl', 'syrop z buraków cukrowych', 'en:sugar-beet-syrup'],
 	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
 	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
+	['ar', 'فيتامينات', 'en:vitamins'],
 	)
 {
 	my ($lc, $text, $id) = @$case;
