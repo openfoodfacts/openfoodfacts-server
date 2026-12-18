@@ -639,6 +639,15 @@ my @tests = (
 			ingredients_text_et =>
 				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
 		}
+	],
+	[
+		'et-traces-allergen-forms-round-3',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur. Võib sisaldada sellerit, pähklite jälgi, munatooteid, pähklite jääke, piimatooteid, soja osakesi, seesamiseemnete jälgi, sinepit."
+		}
 	]
 );
 
