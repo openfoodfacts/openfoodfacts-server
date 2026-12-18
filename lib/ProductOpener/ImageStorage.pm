@@ -170,7 +170,7 @@ sub _ensure_subdir_under_root ($root, $subpath = undef) {
 		next if $component eq '';
 		$current .= "/$component";
 		if (!-e $current) {
-			mkdir($current, oct(755));
+			mkdir($current);
 		}
 	}
 	return (-e $current);

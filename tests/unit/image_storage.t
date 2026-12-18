@@ -149,6 +149,17 @@ subtest 'storage directory helpers and regression paths' => sub {
 	ok(!product_image_file_exists($product_ref, get_image_lock_filename(1)), 'lock absent after removal');
 
 	{
+		my $old_umask = umask(oct(2));
+		my $umask_code = '5000000000001';
+		my $umask_dir = get_product_images_dir($umask_code);
+		my $created = eval {ensure_product_images_dir_created_or_die($umask_code)};
+		umask($old_umask);
+		ok($created, 'ensure_product_images_dir_created_or_die succeeds with umask 0002');
+		my $mode = (stat($umask_dir))[2] & oct(777);
+		is($mode, oct(775), 'created product image directory preserves group-write permissions under umask 0002');
+	}
+
+	{
 		local $BASE_DIRS{PRODUCTS_IMAGES} = "$tmp_root/missing-images-root";
 		ok(!ensure_image_storage_dirs_created(), 'ensure_image_storage_dirs_created returns false for missing root');
 		my $err = dies {ensure_image_storage_dirs_created_or_die()};
