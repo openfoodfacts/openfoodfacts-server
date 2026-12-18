@@ -712,6 +712,17 @@ my @may_contain_first_trace_tests = (
 		["en:milk", "en:nuts", "en:sesame-seeds"]
 	],
 	["fi", "sokeri, suola. Voi sisältää vähäisiä määriä maitoa.", ["en:milk"]],
+	[
+		"id",
+		"gula, kakao bubuk. Mungkin mengandung kacang tanah, susu dan kedelai.",
+		["en:milk", "en:peanuts", "en:soybeans"]
+	],
+	[
+		"id",
+		"gula, garam. Dapat mengandung: telur, kacang hazel, dan kacang tanah.",
+		["en:eggs", "en:nuts", "en:peanuts"]
+	],
+	["id", "gula, garam. Diproduksi menggunakan peralatan yang juga memproses telur dan ikan.", ["en:eggs", "en:fish"]],
 	["is", "sykur, salt. Getur innihaldið hnetur í snefilmagni.", ["en:nuts"]],
 	[
 		"nb",
@@ -762,6 +773,11 @@ my @may_contain_parenthesis_tests = (
 		"sucre, cannelle. Peut contenir des traces de fruits à coque (noisettes, amandes) et de lait.",
 		["en:milk", "en:nuts"], 2
 	],
+	["id", "gula, garam. Dapat Mengandung: susu dan kacang tanah.", ["en:milk", "en:peanuts"], 2],
+	[
+		"id", "gula, garam. Dapat mengandung: kacang pohon (kacang hazel, kacang mete), telur.",
+		["en:eggs", "en:nuts"], 2
+	],
 	[
 		"sl",
 		"sladkor, cimet. Lahko vsebuje sledi zrnja soje, jajc, oreškov (mandlji, lešniki, pistacija).",
@@ -800,6 +816,37 @@ extract_ingredients_from_text($nb_contains_ref);
 detect_allergens_from_text($nb_contains_ref);
 is($nb_contains_ref->{allergens_tags}, ["en:milk"], "nb inneholder: allergen");
 is($nb_contains_ref->{unknown_ingredients_n}, 0, "nb inneholder: no unknown ingredient");
+
+# Indonesian "mengandung" (contains) is an allergen mention, and "contains allergens, see the ingredients in bold" is not an ingredient
+my $id_contains_ref = {
+	lc => "id",
+	lang => "id",
+	ingredients_text_id =>
+		"cokelat hitam (mengandung susu), gula. Mengandung alergen, lihat daftar bahan yang dicetak tebal."
+};
+compute_languages($id_contains_ref);
+extract_ingredients_from_text($id_contains_ref);
+detect_allergens_from_text($id_contains_ref);
+is($id_contains_ref->{allergens_tags}, ["en:milk"], "id mengandung: allergen");
+is($id_contains_ref->{unknown_ingredients_n}, 0, "id mengandung: no unknown ingredient")
+	or diag Dumper $id_contains_ref->{ingredients};
+
+# [ingredients text, expected allergens, expected traces]
+my @id_contains_tests = (
+	["cokelat hitam (mengandung alergen susu), gula.", ["en:milk"], []],
+	["gula, cokelat hitam. Tidak mengandung gluten.", [], []],
+	["gula, cokelat hitam. Mungkin mengandung serealia yang mengandung gluten dan susu.", [], ["en:gluten", "en:milk"]],
+);
+foreach my $test_ref (@id_contains_tests) {
+	my ($ingredients_text, $expected_allergens, $expected_traces) = @{$test_ref};
+	my $product_ref = {lc => "id", lang => "id", ingredients_text_id => $ingredients_text};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, $expected_allergens, "id contains: allergens - $ingredients_text")
+		or diag Dumper $product_ref->{ingredients};
+	is($product_ref->{traces_tags}, $expected_traces, "id contains: traces - $ingredients_text");
+}
 
 # French "contiennent" (plural of "contient", contains) is an allergen mention, not an ingredient
 # [ingredients text, expected allergens]

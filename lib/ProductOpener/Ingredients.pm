@@ -3984,6 +3984,11 @@ Text to analyze
 
 							],
 
+							'id' => [
+								'^mengandung (bahan )?alergen$',    # contains allergens
+								'^lihat daftar bahan yang dicetak tebal',    # see the ingredients in bold
+							],
+
 							'it' => [
 								'^in proporzion[ei] variabil[ei]$',
 								# Statements that producers print inside the ingredients list.
