@@ -1464,6 +1464,12 @@ foreach my $test (
 	['no', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
 	['oc', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
 	['tr', 'vitamin A, B6 ve D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'Vitaminler (E, A, D)', 'vitamin, vitamin E, vitamin A, vitamin D'],
+	['sq', 'vitamina A, B6 dhe D', 'vitaminat, vitamin A, vitamin B6, vitamin D'],
+	['tl', 'bitamina A, B6 at D', 'bitamina, vitamin A, vitamin B6, vitamin D'],
+	['uk', 'вітаміни A, B6 i D', 'вітаміни, vitamin A, vitamin B6, vitamin D'],
+	['uz', 'vitaminlar A, B6 va D', 'vitaminlar, vitamin A, vitamin B6, vitamin D'],
+	['vi', 'vitamin A, B6 và D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
 	['fr', 'vitamines (A, C et E) 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	[
 		'fr',

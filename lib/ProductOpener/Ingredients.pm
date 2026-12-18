@@ -6581,9 +6581,14 @@ my %vitamins_word = (
 	ru => "витамины",
 	sk => "vitamíny",
 	sl => "vitamini",
+	sq => "vitaminat",
 	sr => "vitamini",
 	sv => "vitaminer",
+	tl => "bitamina",
 	tr => "vitamin",
+	uk => "вітаміни",
+	uz => "vitaminlar",
+	vi => "vitamin",
 );
 
 sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
