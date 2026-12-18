@@ -65,6 +65,7 @@ paths:
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelProductInformation"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsIncluded"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsExcluded"
+        - $ref: "./parameters/attribute_unwanted_ingredients_tags.yaml#/components/parameters/AttributeUnwantedIngredientsTags"
         - $ref: "./parameters/blame.yaml#/components/parameters/Blame"
       responses:
         "200":
@@ -391,6 +392,7 @@ paths:
         - $ref: "./schemas/nutrition_search.yaml#/properties/nutrient_greater_than"
         - $ref: "./schemas/nutrition_search.yaml#/properties/nutrient_equal"
         - $ref: "./parameters/product_available_fields.yaml#/components/parameters/ProductAvailableFields"
+        - $ref: "./parameters/attribute_unwanted_ingredients_tags.yaml#/components/parameters/AttributeUnwantedIngredientsTags"
         - $ref: "#/components/parameters/sort_by"
         - $ref: "#/components/parameters/page"
         - $ref: "#/components/parameters/page_size"

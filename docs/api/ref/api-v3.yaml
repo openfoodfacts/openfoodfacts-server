@@ -68,6 +68,7 @@ paths:
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/ActivateKnowledgePanelProductInformation"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsIncluded"
         - $ref: "./parameters/knowledge_panels_options.yaml#/components/parameters/KnowledgePanelsExcluded"
+        - $ref: "./parameters/attribute_unwanted_ingredients_tags.yaml#/components/parameters/AttributeUnwantedIngredientsTags"
       responses:
         "200":
           description: OK
