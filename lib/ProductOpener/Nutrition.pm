@@ -2656,8 +2656,11 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 	# We need at a minimum carbohydrates, fat and proteins to be defined to compute
 	# energy.
 	if (    (defined $carbohydrates_value)
+		and ($carbohydrates_value ne "")
 		and (defined $fat_value)
-		and (defined $proteins_value))
+		and ($fat_value ne "")
+		and (defined $proteins_value)
+		and ($proteins_value ne ""))
 	{
 
 		# If we do not have a value for the aggregate "polyols" nutrient, but we have values for
@@ -2703,6 +2706,13 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 		# store computed energy value and the unit (in case it's not there yet if we don't have a not computed value)
 		deep_set($nutrients_ref, "energy-${lc_unit}", "value_computed", $computed_energy);
 		deep_set($nutrients_ref, "energy-${lc_unit}", "unit", $unit);
+	}
+	else {
+		if (    (exists $nutrients_ref->{"energy-${lc_unit}"})
+			and (ref($nutrients_ref->{"energy-${lc_unit}"}) eq "HASH"))
+		{
+			delete $nutrients_ref->{"energy-${lc_unit}"}{value_computed};
+		}
 	}
 
 	return $computed_energy;
