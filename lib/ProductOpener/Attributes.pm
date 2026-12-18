@@ -1579,7 +1579,7 @@ The return value is a reference to the resulting attribute data structure.
 For "low" levels:
 
 - 100% if the property matches
-- 20% if the property may match
+- 50% if the property may match
 - 0% if the property does not match
 
 =cut
