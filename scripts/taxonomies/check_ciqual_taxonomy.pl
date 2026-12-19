@@ -39,8 +39,8 @@ if ($taxonomy ne 'ingredients' and $taxonomy ne 'categories') {
 	die("--taxonomy must be 'ingredients' or 'categories'\n");
 }
 
-my $ciqual_csv = 'external-data/ciqual/ciqual/CIQUAL2020_ENG_2020_07_07.csv';
-my $ciqual_fr_csv = 'external-data/ciqual/ciqual/CIQUAL2020_FR_2020_07_07.csv';
+my $ciqual_csv = 'external-data/ciqual/ciqual/CIQUAL2025_ENG_2025_11_03.csv';
+my $ciqual_fr_csv = 'external-data/ciqual/ciqual/CIQUAL2025_FR_2025_11_03.csv';
 my $taxonomy_file = "taxonomies/food/$taxonomy.txt";
 
 my %ciqual;
@@ -165,4 +165,13 @@ if ($missing_count > 0) {
 		printf "%s\t%s\t%s\n", $code, $en, $fr;
 	}
 	print "\n$missing_count ciqual codes are missing from the $taxonomy.txt taxonomy.\n";
+}
+
+# Codes used in the taxonomy that are not in the Ciqual table: no nutrients can be found for them
+my @unknown_codes = grep {not exists $ciqual{$_}} sort keys %taxonomy_codes;
+if (@unknown_codes) {
+	print "\n--- Codes in $taxonomy.txt that are not in the Ciqual table ---\n";
+	print join("\n", @unknown_codes) . "\n";
+	print "\n" . scalar(@unknown_codes) . " ciqual codes in the $taxonomy.txt taxonomy are not in the Ciqual table.\n";
+	exit(1);
 }

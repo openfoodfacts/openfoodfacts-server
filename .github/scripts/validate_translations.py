@@ -3,6 +3,8 @@ import os
 import re
 import sys
 import glob
+import io
+import subprocess
 import urllib.request
 import urllib.parse
 
@@ -127,9 +129,10 @@ FDROID_LOCALES = {
     "zu": "get-it-on-zu.svg"
 }
 
-def parse_po(file_path):
-    with open(file_path, "r", encoding="utf-8") as f:
-        lines = f.readlines()
+def parse_po(file_path, lines=None):
+    if lines is None:
+        with open(file_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
         
     entries = []
     current_msgctxt = ""
@@ -516,12 +519,89 @@ def check_po_consistency():
     # Simplified consistency check logic that could be added in the future
     return issues
 
+def route_translation_ids(root="."):
+    with open(os.path.join(root, "lib", "ProductOpener", "Texts.pm"), encoding="utf-8") as f:
+        block = f.read().split("%texts_text_id_to_translation_id = (", 1)[1].split(");", 1)[0]
+    return dict(re.findall(r"'([^']+)'\s*=>\s*'([^']+)'", block))
+
+def check_server_breaking_issues(root="."):
+    issues = []
+    common = os.path.join(root, "po", "common")
+    en = {msgctxt: msgstr for msgctxt, msgid, msgstr in parse_po(os.path.join(common, "en.po"))}
+    issues += [f"- **Empty English string** `{key}` in `po/common/en.po`: the server fails to build its translations"
+               for key, value in en.items() if not value and "__" not in key]
+
+    route_ids = route_translation_ids(root)
+    route_owner = {}
+    for po_file in sorted(glob.glob(os.path.join(common, "*.po"))):
+        rel = os.path.relpath(po_file, root)
+        translations = {msgctxt: msgstr for msgctxt, msgid, msgstr in parse_po(po_file)}
+        for text_id, translation_id in sorted(route_ids.items()):
+            route = re.sub(r"^/", "", translations.get(translation_id) or en.get(translation_id) or "")
+            if not route:
+                continue
+            if not re.search(r"[A-Za-z-]", route):
+                issues.append(f"- **Route is not a slug** in `{rel}`: `{translation_id}` is `/{route}`, it must use Latin letters and hyphens")
+            elif route_owner.setdefault(route, text_id) != text_id:
+                issues.append(f"- **Route used twice** in `{rel}`: `{translation_id}` is `/{route}`, already the route of `{route_owner[route]}`")
+
+    for po_file in sorted(glob.glob(os.path.join(root, "po", "**", "*.po"), recursive=True)):
+        if os.path.basename(po_file) == "en.po":
+            continue
+        rel = os.path.relpath(po_file, root)
+        for msgctxt, msgid, msgstr in parse_po(po_file):
+            lost = set(re.findall(r"<<\w+>>", msgid)) - set(re.findall(r"<<\w+>>", msgstr))
+            if msgstr and lost:
+                issues.append(f"- **Lost placeholder** in `{rel}`: `{msgctxt}` has no `{' '.join(sorted(lost))}`")
+    return issues
+
+def git_show(ref, path, root="."):
+    result = subprocess.run(["git", "-C", root, "show", f"{ref}:{path}"], capture_output=True)
+    return result.stdout.decode("utf-8") if result.returncode == 0 else None
+
+def check_translation_regressions(base_ref, root="."):
+    issues = []
+    for po_file in sorted(glob.glob(os.path.join(root, "po", "**", "*.po"), recursive=True)):
+        rel = os.path.relpath(po_file, root).replace(os.sep, "/")
+        before = git_show(base_ref, rel, root)
+        if os.path.basename(po_file) == "en.po" or before is None:
+            continue
+        base = {msgctxt: (msgid, msgstr) for msgctxt, msgid, msgstr in parse_po(rel, io.StringIO(before).readlines())}
+        lost = [msgctxt for msgctxt, msgid, msgstr in parse_po(po_file)
+                if msgstr in ("", msgid) and base.get(msgctxt, (None, ""))[0] == msgid
+                and base[msgctxt][1] not in ("", msgid)]
+        if lost:
+            issues.append(f"- **Lost translations** in `{rel}`: {len(lost)} strings translated on the base branch are empty or English here: `{'`, `'.join(lost[:10])}`")
+
+    for folder in ("html/donate", "html/donate/thanks"):
+        en = git_show(base_ref, f"{folder}/en.html", root)
+        if en is None:
+            continue
+        found = re.findall(r'>([^<>]{4,})<|(?:alt|placeholder|aria-label|title)="([^"]{4,})"', en)
+        english_texts = {text.strip() for a, b in found for text in [a or b]
+                         if re.search("[a-z]{3}", text) and text.strip() not in BRAND_TERMS}
+        for html_file in sorted(glob.glob(os.path.join(root, folder, "*.html"))):
+            name = os.path.basename(html_file)
+            before = git_show(base_ref, f"{folder}/{name}", root)
+            if name == "en.html" or before is None or os.path.islink(html_file):
+                continue
+            with open(html_file, encoding="utf-8") as f:
+                after = f.read()
+            count_before = sum(text in before for text in english_texts)
+            count_after = sum(text in after for text in english_texts)
+            if count_after > count_before:
+                issues.append(f"- **More English text** in `{folder}/{name}`: {count_after} English source texts, {count_before} on the base branch. A translation may have been overwritten")
+    return issues
+
 def main():
     print("## 🔍 Translation Validation Report")
     print("")
     print("This is an automated check of translation quality based on `AGENTS.md` guidelines.")
     print("")
     
+    server_issues = check_server_breaking_issues()
+    base_ref = os.environ.get("TRANSLATIONS_BASE_REF")
+    regression_issues = check_translation_regressions(base_ref) if base_ref else []
     brand_issues, url_issues, image_issues, placeholder_issues, badge_issues = check_po_files()
     html_brand_issues, html_placeholder_issues, html_asset_issues = check_html_files()
     facet_issues = check_tags_facets()
@@ -532,7 +612,7 @@ def main():
     total_issues = (
         len(brand_issues) + len(url_issues) + len(image_issues) +
         len(placeholder_issues) + len(facet_issues) + len(badge_issues) +
-        len(html_asset_issues)
+        len(html_asset_issues) + len(server_issues) + len(regression_issues)
     )
     
     if total_issues == 0:
@@ -540,6 +620,18 @@ def main():
         print("All translations look good!")
         sys.exit(0)
         
+    if server_issues:
+        print("### ❌ Errors That Break the Server or a Page")
+        print(f"Found {len(server_issues)} errors. Fix them in Crowdin, the next sync brings the fix here:")
+        for issue in server_issues: print(issue)
+        print("")
+
+    if regression_issues:
+        print("### ⚠️ Translations Lost Since the Base Branch")
+        print(f"Found {len(regression_issues)} issues:")
+        for issue in regression_issues[:50]: print(issue)
+        if len(regression_issues) > 50: print(f"...and {len(regression_issues) - 50} more issues.\n")
+
     if html_asset_issues:
         print("### ⚠️ CSS / JS Asset Factorization Issues")
         print(f"Found {len(html_asset_issues)} issues:")
@@ -582,7 +674,7 @@ def main():
         for issue in badge_issues[:50]: print(issue)
         if len(badge_issues) > 50: print(f"...and {len(badge_issues) - 50} more issues.\n")
         
-    sys.exit(0)
+    sys.exit(1 if server_issues else 0)
 
 if __name__ == '__main__':
     main()

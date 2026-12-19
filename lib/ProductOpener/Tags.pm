@@ -61,6 +61,7 @@ BEGIN {
 
 		&is_a
 		&get_taxonomy_tag_level
+		&get_taxonomy_tag_depth
 
 		&get_property
 		&get_property_with_fallbacks
@@ -329,6 +330,8 @@ my %synonyms_for_extended = ();
 %translations_to = ();
 %level = ();    # level of a tag is the maximum length of the chain of children from that tag to a leaf
 my %direct_parents = ();
+# depth of a tag is the maximum length of the chain of parents from that tag to a root, computed on demand
+my %depth = ();
 my %direct_children = ();
 my %all_parents = ();
 my %root_entries = ();
@@ -734,7 +737,12 @@ sub is_a ($tagtype, $child, $parent) {
 
 =head2 get_taxonomy_tag_level ($tagtype, $tagid)
 
-Determine the taxonomy level (depth) of a tag. Higher means more specific. Returns 0 if undefined.
+Determine the taxonomy level (height) of a tag: the length of the longest chain of children
+from the tag to a leaf. Leaves have level 1, and broader tags have higher levels
+(e.g. en:plant-based-foods has a higher level than en:mueslis).
+Returns 0 if the tag is not in the taxonomy.
+
+To measure how specific a tag is, use get_taxonomy_tag_depth() instead.
 
 =head3 Arguments
 
@@ -750,6 +758,71 @@ The tag id for which we want to get the taxonomy level.
 
 sub get_taxonomy_tag_level ($tagtype, $tagid) {
 	return $level{$tagtype}{$tagid} // 0;
+}
+
+=head2 get_taxonomy_tag_depth ($tagtype, $tagid)
+
+Determine the taxonomy depth of a tag: the length of the longest chain of parents
+from the tag to a root entry. Root entries have depth 1, their children have depth 2, etc.
+If a tag has multiple direct parents, its depth is the maximum of the depths of its parents + 1.
+
+This is the counterpart of get_taxonomy_tag_level(): higher means more specific
+(e.g. en:mueslis has a higher depth than en:plant-based-foods).
+
+Depths are computed from the direct parents when first requested, and cached.
+
+=head3 Arguments
+
+=head4 $tagtype
+
+The type of the tag (e.g. categories, labels, allergens)
+
+=head4 $tagid
+
+The canonical tag id.
+
+=head3 Return value
+
+The depth of the tag, or 0 if the tag is not in the taxonomy.
+
+=cut
+
+sub get_taxonomy_tag_depth ($tagtype, $tagid) {
+	return 0 if not exists_taxonomy_tag($tagtype, $tagid);
+	return _compute_taxonomy_tag_depth($tagtype, $tagid, {});
+}
+
+=head2 _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref)
+
+Recursive helper for get_taxonomy_tag_depth(): return the depth of $tagid (1 + the maximum depth of its
+direct parents, or 1 if it has none), and store it in %depth.
+
+$path_ref is a hash of the tags on the current chain of parents, to stop on circular parents
+(they are reported as errors when the taxonomy is built).
+
+=cut
+
+sub _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref) {
+
+	if (defined $depth{$tagtype}{$tagid}) {
+		return $depth{$tagtype}{$tagid};
+	}
+
+	my $max_parent_depth = 0;
+	$path_ref->{$tagid} = 1;
+
+	foreach my $parentid (sort keys %{$direct_parents{$tagtype}{$tagid} // {}}) {
+		# Skip circular parents
+		next if $path_ref->{$parentid};
+		my $parent_depth = _compute_taxonomy_tag_depth($tagtype, $parentid, $path_ref);
+		if ($parent_depth > $max_parent_depth) {
+			$max_parent_depth = $parent_depth;
+		}
+	}
+
+	delete $path_ref->{$tagid};
+	$depth{$tagtype}{$tagid} = $max_parent_depth + 1;
+	return $depth{$tagtype}{$tagid};
 }
 
 sub load_tags_images ($lc, $tagtype) {
@@ -1417,6 +1490,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 	# eg: tagtype -> canon_tagid -> lc gives you text tag
 	$translations_to{$tagtype} = {};
 	$level{$tagtype} = {};
+	$depth{$tagtype} = {};
 	# list of parents for every tag as a hashmap (only canonical tagid)
 	# $tagtype -> $canon_tagid -> $parentid contains 1
 	$direct_parents{$tagtype} = {};
@@ -2768,6 +2842,7 @@ sub retrieve_tags_taxonomy ($tagtype, $die_if_taxonomy_cannot_be_loaded = 0) {
 	$translations_to{$tagtype} = $taxonomy_ref->{translations_to};
 	$level{$tagtype} = $taxonomy_ref->{level};
 	$direct_parents{$tagtype} = $taxonomy_ref->{direct_parents};
+	$depth{$tagtype} = {};
 	$direct_children{$tagtype} = $taxonomy_ref->{direct_children};
 	$all_parents{$tagtype} = $taxonomy_ref->{all_parents};
 	$root_entries{$tagtype} = $taxonomy_ref->{root_entries};
@@ -4834,33 +4909,84 @@ The taxonomy id for the allergen, or the original ingredient if no allergen was 
 
 sub canonicalize_allergens_taxonomy_tag($ingredients_lc, $ingredient_or_allergen) {
 
-	# Check if $ingredient_or_allergen is in the allergen taxonomy
-	my $allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
-	if (exists_taxonomy_tag("allergens", $allergenid)) {
-		return $allergenid;
+	# First try the complete input and common label clarifications such as
+	# "Milk (including lactose)" or "gluten-containing cereals: wheat".
+	my @candidate_phrases = ($ingredient_or_allergen);
+	my $base_phrase = $ingredient_or_allergen;
+	if ($base_phrase =~ s/\s*[:(].*$//) {
+		push @candidate_phrases, $base_phrase;
 	}
-	else {
-		# Check if $ingredient_or_allergen is in the ingredients taxonomy and has an inherited allergens:en: property
-		my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $ingredient_or_allergen);
-		my $allergens = get_inherited_property("ingredients", $ingredient_id, "allergens:en");
-		if (defined $allergens) {
-			if ($allergens =~ /,/) {
-				# Currently we support only 1 allergen for a single ingredient
-				$log->warn(
-					"canonicalize_allergens_taxonomy_tag - multiple allergens for ingredient",
-					{ingredient_or_allergen => $ingredient_or_allergen, allergens => $allergens}
-				);
-				$allergens = $`;
+
+	foreach my $phrase (@candidate_phrases) {
+		my $allergenid = _allergen_id_for_taxonomy_phrase($ingredients_lc, $phrase, $ingredient_or_allergen);
+		return $allergenid if defined $allergenid;
+	}
+
+	# Check if any candidate phrase is already a known ingredient that has no allergen property (e.g. "cocoa butter").
+	foreach my $phrase (@candidate_phrases) {
+		my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $phrase);
+		if (exists_taxonomy_tag("ingredients", $ingredient_id)) {
+			return canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
+		}
+	}
+
+	# Some users enter a description around a known ingredient, e.g. Czech
+	# wheat flour wording. Match whole taxonomy words inside that description,
+	# but leave conjunctions to the caller so separate allergens can still split.
+	my $text
+		= Encode::is_utf8($ingredient_or_allergen)
+		? $ingredient_or_allergen
+		: Encode::decode_utf8($ingredient_or_allergen);
+
+	if ($text
+		!~ /\b(?:and|und|et|a|y|e|ja|og|en|no|not|none|without|free|sans|aucun|aucune|kein|keine|ohne|bez|\x{17E}\x{E1}dn[\x{FD}\x{E1}\x{E9}])\b/i
+		)
+	{
+		my @words = $text =~ /([\p{L}\p{N}-]+)/g;
+		my $max_length = scalar(@words) - 1;
+		$max_length = 4 if $max_length > 4;
+		for (my $phrase_length = $max_length; $phrase_length >= 2; $phrase_length--) {
+			my %candidate_allergens;
+			for (my $start = 0; $start + $phrase_length <= scalar(@words); $start++) {
+				my $phrase = join(" ", @words[$start .. $start + $phrase_length - 1]);
+				my $allergenid = _allergen_id_for_taxonomy_phrase($ingredients_lc, $phrase, $ingredient_or_allergen);
+				$candidate_allergens{$allergenid} = 1 if defined $allergenid;
 			}
-			$allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $allergens);
-			if (exists_taxonomy_tag("allergens", $allergenid)) {
-				return $allergenid;
+			if (keys %candidate_allergens == 1) {
+				return (keys %candidate_allergens)[0];
+			}
+			elsif (keys %candidate_allergens > 1) {
+				last;
 			}
 		}
 	}
 
 	# If we did not recognize the allergen, return the allergen id
-	return $allergenid;
+	return canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
+}
+
+sub _allergen_id_for_taxonomy_phrase ($ingredients_lc, $phrase, $original_input) {
+	# Check if the phrase is in the allergen taxonomy.
+	my $allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $phrase);
+	return $allergenid if exists_taxonomy_tag("allergens", $allergenid);
+
+	# Otherwise, check whether it is an ingredient with an inherited allergen property.
+	my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $phrase);
+	my $allergens = get_inherited_property("ingredients", $ingredient_id, "allergens:en");
+	if (defined $allergens) {
+		if ($allergens =~ /,/) {
+			# Currently we support only 1 allergen for a single ingredient
+			$log->warn(
+				"canonicalize_allergens_taxonomy_tag - multiple allergens for ingredient",
+				{ingredient_or_allergen => $original_input, allergens => $allergens}
+			);
+			$allergens = $`;
+		}
+		$allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $allergens);
+		return $allergenid if exists_taxonomy_tag("allergens", $allergenid);
+	}
+
+	return;
 }
 
 sub add_user_translation ($tag_lc, $tagtype, $user, $from, $to) {
