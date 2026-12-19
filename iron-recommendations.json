@@ -1,0 +1,67 @@
+
+{
+  "schema_version": "0.1",
+  "status": "pilot",
+  "issue": 14957,
+  "nutrient": "iron",
+  "unit": "mg/day",
+  "description": "Dietary iron reference intakes by age, sex and physiological stage, separate from food labeling daily values.",
+  "recommendations": [
+    {
+      "country": "US",
+      "authority": "Food and Nutrition Board",
+      "source": "https://ods.od.nih.gov/factsheets/iron-HealthProfessional/",
+      "reference_year": 2001,
+      "age_unit": "years",
+      "reference_type": "RDA",
+      "values": [
+        {
+          "age_min": 1,
+          "age_max": 3,
+          "male": 7,
+          "female": 7
+        },
+        {
+          "age_min": 4,
+          "age_max": 8,
+          "male": 10,
+          "female": 10
+        },
+        {
+          "age_min": 9,
+          "age_max": 13,
+          "male": 8,
+          "female": 8
+        },
+        {
+          "age_min": 14,
+          "age_max": 18,
+          "male": 11,
+          "female": 15,
+          "pregnancy": 27,
+          "lactation": 10
+        },
+        {
+          "age_min": 19,
+          "age_max": 50,
+          "male": 8,
+          "female": 18,
+          "pregnancy": 27,
+          "lactation": 9
+        },
+        {
+          "age_min": 51,
+          "age_max": null,
+          "male": 8,
+          "female": 8
+        }
+      ],
+      "notes": [
+        "Reference values apply to healthy populations.",
+        "Vegetarian diets may require higher iron intake.",
+        "Infant recommendations are outside this initial pilot.",
+        "These values must not replace food labeling daily values."
+      ]
+    }
+  ]
+}
