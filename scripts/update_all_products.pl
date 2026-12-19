@@ -565,6 +565,7 @@ while (my $product_ref = $cursor->next) {
 			if (defined $fixed_product_ref) {
 				# Fix the _id in the product data
 				$fixed_product_ref->{_id} = $correct_product_id;
+				make_sure_numbers_are_stored_as_numbers($fixed_product_ref);
 				my $fixed_path = product_path($fixed_product_ref);
 				# Update the .sto file with the corrected _id
 				store_object("$BASE_DIRS{PRODUCTS}/$fixed_path/product", $fixed_product_ref);
@@ -916,14 +917,16 @@ while (my $product_ref = $cursor->next) {
 				if ($current_last_modified_t != $change_last_modified_t) {
 					print STDERR "-> fixing last_modified_t from $current_last_modified_t to $change_last_modified_t";
 					# print statement above makes $change_last_modified_t a a string
-					$product_ref->{last_modified_t} = $change_last_modified_t + 0;
+					$product_ref->{last_modified_t}
+						= ProductOpener::Products::coerce_integer_timestamp($change_last_modified_t);
 				}
 			}
 		}
 
 		if ($fix_string_last_modified_t) {
-			# Make sure last_modified_t is stored as a number
-			$product_ref->{last_modified_t} += 0;
+			# Make sure last_modified_t is stored as an integer
+			$product_ref->{last_modified_t}
+				= ProductOpener::Products::coerce_integer_timestamp($product_ref->{last_modified_t});
 		}
 
 		# Fix zulu lang, bug https://github.com/openfoodfacts/openfoodfacts-server/issues/2063
@@ -1617,7 +1620,7 @@ while (my $product_ref = $cursor->next) {
 
 				# Set last modified time if something was changed
 				if ($any_change or $force_new_version) {
-					$product_ref->{last_updated_t} = time() + 0;
+					$product_ref->{last_updated_t} = time();
 				}
 				else {
 					# Initialise the last_updates_t if it is not currently set

@@ -73,6 +73,7 @@ BEGIN {
 		$IMPORT_MAX_IMAGE_REDIRECTS
 
 		&import_csv_file
+		&normalize_imported_timestamp
 		&import_products_categories_from_public_database
 		&list_product_images_files_in_dir
 		&get_local_image_path
@@ -1360,11 +1361,10 @@ sub import_tags_sources_fields (
 			}
 
 			# We should also have a last_updated_t field
-			my $last_updated_t = $imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"};
-			# Convert it to a number
-			if (defined $last_updated_t) {
-				$last_updated_t += 0;
-			}
+			# Map blank or malformed non-numeric values (e.g. 2025-06-01) to undef so default time() applies
+			my $last_updated_t
+				= normalize_imported_timestamp(
+				$imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"});
 
 			$log->debug(
 				"importing tags_sources field",
@@ -1652,6 +1652,30 @@ sub import_packaging_components (
 	# Update the packagings_complete_field
 
 	return;
+}
+
+=head2 normalize_imported_timestamp ( $value )
+
+C<normalize_imported_timestamp()> validates an imported Unix-seconds timestamp
+before coercion. Finite numeric inputs within signed 64-bit integer range are
+returned as whole-second integers; undefined, blank, non-numeric (such as
+C<2025-06-01> or C<abc>), or out-of-range values return undef so callers fall
+back to the current timestamp.
+
+=cut
+
+sub normalize_imported_timestamp ($value) {
+	return if (not defined $value) or ref($value);
+
+	my $candidate = "$value";
+	$candidate =~ s/^\s+//;
+	$candidate =~ s/\s+$//;
+	return if $candidate !~ /\A[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\z/;
+
+	my $coerced = coerce_integer_timestamp($candidate);
+	return if (not defined $coerced) or ($coerced !~ /\A-?\d+\z/);
+
+	return $coerced;
 }
 
 =head2 import_csv_file ( ARGUMENTS )
@@ -3208,7 +3232,7 @@ sub update_export_status_for_csv_file ($args_ref) {
 		my $product_ref = retrieve_product($product_id);
 
 		if (defined $product_ref) {
-			$product_ref->{last_exported_t} = $args_ref->{exported_t};
+			$product_ref->{last_exported_t} = coerce_integer_timestamp($args_ref->{exported_t});
 			if ($product_ref->{last_exported_t} > $product_ref->{last_modified_t}) {
 				add_tag($product_ref, "states", "en:exported");
 				remove_tag($product_ref, "states", "en:to-be-exported");
@@ -3223,8 +3247,8 @@ sub update_export_status_for_csv_file ($args_ref) {
 
 			# Update the product without creating a new revision
 			my $path = product_path($product_ref);
+			make_sure_numbers_are_stored_as_numbers($product_ref);
 			store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
-			$product_ref->{code} = $product_ref->{code} . '';
 			# Use the obsolete collection if the product is obsolete
 			my $products_collection = get_products_collection({obsolete => $product_ref->{obsolete}});
 			$products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
