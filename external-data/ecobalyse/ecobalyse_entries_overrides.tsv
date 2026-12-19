@@ -44,3 +44,14 @@ en:melon	default	d8814568-a69d-51ce-92ec-14b7c181d30b	Melon (miellat, Charentais
 en:peanut	default	9f90423f-7c10-5aad-bed8-be5ed281aa3a	Arachide HORS UE (383.2 -> 1469.0 -> 323.0)
 en:strawberry	default	8ad09e31-6b20-56d1-b059-f871361a16d7	Fraise FR (141.0 -> 4379.0 -> 149.7)
 en:walnut	default	4e996d8a-160a-5f73-a9b5-ace3b8f69369	Noix UE (233.5 -> 1394.0 -> 233.5)
+
+# 2026-12-08: Ecobalyse made the 2025 custom meat entries visible (MTES-MCT/ecobalyse#3089). Some of them share an organic+France
+# variant with an existing entry, and the pick between the two would only depend on the order of processes.json.
+# Keep the boneless Agribalyse entries, consistent with the conventional FR entries (ECS points per kg: kept / excluded / conventional FR)
+en:beef	exclude	bd3ffa87-e790-51ae-aa9b-10c49b581184	Boeuf Bio (2025) (1418.9 / 1086.0 / 2001.0)
+en:lamb	exclude	40a0b555-9861-5fc0-9403-a1270da13963	Agneau Bio (2025) (1589.2 / 1236.0 / 3948.0)
+en:mutton	exclude	40a0b555-9861-5fc0-9403-a1270da13963	Agneau Bio (2025), proxy of lamb
+en:sheep	exclude	40a0b555-9861-5fc0-9403-a1270da13963	Agneau Bio (2025), proxy of lamb
+# The new ground-beef baseIngredient (en:minced-beef) has 2 organic FR entries: the grass-fed cull cow entry (963.0) has the "organic" scenario
+# in Ecobalyse, but it is not organic (the grass-fed boneless beef entry 67db7c6c has the "reference" scenario): use "Boeuf haché cru Bio (2025)" (1756.8)
+en:minced-beef	exclude	3fd1b6d5-58d9-40eb-b215-d2e8c2876a5f	Boeuf haché cru - v. de réforme 100% herbe FR (2025)

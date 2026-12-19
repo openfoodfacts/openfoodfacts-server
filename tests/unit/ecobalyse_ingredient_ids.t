@@ -36,18 +36,20 @@ my @preconditions = (
 	["en:orange-juice", "ecobalyse_labels_en_organic_id:en", 0],
 	["en:orange-juice", "ecobalyse_origins_en_france_id:en", 0],
 	["en:orange-juice", "ecobalyse_origins_en_europe_and_maghreb_id:en", 0],
-	# en:minced-beef has no Ecobalyse data, its parent en:beef has an organic French variant
-	["en:minced-beef", "ecobalyse_id:en", 0],
+	# en:beef-steak has no Ecobalyse data, its parent en:beef has an organic French variant
+	["en:beef-steak", "ecobalyse_id:en", 0],
 	["en:beef", "ecobalyse_labels_en_organic_origins_en_france_id:en", 1],
+	# en:minced-beef (child of en:beef) has its own organic French variant (ground-beef in Ecobalyse since 2026-12)
+	["en:minced-beef", "ecobalyse_labels_en_organic_origins_en_france_id:en", 1],
 	# en:sardine has no Ecobalyse data, its parent en:fish has a proxy with a French variant
 	["en:sardine", "ecobalyse_id:en", 0],
 	["en:sardine", "ecobalyse_proxy_id:en", 0],
 	["en:fish", "ecobalyse_proxy_origins_en_france_id:en", 1],
-	# en:duck has no Ecobalyse data, en:poultry and en:rabbit have a proxy without a French variant
-	# (Ecobalyse removed the French chicken breast in 2026-11)
+	# en:duck has no Ecobalyse data, en:poultry and en:rabbit have a proxy with a French variant
+	# (Ecobalyse made the French chicken breast visible again in 2026-12)
 	["en:duck", "ecobalyse_proxy_id:en", 0],
 	["en:poultry", "ecobalyse_proxy_id:en", 1],
-	["en:poultry", "ecobalyse_proxy_origins_en_france_id:en", 0],
+	["en:poultry", "ecobalyse_proxy_origins_en_france_id:en", 1],
 	["en:rabbit", "ecobalyse_proxy_id:en", 1],
 );
 
@@ -80,9 +82,16 @@ my @tests = (
 	],
 	# Ingredient without its own data: the base match and the variant of the parent are used
 	[
-		"French organic minced beef: organic French variant of beef",
-		{id => "en:minced-beef", labels => "en:organic", origins => "en:france"},
+		"French organic beef steak: organic French variant of beef",
+		{id => "en:beef-steak", labels => "en:organic", origins => "en:france"},
 		"ecobalyse", "en:beef", "ecobalyse_labels_en_organic_origins_en_france",
+	],
+	[
+		"French organic minced beef: own organic French variant, not the one of beef",
+		{id => "en:minced-beef", labels => "en:organic", origins => "en:france"},
+		"ecobalyse",
+		"en:minced-beef",
+		"ecobalyse_labels_en_organic_origins_en_france",
 	],
 	[
 		"French sardine: French variant of the fish proxy", {id => "en:sardine", origins => "en:france"},
@@ -90,9 +99,9 @@ my @tests = (
 		"ecobalyse_proxy_origins_en_france",
 	],
 	[
-		"French duck: poultry proxy, which has no French variant",
-		{id => "en:duck", origins => "en:france"},
-		"ecobalyse_proxy", "en:poultry", "ecobalyse_proxy",
+		"French duck: French variant of the poultry proxy", {id => "en:duck", origins => "en:france"},
+		"ecobalyse_proxy", "en:poultry",
+		"ecobalyse_proxy_origins_en_france",
 	],
 	["rabbit: rabbit proxy", {id => "en:rabbit"}, "ecobalyse_proxy", "en:rabbit", "ecobalyse_proxy",],
 );
