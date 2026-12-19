@@ -900,22 +900,9 @@ HTML
 		$graph_ref->{type} = "scatter_plot";
 		$request_ref->{current_link} .= "&graph=1";
 
-		# Validate graph axis before running any MongoDB query.
-		# See https://github.com/openfoodfacts/openfoodfacts-server/issues/5607 :
-		# submitting the graph form without an axis must show a friendly message, not a 500 error.
-		my $axes_error = validate_graph_axes($graph_ref);
-		if ($axes_error ne '') {
-			$request_ref->{title} = lang("search_title_graph");
-			# HTML context: escape the message (plain text, may contain translations).
-			# See https://github.com/openfoodfacts/openfoodfacts-server/pull/14731
-			${$request_ref->{content_ref}}
-				.= search_permalink($request_ref)
-				. '<div class="alert-box alert">'
-				. escapeHTML($axes_error)
-				. '</div>';
-			display_page($request_ref);
-			return;
-		}
+		# The axis parameters are validated by search_and_graph_products() (Display.pm),
+		# which returns a user-friendly message instead of running a query with a
+		# missing / invalid axis. See https://github.com/openfoodfacts/openfoodfacts-server/issues/5607
 
 		# We want existing values for axis fields, so we add them to the query
 		# unless the field starts with "folksonomy.", as we cannot filter on Folksonomy Engine properties in MongoDB
