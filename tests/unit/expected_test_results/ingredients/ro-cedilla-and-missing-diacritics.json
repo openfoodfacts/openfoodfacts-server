@@ -3,8 +3,8 @@
    "ingredients" : [
       {
          "ciqual_proxy_food_code" : "9410",
-         "ecobalyse_proxy_id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa",
-         "ecobalyse_proxy_name" : "Farine UE -2025-",
+         "ecobalyse_id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa",
+         "ecobalyse_name" : "Farine UE agrégée -2025-",
          "id" : "en:white-wheat-flour",
          "is_in_taxonomy" : 1,
          "percent_estimate" : 56.25,
@@ -86,6 +86,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "20023",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery",
@@ -161,13 +162,12 @@
    "ingredients_with_unspecified_percent_n" : 8,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
-      "en:celery",
       "en:e202",
       "en:e211",
       "en:e471",
       "en:sunflower-lecithin"
    ],
-   "ingredients_without_ciqual_codes_n" : 5,
+   "ingredients_without_ciqual_codes_n" : 4,
    "ingredients_without_ecobalyse_ids" : [
       "en:e202",
       "en:e211",
