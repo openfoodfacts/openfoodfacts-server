@@ -3,7 +3,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -327,8 +327,8 @@ elsif ($limit > $options{max_products_page_size}) {
 
 $request_ref->{page_size} = $limit;
 
-my $graph_ref = {graph_title => remove_tags_and_quote(decode utf8 => (single_param("graph_title") // ''))};
-my $map_title = remove_tags_and_quote(decode utf8 => (single_param("map_title") // ''));
+my $graph_ref = {graph_title => decode utf8 => (single_param("graph_title") // '')};
+my $map_title = decode utf8 => (single_param("map_title") // '');
 
 foreach my $axis ('x', 'y') {
 	my $axis_field = remove_tags_and_quote(decode utf8 => (single_param("axis_$axis") // ''));
@@ -876,9 +876,13 @@ elsif ($action eq 'process') {
 			$request_ref->{title} = $map_title . " - " . lang("search_map");
 		}
 
+		# $request_ref->{title} contains the user supplied map title: escape it for the
+		# HTML attribute context below (the raw value is kept for other outputs)
+		my $title_html = escapeHTML($request_ref->{title});
+
 		${$request_ref->{content_ref}} .= <<HTML
 <div class="share_button right" style="float:right;margin-top:-10px;display:none;">
-<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$request_ref->{title}">
+<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$title_html">
 	@{[ display_icon('share') ]}
 	<span class="show-for-large-up"> $share</span>
 </a></div>
@@ -934,9 +938,13 @@ HTML
 			$request_ref->{title} = $graph_ref->{graph_title} . " - " . lang("search_graph");
 		}
 
+		# $request_ref->{title} contains the user supplied graph title: escape it for the
+		# HTML attribute context below (the raw value is kept for other outputs)
+		my $title_html = escapeHTML($request_ref->{title});
+
 		${$request_ref->{content_ref}} .= <<HTML
 <div class="share_button right" style="float:right;margin-top:-10px;display:none;">
-<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$request_ref->{title}">
+<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$title_html">
 	@{[ display_icon('share') ]}
 	<span class="show-for-large-up"> $share</span>
 </a></div>

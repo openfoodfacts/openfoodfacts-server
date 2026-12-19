@@ -700,4 +700,25 @@ is(
 	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
 }
 
+# cgi/search.pl imports :all from Display.pm and calls search_permalink() when the graph
+# axis is invalid, so it must stay in @EXPORT_OK
+is(
+	search_permalink({current_link => '/cgi/search.pl?action=process&graph=1'}),
+	'&rarr; <a href="/cgi/search.pl?action=display&graph=1&action=display">Change search criteria</a><br>',
+	'search_permalink is exported and adds a permalink to the search page'
+);
+
+# graph titles are embedded in inline JavaScript: they must be encoded so that quotes
+# cannot break the string literal, and "</script>" cannot close the script element
+is(
+	ProductOpener::Display::_encode_for_inline_js(q{</script>}),
+	qq{"\\u003c/script>"},
+	'inline JS encoding neutralizes </script>'
+);
+is(
+	ProductOpener::Display::_encode_for_inline_js(q{it's "quoted"}),
+	qq{"it's \\"quoted\\""},
+	'inline JS encoding escapes double quotes'
+);
+
 done_testing();

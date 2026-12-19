@@ -79,6 +79,7 @@ BEGIN {
 		&search_and_export_products
 		&search_and_graph_products
 		&search_and_map_products
+		&search_permalink
 		&display_recent_changes
 		&display_taxonomy_api
 		&map_of_products
@@ -6106,6 +6107,15 @@ sub get_search_field_title_and_details ($field) {
 	return ($title, $unit, $unit2, $allow_decimals);
 }
 
+# Encode a value as a JavaScript string literal that is also safe to embed in an inline
+# <script> element: JSON encoding escapes quotes, backslashes and control characters, and
+# escaping "<" prevents "</script>" from closing the element early.
+sub _encode_for_inline_js ($value) {
+	my $encoded = $json->encode($value // '');
+	$encoded =~ s/</\\u003c/g;
+	return $encoded;
+}
+
 =head2 display_scatter_plot ($graph_ref, $products_ref)
 
 Called by search_and_graph_products() to display a scatter plot of products on 2 axis
@@ -6389,6 +6399,9 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
+	# user supplied graph title, embedded in the inline script below
+	my $graph_title_js = _encode_for_inline_js($graph_ref->{graph_title});
+
 	my $js = <<JS
         chart = new Highcharts.Chart({
             chart: {
@@ -6401,7 +6414,7 @@ JS
 				enabled: $legend_enabled
 			},
             title: {
-                text: '$graph_ref->{graph_title}'
+                text: $graph_title_js
             },
             subtitle: {
                 text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
@@ -6781,6 +6794,9 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
+	# user supplied graph title, embedded in the inline script below
+	my $graph_title_js = _encode_for_inline_js($graph_ref->{graph_title});
+
 	my $js = <<JS
         chart = new Highcharts.Chart({
             chart: {
@@ -6794,7 +6810,7 @@ JS
 			}
 			},
             title: {
-                text: '$graph_ref->{graph_title}'
+                text: $graph_title_js
             },
             subtitle: {
                 text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
@@ -7168,8 +7184,6 @@ sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 	}
 
 	if ($count > 0) {
-
-		$graph_ref->{graph_title} = escape_single_quote_and_newlines($graph_ref->{graph_title});
 
 		# 1 axis: histogram / bar chart -> axis_y == "product_n" or is empty
 		# 2 axis: scatter plot

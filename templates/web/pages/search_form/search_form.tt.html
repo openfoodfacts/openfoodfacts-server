@@ -148,7 +148,7 @@
                 <div id="results_graph" class="content [% active_graph %] search_form_accordion_content">
                     <div class="alert-box info">[% lang('search_graph_note') %]</div>
         
-                    <label for="graph_title">[% lang('graph_title') %]</label>
+                    <label for="graph_title">[% lang('graph_title') | html %]</label>
                     <input type="text" name="graph_title" id="graph_title" value="[% graph_title | html %]" />
         
                     <p>[% lang('search_graph_instructions') %]</p>
@@ -197,9 +197,9 @@
                 <a href="#results_map" style="border-top:1px solid #ccc"><h3>[% lang('search_map_choice') %]</h3></a>
                 <div id="results_map" class="content [% active_map %] search_form_accordion_content">
 
-                    <div class="alert-box info">[% lang ('search_map_note') %]</div>
+                    <div class="alert-box info">[% lang ('search_map_note') | html %]</div>
 
-                    <label for="map_title">[% lang ('map_title') %]</label>
+                    <label for="map_title">[% lang ('map_title') | html %]</label>
                     <input type="text" name="map_title" id="map_title" value="[% map_title | html %]" />
 
                     <input type="submit" name="generate_map" value="[% lang ('search_generate_map') %]" class="button" formnovalidate="formnovalidate" />
