@@ -910,12 +910,7 @@ sub preprocess_field ($imported_product_ref, $product_ref, $field, $yes_regexp, 
 
 				# we may have comma separated values
 				foreach my $value (split(/\s*,\s*/, $imported_product_ref->{$subfield})) {
-					if (
-						exists_taxonomy_tag(
-							$field, canonicalize_taxonomy_tag($imported_product_ref->{lc}, $field, $value)
-						)
-						)
-					{
+					if (exists_taxonomy_entry($imported_product_ref->{lc}, $field, $value)) {
 						# it exists, add it to values
 						if (defined $imported_product_ref->{$field}) {
 							$imported_product_ref->{$field} .= "," . $value;

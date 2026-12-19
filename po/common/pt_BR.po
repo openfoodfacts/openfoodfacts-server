@@ -977,7 +977,7 @@ msgstr "Perguntas frequentes"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr "/faq"
+msgstr ""
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1092,11 +1092,11 @@ msgstr "https://world-pt.openpetfoodfacts.org"
 # Do not translate Open Prices
 msgctxt "footer_op"
 msgid "Open Prices"
-msgstr "Open Prices"
+msgstr ""
 
 msgctxt "footer_op_link"
 msgid "https://prices.openfoodfacts.org/"
-msgstr "https://prices.openfoodfacts.org/"
+msgstr ""
 
 msgctxt "footer_pro"
 msgid "Open Food Facts for Producers"
@@ -1553,6 +1553,14 @@ msgstr "Descobrir"
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Voltar"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr "Pesquisar por um país…"
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -3121,6 +3129,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produtos com %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr "A Agência Nacional de Segurança Alimentar e Meio Ambiente da França (ANSES) inclui este aditivo entre os que devem ser monitorados. Os aditivos desta lista atendem a pelo menos um dos seguintes critérios: algumas pessoas podem consumir mais do que a ingestão diária aceitável; não há um limite máximo legal para a quantidade presente nos alimentos; a ingestão diária aceitável foi reduzida após uma reavaliação recente; ou o aditivo pode estar presente na forma de nanopartículas. Estar nesta lista não significa que o aditivo seja inseguro nos níveis de consumo habituais."
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "A Autoridade Europeia para a Segurança Alimentar (EFSA) determinou que nenhum grupo da população tem mais de 5% dos membros em risco de consumir mais do que a dose diária aceitável de <tag>."
@@ -3180,6 +3192,10 @@ msgstr "50% das pessoas ou mais"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipédia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr "Saiba mais na Wikipédia"
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4315,11 +4331,6 @@ msgstr "Precisamos do seu apoio!"
 msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Por favor faça um donativo"
-
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr "Do <b>Open Food Facts</b>, o banco de dados de alimentos aberto · construído por voluntários desde 2012 · dados reutilizados por mais de {apps_count} aplicativos"
 
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
@@ -5463,27 +5474,27 @@ msgstr "Pegada Florestal D"
 
 msgctxt "attribute_forest_footprint_a_description"
 msgid "No ingredient associated with a deforestation risk."
-msgstr "Nenhum ingrediente associado ao risco de desmatamento."
+msgstr "Nenhum ingrediente está associado a risco de desmatamento."
 
 msgctxt "attribute_forest_footprint_b_description"
 msgid "Presence of one or more ingredients at risk of deforestation, but low risk given their quantity, origin and/or labels."
-msgstr "Presença de um ou mais ingredientes com risco de desmatamento, mas baixo risco considerando sua quantidade, origem e/ou rótulos."
+msgstr "Presença de um ou mais ingredientes com risco de desmatamento, mas de baixo risco considerando sua quantidade, origem e/ou rótulos."
 
 msgctxt "attribute_forest_footprint_c_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with moderate risk given their quantity, origin and/or labels."
-msgstr "Presença de um ou mais ingredientes com risco de desmatamento, com risco moderado considerando sua quantidade, origem e/ou rótulos."
+msgstr "Presença de um ou mais ingredientes com risco de desmatamento, com risco moderado devido à sua quantidade, origem e/ou rótulos."
 
 msgctxt "attribute_forest_footprint_d_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with high risk given their quantity, origin and/or labels."
-msgstr "Presença de um ou mais ingredientes com risco de desmatamento, com alto risco considerando sua quantidade, origem e/ou rótulos."
+msgstr "Presença de um ou mais ingredientes com risco de desmatamento, sendo o risco elevado devido à quantidade, origem e/ou rótulos."
 
 msgctxt "attribute_forest_footprint_not_computed_title"
 msgid "Forest Footprint not computed"
-msgstr "Pegada Florestal não calculada"
+msgstr "Pegada florestal não calculada"
 
 msgctxt "attribute_forest_footprint_not_computed_description"
 msgid "Potential deforestation risk but not yet computed."
-msgstr "Risco potencial de desmatamento mas ainda não calculado."
+msgstr "Risco potencial de desmatamento, mas ainda não calculado."
 
 msgctxt "attribute_forest_footprint_a_description_short"
 msgid "No deforestation risk"
@@ -5503,7 +5514,7 @@ msgstr "Alto risco de desflorestação"
 
 msgctxt "attribute_forest_footprint_not_computed_description_short"
 msgid "Potential deforestation risk not computed"
-msgstr "Risco potencial de desmatamento não calculado"
+msgstr "Risco potencial de desmatamento não calculada"
 
 msgctxt "attribute_forest_footprint_unknown_title"
 msgid "Forest Footprint not available"
@@ -5511,7 +5522,7 @@ msgstr "Pegada Florestal não disponível"
 
 msgctxt "attribute_forest_footprint_unknown_description"
 msgid "The Forest Footprint cannot be computed because the ingredient list is missing."
-msgstr "A Pegada Florestal não pode ser calculada porque a lista de ingredientes está ausente."
+msgstr "A pegada florestal não pode ser calculada porque a lista de ingredientes está faltando."
 
 msgctxt "attribute_forest_footprint_unknown_description_short"
 msgid "Missing ingredients list"
@@ -5523,7 +5534,7 @@ msgstr "Outros ingredientes de risco"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients_description"
 msgid "These ingredients are not yet assessed for deforestation risk:"
-msgstr "Estes ingredientes ainda não foram avaliados quanto ao risco de desmatamento:"
+msgstr "Esses ingredientes ainda não foram avaliados quanto ao risco de desmatamento:"
 
 msgctxt "classify_products_according_to_your_preferences"
 msgid "Classify products according to your preferences"
@@ -5753,7 +5764,7 @@ msgstr "Se usar a mesma coluna em várias linhas para fornecer URLs de imagens d
 
 msgctxt "forest_footprint_one_line_explanation"
 msgid "The Forest Footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation."
-msgstr "A Pegada Florestal é calculada levando em conta os ingredientes cuja produção requer soja, cujo cultivo está ligado ao desmatamento."
+msgstr "A Pegada Florestal é calculada considerando os ingredientes cuja produção requer soja, cujo cultivo está ligado ao desmatamento."
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
@@ -6314,6 +6325,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score não aplicável para esta categoria de produto."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr "O Nutri-Score não pode ser calculado para esta categoria de produto: {category}."
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "A categoria do produto deve ser especificada para calcular o Nutri-Score."
@@ -6572,15 +6588,15 @@ msgstr "Custo ambiental"
 
 msgctxt "environmental_cost_description"
 msgid "Total environmental impact score from Ecobalyse"
-msgstr "Pontuação total de impacto ambiental da Ecobalyse"
+msgstr "Pontuação total do impacto ambiental da Ecobalyse"
 
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
-msgstr "Este custo ambiental foi calculado antes das alterações mais recentes no produto e pode não estar atualizado."
+msgstr "Este custo ambiental foi calculado antes das últimas alterações no produto e pode não estar atualizado."
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
-msgstr "Detalhamento ECS"
+msgstr "Avaria do ECS"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
@@ -6612,7 +6628,7 @@ msgstr "{points} pontos por 100 g"
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100ml"
 msgid "{points} points for 100 ml"
-msgstr "{points} pontos por 100 ml"
+msgstr "{points} pontos para 100 ml"
 
 msgctxt "environmental_cost_ingredients"
 msgid "Ingredients"
@@ -6641,6 +6657,102 @@ msgstr "Preparação"
 msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "Total"
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr "Usar"
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr "Outras etapas"
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr "Como é calculado o custo ambiental"
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr "Impactos: {impacts} pontos - Impacto positivo: {positive_impact} pontos = Custo ambiental: {total} pontos"
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr "De onde vêm os impactos"
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Partilhar"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr "Impactos totais"
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr "Impacto de cada ingrediente"
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr "A produção, o processamento e o transporte de cada ingrediente, bem como a embalagem, a distribuição e o uso, são contabilizados para o produto como um todo."
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr "Ingrediente"
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr "Ingrediente Ecobalyse"
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -7621,7 +7733,7 @@ msgstr "Quantidade de produtos sem Nutri-Score"
 
 msgctxt "percent_of_products_with_nutriscore"
 msgid "% of products where Nutri-Score is computed"
-msgstr "% de produtos onde a Nutri-Score é calculada"
+msgstr "% de produtos onde o Nutri-Score é calculado"
 
 msgctxt "products_to_be_exported"
 msgid "Products to be exported"
@@ -7633,7 +7745,7 @@ msgstr "Produtos exportados"
 
 msgctxt "opportunities_to_improve_nutriscore"
 msgid "Opp. for Nutri-Score improvements"
-msgstr "Oportunidade para melhorias na Nutri-Score"
+msgstr "Oportunidade para melhorias no Nutri-Score"
 
 msgctxt "date_of_last_update"
 msgid "Date of last update"
@@ -7788,11 +7900,11 @@ msgstr "Diversos estudos determinaram que o consumo reduzido de alimentos ultrap
 
 msgctxt "discover_the_evolution_of_the_nutriscore_grades_of_your_products"
 msgid "Discover the evolution of the Nutri-Score grades of your products"
-msgstr "Descubra a evolução da Nutri-Score de seus produtos"
+msgstr "Descubra a evolução das notas do Nutri-Score de seus produtos"
 
 msgctxt "add_products_to_discover_the_evolution_of_their_nutriscore_grades"
 msgid "Add products with a category, ingredients list and nutrition facts to discover the evolution of their Nutri-Score grades."
-msgstr "Adicione produtos com uma categoria, lista de ingredientes e fatores nutricionais para descobrir a evolução da Nutri-Score deles."
+msgstr "Adicione produtos com uma categoria, lista de ingredientes e fatores nutricionais para descobrir a evolução das notas do Nutri-Score deles."
 
 msgctxt "in_contact_with_food"
 msgid "In contact with food"
@@ -7849,7 +7961,7 @@ msgstr "Agricultura orgânica e comércio justo"
 
 msgctxt "reset_preferences_details_food"
 msgid "Nutri-Score, Green-Score and food processing level (NOVA)"
-msgstr "Nutri-Score. Green-Score e nível de processamento de alimento (NOVA)"
+msgstr "Nutri-Score, Green-Score e nível de processamento de alimento (NOVA)"
 
 msgctxt "reset_preferences_details_product"
 msgid "Good repairability"
@@ -8284,6 +8396,10 @@ msgstr "A presença de determinados selos pode ajudar muito a reduzir o risco de
 msgctxt "related_categories"
 msgid "Related categories"
 msgstr "Categorias relacionadas"
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr ""
 
 msgctxt "product_history_revision"
 msgid "Revision"
