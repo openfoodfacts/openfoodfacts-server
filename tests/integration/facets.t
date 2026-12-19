@@ -6,6 +6,7 @@ use Test2::V0;
 use ProductOpener::APITest qw/create_user edit_product execute_api_tests new_client wait_application_ready/;
 use ProductOpener::Test qw/remove_all_products remove_all_users/;
 use ProductOpener::TestDefaults qw/%default_user_form %empty_product_form/;
+use ProductOpener::Orgs qw/create_org store_org/;
 
 use File::Basename "dirname";
 
@@ -195,6 +196,27 @@ edit_product(
 		),
 	}
 );
+
+# Organizations for the org profile knowledge panel
+
+my $org_ref = create_org("alice", "acme");
+$org_ref->{name} = "ACME `Foods`";
+$org_ref->{link} = "https://acme.example.com";
+$org_ref->{customer_service} = {
+	name => "ACME consumer service",
+	address => "1 rue de la Paix\n75000 Paris",
+	email => 'consumers@acme.example.com',
+	phone => "+33 1 23 45 67 89",
+};
+$org_ref->{commercial_service} = {
+	name => "ACME sales",
+	link => " www.acme.example.com/sales ",
+	info => "Open Monday to Friday",
+};
+store_org($org_ref);
+my $empty_org_ref = create_org("alice", "empty-org");
+$empty_org_ref->{link} = "javascript:alert(1)";
+store_org($empty_org_ref);
 
 # Note: expected results are stored in json files, see execute_api_tests
 # We use the API with .json to test facets, in order to easily get the products that are returned
@@ -449,6 +471,25 @@ my $tests_ref = [
 		expected_type => 'html',
 		response_content_must_match => '84 RTE DES SABLES, 85800 SAINT-GILLES-CROIX-DE-VIE',
 	},
+	# org profile knowledge panel: official site and contacts
+	{
+		test_case => 'api-v3-tag-org-profile',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-acme',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-org-profile-empty',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-empty-org',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-org-profile-excluded',
+		method => 'GET',
+		path => '/api/v3/tag/editors/org-acme?knowledge_panels_excluded=org_profile',
+		expected_status_code => 200,
+	},
 	# test some redirects
 	{
 		test_case => 'redirect-facets-singulars',
@@ -519,6 +560,95 @@ my $tests_ref = [
 			Location => '/facets/categories.json',
 		},
 		expected_type => 'html',    # the redirect itself is html
+	},
+	# additive facts knowledge panel
+	{
+		test_case => 'api-v3-tag-additive-e322-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e322',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e250-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e250',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e330-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e330',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e100-additive-facts-panel-fr',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e100?lc=fr',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-e120-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e120',
+		expected_status_code => 200,
+	},
+	# a client that excludes the panel does not get it
+	{
+		test_case => 'api-v3-tag-additive-e250-additive-facts-panel-excluded',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e250?knowledge_panels_excluded=additive_facts',
+		expected_status_code => 200,
+	},
+	# a Wikipedia link alone is enough for the panel
+	{
+		test_case => 'api-v3-tag-additive-wikipedia-link-only-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/methylsulfonylmethane',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'api-v3-tag-additive-unknown-no-additive-facts-panel',
+		method => 'GET',
+		path => '/api/v3/tag/additives/e99999',
+		expected_status_code => 200,
+	},
+	# the panel (what the additive is) comes before the legacy risk block
+	{
+		test_case => 'additive-e250-page-additive-facts-panel-shown-once',
+		method => 'GET',
+		path => '/facets/additives/E250%20-%20Sodium%20nitrite',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*high risk of consuming too much)(?=.*Preservatives are substances which prolong)(?=.*Sodium nitrite is the inorganic compound)(?=.*Re-evaluation of potassium nitrite)(?=.*class="exposure_table")',
+		response_content_must_not_match =>
+			'(?s)(Preservatives are substances which prolong.*){2}|(Sodium nitrite is the inorganic compound.*){2}|(Re-evaluation of potassium nitrite.*){2}',
+	},
+	# E100 has a Wikipedia link but no abstract: the panel shows the link, once on the page
+	{
+		test_case => 'additive-e100-page-additive-facts-panel-wikipedia-link-without-abstract',
+		method => 'GET',
+		path => '/facets/additives/E100%20-%20Curcumin',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*Colours are substances which add)(?=.*en\.wikipedia\.org/wiki/Curcumin)',
+		response_content_must_not_match =>
+			'(?s)(Colours are substances which add.*){2}|(en\.wikipedia\.org/wiki/Curcumin.*){2}',
+	},
+	# E100 has a curated fr description and a Wikipedia link but no abstract:
+	# the panel shows the curated text and the link, each once on the page
+	{
+		test_case => 'additive-e100-page-additive-facts-panel-curated-description-fr',
+		method => 'GET',
+		subdomain => 'fr',
+		path => '/facets/additifs/E100%20-%20Curcumine',
+		expected_status_code => 200,
+		expected_type => 'none',
+		response_content_must_match =>
+			'(?s)^(?=.*panel_additive_facts.*curcumine ne pr.sente pas de risques connus)(?=.*Les colorants sont des substances)(?=.*re-evaluation of curcumin)(?=.*en\.wikipedia\.org/wiki/Curcumin)',
+		response_content_must_not_match =>
+			'(?s)(curcumine ne pr.sente pas de risques connus.*){2}|(Les colorants sont des substances.*){2}|(re-evaluation of curcumin.*){2}|(en\.wikipedia\.org/wiki/Curcumin.*){2}',
 	},
 ];
 

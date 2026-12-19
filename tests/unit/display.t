@@ -671,4 +671,33 @@ my $html_facet_request_ref = {tags => [{tagtype => "categories", tagid => "break
 ProductOpener::Display::canonicalize_request_tags_and_redirect_to_canonical_url($html_facet_request_ref);
 isnt($html_facet_request_ref->{redirect}, undef, "HTML facet requests retain canonical redirects");
 
+# get_all_request_params handles defined body_json whether hash or non-hash
+is(ProductOpener::Display::get_all_request_params({body_json => [1, 2, 3]}),
+	{}, 'get_all_request_params safely ignores array body_json');
+is(
+	ProductOpener::Display::get_all_request_params({body_json => {tag => 'val'}}),
+	{tag => 'val'},
+	'get_all_request_params extracts hash body_json'
+);
+
+# a link to another host of the same domain would open the app on Android
+{
+	# assigned, not localized: local would only swap this file's imported aliases
+	my ($saved_domain, $saved_lc) = ($ProductOpener::Config::server_domain, $lc);
+	($ProductOpener::Config::server_domain, $lc) = ('openfoodfacts.org', 'de');
+	is(
+		donate_link({formatted_subdomain => 'https://de.openfoodfacts.org'}),
+		'https://de.openfoodfacts.org/spenden',
+		'donate_link uses the host of the request'
+	);
+	is(donate_link({}), 'https://world-de.openfoodfacts.org/spenden', 'donate_link without a request host');
+	$ProductOpener::Config::server_domain = 'openbeautyfacts.org';
+	is(
+		donate_link({formatted_subdomain => 'https://de.openbeautyfacts.org'}),
+		'https://world-de.openfoodfacts.org/spenden',
+		'donate_link to another domain is kept'
+	);
+	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
+}
+
 done_testing();

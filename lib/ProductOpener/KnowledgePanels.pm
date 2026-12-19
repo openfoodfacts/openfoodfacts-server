@@ -51,6 +51,7 @@ BEGIN {
 		&create_knowledge_panels
 		&create_panel_from_json_template
 		&add_taxonomy_properties_in_target_languages_to_object
+		&remove_backticks
 
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
@@ -370,6 +371,19 @@ sub create_knowledge_panels ($product_ref, $target_lc, $target_cc, $options_ref,
 	}
 
 	return;
+}
+
+=head2 remove_backticks ($text)
+
+Make text safe to include in a knowledge panel JSON template:
+backticks are used in templates to delimit multiline strings, so we replace them.
+
+=cut
+
+sub remove_backticks ($text) {
+	return '' if not defined $text;
+	$text =~ s/`/'/g;
+	return $text;
 }
 
 =head2 escape_json_string_content($string)
@@ -1039,6 +1053,14 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		push @complements, {label => $label, %{$values->($value)}};
 	}
 
+	# Assumptions and default values used because some product data is missing (see add_ecobalyse_assumption()):
+	# we show a warning for each of them, with the string environmental_cost_assumption_[assumption]
+	my @assumptions = ();
+	foreach my $assumption (@{$input_ref->{assumptions} // []}) {
+		my $assumption_id = $assumption =~ s/-/_/gr;
+		push @assumptions, "environmental_cost_assumption_$assumption_id";
+	}
+
 	my $panel_data_ref = {
 		ecs_per_100 => format_ecs_value($ecs_per_100),
 		unit => $unit,
@@ -1055,9 +1077,24 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		ingredients_total_mass => sprintf("%.0f", $ingredients_total_mass // 0),
 		water_loss => ($water_loss >= 1 ? sprintf("%.0f", $water_loss) : 0),
 		reference_quantity => $reference_quantity,
+		# Share of the ingredients (by mass) that have an Ecobalyse id: the masses of the other ingredients
+		# are distributed to the matched ingredients (see estimate_environmental_impact_service())
+		ingredients_coverage_percent => (
+			looks_like_number($input_ref->{ingredients_coverage_percent})
+			? $input_ref->{ingredients_coverage_percent} + 0
+			: undef
+		),
+		# Set only when the masses were scaled: results computed before the scaling was introduced
+		# have a coverage below 100% but unscaled masses, the coverage note must not be shown for them
+		ingredients_scaling_factor => (
+			looks_like_number($input_ref->{ingredients_scaling_factor})
+			? $input_ref->{ingredients_scaling_factor} + 0
+			: undef
+		),
 		complements_rows => \@complements,
 		# The results were computed before the latest changes to the product (we could not get new results)
 		stale => ($environmental_impact_ref->{ecobalyse_stale} ? 1 : 0),
+		assumptions => \@assumptions,
 		# Image of the label, rendered by nginx, used as the icon of the panel
 		label_path =>
 			($has_per_product ? get_environmental_cost_label_path($ecs_per_product, $ecs_per_100, $unit) : undef),
@@ -1623,7 +1660,7 @@ sub create_nutriscore_panel ($product_ref, $target_lc, $target_cc, $options_ref,
 		{code => $product_ref->{code}, nutriscore_data => $product_ref->{nutriscore_data}})
 		if $log->is_debug();
 
-	my $panel_data_ref = data_to_display_nutriscore($product_ref);
+	my $panel_data_ref = data_to_display_nutriscore($product_ref, "2021", $target_lc);
 
 	# Nutri-Score panel
 
@@ -1650,7 +1687,7 @@ sub create_nutriscore_2023_panel ($product_ref, $target_lc, $target_cc, $options
 		{code => $product_ref->{code}, nutriscore_data => deep_get($product_ref, qw/nutriscore 2023 data/)})
 		if $log->is_debug();
 
-	my $panel_data_ref = data_to_display_nutriscore($product_ref, $version);
+	my $panel_data_ref = data_to_display_nutriscore($product_ref, $version, $target_lc);
 
 	# Nutri-Score panel
 	my $grade = deep_get($product_ref, "nutriscore", $version, "grade") // "unknown";

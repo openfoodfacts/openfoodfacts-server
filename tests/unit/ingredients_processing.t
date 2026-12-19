@@ -1856,6 +1856,7 @@ my @tests = (
 					{
 						id => "en:milk",
 						is_in_taxonomy => 1,
+						fat_percent => 1,
 						text => "mlijeko s 1.0% mliječne masti",
 					}
 				],
@@ -2457,9 +2458,10 @@ my @tests = (
 				'text' => 'bananer'
 			},
 			{
-				'id' => "nb:dehydrert gressl\x{f8}k",
-				'is_in_taxonomy' => 0,
-				'text' => "dehydrert gressl\x{f8}k"
+				'id' => 'en:chives',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:dehydrated',
+				'text' => "gressl\x{f8}k"
 			},
 			{
 				'id' => 'en:banana',

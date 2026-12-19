@@ -159,6 +159,10 @@
    "entry_dates_tags" : "--ignore--",
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [],
          "ingredients_coverage_percent" : 0,
@@ -166,9 +170,9 @@
          "packaging" : [
             {
                "category" : "en:eggs",
-               "id" : "3cb2843c-8f56-4a03-bcd9-aefebb519dcb",
-               "name" : "Eggs, powder, 800g | Packaging System, Proxy Pack, Steel {FR} U",
-               "name_fr" : "Pot en acier pour œufs en poudre - 800g - Proxy"
+               "id" : "188604da-a21d-40ac-8378-86cfd690363f",
+               "name" : "Eggs, raw, 360g | Packaging System, Proxy Pack, Cardboard {FR} U",
+               "name_fr" : "Boîte en carton pour œufs frais - 360g - Proxy"
             }
          ],
          "reference_quantity" : 380,
@@ -183,7 +187,7 @@
             "packagings" : [
                {
                   "amount" : 1,
-                  "processId" : "3cb2843c-8f56-4a03-bcd9-aefebb519dcb"
+                  "processId" : "188604da-a21d-40ac-8378-86cfd690363f"
                }
             ],
             "transportOptions" : {
@@ -836,6 +840,8 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-0-and-9",
       "en:ecobalyse-reference-quantity-from-product-quantity",
       "en:environmental-score-changed",

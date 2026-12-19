@@ -1,0 +1,53 @@
+{
+   "complements" : {
+      "hedges" : -0.482667,
+      "plotSize" : -1.30667
+   },
+   "composition" : [
+      {
+         "complements" : {
+            "hedges" : -0.482667,
+            "plotSize" : -1.30667
+         },
+         "mass" : 0.266667,
+         "name" : "haricots verts",
+         "score" : {
+            "complements" : -1.78934,
+            "ecs" : 24.4587
+         }
+      },
+      {
+         "complements" : {},
+         "mass" : 0.066667,
+         "name" : "eau",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 6.02991
+         }
+      },
+      {
+         "complements" : {},
+         "mass" : 0.066667,
+         "name" : "sel",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 8.12044
+         }
+      }
+   ],
+   "productMass" : 0.400001,
+   "score" : {
+      "complements" : -1.78934,
+      "ecs" : 63.361
+   },
+   "stages" : {
+      "assembly" : 0,
+      "distribution" : 0.783903,
+      "endOfLife" : 0,
+      "materials" : 19.9828,
+      "packaging" : 17.24,
+      "transform" : 7.81602,
+      "transports" : 19.3275,
+      "usage" : 0
+   }
+}

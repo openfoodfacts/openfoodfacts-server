@@ -191,7 +191,7 @@
 						<li>
 							<ul class="country_language_selection">
 								<li class="has-form has-dropdown" id="select_country_li">
-									<select id="select_country" style="width:100%" data-placeholder="Pays" data-search-placeholder="Search for a country…">
+									<select id="select_country" style="width:100%" data-placeholder="Pays" data-search-placeholder="Rechercher un pays...">
 										<option></option>
 									</select>
 								</li>
@@ -354,7 +354,7 @@
 
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+  <donation-banner donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
@@ -392,20 +392,22 @@
   }
 
   const crawler = false;
-  let arm = getBannerCookie('donation_arm');
+  let arm = getBannerCookie('donation_arm_c4');
   if (crawler) {
     arm = 'old';
   } else {
     if (arm !== 'old' && arm !== 'new') {
       arm = Math.random() < 0.5 ? 'old' : 'new';
     }
-    setBannerCookie('donation_arm', arm, 30);
+    setBannerCookie('donation_arm_c4', arm, 30);
   }
+  const armTag = arm === 'old' ? 'a' : 'b';
 
   const optedOut = ['donation_dismiss', 'donation_done'].some((name) => getBannerCookie(name) !== '');
-  // the classic close (donation_march_2026) only ever hid the top banner, so the old arm keeps the footer
+  // the classic close (donation_march_2026) only ever hid the top banner, so both arms keep the footer
   const gone = optedOut || getBannerCookie('donation_march_2026') !== '';
   const closeButton = bannerID.querySelector('.donation-banner__close');
+  const topBanner = bannerID.querySelector('donation-banner');
   if (arm === 'new') {
     bannerID.style.display = 'none';
     closeButton.style.display = 'none';
@@ -424,24 +426,16 @@
     document.getElementById('donation-banner-footer').remove();
   }
 
-  function showClassic() {
+  function showFooter() {
     const footer = document.getElementById('donation-banner-footer');
+    footer.setAttribute('utm-content', 'footer:classic:C4:' + armTag);
     footer.style.display = '';
-    bannerID.querySelector('donation-banner').setAttribute('utm-content', 'top:classic:old');
-    footer.setAttribute('utm-content', 'footer:classic:old');
-  }
-
-  function mount(el, variant, name, id) {
-    el.setAttribute('variant', variant);
-    el.setAttribute('news-id', id);
-    el.setAttribute('amounts', '3,5,10');
-    el.setAttribute('country', 'fr');
-    el.setAttribute('utm-content', name);
-    el.style.display = '';
   }
 
   function showTop(variant, name, id) {
-    mount(bannerID.querySelector('donation-banner'), variant, name, id);
+    topBanner.setAttribute('variant', variant);
+    topBanner.setAttribute('news-id', id);
+    topBanner.setAttribute('utm-content', name);
     bannerID.style.display = 'block';
     track('banner_shown', name);
   }
@@ -450,11 +444,7 @@
     return new Date(String(value).replace(' ', 'T'));
   }
 
-  function covers(item, now) {
-    return Boolean(item) && parseFeedDate(item.start_date) <= now && now <= parseFeedDate(item.end_date);
-  }
-
-  async function feedPhase() {
+  async function campaignId() {
     try {
       const response = await fetch('/data/tagline/web/main.json');
       if (!response.ok) {
@@ -462,12 +452,10 @@
       }
       const news = (await response.json()).news || {};
       const now = new Date();
-      for (const kind of ['banner', 'quiet']) {
-        for (const year of [now.getFullYear(), now.getFullYear() - 1]) {
-          const id = 'donation_' + kind + '_' + year;
-          if (covers(news[id], now)) {
-            return { kind, id };
-          }
+      for (const year of [now.getFullYear(), now.getFullYear() - 1]) {
+        const item = news['donation_banner_' + year];
+        if (item && parseFeedDate(item.start_date) <= now && now <= parseFeedDate(item.end_date)) {
+          return 'donation_banner_' + year;
         }
       }
     } catch {
@@ -499,23 +487,32 @@
     wait();
   }
 
+  function showBar(id) {
+    const bars = parseInt(getBannerCookie('donation_bar_n_c4'), 10) || 0;
+    if (bars < 10) {
+      setBannerCookie('donation_bar_n_c4', bars + 1, 30);
+      showTop('classic-bar', 'top:bar:C4:b', id);
+    } else {
+      bannerID.remove();
+    }
+  }
+
+  // phone: a sheet over the page; computer: a panel along the bottom. Either one at most once a week and
+  // three times in 30 days, the bar on the other page views.
   function sheetOrBar(id) {
-    const sheets = parseInt(getBannerCookie('donation_sheet_n'), 10) || 0;
-    const bars = parseInt(getBannerCookie('donation_bar_n'), 10) || 0;
-    if (getBannerCookie('donation_sheet') === '' && sheets < 3) {
+    const surface = Foundation.utils.is_small_only() ? 'sheet' : 'panel';
+    const sheets = parseInt(getBannerCookie('donation_sheet_n_c4'), 10) || 0;
+    if (getBannerCookie('donation_sheet_c4') === '' && sheets < 3) {
       whenEngaged(function (trigger) {
         if (!bannerID.isConnected) {
           return;
         }
-        setBannerCookie('donation_sheet', 1, 7);
-        setBannerCookie('donation_sheet_n', sheets + 1, 30);
-        showTop('sheet', 'top:sheet:new:' + trigger, id);
+        setBannerCookie('donation_sheet_c4', 1, 7);
+        setBannerCookie('donation_sheet_n_c4', sheets + 1, 30);
+        showTop('classic-' + surface, 'top:' + surface + ':C4:b:' + trigger, id);
       });
-    } else if (bars < 10) {
-      setBannerCookie('donation_bar_n', bars + 1, 30);
-      showTop('bar', 'top:bar:new', id);
     } else {
-      bannerID.remove();
+      showBar(id);
     }
   }
 
@@ -528,31 +525,30 @@
       setBannerCookie('donation_done', 1, 365);
       removeBanners();
     } else if (action === 'minimize') {
-      bannerID.remove();
+      // after the other listeners, so matomo-events.js still reads the sheet's or panel's tag
+      setTimeout(() => showBar(event.target.getAttribute('news-id')));
     }
   });
 
   document.addEventListener('DOMContentLoaded', async function () {
-    if (arm === 'old' && !optedOut) {
-      showClassic();
-    } else if (gone) {
+    if (optedOut) {
       removeBanners();
+      return;
+    }
+    showFooter();
+    if (arm === 'old') {
+      topBanner.setAttribute('utm-content', 'top:classic:C4:a');
+    } else if (gone) {
+      bannerID.remove();
     } else {
-      const phase = await feedPhase();
-      if (phase === null) {
-        showClassic();
+      const id = await campaignId();
+      if (id === null) {
+        topBanner.setAttribute('utm-content', 'top:classic:C4:b:nofeed');
         bannerID.style.display = 'block';
         closeButton.style.display = '';
-        track('banner_shown', 'top');
+        track('banner_shown', 'top:classic:C4:b:nofeed');
       } else {
-        mount(document.getElementById('donation-banner-footer'), 'strip', 'footer:strip:new', phase.id);
-        if (phase.kind === 'quiet') {
-          showTop('strip', 'top:strip:new', phase.id);
-        } else if (Foundation.utils.is_small_only()) {
-          sheetOrBar(phase.id);
-        } else {
-          showTop('campaign', 'top:campaign:new', phase.id);
-        }
+        sheetOrBar(id);
       }
     }
   });
@@ -751,7 +747,7 @@
 
 				
 
-<donation-banner id="donation-banner-footer" style="display: none;" donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+<donation-banner id="donation-banner-footer" style="display: none;" donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
 
 
 			
@@ -809,7 +805,7 @@
 									<li><a href="/mentions-legales">Mentions légales</a></li>
 									<li><a href="/privacy">Confidentialité</a></li>
 									<li><a href="/conditions-d-utilisation">Conditions d'utilisation</a></li>
-									<li><a href="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
+									<li><a href="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
 									<li><a href="//fr.pro.openfoodfacts.org/">Producteurs</a></li>
 									<li><a href="//link.openfoodfacts.org/newsletter-fr">S'abonner à notre newsletter</a></li>
 								</ul>
@@ -1144,7 +1140,7 @@ var products = [
                },
                {
                   "description":"Présence d'un ou plusieurs ingrédients à risque de déforestation, mais risque faible au regard de leur quantité, origine et/ou labels.",
-                  "description_short":"Risque faible de déforestation",
+                  "description_short":"Faible risque de déforestation",
                   "grade":"b",
                   "icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-b.svg",
                   "id":"forest_footprint",
@@ -1201,7 +1197,7 @@ var products = [
                   "grade":"d",
                   "icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-fr.svg",
                   "id":"nutriscore",
-                  "match":33.6666666666667,
+                  "match":35.7777777777778,
                   "name":"Nutri-Score",
                   "panel_id":"nutriscore_2023",
                   "status":"known",
@@ -1468,7 +1464,7 @@ var products = [
             "attributes":[
                {
                   "description":"",
-                  "description_short":"Faible impact environnemental",
+                  "description_short":"Impact environnemental faible",
                   "grade":"b",
                   "icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/green-score-b.svg",
                   "id":"ecoscore",
@@ -1480,7 +1476,7 @@ var products = [
                },
                {
                   "description":"Présence d'un ou plusieurs ingrédients à risque de déforestation, mais risque faible au regard de leur quantité, origine et/ou labels.",
-                  "description_short":"Risque faible de déforestation",
+                  "description_short":"Faible risque de déforestation",
                   "grade":"b",
                   "icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-b.svg",
                   "id":"forest_footprint",
@@ -1538,7 +1534,7 @@ var product_type = "food";
 <script>
 $(document).foundation({
 	topbar: {
-		back_text: 'Back'
+		back_text: 'Retour'
 	},
 	equalizer : {
 		equalize_on_stack: true
@@ -1550,7 +1546,7 @@ $(document).foundation({
 	}
 });
 
-$('.top-bar .back h5 > a').text('Back').attr('aria-label', 'Back');
+$('.top-bar .back h5 > a').text('Retour').attr('aria-label', 'Retour');
 
 </script>
 <script type="application/ld+json">
