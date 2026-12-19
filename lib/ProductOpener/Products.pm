@@ -1288,7 +1288,7 @@ sub compute_sort_keys ($product_ref) {
 	return;
 }
 
-=head2 store_product ($user_id, $product_ref, $comment, $client_id = undef)
+=head2 store_product ($user_id, $product_ref, $comment, $client_id = undef, $is_bulk = 0)
 
 Save changes of a product:
 - in a new .sto file on the disk
@@ -1296,9 +1296,11 @@ Save changes of a product:
 
 Before saving, some field values are computed, and product history and completeness is computed.
 
+Use the is_bulk flag for lower priority updates
+
 =cut
 
-sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
+sub store_product ($user_id, $product_ref, $comment, $client_id = undef, $is_bulk = 0) {
 
 	my $code = $product_ref->{code};
 	my $product_id = $product_ref->{_id};
@@ -1704,7 +1706,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	$log->debug("push_product_update_to_redis",
 		{code => $code, product_id => $product_id, action => $action, comment => $comment, diffs => $diffs})
 		if $log->is_debug();
-	push_product_update_to_redis($product_ref, $change_ref, $action);
+	push_product_update_to_redis($product_ref, $change_ref, $action, $is_bulk);
 
 	return 1;
 }
@@ -2308,7 +2310,7 @@ sub replace_user_id_in_product ($product_id, $user_id, $new_user_id, $products_c
 				$most_recent_product_ref, {upsert => 1});
 		}
 		# Always push the update to Redis, even if the product was deleted, so that the change is reflected in off-query
-		push_product_update_to_redis($most_recent_product_ref, $changes_ref->[-1], "reprocessed");
+		push_product_update_to_redis($most_recent_product_ref, $changes_ref->[-1], "reprocessed", 1);
 	}
 
 	store_object("$BASE_DIRS{PRODUCTS}/$path/changes", $changes_ref);
