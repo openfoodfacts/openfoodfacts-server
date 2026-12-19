@@ -1,0 +1,131 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 3.5,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 34,
+         "percent_max" : 48,
+         "percent_min" : 20,
+         "text" : "mleko",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19402",
+         "ecobalyse_proxy_id" : "2cced940-3abf-439d-b2f1-e6241ffb31fd",
+         "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
+         "fat_percent" : 30,
+         "id" : "en:cream",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.75,
+         "percent_max" : 30.5,
+         "percent_min" : 13,
+         "text" : "smetana",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "19593",
+         "fat_percent_min" : 3.2,
+         "id" : "en:yogurt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 18.8333333333333,
+         "percent_max" : 24.6666666666667,
+         "percent_min" : 13,
+         "text" : "jogurt",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "12999",
+         "ecobalyse_id" : "c137c5b5-ec74-45b5-a270-30cfe74f5924",
+         "ecobalyse_name" : "Spécialité fromagère non affinée à tartiner 20 à 40 % MG nature ou aromatisée -ex: ail et fines herbes- Origine Inconnue",
+         "fat_in_dry_matter_percent" : 45,
+         "id" : "en:cheese",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 17.375,
+         "percent_max" : 21.75,
+         "percent_min" : 13,
+         "text" : "sir",
+         "vegan" : "no",
+         "vegetarian" : "maybe"
+      },
+      {
+         "ciqual_food_code" : "15004",
+         "ecobalyse_id" : "79b53a3e-0cad-4a78-a779-a6e88e1549b7",
+         "ecobalyse_name" : "Noisette, décortiquée Origine Inconnue",
+         "id" : "en:hazelnut",
+         "is_in_taxonomy" : 1,
+         "percent" : 13,
+         "percent_estimate" : 8.04166666666666,
+         "percent_max" : 13,
+         "percent_min" : 13,
+         "text" : "lešniki",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegetarian" : [
+         "en:cheese"
+      ],
+      "en:non-vegan" : [
+         "en:milk",
+         "en:cream",
+         "en:yogurt",
+         "en:cheese"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:maybe-vegetarian"
+   ],
+   "ingredients_lc" : "sl",
+   "ingredients_n" : 5,
+   "ingredients_n_tags" : [
+      "5",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:milk",
+      "en:cream",
+      "en:yogurt",
+      "en:cheese",
+      "en:hazelnut"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:milk",
+      "en:dairy",
+      "en:cream",
+      "en:yogurt",
+      "en:cheese",
+      "en:hazelnut",
+      "en:tree-nut",
+      "en:nut"
+   ],
+   "ingredients_text" : "mleko (3,5% m.m.), smetana 30% mlečne maščobe, jogurt z najmanj 3,2% mlečne maščobe, sir 45% maščobe v suhi snovi, lešniki najmanj 13%",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 13,
+   "ingredients_with_unspecified_percent_n" : 4,
+   "ingredients_with_unspecified_percent_sum" : 91.9583333333333,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:yogurt"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 5,
+   "lc" : "sl",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

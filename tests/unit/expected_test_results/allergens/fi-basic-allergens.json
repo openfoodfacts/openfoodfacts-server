@@ -115,6 +115,7 @@
          "text" : "pähkinöitä"
       },
       {
+         "ciqual_proxy_food_code" : "20023",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery",
@@ -233,13 +234,12 @@
    "ingredients_with_unspecified_percent_n" : 12,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
-      "en:celery",
       "fi:kananmunat",
       "fi:nilviäisiä",
       "fi:pähkinöitä",
       "fi:äyriäiset"
    ],
-   "ingredients_without_ciqual_codes_n" : 5,
+   "ingredients_without_ciqual_codes_n" : 4,
    "ingredients_without_ecobalyse_ids" : [
       "fi:kananmunat",
       "fi:nilviäisiä",

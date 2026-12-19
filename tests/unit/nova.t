@@ -46,6 +46,21 @@ my @tests = (
 	[{lc => "en", categories_tags => ["en:starches"]}, 2],
 	[{lc => "en", categories_tags => ["en:honeys"]}, 2],
 
+	# but not the subcategories that are not culinary ingredients
+	[{lc => "en", categories_tags => ["en:sugars", "en:vanillin-sugars"]}, undef],
+	[{lc => "en", categories_tags => ["en:fats", "en:spreadable-fats", "en:margarines"]}, undef],
+	[{lc => "en", categories_tags => ["en:vinegars", "en:balsamic-vinegars", "en:balsamic-vinegars-of-modena"]}, undef],
+
+	# with ingredients, those subcategories do not change the group
+	[
+		{
+			lc => "en",
+			ingredients_text_en => "wine vinegar, cooked grape must",
+			categories_tags => ["en:vinegars", "en:balsamic-vinegars", "en:balsamic-vinegars-of-modena"]
+		},
+		2
+	],
+
 	# products without ingredients: return only 1 for waters that are not flavoured waters
 	[{lc => "en", categories_tags => ["en:waters"]}, 1],
 	[{lc => "en", categories_tags => ["en:flavoured-waters"]}, undef],
@@ -59,6 +74,20 @@ my @tests = (
 	[{lc => "en", ingredients_text_en => "Modified whey"}, 4],
 	[{lc => "en", ingredients_text_en => "Modified strawberry"}, 4],
 	[{lc => "en", ingredients_text_en => "Hydrolysed apple"}, 4],
+
+	# protein isolates and textured proteins
+	[{lc => "fr", ingredients_text_fr => "eau, protéines de soja texturées 28%, oignons"}, 4],
+	[{lc => "fr", ingredients_text_fr => "eau, protéines de pois texturées, sel"}, 4],
+	[{lc => "en", ingredients_text_en => "oat flakes, soy protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "pea protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, rice protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, mung bean protein isolate"}, 4],
+	[{lc => "en", ingredients_text_en => "water, faba bean protein isolate"}, 4],
+	[{lc => "fr", ingredients_text_fr => "eau, isolat de protéines végétales"}, 4],
+	[{lc => "en", ingredients_text_en => "rehydrated textured soy protein, salt"}, 4],
+	# plain plant proteins (not isolated, not textured) are not NOVA 4 markers
+	[{lc => "en", ingredients_text_en => "pea protein, water"}, 1],
+	[{lc => "en", ingredients_text_en => "soy protein, water"}, 1],
 
 );
 

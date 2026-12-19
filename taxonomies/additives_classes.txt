@@ -1,14 +1,14 @@
 # FAO reference: http://www.fao.org/gsfaonline/reference/techfuncs.html?lang=en
 
 # agent de blanchiment de la farine
-stopwords:en: a, an, for, added, to, as, for, with, added
+stopwords:en: a, an, for, added, to, as, for, with, added, permitted
 stopwords:da: en, et, tilsat
 stopwords:fr: l, la, les, des, du, de, d, un, une, ajouté, ajoutés, ajoutée, ajoutées, pour, avec
 stopwords:es: de, del, la, las, los, una
 
 en: Acid, Acidifier, Acidulant, tartness, provides tartness, Food acid
 ar: محمضات
-bg: Киселина
+bg: Киселина, киселини
 ca: Àcid, Acidulant
 cs: Kyselina, kyseliny
 # da: Syre, Syrer is also en:sorel
@@ -60,7 +60,7 @@ description:sv: Syror: ämnen som ökar surheten hos ett livsmedel och/eller ger
 wikidata:en: Q337038
 
 en: Acidity regulator, alkali, base, buffer, buffering agent, pH adjusting agent, corrector of acidity, acid regulator, controls acidity
-bg: Регулатор на киселинност, регулатор на киселинността, регулатори на киселинността, киселинни регулатори, коректор на киселинност
+bg: Регулатор на киселинност, регулатор на киселинността, регулатори на киселинността, киселинни регулатори, коректор на киселинност, киселинен регулатор, регулатори на киселинност
 ca: Corrector de l'acidesa, correctors de l'acidesa, correctiu de l'acidesa, correctiu d'acidesa
 cs: Regulátor kyselosti, regulátory kyselosti, regulator kyselosti
 da: Surhedsregulerende middel, Surhedsregulerende midler
@@ -116,7 +116,7 @@ wikidata:en: Q898753
 
 # nova:en:anti-caking-agent
 en: Anti-caking agent, anticaking agent, anti-stick agent, anti-sticking, drying agent, dusting agent, prevent caking, prevents caking, anti-clumping, anticaking blend, anticake
-bg: Антислепващ агент
+bg: Антислепващ агент, антислепващи агенти
 ca: Antiaglomerant
 cs: Protispékavá látka, protispékavé látky
 da: Antiklumpningsmiddel
@@ -167,7 +167,7 @@ description:sv: Klumpförebyggande medel: ämnen som minskar tendensen hos enski
 wikidata:en: Q726460
 
 en: Anti-foaming agent, de-foaming agent, antifoaming agent, defoaming agent, anti-foaming
-bg: Антипенител
+bg: Антипенител, антипенители
 ca: Antiespumant
 cs: Odpěňovač, odpěňovače
 da: Skumdæmpningsmiddel
@@ -244,7 +244,7 @@ ru: Антиоксидант, антиокислитель, антиокисли
 sk: antioxidant, antioxidanty
 sl: Antioksidant, antioksidanti, antioksidanta
 sr: antioksidans
-sv: Antioxidationsmedel, Antioxidantmedel, Antioxidant
+sv: Antioxidationsmedel, Antioxidantmedel, Antioxidant, antioxidanter
 th: สารป้องกันการเกิดออกซิเดชัน
 description:en: Antioxidants are substances which prolong the shelf-life of foods by protecting them against deterioration caused by oxidation, such as fat rancidity and colour changes.
 description:cs: Antioxidanty se rozumějí látky, které prodlužují trvanlivost potravin tím, že je chrání proti zkáze způsobené oxidací, například proti žluknutí tuků a barevným změnám.
@@ -379,7 +379,7 @@ description:zh: 一种用于食品脱色的食品添加剂（非面粉用途）�
 
 # nova:en:bulking-agent
 en: Bulking agent, filler
-bg: Пълнител
+bg: Пълнител, пълнители
 ca: Incrementador de volum
 cs: Plnidlo, plnidla
 da: fyldemiddel, fyldemidler, fyldstof, fyldstoffer
@@ -501,6 +501,7 @@ description:sv: Ett livsmedelstillsats som används för att ge kolsyrning i en 
 description:zh: 用于食品碳酸化的食品添加剂。
 
 en: Carrier, carrier solvant, diluent for other food additives, encapsulating agent, nutrient carrier
+bg: носител, носители
 cs: nosič, nosiče
 es: Agente encapsulador, diluyente de otros aditivos alimentarios, disolvente inerte, sustancia inerte, sustancia inerte portadora de nutriente
 et: kandeaine, kandeained
@@ -512,11 +513,12 @@ lv: nesējviela, nesējvielas
 ru: носитель
 sk: nosič, nosiče
 sl: Nosilec, nosilci
+sv: bärare
 description:en: A food additive used to dissolve, dilute, disperse or otherwise physically modify a food additive or nutrient without altering its function (and without exerting any technological effect itself) in order to facilitate its handling, application or use of the food additive or nutrient.
 description:es: Aditivos alimentarios que se utilizan para disolver, diluir, dispersar o modificar de otras maneras un aditivo alimentario o nutriente sin alterar su función (y sin generar por sí mismos efecto tecnológico alguno) con el fin de facilitar la manipulación, la aplicación o uso del aditivo alimentario o nutriente.
 description:fr: Additif alimentaire utilisé pour dissoudre, diluer, disperser ou modifier physiquement de toute autre façon un additif alimentaire ou un nutriment sans altérer sa fonction (et sans produire lui-même d’effet technologique) afin de faciliter sa manipulation, son application ou son utilisationde l’additif alimentaire ou du nutriment.
 
-en: Colour, color, colouring, coloring, decorative pigment, surface colorant, for color, artificial color, artificial colour, color added, colors added, artificial color added, colorant, colours, colors, coloring food, colouring food, synthetic colour, colouring agent, coloring agent, colored, coloured, colourant, colourants
+en: Colour, color, colouring, coloring, decorative pigment, surface colorant, for color, artificial color, artificial colour, color added, colors added, artificial color added, colorant, colours, colors, coloring food, colouring food, synthetic colour, colouring agent, coloring agent, colored, coloured, colourant, colourants, food colour, food color, food colours, food colors, synthetic food colour, synthetic food colours
 bg: Оцветител, оцветители
 ca: Color, colors, colorant, colorants, pigment decoratiu
 cs: Barvivo, barviva
@@ -624,6 +626,7 @@ it: coloranti naturali, colorante naturale
 nl: Natuurlijke kleurstoffen, natuurlijk kleurstof
 pl: barwnik naturalny, barwniki naturalne, naturalny barwnik, naturalne barwniki, naturalny preparat barwiący
 ru: краситель натуральный, натуральный краситель, натуральные красители
+sv: naturliga färgämnen
 uk: натуральний барвник
 
 < en: colour
@@ -836,7 +839,7 @@ wikidata:en: Q50419202
 wikipedia:nl: https://nl.wikipedia.org/wiki/Smeltzout
 
 en: Firming agent
-bg: Втвърдител
+bg: Втвърдител, втвърдители
 ca: Enfortidor, enduridor, agent enduridor, agent enfortidor
 cs: Zpevňující látka, zpevňující látky
 da: Konsistensmiddel
@@ -915,7 +918,7 @@ sv: Naturligt konsistensmedel
 
 # nova:en:flavour-enhancer
 en: Flavour enhancer, flavour synergist, flavor enhancer, flavor enhancers
-bg: Овкусител, овкусители, усилвател на вкуса
+bg: Овкусител, овкусители, усилвател на вкуса, подобрител на вкуса, подобрители на вкуса
 ca: Potenciador del gust, potenciadors del gust, potenciador del sabor, potenciadors del sabor
 cs: Látka zvýrazňující chuť a vůni, látky zvýrazňující chuť a vůni
 da: Smagsforstærker, Smagsforstærkere
@@ -973,7 +976,7 @@ description:zh: 增味劑是指能增強食品現有味道和/或氣味的物質
 wikidata:en: Q898745
 
 en: Flour treatment agent, dough conditioner, dough strengthening agent, flour bleaching agent, flour improver, flour treatment agent
-bg: Агент за обработка на брашното, агент за третиране на брашното, агенти за обработка на брашна
+bg: Агент за обработка на брашното, агент за третиране на брашното, агенти за обработка на брашна, агент за обработка на брашно, агент за обработка на брашна, агенти за обработка на брашно, подобрител на брашното, подобрител за брашно, подобрители на брашно
 ca: Agent de tractament de la farina, agents de tractament de la farina
 cs: Látka zlepšující mouku, látky zlepšující mouku
 da: Melbehandlingsmiddel
@@ -1030,7 +1033,7 @@ description:zh: 面粉处理剂是指除乳化剂外，添加到面粉或面团�
 wikidata:en: Q469842
 
 en: Foaming agent, aerating agent, foaming agent, whipping agent
-bg: Пенители
+bg: Пенители, пенообразувател, пенообразуватели, пенител
 ca: Escumant, escumants, agent escumant, agents escumants
 cs: Pěnotvorná látka, pěnotvorné látky
 da: Skumdannende middel
@@ -1076,7 +1079,7 @@ description:sv: Skumbildande medel: ämnen som gör det möjligt att skapa en ho
 wikidata:en: Q759922
 
 en: Gelling agent, gelifier
-bg: Желиращ агент
+bg: Желиращ агент, желиращи агенти
 ca: Gelificant, gelificants, agent gelificant, agents gelificants
 cs: Želírující látka, želírující látky
 da: Geleringsmiddel, Geleringsmidler
@@ -1130,7 +1133,7 @@ description:zh: 胶凝剂是通过形成凝胶给食品赋予质地的物质。
 wikidata:en: Q27862636
 
 en: Glazing agent, coating agent, film forming agent, polishing agent, sealing agent, surface-finishing agent
-bg: Глазиращ агент
+bg: Глазиращ агент, глазиращи агенти
 ca: Agent de recobriment
 cs: Lešticí látka, lešticí látky
 da: Overfladebehandlingsmiddel, Overfladebehandlingsmidler
@@ -1180,7 +1183,7 @@ description:sv: Ytbehandlingsmedel (inklusive smörjmedel): ämnen som ger ett b
 wikidata:en: Q334582
 
 en: Humectant, moisture retention agent, water retention agent, wetting agent, moisture retention
-bg: Влагозадържащ агент
+bg: Влагозадържащ агент, влагозадържащи агенти, овлажнител, овлажнители
 ca: Humectant
 cs: Zvlhčující látka, zvlhčující látky
 da: fugtighedsbevarende middel, fugtighedsbevarende midler
@@ -1259,7 +1262,7 @@ wikidata:en: Q415766
 
 en: Packaging gas
 ar: غاز تعبئة وتغليف
-bg: Опаковъчен газ
+bg: Опаковъчен газ, опаковъчни газове
 ca: Gas d'envasament
 cs: Balicí plyn, balicí plyny
 da: Pakkegas
@@ -1285,7 +1288,7 @@ ro: Gaz de ambalare, gaze de ambalare
 ru: Упаковочный газ
 sk: Baliaci plyn, baliace plyny
 sl: Plin za pakiranje, plini za pakiranje
-sv: Förpackningsgas
+sv: Förpackningsgas, förpackningsgaser
 zh: 包装气体
 description:en: A food additive gas, which is introduced into a container before, during or after filling with food with the intention to protect the food, for example, from oxidation or spoilage.
 description:de: Ein gasförmiger Lebensmittelzusatzstoff, der vor, während oder nach dem Befüllen eines Behälters mit Lebensmitteln eingeführt wird, um das Lebensmittel zum Beispiel vor Oxidation oder Verderb zu schützen.
@@ -1434,6 +1437,7 @@ zh: 天然防腐剂
 
 # comment:en:do not mix with packaging gas.
 en: Propellent gas, propellant gas, propellent, propellant
+bg: пропелент, пропеленти
 ca: gas propellent
 cs: propelent, propelenty
 da: Drivgas
@@ -1456,7 +1460,7 @@ pt: Gás propulsor
 ro: Agent de propulsare
 sk: Hnací plyn, hnacie plyny
 sl: Potisni plin, potisni plini
-sv: Drivgas
+sv: Drivgas, drivgaser
 # https://www.wikidata.org/wiki/Q1875049
 # https://de.wikipedia.org/wiki/Treibgas
 description:en: Propellants are gases other than air which expel a foodstuff from a container.
@@ -1535,7 +1539,7 @@ wikidata:en: Q908833
 
 # nova:en:sequestrant
 en: Sequestrant
-bg: Комплексообразуватели
+bg: Комплексообразуватели, комплексообразувател
 ca: Segrestant, quelant, quelants, agent quelant, agents quelants
 cs: Sekvestrant, sekvestranty
 da: Kompleksdannere
@@ -1716,7 +1720,7 @@ el: Πυκνωτικό μέσο
 es: Espesante, agente de soporte, agente texturizador, agentes texturizadores, aglutinante, sinergista espesante, agente espesante, agentes espesantes
 et: Paksendaja, Paksendajad
 fi: Sakeuttamisaine, Sakeuttamisainetta, Sakeuttamisaineet, Sakeuttamisaineita, sakeutusaine, sakeutusaineet
-fr: Épaississant, agent de texture, épaississan synergiste, raffermissant, agent épaississant, agents épaississants
+fr: Épaississant, agent de texture, épaississant synergiste, raffermissant, agent épaississant, agents épaississants
 ga: Tiúsóir
 hr: zgušnjavači, zgušnjivač, zgušnjivači, celuloza zgušnjivači
 hu: Sűrítőanyag, sűrítőanyagok
@@ -1817,7 +1821,7 @@ ro: Minerale
 ru: Минералы
 sk: Minerálne látky
 sl: Minerali
-sv: Mineraler
+sv: Mineraler, mineralämnen
 
 en: Amino acids, amino acid
 bg: Аминокиселини
