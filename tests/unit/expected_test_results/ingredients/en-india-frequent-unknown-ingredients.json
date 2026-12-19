@@ -1,0 +1,227 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "9580",
+         "ecobalyse_proxy_id" : "5c830f3e-2467-58b4-b9cc-c5ce6eedf306",
+         "ecobalyse_proxy_name" : "Pois chiches HORS UE",
+         "id" : "en:chickpea-flour",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "9580",
+               "ecobalyse_proxy_id" : "5c830f3e-2467-58b4-b9cc-c5ce6eedf306",
+               "ecobalyse_proxy_name" : "Pois chiches HORS UE",
+               "id" : "en:chickpea-flour",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 56.25,
+               "percent_max" : 100,
+               "percent_min" : 12.5,
+               "text" : "besan",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 56.25,
+         "percent_max" : 100,
+         "percent_min" : 12.5,
+         "text" : "Bengal gram flour",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "20530",
+         "id" : "en:mung-dal",
+         "ingredients" : [
+            {
+               "ciqual_proxy_food_code" : "20530",
+               "id" : "en:mung-dal",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 21.875,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "moong dal",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.875,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "split pulse moong",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "20516",
+         "ecobalyse_id" : "5c830f3e-2467-58b4-b9cc-c5ce6eedf306",
+         "ecobalyse_name" : "Pois chiches HORS UE",
+         "id" : "en:dried-chickpea",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "20516",
+               "ecobalyse_id" : "5c830f3e-2467-58b4-b9cc-c5ce6eedf306",
+               "ecobalyse_name" : "Pois chiches HORS UE",
+               "id" : "en:dried-chickpea",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 10.9375,
+               "percent_max" : 33.3333333333333,
+               "percent_min" : 0,
+               "text" : "chana dal",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.9375,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "split pulse bengal gram",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:moth-bean",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.46875,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "moth dal",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:hydrogenated-vegetable-oil",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.734375,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "vanaspati",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31005",
+         "ecobalyse_proxy_id" : "6f3939f7-408c-45d5-8653-61f3336bf305",
+         "ecobalyse_proxy_name" : "Chocolat noir par défaut -2025-",
+         "id" : "en:chocolate-chunk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.3671875,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "choco chips",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "9614",
+         "ecobalyse_id" : "11fd6550-211b-5c84-8424-5331b1cb3ca6",
+         "ecobalyse_name" : "Maïs Origine Inconnue",
+         "id" : "en:popcorn",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.68359375,
+         "percent_max" : 14.2857142857143,
+         "percent_min" : 0,
+         "text" : "popping corn",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:sichuan-pepper",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.68359375,
+         "percent_max" : 12.5,
+         "percent_min" : 0,
+         "text" : "schezwan pepper",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:may-contain-palm-oil" : [
+         "en:hydrogenated-vegetable-oil"
+      ],
+      "en:maybe-vegan" : [
+         "en:chocolate-chunk"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:may-contain-palm-oil",
+      "en:maybe-vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "en",
+   "ingredients_n" : 11,
+   "ingredients_n_tags" : [
+      "11",
+      "11-20"
+   ],
+   "ingredients_original_tags" : [
+      "en:chickpea-flour",
+      "en:mung-dal",
+      "en:dried-chickpea",
+      "en:moth-bean",
+      "en:hydrogenated-vegetable-oil",
+      "en:chocolate-chunk",
+      "en:popcorn",
+      "en:sichuan-pepper",
+      "en:chickpea-flour",
+      "en:mung-dal",
+      "en:dried-chickpea"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:chickpea-flour",
+      "en:chickpea",
+      "en:flour",
+      "en:legume",
+      "en:pod-and-seed-vegetable",
+      "en:vegetable",
+      "en:mung-dal",
+      "en:mung-bean",
+      "en:pulse",
+      "en:dried-chickpea",
+      "en:moth-bean",
+      "en:hydrogenated-vegetable-oil",
+      "en:hydrogenated-oil",
+      "en:vegetable-oil",
+      "en:oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:chocolate-chunk",
+      "en:chocolate",
+      "en:popcorn",
+      "en:corn",
+      "en:cereal",
+      "en:sichuan-pepper",
+      "en:spice",
+      "en:condiment"
+   ],
+   "ingredients_text" : "Bengal gram flour (besan), split pulse moong (moong dal), split pulse bengal gram (chana dal), moth dal, vanaspati, choco chips, popping corn, schezwan pepper",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 8,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:moth-bean"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:moth-bean",
+      "en:mung-dal",
+      "en:sichuan-pepper"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 3,
+   "known_ingredients_n" : 11,
+   "lc" : "en",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}
