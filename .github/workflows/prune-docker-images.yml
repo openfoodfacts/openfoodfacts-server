@@ -33,9 +33,9 @@ jobs:
           ORG="${GITHUB_REPOSITORY%%/*}"
           KEEP=5
           pkgs=(
-            "backend-deps"
-            "backend-buildx-cache"
-            "frontend-buildx-cache"
+            "${GITHUB_REPOSITORY#*/}%2Fbackend-deps"
+            "${GITHUB_REPOSITORY#*/}%2Fbackend-buildx-cache"
+            "${GITHUB_REPOSITORY#*/}%2Ffrontend-buildx-cache"
           )
 
           prune_package() {
@@ -56,7 +56,7 @@ jobs:
               page=$((page + 1))
             done
             # delete every version but the newest KEEP ones
-            to_delete="$(jq -r --argjson keep "$KEEP" 'sort_by(.created_at) | reverse | .[$keep:] | .[].id' "$tmp")"
+            to_delete="$(jq -sr --argjson keep "$KEEP" 'sort_by(.created_at) | reverse | .[$keep:] | .[].id' "$tmp")"
             if [ -n "$to_delete" ]; then
               echo "Deleting old versions of ${pkg}: $(echo "$to_delete" | wc -l)"
               echo "$to_delete" | while read -r id; do
