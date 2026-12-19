@@ -710,11 +710,8 @@ is(
 
 # graph titles are embedded in inline JavaScript: they must be encoded so that quotes
 # cannot break the string literal, and "</script>" cannot close the script element
-is(
-	ProductOpener::Display::_encode_for_inline_js(q{</script>}),
-	qq{"\\u003c/script>"},
-	'inline JS encoding neutralizes </script>'
-);
+is(ProductOpener::Display::_encode_for_inline_js(q{</script>}),
+	qq{"\\u003c/script>"}, 'inline JS encoding neutralizes </script>');
 is(
 	ProductOpener::Display::_encode_for_inline_js(q{it's "quoted"}),
 	qq{"it's \\"quoted\\""},
