@@ -3,7 +3,7 @@
 # This file is part of Product Opener.
 #
 # Product Opener
-# Copyright (C) 2011-2023 Association Open Food Facts
+# Copyright (C) 2011-2026 Association Open Food Facts
 # Contact: contact@openfoodfacts.org
 # Address: 21 rue des Iles, 94100 Saint-Maur des Fossés, France
 #
@@ -327,16 +327,16 @@ elsif ($limit > $options{max_products_page_size}) {
 
 $request_ref->{page_size} = $limit;
 
-my $graph_ref = {graph_title => remove_tags_and_quote(decode utf8 => single_param("graph_title"))};
-my $map_title = remove_tags_and_quote(decode utf8 => single_param("map_title"));
+my $graph_ref = {graph_title => decode utf8 => (single_param("graph_title") // '')};
+my $map_title = decode utf8 => (single_param("map_title") // '');
 
 foreach my $axis ('x', 'y') {
-	my $axis_field = remove_tags_and_quote(decode utf8 => single_param("axis_$axis"));
+	my $axis_field = remove_tags_and_quote(decode utf8 => (single_param("axis_$axis") // ''));
 	# If the value is "folksonomy", check for the additional folksonomy property parameter
 	if ($axis_field eq 'folksonomy') {
 		my $folksonomy_property
-			= remove_tags_and_quote(decode utf8 => single_param("axis_${axis}_folksonomy_property"));
-		if (defined $folksonomy_property) {
+			= remove_tags_and_quote(decode utf8 => (single_param("axis_${axis}_folksonomy_property") // ''));
+		if ($folksonomy_property ne '') {
 			$axis_field .= ".$folksonomy_property";
 		}
 	}
@@ -354,6 +354,8 @@ foreach my $series (@search_series, "nutrition_grades") {
 if ($action eq 'display') {
 
 	$template_data_ref->{search_terms} = $search_terms;
+	$template_data_ref->{graph_title} = $graph_ref->{graph_title} // '';
+	$template_data_ref->{map_title} = $map_title // '';
 
 	my $active_list = 'active';
 	my $active_map = '';
@@ -473,6 +475,12 @@ if ($action eq 'display') {
 	}
 
 	$axis_labels{"folksonomy"} = lang("folksonomy_property");
+
+	# Empty value is the placeholder ("no field selected"): give it an explicit label
+	# so the dropdown does not show a blank entry, and keep it first in the list.
+	# The X axis <select> is marked required in the template, so browsers block
+	# submitting the graph form without an axis (issue #5607).
+	$axis_labels{""} = lang("select_a_field");
 
 	my @sorted_axis_values = ("", sort({lc($axis_labels{$a}) cmp lc($axis_labels{$b})} @axis_values));
 
@@ -868,9 +876,13 @@ elsif ($action eq 'process') {
 			$request_ref->{title} = $map_title . " - " . lang("search_map");
 		}
 
+		# $request_ref->{title} contains the user supplied map title: escape it for the
+		# HTML attribute context below (the raw value is kept for other outputs)
+		my $title_html = escapeHTML($request_ref->{title});
+
 		${$request_ref->{content_ref}} .= <<HTML
 <div class="share_button right" style="float:right;margin-top:-10px;display:none;">
-<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$request_ref->{title}">
+<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$title_html">
 	@{[ display_icon('share') ]}
 	<span class="show-for-large-up"> $share</span>
 </a></div>
@@ -888,11 +900,16 @@ HTML
 		$graph_ref->{type} = "scatter_plot";
 		$request_ref->{current_link} .= "&graph=1";
 
+		# The axis parameters are validated by search_and_graph_products() (Display.pm),
+		# which returns a user-friendly message instead of running a query with a
+		# missing / invalid axis. See https://github.com/openfoodfacts/openfoodfacts-server/issues/5607
+
 		# We want existing values for axis fields, so we add them to the query
 		# unless the field starts with "folksonomy.", as we cannot filter on Folksonomy Engine properties in MongoDB
 		foreach my $axis ('x', 'y') {
 
-			if (($graph_ref->{"axis_$axis"} ne "") and ($graph_ref->{"axis_$axis"} !~ /^folksonomy\./)) {
+			if ((($graph_ref->{"axis_$axis"} // '') ne "") and (($graph_ref->{"axis_$axis"} // '') !~ /^folksonomy\./))
+			{
 				my $field = $graph_ref->{"axis_$axis"};
 				# Get the field path components
 				my @fields = get_search_field_path_components($field);
@@ -908,9 +925,13 @@ HTML
 			$request_ref->{title} = $graph_ref->{graph_title} . " - " . lang("search_graph");
 		}
 
+		# $request_ref->{title} contains the user supplied graph title: escape it for the
+		# HTML attribute context below (the raw value is kept for other outputs)
+		my $title_html = escapeHTML($request_ref->{title});
+
 		${$request_ref->{content_ref}} .= <<HTML
 <div class="share_button right" style="float:right;margin-top:-10px;display:none;">
-<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$request_ref->{title}">
+<a href="$request_ref->{current_link_query_display}&amp;action=display" class="button small" title="$title_html">
 	@{[ display_icon('share') ]}
 	<span class="show-for-large-up"> $share</span>
 </a></div>
