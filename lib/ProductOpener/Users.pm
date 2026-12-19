@@ -685,7 +685,8 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 	}
 
 	# contributor settings
-	$user_ref->{display_barcode} = remove_tags_and_quote(single_param("display_barcode")) ? builtin::true() : builtin::false();
+	$user_ref->{display_barcode}
+		= remove_tags_and_quote(single_param("display_barcode")) ? builtin::true() : builtin::false();
 	$user_ref->{edit_link} = remove_tags_and_quote(single_param("edit_link")) ? builtin::true() : builtin::false();
 
 	if (get_oidc_implementation_level() < 5) {
@@ -1011,7 +1012,10 @@ sub check_edit_owner ($user_ref, $errors_ref, $ownerid = undef) {
 	}
 
 	# if there is no user- or org- prefix, assume it is an org
-	if (($pro_moderator_owner ne "") and ($pro_moderator_owner !~ /^(?:user-|org-)/) and ($pro_moderator_owner ne 'all')) {
+	if (    ($pro_moderator_owner ne "")
+		and ($pro_moderator_owner !~ /^(?:user-|org-)/)
+		and ($pro_moderator_owner ne 'all'))
+	{
 		$pro_moderator_owner = "org-" . $pro_moderator_owner;
 	}
 

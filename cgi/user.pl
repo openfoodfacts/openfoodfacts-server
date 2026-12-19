@@ -512,7 +512,9 @@ if (($type eq "edit_owner") and ($action eq "process")) {
 	my $r = shift;
 	# The owner can have been cleared: fall back on the site root instead of redirecting to /org/
 	my $location
-		= (defined $User{pro_moderator_owner} and $User{pro_moderator_owner} ne "") ? "/org/$User{pro_moderator_owner}" : "/";
+		= (defined $User{pro_moderator_owner} and $User{pro_moderator_owner} ne "")
+		? "/org/$User{pro_moderator_owner}"
+		: "/";
 	$r->headers_out->set(Location => $location);
 	$r->status(302);
 	return 302;
