@@ -7,7 +7,7 @@ stopwords:fr: l, la, les, des, du, de, d, un, une, ajouté, ajoutés, ajoutée, 
 stopwords:es: de, del, la, las, los, una
 
 en: Acid, Acidifier, Acidulant, tartness, provides tartness, Food acid
-ar: محمضات
+ar: محمضات, مادة حمضية, مواد حمضية
 bg: Киселина, киселини
 ca: Àcid, Acidulant
 cs: Kyselina, kyseliny
@@ -60,6 +60,7 @@ description:sv: Syror: ämnen som ökar surheten hos ett livsmedel och/eller ger
 wikidata:en: Q337038
 
 en: Acidity regulator, alkali, base, buffer, buffering agent, pH adjusting agent, corrector of acidity, acid regulator, controls acidity
+ar: منظم حموضة, منظم الحموضة, مادة منظمة للحموضة, منظمات الحموضة
 bg: Регулатор на киселинност, регулатор на киселинността, регулатори на киселинността, киселинни регулатори, коректор на киселинност, киселинен регулатор, регулатори на киселинност
 ca: Corrector de l'acidesa, correctors de l'acidesa, correctiu de l'acidesa, correctiu d'acidesa
 cs: Regulátor kyselosti, regulátory kyselosti, regulator kyselosti
@@ -116,6 +117,7 @@ wikidata:en: Q898753
 
 # nova:en:anti-caking-agent
 en: Anti-caking agent, anticaking agent, anti-stick agent, anti-sticking, drying agent, dusting agent, prevent caking, prevents caking, anti-clumping, anticaking blend, anticake
+ar: مانع للتكتل, مانع تكتل
 bg: Антислепващ агент, антислепващи агенти
 ca: Antiaglomerant
 cs: Protispékavá látka, protispékavé látky
@@ -519,6 +521,7 @@ description:es: Aditivos alimentarios que se utilizan para disolver, diluir, dis
 description:fr: Additif alimentaire utilisé pour dissoudre, diluer, disperser ou modifier physiquement de toute autre façon un additif alimentaire ou un nutriment sans altérer sa fonction (et sans produire lui-même d’effet technologique) afin de faciliter sa manipulation, son application ou son utilisationde l’additif alimentaire ou du nutriment.
 
 en: Colour, color, colouring, coloring, decorative pigment, surface colorant, for color, artificial color, artificial colour, color added, colors added, artificial color added, colorant, colours, colors, coloring food, colouring food, synthetic colour, colouring agent, coloring agent, colored, coloured, colourant, colourants, food colour, food color, food colours, food colors, synthetic food colour, synthetic food colours
+ar: لون, ألوان
 bg: Оцветител, оцветители
 ca: Color, colors, colorant, colorants, pigment decoratiu
 cs: Barvivo, barviva
@@ -613,6 +616,7 @@ zh: 浓缩植物色素
 
 < en: colour
 en: natural colours
+ar: لون طبيعي, ألوان طبيعية
 bg: оцветяващи плодови екстракти
 ca: Color natural, colors naturals
 da: naturlig farve
@@ -689,6 +693,7 @@ description:fr: Additif alimentaire qui stabilise, retient ou intensifie la coul
 
 # nova:en:emulsifier
 en: Emulsifier, clouding agent, crystallization inhibitor, density adjustment agent, dispersing agent, emulsifier blend, emulsifying agent, emulsifying, plasticizer, surface active agent, suspension agent
+ar: مستحلب
 bg: Емулгатор, емулгатори
 ca: Emulsionant, emulgent, emulgents, emulsiu, agent dispersant, agents dispersants
 cs: Emulgátor, emulgátory
@@ -918,6 +923,7 @@ sv: Naturligt konsistensmedel
 
 # nova:en:flavour-enhancer
 en: Flavour enhancer, flavour synergist, flavor enhancer, flavor enhancers
+ar: محسنات النكهة, محسن نكهة
 bg: Овкусител, овкусители, усилвател на вкуса, подобрител на вкуса, подобрители на вкуса
 ca: Potenciador del gust, potenciadors del gust, potenciador del sabor, potenciadors del sabor
 cs: Látka zvýrazňující chuť a vůni, látky zvýrazňující chuť a vůni
@@ -1183,6 +1189,7 @@ description:sv: Ytbehandlingsmedel (inklusive smörjmedel): ämnen som ger ett b
 wikidata:en: Q334582
 
 en: Humectant, moisture retention agent, water retention agent, wetting agent, moisture retention
+ar: مادة مرطبة, مرطب
 bg: Влагозадържащ агент, влагозадържащи агенти, овлажнител, овлажнители
 ca: Humectant
 cs: Zvlhčující látka, zvlhčující látky
@@ -1233,6 +1240,7 @@ description:sv: Fuktighetsbevarande medel: ämnen som förhindrar uttorkning av 
 wikidata:en: Q911854
 
 en: Modified starch
+ar: نشاء معدل
 bg: Модифицирано нишесте, модифицирана скорбяла
 ca: Midó modificat
 cs: Modifikovaný škrob, modifikované škroby
@@ -1300,7 +1308,7 @@ description:pt: Um aditivo alimentar gasoso, que é introduzido em um recipiente
 description:sv: En gasformig livsmedelstillsats som införs i en behållare före, under eller efter fyllning med mat med avsikt att skydda maten, till exempel från oxidation eller försämring.
 
 en: Preservative, antimicrobial preservative, antimicrobial synergist, antimould and antirope agent, antimycotic agent, bacteriophage control agent, fungistatic agent, natural mold inhibitor, maintain freshness, protect flavor
-ar: مادة حافظة
+ar: مادة حافظة, مواد حافظة
 bg: Консервант, консерванти
 ca: Conservant, conservants, conservador, conservadors
 cs: Konzervant, konzervanty, konzervační látka
@@ -1486,6 +1494,7 @@ wikidata:en: Q1875049
 wikipedia:de: https://de.wikipedia.org/wiki/Treibgas
 
 en: Raising agent, leavening
+ar: مواد رافعة, عوامل رفع
 bg: набухвател, набухватели
 cs: Kypřicí látka, kypřicí látky, kypřidlo, kypřící látky, kypřící látka
 da: Hævemiddel, Hævemidler
@@ -1590,6 +1599,7 @@ description:sv: Komplexbildare: ämnen som bildar kemiska komplex med metalljone
 wikidata:en: Q905648
 
 en: Stabiliser, stabilizer, binder, colloidal stabilizer, emulsion stabilizer, foam stabilizer, stabilizer synergist, stabilizers, stabilizing agent, binding mixes
+ar: مادة مثبتة
 bg: Стабилизатор, стабилизатори
 ca: Estabilitzador, estabilitzadors, estabilizants, estabilitzant, estabilitzants, estabilitzat
 cs: Stabilizátor, stabilizátory
