@@ -60,6 +60,7 @@ BEGIN {
 		&should_use_secure_cookies
 		&is_https_request
 		&get_owner_pretty_path
+		&get_producers_platform_url
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
 }
@@ -161,6 +162,26 @@ sub get_cookie_domain() {
 	}
 
 	return $cookie_domain;
+}
+
+=head2 get_producers_platform_url ($sd)
+
+Returns the URL of the producers platform for a subdomain (e.g. "world" or "fr").
+
+Flavors without a producers platform of their own set
+$options{producers_platform_product_type}, and we link to the platform of that product type.
+
+=cut
+
+sub get_producers_platform_url ($sd) {
+	my $url = format_subdomain($sd, $options{producers_platform_product_type}) . '/';
+
+	# If we are not already on the producers platform: add .pro
+	if ($url !~ /\.pro\.open/) {
+		$url =~ s/\.open/\.pro\.open/;
+	}
+
+	return $url;
 }
 
 =head2 is_https_request( )

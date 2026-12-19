@@ -52,16 +52,19 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Donation banners: which one a click or a dismissal happened in, from the
-// composed event path so a link inside the <donation-banner> shadow root counts
+// composed event path so a link inside the <donation-banner> shadow root counts.
+// Named by the banner's utm-content when set.
 function donationBannerName(path) {
     if (path.some((node) => node.tagName === 'DONATION-BANNER' && node.hasAttribute('variant'))) {
         return null;
     }
-    if (path.some((node) => node.id === 'donation-banner-top')) {
-        return 'top';
+    const top = document.getElementById('donation-banner-top');
+    if (top && path.includes(top)) {
+        return top.querySelector('donation-banner')?.getAttribute('utm-content') || 'top';
     }
-    if (path.some((node) => node.tagName === 'DONATION-BANNER' || (node.classList && node.classList.contains('donation-banner-footer')))) {
-        return 'footer';
+    const banner = path.find((node) => node.tagName === 'DONATION-BANNER' || (node.classList && node.classList.contains('donation-banner-footer')));
+    if (banner) {
+        return (banner.getAttribute && banner.getAttribute('utm-content')) || 'footer';
     }
 
     return null;
@@ -70,7 +73,7 @@ function donationBannerName(path) {
 document.addEventListener('DOMContentLoaded', function () {
     const topBanner = document.getElementById('donation-banner-top');
     if (topBanner && getComputedStyle(topBanner).display !== 'none') {
-        trackMatomoEvent('donation', 'banner_shown', 'top');
+        trackMatomoEvent('donation', 'banner_shown', topBanner.querySelector('donation-banner')?.getAttribute('utm-content') || 'top');
     }
 });
 
