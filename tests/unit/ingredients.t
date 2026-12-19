@@ -2521,6 +2521,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'id-frequent-unknown-ingredients',
+		{
+			lc => "id",
+			ingredients_text =>
+				"garam, perisa sintetik, tepung terigu, maltodekstrin, perisa alami, kacang tanah, rempah rempah, rempah, ekstrak ragi, lemak nabati, sirup glukosa, susu skim bubuk, ekstrak malt, kakao massa, padatan susu, dekstrosa, gula pasir, oat, pasta tomat, susu bubuk, susu bubuk full cream, pati jagung, pati tapioka, sayuran kering, kecap manis, bawang goreng, kakao bubuk, mustard bubuk, pati gandum, telur bubuk, krimer, rumput laut kering, tomat, cabe bubuk, cuka, ikan sarden, kafein, sereal, sirup jagung tinggi fruktosa, bawang bombay bubuk, cabe, gula halus, dekstrosa monohidrat, kentang, bawang bombay, kalium sorbat, asesulfam k, sukralosa, dinatrium 5 ribonukleotida, dinatrium 5' ribonukleotida, askorbil palmitat, mononatrium l glutamat, asam askorbat, trinatrium sitrat, kalsium laktat, dinatrium 5' guanilat, dinatrium 5 guanilat, dinatrium 5' inosinat, dinatrium 5 inosinat, tokoferol, gom xanthan, kalium klorida, asam fosfat, amonium bikarbonat, magnesium karbonat, natrium sitrat, natrium askorbat, zat besi, penguat rasa (E621), pengawet (E200), pengembang (E500), penstabil (E407), pengemulsi (E181), pemanis buatan (E420), antioksidan (E306), sekuestran (E385), pengental (E415), pati termodifikasi (E1422), pewarna alami (E100), antikempal (E551), anti kempal (E551).",
+		}
+	],
+	[
 		'tr-oil-lists',
 		{
 			lc => "tr",
