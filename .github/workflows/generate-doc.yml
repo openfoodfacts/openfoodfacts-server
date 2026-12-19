@@ -16,6 +16,7 @@ on:
     branches: [ "main" ]
     paths:
     - "docs/**"
+    - "overrides/**"
     - ".github/workflows/generate-doc.yml"
     - "mkdocs.yml"
     - ".spectral.yaml"
