@@ -2338,6 +2338,14 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'sv-label-statements-are-not-ingredients',
+		{
+			lc => "sv",
+			ingredients_text =>
+				"Laxfilé 97%, salt, socker*. Enstaka ben kan förekomma. Kan innehålla spår av nötter (inga jordnötter). *Ursprung: Sverige. Fött, uppfött och slaktat i Sverige. Förpackad i en skyddande atmosfär. Förvaras svalt och torrt. Bäst före: se botten. Nettovikt: 250 g. Näringsvärde per 100 g. Energi 195 kJ, varav mättat fett 1,5 g, Energidryck.",
+		}
+	],
+	[
 		'et-dash-before-and-is-not-a-separator',
 		{
 			lc => "et",
