@@ -3,22 +3,20 @@ name: "CodeQL"
 on:
   push:
     branches: [main]
-    paths_ignore:
+    paths-ignore:
       - 'taxonomies/**'  # No need to run for taxonomy-only changes
       - 'docs/**'
       - '**.md'
-      - 'conf/**'
       - 'lib/**'       # Perl code — not analyzed by CodeQL
       - 'cgi/**'       # Perl code — not analyzed by CodeQL
       - 'emb_codes/**'
       - 'external-data/**'
       - 'po/**'        # Translation files
-      - 'tests/integration/expected_test_results/**'
-      - 'tests/unit/expected_test_results/**'
+      - 'tests/**'       # Test files — Perl .t not analyzed by CodeQL, JS tests don't ship to prod
   pull_request:
     # The branches below must be a subset of the branches above
     branches: [main]
-    paths_ignore:
+    paths-ignore:
       - 'taxonomies/**'  # No need to run for taxonomy-only changes
       - 'docs/**'
       - '**.md'
@@ -28,8 +26,7 @@ on:
       - 'emb_codes/**'
       - 'external-data/**'
       - 'po/**'        # Translation files
-      - 'tests/integration/expected_test_results/**'
-      - 'tests/unit/expected_test_results/**'
+      - 'tests/**'       # Test files — Perl .t not analyzed by CodeQL, JS tests don't ship to prod
   schedule:
     - cron: '0 23 * * 4'
 
