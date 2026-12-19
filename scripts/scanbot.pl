@@ -750,12 +750,23 @@ foreach my $code (@sorted_codes) {
 				store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
 				if (not $product_ref->{deleted}) {
 					my $target_server = get_server_for_product($product_ref);
-					get_products_collection(
-						{
-							database => $options{other_servers}{$target_server}{mongodb},
-							obsolete => $product_ref->{obsolete},
-						}
-					)->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
+					my $target_database
+						= (defined $target_server
+							and exists $ProductOpener::Config::options{other_servers}{$target_server})
+						? $ProductOpener::Config::options{other_servers}{$target_server}{mongodb}
+						: undef;
+					if (defined $target_database) {
+						get_products_collection(
+							{
+								database => $target_database,
+								obsolete => $product_ref->{obsolete},
+							}
+						)->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
+					}
+					else {
+						warn "Skipping MongoDB write for $code: no configured database for target server "
+							. ($target_server // "undef") . "\n";
+					}
 				}
 				push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
 			}
