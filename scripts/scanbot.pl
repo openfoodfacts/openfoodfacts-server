@@ -65,6 +65,76 @@ use JSON::MaybeXS;
 use Getopt::Long;
 use Time::HiRes qw/time/;
 
+=head2 get_scanbot_target_database ( $product_ref )
+
+Returns the configured non-empty MongoDB database name for C<$product_ref>'s
+product type or flavor from C<%ProductOpener::Config::options>, or C<undef> if
+the target server or database configuration is missing or empty.
+
+=cut
+
+sub get_scanbot_target_database ($product_ref) {
+	my $target_server = get_server_for_product($product_ref);
+	my $servers_ref = $ProductOpener::Config::options{other_servers};
+	return
+		   if (not defined $target_server)
+		or ($target_server eq '')
+		or (ref($servers_ref) ne 'HASH')
+		or (not exists $servers_ref->{$target_server})
+		or (ref($servers_ref->{$target_server}) ne 'HASH');
+
+	my $target_database = $servers_ref->{$target_server}{mongodb};
+	return if (not defined $target_database) or ($target_database eq '');
+
+	return $target_database;
+}
+
+=head2 persist_scanbot_product_update ( $product_ref, $path, $year )
+
+Normalizes timestamps and numeric fields on C<$product_ref>, validates the
+target MongoDB database before modifying persisted product data when the product
+is not deleted, writes to Storable and MongoDB, and publishes the Redis update
+only after required persistence succeeds. Returns 1 on success, or 0 on skip.
+
+=cut
+
+sub persist_scanbot_product_update ($product_ref, $path, $year) {
+	my $target_database;
+	if (not $product_ref->{deleted}) {
+		$target_database = get_scanbot_target_database($product_ref);
+		if ((not defined $target_database) or ($target_database eq '')) {
+			my $target_server = get_server_for_product($product_ref);
+			my $code = $product_ref->{code} // $product_ref->{_id} // 'unknown';
+			warn "Skipping product persistence for $code: no configured database for target server "
+				. ($target_server // "undef") . "\n";
+			return 0;
+		}
+	}
+
+	$product_ref->{last_updated_t} = CORE::time();
+	make_sure_numbers_are_stored_as_numbers($product_ref);
+	store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
+
+	if (not $product_ref->{deleted}) {
+		my $replace_result = get_products_collection(
+			{
+				database => $target_database,
+				obsolete => $product_ref->{obsolete},
+			}
+		)->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
+		if (not $replace_result) {
+			my $code = $product_ref->{code} // $product_ref->{_id} // 'unknown';
+			warn "MongoDB persistence failed for $code in database $target_database; skipping Redis notification.\n";
+			return 0;
+		}
+	}
+
+	push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
+	return 1;
+}
+
+return 1 if caller;
+
 my $year;
 my $update_popularity;
 my $update_scans;
@@ -745,30 +815,14 @@ foreach my $code (@sorted_codes) {
 			}
 			else {
 				print "updating scan count for $code\n";
-				$product_ref->{last_updated_t} = CORE::time();
-				make_sure_numbers_are_stored_as_numbers($product_ref);
-				store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
-				if (not $product_ref->{deleted}) {
-					my $target_server = get_server_for_product($product_ref);
-					my $target_database
-						= (defined $target_server
-							and exists $ProductOpener::Config::options{other_servers}{$target_server})
-						? $ProductOpener::Config::options{other_servers}{$target_server}{mongodb}
-						: undef;
-					if (defined $target_database) {
-						get_products_collection(
-							{
-								database => $target_database,
-								obsolete => $product_ref->{obsolete},
-							}
-						)->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
+				if (not persist_scanbot_product_update($product_ref, $path, $year)) {
+					if ($have_previous_state and defined $previous_state{$code}) {
+						$new_state{$code} = $previous_state{$code};
 					}
 					else {
-						warn "Skipping MongoDB write for $code: no configured database for target server "
-							. ($target_server // "undef") . "\n";
+						delete $new_state{$code};
 					}
 				}
-				push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
 			}
 		}
 	}
