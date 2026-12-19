@@ -97261,18 +97261,34 @@ nl: Rundvleespastrami
 < en: Prepared beef meats
 en: Corned beef
 de: Corned Beef
-fr: Corned-beef, Corned-beef appertisé, Corned-beef en conserve
+fr: Corned-beef
 hr: Usoljena govedina
 ja: コーンビーフ
-ciqual_food_code:en: 28505
-ciqual_food_name:en: Corned-beef, canned
-ciqual_food_name:fr: Corned-beef, appertisé
+# most corned beef products are canned
+ciqual_proxy_food_code:en: 28505
+ciqual_proxy_food_name:en: Corned-beef, canned
+ciqual_proxy_food_name:fr: Corned-beef, appertisé
 foodex2_code:en: A0B9G
 foodex2_extended_name:en: Corned beef, cooked
 foodex2_implicit_facets:en: F27.A01QV$F28.A0BA1$F33.A0C3H
 foodex2_old_code:en: A.01.000803
 foodex2_scope_note:en: The group includes any type of Corned beef, cooked.
 wikidata:en: Q1133209
+
+< en: Corned beef
+en: Canned corned beef, Tinned corned beef, Bully beef
+de: Corned Beef in der Dose
+fr: Corned-beef appertisé, Corned-beef en conserve
+ciqual_food_code:en: 28505
+ciqual_food_name:en: Corned-beef, canned
+ciqual_food_name:fr: Corned-beef, appertisé
+
+# brined and cooked beef brisket, sold sliced as a cold cut (e.g. Danish "sprængt oksebryst", US deli corned beef)
+# corresponds to the Danish food composition database (Frida) food 1221 "Kogt oksebryst, pålæg" / "Beef brisket, soaked in brine"
+< en: Corned beef
+en: Sliced corned beef, Brined beef brisket cold cut, Salt beef
+da: Sprængt oksebryst, Kogt oksebryst pålæg
+nb: Sprengt oksebryst
 
 < en: Prepared pork meats
 en: Coppa, Capicola, Capocollo
