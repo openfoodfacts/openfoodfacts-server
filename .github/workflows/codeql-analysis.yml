@@ -3,7 +3,7 @@ name: "CodeQL"
 on:
   push:
     branches: [main]
-    paths_ignore:
+    paths-ignore:
       - 'taxonomies/**'  # No need to run for taxonomy-only changes
       - 'docs/**'
       - '**.md'
@@ -17,7 +17,7 @@ on:
   pull_request:
     # The branches below must be a subset of the branches above
     branches: [main]
-    paths_ignore:
+    paths-ignore:
       - 'taxonomies/**'  # No need to run for taxonomy-only changes
       - 'docs/**'
       - '**.md'
