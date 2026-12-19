@@ -53,41 +53,15 @@
       href="/cgi/css.pl"
     />
     <link
-      rel="stylesheet"
-      href="https://static.openfoodfacts.org/css/dist/jqueryui/themes/base/jquery-ui.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"
-      integrity="sha384-HIipfSYbpCkh5/1V87AWAeR5SUrNiewznrUrtNz1ux4uneLhsAKzv/0FnMbj3m6g"
-      crossorigin="anonymous"
-    />
-    <link
       rel="search"
       href="https://en.openfoodfacts.org/cgi/opensearch.pl"
       type="application/opensearchdescription+xml"
       title="Open Food Facts"
     />
-    <style media="all">
-      .show-when-logged-in {
-        display: none;
-      }
-      .reason img {
-        height: 100px;
-      }
-      p {
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-      }
-      .wrapper {
-        background-image: url("https://static.openfoodfacts.org/images/misc/2023-donation/background.png");
-        background-size: contain;/**/
-        background-repeat: no-repeat;/**/
-        background-size: 100% 100%;
-        z-index: 0;
-      }
-    </style>
-    <script src="https://static.openfoodfacts.org/js/dist/jquery.js"></script>
+    <link
+      rel="stylesheet"
+      href="/css/donate.css"
+    />
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -97,6 +71,7 @@
   _paq.push(["setDomains", ["*.openfoodfacts.org"]]);
   _paq.push(["setDoNotTrack", true]);
   _paq.push(["disableCookies"]);
+  _paq.push(['enableHeartBeatTimer']);
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
@@ -112,30 +87,8 @@
   </head>
   <body>
     <div class="wrapper">
-    <div class="hide-for-large-up text-center">
-      <img
-        src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
-        width="178"
-        height="156"
-        alt="Open Food Facts logo"
-      />
-    </div>
-
-    <div class="hide-for-medium hide-for-large-up text-center">
-      <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.4rem;">
-        <h3>Hjælp os med at finansiere budgettet for 2026!</h3>
-        <p>
-          Open Food Facts er 100% gratis og uafhængigt af fødevareindustrien. 
-          Vi behøver din hjælp til at fortsætte og ekspandere projektet.
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="row"
-      style="width: 100%; margin-left: auto; margin-right: auto; max-width: initial; margin-top:10px;"
-    >
-      <div class="columns large-2 hide-for-medium hide-for-small text-center">
+    <div id="donate-v2">
+      <div class="donate-logo text-center">
         <img
           src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
           width="178"
@@ -143,112 +96,104 @@
           alt="Open Food Facts logo"
         />
       </div>
-
-      <div
-        class="columns medium-6 large-5 xlarge-6 xxlarge-7 hide-for-small"
-      >
-
-        <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.8rem;">
-          <h3>Hjælp os med at finansiere Open Food Facts 2026-budgettet!</h3>
-          <p>
-            Open Food Facts er 100% gratis og uafhængigt af fødevareindustrien. 
-            Vi behøver din hjælp til at fortsætte og ekspandere projektet.
-          </p>
+      <div class="donate-grid">
+        <div class="donate-intro">
+          <h1>Hold fødevaredatabasen gratis for alle.</h1>
+          <span class="donate-need-tpl" hidden>Vi mangler stadig {amount} for at færdiggøre 2026!</span>
+          <p class="donate-lead">Open Food Facts er non-profit. Ingen reklamer, ingen penge fra branchen. 4,6 millioner produkter, over 500 apps og over 1000 forskningsartikler er afhængige af det, og frivillige holder det åbent. Din gave betaler for servere og én tekniker, intet andet.</p>
         </div>
-
-        <h3>Hvorfor donere til Open Food Facts?</h3>
-        <p>
-          Open Food Facts er "fødevarernes Wikipedia", verdens største gratis og åbne database over fødevareprodukter.
-          Open Food Fakta er startet ud fra en tro på, at oplysninger om, hvad
-          vi spiser, er af offentlig interesse og skal være
-          offentlige, gratis og åbne.
-        </p>
-
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <div class="flex-video">
-            <iframe width="420" height="315" src="https://www.youtube.com/embed/W5pOjx6ycX4" 
-            title="YouTube-videoafspiller" frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen></iframe>
+        <div class="donate-meter" hidden>
+          <div class="donate-meter-amount"><b>{raised}</b> <span>indsamlet af {goal} for 2026</span></div>
+          <div class="donate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="donate-bar-fill"></div></div>
+          <div class="donate-meter-foot"><span><b>{count} donorer</b> indtil videre</span><span>{percent}% &middot; indtil 31. januar 2027</span></div>
+        </div>
+        <div class="donate-form">
+          <div class="donate-form-head"><span>Støt Open Food Facts</span><span>Sikkert</span></div>
+          <div class="donate-form-body">
+            <div class="donate-iv">
+              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">Månedligt</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">Årligt</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">Enkelt donation</button>
             </div>
-          </div>
-          <div class="reason small-12 large-6 columns">
-            <p>
-              Da Open Food Facts blev grundlagt, blev der taget det klare valg at være
-<strong>fuldstændig non-profit</strong> mhp. 
-              <b>indflydelsesmaksimering</b> ved gratis at give arbejdet væk. Et klart valg var ligeledes at forblive helt 
-              <b>uafhængig af industrien</b>, og dermed aldrig acceptere nogle finansieringer, som 
-              kunne bringe missionen i fare.
-            </p>
-            <p>
-              Din hjælp behøves for fortsat drift og udvikling af Open Food
-              Facts. Overvej derfor at donere for at beskytte og støtte Open
- Food Facts.
-            </p>
-            <p>Tak til<br/>
-              Anca, Éloïse, Florence, Léonore, Marie, Christian, Ludovic, 
-              Sébastien, Vincent og hele Open Food Facts-teamet.
-            </p>
+            <div class="donate-tiers" data-tier-set="recurring">
+              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>750 søgninger om måneden</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">Mest populære</span>&euro;5<small>1.250 søgninger om måneden</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2.500 søgninger om måneden</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>en dag med servere</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="yearly" hidden>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>en dag med servere</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Mest populære</span>&euro;50<small>12.500 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25.000 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50.000 søgninger</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="once" hidden>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1.250 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>2.500 søgninger</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">Foreslået</span>&euro;20<small>en dag med servere</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12.500 søgninger</small></button>
+            </div>
+            <div class="donate-orow">
+              <label for="donate-other-input" hidden>Andet beløb</label>
+              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Andet beløb" />
+              <label for="donate-cur" hidden>Valuta</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
+            </div>
+            <p class="donate-other-min" hidden>Mindst {amount}</p>
+            <span class="donate-pay-tpl" data-interval="1 M" hidden>Giv {amount} om måneden med</span>
+            <span class="donate-pay-tpl" data-interval="1 Y" hidden>Giv {amount} om året med</span>
+            <span class="donate-pay-tpl" data-interval="1 T" hidden>Giv {amount} med</span>
+            <span class="donate-next-tpl" data-currency="eur" hidden>Fortsæt med kort, PayPal, iDEAL eller Wero</span>
+            <span class="donate-next-tpl" data-currency="usd" hidden>Fortsæt med kort eller PayPal</span>
+            <div class="donate-pay-label"></div>
+            <div class="donate-slot">
+              <script type="module" src="https://donorbox.org/widgets.js" async></script>
+              <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+              <noscript>
+                <p>Donationsformularen indlæses.<br>Du kan også få adgang til den ved at <a href="https://donorbox.org/help-open-food-facts-stay-afloat">klikke her</a>.</p>
+              </noscript>
+            </div>
+            <p class="donate-next-note">Næste: dit navn og din e-mail, derefter betalingssiden, som også tilbyder Bancontact, Revolut Pay, Amazon Pay og SEPA.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">Kan opsiges når som helst.</span> Kvittering via e-mail.</p>
           </div>
         </div>
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <h3>Hvad din donation går til</h3>
-
-            <p>
-              <strong>Teknologi:</strong> Udvikling, vedligehold, servere til fortsat udvidelse af 
-               databasen og tilføjelse af nye fede funktioner til Open Food Facts mobil-app og websted.
-            </p>
-
-            <p>
-              <strong>Folk og projekter:</strong> For at give vores bedste støtte til Open
-              Food Facts-fællesskabet, for at arbejde med forskere og for give
-              fødevareproduktdataene den største indvirkning på vores sundhed, planet og samfund.
-            </p>
+        <div class="donate-photo">
+          <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Open Food Facts teamet" />
+          <div class="donate-photo-cap">
+            <b>Folkene bag det</b>
+            Et lille permanent team og frivillige fra hele verden. Din gave går til dem, og til ingen andre.
           </div>
-          <div class="small-12 large-6 columns">
-            <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg"
-                 alt="Seneste møde i Paris"
-            >
+          <div class="donate-trust">
+            <span>Non-profit organisation siden 2012</span>
+            <span>Regnskab offentliggøres årligt</span>
+            <span>Fradragsberettiget i Frankrig</span>
           </div>
         </div>
-
-
-      </div>
-
-      <div class="columns small-12 medium-6 large-5 xlarge-4 xxlarge-3 text-center">
-        <div style="max-width:425px">
-          <script type="module" src="https://donorbox.org/widgets.js" async></script>
-          <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
-          <noscript>
-            <p>Donationsformularen indlæses.<br>Du kan også få adgang til den ved at <a href="https://donorbox.org/help-open-food-facts-stay-afloat">klikke her</a>.</p>
-          </noscript>
-
-          <div class="text-center">
-            <img src="https://static.openfoodfacts.org/images/misc/2023-donation/join-the-food-rev.png"
-                 alt="Deltag i fødevarerevolutionen!" style="margin-top: -15%; margin-bottom: -20%; width:80%"
-            >
-            <!-- 
-            <h3>Where your donation goes</h3>
-
-            <p>
-              <strong>Technology:</strong> Development, maintenance, servers to keep the
-              database growing and to add cool new features to the Open Food
-              Facts mobile app and web site.
-            </p>
-
-            <p>
-              <strong>People and projects:</strong> To give our best support to the Open
-              Food Facts community, to work with researchers, and to make our
-              food products data have the biggest impact on our health, our
-              planet, and society.
-            </p -->
+        <div class="donate-section-buys">
+          <h3>Hvad dit bidrag dækker</h3>
+          <div class="donate-buys">
+            <div class="donate-buy"><b>&euro;3 / måned</b><span>750 produktsøgninger holdes kørende hver måned</span></div>
+            <div class="donate-buy"><b>&euro;5 / måned</b><span>1.250 søgninger, vores mest valgte beløb</span></div>
+            <div class="donate-buy"><b>&euro;20</b><span>en dag med serverdrift for hele databasen</span></div>
+          </div>
+        </div>
+        <div class="donate-section-budget">
+          <h3>Hvor de &euro;170.000 går hen</h3>
+          <div class="donate-budget">Servere og infrastruktur, én fuldtidsingeniør, softwareabonnementer. Regnskaber offentliggøres hvert år.</div>
+        </div>
+        <div class="donate-section-faq">
+          <h3>Spørgsmål</h3>
+          <div class="donate-faq">
+            <p><b>Er det fradragsberettiget?</b> I Frankrig 66% skattefradrag. Kvittering på e-mail.</p>
+            <p><b>Kan jeg stoppe et månedligt bidrag?</b> Når som helst via linket i hver kvittering.</p>
+            <p><b>Hvem får pengene?</b> Foreningen Open Food Facts. Ikke fødevareindustrien, ikke en virksomhed.</p>
+            <p><b>Jeg har allerede doneret.</b> Tak. <button type="button" class="donate-link donate-hide-ask">Skjul denne forespørgsel i et år</button><span class="donate-hide-ask-note" hidden>Skjult i et år. Tak.</span></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <script src="/js/donate.js"></script>
+    </div>
 
   </body>
 </html>

@@ -615,6 +615,23 @@ foreach my $test_ref (@comparison_tests) {
 
 }
 
+# compare_product_nutrition_facts_to_categories ignores categories that are not taxonomized (#6853)
+my $comparisons_with_untaxonomized = compare_product_nutrition_facts_to_categories(
+	{
+		nutrition_data_per => "100g",
+		nutrition => {
+			aggregated_set => {
+				nutrients => {"fat" => {value => 10}},
+				preparation => "as_sold",
+				per => "100g",
+			}
+		},
+		categories_tags => ["en:vegan", "en:non-existent-category-12345"]
+	},
+	"en", "fr", 3
+);
+is(scalar @$comparisons_with_untaxonomized, 0, "untaxonomized categories are ignored for comparisons");
+
 is([ProductOpener::Display::get_search_field_title_and_details("additives_n")],
 	["Number of additives", "", "", "allowDecimals:false,\n"]);
 is([ProductOpener::Display::get_search_field_title_and_details("nova_group")],
@@ -653,5 +670,34 @@ is($json_facet_request_ref->{redirect}, undef, "API facet requests are not redir
 my $html_facet_request_ref = {tags => [{tagtype => "categories", tagid => "breakfast-cereals"}]};
 ProductOpener::Display::canonicalize_request_tags_and_redirect_to_canonical_url($html_facet_request_ref);
 isnt($html_facet_request_ref->{redirect}, undef, "HTML facet requests retain canonical redirects");
+
+# get_all_request_params handles defined body_json whether hash or non-hash
+is(ProductOpener::Display::get_all_request_params({body_json => [1, 2, 3]}),
+	{}, 'get_all_request_params safely ignores array body_json');
+is(
+	ProductOpener::Display::get_all_request_params({body_json => {tag => 'val'}}),
+	{tag => 'val'},
+	'get_all_request_params extracts hash body_json'
+);
+
+# a link to another host of the same domain would open the app on Android
+{
+	# assigned, not localized: local would only swap this file's imported aliases
+	my ($saved_domain, $saved_lc) = ($ProductOpener::Config::server_domain, $lc);
+	($ProductOpener::Config::server_domain, $lc) = ('openfoodfacts.org', 'de');
+	is(
+		donate_link({formatted_subdomain => 'https://de.openfoodfacts.org'}),
+		'https://de.openfoodfacts.org/spenden',
+		'donate_link uses the host of the request'
+	);
+	is(donate_link({}), 'https://world-de.openfoodfacts.org/spenden', 'donate_link without a request host');
+	$ProductOpener::Config::server_domain = 'openbeautyfacts.org';
+	is(
+		donate_link({formatted_subdomain => 'https://de.openbeautyfacts.org'}),
+		'https://world-de.openfoodfacts.org/spenden',
+		'donate_link to another domain is kept'
+	);
+	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
+}
 
 done_testing();
