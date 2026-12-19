@@ -391,6 +391,28 @@ try { if (localStorage.getItem('foodture-theme') === 'dark') { document.document
 </script>
 HTML
 
+# Matomo analytics (Photos for Impact campaign, site ID 19)
+my $analytics = <<'HTML';
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['setDoNotTrack', true]);
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://analytics.openfoodfacts.org/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '19']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="https://analytics.openfoodfacts.org/matomo.php?idsite=19&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+<!-- End Matomo Code -->
+HTML
+
 my $theme_script = <<'HTML';
 <script>
 (function () {
@@ -629,7 +651,7 @@ $theme_head_script<style>
 $style</style>
 </head>
 <body>
-<main>
+$analytics<main>
 <nav class="top"><a class="home" href="index.html">🥫 FOODTURE campaign: all countries</a><button type="button" class="theme" id="theme">🌙 Dark mode</button></nav>
 $body
 $footer
