@@ -76,8 +76,8 @@
    ],
    "ingredients_text" : "сахар, какао тертое. При производстве не использовались орехи, арахис, кунжут, но их наличие в продукте полностью исключить невозможно.",
    "ingredients_text_ru" : "сахар, какао тертое. При производстве не использовались орехи, арахис, кунжут, но их наличие в продукте полностью исключить невозможно.",
-   "ingredients_text_with_allergens" : "сахар, какао тертое. При производстве не использовались орехи, <span class=\"allergen\">арахис</span>, <span class=\"allergen\">кунжут</span>, но их наличие в продукте полностью исключить невозможно.",
-   "ingredients_text_with_allergens_ru" : "сахар, какао тертое. При производстве не использовались орехи, <span class=\"allergen\">арахис</span>, <span class=\"allergen\">кунжут</span>, но их наличие в продукте полностью исключить невозможно.",
+   "ingredients_text_with_allergens" : "сахар, какао тертое. При производстве не использовались <span class=\"allergen\">орехи</span>, <span class=\"allergen\">арахис</span>, <span class=\"allergen\">кунжут</span>, но их наличие в продукте полностью исключить невозможно.",
+   "ingredients_text_with_allergens_ru" : "сахар, какао тертое. При производстве не использовались <span class=\"allergen\">орехи</span>, <span class=\"allergen\">арахис</span>, <span class=\"allergen\">кунжут</span>, но их наличие в продукте полностью исключить невозможно.",
    "ingredients_with_specified_percent_n" : 0,
    "ingredients_with_specified_percent_sum" : 0,
    "ingredients_with_unspecified_percent_n" : 3,
@@ -120,6 +120,7 @@
          "ingredients" : {
             "last_updated_t" : "--ignore--",
             "tags" : [
+               "en:nuts",
                "en:peanuts",
                "en:sesame-seeds"
             ]
@@ -127,6 +128,7 @@
       }
    },
    "traces_tags" : [
+      "en:nuts",
       "en:peanuts",
       "en:sesame-seeds"
    ],

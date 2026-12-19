@@ -1,0 +1,354 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "16150",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 31.25,
+               "percent_max" : 100,
+               "percent_min" : 4.16666666666667,
+               "text" : "Palm yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17440",
+               "ecobalyse_id" : "583d00ab-0340-444b-9581-71175f0a937b",
+               "ecobalyse_name" : "Huile de tournesol -raffinée- FR -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:sunflower-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 13.5416666666667,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "Ayçiçek yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17170",
+               "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:cottonseed-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 6.77083333333333,
+               "percent_max" : 33.3333333333333,
+               "percent_min" : 0,
+               "text" : "Pamuk yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17130",
+               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:canola-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 6.77083333333334,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "Kanola yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 58.3333333333333,
+         "percent_max" : 100,
+         "percent_min" : 16.6666666666667,
+         "text" : "Bitkisel Yağ",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-kernel-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 10.4166666666667,
+               "percent_max" : 50,
+               "percent_min" : 0,
+               "text" : "palm çekirdek yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "16040",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:coconut-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 10.4166666666667,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "hindistan cevizi yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 20.8333333333333,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "bitkisel yağlar",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "16150",
+               "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
+               "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 5.20833333333333,
+               "percent_max" : 33.3333333333333,
+               "percent_min" : 0,
+               "text" : "palm yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "from_palm_oil" : "yes",
+               "id" : "en:palm-kernel-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 5.20833333333333,
+               "percent_max" : 16.6666666666667,
+               "percent_min" : 0,
+               "text" : "palm çekirdeği yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.4166666666667,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "bitkisel yağ",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "17001",
+         "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-oil",
+         "ingredients" : [
+            {
+               "ciqual_food_code" : "17210",
+               "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:hazelnut-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 2.60416666666666,
+               "percent_max" : 25,
+               "percent_min" : 0,
+               "text" : "fındık yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17190",
+               "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:corn-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 1.30208333333333,
+               "percent_max" : 12.5,
+               "percent_min" : 0,
+               "text" : "mısır yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17420",
+               "ecobalyse_proxy_id" : "188a3d66-f214-4821-9bac-7e8fdc715721",
+               "ecobalyse_proxy_name" : "Huile de soja -raffinée- FR -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:soya-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.651041666666666,
+               "percent_max" : 8.33333333333333,
+               "percent_min" : 0,
+               "text" : "soya yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17130",
+               "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:rapeseed-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.325520833333333,
+               "percent_max" : 6.25,
+               "percent_min" : 0,
+               "text" : "kolza yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            },
+            {
+               "ciqual_food_code" : "17400",
+               "ecobalyse_proxy_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+               "ecobalyse_proxy_name" : "Huile de colza par défaut -2025-",
+               "from_palm_oil" : "no",
+               "id" : "en:sesame-oil",
+               "is_in_taxonomy" : 1,
+               "percent_estimate" : 0.325520833333333,
+               "percent_max" : 5,
+               "percent_min" : 0,
+               "text" : "susam yağı",
+               "vegan" : "yes",
+               "vegetarian" : "yes"
+            }
+         ],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.20833333333333,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "bitkisel sıvı yağ",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "tr:palm ve ayçiçek bitkisel yağı",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 2.60416666666666,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "palm ve ayçiçek bitkisel yağı"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.60416666666666,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "tuz",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil" : [
+         "en:palm-oil",
+         "en:palm-kernel-oil",
+         "en:palm-oil",
+         "en:palm-kernel-oil"
+      ],
+      "en:vegan-status-unknown" : [
+         "tr:palm ve ayçiçek bitkisel yağı"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "tr:palm ve ayçiçek bitkisel yağı"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "tr",
+   "ingredients_n" : 19,
+   "ingredients_n_tags" : [
+      "19",
+      "11-20"
+   ],
+   "ingredients_original_tags" : [
+      "en:vegetable-oil",
+      "en:vegetable-oil",
+      "en:vegetable-oil",
+      "en:vegetable-oil",
+      "tr:palm ve ayçiçek bitkisel yağı",
+      "en:salt",
+      "en:palm-oil",
+      "en:sunflower-oil",
+      "en:cottonseed-oil",
+      "en:canola-oil",
+      "en:palm-kernel-oil",
+      "en:coconut-oil",
+      "en:palm-oil",
+      "en:palm-kernel-oil",
+      "en:hazelnut-oil",
+      "en:corn-oil",
+      "en:soya-oil",
+      "en:rapeseed-oil",
+      "en:sesame-oil"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:vegetable-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "tr:palm ve ayçiçek bitkisel yağı",
+      "en:salt",
+      "en:palm-oil",
+      "en:palm-oil-and-fat",
+      "en:sunflower-oil",
+      "en:cottonseed-oil",
+      "en:canola-oil",
+      "en:rapeseed-oil",
+      "en:palm-kernel-oil",
+      "en:palm-kernel-oil-and-fat",
+      "en:coconut-oil",
+      "en:hazelnut-oil",
+      "en:corn-oil",
+      "en:soya-oil",
+      "en:sesame-oil"
+   ],
+   "ingredients_text" : "Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), bitkisel yağlar (palm çekirdek, hindistan cevizi), bitkisel yağ (palm, palm çekirdeği), bitkisel sıvı yağ (fındık, mısır, soya, kolza, susam), palm ve ayçiçek bitkisel yağı, tuz",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 15,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:palm-kernel-oil",
+      "tr:palm ve ayçiçek bitkisel yağı"
+   ],
+   "ingredients_without_ciqual_codes_n" : 2,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:palm-kernel-oil",
+      "tr:palm ve ayçiçek bitkisel yağı"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 2,
+   "known_ingredients_n" : 18,
+   "lc" : "tr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 1
+}
