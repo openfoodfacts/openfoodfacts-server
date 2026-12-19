@@ -89,6 +89,7 @@ use vars @EXPORT_OK;
 
 use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created/;
+use ProductOpener::ImageStorage qw/get_image_storage_roots/;
 use ProductOpener::Store qw/get_string_id_for_lang retrieve retrieve_object store_object/;
 use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
@@ -338,7 +339,7 @@ sub get_local_image_path ($args_ref, $path) {
 		if (defined $candidate) {
 
 			my @roots = grep {defined $_ and $_ ne ''} (
-				$BASE_DIRS{PRODUCTS_IMAGES}, $args_ref->{local_images_root},
+				get_image_storage_roots(), $args_ref->{local_images_root},
 				$args_ref->{images_download_dir}, $args_ref->{images_dir}
 			);
 
