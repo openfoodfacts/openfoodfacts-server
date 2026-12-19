@@ -6107,13 +6107,18 @@ sub get_search_field_title_and_details ($field) {
 	return ($title, $unit, $unit2, $allow_decimals);
 }
 
+# Escape already encoded JSON/JS that will be embedded in an inline <script> element:
+# "<" is escaped so that "</script>" cannot close the element early.
+sub _escape_inline_js ($encoded) {
+	$encoded =~ s/</\\u003c/g;
+	return $encoded;
+}
+
 # Encode a value as a JavaScript string literal that is also safe to embed in an inline
 # <script> element: JSON encoding escapes quotes, backslashes and control characters, and
 # escaping "<" prevents "</script>" from closing the element early.
 sub _encode_for_inline_js ($value) {
-	my $encoded = $json->encode($value // '');
-	$encoded =~ s/</\\u003c/g;
-	return $encoded;
+	return _escape_inline_js($json->encode($value // ''));
 }
 
 =head2 display_scatter_plot ($graph_ref, $products_ref)
@@ -6270,7 +6275,9 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		# create data entry for series
 		defined $series{$seriesid} or $series{$seriesid} = '';
-		$series{$seriesid} .= $json_utf8->encode(\%data) . ',';
+		# the product data (including the product name) is embedded in an inline script:
+		# escape "<" so that a name containing "</script>" cannot close the script element
+		$series{$seriesid} .= _escape_inline_js($json_utf8->encode(\%data)) . ',';
 		# count entries / series
 		defined $series_n{$seriesid} or $series_n{$seriesid} = 0;
 		$series_n{$seriesid}++;
@@ -7325,8 +7332,6 @@ sub map_of_products ($products_iter, $request_ref, $graph_ref) {
 	init_emb_codes();
 	init_packager_codes();
 	init_geocode_addresses();
-
-	$graph_ref->{graph_title} = escape_single_quote_and_newlines($graph_ref->{graph_title});
 
 	my $matching_products = 0;
 	my $places = 0;
