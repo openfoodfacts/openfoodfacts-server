@@ -202,7 +202,7 @@
 						<li>
 							<ul class="country_language_selection">
 								<li class="has-form has-dropdown" id="select_country_li">
-									<select id="select_country" style="width:100%" data-placeholder="Pays">
+									<select id="select_country" style="width:100%" data-placeholder="Pays" data-search-placeholder="Rechercher un pays...">
 										<option></option>
 									</select>
 								</li>
@@ -362,20 +362,21 @@
 								
 
 
+
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+  <donation-banner donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
 </section>
 
 <script>
-  let d = new Date();
   let bannerID = document.getElementById('donation-banner-top');
   let getDomain = window.location.origin.split('.');
 
   function setBannerCookie(bcname, bcval, bcexdays) {
+    const d = new Date();
     d.setTime(d.getTime() + (bcexdays*60*60*24*1000));
     let expires = 'expires=' + d.toUTCString();
     // Apply cookie for every domain contains open...facts
@@ -401,11 +402,167 @@
     bannerID.style.display = 'none';
   }
 
-  if (getBannerCookie('donation_march_2026') !== '') {
-    bannerID.style.display = 'none';
+  const crawler = false;
+  let arm = getBannerCookie('donation_arm_c4');
+  if (crawler) {
+    arm = 'old';
   } else {
-    bannerID.style.display = 'block';
+    if (arm !== 'old' && arm !== 'new') {
+      arm = Math.random() < 0.5 ? 'old' : 'new';
+    }
+    setBannerCookie('donation_arm_c4', arm, 30);
   }
+  const armTag = arm === 'old' ? 'a' : 'b';
+
+  const optedOut = ['donation_dismiss', 'donation_done'].some((name) => getBannerCookie(name) !== '');
+  // the classic close (donation_march_2026) only ever hid the top banner, so both arms keep the footer
+  const gone = optedOut || getBannerCookie('donation_march_2026') !== '';
+  const closeButton = bannerID.querySelector('.donation-banner__close');
+  const topBanner = bannerID.querySelector('donation-banner');
+  if (arm === 'new') {
+    bannerID.style.display = 'none';
+    closeButton.style.display = 'none';
+  } else {
+    bannerID.style.display = gone ? 'none' : 'block';
+  }
+
+  function track(action, name) {
+    if (typeof trackMatomoEvent === 'function') {
+      trackMatomoEvent('donation', action, name);
+    }
+  }
+
+  function removeBanners() {
+    bannerID.remove();
+    document.getElementById('donation-banner-footer').remove();
+  }
+
+  function showFooter() {
+    const footer = document.getElementById('donation-banner-footer');
+    footer.setAttribute('utm-content', 'footer:classic:C4:' + armTag);
+    footer.style.display = '';
+  }
+
+  function showTop(variant, name, id) {
+    topBanner.setAttribute('variant', variant);
+    topBanner.setAttribute('news-id', id);
+    topBanner.setAttribute('utm-content', name);
+    bannerID.style.display = 'block';
+    track('banner_shown', name);
+  }
+
+  function parseFeedDate(value) {
+    return new Date(String(value).replace(' ', 'T'));
+  }
+
+  async function campaignId() {
+    try {
+      const response = await fetch('/data/tagline/web/main.json');
+      if (!response.ok) {
+        return null;
+      }
+      const news = (await response.json()).news || {};
+      const now = new Date();
+      for (const year of [now.getFullYear(), now.getFullYear() - 1]) {
+        const item = news['donation_banner_' + year];
+        if (item && parseFeedDate(item.start_date) <= now && now <= parseFeedDate(item.end_date)) {
+          return 'donation_banner_' + year;
+        }
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  }
+
+  function whenEngaged(open) {
+    let timer;
+    function fire(trigger) {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+      open(trigger);
+    }
+    function onScroll() {
+      if (window.scrollY >= window.innerHeight) {
+        fire('scroll');
+      }
+    }
+    function wait() {
+      timer = setTimeout(() => (document.hidden ? wait() : fire('dwell')), 15000);
+    }
+    setTimeout(() => {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }, 10000);
+    wait();
+  }
+
+  function showBar(id) {
+    const bars = parseInt(getBannerCookie('donation_bar_n_c4'), 10) || 0;
+    if (bars < 10) {
+      setBannerCookie('donation_bar_n_c4', bars + 1, 30);
+      showTop('classic-bar', 'top:bar:C4:b', id);
+    } else {
+      bannerID.remove();
+    }
+  }
+
+  // phone: a sheet over the page; computer: a panel along the bottom. Either one at most once a week and
+  // three times in 30 days, the bar on the other page views.
+  function sheetOrBar(id) {
+    const surface = Foundation.utils.is_small_only() ? 'sheet' : 'panel';
+    const sheets = parseInt(getBannerCookie('donation_sheet_n_c4'), 10) || 0;
+    if (getBannerCookie('donation_sheet_c4') === '' && sheets < 3) {
+      whenEngaged(function (trigger) {
+        if (!bannerID.isConnected) {
+          return;
+        }
+        setBannerCookie('donation_sheet_c4', 1, 7);
+        setBannerCookie('donation_sheet_n_c4', sheets + 1, 30);
+        showTop('classic-' + surface, 'top:' + surface + ':C4:b:' + trigger, id);
+      });
+    } else {
+      showBar(id);
+    }
+  }
+
+  document.addEventListener('donation-banner-state', function (event) {
+    const action = event.detail.action;
+    if (action === 'dismiss') {
+      setBannerCookie('donation_dismiss', 1, 30);
+      removeBanners();
+    } else if (action === 'already-donated') {
+      setBannerCookie('donation_done', 1, 365);
+      removeBanners();
+    } else if (action === 'minimize') {
+      // after the other listeners, so matomo-events.js still reads the sheet's or panel's tag
+      setTimeout(() => showBar(event.target.getAttribute('news-id')));
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    if (optedOut) {
+      removeBanners();
+      return;
+    }
+    showFooter();
+    if (arm === 'old') {
+      topBanner.setAttribute('utm-content', 'top:classic:C4:a');
+    } else if (gone) {
+      bannerID.remove();
+    } else {
+      const id = await campaignId();
+      if (id === null) {
+        topBanner.setAttribute('utm-content', 'top:classic:C4:b:nofeed');
+        bannerID.style.display = 'block';
+        closeButton.style.display = '';
+        track('banner_shown', 'top:classic:C4:b:nofeed');
+      } else {
+        sheetOrBar(id);
+      }
+    }
+  });
 </script>
 
 
@@ -1990,7 +2147,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
 
     
         <em>Source :
-            <a href="//www.who.int/news-room/fact-sheets/detail/salt-reduction">World Health Organization (WHO) - Fact sheet - Salt reduction
+            <a href="//www.who.int/fr/news-room/fact-sheets/detail/salt-reduction">World Health Organization (WHO) - Fact sheet - Salt reduction
                 
             </a>
         </em>
@@ -2141,7 +2298,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            1200 kJ<br>(300 kcal)
+            1 200 kJ<br>(300 kcal)
         </span>
     
                     </td>
@@ -2201,7 +2358,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            0.5 g
+            0,5 g
         </span>
     
                     </td>
@@ -2381,7 +2538,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 0.4 g
+            ~ 0,4 g
         </span>
     
                     </td>
@@ -2399,7 +2556,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
              style="padding-left: 0rem;"
          
          >
-            Fruits‚ légumes‚ légumes secs
+            Fruits, légumes, légumes secs
         </span>
     
                     </td>
@@ -2411,7 +2568,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 37.5 %
+            ~ 37,5 %
         </span>
     
                     </td>
@@ -2509,7 +2666,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            1200 kJ<br>(300 kcal)
+            1 200 kJ<br>(300 kcal)
         </span>
     
                     </td>
@@ -2521,7 +2678,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            1200 kJ<br>(300 kcal)
+            1 200 kJ<br>(300 kcal)
         </span>
     
                     </td>
@@ -2533,7 +2690,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 1011.665 kJ<br>(240 kcal)
+            ~ 1 018,395 kJ<br>(242 kcal)
         </span>
     
                     </td>
@@ -2587,7 +2744,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 5.7873 g
+            ~ 5,823 g
         </span>
     
                     </td>
@@ -2617,7 +2774,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            0.5 g
+            0,5 g
         </span>
     
                     </td>
@@ -2629,7 +2786,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            0.5 g
+            0,5 g
         </span>
     
                     </td>
@@ -2641,7 +2798,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 3.250525 g
+            ~ 3,476 g
         </span>
     
                     </td>
@@ -2695,7 +2852,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 39.78295 g
+            ~ 40,091 g
         </span>
     
                     </td>
@@ -2749,7 +2906,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 9.08645 g
+            ~ 9,426 g
         </span>
     
                     </td>
@@ -2803,7 +2960,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 3.8815 g
+            ~ 4,181 g
         </span>
     
                     </td>
@@ -2857,7 +3014,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 5.0453 g
+            ~ 5,043 g
         </span>
     
                     </td>
@@ -2911,7 +3068,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 0.532565 g
+            ~ 0,507 g
         </span>
     
                     </td>
@@ -2941,7 +3098,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 0.4 g
+            ~ 0,4 g
         </span>
     
                     </td>
@@ -2965,7 +3122,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 0.202586 g
+            ~ 0,203 g
         </span>
     
                     </td>
@@ -2983,7 +3140,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
              style="padding-left: 0rem;"
          
          >
-            Fruits‚ légumes‚ légumes secs
+            Fruits, légumes, légumes secs
         </span>
     
                     </td>
@@ -2995,7 +3152,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 37.5 %
+            ~ 37,5 %
         </span>
     
                     </td>
@@ -3019,7 +3176,7 @@ Le score est calculé à partir des données du tableau de la déclaration nutri
          <span
          
          >
-            ~ 37.5 %
+            ~ 37,5 %
         </span>
     
                     </td>
@@ -3880,6 +4037,8 @@ Tartes aux pommes
             <p>Éléments qui indiquent que le produit est dans le groupe 3 - Aliments transformés :</p>
             <ul>
             
+                <li>Additif : E500 - Carbonates de sodium</li>
+            
                 <li>Ingrédient : beurre</li>
             
                 <li>Ingrédient : sel</li>
@@ -4027,6 +4186,50 @@ Tartes aux pommes
 
     
     </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <p><strong>Fonctions</strong> :</p>
+<ul>
+<li><strong>Antioxydant</strong> : Les antioxydants sont des substances qui prolongent la durée de conservation des denrées alimentaires en les protégeant des altérations provoquées par l'oxydation, telles que le rancissement des matières grasses et les modifications de la couleur.</li>
+<li><strong>Séquestrant</strong> : Les séquestrants sont des substances qui forment des complexes chimiques avec les ions métalliques.</li>
+</ul>
+           </div>
+    
+
+    
+    </div>
+
+    
+    </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">Evaluation de l'EFSA</a>
+           </div>
+    
+
+    
+        <em>Source :
+            <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">EFSA (2013)
+                
+            </a>
+        </em>
+    
+    </div>
+
+    
+    </div>
 	   	 </div>
 	
 </li>
@@ -4093,6 +4296,50 @@ Tartes aux pommes
 
     
     </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <p><strong>Fonctions</strong> :</p>
+<ul>
+<li><strong>Stabilisant</strong> : Les stabilisants sont des substances qui, ajoutées à une denrée alimentaire, permettent de maintenir son état physico-chimique. Les stabilisants comprennent les substances qui permettent de maintenir la dispersion homogène de deux ou plusieurs substances non miscibles dans une denrée alimentaire, les substances qui stabilisent, conservent ou intensifient la couleur d'une denrée alimentaire, ainsi que les substances qui augmentent la capacité de liaison des denrées alimentaires, y compris la réticulation entre protéines permettant la liaison de morceaux d'aliments dans les aliments reconstitués.</li>
+<li><strong>Épaississant</strong> : Les épaississants sont des substances qui, ajoutées à une denrée alimentaire, en augmentent la viscosité.</li>
+</ul>
+           </div>
+    
+
+    
+    </div>
+
+    
+    </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">Evaluation de l'EFSA</a>
+           </div>
+    
+
+    
+        <em>Source :
+            <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">EFSA (2013)
+                
+            </a>
+        </em>
+    
+    </div>
+
+    
+    </div>
 	   	 </div>
 	
 </li>
@@ -4151,6 +4398,50 @@ Tartes aux pommes
     
         <em>Source :
             <a href="//fr.wikipedia.org/wiki/Carbonate de sodium">Wikipedia
+                
+            </a>
+        </em>
+    
+    </div>
+
+    
+    </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <p><strong>Fonctions</strong> :</p>
+<ul>
+<li><strong>Stabilisant</strong> : Les stabilisants sont des substances qui, ajoutées à une denrée alimentaire, permettent de maintenir son état physico-chimique. Les stabilisants comprennent les substances qui permettent de maintenir la dispersion homogène de deux ou plusieurs substances non miscibles dans une denrée alimentaire, les substances qui stabilisent, conservent ou intensifient la couleur d'une denrée alimentaire, ainsi que les substances qui augmentent la capacité de liaison des denrées alimentaires, y compris la réticulation entre protéines permettant la liaison de morceaux d'aliments dans les aliments reconstitués.</li>
+<li><strong>Épaississant</strong> : Les épaississants sont des substances qui, ajoutées à une denrée alimentaire, en augmentent la viscosité.</li>
+</ul>
+           </div>
+    
+
+    
+    </div>
+
+    
+    </div>
+              <div style="margin-bottom:0.5rem">
+       
+        <div>
+    
+
+
+    
+           <div class="panel_text">
+             <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">Evaluation de l'EFSA</a>
+           </div>
+    
+
+    
+        <em>Source :
+            <a href="//dx.doi.org/10.2903/j.efsa.2013.3152">EFSA (2013)
                 
             </a>
         </em>
@@ -4519,16 +4810,16 @@ Tartes aux pommes
     
            <div class="panel_text">
              <table id="ordered_ingredients_list" style="border-collapse:collapse;width:100%;font-size:0.85rem">
-<thead><tr><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">Ingredient</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">Taxonomy ID</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegan</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegetarian</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">palm_oil</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ciqual</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ciqual_proxy</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">percent</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">min</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">max</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">origin</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">labels</th></tr></thead>
+<thead><tr><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ingredient</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">taxonomy_id</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegan</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">vegetarian</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">palm_oil</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ciqual</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">ciqual_proxy</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">percent</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">min</th><th style="text-align:right;border-bottom:2px solid #ccc;padding:2px 6px">max</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">origin</th><th style="text-align:left;border-bottom:2px solid #ccc;padding:2px 6px">labels</th></tr></thead>
 <tbody>
 <tr><td style="padding:2px 6px"><span>Farine de blé</span></td><td style="padding:2px 6px">en:wheat-flour</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="padding:2px 6px">9410</td><td style="text-align:right;padding:2px 6px">45.5</td><td style="text-align:right;padding:2px 6px">11.0</td><td style="text-align:right;padding:2px 6px">80.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
-<tr><td style="padding:2px 6px"><span>pommes</span></td><td style="padding:2px 6px">en:apple</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px">13050</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">27.5</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="text-align:right;padding:2px 6px">45.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
+<tr><td style="padding:2px 6px"><span>pommes</span></td><td style="padding:2px 6px">en:apple</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px">13396</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">27.5</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="text-align:right;padding:2px 6px">45.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>framboises</span></td><td style="padding:2px 6px">en:raspberry</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px">13015</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">10.0</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>sucre</span></td><td style="padding:2px 6px">en:sugar</td><td style="padding:2px 6px">maybe</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="padding:2px 6px">31016</td><td style="text-align:right;padding:2px 6px">5.0</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>beurre</span></td><td style="padding:2px 6px">en:butter</td><td style="padding:2px 6px">no</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="padding:2px 6px">16400</td><td style="text-align:right;padding:2px 6px">5.0</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>oeufs</span></td><td style="padding:2px 6px">en:egg</td><td style="padding:2px 6px">no</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px">22000</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">3.5</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">10.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>sel</span></td><td style="padding:2px 6px">en:salt</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px">11058</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">0.5</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">1.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
-<tr><td style="padding:2px 6px"><span>huile de palme</span></td><td style="padding:2px 6px">en:palm-oil</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">16129</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">0.5</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">1.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
+<tr><td style="padding:2px 6px"><span>huile de palme</span></td><td style="padding:2px 6px">en:palm-oil</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">16150</td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">0.5</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">1.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>acide citrique</span></td><td style="padding:2px 6px">en:e330</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">0.5</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">1.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 <tr><td style="padding:2px 6px"><span>bicarbonate de sodium</span></td><td style="padding:2px 6px">en:e500ii</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px">yes</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td><td style="text-align:right;padding:2px 6px">2.0</td><td style="text-align:right;padding:2px 6px">0.0</td><td style="text-align:right;padding:2px 6px">1.0</td><td style="padding:2px 6px"></td><td style="padding:2px 6px"></td></tr>
 </tbody></table>
@@ -5999,7 +6290,7 @@ Tartes aux pommes
             >
                 
                 
-                    Risque faible de déforestation
+                    Faible risque de déforestation
                 
             </h4>
             
@@ -6918,7 +7209,7 @@ Tartes aux pommes
              
 Vous avez rencontré un problème avec ce produit : <b>étiquetage non conforme, produit périmé encore en vente,
 présence d'un corps étranger, etc.</b> ?<br>
-Faites un signalement à l'entreprise et à la répression des fraudes sur <a href="//signal.conso.gouv.fr/fr/alimentaire-codebarres/faire-un-signalement?gtin=3300000000002&utm_source=openfoodfacts&utm_campaign=product_page_panel">SignalConso</a>,
+Faites un signalement à l'entreprise et à la répression des fraudes sur <a href="//signal.conso.gouv.fr/fr/alimentaire-codebarres/faire-un-signalement?gtin=3300000000002&utm_source=openfoodfacts&utm_campaign=product_page_panel" onclick="if (window._paq) { window._paq.push(['trackEvent', 'SignalConso', 'click']); }">SignalConso</a>,
 un outil de la Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF).
                 
            </div>
@@ -7096,7 +7387,7 @@ un outil de la Direction générale de la concurrence, de la consommation et de 
 
 				
 
-<donation-banner donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+<donation-banner id="donation-banner-footer" style="display: none;" donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
 
 
 			
@@ -7129,8 +7420,8 @@ un outil de la Direction générale de la concurrence, de la consommation et de 
 							<li><a class="button small white-button radius" href="/partenaires">Partenaires</a></li>
               <li><a class="button small white-button radius" href="/data">Données, API et SDK</a></li>
 							<li><a class="button small white-button radius" href="//world-fr.openbeautyfacts.org">Open Beauty Facts - Cosmétiques</a></li>
-              <li><a class="button small white-button radius" href="//world.openproductsfacts.org">Open Products Facts</a></li>
-              <li><a class="button small white-button radius" href="//world.openpetfoodfacts.org">Open Pet Food Facts</a></li>
+              <li><a class="button small white-button radius" href="//world-fr.openproductsfacts.org">Open Products Facts</a></li>
+              <li><a class="button small white-button radius" href="//world-fr.openpetfoodfacts.org">Open Pet Food Facts</a></li>
               <li><a class="button small white-button radius" href="//prices.openfoodfacts.org/">Open Prices</a></li>
 							<li><a class="button small white-button radius" href="//fr.pro.openfoodfacts.localhost/">Open Food Facts pour les producteurs</a></li>
 						</ul>
@@ -7154,7 +7445,7 @@ un outil de la Direction générale de la concurrence, de la consommation et de 
 									<li><a href="/mentions-legales">Mentions légales</a></li>
 									<li><a href="/privacy">Confidentialité</a></li>
 									<li><a href="/conditions-d-utilisation">Conditions d'utilisation</a></li>
-									<li><a href="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
+									<li><a href="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
 									<li><a href="//fr.pro.openfoodfacts.org/">Producteurs</a></li>
 									<li><a href="//link.openfoodfacts.org/newsletter-fr">S'abonner à notre newsletter</a></li>
 								</ul>
@@ -7203,7 +7494,7 @@ display_product_summary("#product_summary", product);
 var page_type = "product";
 var default_preferences = {"ecoscore":"important","nova":"important","nutriscore":"very_important"};
 var preferences_text = "Classer les produits suivant vos préférences";
-var product = {"attribute_groups":[{"attributes":[{"description":"","description_short":"Moins bonne qualité nutritionnelle","grade":"d","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-fr.svg","id":"nutriscore","match":33.6666666666667,"name":"Nutri-Score","panel_id":"nutriscore_2023","status":"known","title":"Nutri-Score D"},{"description_short":"1 g / 100 g","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-salt-medium.svg","id":"low_salt","match":45,"name":"Sel","panel_id":"nutrient_level_salt","status":"known","title":"Sel en quantité modérée"},{"description_short":"12 g / 100 g","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-fat-medium.svg","id":"low_fat","match":48.2352941176471,"name":"Matières grasses","panel_id":"nutrient_level_fat","status":"known","title":"Matières grasses en quantité modérée"},{"description_short":"25 g / 100 g","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-sugars-high.svg","id":"low_sugars","match":0,"name":"Sucres","panel_id":"nutrient_level_sugars","status":"known","title":"Sucres en quantité élevée"},{"description_short":"0.5 g / 100 g","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-saturated-fat-low.svg","id":"low_saturated_fat","match":93.3333333333333,"name":"Acides gras saturés","panel_id":"nutrient_level_saturated-fat","status":"known","title":"Acides gras saturés en faible quantité"}],"id":"nutritional_quality","name":"Qualité nutritionnelle"},{"attributes":[{"debug":"en:gluten in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-gluten.svg","id":"allergens_no_gluten","match":0,"name":"Gluten","status":"known","title":"Contient : gluten"},{"debug":"en:milk in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-milk.svg","id":"allergens_no_milk","match":0,"name":"Lait","status":"known","title":"Contient : lait"},{"debug":"en:eggs in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-eggs.svg","id":"allergens_no_eggs","match":0,"name":"Œufs","status":"known","title":"Contient : œufs"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-nuts.svg","id":"allergens_no_nuts","match":100,"name":"Fruits à coque","status":"known","title":"Ne contient pas : fruits à coque"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-peanuts.svg","id":"allergens_no_peanuts","match":100,"name":"Arachides","status":"known","title":"Ne contient pas : arachides"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-sesame-seeds.svg","id":"allergens_no_sesame_seeds","match":100,"name":"Graines de sésame","status":"known","title":"Ne contient pas : graines de sésame"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-soybeans.svg","id":"allergens_no_soybeans","match":100,"name":"Soja","status":"known","title":"Ne contient pas : soja"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-celery.svg","id":"allergens_no_celery","match":100,"name":"Céleri","status":"known","title":"Ne contient pas : céleri"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-mustard.svg","id":"allergens_no_mustard","match":100,"name":"Moutarde","status":"known","title":"Ne contient pas : moutarde"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-lupin.svg","id":"allergens_no_lupin","match":100,"name":"Lupin","status":"known","title":"Ne contient pas : lupin"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-fish.svg","id":"allergens_no_fish","match":100,"name":"Poisson","status":"known","title":"Ne contient pas : poisson"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-crustaceans.svg","id":"allergens_no_crustaceans","match":100,"name":"Crustacés","status":"known","title":"Ne contient pas : crustacés"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-molluscs.svg","id":"allergens_no_molluscs","match":100,"name":"Mollusques","status":"known","title":"Ne contient pas : mollusques"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-sulphur-dioxide-and-sulphites.svg","id":"allergens_no_sulphur_dioxide_and_sulphites","match":100,"name":"Anhydride sulfureux et sulfites","status":"known","title":"Ne contient pas : anhydride sulfureux et sulfites"}],"id":"allergens","name":"Allergènes","warning":"Il est toujours possible que les données sur les allergènes soient manquantes, incomplètes, incorrectes ou que la composition du produit ait changé. Si vous êtes allergique, vérifiez toujours les informations sur l'emballage réel du produit."},{"attributes":[{"grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/non-vegan.svg","id":"vegan","match":0,"name":"Végétalien","panel_id":"ingredients_analysis_en:non-vegan","status":"known","title":"Non végétalien"},{"grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/vegetarian.svg","id":"vegetarian","match":100,"name":"Végétarien","panel_id":"ingredients_analysis_en:vegetarian","status":"known","title":"Végétarien"},{"grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-palm-oil.svg","id":"palm_oil_free","match":0,"name":"Sans huile de palme","panel_id":"ingredients_analysis_en:palm-oil","status":"known","title":"Huile de palme"}],"id":"ingredients_analysis","name":"Ingrédients","warning":"Ces préférences sont basées sur la compréhension de la liste des ingrédients par Open Food Facts et il y a toujours une possibilité qu'elles ne soient pas exactes ou complètes, vérifiez toujours le produit vous-même."},{"attributes":[{"grade":"b","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nova-group-3.svg","id":"nova","match":75,"name":"Groupe NOVA","panel_id":"nova","status":"known","title":"Aliments transformés"},{"grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/2-additives.svg","id":"additives","match":60,"name":"Additifs","panel_id":"additives","status":"known","title":"2 additifs"}],"id":"processing","name":"Transformation des aliments"},{"attributes":[{"description":"","description_short":"Impact modéré sur l'environnement","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/green-score-c.svg","id":"ecoscore","match":52,"name":"Green-Score","panel_id":"environmental_score","status":"known","title":"Green-Score C"},{"description":"Présence d'un ou plusieurs ingrédients à risque de déforestation, mais risque faible au regard de leur quantité, origine et/ou labels.","description_short":"Risque faible de déforestation","grade":"b","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-b.svg","id":"forest_footprint","match":66,"name":"Empreinte Forêt","panel_id":"forest_footprint","status":"known","title":"Empreinte Forêt B"}],"id":"environment","name":"Environnement"},{"attributes":[{"description":"L'agriculture biologique vise à protéger l'environnement et à conserver la biodiversité en prohibant ou limitant l'utilisation d'engrais synthétiques, de pesticides et d'additifs alimentaires.","description_short":"Encourage la durabilité écologique et la biodiversité.","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/organic.svg","id":"labels_organic","match":100,"name":"Agriculture biologique","status":"known","title":"Produit bio"},{"description":"Quand vous achetez des produits du commerce équitable, les producteurs dans les pays en développement sont payés un prix plus haut et plus équitable, ce qui les aide à atteindre des plus hauts standards sociaux et environnementaux et à les conserver.","description_short":"Aide les producteurs des pays en développement.","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/fair-trade.svg","id":"labels_fair_trade","match":100,"name":"Commerce équitable","status":"known","title":"Produit du commerce équitable"}],"id":"labels","name":"Labels"}]};
+var product = {"attribute_groups":[{"attributes":[{"description":"","description_short":"Moins bonne qualité nutritionnelle","grade":"d","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-fr.svg","id":"nutriscore","match":33.6666666666667,"name":"Nutri-Score","panel_id":"nutriscore_2023","status":"known","title":"Nutri-Score D"},{"description_short":"1 g / 100 g","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-salt-medium.svg","id":"low_salt","match":45,"name":"Sel","panel_id":"nutrient_level_salt","status":"known","title":"Sel en quantité modérée"},{"description_short":"12 g / 100 g","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-fat-medium.svg","id":"low_fat","match":48.2352941176471,"name":"Matières grasses","panel_id":"nutrient_level_fat","status":"known","title":"Matières grasses en quantité modérée"},{"description_short":"25 g / 100 g","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-sugars-high.svg","id":"low_sugars","match":0,"name":"Sucres","panel_id":"nutrient_level_sugars","status":"known","title":"Sucres en quantité élevée"},{"description_short":"0.5 g / 100 g","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutrient-level-saturated-fat-low.svg","id":"low_saturated_fat","match":93.3333333333333,"name":"Acides gras saturés","panel_id":"nutrient_level_saturated-fat","status":"known","title":"Acides gras saturés en faible quantité"}],"id":"nutritional_quality","name":"Qualité nutritionnelle"},{"attributes":[{"debug":"en:gluten in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-gluten.svg","id":"allergens_no_gluten","match":0,"name":"Gluten","status":"known","title":"Contient : gluten"},{"debug":"en:milk in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-milk.svg","id":"allergens_no_milk","match":0,"name":"Lait","status":"known","title":"Contient : lait"},{"debug":"en:eggs in allergens","grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-eggs.svg","id":"allergens_no_eggs","match":0,"name":"Œufs","status":"known","title":"Contient : œufs"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-nuts.svg","id":"allergens_no_nuts","match":100,"name":"Fruits à coque","status":"known","title":"Ne contient pas : fruits à coque"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-peanuts.svg","id":"allergens_no_peanuts","match":100,"name":"Arachides","status":"known","title":"Ne contient pas : arachides"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-sesame-seeds.svg","id":"allergens_no_sesame_seeds","match":100,"name":"Graines de sésame","status":"known","title":"Ne contient pas : graines de sésame"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-soybeans.svg","id":"allergens_no_soybeans","match":100,"name":"Soja","status":"known","title":"Ne contient pas : soja"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-celery.svg","id":"allergens_no_celery","match":100,"name":"Céleri","status":"known","title":"Ne contient pas : céleri"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-mustard.svg","id":"allergens_no_mustard","match":100,"name":"Moutarde","status":"known","title":"Ne contient pas : moutarde"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-lupin.svg","id":"allergens_no_lupin","match":100,"name":"Lupin","status":"known","title":"Ne contient pas : lupin"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-fish.svg","id":"allergens_no_fish","match":100,"name":"Poisson","status":"known","title":"Ne contient pas : poisson"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-crustaceans.svg","id":"allergens_no_crustaceans","match":100,"name":"Crustacés","status":"known","title":"Ne contient pas : crustacés"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-molluscs.svg","id":"allergens_no_molluscs","match":100,"name":"Mollusques","status":"known","title":"Ne contient pas : mollusques"},{"debug":"10 ingredients (0 unknown)","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/no-sulphur-dioxide-and-sulphites.svg","id":"allergens_no_sulphur_dioxide_and_sulphites","match":100,"name":"Anhydride sulfureux et sulfites","status":"known","title":"Ne contient pas : anhydride sulfureux et sulfites"}],"id":"allergens","name":"Allergènes","warning":"Il est toujours possible que les données sur les allergènes soient manquantes, incomplètes, incorrectes ou que la composition du produit ait changé. Si vous êtes allergique, vérifiez toujours les informations sur l'emballage réel du produit."},{"attributes":[{"grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/non-vegan.svg","id":"vegan","match":0,"name":"Végétalien","panel_id":"ingredients_analysis_en:non-vegan","status":"known","title":"Non végétalien"},{"grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/vegetarian.svg","id":"vegetarian","match":100,"name":"Végétarien","panel_id":"ingredients_analysis_en:vegetarian","status":"known","title":"Végétarien"},{"grade":"e","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/contains-palm-oil.svg","id":"palm_oil_free","match":0,"name":"Sans huile de palme","panel_id":"ingredients_analysis_en:palm-oil","status":"known","title":"Huile de palme"}],"id":"ingredients_analysis","name":"Ingrédients","warning":"Ces préférences sont basées sur la compréhension de la liste des ingrédients par Open Food Facts et il y a toujours une possibilité qu'elles ne soient pas exactes ou complètes, vérifiez toujours le produit vous-même."},{"attributes":[{"grade":"b","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nova-group-3.svg","id":"nova","match":75,"name":"Groupe NOVA","panel_id":"nova","status":"known","title":"Aliments transformés"},{"grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/2-additives.svg","id":"additives","match":60,"name":"Additifs","panel_id":"additives","status":"known","title":"2 additifs"}],"id":"processing","name":"Transformation des aliments"},{"attributes":[{"description":"","description_short":"Impact modéré sur l'environnement","grade":"c","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/green-score-c.svg","id":"ecoscore","match":52,"name":"Green-Score","panel_id":"environmental_score","status":"known","title":"Green-Score C"},{"description":"Présence d'un ou plusieurs ingrédients à risque de déforestation, mais risque faible au regard de leur quantité, origine et/ou labels.","description_short":"Faible risque de déforestation","grade":"b","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/forest-footprint-2026-white-bg-b.svg","id":"forest_footprint","match":66,"name":"Empreinte Forêt","panel_id":"forest_footprint","status":"known","title":"Empreinte Forêt B"}],"id":"environment","name":"Environnement"},{"attributes":[{"description":"L'agriculture biologique vise à protéger l'environnement et à conserver la biodiversité en prohibant ou limitant l'utilisation d'engrais synthétiques, de pesticides et d'additifs alimentaires.","description_short":"Encourage la durabilité écologique et la biodiversité.","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/organic.svg","id":"labels_organic","match":100,"name":"Agriculture biologique","status":"known","title":"Produit bio"},{"description":"Quand vous achetez des produits du commerce équitable, les producteurs dans les pays en développement sont payés un prix plus haut et plus équitable, ce qui les aide à atteindre des plus hauts standards sociaux et environnementaux et à les conserver.","description_short":"Aide les producteurs des pays en développement.","grade":"a","icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/fair-trade.svg","id":"labels_fair_trade","match":100,"name":"Commerce équitable","status":"known","title":"Produit du commerce équitable"}],"id":"labels","name":"Labels"}]};
 var product_type = "food";
 </script>
 
@@ -7212,6 +7503,9 @@ var product_type = "food";
 
 <script>
 $(document).foundation({
+	topbar: {
+		back_text: 'Retour'
+	},
 	equalizer : {
 		equalize_on_stack: true
 	},
@@ -7221,6 +7515,8 @@ $(document).foundation({
 		}
 	}
 });
+
+$('.top-bar .back h5 > a').text('Retour').attr('aria-label', 'Retour');
 
 </script>
 <script type="application/ld+json">

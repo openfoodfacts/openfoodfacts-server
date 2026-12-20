@@ -208,7 +208,7 @@
 						<li>
 							<ul class="country_language_selection">
 								<li class="has-form has-dropdown" id="select_country_li">
-									<select id="select_country" style="width:100%" data-placeholder="Pays">
+									<select id="select_country" style="width:100%" data-placeholder="Pays" data-search-placeholder="Rechercher un pays...">
 										<option></option>
 									</select>
 								</li>
@@ -392,20 +392,21 @@
 								
 
 
+
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+  <donation-banner donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
 </section>
 
 <script>
-  let d = new Date();
   let bannerID = document.getElementById('donation-banner-top');
   let getDomain = window.location.origin.split('.');
 
   function setBannerCookie(bcname, bcval, bcexdays) {
+    const d = new Date();
     d.setTime(d.getTime() + (bcexdays*60*60*24*1000));
     let expires = 'expires=' + d.toUTCString();
     // Apply cookie for every domain contains open...facts
@@ -431,11 +432,167 @@
     bannerID.style.display = 'none';
   }
 
-  if (getBannerCookie('donation_march_2026') !== '') {
-    bannerID.style.display = 'none';
+  const crawler = false;
+  let arm = getBannerCookie('donation_arm_c4');
+  if (crawler) {
+    arm = 'old';
   } else {
-    bannerID.style.display = 'block';
+    if (arm !== 'old' && arm !== 'new') {
+      arm = Math.random() < 0.5 ? 'old' : 'new';
+    }
+    setBannerCookie('donation_arm_c4', arm, 30);
   }
+  const armTag = arm === 'old' ? 'a' : 'b';
+
+  const optedOut = ['donation_dismiss', 'donation_done'].some((name) => getBannerCookie(name) !== '');
+  // the classic close (donation_march_2026) only ever hid the top banner, so both arms keep the footer
+  const gone = optedOut || getBannerCookie('donation_march_2026') !== '';
+  const closeButton = bannerID.querySelector('.donation-banner__close');
+  const topBanner = bannerID.querySelector('donation-banner');
+  if (arm === 'new') {
+    bannerID.style.display = 'none';
+    closeButton.style.display = 'none';
+  } else {
+    bannerID.style.display = gone ? 'none' : 'block';
+  }
+
+  function track(action, name) {
+    if (typeof trackMatomoEvent === 'function') {
+      trackMatomoEvent('donation', action, name);
+    }
+  }
+
+  function removeBanners() {
+    bannerID.remove();
+    document.getElementById('donation-banner-footer').remove();
+  }
+
+  function showFooter() {
+    const footer = document.getElementById('donation-banner-footer');
+    footer.setAttribute('utm-content', 'footer:classic:C4:' + armTag);
+    footer.style.display = '';
+  }
+
+  function showTop(variant, name, id) {
+    topBanner.setAttribute('variant', variant);
+    topBanner.setAttribute('news-id', id);
+    topBanner.setAttribute('utm-content', name);
+    bannerID.style.display = 'block';
+    track('banner_shown', name);
+  }
+
+  function parseFeedDate(value) {
+    return new Date(String(value).replace(' ', 'T'));
+  }
+
+  async function campaignId() {
+    try {
+      const response = await fetch('/data/tagline/web/main.json');
+      if (!response.ok) {
+        return null;
+      }
+      const news = (await response.json()).news || {};
+      const now = new Date();
+      for (const year of [now.getFullYear(), now.getFullYear() - 1]) {
+        const item = news['donation_banner_' + year];
+        if (item && parseFeedDate(item.start_date) <= now && now <= parseFeedDate(item.end_date)) {
+          return 'donation_banner_' + year;
+        }
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  }
+
+  function whenEngaged(open) {
+    let timer;
+    function fire(trigger) {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+      open(trigger);
+    }
+    function onScroll() {
+      if (window.scrollY >= window.innerHeight) {
+        fire('scroll');
+      }
+    }
+    function wait() {
+      timer = setTimeout(() => (document.hidden ? wait() : fire('dwell')), 15000);
+    }
+    setTimeout(() => {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }, 10000);
+    wait();
+  }
+
+  function showBar(id) {
+    const bars = parseInt(getBannerCookie('donation_bar_n_c4'), 10) || 0;
+    if (bars < 10) {
+      setBannerCookie('donation_bar_n_c4', bars + 1, 30);
+      showTop('classic-bar', 'top:bar:C4:b', id);
+    } else {
+      bannerID.remove();
+    }
+  }
+
+  // phone: a sheet over the page; computer: a panel along the bottom. Either one at most once a week and
+  // three times in 30 days, the bar on the other page views.
+  function sheetOrBar(id) {
+    const surface = Foundation.utils.is_small_only() ? 'sheet' : 'panel';
+    const sheets = parseInt(getBannerCookie('donation_sheet_n_c4'), 10) || 0;
+    if (getBannerCookie('donation_sheet_c4') === '' && sheets < 3) {
+      whenEngaged(function (trigger) {
+        if (!bannerID.isConnected) {
+          return;
+        }
+        setBannerCookie('donation_sheet_c4', 1, 7);
+        setBannerCookie('donation_sheet_n_c4', sheets + 1, 30);
+        showTop('classic-' + surface, 'top:' + surface + ':C4:b:' + trigger, id);
+      });
+    } else {
+      showBar(id);
+    }
+  }
+
+  document.addEventListener('donation-banner-state', function (event) {
+    const action = event.detail.action;
+    if (action === 'dismiss') {
+      setBannerCookie('donation_dismiss', 1, 30);
+      removeBanners();
+    } else if (action === 'already-donated') {
+      setBannerCookie('donation_done', 1, 365);
+      removeBanners();
+    } else if (action === 'minimize') {
+      // after the other listeners, so matomo-events.js still reads the sheet's or panel's tag
+      setTimeout(() => showBar(event.target.getAttribute('news-id')));
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    if (optedOut) {
+      removeBanners();
+      return;
+    }
+    showFooter();
+    if (arm === 'old') {
+      topBanner.setAttribute('utm-content', 'top:classic:C4:a');
+    } else if (gone) {
+      bannerID.remove();
+    } else {
+      const id = await campaignId();
+      if (id === null) {
+        topBanner.setAttribute('utm-content', 'top:classic:C4:b:nofeed');
+        bannerID.style.display = 'block';
+        closeButton.style.display = '';
+        track('banner_shown', 'top:classic:C4:b:nofeed');
+      } else {
+        sheetOrBar(id);
+      }
+    }
+  });
 </script>
 
 
@@ -29428,7 +29585,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                     <tr id="nutrient_fruits-vegetables-legumes_tr" class="nutrient_main" style="display:none">
                                         <td>
                                             <label class="nutrient_label" for="nutrient_fruits-vegetables-legumes">
-                                                Fruits‚ légumes‚ légumes secs
+                                                Fruits, légumes, légumes secs
                                                 
                                             </label>
                                         </td>
@@ -29891,6 +30048,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
                                                             
+                                                                <option value="%" selected="selected" >%</option>
+                                                            
                                                         </select>
                                                     
                                                     </span>
@@ -29917,6 +30076,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                                 <option value="mg"  >mg</option>
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
+                                                            
+                                                                <option value="%" selected="selected" >%</option>
                                                             
                                                         </select>
                                                     
@@ -29945,6 +30106,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
                                                             
+                                                                <option value="%" selected="selected" >%</option>
+                                                            
                                                         </select>
                                                     
                                                     </span>
@@ -29971,6 +30134,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                                 <option value="mg"  >mg</option>
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
+                                                            
+                                                                <option value="%" selected="selected" >%</option>
                                                             
                                                         </select>
                                                     
@@ -30001,6 +30166,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
                                                             
+                                                                <option value="%" selected="selected" >%</option>
+                                                            
                                                         </select>
                                                     
                                                     </span>
@@ -30027,6 +30194,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                                 <option value="mg"  >mg</option>
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
+                                                            
+                                                                <option value="%" selected="selected" >%</option>
                                                             
                                                         </select>
                                                     
@@ -30055,6 +30224,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
                                                             
+                                                                <option value="%" selected="selected" >%</option>
+                                                            
                                                         </select>
                                                     
                                                     </span>
@@ -30082,6 +30253,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             
                                                                 <option value="µg"  >mcg/µg</option>
                                                             
+                                                                <option value="%" selected="selected" >%</option>
+                                                            
                                                         </select>
                                                     
                                                     </span>
@@ -30100,6 +30273,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                             <option value="mg"  >mg</option>
                                                         
                                                             <option value="µg"  >mcg/µg</option>
+                                                        
+                                                            <option value="%" selected="selected" >%</option>
                                                         
                                                     </select>
                                                 
@@ -30389,11 +30564,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_as_sold_100g_nutrients_carbon-footprint_unit" name="nutrition_input_sets_as_sold_100g_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30416,11 +30591,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_as_sold_100ml_nutrients_carbon-footprint_unit" name="nutrition_input_sets_as_sold_100ml_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30443,11 +30618,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_as_sold_1l_nutrients_carbon-footprint_unit" name="nutrition_input_sets_as_sold_1l_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30470,11 +30645,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_as_sold_serving_nutrients_carbon-footprint_unit" name="nutrition_input_sets_as_sold_serving_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30499,11 +30674,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_prepared_100g_nutrients_carbon-footprint_unit" name="nutrition_input_sets_prepared_100g_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30526,11 +30701,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_prepared_100ml_nutrients_carbon-footprint_unit" name="nutrition_input_sets_prepared_100ml_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30553,11 +30728,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_prepared_1l_nutrients_carbon-footprint_unit" name="nutrition_input_sets_prepared_1l_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30580,11 +30755,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     
                                                         <select class="nutrient_unit nutrient_carbon-footprint_unit" id="nutrition_input_sets_prepared_serving_nutrients_carbon-footprint_unit" name="nutrition_input_sets_prepared_serving_nutrients_carbon-footprint_unit">
                                                             
+                                                                <option value="kg"  >kg</option>
+                                                            
                                                                 <option value="g" selected="selected" >g</option>
                                                             
                                                                 <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
                                                             
                                                         </select>
                                                     
@@ -30599,11 +30774,11 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                 
                                                     <select class="nutrient_unit global_nutrient_unit" id="global_nutrient_carbon-footprint_unit" name="nutrition_input_sets_prepared_serving_nutrients_carbon-footprint_unit">
                                                         
+                                                            <option value="kg"  >kg</option>
+                                                        
                                                             <option value="g" selected="selected" >g</option>
                                                         
                                                             <option value="mg"  >mg</option>
-                                                        
-                                                            <option value="µg"  >mcg/µg</option>
                                                         
                                                     </select>
                                                 
@@ -30639,15 +30814,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_as_sold_100g_nutrients_glycemic-index_unit" name="nutrition_input_sets_as_sold_100g_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30666,15 +30833,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_as_sold_100ml_nutrients_glycemic-index_unit" name="nutrition_input_sets_as_sold_100ml_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30693,15 +30852,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_as_sold_1l_nutrients_glycemic-index_unit" name="nutrition_input_sets_as_sold_1l_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30720,15 +30871,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_as_sold_serving_nutrients_glycemic-index_unit" name="nutrition_input_sets_as_sold_serving_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30749,15 +30892,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_prepared_100g_nutrients_glycemic-index_unit" name="nutrition_input_sets_prepared_100g_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30776,15 +30911,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_prepared_100ml_nutrients_glycemic-index_unit" name="nutrition_input_sets_prepared_100ml_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30803,15 +30930,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_prepared_1l_nutrients_glycemic-index_unit" name="nutrition_input_sets_prepared_1l_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30830,15 +30949,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                                     <span style="display:none">
 
                                                     
-                                                        <select class="nutrient_unit nutrient_glycemic-index_unit" id="nutrition_input_sets_prepared_serving_nutrients_glycemic-index_unit" name="nutrition_input_sets_prepared_serving_nutrients_glycemic-index_unit">
-                                                            
-                                                                <option value="g"  >g</option>
-                                                            
-                                                                <option value="mg"  >mg</option>
-                                                            
-                                                                <option value="µg"  >mcg/µg</option>
-                                                            
-                                                        </select>
+                                                        <span class="nutrient_unit"></span>
                                                     
                                                     </span>
                                                 </td>
@@ -30849,15 +30960,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
                                         <td class="nutrient_unit_col">
                                             
                                                 
-                                                    <select class="nutrient_unit global_nutrient_unit" id="global_nutrient_glycemic-index_unit" name="nutrition_input_sets_prepared_serving_nutrients_glycemic-index_unit">
-                                                        
-                                                            <option value="g"  >g</option>
-                                                        
-                                                            <option value="mg"  >mg</option>
-                                                        
-                                                            <option value="µg"  >mcg/µg</option>
-                                                        
-                                                    </select>
+                                                    <span class="nutrient_unit"></span>
+                                                    <input type="hidden" class="global_nutrient_unit" id="global_nutrient_glycemic-index_unit" name="nutrition_input_sets_prepared_serving_nutrients_glycemic-index_unit" value="" />
                                                 
                                             
                                         </td>
@@ -34687,6 +34791,10 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
       max-height: min(800px, 65dvh);
     }
 
+    #crop-container cropper-handle[action="move"] {
+      cursor: move;
+    }
+
     .editor-options {
       overflow: hidden;
       margin-top: 0.5rem;
@@ -34766,6 +34874,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
 
 <!-- end templates/web/pages/product_edit/product_edit_form_display.tt.html -->
 
+
 <!-- end templates/web/pages/product_edit/product_edit_form_display.tt.html -->
 
 						
@@ -34819,7 +34928,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
 
 				
 
-<donation-banner donate-url="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+<donation-banner id="donation-banner-footer" style="display: none;" donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
 
 
 			
@@ -34852,8 +34961,8 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
 							<li><a class="button small white-button radius" href="/partenaires">Partenaires</a></li>
               <li><a class="button small white-button radius" href="/data">Données, API et SDK</a></li>
 							<li><a class="button small white-button radius" href="//world-fr.openbeautyfacts.org">Open Beauty Facts - Cosmétiques</a></li>
-              <li><a class="button small white-button radius" href="//world.openproductsfacts.org">Open Products Facts</a></li>
-              <li><a class="button small white-button radius" href="//world.openpetfoodfacts.org">Open Pet Food Facts</a></li>
+              <li><a class="button small white-button radius" href="//world-fr.openproductsfacts.org">Open Products Facts</a></li>
+              <li><a class="button small white-button radius" href="//world-fr.openpetfoodfacts.org">Open Pet Food Facts</a></li>
               <li><a class="button small white-button radius" href="//prices.openfoodfacts.org/">Open Prices</a></li>
 							<li><a class="button small white-button radius" href="//fr.pro.openfoodfacts.localhost/">Open Food Facts pour les producteurs</a></li>
 						</ul>
@@ -34877,7 +34986,7 @@ Vous acceptez d'être crédité par les ré-utilisateurs par un lien vers le pro
 									<li><a href="/mentions-legales">Mentions légales</a></li>
 									<li><a href="/privacy">Confidentialité</a></li>
 									<li><a href="/conditions-d-utilisation">Conditions d'utilisation</a></li>
-									<li><a href="//world-fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
+									<li><a href="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts">Faire un don à l'association Open Food Facts</a></li>
 									<li><a href="//fr.pro.openfoodfacts.org/">Producteurs</a></li>
 									<li><a href="//link.openfoodfacts.org/newsletter-fr">S'abonner à notre newsletter</a></li>
 								</ul>
@@ -34955,8 +35064,16 @@ function configure_packaging_select2(select2_id, taxonomy, placeholder) {
         placeholder: placeholder,
         allowClear:true,
         tags: true,
+        // Do not ask for suggestions until there is something to match: with the select2
+        // default of 0, opening the dropdown sends a request with an empty term, which is the
+        // most expensive one to answer and the least useful, since it returns the same
+        // suggestions whatever the user is about to type.
+        minimumInputLength: 2,
         ajax: {
             url: '/api/v3/taxonomy_suggestions?limit=400&tagtype=' + taxonomy,
+            // select2 waits 300ms by default. A longer pause means fewer requests for someone
+            // typing a long tag name, which is the common case on this form.
+            delay: 400,
             data: function (params) {
                 // tagify has values in a JSON array, parse it and convert it to a commas separated list
                 var categories_json = $("#categories").val()
@@ -35187,7 +35304,7 @@ var other_nutrients = [
 { "id" : "methylsulfonylmethane", "text" : "MSM"},
 { "id" : "hydroxymethylbutyrate", "text" : "HMB"},
 { "id" : "ph", "text" : "pH"},
-{ "id" : "fruits-vegetables-legumes", "text" : "Fruits‚ légumes‚ légumes secs"},
+{ "id" : "fruits-vegetables-legumes", "text" : "Fruits, légumes, légumes secs"},
 { "id" : "collagen-meat-protein-ratio", "text" : "Rapport collagène sur protéines de viande (maximum)"},
 { "id" : "cocoa", "text" : "Cacao (minimum)"},
 { "id" : "chlorophyl", "text" : "Chlorophylle"},
@@ -35211,6 +35328,9 @@ var other_nutrients = [
 
 <script>
 $(document).foundation({
+	topbar: {
+		back_text: 'Retour'
+	},
 	equalizer : {
 		equalize_on_stack: true
 	},
@@ -35220,6 +35340,8 @@ $(document).foundation({
 		}
 	}
 });
+
+$('.top-bar .back h5 > a').text('Retour').attr('aria-label', 'Retour');
 
 </script>
 <script type="application/ld+json">

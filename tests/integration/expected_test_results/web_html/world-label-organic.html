@@ -191,7 +191,7 @@
 						<li>
 							<ul class="country_language_selection">
 								<li class="has-form has-dropdown" id="select_country_li">
-									<select id="select_country" style="width:100%" data-placeholder="Country">
+									<select id="select_country" style="width:100%" data-placeholder="Country" data-search-placeholder="Search for a country…">
 										<option></option>
 									</select>
 								</li>
@@ -351,20 +351,21 @@
 								
 
 
+
 <!-- Donation banner TOP start -->
 <section id="donation-banner-top" style="position: relative;">
-  <donation-banner donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+  <donation-banner donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
     <button id="hide-donate-banner" class="material-icons modest" onclick="DonationButton();" onkeypress="DonationButton();">close</button>
   </div>
 </section>
 
 <script>
-  let d = new Date();
   let bannerID = document.getElementById('donation-banner-top');
   let getDomain = window.location.origin.split('.');
 
   function setBannerCookie(bcname, bcval, bcexdays) {
+    const d = new Date();
     d.setTime(d.getTime() + (bcexdays*60*60*24*1000));
     let expires = 'expires=' + d.toUTCString();
     // Apply cookie for every domain contains open...facts
@@ -390,11 +391,167 @@
     bannerID.style.display = 'none';
   }
 
-  if (getBannerCookie('donation_march_2026') !== '') {
-    bannerID.style.display = 'none';
+  const crawler = false;
+  let arm = getBannerCookie('donation_arm_c4');
+  if (crawler) {
+    arm = 'old';
   } else {
-    bannerID.style.display = 'block';
+    if (arm !== 'old' && arm !== 'new') {
+      arm = Math.random() < 0.5 ? 'old' : 'new';
+    }
+    setBannerCookie('donation_arm_c4', arm, 30);
   }
+  const armTag = arm === 'old' ? 'a' : 'b';
+
+  const optedOut = ['donation_dismiss', 'donation_done'].some((name) => getBannerCookie(name) !== '');
+  // the classic close (donation_march_2026) only ever hid the top banner, so both arms keep the footer
+  const gone = optedOut || getBannerCookie('donation_march_2026') !== '';
+  const closeButton = bannerID.querySelector('.donation-banner__close');
+  const topBanner = bannerID.querySelector('donation-banner');
+  if (arm === 'new') {
+    bannerID.style.display = 'none';
+    closeButton.style.display = 'none';
+  } else {
+    bannerID.style.display = gone ? 'none' : 'block';
+  }
+
+  function track(action, name) {
+    if (typeof trackMatomoEvent === 'function') {
+      trackMatomoEvent('donation', action, name);
+    }
+  }
+
+  function removeBanners() {
+    bannerID.remove();
+    document.getElementById('donation-banner-footer').remove();
+  }
+
+  function showFooter() {
+    const footer = document.getElementById('donation-banner-footer');
+    footer.setAttribute('utm-content', 'footer:classic:C4:' + armTag);
+    footer.style.display = '';
+  }
+
+  function showTop(variant, name, id) {
+    topBanner.setAttribute('variant', variant);
+    topBanner.setAttribute('news-id', id);
+    topBanner.setAttribute('utm-content', name);
+    bannerID.style.display = 'block';
+    track('banner_shown', name);
+  }
+
+  function parseFeedDate(value) {
+    return new Date(String(value).replace(' ', 'T'));
+  }
+
+  async function campaignId() {
+    try {
+      const response = await fetch('/data/tagline/web/main.json');
+      if (!response.ok) {
+        return null;
+      }
+      const news = (await response.json()).news || {};
+      const now = new Date();
+      for (const year of [now.getFullYear(), now.getFullYear() - 1]) {
+        const item = news['donation_banner_' + year];
+        if (item && parseFeedDate(item.start_date) <= now && now <= parseFeedDate(item.end_date)) {
+          return 'donation_banner_' + year;
+        }
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  }
+
+  function whenEngaged(open) {
+    let timer;
+    function fire(trigger) {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+      open(trigger);
+    }
+    function onScroll() {
+      if (window.scrollY >= window.innerHeight) {
+        fire('scroll');
+      }
+    }
+    function wait() {
+      timer = setTimeout(() => (document.hidden ? wait() : fire('dwell')), 15000);
+    }
+    setTimeout(() => {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }, 10000);
+    wait();
+  }
+
+  function showBar(id) {
+    const bars = parseInt(getBannerCookie('donation_bar_n_c4'), 10) || 0;
+    if (bars < 10) {
+      setBannerCookie('donation_bar_n_c4', bars + 1, 30);
+      showTop('classic-bar', 'top:bar:C4:b', id);
+    } else {
+      bannerID.remove();
+    }
+  }
+
+  // phone: a sheet over the page; computer: a panel along the bottom. Either one at most once a week and
+  // three times in 30 days, the bar on the other page views.
+  function sheetOrBar(id) {
+    const surface = Foundation.utils.is_small_only() ? 'sheet' : 'panel';
+    const sheets = parseInt(getBannerCookie('donation_sheet_n_c4'), 10) || 0;
+    if (getBannerCookie('donation_sheet_c4') === '' && sheets < 3) {
+      whenEngaged(function (trigger) {
+        if (!bannerID.isConnected) {
+          return;
+        }
+        setBannerCookie('donation_sheet_c4', 1, 7);
+        setBannerCookie('donation_sheet_n_c4', sheets + 1, 30);
+        showTop('classic-' + surface, 'top:' + surface + ':C4:b:' + trigger, id);
+      });
+    } else {
+      showBar(id);
+    }
+  }
+
+  document.addEventListener('donation-banner-state', function (event) {
+    const action = event.detail.action;
+    if (action === 'dismiss') {
+      setBannerCookie('donation_dismiss', 1, 30);
+      removeBanners();
+    } else if (action === 'already-donated') {
+      setBannerCookie('donation_done', 1, 365);
+      removeBanners();
+    } else if (action === 'minimize') {
+      // after the other listeners, so matomo-events.js still reads the sheet's or panel's tag
+      setTimeout(() => showBar(event.target.getAttribute('news-id')));
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    if (optedOut) {
+      removeBanners();
+      return;
+    }
+    showFooter();
+    if (arm === 'old') {
+      topBanner.setAttribute('utm-content', 'top:classic:C4:a');
+    } else if (gone) {
+      bannerID.remove();
+    } else {
+      const id = await campaignId();
+      if (id === null) {
+        topBanner.setAttribute('utm-content', 'top:classic:C4:b:nofeed');
+        bannerID.style.display = 'block';
+        closeButton.style.display = '';
+        track('banner_shown', 'top:classic:C4:b:nofeed');
+      } else {
+        sheetOrBar(id);
+      }
+    }
+  });
 </script>
 
 
@@ -582,7 +739,7 @@
         <div>
           <button href="#" data-dropdown="drop_sort" aria-controls="drop_sort" aria-expanded="false" class="button round dropdown small secondary unmarged">
             <span class="material-icons">swap_vert</span>
-            
+            Most scanned products
           </button>
           <ul id="drop_sort" data-dropdown-content class="f-dropdown" aria-hidden="true">
           
@@ -834,7 +991,7 @@
 
 				
 
-<donation-banner donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json"></donation-banner>
+<donation-banner id="donation-banner-footer" style="display: none;" donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
 
 
 			
@@ -947,7 +1104,7 @@ var products = [
                   "grade":"d",
                   "icon_url":"//static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
                   "id":"nutriscore",
-                  "match":33.6666666666667,
+                  "match":35.7777777777778,
                   "name":"Nutri-Score",
                   "panel_id":"nutriscore_2023",
                   "status":"known",
@@ -2630,6 +2787,9 @@ var product_type = "food";
 
 <script>
 $(document).foundation({
+	topbar: {
+		back_text: 'Back'
+	},
 	equalizer : {
 		equalize_on_stack: true
 	},
@@ -2639,6 +2799,8 @@ $(document).foundation({
 		}
 	}
 });
+
+$('.top-bar .back h5 > a').text('Back').attr('aria-label', 'Back');
 
 </script>
 <script type="application/ld+json">
