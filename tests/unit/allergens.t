@@ -533,6 +533,25 @@ my @tests = (
 			ingredients_text_cs => "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI."
 		}
 	],
+	# Bulgarian "и" (and) in the ingredients list and in the traces sentence:
+	# contained allergens stay allergens, "may contain" ones stay traces
+	[
+		'bg-and-allergens-and-traces',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg =>
+				"захар, лешници и мляко на прах, какаово масло. Може да съдържа следи от фъстъци и сусамено семе."
+		}
+	],
+	[
+		'bg-and-traces-short-names',
+		{
+			lc => "bg",
+			lang => "bg",
+			ingredients_text_bg => "захар, какаово масло. Може да съдържа следи от фъстъчени ядки и сусам."
+		}
+	],
 	[
 		'bg-may-contain-may-have-traces',
 		{
@@ -600,6 +619,35 @@ my @tests = (
 			lang => "cs",
 			ingredients_text_cs => "Cukr, kakaové máslo. Výrobek může obsahovat arašídy a sóju."
 		}
+	],
+	# Croatian allergen forms in a traces sentence
+	[
+		'hr-traces-allergen-forms',
+		{
+			lc => "hr",
+			lang => "hr",
+			ingredients_text_hr =>
+				"šećer, kakaov maslac. Može sadržavati tragove soje, glutena od drugih žitarica, gluten od drugih žitarica, pšenica, raž, zob, zobi, pir, pira, psenica, psenice, psenicna, psenicne, psenicni, psenicno, razi, razeno, jecam, jecma, jecmeni, jecmeno, jecmenog, bjelanjak jajeta, indijske oraščice, indijske oraščiće, mekušci, mekušce, ribu, pistacija, oraha, ljuske orašastog voća te koštice, gorušica, sjemena sezama, iz pira."
+		}
+	],
+	# Estonian allergen forms in a traces sentence
+	[
+		'et-traces-allergen-forms',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur, kakaovõi. Võib sisaldada gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, munatooteid, maapähkleid, maapähklit, maapähklite, piimatooteid, piimavalku, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, sellerit, sinepit, sinepi, seesamiseemneid, seesamiseemnete."
+		}
+	],
+	[
+		'et-traces-allergen-forms-round-3',
+		{
+			lc => "et",
+			lang => "et",
+			ingredients_text_et =>
+				"suhkur. Võib sisaldada sellerit, pähklite jälgi, munatooteid, pähklite jääke, piimatooteid, soja osakesi, seesamiseemnete jälgi, sinepit."
+		}
 	]
 );
 
@@ -664,6 +712,17 @@ my @may_contain_first_trace_tests = (
 		["en:milk", "en:nuts", "en:sesame-seeds"]
 	],
 	["fi", "sokeri, suola. Voi sisältää vähäisiä määriä maitoa.", ["en:milk"]],
+	[
+		"id",
+		"gula, kakao bubuk. Mungkin mengandung kacang tanah, susu dan kedelai.",
+		["en:milk", "en:peanuts", "en:soybeans"]
+	],
+	[
+		"id",
+		"gula, garam. Dapat mengandung: telur, kacang hazel, dan kacang tanah.",
+		["en:eggs", "en:nuts", "en:peanuts"]
+	],
+	["id", "gula, garam. Diproduksi menggunakan peralatan yang juga memproses telur dan ikan.", ["en:eggs", "en:fish"]],
 	["is", "sykur, salt. Getur innihaldið hnetur í snefilmagni.", ["en:nuts"]],
 	[
 		"nb",
@@ -686,6 +745,12 @@ my @may_contain_first_trace_tests = (
 		"naravna aroma, etilni alkohol. Lahko vsebuje sledi soje, volčjega boba, gorčice in sezama.",
 		["en:lupin", "en:mustard", "en:sesame-seeds", "en:soybeans"]
 	],
+	[
+		"tr",
+		"Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.",
+		["en:eggs", "en:nuts", "en:sesame-seeds"]
+	],
+	["tr", "Şeker, kakao yağı. İz miktarda süt içerebilir.", ["en:milk"]],
 );
 
 foreach my $test_ref (@may_contain_first_trace_tests) {
@@ -699,6 +764,51 @@ foreach my $test_ref (@may_contain_first_trace_tests) {
 	is($product_ref->{traces_tags}, $expected_traces, "first allergen after may contain is a trace ($lc)");
 }
 
+# A list in parentheses inside a "may contain" sentence belongs to the traces, not to the ingredient before it
+# [lc, ingredients text, expected traces, expected number of ingredients]
+my @may_contain_parenthesis_tests = (
+	["en", "sugar, cinnamon. May contain traces of nuts (almonds, hazelnuts).", ["en:nuts"], 2],
+	[
+		"fr",
+		"sucre, cannelle. Peut contenir des traces de fruits à coque (noisettes, amandes) et de lait.",
+		["en:milk", "en:nuts"], 2
+	],
+	["id", "gula, garam. Dapat Mengandung: susu dan kacang tanah.", ["en:milk", "en:peanuts"], 2],
+	[
+		"id", "gula, garam. Dapat mengandung: kacang pohon (kacang hazel, kacang mete), telur.",
+		["en:eggs", "en:nuts"], 2
+	],
+	[
+		"sl",
+		"sladkor, cimet. Lahko vsebuje sledi zrnja soje, jajc, oreškov (mandlji, lešniki, pistacija).",
+		["en:eggs", "en:nuts", "en:soybeans"], 2
+	],
+	[
+		"sr",
+		"šećer, prirodne arome. Može sadržati tragove kikirikija, soje i glutena (pšenica).",
+		["en:gluten", "en:peanuts", "en:soybeans"], 2
+	],
+	[
+		"pt",
+		"açúcar, sal. Pode conter: nozes (amêndoa, avelã), ovo, amendoim, soja.",
+		["en:eggs", "en:nuts", "en:peanuts", "en:soybeans"], 2
+	],
+);
+
+foreach my $test_ref (@may_contain_parenthesis_tests) {
+	my ($lc, $ingredients_text, $expected_traces, $expected_ingredients_n) = @{$test_ref};
+	my $product_ref = {lc => $lc, lang => $lc, "ingredients_text_$lc" => $ingredients_text};
+
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+
+	is($product_ref->{traces_tags}, $expected_traces, "may contain list in parentheses: traces ($lc)");
+	is($product_ref->{allergens_tags}, [], "may contain list in parentheses: no allergens ($lc)");
+	is($product_ref->{ingredients_n}, $expected_ingredients_n, "may contain list in parentheses: ingredients ($lc)")
+		or diag Dumper $product_ref->{ingredients};
+}
+
 # Norwegian "inneholder" (contains) in parentheses is an allergen, not an ingredient
 my $nb_contains_ref = {lc => "nb", lang => "nb", ingredients_text_nb => "aroma (inneholder melk), salt."};
 compute_languages($nb_contains_ref);
@@ -706,6 +816,37 @@ extract_ingredients_from_text($nb_contains_ref);
 detect_allergens_from_text($nb_contains_ref);
 is($nb_contains_ref->{allergens_tags}, ["en:milk"], "nb inneholder: allergen");
 is($nb_contains_ref->{unknown_ingredients_n}, 0, "nb inneholder: no unknown ingredient");
+
+# Indonesian "mengandung" (contains) is an allergen mention, and "contains allergens, see the ingredients in bold" is not an ingredient
+my $id_contains_ref = {
+	lc => "id",
+	lang => "id",
+	ingredients_text_id =>
+		"cokelat hitam (mengandung susu), gula. Mengandung alergen, lihat daftar bahan yang dicetak tebal."
+};
+compute_languages($id_contains_ref);
+extract_ingredients_from_text($id_contains_ref);
+detect_allergens_from_text($id_contains_ref);
+is($id_contains_ref->{allergens_tags}, ["en:milk"], "id mengandung: allergen");
+is($id_contains_ref->{unknown_ingredients_n}, 0, "id mengandung: no unknown ingredient")
+	or diag Dumper $id_contains_ref->{ingredients};
+
+# [ingredients text, expected allergens, expected traces]
+my @id_contains_tests = (
+	["cokelat hitam (mengandung alergen susu), gula.", ["en:milk"], []],
+	["gula, cokelat hitam. Tidak mengandung gluten.", [], []],
+	["gula, cokelat hitam. Mungkin mengandung serealia yang mengandung gluten dan susu.", [], ["en:gluten", "en:milk"]],
+);
+foreach my $test_ref (@id_contains_tests) {
+	my ($ingredients_text, $expected_allergens, $expected_traces) = @{$test_ref};
+	my $product_ref = {lc => "id", lang => "id", ingredients_text_id => $ingredients_text};
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+	is($product_ref->{allergens_tags}, $expected_allergens, "id contains: allergens - $ingredients_text")
+		or diag Dumper $product_ref->{ingredients};
+	is($product_ref->{traces_tags}, $expected_traces, "id contains: traces - $ingredients_text");
+}
 
 # French "contiennent" (plural of "contient", contains) is an allergen mention, not an ingredient
 # [ingredients text, expected allergens]
@@ -799,6 +940,10 @@ my %bg_allergen_forms = (
 	"млечни протеини" => "en:milk",
 	"орехови ядки" => "en:nuts",
 	"сусамено семе" => "en:sesame-seeds",
+	"сусам" => "en:sesame-seeds",
+	"фъстъчени ядки" => "en:peanuts",
+	"горчица" => "en:mustard",
+	"зърнени храни съдържащи глутен" => "en:gluten",
 );
 foreach my $form (sort keys %bg_allergen_forms) {
 	is(
@@ -814,6 +959,40 @@ is(canonicalize_allergens_taxonomy_tag("fr", "fromage"),
 	"en:milk", "Testing canonicalize_allergens_taxonomy_tag for fromage (fr)");
 is(canonicalize_allergens_taxonomy_tag("en", "tuna"),
 	"en:fish", "Testing canonicalize_allergens_taxonomy_tag for tuna (en)");
+is(canonicalize_allergens_taxonomy_tag("de", "Glutenhaltiges Getreide: Weizen (wie Dinkel und Khorasan-Weizen)"),
+	"en:gluten", "German legal allergen phrase maps despite its clarification");
+is(canonicalize_allergens_taxonomy_tag("de", "Milch (einschließlich Laktose)"),
+	"en:milk", "German milk phrase maps despite its clarification");
+is(canonicalize_allergens_taxonomy_tag("cs", "Bio p\x{161}eni\x{10D}n\x{E1} mouka hladk\x{E1}"),
+	"en:gluten", "Czech wheat flour wording maps through the ingredient taxonomy");
+is(canonicalize_allergens_taxonomy_tag("de", "Milchschokoladenpulver"),
+	"de:Milchschokoladenpulver", "A longer unknown word is not matched by an allergen prefix");
+is(canonicalize_allergens_taxonomy_tag("en", "no wheat"),
+	"en:no wheat", "An absence statement is not interpreted as an allergen");
+is(
+	canonicalize_allergens_taxonomy_tag("en", "cocoa butter"),
+	"en:cocoa butter",
+	"Known ingredient without allergens is not matched by subphrase (cocoa butter)"
+);
+is(
+	canonicalize_allergens_taxonomy_tag("en", "coconut milk"),
+	"en:coconut milk",
+	"Known ingredient without allergens is not matched by subphrase (coconut milk)"
+);
+is(
+	canonicalize_allergens_taxonomy_tag("it", "senza glutine"),
+	"it:senza glutine",
+	"Short absence note is not mapped to an allergen (senza glutine)"
+);
+
+my $allergen_product = {};
+set_field_input_tags_for_source($allergen_product, "de", "allergens", "user",
+	"Glutenhaltiges Getreide: Weizen (wie Dinkel und Khorasan-Weizen), Milch (einschließlich Laktose)");
+is(
+	[sort @{$allergen_product->{allergens_tags}}],
+	["en:gluten", "en:milk"],
+	"clarified allergen phrases are stored as canonical tags"
+);
 
 # Get an allergens id from the ingredients taxonomy, using the allergens:en: property
 is(canonicalize_allergens_taxonomy_tag("en", "monkfish"),
@@ -833,5 +1012,10 @@ is(
 	"en:some very strange ingredient",
 	"Testing canonicalize_allergens_taxonomy_tag for strange ingredient (en)"
 );
+
+# Long unstructured input does not cause excessive lookups
+my $long_unstructured_input = join(" ", ("word") x 400);
+is(canonicalize_allergens_taxonomy_tag("en", $long_unstructured_input),
+	"en:$long_unstructured_input", "Long text without allergens is handled quickly without hang");
 
 done_testing();
