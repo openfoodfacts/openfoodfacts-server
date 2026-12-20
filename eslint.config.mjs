@@ -30,7 +30,7 @@ export default defineConfig([
   {
     ignores: [
       "html/js/dist/",
-      "html/js/datatables.*.js",
+      "html/js/datatables.*",
       "html/js/jquery*.js",
       "html/js/sigma.*.js",
       "html/js/hc-sticky.js",
