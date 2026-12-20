@@ -5,6 +5,19 @@
       "tests/integration/api_v3_product_images_upload.t",
       "tests/integration/auth-keycloak.t",
       "tests/integration/create_user.t",
+      "tests/integration/import_csv_file.t",
+      "tests/integration/oidc_signout.t",
+      "tests/integration/protected_product.t",
+      "tests/integration/tags_rules.t"
+    ],
+    "total_time": 240.0
+  },
+  {
+    "tests": [
+      "tests/integration/api_attribute_groups.t",
+      "tests/integration/api_v3_product_read.t",
+      "tests/integration/auth.t",
+      "tests/integration/csrf_protection.t",
       "tests/integration/import_file_fields_authorization.t",
       "tests/integration/org_user_delete.t",
       "tests/integration/recent_changes.t",
@@ -14,9 +27,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_attribute_groups.t",
-      "tests/integration/api_v3_product_read.t",
-      "tests/integration/auth.t",
+      "tests/integration/api_cgi_nutrients.t",
+      "tests/integration/api_v3_product_revert.t",
+      "tests/integration/auth_user_from_keycloak.t",
       "tests/integration/data_quality_knowledge_panel.t",
       "tests/integration/import_systemeu.t",
       "tests/integration/page_crawler.t",
@@ -27,9 +40,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_cgi_nutrients.t",
-      "tests/integration/api_v3_product_revert.t",
-      "tests/integration/auth_user_from_keycloak.t",
+      "tests/integration/api_cgi_suggest.t",
+      "tests/integration/api_v3_product_services.t",
+      "tests/integration/change_product_code_and_product_type.t",
       "tests/integration/delete_user.t",
       "tests/integration/keycloak_device_activity_session_sync.t",
       "tests/integration/password_api_no_keycloak_session.t",
@@ -40,9 +53,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_cgi_suggest.t",
-      "tests/integration/api_v3_product_services.t",
-      "tests/integration/change_product_code_and_product_type.t",
+      "tests/integration/api_current_user_permissions.t",
+      "tests/integration/api_v3_product_services_external.t",
+      "tests/integration/convert_and_import_excel_file.t",
       "tests/integration/export.t",
       "tests/integration/knowledge_panel_escaping.t",
       "tests/integration/product_history_knowledge_panel.t",
@@ -52,9 +65,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_current_user_permissions.t",
-      "tests/integration/api_v3_product_services_external.t",
-      "tests/integration/convert_and_import_excel_file.t",
+      "tests/integration/api_v2_product_read.t",
+      "tests/integration/api_v3_product_write.t",
+      "tests/integration/cors.t",
       "tests/integration/external_sources.t",
       "tests/integration/madenearme.t",
       "tests/integration/product_read.t",
@@ -64,9 +77,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_v2_product_read.t",
-      "tests/integration/api_v3_product_write.t",
-      "tests/integration/cors.t",
+      "tests/integration/api_v2_product_write.t",
+      "tests/integration/api_v3_product_write_nutrition.t",
+      "tests/integration/countries.t",
       "tests/integration/facets.t",
       "tests/integration/minion_job_status.t",
       "tests/integration/product_write.t",
@@ -76,9 +89,9 @@
   },
   {
     "tests": [
-      "tests/integration/api_v2_product_write.t",
-      "tests/integration/api_v3_product_write_nutrition.t",
-      "tests/integration/countries.t",
+      "tests/integration/api_v3_health.t",
+      "tests/integration/api_v3_taxonomy.t",
+      "tests/integration/create_pro_user.t",
       "tests/integration/fix_non_normalized_codes.t",
       "tests/integration/modify_user.t",
       "tests/integration/products_comparison.t",
@@ -88,25 +101,13 @@
   },
   {
     "tests": [
-      "tests/integration/api_v3_health.t",
-      "tests/integration/api_v3_taxonomy.t",
-      "tests/integration/create_pro_user.t",
+      "tests/integration/api_v3_product_images_selected.t",
+      "tests/integration/api_v3_taxonomy_suggestions.t",
+      "tests/integration/create_product.t",
       "tests/integration/image_move_authorization.t",
       "tests/integration/oidc_signin.t",
       "tests/integration/protected_images.t",
       "tests/integration/sugar_random_lang.t"
-    ],
-    "total_time": 210.0
-  },
-  {
-    "tests": [
-      "tests/integration/api_v3_product_images_selected.t",
-      "tests/integration/api_v3_taxonomy_suggestions.t",
-      "tests/integration/create_product.t",
-      "tests/integration/import_csv_file.t",
-      "tests/integration/oidc_signout.t",
-      "tests/integration/protected_product.t",
-      "tests/integration/tags_rules.t"
     ],
     "total_time": 210.0
   }
