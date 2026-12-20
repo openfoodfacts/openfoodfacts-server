@@ -1,6 +1,23 @@
 {
    "code" : "4230000001000",
-   "errors" : [],
+   "errors" : [
+      {
+         "field" : {
+            "id" : "nutrition.inputs_sets[0].nutrients.alcohol.unit",
+            "value" : "g"
+         },
+         "impact" : {
+            "id" : "nutrient_ignored",
+            "lc_name" : "",
+            "name" : ""
+         },
+         "message" : {
+            "id" : "unrecognized_value",
+            "lc_name" : "Unrecognized value",
+            "name" : "Unrecognized value"
+         }
+      }
+   ],
    "product" : {
       "nutrition" : {
          "aggregated_set" : {
@@ -222,6 +239,6 @@
          ]
       }
    },
-   "status" : "success",
+   "status" : "success_with_errors",
    "warnings" : []
 }

@@ -2021,10 +2021,155 @@ compare_to_expected_results(
 # Test undefined modifier
 {
 	my $input_sets_hash_ref = {};
-	assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
+	my $error_ref
+		= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
 		undef, "2.5", "g");
+	is($error_ref, undef, "valid nutrient assignment returns undef");
 	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium", "modifier"),
 		undef, "undefined modifier stays undef");
+}
+
+# Test unrecognized nutrient id returns structured error without mutating input set
+{
+	my $input_sets_hash_ref = {};
+	my $error_ref
+		= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g",
+		"nonexistent-nutrient", "<", "2.5", "g");
+	is(
+		$error_ref,
+		{
+			message => {id => "unknown_nutrient"},
+			field => "nutrient",
+			value => "nonexistent-nutrient",
+		},
+		"unrecognized nutrient id returns structured error"
+	);
+	is($input_sets_hash_ref, {}, "unrecognized nutrient id does not mutate input set");
+}
+
+# Test unrecognized unit returns structured error without mutating modifier or existing nutrient
+{
+	my $input_sets_hash_ref = {};
+	my $error_ref
+		= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
+		"<", "2.5", "invalid_unit");
+	is(
+		$error_ref,
+		{
+			message => {id => "unrecognized_value"},
+			field => "unit",
+			value => "invalid_unit",
+		},
+		"unrecognized unit returns structured error"
+	);
+	is($input_sets_hash_ref, {}, "unrecognized unit does not write partial modifier");
+
+	assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
+		undef, "1.5", "mg");
+	my $update_error_ref
+		= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
+		">", "3.0", "invalid_unit");
+	is($update_error_ref->{field}, "unit", "unrecognized unit on update returns unit error");
+	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium", "modifier"),
+		undef, "unrecognized unit on update preserves existing modifier");
+	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium", "value_string"),
+		"1.5", "unrecognized unit on update preserves existing value_string");
+	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium", "unit"),
+		"mg", "unrecognized unit on update preserves existing unit");
+}
+
+# Test API v3 assign_nutrition_values_from_request_object returns structured errors
+{
+	my $product_ref = {product_type => "food"};
+	my $request_ref = {
+		body_json => {
+			product => {
+				nutrition => {
+					input_sets => [
+						{
+							source => "packaging",
+							preparation => "as_sold",
+							per => "100g",
+							per_quantity => 100,
+							per_unit => "g",
+							nutrients => {
+								fat => {value_string => "10", unit => "g"},
+								sodium => {modifier => "<", value_string => "2.5", unit => "liters"},
+								"not-a-nutrient" => {value_string => "1", unit => "g"},
+							},
+						}
+					]
+				}
+			}
+		},
+		api_response => {},
+	};
+
+	assign_nutrition_values_from_request_object($request_ref, $product_ref);
+
+	is($request_ref->{api_response}{status_code}, 200, "API v3 response status_code is 200 on ignored nutrients");
+	is(
+		$request_ref->{api_response}{errors},
+		[
+			{
+				message => {id => "unknown_nutrient"},
+				field => {id => "nutrition.inputs_sets[0].nutrients.not-a-nutrient"},
+				impact => {id => "nutrient_ignored"},
+			},
+			{
+				message => {id => "unrecognized_value"},
+				field => {id => "nutrition.inputs_sets[0].nutrients.sodium.unit", value => "liters"},
+				impact => {id => "nutrient_ignored"},
+			},
+		],
+		"API v3 records structured errors for unknown nutrient id and unrecognized unit"
+	);
+	is([sort keys %{$product_ref->{nutrition}{input_sets}[0]{nutrients}}],
+		["fat"], "valid nutrient is saved while invalid ones are skipped");
+}
+
+# Test API v3 surfaces taxonomy lookup error even if nutrient passes %valid_nutrients
+{
+	local $ProductOpener::Food::valid_nutrients{"not-in-taxonomy"} = 1;
+	my $product_ref = {product_type => "food"};
+	my $request_ref = {
+		body_json => {
+			product => {
+				nutrition => {
+					input_sets => [
+						{
+							source => "packaging",
+							preparation => "as_sold",
+							per => "100g",
+							per_quantity => 100,
+							per_unit => "g",
+							nutrients => {
+								"not-in-taxonomy" => {value_string => "1", unit => "g"},
+							},
+						}
+					]
+				}
+			}
+		},
+		api_response => {},
+	};
+
+	assign_nutrition_values_from_request_object($request_ref, $product_ref);
+
+	is(
+		$request_ref->{api_response}{errors},
+		[
+			{
+				message => {id => "unknown_nutrient"},
+				field => {
+					id => "nutrition.inputs_sets[0].nutrients.not-in-taxonomy",
+					value => "not-in-taxonomy",
+				},
+				impact => {id => "nutrient_ignored"},
+			},
+		],
+		"API v3 reports unknown_nutrient returned from assign_nutrient_modifier_value_string_and_unit"
+	);
 }
 
 # Test get_non_estimated_nutrient_per_100g_or_100ml_for_preparation function
