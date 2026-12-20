@@ -13,7 +13,7 @@ p {
 }
 #donate-v2 {
   font-family: "Plus Jakarta Sans", "Public Sans", Helvetica, Roboto, Arial, sans-serif;
-  color: #201A17;
+  color: #201a17;
 }
 #donate-v2 button {
   background: #341100;
@@ -54,7 +54,7 @@ p {
 #donate-v2 .donate-lead {
   font-size: 14px;
   line-height: 1.5;
-  color: #52443D;
+  color: #52443d;
   margin-bottom: 14px;
 }
 #donate-v2 h3 {
@@ -63,11 +63,11 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin: 16px 0 8px;
-  color: #52443D;
+  color: #52443d;
 }
 #donate-v2 .donate-meter {
   background: #fff;
-  border: 1px solid #EDE0DB;
+  border: 1px solid #ede0db;
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 14px;
@@ -80,11 +80,11 @@ p {
 #donate-v2 .donate-meter-amount span {
   font-size: 13px;
   font-weight: 500;
-  color: #85746C;
+  color: #85746c;
 }
 #donate-v2 .donate-bar {
   height: 10px;
-  background: #EDE0DB;
+  background: #ede0db;
   border-radius: 5px;
   overflow: hidden;
   margin: 8px 0 6px;
@@ -98,18 +98,18 @@ p {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #52443D;
+  color: #52443d;
 }
 #donate-v2 .donate-form {
   background: #fff;
-  border: 1px solid #EDE0DB;
+  border: 1px solid #ede0db;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(52, 17, 0, 0.08);
   margin-bottom: 18px;
 }
 #donate-v2 .donate-form-head {
-  background: #201A17;
+  background: #201a17;
   color: #fff;
   padding: 12px 16px;
   font-weight: 700;
@@ -122,7 +122,7 @@ p {
 }
 #donate-v2 .donate-iv {
   display: flex;
-  border: 1.5px solid #201A17;
+  border: 1.5px solid #201a17;
   border-radius: 22px;
   overflow: hidden;
   margin-bottom: 12px;
@@ -134,10 +134,10 @@ p {
   font-weight: 600;
   font-size: 13px;
   background: #fff;
-  color: #201A17;
+  color: #201a17;
 }
 #donate-v2 .donate-iv-btn[aria-pressed="true"] {
-  background: #201A17;
+  background: #201a17;
   color: #fff;
 }
 #donate-v2 .donate-tiers {
@@ -149,26 +149,26 @@ p {
 #donate-v2 .donate-tier {
   display: block;
   width: 100%;
-  border: 1.5px solid #D9CFC8;
+  border: 1.5px solid #d9cfc8;
   border-radius: 12px;
   padding: 10px;
   font-weight: 800;
   font-size: 18px;
   position: relative;
   background: #fff;
-  color: #201A17;
+  color: #201a17;
   text-align: left;
 }
 #donate-v2 .donate-tier small {
   display: block;
   font-weight: 500;
-  color: #85746C;
+  color: #85746c;
   margin-top: 2px;
   line-height: 1.3;
 }
 #donate-v2 .donate-tier[aria-pressed="true"] {
-  border-color: #201A17;
-  background: #FFF3E8;
+  border-color: #201a17;
+  background: #fff3e8;
 }
 #donate-v2 .donate-pop {
   position: absolute;
@@ -189,14 +189,14 @@ p {
 }
 #donate-v2 .donate-other-input {
   flex: 1;
-  border: 1.5px solid #D9CFC8;
+  border: 1.5px solid #d9cfc8;
   border-radius: 12px;
   padding: 10px;
   font-size: 13px;
-  color: #201A17;
+  color: #201a17;
 }
 #donate-v2 .donate-cur {
-  border: 1.5px solid #D9CFC8;
+  border: 1.5px solid #d9cfc8;
   border-radius: 12px;
   flex: none;
   width: auto;
@@ -207,12 +207,12 @@ p {
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
-  color: #52443D;
-  background-color: #F6F3F0;
+  color: #52443d;
+  background-color: #f6f3f0;
 }
 #donate-v2 .donate-other-min {
   font-size: 12px;
-  color: #B3261E;
+  color: #b3261e;
   margin: -8px 0 12px;
 }
 #donate-v2 .donate-pay-label {
@@ -220,7 +220,7 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #85746C;
+  color: #85746c;
   margin-bottom: 8px;
   text-align: center;
 }
@@ -229,20 +229,20 @@ p {
 }
 #donate-v2 .donate-next-note {
   font-size: 12px;
-  color: #85746C;
+  color: #85746c;
   text-align: center;
   margin: 8px 0;
 }
 #donate-v2 .donate-fine {
   font-size: 11px;
-  color: #85746C;
+  color: #85746c;
   line-height: 1.5;
   text-align: center;
   margin-top: 4px;
 }
 #donate-v2 .donate-photo {
   background: #fff;
-  border: 1px solid #EDE0DB;
+  border: 1px solid #ede0db;
   border-radius: 12px;
   padding: 8px;
   margin-bottom: 14px;
@@ -254,20 +254,20 @@ p {
 }
 #donate-v2 .donate-photo-cap {
   font-size: 13px;
-  color: #52443D;
+  color: #52443d;
   line-height: 1.45;
   padding: 8px 4px 2px;
 }
 #donate-v2 .donate-photo-cap b {
   display: block;
-  color: #201A17;
+  color: #201a17;
 }
 #donate-v2 .donate-trust {
   display: flex;
   flex-direction: column;
   gap: 5px;
   font-size: 12px;
-  color: #52443D;
+  color: #52443d;
   margin: 8px 4px 2px;
   list-style: none;
   padding: 0;
@@ -285,7 +285,7 @@ p {
 }
 #donate-v2 .donate-buy {
   background: #fff;
-  border: 1px solid #EDE0DB;
+  border: 1px solid #ede0db;
   border-radius: 10px;
   padding: 8px;
 }
@@ -296,13 +296,13 @@ p {
 }
 #donate-v2 .donate-buy span {
   font-size: 11px;
-  color: #52443D;
+  color: #52443d;
   line-height: 1.35;
 }
 #donate-v2 .donate-section-budget,
 #donate-v2 .donate-section-faq {
   background: #fff;
-  border: 1px solid #EDE0DB;
+  border: 1px solid #ede0db;
   border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 14px;
@@ -314,19 +314,19 @@ p {
 #donate-v2 .donate-budget {
   font-size: 13px;
   line-height: 1.45;
-  color: #52443D;
+  color: #52443d;
 }
 #donate-v2 .donate-faq {
   font-size: 13px;
   line-height: 1.45;
-  color: #52443D;
+  color: #52443d;
 }
 #donate-v2 .donate-faq p {
   margin: 0 0 8px;
 }
 #donate-v2 .donate-faq b {
   display: block;
-  color: #201A17;
+  color: #201a17;
   margin-top: 8px;
 }
 #donate-v2 .donate-link {
