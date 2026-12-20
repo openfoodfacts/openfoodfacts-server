@@ -180,6 +180,8 @@ $symbols_regexp = join('|', @symbols);
 	hr =>
 		"mogući ostaci|mogući sadržaj|mogući tragovi|može sadržavati|može sadržavati alergene u tragovima|može sadržavati tragove|može sadržavati u tragovima|može sadržati|može sadržati tragove|proizvod može sadržavati|proizvod može sadržavati tragove",
 	hu => "nyomokban|tartalmazhat",
+	id =>
+		"diproduksi menggunakan peralatan yang juga memproses|mungkin mengandung alergen|dapat mengandung alergen|mungkin mengandung|dapat mengandung|bisa mengandung",
 	is => "getur innihaldið leifar|gæti innihaldið snefil|getur innihaldið",
 	it =>
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
@@ -223,6 +225,9 @@ $symbols_regexp = join('|', @symbols);
 	et => "sisaldab",
 	fr => "contiennent|contient",
 	hr => "sadrže",
+	# not after "mungkin" / "dapat" / "bisa" (may contain) or "tidak" (does not contain)
+	id =>
+		"mengandung(?<!\\b[Mm]ungkin [Mm]engandung)(?<!\\b[Dd]apat [Mm]engandung)(?<!\\b[Bb]isa [Mm]engandung)(?<!\\b[Tt]idak [Mm]engandung)(?: bahan)?(?: alergen)?",
 	it => "contengono",
 	lt => "yra",
 	nb => "inneholder",
@@ -624,6 +629,7 @@ including localized strings like "minimum"
 	ru => "не менее|минимум",
 	pt => "min|min\.|mín|mín\.|mínimo|minimo|no mínimo",
 	ro => "min|min\.|minim|minimum",
+	sl => "min|min\.|minimum|najmanj",
 	sr => "min|min\.|minimum|najmanje",
 	sv => "minimum|minst",
 );
@@ -865,11 +871,10 @@ before the text is split, as ". " is an ingredients separator.
 		fat_content => "vsebnost(?:jo)? (?:mlečne )?maščob[ea]?",
 		with => "z|s",
 		reduced => "zmanjšan\\p{L}*",
-		min => "najmanj",
 		dry_matter => "v suhi snovi",
 	},
 	sr => {
-		fat => "mlečne masti|masti",
+		fat => "mlečne masti|masti|m\\.m\\.?",
 		fat_content => "udeo (?:mlečne )?masti",
 		with => "sa|s",
 		dry_matter => "u suvoj materiji",

@@ -3984,6 +3984,11 @@ Text to analyze
 
 							],
 
+							'id' => [
+								'^mengandung (bahan )?alergen$',    # contains allergens
+								'^lihat daftar bahan yang dicetak tebal',    # see the ingredients in bold
+							],
+
 							'it' => [
 								'^in proporzion[ei] variabil[ei]$',
 								# Statements that producers print inside the ingredients list.
@@ -6556,24 +6561,39 @@ my %vitamins_word = (
 	cs => "vitamíny",
 	da => "vitaminer",
 	de => "vitamine",
+	el => "βιταμίνες",
 	es => "vitaminas",
 	et => "vitamiinid",
 	fi => "vitamiinit",
 	fr => "vitamines",
+	gl => "vitamina",
 	hr => "vitamini",
 	hu => "vitaminok",
+	id => "vitamin",
 	is => "vítamín",
 	it => "vitamine",
+	lt => "vitaminai",
+	lv => "vitamīni",
+	ms => "vitamin",
 	nb => "vitaminer",
 	nl => "vitaminen",
+	nn => "vitaminer",
+	no => "vitaminer",
+	oc => "vitamina",
 	pl => "witaminy",
 	pt => "vitaminas",
 	ro => "vitamine",
 	ru => "витамины",
 	sk => "vitamíny",
 	sl => "vitamini",
+	sq => "vitaminat",
 	sr => "vitamini",
 	sv => "vitaminer",
+	tl => "bitamina",
+	tr => "vitamin",
+	uk => "вітаміни",
+	uz => "vitaminlar",
+	vi => "vitamin",
 );
 
 sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
@@ -7977,6 +7997,19 @@ to the specified types in ingredients_categories_and_types.
 my @sl_oil_and_fat_plants
 	= ("kokosov oreh", "oljna ogrščica", "oljna palma", "palma", "palmina koščica", "palmine koščice", "sončnica",);
 
+my @fr_oil_and_fat_types = (
+	"arachide", "avocat", "carthame", "chanvre",
+	"coco", "colza", "coprah", "coton",
+	"graines de colza", "illipe", "karité", "lin",
+	"mangue", "noisette", "noix", "noyaux de mangue",
+	"olive", "olive extra", "olive vierge", "olive extra vierge",
+	"olive vierge extra", "palme", "palmiste", "pépins de raisin",
+	"sal", "sésame", "soja", "tournesol",
+	"tournesol oléique",
+);
+my $fr_oil_and_fat_modifiers
+	= '(?: (?:végétale|bio|biologique|(?:partiellement |totalement |non(?:-| |))hydrogénée?)s?)*';
+
 my %ingredients_categories_and_types = (
 
 	en => [
@@ -8117,28 +8150,33 @@ my %ingredients_categories_and_types = (
 	],
 
 	fr => [
-		# huiles
+		# huiles, and mixed categories such as "huiles et graisses"
 		{
 			categories => [
-				# allow multiple types of oils in the category (e.g. "huiles et graisses"), with modifiers (e.g. "végétale")
-				'(?:(?: et )?(?:huile|graisse|stéarine|matière\s? grasse)s?)+(?: (?:végétale|bio|biologique|(?:partiellement |totalement |non(?:-| |))hydrogénée?)s?)*',
+				'(?:(?:graisse|stéarine|matière\s? grasse)s? et )?huiles?(?: et (?:graisse|stéarine|matière\s? grasse)s?)?'
+					. $fr_oil_and_fat_modifiers,
 			],
-			types => [
-				"arachide", "avocat", "carthame", "chanvre",
-				"coco", "colza", "coprah", "coton",
-				"graines de colza", "illipe", "karité", "lin",
-				"mangue", "noisette", "noix", "noyaux de mangue",
-				"olive", "olive extra", "olive vierge", "olive extra vierge",
-				"olive vierge extra", "palme", "palmiste", "pépins de raisin",
-				"sal", "sésame", "soja", "tournesol",
-				"tournesol oléique",
-			],
+			types => [@fr_oil_and_fat_types],
 			alternate_names => [
 				"huile de <type>",
 				"huile d'<type>",
 				"matière grasse de <type>",
 				"graisse de <type>",
 				"stéarine de <type>"
+			],
+		},
+		# graisses: fat names first, the oil only for a type with no fat name
+		{
+			categories => ['(?:graisse|stéarine|matière\s? grasse)s?' . $fr_oil_and_fat_modifiers,],
+			types => [@fr_oil_and_fat_types],
+			alternate_names => [
+				"graisse de <type>",
+				"graisse d'<type>",
+				"matière grasse de <type>",
+				"matière grasse d'<type>",
+				"stéarine de <type>",
+				"huile de <type>",
+				"huile d'<type>"
 			],
 		},
 		# (natural) extract
