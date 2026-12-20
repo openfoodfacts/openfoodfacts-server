@@ -246,6 +246,7 @@ It is a list of nutrients names with eventual prefixes and suffixes:
 			'--polydextrose-', '-insoluble-fiber-',
 			'!proteins', '-casein-',
 			'-serum-proteins-', '-nucleotides-',
+			'-l-leucine-',
 			'!salt', '-added-salt-',
 			'sodium-', 'alcohol',
 			'#vitamins', 'vitamin-a-',
