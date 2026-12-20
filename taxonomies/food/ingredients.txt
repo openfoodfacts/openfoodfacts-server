@@ -1202,7 +1202,7 @@ hr: mljekarska kultura, mljekarske kulture, mlijekarske kulture, sirna kultura, 
 hu: tejsavbaktériumok, tejsavbaktérium, starterkultúra, starter kultúra, tejsavbaktérium-tenyészet, tejsavbaktérium kultúra, joghurtkultúra, joghurtkultúrák, sajtkultúra, sajtkultúrák, tejoltó enzim, tejsav baktérium kultúra
 it: fermenti lattici, coltura di batteri acidolattici, fermenti lattici vivi, fermenti latici vivi, fermenti lattici dello yogurt, fermenti lattici specifici vivi
 lt: jogurtinės bakterijos, pieno rūgšties bakterijų kultūros, pieno rūgšties bakterijos
-lv: pienskābes fermenti, pienskābes baktēriju ieraugs, Pienskābo baktēriju ieraugs
+lv: pienskābes fermenti, pienskābes baktēriju ieraugs, pienskābo baktēriju ieraugs, pienskābo baktēriju tīrkultūra
 nb: melkesyrekultur, starterkultur, yoghurtkultur, yoghurtbakterier, syrekultur
 nl: melkfermenten, melkkiemen, Melkzuurbacteriën, zuursel, yoghurtcultuur, yoghurtculturen
 pl: żywe kultury bakterii jogurtowych, bakterie fermentacji mlekowej, kultury bakterii mlekowych, kultury bakterii kwasu mlekowego, kultury bakterii jogurtowych, bakterie fermentacji kwasu mlekowego, bakterie kwasu mlekowego, żywe kultury bakterii mlekowych, kultury bakterii fermentacji mlekowej, kultury mleczarskie, żywe bakterie jogurtowe
@@ -2991,6 +2991,7 @@ bg: пастьоризирано обезмаслено мляко
 ca: llet desnatada pasteuritzada, llet pasteuritzada desnatada, llet pasteuritzada descremada, llet descremada pasteuritzada
 de: pasteurisierte Magermilch, pasteurisierter Magermilch
 es: leche desnatada pasteurizada, leche pasteurizada desnatada, leche pasteurizada descremada, leche descremada pasteurizada
+et: pastöriseeritud rasvata piim
 fi: pastöroitu rasvaton maito
 fr: lait écrémé pasteurisé
 # hr:pasterizirano obrano mlijeko # see ingredients_processing.txt
@@ -13216,6 +13217,7 @@ it: pancetta, bacon, speck, pancetta suina, pancetta di suino
 ja: ベーコン
 kk: Бекон
 ko: 베이컨
+lv: speķis, cūku speķis
 mk: Сланина
 ml: പന്നിയിറച്ചി
 mo: Bacon
@@ -14578,6 +14580,7 @@ de: Rinderkollagen
 fr: collagène de bœuf, collagène de boeuf
 hr: goveđi kolagen
 it: collagene di manzo
+lv: liellopu kolagēns
 pl: kolagen wołowy
 ciqual_proxy_food_code:en: undef
 
@@ -16318,7 +16321,7 @@ sl: Rastlinska olja, rastlinsko olje, rastlinski olji
 sr: Биљно уље, biljno ulje, biljna ulja
 sv: vegetabilisk olja, vegetabiliska oljor, växtoljor
 th: น้ำมันพืช
-tr: Bitkisel yağ
+tr: Bitkisel yağ, bitkisel yağlar, bitkisel sıvı yağ
 uk: Рослинні жири й олії
 vi: Dầu thực vật
 zh: 植物油
@@ -16413,9 +16416,6 @@ es: estearina vegetal
 fr: stéarines végétales, stéarine végétales
 it: stearina vegetale
 nl: plantaardige stearine
-
-< en: vegetable fat
-fr: matières grasses végétales de colza, matières grasses de colza
 
 #< en: compound
 < en: vegetable fat
@@ -16838,6 +16838,7 @@ pt: Óleo de algodão
 ru: Хлопковое масло
 ta: பருத்தி விதை எண்ணெய்
 te: పత్తిగింజల నూనె
+tr: pamuk yağı, pamuk çekirdeği yağı
 uk: Бавовняна олія
 uz: Paxta moyi
 zh: 棉籽油
@@ -17540,6 +17541,7 @@ sk: palmojadrový olej
 sl: olje palminih koščic
 sv: palmkärnolja, palmkärna, palmkärn
 te: పామ్‌కెర్నల్‌ నూనె
+tr: palm çekirdek yağı, palm çekirdeği yağı
 uk: Пальмоядрова олія
 # usage:de:Pflanzenfett (Palm, Palmkern)
 agribalyse_proxy_food_code:en: 16150
@@ -18394,7 +18396,7 @@ bg: рапично олио
 ca: oli de colza
 de: Kolzaöl, Kohlsaatöl
 es: aceite de colza
-fr: huile de colza, huile végétale de colza, huile colza, graisses végétales de colza, graisses vegetales de colza, huiles végétales de colza, huile de graines de colza, huile de graine de colza
+fr: huile de colza, huile végétale de colza, huile colza, graisses végétales de colza, graisses vegetales de colza, huiles végétales de colza, huile de graines de colza, huile de graine de colza, matières grasses végétales de colza, matières grasses de colza
 hr: uljana repica, uljane repice, ulje uljane repice, ulje repice
 it: olio di colza, olio vegetale di colza
 nl: koolzaadolie, plantaardige koolzaadolie
@@ -18760,6 +18762,7 @@ sk: sójový olej
 sl: sojino olje
 sr: sojino ulje
 sv: sojabönsolja, sojaolja, sojaböns olja
+tr: soya yağı
 uk: соєва олія
 zh: 大豆油
 # zh-min-nan:Toā-tāu-iû
@@ -20162,6 +20165,7 @@ hr: vinski ocat
 hu: borecet
 it: aceto di vino
 ja: ワインビネガー
+lv: vīna etiķis
 nl: wijnazijn
 pl: ocet winny, octu winnego
 pt: vinagre de vinho
@@ -21702,6 +21706,7 @@ fr: extrait de vin blanc
 hr: ekstrakt bijelog vina
 hu: fehérbor kivonat
 it: estratto di vino bianco
+lv: baltvīna ekstrakts
 nl: witte wijnextract
 sv: vitvinsextrakt
 
@@ -26802,6 +26807,7 @@ hr: pšenični griz
 hu: búzadara
 it: semolino di frumento
 lt: kviečių manų kruopos, kvietiniai manų kruopos, kvietinės manų kruopos, kvietinis manų kruopos
+lv: kviešu manna
 nl: tarwegries, tarwegriesmeel
 pt: sêmola de trigo
 sl: pšenični zdrob
@@ -28659,6 +28665,7 @@ hr: integralno zobeno brašno
 hu: teljes kiőrlésű zabliszt
 it: farina di avena integrale
 lt: visų grūdo dalių avižiniai miltai
+lv: pilngraudu auzu milti
 nl: volkorenhavermeel
 pl: mąka owsiana pełnoziarnista
 pt: farinha de aveia integral
@@ -29140,6 +29147,7 @@ de: Roggenkörner
 es: granos de centeno, grañones completos de centeno
 hr: zrna raži
 it: chicchi di segale
+lv: rudzu pilngraudi
 nl: roggegraan, roggegranen
 sv: rågkorn
 description:en: Rye grain hails from Central and Eastern Europe and Western Asia, favored for its hardiness in cold, poor soils. It has an earthy, slightly sour, tangy flavor with subtle spice notes. It's most often milled into flour for dense breads like pumpernickel, used for crispbreads, or malted for whiskey and beer. Nutritionally, it's high in fiber and B vitamins, with a lower glycemic impact than wheat.
@@ -30299,6 +30307,7 @@ ca: farina integral
 cs: Celozrnná mouka
 da: fuldkornsmel
 de: Vollkornmehl
+el: αλεύρι ολικής αλέσεως, αλεύρι ολικής άλεσης
 es: harina integral
 fi: täysjyväjauho
 fr: farine complète
@@ -30329,7 +30338,7 @@ ca: farina integral de blat, farina de blat integral
 cs: celozrnná pšeničná mouka, celozrnna pšenična mouka, pšeničná mouka celozrnná, pšeničná celozrnná mouka
 da: hvedefuldkornsmel, fuldkornshvedemel
 de: Vollkornweizenmehl, Weizenvollkornmehl, Weizen-Vollkornmehl, Vollkorn-Weizenmehl
-el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου
+el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου, αλεύρι σίτου ολικής αλέσεως, αλεύρι ολικής αλέσεως σίτου, αλεύρι σιταριού ολικής άλεσης, αλεύρι σιταριού ολικής αλέσεως
 es: harina de trigo integral, harina integral de trigo
 et: täistera nisujahu, täisteranisujahu
 fi: täysjyvävehnäjauho
@@ -30565,6 +30574,7 @@ fr: farine de malt d'orge, farine d'orge malté
 hr: brašno od ječmenog slado, ječmeno sladno brašno, sladno ječmeno brašno
 hu: árpamalátaliszt
 it: farina di orzo maltato, farina d'orzo maltato, farina di malto d'orzo
+lv: miežu iesala milti
 nl: gerstemoutmeel
 pl: mąka ze słodu jęczmiennego, mąka jęczmienna słodowa
 sv: kornmaltmjöl, maltmjöl av korn
@@ -31336,7 +31346,7 @@ lb: mais
 li: meis
 ln: lisángú
 lt: kukurūzai, paprastasis kukurūzas
-lv: kukurūza
+lv: kukurūza, kukurūzas
 mg: katsaka
 mk: пченка
 ml: ചോളം
@@ -36638,6 +36648,7 @@ vegetarian:en: yes
 en: rehydrated plant protein
 fr: protéines végétales réhydratées
 hu: rehidratált növényi fehérjék
+lv: rehidrētas augu olbaltumvielas
 nl: gehydrolyseerde plantaardige eiwitten, plantaardig eiwithydrolysaat
 
 < en: plant protein
@@ -36689,7 +36700,7 @@ fr: protéines de pois, protéine de pois, matières protéiques de pois, matiè
 hr: bjelančevine graška, bjelančevina graška, protein graška, proteini graška
 hu: borsófehérje
 it: proteine di piselli
-lv: zirņu proteīns
+lv: zirņu proteīns, zirņu olbaltumvielas
 nb: erteprotein
 nl: boneneiwit, erwteiwit, erwteneiwit, erwteneiwitten
 pl: białko grochu, białka grochu, białka grochowego, białko grochowe
@@ -36795,6 +36806,7 @@ fi: perunaproteiini
 fr: protéine de pomme de terre, protéines de pomme de terre
 hr: protein krumpira
 it: proteina di patata
+lv: kartupeļu olbaltumvielas
 nl: aardappeleiwit
 pl: białko ziemniaczane
 pt: Proteína de batata
@@ -36815,7 +36827,7 @@ fr: protéine végétale hydrolysée, protéines végétales hydrolysées
 hr: hidrolizirane biljne bjelančevine, hidrolizirane bjelančevine povrća
 hu: hidrolizált növényi fehérjék, hidolizált növényi fehérje
 it: proteine vegetali idrolizzate, proteina vegetale idrolizzata, Proteine vegetali idrolisse
-lv: hidrolizēts augu proteīns
+lv: hidrolizēts augu proteīns, hidrolizētas augu olbaltumvielas
 nb: hydrolysert vegetabilsk protein
 nl: gehydroliseerde plantaardige eiwit, gehydroliseerd plantaardig eiwit, gehydrolyseerd plantaardig eiwit, gehydroliseerde plantaardige eiwitten
 pl: Hydrolizowane białko roślinne, hydrolizat białka roślinnego, hydrolizowane białka roślinne
@@ -37168,6 +37180,7 @@ vegetarian:en: no
 en: haemoglobin, hemoglobin
 de: Hämoglobin
 es: hemoglobina
+et: hemoglobin
 fr: hémoglobine
 it: emoglobina
 nl: hemoglobine
@@ -37845,7 +37858,7 @@ da: fedtfattigt kakaopulver, fedtreduceret kakaopulver
 de: fettarmes Kakaopulver, Kakaopulver stark entölt, stark entöltes Kakaopulver, fettreduziertes Kakaopulver, Kakaopulver mit reduziertem Fettgehalt, stark entölter Kakao
 el: αποβουτυρωμένο κακάο σε σκόνη, αποβουτυρωμένο κακάο
 es: cacao magro en polvo, cacao desgrasado en polvo, cacao en polvo desgrasado, cacao en polvo reducido en grasa, cacao deshidratado rebajado en grasa, cacao en polvo semidesgrasado, cacao semidesgrasado en polvo
-et: lahja kakaopulber, vähendatud rasvasisaldusega kakaopulber
+et: lahja kakaopulber, vähendatud rasvasisaldusega kakaopulber, vähese rasvasisaldusega kakaopulber
 fi: vähärasvainen kaakaojauhe, vähärasvaista kaakaojauhetta
 fr: poudre de cacao maigre, poudre de cacao dégraissé, cacao dégraissé en poudre, cacao en poudre dégraissé, cacao maigre en poudre, cacao sec dégraissé, cacao en poudre fortement dégraissé, cacao fortement dégraissé en poudre, poudre de cacao à teneur réduite en matières grasses, poudre de cacao allegee
 hr: kakao u prahu smanjene masnoce, nemasni kakao prah, nemasni kakao u prahu, kakao prah smanjene masti, kakaov prahu smanjene masti, kakaov prah smanjene masti, kakao smanjene masnoće u prahu, kakaov prahu smanjene mast, kakao prah sa reduciranim sadržajem kakao maslaca, kakaov prah smanje masti, kakaov prah smanjene masti min, kakaov prah smanjenje masti
@@ -39659,7 +39672,7 @@ ku: fasulyeya soyayê
 kw: faven soya
 la: glycine max
 lt: gauruotoji soja, sojų pupelės
-lv: sojas pupas
+lv: sojas pupas, sojas pupiņas
 ml: സോയാബീൻസ്
 mn: шар буурцаг
 mr: सोयबीन amit ामित
@@ -41784,7 +41797,7 @@ ky: Банан
 la: Musa
 ln: Etabé
 lt: bananai
-lv: Banāni
+lv: Banāns, banāni
 mg: Akondro
 mk: Банана
 ml: വാഴ
@@ -42700,7 +42713,7 @@ it: pesca, pesche
 ja: もも, モモ, 桃, ピーチ
 kk: Шабдалы
 lb: Piisch
-lv: persiks
+lv: persiks, persiki
 nb: fersken
 nl: perziken, perzik
 oc: Persec
@@ -43008,7 +43021,7 @@ lb: Bir, Bier
 li: paer
 lo: ໝາກຈອງ
 lt: kriaušė
-lv: bumbieris
+lv: bumbieris, bumbieri
 mi: pea
 mk: кру́ша
 ml: പിയർ
@@ -43872,7 +43885,7 @@ lb: Apel
 li: appel
 lo: ໝາກປົ່ມ
 lt: Obuolys, obuoliai
-lv: ābols, āboli
+lv: ābols, āboli, ābolu
 mg: Paoma
 mi: āporo
 mk: јаболко
@@ -47187,6 +47200,7 @@ es: acerola, cerecita, manzanita, semeruco
 fi: akerola, acerola
 fr: acérola, cerise des Antilles, cerises des Antilles, cerise de la Barbade, cerises de la Barbade
 hr: acerola, acerole
+lv: acerola
 pl: acerola, aceroli
 ru: Ацерола
 eurocode_2_group_2:en: 9.25
@@ -47205,6 +47219,7 @@ fi: akerola-uute, acerola-uute
 fr: extrait d'acérola, jus concentré d'acérola, extrait sec d'acérola
 hr: sok od acerole
 it: estratto d'acerola
+lv: acerolas sula
 nl: acerola-extract
 pl: sok z aceroli
 ru: Сок ацеролы
@@ -47224,6 +47239,7 @@ es: jugo de acerola concentrado
 fr: jus d'acérola concentré
 hr: sok acerole iz koncentrata
 it: succo di acerola concentrato
+lv: acerolas sula no koncentrētas sulas, acerolas sula no koncentrāta
 nl: acerolajuice uit concentraat
 
 #processing:en: en:powdered
@@ -48005,7 +48021,7 @@ de: Kirsch, Kirsche, Kirschen
 el: Κεράσι
 eo: ĉerizo
 es: cereza, cerezas, guindas
-et: kirsi, kirsid
+et: kirsi, kirsid, kirss
 eu: Gereziondo
 fa: گیلاس
 fi: kirsikka
@@ -48443,7 +48459,7 @@ kk: қара жемісті итжүзім
 ko: 아로니아
 la: Aronia
 lt: aronija
-lv: aronijas
+lv: aronija, aronijas, aroniju ogas
 mk: аронија
 nl: appelbes
 pl: aronia, aronii, aroniowa, aroniowy, aroniowe, owoc aronii, owoce aronii
@@ -48491,6 +48507,7 @@ fi: marja-aroniamehutiiviste
 fr: Jus concentré d'aronia
 hr: koncentrirani sok od aronije
 it: succo concentrato di aronia
+lv: aroniju sulas koncentrāts
 pl: zagęszczony sok z aronii
 sv: aroniajuicekoncentrat
 
@@ -51109,7 +51126,7 @@ ja: パイナップル
 kg: Nanasi
 la: Ananas comosus
 lo: ໝາກນັດ
-lv: ananāss
+lv: ananāss, ananāsi
 mk: ананас
 nb: ananas
 nl: ananas
@@ -51735,7 +51752,7 @@ ko: 라즈베리
 kv: Ӧмидз
 lo: ໝາກຟະລຳບວດ
 lt: avietė, avietės
-lv: aveņu, avene
+lv: aveņu, avenes, avene
 mk: Малина
 mr: रास्पबेरी
 ms: Raspberi
@@ -52083,7 +52100,7 @@ ko: 로즈힙
 ky: Ит мурун
 lb: Spackelter
 lt: erškėtuogė, Erškėtis, erškėtuogių
-lv: mežrožu
+lv: mežrozīte, mežrozītes
 ml: റോസ് ഹിപ്
 nb: Nype
 nl: Rozenbottel, rozebottel, rozenbottels
@@ -56368,7 +56385,7 @@ ku: tirşo
 ky: кызыл аткулак
 la: rumex acetosa
 lt: valgomoji rūgštynė
-lv: pļavas skābene
+lv: pļavas skābene, skābene, skābenes
 mk: киселец
 mr: चुका
 nb: engsyre
@@ -62214,6 +62231,7 @@ ja: タピオカ
 jv: tapioka
 kk: тапиока, tapïoka, تاپىيوكا
 ko: 타피오카
+lv: tapioka
 mt: tapjoka
 nb: tapioka, tapiokastivelse
 nl: tapiocazetmeel, tapioca zetmeel, tapioca, cassavezetmeel, cassave zetmeel
@@ -64504,7 +64522,7 @@ kk: бұрыш, паприка
 kn: ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ
 ko: 단고추
 lt: saldžioji paprika, saldžiosios paprikos
-lv: paprika (groente)
+lv: saldā paprika
 mg: sakaibe
 mk: бабура
 mr: ढोबळी मिरची
@@ -65910,6 +65928,7 @@ en: crushed tomato
 cs: drcená rajčata
 da: flåede tomater
 de: stückige Tomaten, Tomaten stückig
+et: värskelt purustatud tomatid
 # el:πουρές τομάτας is already puree
 fi: tomaattimurska, tomaattimurskaa
 fr: tomates écrasées
@@ -74147,6 +74166,7 @@ fi: Kokonainen mustapippuri, kokonaisia mustapippureita, kokonaiset mustapippuri
 fr: graines de poivre noir, poivre noir en grains
 hr: zrna crnog papra, papar crni zrno
 it: pepe nero in grani
+lv: melnie graudu pipari
 nl: zwarte peperkorrels
 
 < en: black pepper
@@ -75423,6 +75443,7 @@ ka: ჯავზის ხე
 kn: ಜಾಪತ್ರೆ
 ko: 육두구
 la: myristica fragrans
+lv: muskatrieksts, muskatrieksti
 ml: ജാതിക്ക
 mr: जायफळ
 ms: buah pala
@@ -75507,7 +75528,7 @@ hr: muškatni oraščić, muškatni orašćić
 it: noce moscata in polvere
 kk: мускат жаңғағы
 lt: muskatmedis
-lv: muskatrieksti
+lv: muskata rieksts
 mk: морско оревче
 mt: noċemuskata
 nb: muskatnøtts
@@ -76744,6 +76765,7 @@ wikidata:en: Q1937700
 en: yellow mustard seed
 de: Gelbsenfsaat, Senfsaat gelb, gelbes Senfkorn
 es: semilla de mostaza amarilla, semillas de mostaza amarilla
+et: valge sinepi seemned
 fi: keltainen sinapinsiemen
 fr: graines de moutarde jaunes
 hr: zrno žute gorušice
@@ -78927,7 +78949,7 @@ ja: ラベージ
 kk: Сүйментамыр
 la: Levisticum officinale
 lt: Vaistinė gelsvė
-lv: Ārstniecības lupstājs
+lv: Ārstniecības lupstājs, lupstājs
 nb: Løpstikke
 nl: lavas
 oc: Api salvatge
@@ -81784,6 +81806,7 @@ ko: 로젤
 la: Hibiscus sabdariffa
 ln: Ngai ngai
 lt: Jamaikinė kinrožė
+lv: hibiskrožu ziedi
 ml: പുളിവെണ്ട
 mr: अंबाडी
 ms: Asam belanda
@@ -87776,7 +87799,7 @@ it: spratto
 ja: ヨーロピアンスプラット
 la: Sprattus Sprattus
 lt: šprotas
-lv: brētliņa
+lv: brētliņa, brētliņas, šprotes
 nl: sprot
 pl: szprot
 pt: espadilha
@@ -88291,7 +88314,7 @@ ja: ニシン
 kl: angmagssagssuaq
 ko: 대서양청어
 ln: Lamɛ́lɛ
-lv: reņģe
+lv: siļķe
 ms: Ikan hering
 nb: sild
 nl: haring
@@ -88371,7 +88394,7 @@ ja: タイセイヨウニシン
 la: Clupea harengus
 lb: Atlanteschen Hierk
 lt: Strimelė
-lv: strimala
+lv: atlantijas siļķe
 or: ହେରିଂଗ ସାଟନ
 pa: ਅਟਲਾਂਟਿਕ ਹੇਰਿੰਗ
 pl: śledź atlantycki, śledź oceaniczny, śledzia atlantyckiego, śledzia oceanicznego, śledzi atlantyckich, śledzi oceanicznych
@@ -88399,6 +88422,7 @@ en: Baltic herring
 hr: baltička haringa
 it: aringa baltica
 la: Clupea harengus membras
+lv: reņģes, reņģe
 nl: Oostzeeharing
 pl: śledź bałtycki, śledzia bałtyckiego, śledzie bałtyckie
 ru: балтийская сельдь
@@ -99766,6 +99790,7 @@ hr: pšenična vlakna
 hu: búzarost
 it: fibra di frumento, fibre di frumento
 lt: kviečių ląsteliena, kviečių skaidulos, kvietiniai ląsteliena, kvietiniai skaidulos, kvietinės ląsteliena, kvietinės skaidulos, kvietinis ląsteliena, kvietinis skaidulos
+lv: kviešu šķiedrvielas
 nl: tarwevezel, tarwevezels
 pl: błonnik pszenny, błonnik pszeniczny
 pt: fibras de trigo

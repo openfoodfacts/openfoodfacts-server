@@ -3681,6 +3681,7 @@ nl: Geproduceerd in Australië
 pt: Fabricado na Austrália, feito na Austrália, produto da Austrália, produzido na Austrália, originário da Austrália, proveniente da Austrália
 country:en: en:Australia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:australia
 origins:en: en:australia
 wikidata:en: Q17000991
 # TODO: we need special support https://hunger.openfoodfacts.org/logos?logo_id=3291469&count=50
@@ -3702,18 +3703,21 @@ en: Made in Argentina
 fr: Fabriqué en Argentine
 pt: Feito na Argentina
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:argentina
 
 es: Hecho en Bolivia
 en: Made in Bolivia
 fr: Fabriqué en Bolivie
 pt: Feito na Bolívia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:bolivia
 
 es: Hecho en Brazil
 en: Made in Brazil
 fr: Fabriqué au Brésil
 pt: Feito no Brasil
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:brazil
 
 en: Made in Bulgaria
 bg: Произведено в България
@@ -3724,6 +3728,7 @@ it: Prodotto in Bulgaria
 nl: Gemaakt in Bulgarije
 country:en: en:Bulgaria
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:bulgaria
 
 en: Made in China
 ar: صنع في الصين
@@ -3739,6 +3744,7 @@ pt: Feito na China
 ru: Сделано в Китае
 zh: 中国制造
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:china
 wikidata:en: Q1324638
 
 en: Made in Greece
@@ -3746,18 +3752,21 @@ bg: Произведено в Гърция
 fr: Fabriqué en Grèce
 country:en: en:Greece
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:greece
 
 es: Hecho en India
 en: Made in India
 fr: Fabriqué en Inde
 pt: Feito na Índia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:india
 
 es: Hecho en Indonesia
 en: Made in Indonesia
 fr: Fabriqué en Indonésie
 pt: Feito na Indonésia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:indonesia
 
 en: Made in Japan
 de: Hergestellt in Japan
@@ -3766,18 +3775,21 @@ fr: Fabriqué au Japon
 it: Fatto in Giappone
 ja: 日本製
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:japan
 
 en: Made in Romania
 bg: Произведено в Румъния
 fr: Fabriqué en Roumanie
 country:en: en:Romania
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:romania
 
 en: Made in Serbia
 bg: Произведено в Сърбия
 fr: Fabriqué en Serbie
 country:en: en:Serbia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:serbia
 
 en: Made in Taiwan
 de: Hergestellt in Taiwan
@@ -3788,12 +3800,14 @@ pt: Feito em Taiwan
 ru: Сделано на Тайване
 zh: 台灣製造
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:taiwan
 
 es: Hecho en Thailandia
 en: Made in Thailand
 fr: Fabriqué en Thaïlande
 pt: Feito na Tailândia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:thailand
 
 en: Made in USA
 de: Hergestellt in den USA
@@ -3802,6 +3816,7 @@ fr: Fabriqué aux États-Unis
 it: Fatto negli Stati Uniti
 pt: Feito nos EUA
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:united-states
 
 en: Made in Vietnam
 de: Hergestellt in Vietnam
@@ -3810,6 +3825,7 @@ fr: Fabriqué au Viêt Nam
 it: Fatto in Vietnam
 vi: Sản xuất tại Việt Nam
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:vietnam
 
 # Croatia
 hr: dokazana kvaliteta
@@ -4003,6 +4019,7 @@ sv: Tillverkad i Danmark, Producerad i Danmark
 uk: Вироблено в Данії
 country:en: en:Denmark
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:denmark
 
 da: Bagt i Danmark med dansk rugmel
 xx: Bagt i Danmark med dansk rugmel
@@ -4032,6 +4049,7 @@ sv: Tillverkad i Tyskland
 th: ผลิตในเยอรมนี
 country:en: en:Germany
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:germany
 
 en: packaged in Germany
 bg: опаковано в Германия
@@ -4068,6 +4086,7 @@ pl: Wyprodukowano w Belgii
 pt: Fabricado na Bélgica, feito na Bélgica, produto da Bélgica, produzido na Bélgica, originário da Bélgica, proveniente da Bélgica
 country:en: en:Belgium
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:belgium
 
 en: Made in Canada
 xx: Made in Canada
@@ -4077,6 +4096,7 @@ description:en: At least 51% of the product's content originates in Canada
 description:fr: Le contenu du produit est originaire du Canada à au moins 51%
 label_categories:en: en:Geographic label
 # https://bureau-concurrence.canada.ca/comment-nous-favorisons-concurrence/education-sensibilisation/publications/indications-produit-canada-fait-canada
+manufacturing_places:en: en:canada
 
 en: Product of Canada
 xx: Product of Canada
@@ -4211,6 +4231,7 @@ uk: Зроблено у Франції
 zh: 法国制造
 country:en: en:France
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:france
 
 fr: Torréfié et moulu en France
 label_categories:en: en:Geographic label
@@ -4226,6 +4247,7 @@ he: בושל בצרפת
 it: Cucinato in Francia
 pt: Cozinhado em França, cozinhado em França, cozinhado de França, cozinhado da França, cozinhado na França
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:france
 
 en: Transformed in France
 ca: Transformat a França
@@ -4251,6 +4273,7 @@ it: Confezionato in Francia
 nl: Verpakt in Frankrijk
 pt: Embalado em França, embalado na França, empacotado em França, empacotado na França
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:france
 packaging_places:en: en:france
 
 # Greece
@@ -4277,6 +4300,7 @@ sv: Tillverkad i Italien
 th: ผลิตในอิตาลี
 country:en: en:Italy
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:italy
 
 en: Made in Luxembourg
 bg: Произведено в Люксембург
@@ -4291,6 +4315,7 @@ pt: Feito no Luxemburgo, produzido no Luxemburgo, fabricado no Luxemburgo
 sv: Tillverkad i Luxemburg
 country:en: en:Luxembourg
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:luxembourg
 
 # Latvia
 lv: Kvalitatīvs produkts ražots Latvijā
@@ -4325,6 +4350,7 @@ tr: Polonya'da üretilmiştir
 uk: Вироблено в Польщі
 country:en: en:Poland
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:poland
 
 #https://zszp.pl/wp-content/uploads/2020/06/5b-Produkt_Polski_logo-1024x632.jpg
 < en: Made in Poland
@@ -4367,6 +4393,7 @@ pl: Wyprodukowano w Portugalii
 pt: Feito em Portugal, produzido em Portugal, fabricado em Portugal
 country:en: en:Portugal
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:portugal
 
 en: Made in Russia
 bg: Произведено в Русия
@@ -4382,6 +4409,7 @@ pt: Feito na Rússia, produzido na Rússia, fabricado na Rússia
 ru: Сделано в России
 country:en: en:Russia
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:russia
 
 # Slovenia
 si: izbrana kakovost slovenija
@@ -4402,6 +4430,7 @@ pl: Wyprodukowano w Hiszpanii
 pt: Feito em Espanha, produzido em Espanha, fabricado em Espanha
 country:en: en:Spain
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:spain
 
 # Sweden
 xx: Från Sverige
@@ -4469,6 +4498,7 @@ pl: Wyprodukowano w Szwajcarii
 pt: Fabricado na Suíça, feito na Suíça, produzido na Suíça
 country:en: en:Switzerland
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:switzerland
 
 # Mexico
 en: Made in Mexico
@@ -4485,6 +4515,7 @@ pl: Wyprodukowano w Meksyku, Wyprodukowano w Mexyku
 pt: Fabricado no México, feito no México, produzido no México
 country:en: en:Mexico
 label_categories:en: en:Geographic label
+manufacturing_places:en: en:mexico
 
 es: Sistema de Etiquetado Frontal de Alimentos y Bebidas, Sistema de Etiquetado Frontal de Alimentos y Bebidas (SEFAB), SEFAB
 xx: Sistema de Etiquetado Frontal de Alimentos y Bebidas, Sistema de Etiquetado Frontal de Alimentos y Bebidas (SEFAB), SEFAB
