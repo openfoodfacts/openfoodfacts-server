@@ -211,7 +211,7 @@ msgstr "個人資料"
 
 msgctxt "add"
 msgid "Add"
-msgstr "加入产品"
+msgstr "新增"
 
 msgctxt "add_language"
 msgid "Add language"
@@ -825,7 +825,7 @@ msgstr "輸入日期"
 
 msgctxt "error"
 msgid "Error"
-msgstr "错误"
+msgstr "錯誤"
 
 msgctxt "error_bad_login_password"
 msgid "Incorrect user name or password. <a href=\"/cgi/reset_password.pl\">Forgotten password?</a>"
@@ -1035,7 +1035,7 @@ msgstr "/press"
 
 msgctxt "footer_terms"
 msgid "Terms of use"
-msgstr "使用条款"
+msgstr "使用條款"
 
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_terms_link"
@@ -1600,7 +1600,7 @@ msgstr "%s個產品"
 
 msgctxt "name"
 msgid "Name"
-msgstr "名称"
+msgstr "名稱"
 
 msgctxt "names"
 msgid "Names"
@@ -1701,11 +1701,11 @@ msgstr "產品不包含營養 %s"
 
 msgctxt "nutrition_alt"
 msgid "Nutrition facts"
-msgstr "营养成分"
+msgstr "營養成分"
 
 msgctxt "nutrition_data"
 msgid "Nutrition facts"
-msgstr "营养成分"
+msgstr "營養成分"
 
 msgctxt "nutrition_data_average"
 msgid "Average nutrition facts for the %d products of the %s category for which nutrition facts are known (out of %d products)."
@@ -1777,7 +1777,7 @@ msgstr "標準差"
 
 msgctxt "nutrition_data_table"
 msgid "Nutrition facts"
-msgstr "营养成分"
+msgstr "營養成分"
 
 msgctxt "nutrition_data_table_note"
 msgid "The table lists by default nutriments that are often specified. Leave the field blank if it's not on the label.<br/>You can add extra nutriments (vitamins, minerals, cholesterol etc.)\n"
@@ -1859,7 +1859,7 @@ msgstr "產品的原料非來自於 %s"
 
 msgctxt "packaging"
 msgid "Packaging"
-msgstr "包装"
+msgstr ""
 
 msgctxt "packaging_example"
 msgid "Fresh, Canned, Frozen, Bottle, Box, Glass, Plastic..."
@@ -1903,7 +1903,7 @@ msgstr "頁面："
 
 msgctxt "password"
 msgid "Password"
-msgstr "密码"
+msgstr "密碼"
 
 msgctxt "password_new"
 msgid "New password"
@@ -2155,7 +2155,7 @@ msgstr "完整資訊的產品"
 
 msgctxt "products_stats_created_t"
 msgid "Products"
-msgstr "产品"
+msgstr "產品"
 
 msgctxt "products_with_nutriments"
 msgid "with nutrition facts"
@@ -2211,7 +2211,7 @@ msgstr "記住採購地點給以後的產品使用"
 
 msgctxt "reset_password"
 msgid "Reset password"
-msgstr "重置密码"
+msgstr "重置密碼"
 
 msgctxt "reset_password_email_body"
 msgid "Hello <NAME>,\n\n"
@@ -2586,7 +2586,7 @@ msgstr "登入"
 
 msgctxt "share"
 msgid "Share"
-msgstr "推荐给好友"
+msgstr "分享"
 
 msgctxt "show_category_stats"
 msgid "Show detailed stats"
@@ -2941,7 +2941,7 @@ msgstr ""
 
 msgctxt "translators_column_name"
 msgid "Name"
-msgstr "名称"
+msgstr "名稱"
 
 msgctxt "translators_column_translated_words"
 msgid "Translated (Words)"
@@ -3595,7 +3595,7 @@ msgstr "成分"
 
 msgctxt "fields_group_nutrition"
 msgid "Nutrition facts"
-msgstr "营养成分"
+msgstr "營養成分"
 
 msgctxt "fields_group_nutrition_other"
 msgid "Optional nutrition facts"
@@ -3611,7 +3611,7 @@ msgstr "產品圖片"
 
 msgctxt "fields_group_packaging"
 msgid "Packaging"
-msgstr "包装"
+msgstr ""
 
 msgctxt "image_front_url"
 msgid "Link to front product photo"
@@ -5081,7 +5081,7 @@ msgstr ""
 
 msgctxt "org_name"
 msgid "Name"
-msgstr "名称"
+msgstr "名稱"
 
 msgctxt "org_link"
 msgid "Link to the official web site"
@@ -5109,7 +5109,7 @@ msgstr ""
 
 msgctxt "contact_name"
 msgid "Name"
-msgstr "名称"
+msgstr "名稱"
 
 msgctxt "contact_address"
 msgid "Address"
@@ -5280,7 +5280,7 @@ msgstr ""
 # A short name for a physical piece of packaging (e.g. in English, "packaging" instead of "packaging part"). Used with a number (e.g. "Packaging 1" to identify a packaging part)
 msgctxt "packaging_part_short"
 msgid "Packaging"
-msgstr "包装"
+msgstr ""
 
 # Number of packaging parts
 msgctxt "packaging_number"
@@ -5830,7 +5830,7 @@ msgstr ""
 
 msgctxt "environmental_score_packaging"
 msgid "Packaging"
-msgstr "包装"
+msgstr ""
 
 msgctxt "environmental_score_transportation"
 msgid "Transportation"
@@ -6640,7 +6640,7 @@ msgstr "成分"
 
 msgctxt "environmental_cost_packaging"
 msgid "Packaging"
-msgstr "包装"
+msgstr ""
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
@@ -6685,7 +6685,7 @@ msgstr ""
 
 msgctxt "environmental_cost_share"
 msgid "Share"
-msgstr "推荐给好友"
+msgstr "分享"
 
 msgctxt "environmental_cost_total_impacts"
 msgid "Total impacts"
@@ -6766,17 +6766,17 @@ msgstr ""
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
 msgid "Very good match"
-msgstr "优秀的配对"
+msgstr "極佳相符"
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_good_match"
 msgid "Good match"
-msgstr "不错的配对"
+msgstr "相符度良好"
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_poor_match"
 msgid "Poor match"
-msgstr "较差的配对"
+msgstr "相符度較差"
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_unknown_match"
@@ -6971,7 +6971,7 @@ msgstr ""
 
 msgctxt "sign_in"
 msgid "Sign in"
-msgstr "登录"
+msgstr "登錄"
 
 msgctxt "sign_out"
 msgid "Sign out"
@@ -7172,7 +7172,7 @@ msgstr ""
 # Unit = element, not unit of measure
 msgctxt "packaging_number_of_units"
 msgid "Number of units"
-msgstr "单位数"
+msgstr "單位數"
 
 # Unit = element, not unit of measure
 msgctxt "packaging_weight"
@@ -7212,19 +7212,19 @@ msgstr ""
 # Unit = element, not unit of measure
 msgctxt "packaging_number_of_units_description"
 msgid "Enter the number of packaging units of the same shape and material contained in the product."
-msgstr "输入产品中包含的相同形状和材料的包装单位数量。"
+msgstr "輸入產品中包含的相同形狀和材料的包裝單位數量。"
 
 msgctxt "packaging_shape_description"
 msgid "Enter the shape name listed in the recycling instructions if they are available, or select a shape."
-msgstr "输入回收说明中列出的形状名称（如果可用），或选择一个形状。"
+msgstr "輸入回收説明中列出的形狀名稱（如果可用），或選擇一個形狀。"
 
 msgctxt "packaging_material_description"
 msgid "Enter the specific material if it can be determined (a material code inside a triangle can often be found on packaging parts), or a generic material (for instance plastic or metal) if you are unsure."
-msgstr "如果可以确定，请输入具体材料（三角形内的材料代码通常可以在包装部件上找到），如果您不确定，请输入通用材料（例如塑料或金属）。"
+msgstr "如果可以確定，請輸入具體材料（三角形內的材料代碼通常可以在包裝部件上找到），如果您不確定，請輸入通用材料（例如塑料或金屬）。"
 
 msgctxt "packaging_recycling_description"
 msgid "Enter recycling instructions only if they are listed on the product."
-msgstr "只有在产品上列出的回收说明才可输入。"
+msgstr "只有在產品上列出的回收説明才可輸入。"
 
 # Unit = element, not unit of measure
 msgctxt "packaging_weight_description"
@@ -7234,7 +7234,7 @@ msgstr ""
 # Unit = element, not unit of measure
 msgctxt "packaging_quantity_per_unit_description"
 msgid "Enter the net weight or net volume and indicate the unit (for example g or ml)."
-msgstr "输入净重或净体积并注明单位（例如克 g 或毫升 ml）。"
+msgstr "輸入淨重或淨體積並註明單位（例如克 g 或毫升 ml）。"
 
 msgctxt "import_and_export_products"
 msgid "Import and export products"
@@ -7873,7 +7873,7 @@ msgstr ""
 
 msgctxt "product_type"
 msgid "Product type"
-msgstr "产品类型"
+msgstr "產品類型"
 
 # Food product type
 msgctxt "product_type_food"
@@ -7929,7 +7929,7 @@ msgstr ""
 
 msgctxt "delete"
 msgid "Delete"
-msgstr "删除"
+msgstr "刪除"
 
 msgctxt "f_add_product_to_our_database"
 msgid "Is {barcode} the barcode of a product you have? If so, please add it to the database. It only takes a few minutes."
