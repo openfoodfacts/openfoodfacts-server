@@ -54,6 +54,7 @@ elsif ((not defined $tagtype)
 	or (not defined $from)
 	or (not defined $to)
 	or ($tagtype eq "")
+	or ($from eq "")
 	or ($to eq ""))
 {
 	$status = "not ok - missing tagtype, from or to parameter";
