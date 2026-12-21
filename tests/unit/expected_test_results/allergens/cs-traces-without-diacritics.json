@@ -1,0 +1,134 @@
+{
+   "allergens_tags" : [],
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 66.6666666666667,
+         "percent_max" : 100,
+         "percent_min" : 33.3333333333333,
+         "text" : "Cukr",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "16030",
+         "ecobalyse_proxy_id" : "35d0ffc8-3043-5012-86f3-4401ab37c5cf",
+         "ecobalyse_proxy_name" : "Fève de cacao HORS UE",
+         "id" : "en:cocoa-paste",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "kakaová hmota",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:palm-oil-content-unknown" : [
+         "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+      ],
+      "en:vegan-status-unknown" : [
+         "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+   ],
+   "ingredients_lc" : "cs",
+   "ingredients_n" : 3,
+   "ingredients_n_tags" : [
+      "3",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:cocoa-paste",
+      "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:cocoa-paste",
+      "en:cocoa",
+      "en:plant",
+      "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+   ],
+   "ingredients_text" : "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI.",
+   "ingredients_text_cs" : "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI.",
+   "ingredients_text_with_allergens" : "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ <span class=\"allergen\">OŘECHY</span> A <span class=\"allergen\">PŠENICI</span>.",
+   "ingredients_text_with_allergens_cs" : "Cukr, kakaová hmota. MUZE OBSAHOVAT JINÉ <span class=\"allergen\">OŘECHY</span> A <span class=\"allergen\">PŠENICI</span>.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 3,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "cs:MUZE OBSAHOVAT JINÉ OŘECHY A PŠENICI"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 2,
+   "lang" : "cs",
+   "languages" : {
+      "en:czech" : 1
+   },
+   "languages_codes" : {
+      "cs" : 1
+   },
+   "languages_hierarchy" : [
+      "en:czech"
+   ],
+   "languages_tags" : [
+      "en:czech",
+      "en:1"
+   ],
+   "lc" : "cs",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "tags_sources" : {
+      "allergens" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : []
+         }
+      },
+      "traces" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:nuts",
+               "en:gluten"
+            ]
+         }
+      }
+   },
+   "traces_tags" : [
+      "en:gluten",
+      "en:nuts"
+   ],
+   "unknown_ingredients_n" : 1
+}

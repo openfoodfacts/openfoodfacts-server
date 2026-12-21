@@ -1392,6 +1392,81 @@ my @tests = (
 		id => 'pt-vitamins-enumeration',
 		lc => 'pt',
 		ingredients_text => 'Leite, vitaminas (B1, B2, B6, C, D), vitaminas A e E'
+	},
+	# Hungarian traces: the "may contain" word comes after the allergens
+	{
+		id => 'hu-traces-stop-word-at-end-1',
+		lc => 'hu',
+		ingredients_text => 'Egyéb dióféléket és földimogyorót tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-2',
+		lc => 'hu',
+		ingredients_text => 'Nyomokban földimogyorót, dióféléket és glutént tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-3',
+		lc => 'hu',
+		ingredients_text => 'Földimogyorót, szóját, tejet, dióféléket és szezámmagot tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-comma',
+		lc => 'hu',
+		ingredients_text => 'cukor, tej, búzaliszt, földimogyorót és szóját tartalmazhat.'
+	},
+	{
+		id => 'hu-traces-stop-word-at-end-after-sentence',
+		lc => 'hu',
+		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
+	},
+	# Turkish traces: "eser miktarda" before the allergens, "içerebilir" after them
+	{
+		id => 'tr-traces-prefix-and-suffix',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.'
+	},
+	{
+		id => 'tr-traces-suffix-only',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
+	},
+	{
+		id => 'fr-oil-and-fat-lists',
+		lc => 'fr',
+		ingredients_text =>
+			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
+	},
+	# Arabic: "may contain" and "contains" statements, and "cereals containing gluten" kept as an ingredient
+	{
+		id => 'ar-traces-may-contain',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. قد يحتوي على آثار من الحليب و البندق.'
+	},
+	{
+		id => 'ar-allergens-contains',
+		lc => 'ar',
+		ingredients_text => 'دقيق القمح، سكر. يحتوي على: الحليب. قد يحتوي على الفول السوداني.'
+	},
+	{
+		id => 'ar-cereals-containing-gluten',
+		lc => 'ar',
+		ingredients_text => 'سكر، حبوب تحتوي على الغلوتين، ملح.'
+	},
+	# the word right before the "may contain" phrase is dropped (known limitation)
+	{
+		id => 'ar-traces-after-arabic-comma-list',
+		lc => 'ar',
+		ingredients_text => 'قمح، غلوتين، صويا، حليب قد يحتوي على: بيض.'
+	},
+	{
+		id => 'ar-allergens-contains-after-colon',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. مسببات الحساسية: يحتوي على السمسم.'
+	},
+	{
+		id => 'ar-vitamins-and',
+		lc => 'ar',
+		ingredients_text => 'سكر، فيتامين A و D3'
 	}
 );
 
@@ -1417,6 +1492,22 @@ foreach my $test (
 	['fr', 'vitamines A, C  et  E 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	['en', 'vitamins A, C and E 105 mg', 'vitamins, vitamin A, vitamin C, vitamin E 105 mg'],
 	['pl', 'witaminy A, C i E 105 mg', 'witaminy, witamina A, witamina C, witamina E 105 mg'],
+	['el', 'βιταμίνες A, B6 και D', 'βιταμίνες, vitamin A, vitamin B6, vitamin D'],
+	['gl', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['id', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['lt', 'vitaminai A, B6 ir D', 'vitaminai, vitamin A, vitamin B6, vitamin D'],
+	['lv', 'vitamīni A, B6 un D', 'vitamīni, vitamin A, vitamin B6, vitamin D'],
+	['ms', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['nn', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['no', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['oc', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'vitamin A, B6 ve D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'Vitaminler (E, A, D)', 'vitamin, vitamin E, vitamin A, vitamin D'],
+	['sq', 'vitamina A, B6 dhe D', 'vitaminat, vitamin A, vitamin B6, vitamin D'],
+	['tl', 'bitamina A, B6 at D', 'bitamina, vitamin A, vitamin B6, vitamin D'],
+	['uk', 'вітаміни A, B6 i D', 'вітаміни, vitamin A, vitamin B6, vitamin D'],
+	['uz', 'vitaminlar A, B6 va D', 'vitaminlar, vitamin A, vitamin B6, vitamin D'],
+	['vi', 'vitamin A, B6 và D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
 	['fr', 'vitamines (A, C et E) 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	[
 		'fr',
@@ -1516,6 +1607,73 @@ is(
 	'misspelling with a hyphen: sel-poivre'
 );
 
+# a dash before "and" stands for the shared end of two compound words
+foreach my $test (
+	['et', "maasika lõhna - ja maitseaine", "maasika lõhna- ja maitseaine"],
+	# a dash between two ingredients is still a separator
+	['et', "suhkur - sool", "suhkur - sool"],
+	['et', "suhkur - jahu", "suhkur - jahu"],
+	# other languages are unchanged
+	# Finnish: the dash is kept as a separator by this rule, but the compound words are then developed,
+	# and as "aromiaineet" and "makuaineet" are both flavourings, we keep only 1 ingredient
+	['fi', "aromi - ja makuaineet", "makuaineet"],
+	['fr', "sel - et poivre", "sel - poivre"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "dash before and: $test->[0] / $test->[1]");
+}
+
+# compound words abbreviated with a dash, sharing their end or their start
+foreach my $test (
+	# shared end
+	['nl', "rogge- en tarwebloem, zout", "roggebloem, tarwebloem, zout"],
+	['nl', "rogge - en tarwebloem", "roggebloem, tarwebloem"],
+	['nl', "rogge-, spelt- en tarwebloem", "roggebloem, speltbloem, tarwebloem"],
+	['de', "Weizen- und Roggenmehl, Salz", "Weizenmehl, Roggenmehl, Salz"],
+	# shared start
+	['nl', "tarwebloem, tarwekiemen en -zemelen, zout", "tarwebloem, tarwekiemen, tarwezemelen, zout"],
+	['nl', "tarwekiemen en - zemelen", "tarwekiemen, tarwezemelen"],
+	['de', "Weizenkeime und -kleie, Salz", "Weizenkeime, Weizenkleie, Salz"],
+	# examples from products in each language
+	['de', "Kuh-, Ziegen- und Schafsmilch", "Kuhmilch, Ziegenmilch, Schafsmilch"],
+	# "Eisenoxide" and "Eisenhydroxide" are the same additive (E172): kept as 1 ingredient
+	['de', "Farbstoff: Eisenoxide und -hydroxide", "Farbstoff: Eisenoxide"],
+	['fi', "kalsiumkarbonaatti ja -fosfaatti", "kalsiumkarbonaatti, kalsiumfosfaatti"],
+	['de', "Weizen- und Roggenvollkornmehl", "Weizenvollkornmehl, Roggenvollkornmehl"],
+	['nl', "citroensap en -pulp", "citroensap, citroenpulp"],
+	['nl', "zonnebloem- en katoenzaadolie", "zonnebloemolie, katoenzaadolie"],
+	['sv', "gris- och nötkött", "griskött, nötkött"],
+	# linking "s" (interfix) before the dash
+	['de', "Rinds- und Schweinefleisch", "Rindsfleisch, Schweinefleisch"],
+	['da', "hvidløgs- og løgpulver", "hvidløgspulver, løgpulver"],
+	['nb', "lamme- og svinekjøtt", "lammekjøtt, svinekjøtt"],
+	['fi', "rapsi- ja oliiviöljy", "rapsiöljy, oliiviöljy"],
+	['nb', "syrer (melke- og sitronsyre)", "syrer (melkesyre, sitronsyre)"],
+	['da', "syre (mælke- og citronsyre)", "syre (mælkesyre, citronsyre)"],
+	['et', "hakkliha (sea- ja veiseliha)", "hakkliha (sealiha, veiseliha)"],
+	# the added part takes the letter case of the word it is added to
+	['de', "MALZ- und Maisextraktpulver", "MALZEXTRAKTPULVER, Maisextraktpulver"],
+	['da', "emulgator (solsikke- og SOJALECITHIN)", "emulgator (solsikkelecithin, SOJALECITHIN)"],
+	# unchanged: no known compound word, mono- and di- prefixes, language without compound words
+	# all the expanded words are the same ingredient: keep only 1 ingredient
+	['fi', "luontaiset aromi- ja makuaineet", "luontaiset makuaineet"],
+	['fi', "sokeri, aromi- ja makuaineet, suola", "sokeri, makuaineet, suola"],
+	['nl', "suiker - en zout", "suiker - en zout"],
+	# the first word is the start of the complete word: we must not rebuild the complete word
+	# ("palm" + "pitolie"), but we can find the shared end ("palm" + "olie")
+	['nl', "palm- en palmpitolie", "palmolie, palmpitolie"],
+	['de', "Milch- und Milchprodukte", "Milch - und Milchprodukte"],
+	# the abbreviated form is itself a known ingredient (flavouring)
+	['et', "looduslikud lõhna- ja maitseained", "looduslikud lõhna- ja maitseained"],
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['de', "Mono- und Diglyceride von Speisefettsäuren", "Mono- und Diglyceride von Speisefettsäuren"],
+	['en', "wheat germ and -bran", "wheat germ and - bran"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "dash abbreviated compound words: $test->[0] / $test->[1]");
+}
+
 # mono-, di-, tri- prefixes (examples from products)
 foreach my $test (
 	# prefix followed by "and" in the language of the ingredients list, and another prefix
@@ -1530,6 +1688,9 @@ foreach my $test (
 	['en', "tri- and dicalcium phosphate", "tri- and dicalcium phosphate"],
 	['fr', "mono - et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono-et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
+	# several spaces after the dash
+	['nl', "mono-  en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "mono -  et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['fr', "mono et diglycérides d'acides gras", "mono- et diglycérides d'acides gras"],
 	['en', "mono - and diglycerides", "mono- and diglycerides"],
 	['en', "mono-and diglycerides", "mono- and diglycerides"],
@@ -1679,6 +1840,49 @@ foreach my $test (
 	)
 {
 	is(protect_compound_unit_slashes($test->[0]), $test->[1], "compound unit slashes: $test->[0]");
+}
+
+# coordinated modifiers sharing the last word (noun) of an ingredient:
+# expanded only if every "modifier noun" combination is a known ingredient
+foreach my $test (
+	['nl', "rode en witte druiven", "rode druiven, witte druiven"],
+	['nl', "witte en rode druiven", "witte druiven, rode druiven"],
+	['nl', "rode en witte druiven, suiker", "rode druiven, witte druiven, suiker"],
+	['nl', "suiker, rode en witte druiven", "suiker, rode druiven, witte druiven"],
+	['nl', "Rode en Witte Druiven", "Rode Druiven, Witte Druiven"],
+	['en', "red and white grapes", "red grapes, white grapes"],
+	['de', "rote und weiße Trauben", "rote Trauben, weiße Trauben"],
+	# combined with the dash abbreviated compound words rule
+	['nl', "tarwekiemen en -zemelen, rode en witte druiven", "tarwekiemen, tarwezemelen, rode druiven, witte druiven"],
+	# unchanged: "modifier noun" combinations that are not known ingredients
+	['nl', "zoute en zoete drop", "zoute en zoete drop"],
+	['nl', "rode, witte en gele druiven", "rode, witte en gele druiven"],
+	# unchanged: no shared noun after the "and"
+	['nl', "suiker en zout", "suiker en zout"],
+	# unchanged: the words before "and" are ingredients on their own, not modifiers
+	['en', "fish and fish derivatives", "fish and fish derivatives"],
+	['en', "egg and egg yolk", "egg and egg yolk"],
+	['en', "sugar and glucose syrup", "sugar and glucose syrup"],
+	['en', "milk and cocoa powder", "milk and cocoa powder"],
+	['en', "water, sugar and glucose syrup, salt", "water, sugar and glucose syrup, salt"],
+	# unchanged: mono-/di- prefixes, French elided preposition, English "infusions from"
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "jus de carotte, d'aronia et de raisin", "jus de carotte, d'aronia et de raisin"],
+	['en', "strong infusions from rooibos 1,4% and camomile", "strong infusions from rooibos 1.4% and camomile"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "coordinated modifiers with shared noun: $test->[0] / $test->[1]");
+}
+
+# a footnote legend naming the organic label is removed, its symbol becomes the label
+foreach my $test (
+	["cs", "cukr*, sůl. *z ekologického zemědělství", "cukr Bio, sůl."],
+	["cs", "mléko*, kultury. * produkt kontrolovaného ekologického zemědělství", "mléko Bio, kultury."],
+	["cs", "mléko*, kultury. *viz obal", "mléko*, kultury. *viz obal"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "organic legend: $test->[0] / $test->[1]");
 }
 
 done_testing();
