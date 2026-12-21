@@ -61,6 +61,7 @@ BEGIN {
 
 		&is_a
 		&get_taxonomy_tag_level
+		&get_taxonomy_tag_depth
 
 		&get_property
 		&get_property_with_fallbacks
@@ -89,6 +90,7 @@ BEGIN {
 
 		&canonicalize_taxonomy_tag
 		&canonicalize_taxonomy_tag_or_die
+		&exists_taxonomy_entry
 		&canonicalize_taxonomy_tag_linkeddata
 		&canonicalize_taxonomy_tag_weblink
 		&canonicalize_taxonomy_tag_link
@@ -97,6 +99,7 @@ BEGIN {
 		&display_taxonomy_tag_name
 		&display_taxonomy_tag_link
 		&get_taxonomy_tag_and_link_for_lang
+		&taxonomy_display_name
 
 		&get_tag_image
 
@@ -149,6 +152,8 @@ BEGIN {
 		&add_users_translations_to_taxonomy
 
 		&remove_stopwords_from_start_or_end_of_string
+		&remove_stopwords
+		&remove_plurals
 		&get_lc_tagid
 
 		&generate_tags_taxonomy_extract
@@ -158,6 +163,8 @@ BEGIN {
 
 		&generate_regexps_matching_taxonomy_stopwords
 		&generate_regexps_matching_taxonomy_entries
+		&get_taxonomy_entry_synonyms_regexps
+		&join_regexps_longest_first
 
 		&cmp_taxonomy_tags_alphabetically
 
@@ -167,6 +174,7 @@ BEGIN {
 
 		&get_taxonomy_tag_path
 		&get_tag_with_parents
+		&get_tag_direct_children
 
 		&get_minimal_tags_subset
 		&gen_tags_list_with_parents
@@ -313,6 +321,7 @@ To this initial list, taxonomized fields will be added by retrieve_tags_taxonomy
 
 %stopwords = ();
 %just_synonyms = ();
+
 my %just_tags = ();    # does not include synonyms that are only synonyms
 my %synonyms = ();
 %synonyms_for = ();
@@ -321,6 +330,8 @@ my %synonyms_for_extended = ();
 %translations_to = ();
 %level = ();    # level of a tag is the maximum length of the chain of children from that tag to a leaf
 my %direct_parents = ();
+# depth of a tag is the maximum length of the chain of parents from that tag to a root, computed on demand
+my %depth = ();
 my %direct_children = ();
 my %all_parents = ();
 my %root_entries = ();
@@ -726,7 +737,12 @@ sub is_a ($tagtype, $child, $parent) {
 
 =head2 get_taxonomy_tag_level ($tagtype, $tagid)
 
-Determine the taxonomy level (depth) of a tag. Higher means more specific. Returns 0 if undefined.
+Determine the taxonomy level (height) of a tag: the length of the longest chain of children
+from the tag to a leaf. Leaves have level 1, and broader tags have higher levels
+(e.g. en:plant-based-foods has a higher level than en:mueslis).
+Returns 0 if the tag is not in the taxonomy.
+
+To measure how specific a tag is, use get_taxonomy_tag_depth() instead.
 
 =head3 Arguments
 
@@ -742,6 +758,71 @@ The tag id for which we want to get the taxonomy level.
 
 sub get_taxonomy_tag_level ($tagtype, $tagid) {
 	return $level{$tagtype}{$tagid} // 0;
+}
+
+=head2 get_taxonomy_tag_depth ($tagtype, $tagid)
+
+Determine the taxonomy depth of a tag: the length of the longest chain of parents
+from the tag to a root entry. Root entries have depth 1, their children have depth 2, etc.
+If a tag has multiple direct parents, its depth is the maximum of the depths of its parents + 1.
+
+This is the counterpart of get_taxonomy_tag_level(): higher means more specific
+(e.g. en:mueslis has a higher depth than en:plant-based-foods).
+
+Depths are computed from the direct parents when first requested, and cached.
+
+=head3 Arguments
+
+=head4 $tagtype
+
+The type of the tag (e.g. categories, labels, allergens)
+
+=head4 $tagid
+
+The canonical tag id.
+
+=head3 Return value
+
+The depth of the tag, or 0 if the tag is not in the taxonomy.
+
+=cut
+
+sub get_taxonomy_tag_depth ($tagtype, $tagid) {
+	return 0 if not exists_taxonomy_tag($tagtype, $tagid);
+	return _compute_taxonomy_tag_depth($tagtype, $tagid, {});
+}
+
+=head2 _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref)
+
+Recursive helper for get_taxonomy_tag_depth(): return the depth of $tagid (1 + the maximum depth of its
+direct parents, or 1 if it has none), and store it in %depth.
+
+$path_ref is a hash of the tags on the current chain of parents, to stop on circular parents
+(they are reported as errors when the taxonomy is built).
+
+=cut
+
+sub _compute_taxonomy_tag_depth ($tagtype, $tagid, $path_ref) {
+
+	if (defined $depth{$tagtype}{$tagid}) {
+		return $depth{$tagtype}{$tagid};
+	}
+
+	my $max_parent_depth = 0;
+	$path_ref->{$tagid} = 1;
+
+	foreach my $parentid (sort keys %{$direct_parents{$tagtype}{$tagid} // {}}) {
+		# Skip circular parents
+		next if $path_ref->{$parentid};
+		my $parent_depth = _compute_taxonomy_tag_depth($tagtype, $parentid, $path_ref);
+		if ($parent_depth > $max_parent_depth) {
+			$max_parent_depth = $parent_depth;
+		}
+	}
+
+	delete $path_ref->{$tagid};
+	$depth{$tagtype}{$tagid} = $max_parent_depth + 1;
+	return $depth{$tagtype}{$tagid};
 }
 
 sub load_tags_images ($lc, $tagtype) {
@@ -768,6 +849,11 @@ sub load_tags_images ($lc, $tagtype) {
 
 # Cache the stopwords regexps to remove stopwords from strings and tagids
 my %stopwords_regexps = ();
+
+sub _invalidate_stopwords_regexps ($tagtype) {
+	delete $stopwords_regexps{$_} for grep {index($_, "$tagtype.") == 0} keys %stopwords_regexps;
+	return;
+}
 
 =head2 remove_stopwords_from_start_or_end_of_string ( $tagtype, $lc, $string )
 
@@ -929,6 +1015,43 @@ sub sanitize_taxonomy_line ($line) {
 	return $line;
 }
 
+=head2 taxonomy_display_name( $name )
+
+Turn a name loaded from a taxonomy into a name ready to be displayed to users.
+
+=head3 Arguments
+
+=head4 $name - a name (or list of names) loaded from a taxonomy
+
+=head3 Notes
+
+Taxonomy files escape the commas that are part of a name (e.g. "Fruits\, vegetables\, legumes"),
+because a plain comma separates the values of a line. sanitize_taxonomy_line() replaces those
+escaped commas by a U+201A lower comma when loading the taxonomy.
+
+The lower comma must be kept in the loaded taxonomies, as it ends up in the identifiers computed
+by get_string_id_for_lang(), but it must not be shown to users, which would display
+"Fruits‚ vegetables‚ legumes" instead of "Fruits, vegetables, legumes".
+
+Both characters are turned into "-" when computing an identifier, so replacing the lower comma by
+a plain comma does not change any identifier, nor the lookups that are keyed on them.
+
+=head3 Return values
+
+The name with the U+201A lower commas replaced by plain commas.
+
+=cut
+
+sub taxonomy_display_name ($name) {
+
+	if (defined $name) {
+		$name =~ s/\N{U+201A}/,/g;
+	}
+
+	return $name;
+
+}
+
 =head2 get_lc_tagid( $synonyms_ref, $lc, $tagtype, $tag, $warning )
 
 Search for "current tag" (tag at start of line) for a given tag
@@ -1016,7 +1139,7 @@ sub get_file_from_cache ($source, $target) {
 # e.g. if the taxonomy building algorithm or configuration has changed
 # This needs to be done also when the unaccenting parameters for languages set in Config.pm are changed
 
-my $BUILD_TAGS_VERSION = "20260806 - fix the computation of levels for parents";
+my $BUILD_TAGS_VERSION = "20261020 - faster computation of extended synonyms";
 
 sub get_from_cache ($tagtype, @files) {
 	# If the full set of cached files can't be found then returns the hash to be used
@@ -1240,14 +1363,14 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 		@tagtypes = ("countries", "origins");
 	}
 
-	# For the Open Food Facts ingredients taxonomy, concatenate additives, minerals, vitamins, nucleotides and other nutritional substances taxonomies
+	# For the Open Food Facts ingredients taxonomy, concatenate additives, minerals, vitamins, amino acids, nucleotides and other nutritional substances taxonomies
 	elsif ( ($tagtype eq "ingredients")
 		and (defined $options{product_type})
 		and (($options{product_type} eq "food") or ($options{product_type} eq "petfood")))
 	{
 		@tagtypes = (
 			"additives_classes", "additives", "minerals", "vitamins",
-			"nucleotides", "other_nutritional_substances", "ingredients"
+			"amino_acids", "nucleotides", "other_nutritional_substances", "ingredients"
 		);
 	}
 
@@ -1283,9 +1406,14 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 
 	# Concatenate taxonomy files if needed
 	my $file_path;
+	# Source file of each line of $file_path, as a list of [first line number, source file] (sorted by line number)
+	# Used to tell apart intended merges of entries from different source files (e.g. additives and ingredients)
+	# from accidental merges of entries within the same source file
+	my @source_files_line_ranges = ();
 	if ((scalar @files) == 1) {
 		# Only 1 file
 		$file_path = get_path_for_taxonomy_file($files[0]);
+		push @source_files_line_ranges, [1, $files[0]];
 	}
 	else {
 		# Multiple files
@@ -1294,18 +1422,26 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 		open(my $OUT, ">:encoding(UTF-8)", $file_path)
 			or die("Cannot write $file_path : $!\n");
 
+		my $output_lines = 0;
 		foreach my $taxonomy_file (@files) {
 			my $taxonomy_path = get_path_for_taxonomy_file($taxonomy_file);
 			open(my $IN, "<:encoding(UTF-8)", $taxonomy_path)
 				or die("Cannot open $taxonomy_path: $!\n");
 
 			print $OUT "# $taxonomy_file\n\n";
+			$output_lines += 2;
+			push @source_files_line_ranges, [$output_lines + 1, $taxonomy_file];
 
+			my $last_line = "\n";
 			while (<$IN>) {
 				print $OUT $_;
+				$output_lines++;
+				$last_line = $_;
 			}
 
 			print $OUT "\n\n";
+			# if the file does not end with a newline, the first \n terminates its last line
+			$output_lines += ($last_line =~ /\n$/) ? 2 : 1;
 			close($IN);
 		}
 
@@ -1333,6 +1469,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 	# * <lc>.strings contains an array of stop words
 	# * <lc>.orig the original lines as a string
 	$stopwords{$tagtype} = {};
+	_invalidate_stopwords_regexps($tagtype);
 	# synonyms track know synonyms and associate to their tagid, by language
 	# Note that it contains synonyms and extended synonyms
 	# tagtype -> lc -> tagid stores the lc tagid for this tagid
@@ -1353,6 +1490,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 	# eg: tagtype -> canon_tagid -> lc gives you text tag
 	$translations_to{$tagtype} = {};
 	$level{$tagtype} = {};
+	$depth{$tagtype} = {};
 	# list of parents for every tag as a hashmap (only canonical tagid)
 	# $tagtype -> $canon_tagid -> $parentid contains 1
 	$direct_parents{$tagtype} = {};
@@ -1386,9 +1524,46 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 
 		$log->debug('load_tags_taxonomy', {tagtype => $tagtype}) if $log->is_debug();
 
+		# All sources must contribute their stopwords before synonym lookups compile regexps.
+		while (<$IN>) {
+			my $line = sanitize_taxonomy_line($_);
+			next unless $line =~ /^stopwords:(\w\w):(\s*)(.*)/;
+			# stop words definition
+			my $lc = $1;
+			my $rest = $3;
+			# store an orig version as is (but spaces)
+			$stopwords{$tagtype}{$lc . ".orig"} .= "stopwords:$lc:$rest\n";
+			$line = $rest;
+			$line =~ s/^\s+//;    # normalize spaces
+			my @tags = split(/\s*,\s*/, $line);    # split on comma
+			foreach my $tag (@tags) {
+				my $tagid = get_string_id_for_lang($lc, $tag);
+				next if $tagid eq '';
+				defined $stopwords{$tagtype}{$lc} or $stopwords{$tagtype}{$lc} = [];
+				defined $stopwords{$tagtype}{$lc . ".strings"} or $stopwords{$tagtype}{$lc . ".strings"} = [];
+				# normalized version
+				push @{$stopwords{$tagtype}{$lc}}, $tagid;
+				# full text version
+				push @{$stopwords{$tagtype}{$lc . ".strings"}}, $tag;
+			}
+		}
+		seek($IN, 0, 0) or die("Cannot rewind $file_path: $!\n");
+
 		# 1st phase: read translations and synonyms
 
 		my $line_number = 0;
+
+		# line number of the first line of the block that defined each canonical tagid
+		my %canon_tagid_line_number = ();
+		# source taxonomy file of a line of $file_path, and line number in this source file
+		my $get_source_file_and_line = sub ($n) {
+			my ($start, $source_file) = @{$source_files_line_ranges[0]};
+			foreach my $range_ref (@source_files_line_ranges) {
+				last if $range_ref->[0] > $n;
+				($start, $source_file) = @$range_ref;
+			}
+			return ($source_file, $n - $start + 1);
+		};
 
 		while (<$IN>) {
 
@@ -1403,33 +1578,14 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 			}
 
 			# handle lines of comments
-			next if ($line =~ /^\#/);
+			next if ($line =~ /^\#/ or $line =~ /^stopwords:/);
 
 			#print "new_line: $line\n";
 			if ($line =~ /^</) {
 				# Parent
 				# Ignore in first pass as it may be a synonym, or a translation, for the canonical parent
 			}
-			elsif ($line =~ /^stopwords:(\w\w):(\s*)(.*)/) {
-				# stop words definition
-				my $lc = $1;
-				my $rest = $3;
-				# store an orig version as is (but spaces)
-				$stopwords{$tagtype}{$lc . ".orig"} .= "stopwords:$lc:$rest\n";
-				$line = $rest;
-				$line =~ s/^\s+//;    # normalize spaces
-				my @tags = split(/\s*,\s*/, $line);    # split on comma
-				foreach my $tag (@tags) {
-					my $tagid = get_string_id_for_lang($lc, $tag);
-					next if $tagid eq '';
-					defined $stopwords{$tagtype}{$lc} or $stopwords{$tagtype}{$lc} = [];
-					defined $stopwords{$tagtype}{$lc . ".strings"} or $stopwords{$tagtype}{$lc . ".strings"} = [];
-					# normalized version
-					push @{$stopwords{$tagtype}{$lc}}, $tagid;
-					# full text version
-					push @{$stopwords{$tagtype}{$lc . ".strings"}}, $tag;
-				}
-			}
+
 			elsif ($line =~ /^(synonyms:)?(\w\w):(.*)/) {
 				# line with regular entry or a synonyms entry
 				my $qualifier = $1;    # eventual synonyms prefix
@@ -1460,8 +1616,36 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 					foreach my $tag2 (@tags) {
 
 						my $tag = $tag2;
-						my $possible_canon_tagid = get_lc_tagid($synonyms{$tagtype}, $lc, $tagtype, $tag, "");
+						# Normalized search variants must not merge distinct declared concepts.
+						my $possible_canon_tagid = $synonyms{$tagtype}{$lc}{get_string_id_for_lang($lc, $tag)};
 						if ((not defined $canon_tagid) and (defined $possible_canon_tagid)) {
+							# Merging entries is intended when they come from different source files
+							# (e.g. an additive that is also listed in ingredients.txt), but merging two
+							# entries of the same source file is almost always an accidental duplicate synonym
+							my $existing_canon_tagid = $translations_from{$tagtype}{"$lc:$possible_canon_tagid"}
+								// "$lc:$possible_canon_tagid";
+							my $existing_line_number = $canon_tagid_line_number{$existing_canon_tagid};
+							if (defined $existing_line_number) {
+								my ($source_file, $source_line_number) = $get_source_file_and_line->($line_number);
+								my ($existing_source_file, $existing_source_line_number)
+									= $get_source_file_and_line->($existing_line_number);
+								if ($source_file eq $existing_source_file) {
+									my $msg;
+									if ("$lc:$lc_tagid" eq $existing_canon_tagid) {
+										# same entry defined twice: the blocks are merged, it is less harmful
+										$msg
+											= "WARNING - duplicate_entry - $source_file - entry $lc:$lc_tagid (line $source_line_number)"
+											. " is defined again, it is merged with the entry at line $existing_source_line_number\n";
+									}
+									else {
+										$msg
+											= "WARNING - synonym_merge - $source_file - entry $lc:$lc_tagid (line $source_line_number)"
+											. " is merged into entry $existing_canon_tagid (line $existing_source_line_number)"
+											. " because they share the $lc synonym \"$tag\"\n";
+									}
+									print STDERR $msg;
+								}
+							}
 							$canon_tagid = "$lc:" . $possible_canon_tagid;
 							$lc_tagid = $possible_canon_tagid;
 							# we already have a canon_tagid $canon_tagid for the tag
@@ -1481,6 +1665,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 				if (not defined $canon_tagid) {
 					# this is the first entry for the block, so it defines the canonical tagid
 					$canon_tagid = "$lc:$lc_tagid";
+					$canon_tagid_line_number{$canon_tagid} //= $line_number;
 					# print STDERR "new canon_tagid: $canon_tagid\n";
 					if ((defined $qualifier) and ($qualifier eq 'synonyms:')) {
 						# register that it's just a synonym
@@ -1525,8 +1710,6 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 					if (
 							(defined $synonyms{$tagtype}{$lc}{$tagid})
 						and ($synonyms{$tagtype}{$lc}{$tagid} ne $lc_tagid)
-						# for additives, E101 contains synonyms that corresponds to E101(i) etc.   Make E101(i) override E101.
-						and (not($tagtype eq 'additives'))
 						# we have some exception when we merge packaging shapes and materials
 						# in packaging
 						and (not($tagtype eq 'packaging'))
@@ -1655,9 +1838,12 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 
 			foreach my $lc (sort keys %{$synonyms{$tagtype}}) {
 
-				# this list will contain all tags that are possible synonyms
+				# this hash will contain all tags that are possible synonyms
 				# that are smaller than current tag and that we may substitute in it
-				my @smaller_synonyms = ();
+				# the value is the rank of the tag in the sort order below,
+				# so that candidates are tried in the same order as they were added
+				my %smaller_synonyms = ();
+				my $smaller_synonyms_rank = 0;
 
 				# synonyms don't support non roman languages at this point
 				next if ($lc eq 'ar');
@@ -1685,15 +1871,30 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 					if (scalar @{$synonyms_for{$tagtype}{$lc}{$lc_tagid1}} > 1) {
 						# limit length of synonyms for performance
 						if (length($tagid) < (30 / $pass)) {
-							push @smaller_synonyms, $tagid;
+							$smaller_synonyms{$tagid} = $smaller_synonyms_rank++;
 							#print "$tagid (canon: $lc_tagid1) has other synonyms\n";
 						}
 					}
 
-					# try each candidate synonyms
-					foreach my $tagid2 (@smaller_synonyms) {
+					# A smaller synonym can only be substituted if it matches whole words of $tagid
+					# so instead of testing all smaller synonyms, we look up each sequence of consecutive words
+					# (tagids never start or end with a dash, and never contain 2 consecutive dashes)
+					my @words = split(/-/, $tagid);
+					next if @words < 2;
+					my %candidates = ();
+					for (my $i = 0; $i <= $#words; $i++) {
+						my $words_sequence = $words[$i];
+						for (my $j = $i; $j <= $#words; $j++) {
+							$words_sequence .= '-' . $words[$j] if $j > $i;
+							last if length($words_sequence) > $max_length;    # avoid generating long strings
+							if (exists $smaller_synonyms{$words_sequence}) {
+								$candidates{$words_sequence} = $smaller_synonyms{$words_sequence};
+							}
+						}
+					}
 
-						last if length($tagid2) > $max_length;    # avoid generating long strings
+					# try each candidate synonyms
+					foreach my $tagid2 (sort {$candidates{$a} <=> $candidates{$b}} keys %candidates) {
 
 						# try to avoid looping:
 						# e.g. bio, agriculture biologique, biologique -> agriculture bio -> agriculture agriculture biologique etc.
@@ -1808,6 +2009,7 @@ sub build_tags_taxonomy ($tagtype, $publish) {
 					}
 
 					$tagid2 = remove_plurals($lc, $tagid2);
+					next if $tagid2 eq "";
 
 					if (not defined $synonyms{$tagtype}{$lc}{$tagid2}) {
 						# this is a new synonym, add it using same canonical tagid
@@ -2627,6 +2829,7 @@ sub retrieve_tags_taxonomy ($tagtype, $die_if_taxonomy_cannot_be_loaded = 0) {
 
 	$loaded_taxonomies{$tagtype} = 1;
 	$stopwords{$tagtype} = $taxonomy_ref->{stopwords};
+	_invalidate_stopwords_regexps($tagtype);
 	$synonyms{$tagtype} = $taxonomy_ref->{synonyms};
 	$synonyms_for{$tagtype} = $taxonomy_ref->{synonyms_for};
 	$synonyms_for_extended{$tagtype} = $taxonomy_ref->{synonyms_for_extended};
@@ -2639,6 +2842,7 @@ sub retrieve_tags_taxonomy ($tagtype, $die_if_taxonomy_cannot_be_loaded = 0) {
 	$translations_to{$tagtype} = $taxonomy_ref->{translations_to};
 	$level{$tagtype} = $taxonomy_ref->{level};
 	$direct_parents{$tagtype} = $taxonomy_ref->{direct_parents};
+	$depth{$tagtype} = {};
 	$direct_children{$tagtype} = $taxonomy_ref->{direct_children};
 	$all_parents{$tagtype} = $taxonomy_ref->{all_parents};
 	$root_entries{$tagtype} = $taxonomy_ref->{root_entries};
@@ -2811,6 +3015,9 @@ sub init_taxonomies($die_if_some_taxonomies_cannot_be_loaded = 0) {
 	}
 
 	foreach my $taxonomyid (@ProductOpener::Config::taxonomy_fields) {
+		# Taxonomies are loaded when Tags.pm is loaded, and then again by load_data():
+		# skip the ones that are already loaded (taxonomies that failed to load are retried)
+		next if $loaded_taxonomies{$taxonomyid};
 		$log->info("loading taxonomy $taxonomyid");
 		retrieve_tags_taxonomy($taxonomyid, $die_if_some_taxonomies_cannot_be_loaded);
 	}
@@ -2970,6 +3177,18 @@ sub get_tag_with_parents ($tagtype, $tagid) {
 	}
 
 	return @tag_with_parents;
+}
+
+=head2 get_tag_direct_children ($tagtype, $tagid)
+
+Given a canonical tagid, return the list of its direct children, in alphabetical order of their ids.
+
+=cut
+
+sub get_tag_direct_children ($tagtype, $tagid) {
+
+	my @children = sort keys %{$direct_children{$tagtype}{$tagid} // {}};
+	return @children;
 }
 
 sub gen_ingredients_tags_hierarchy_taxonomy ($tag_lc, $tags_list) {
@@ -3630,6 +3849,43 @@ sub canonicalize_taxonomy_tag_or_die ($tag_lc, $tagtype, $tag) {
 	return $tagid;
 }
 
+=head2 exists_taxonomy_entry ($tag_lc, $tagtype, $tag)
+
+Check if a string matches an entry (name or synonym) of a taxonomy.
+
+e.g. exists_taxonomy_entry("nl", "ingredients", "tarwezemelen") returns 1
+
+=head3 Arguments
+
+=head4 $tag_lc
+
+The language of the string.
+
+=head4 $tagtype
+
+The type of the tag (e.g. categories, labels, ingredients)
+
+=head4 $tag
+
+The string that we want to match to an entry.
+
+=head3 Return value
+
+1 if the string matches an existing taxonomy entry, 0 otherwise.
+
+Words that are only listed in a "synonyms:" group (e.g. "synonyms:sv: fullkorn" for en:wholemeal)
+are not entries: 0 is returned for them.
+
+Note: we do not use the $exists_in_taxonomy_ref parameter of canonicalize_taxonomy_tag(),
+as it is set to 1 for words of "synonyms:" groups in languages other than the one of the canonical id.
+
+=cut
+
+sub exists_taxonomy_entry ($tag_lc, $tagtype, $tag) {
+
+	return exists_taxonomy_tag($tagtype, canonicalize_taxonomy_tag($tag_lc, $tagtype, $tag)) ? 1 : 0;
+}
+
 =head2 canonicalize_taxonomy_tag ($tag_lc, $tagtype, $tag, $exists_in_taxonomy_ref = undef)
 
 Canonicalize a string to check if matches an entry in a taxonomy
@@ -4276,7 +4532,8 @@ sub display_taxonomy_tag ($target_lc, $tagtype, $tag) {
 	#$log->debug("display_taxonomy_tag",
 	#	{target_lc => $target_lc, tagtype => $tagtype, tag => $tag, tagid => $tagid, display => $display});
 
-	return $display;
+	# The U+201A lower commas are markers used when loading the taxonomy, they should not be displayed
+	return taxonomy_display_name($display);
 
 }
 
@@ -4652,33 +4909,84 @@ The taxonomy id for the allergen, or the original ingredient if no allergen was 
 
 sub canonicalize_allergens_taxonomy_tag($ingredients_lc, $ingredient_or_allergen) {
 
-	# Check if $ingredient_or_allergen is in the allergen taxonomy
-	my $allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
-	if (exists_taxonomy_tag("allergens", $allergenid)) {
-		return $allergenid;
+	# First try the complete input and common label clarifications such as
+	# "Milk (including lactose)" or "gluten-containing cereals: wheat".
+	my @candidate_phrases = ($ingredient_or_allergen);
+	my $base_phrase = $ingredient_or_allergen;
+	if ($base_phrase =~ s/\s*[:(].*$//) {
+		push @candidate_phrases, $base_phrase;
 	}
-	else {
-		# Check if $ingredient_or_allergen is in the ingredients taxonomy and has an inherited allergens:en: property
-		my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $ingredient_or_allergen);
-		my $allergens = get_inherited_property("ingredients", $ingredient_id, "allergens:en");
-		if (defined $allergens) {
-			if ($allergens =~ /,/) {
-				# Currently we support only 1 allergen for a single ingredient
-				$log->warn(
-					"canonicalize_allergens_taxonomy_tag - multiple allergens for ingredient",
-					{ingredient_or_allergen => $ingredient_or_allergen, allergens => $allergens}
-				);
-				$allergens = $`;
+
+	foreach my $phrase (@candidate_phrases) {
+		my $allergenid = _allergen_id_for_taxonomy_phrase($ingredients_lc, $phrase, $ingredient_or_allergen);
+		return $allergenid if defined $allergenid;
+	}
+
+	# Check if any candidate phrase is already a known ingredient that has no allergen property (e.g. "cocoa butter").
+	foreach my $phrase (@candidate_phrases) {
+		my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $phrase);
+		if (exists_taxonomy_tag("ingredients", $ingredient_id)) {
+			return canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
+		}
+	}
+
+	# Some users enter a description around a known ingredient, e.g. Czech
+	# wheat flour wording. Match whole taxonomy words inside that description,
+	# but leave conjunctions to the caller so separate allergens can still split.
+	my $text
+		= Encode::is_utf8($ingredient_or_allergen)
+		? $ingredient_or_allergen
+		: Encode::decode_utf8($ingredient_or_allergen);
+
+	if ($text
+		!~ /\b(?:and|und|et|a|y|e|ja|og|en|no|not|none|without|free|sans|aucun|aucune|kein|keine|ohne|bez|\x{17E}\x{E1}dn[\x{FD}\x{E1}\x{E9}])\b/i
+		)
+	{
+		my @words = $text =~ /([\p{L}\p{N}-]+)/g;
+		my $max_length = scalar(@words) - 1;
+		$max_length = 4 if $max_length > 4;
+		for (my $phrase_length = $max_length; $phrase_length >= 2; $phrase_length--) {
+			my %candidate_allergens;
+			for (my $start = 0; $start + $phrase_length <= scalar(@words); $start++) {
+				my $phrase = join(" ", @words[$start .. $start + $phrase_length - 1]);
+				my $allergenid = _allergen_id_for_taxonomy_phrase($ingredients_lc, $phrase, $ingredient_or_allergen);
+				$candidate_allergens{$allergenid} = 1 if defined $allergenid;
 			}
-			$allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $allergens);
-			if (exists_taxonomy_tag("allergens", $allergenid)) {
-				return $allergenid;
+			if (keys %candidate_allergens == 1) {
+				return (keys %candidate_allergens)[0];
+			}
+			elsif (keys %candidate_allergens > 1) {
+				last;
 			}
 		}
 	}
 
 	# If we did not recognize the allergen, return the allergen id
-	return $allergenid;
+	return canonicalize_taxonomy_tag($ingredients_lc, "allergens", $ingredient_or_allergen);
+}
+
+sub _allergen_id_for_taxonomy_phrase ($ingredients_lc, $phrase, $original_input) {
+	# Check if the phrase is in the allergen taxonomy.
+	my $allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $phrase);
+	return $allergenid if exists_taxonomy_tag("allergens", $allergenid);
+
+	# Otherwise, check whether it is an ingredient with an inherited allergen property.
+	my $ingredient_id = canonicalize_taxonomy_tag($ingredients_lc, "ingredients", $phrase);
+	my $allergens = get_inherited_property("ingredients", $ingredient_id, "allergens:en");
+	if (defined $allergens) {
+		if ($allergens =~ /,/) {
+			# Currently we support only 1 allergen for a single ingredient
+			$log->warn(
+				"canonicalize_allergens_taxonomy_tag - multiple allergens for ingredient",
+				{ingredient_or_allergen => $original_input, allergens => $allergens}
+			);
+			$allergens = $`;
+		}
+		$allergenid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $allergens);
+		return $allergenid if exists_taxonomy_tag("allergens", $allergenid);
+	}
+
+	return;
 }
 
 sub add_user_translation ($tag_lc, $tagtype, $user, $from, $to) {
@@ -4888,6 +5196,101 @@ sub generate_regexps_matching_taxonomy_stopwords ($taxonomy) {
 	return $result_ref;
 }
 
+=head2 get_taxonomy_entry_synonyms_regexps($taxonomy, $tagid, $language, $options_ref)
+
+Create regular expressions that match the synonyms of one taxonomy entry in one language.
+
+=head3 Arguments
+
+=head4 $taxonomy
+
+The type of the tag (e.g. categories, labels, allergens)
+
+=head4 $tagid
+
+The canonical id of the entry (e.g. en:coffee)
+
+=head4 $language
+
+The language of the synonyms (e.g. en, or xx for language-independent synonyms)
+
+=head4 $options_ref
+
+A reference to a hash to enable options to indicate how to match:
+
+- add_simple_plurals : in some languages, like French, we will allow an extra "s" at the end of entries
+- add_simple_singulars: same with removing the "s" at the end of entries
+- match_space_with_dash: spaces or dashes in entries will match either a space or a dash (e.g. "South America" will match "South-America")
+- loose_separators: runs of spaces, dashes and apostrophes in entries will match any run of whitespace, dashes
+  and apostrophes, or nothing (e.g. "l'eau" will match "l' eau", "l eau" and "leau")
+
+=head3 Return values
+
+A list of regular expressions (strings), one for each synonym, in the order of the synonyms (the first synonym
+is the main translation), each followed by its unaccented variant if it is different.
+
+The list is empty if the entry has no synonyms in that language.
+
+=cut
+
+sub get_taxonomy_entry_synonyms_regexps ($taxonomy, $tagid, $language, $options_ref = {}) {
+
+	my @regexps = ();
+
+	foreach my $synonym (get_taxonomy_tag_synonyms($language, $taxonomy, $tagid)) {
+
+		# Escape some characters
+		my $regexp = regexp_escape($synonym);
+
+		if ($options_ref->{add_simple_singulars}) {
+			if ($regexp =~ /s$/) {
+				# match entry without final s
+				$regexp =~ s/s$/\(\?:s\?\)/;
+			}
+		}
+
+		if ($options_ref->{add_simple_plurals}) {
+			if ($regexp !~ /s$/) {
+				# match entry with additional final s
+				$regexp =~ s/$/\(\?:s\?\)/;
+			}
+		}
+
+		if ($options_ref->{match_space_with_dash}) {
+			# Make spaces match dashes and the reverse
+			$regexp =~ s/( |-)/\(\?: \|-\)/g;
+		}
+
+		if ($options_ref->{loose_separators}) {
+			# Make runs of spaces, dashes and apostrophes match any run of them, or nothing
+			$regexp =~ s/[ \-'’]+/[\\s\\-'’]*/g;
+		}
+
+		push @regexps, $regexp;
+
+		if ((my $unaccented_regexp = unac_string_perl($regexp)) ne $regexp) {
+			push @regexps, $unaccented_regexp;
+		}
+	}
+
+	return @regexps;
+}
+
+=head2 join_regexps_longest_first(@regexps)
+
+Join regular expressions (strings) in one regular expression that tries the longest ones first,
+so that the longest strings are matched.
+
+=head3 Return values
+
+A string with the regular expressions separated by |, sorted by decreasing length, then alphabetically.
+
+=cut
+
+sub join_regexps_longest_first (@regexps) {
+	return join('|', sort {(length $b <=> length $a) || ($a cmp $b)} @regexps);
+}
+
 =head2 generate_regexps_matching_taxonomy_entries($taxonomy, $return_type, $options_ref)
 
 Create regular expressions that will match entries of a taxonomy.
@@ -4914,6 +5317,8 @@ A reference to a hash to enable options to indicate how to match:
 - add_simple_singulars: same with removing the "s" at the end of entries
 - match_space_with_dash: spaces or dashes in entries will match either a space or a dash (e.g. "South America" will match "South-America")
 
+See get_taxonomy_entry_synonyms_regexps() for all options.
+
 =cut
 
 sub generate_regexps_matching_taxonomy_entries ($taxonomy, $return_type, $options_ref) {
@@ -4938,48 +5343,25 @@ sub generate_regexps_matching_taxonomy_entries ($taxonomy, $return_type, $option
 
 			defined $synonyms_regexps{$language} or $synonyms_regexps{$language} = [];
 
-			# the synonyms below also contain the main translation as the first entry
-			# (3rd element of the pairs below), used to deterministically pick the
-			# entry that keeps a synonym listed for several entries
+			# the synonyms regexps also contain the regexps of the main translation first (first synonym, and
+			# its unaccented variant), used to deterministically pick the entry that keeps a synonym listed
+			# for several entries (3rd element of the triplets below)
+			my @regexps = get_taxonomy_entry_synonyms_regexps($taxonomy, $tagid, $language, $options_ref);
+			next if not @regexps;
+			my %main_translation_regexps = map {$_ => 1} ($regexps[0], unac_string_perl($regexps[0]));
 
-			my $is_main_translation = 1;
+			push @{$synonyms_regexps{$language}}, map {[$tagid, $_, $main_translation_regexps{$_} ? 1 : 0]} @regexps;
+		}
+	}
 
-			foreach my $synonym (get_taxonomy_tag_synonyms($language, $taxonomy, $tagid)) {
-
-				# Escape some characters
-				$synonym = regexp_escape($synonym);
-
-				if ($options_ref->{add_simple_singulars}) {
-					if ($synonym =~ /s$/) {
-						# match entry without final s
-						$synonym =~ s/s$/\(\?:s\?\)/;
-					}
-				}
-
-				if ($options_ref->{add_simple_plurals}) {
-					if ($synonym !~ /s$/) {
-						# match entry with additional final s
-						$synonym =~ s/$/\(\?:s\?\)/;
-					}
-				}
-
-				if ($options_ref->{match_space_with_dash}) {
-					# Make spaces match dashes and the reverse
-					$synonym =~ s/( |-)/\(\?: \|-\)/g;
-				}
-
-				push @{$synonyms_regexps{$language}}, [$tagid, $synonym, $is_main_translation];
-
-				if ((my $unaccented_synonym = unac_string_perl($synonym)) ne $synonym) {
-					push @{$synonyms_regexps{$language}}, [$tagid, $unaccented_synonym, $is_main_translation];
-				}
-				$is_main_translation = 0;
-			}
-
-			# Add xx entries
-			if (($options_ref->{include_xx}) and ($language ne 'xx') and (defined $synonyms_regexps{"xx"})) {
-				push @{$synonyms_regexps{$language}}, @{$synonyms_regexps{"xx"}};
-			}
+	# Add xx entries to all other languages
+	# This needs to be done once all entries have been processed: entries are iterated in hash order,
+	# so adding xx synonyms while iterating would only add the xx synonyms of the entries processed so far.
+	# e.g. a language with only 1 translated unit would randomly miss the xx unit "g"
+	if (($options_ref->{include_xx}) and (defined $synonyms_regexps{"xx"})) {
+		foreach my $language (keys %synonyms_regexps) {
+			next if $language eq 'xx';
+			push @{$synonyms_regexps{$language}}, @{$synonyms_regexps{"xx"}};
 		}
 	}
 
@@ -4998,10 +5380,7 @@ sub generate_regexps_matching_taxonomy_entries ($taxonomy, $return_type, $option
 	# We want to match the longest strings first
 	if ($return_type eq 'unique_regexp') {
 		foreach my $language (keys %synonyms_regexps) {
-			$result_ref->{$language} = join('|',
-				map {$_->[1]}
-					sort {(length $b->[1] <=> length $a->[1]) || ($a->[1] cmp $b->[1])}
-					@{$synonyms_regexps{$language}});
+			$result_ref->{$language} = join_regexps_longest_first(map {$_->[1]} @{$synonyms_regexps{$language}});
 		}
 	}
 	elsif ($return_type eq 'list_of_regexps') {

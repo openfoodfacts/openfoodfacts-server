@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="no-js" lang="zh-TW">
+<html class="no-js" lang="zh">
   <head>
     <meta charset="UTF-8" />
 
@@ -20,7 +20,7 @@
     />
     <meta
       property="og:description"
-      content="Open Food Facts 是世界上最大的免費開放食品資料庫。 我們認為，有關我們吃什麼的資訊是公眾感興趣的資訊。"
+      content="Open Food Facts 是世界上最大的免費開放食品資料庫。我們認為，有關我們吃什麼的資訊是公眾感興趣的資訊。"
     />
     <link rel="manifest" href="/cgi/manifest.pl" />
     <link
@@ -53,41 +53,15 @@
       href="/cgi/css.pl"
     />
     <link
-      rel="stylesheet"
-      href="https://static.openfoodfacts.org/css/dist/jqueryui/themes/base/jquery-ui.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"
-      integrity="sha384-HIipfSYbpCkh5/1V87AWAeR5SUrNiewznrUrtNz1ux4uneLhsAKzv/0FnMbj3m6g"
-      crossorigin="anonymous"
-    />
-    <link
       rel="search"
       href="https://en.openfoodfacts.org/cgi/opensearch.pl"
       type="application/opensearchdescription+xml"
       title="Open Food Facts"
     />
-    <style media="all">
-      .show-when-logged-in {
-        display: none;
-      }
-      .reason img {
-        height: 100px;
-      }
-      p {
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-      }
-      .wrapper {
-        background-image: url("https://static.openfoodfacts.org/images/misc/2023-donation/background.png");
-        background-size: contain;/**/
-        background-repeat: no-repeat;/**/
-        background-size: 100% 100%;
-        z-index: 0;
-      }
-    </style>
-    <script src="https://static.openfoodfacts.org/js/dist/jquery.js"></script>
+    <link
+      rel="stylesheet"
+      href="/css/donate.css"
+    />
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -97,6 +71,7 @@
   _paq.push(["setDomains", ["*.openfoodfacts.org"]]);
   _paq.push(["setDoNotTrack", true]);
   _paq.push(["disableCookies"]);
+  _paq.push(['enableHeartBeatTimer']);
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
@@ -112,30 +87,8 @@
   </head>
   <body>
     <div class="wrapper">
-    <div class="hide-for-large-up text-center">
-      <img
-        src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
-        width="178"
-        height="156"
-        alt="Open Food Facts logo"
-      />
-    </div>
-
-    <div class="hide-for-medium hide-for-large-up text-center">
-      <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.4rem;">
-        <h3>請幫我們募集2026年預算！</h3>
-        <p>
-          Open Food Facts 是食品業裏 100 % 不收費的獨立個體。 
-          我們懇求您的協助來支持我們繼續發展成長
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="row"
-      style="width: 100%; margin-left: auto; margin-right: auto; max-width: initial; margin-top:10px;"
-    >
-      <div class="columns large-2 hide-for-medium hide-for-small text-center">
+    <div id="donate-v2">
+      <div class="donate-logo text-center">
         <img
           src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg"
           width="178"
@@ -143,103 +96,104 @@
           alt="Open Food Facts logo"
         />
       </div>
-
-      <div
-        class="columns medium-6 large-5 xlarge-6 xxlarge-7 hide-for-small"
-      >
-
-        <div class="panel callout" style="padding-top: 1rem; padding-bottom: 1rem; margin-bottom: 0.8rem;">
-          <h3>請幫助我們籌集資金，用於 Open Food Facts 2026 年預算！</h3>
-          <p>
-            Open Food Facts 是 100% 免費且獨立於食品業界的組織。 
-            我們需要您的協助來支持專案持續發展與成長。
-          </p>
+      <div class="donate-grid">
+        <div class="donate-intro">
+          <h1>讓所有人都能免費使用食品資料庫。</h1>
+          <span class="donate-need-tpl" hidden>我們仍需要 {amount}來完成 2026 年！</span>
+          <p class="donate-lead">Open Food Facts is a non-profit. For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). For French residents, 66% of the amount of your donations is deductible from your taxes (up to 20% of your taxable income). Thus a monthly donation of € 10 is € 3.40 (€ 40.80 per year). 無廣告，無財團資助。 460萬項產品、300多個應用程式和100多篇學術論文皆仰賴它，並由志工共同維持其開放。您的捐款將專款用於伺服器與一位工程師的開銷，絕無其他。</p>
         </div>
-
-        <h3>為什麼要捐款給 Open Food Facts？</h3>
-        <p>
-          Open Food Facts 是「食品界的維基百科」，是全球最大的免費且開放的食品資料庫。
-          我們創立 Open Food Facts 是因為我們相信有關我們所吃食物的資訊關乎公眾利益，必須公開、免費且向所有人開放。
-        </p>
-
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <div class="flex-video">
-            <iframe width="420" height="315" src="https://www.youtube.com/embed/W5pOjx6ycX4" 
-            title="YouTube 影片播放器" frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen></iframe>
+        <div class="donate-meter" hidden>
+          <div class="donate-meter-amount"><b>{raised}</b> <span>已籌得（2026年目標 {goal}）</span></div>
+          <div class="donate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="donate-bar-fill"></div></div>
+          <div class="donate-meter-foot"><span>目前已有 <b>{count} 位支持者</b></span><span>{percent}% &middot; 截至2027年1月31日</span></div>
+        </div>
+        <div class="donate-form">
+          <div class="donate-form-head"><span>支持 Open Food Facts</span><span>安全</span></div>
+          <div class="donate-form-body">
+            <div class="donate-iv">
+              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">每月</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">每年</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">單次</button>
             </div>
-          </div>
-          <div class="reason small-12 large-6 columns">
-            <p>
-              當我們創立 Open Food Facts 時，我們明確選擇成為 <strong>完全非營利</strong> 的組織，透過 
-              <b>無償奉獻我們所有的勞動成果來最大化影響力</b>。 我們也做出明確決定，
-              完全 <b>獨立於食品產業</b>，因此絕不接受任何可能危及我們使命的資助。
-            </p>
-            <p>
-              我們需要您的協助來繼續營運並擴大 Open Food Facts。 請考慮捐款以守護並維持 Open Food Facts 的運作。
-            </p>
-            <p>非常感謝您的支持，<br/>
-              Anca、Éloïse、Florence、Léonore、Marie、Christian、Ludovic、 
-              Sébastien、Vincent 以及全體 Open Food Facts 團隊敬上。
-            </p>
+            <div class="donate-tiers" data-tier-set="recurring">
+              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small>每月可支援 750 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">最多人選擇</span>&euro;5<small>每月可支援 1,250 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>每月可支援 2,500 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相當於每月一整天的伺服器費用</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="yearly" hidden>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>相當於一整天的伺服器費用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">最多人選擇</span>&euro;50<small>可支援 12,500 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>可支援 25,000 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>可支援 50,000 次查詢</small></button>
+            </div>
+            <div class="donate-tiers" data-tier-set="once" hidden>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>可支援 1,250 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small>可支援 2,500 次查詢</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false"><span class="donate-pop">推薦</span>&euro;20<small>相當於一整天的伺服器費用</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>可支援 12,500 次查詢</small></button>
+            </div>
+            <div class="donate-orow">
+              <label for="donate-other-input" hidden>其他金額</label>
+              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="其他金額" />
+              <label for="donate-cur" hidden>幣別</label>
+              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
+            </div>
+            <p class="donate-other-min" hidden>最低 {amount}</p>
+            <span class="donate-pay-tpl" data-interval="1 M" hidden>每月捐贈 {amount}，透過</span>
+            <span class="donate-pay-tpl" data-interval="1 Y" hidden>每年捐贈 {amount}，透過</span>
+            <span class="donate-pay-tpl" data-interval="1 T" hidden>捐贈 {amount}，透過</span>
+            <span class="donate-next-tpl" data-currency="eur" hidden>使用信用卡、PayPal、iDEAL 或 Wero 繼續</span>
+            <span class="donate-next-tpl" data-currency="usd" hidden>使用信用卡或 PayPal 繼續</span>
+            <div class="donate-pay-label"></div>
+            <div class="donate-slot">
+              <script type="module" src="https://donorbox.org/widgets.js" async></script>
+              <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+              <noscript>
+                <p>The donation form is being loaded.<br>You can also access it by <a href="https://donorbox.org/help-open-food-facts-stay-afloat">clicking here</a>.</p>
+              </noscript>
+            </div>
+            <p class="donate-next-note">下一步：填寫您的姓名與電子郵件，接著前往付款頁面，該頁面也支援 Bancontact、Revolut Pay、Amazon Pay 及 SEPA。</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">可隨時取消。</span> 收據將以電子郵件寄送。</p>
           </div>
         </div>
-        <div class="reasons row">
-          <div class="reason small-12 large-6 columns">
-            <h3>您的捐款將用於何處</h3>
-
-            <p>
-              <strong>技術開發：</strong> 開發、維護伺服器以保持資料庫穩定成長，並為 Open Food Facts 行動應用程式與網站新增強大實用的功能。
-            </p>
-
-            <p>
-              <strong>團隊與社群專案：</strong> 為 Open Food Facts 社群提供最好的支援，與科學研究人員密切合作，並確保我們的食品數據對大眾健康、環境永續與社會產生最大的正面影響。
-            </p>
+        <div class="donate-photo">
+          <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="The Open Food Facts team" />
+          <div class="donate-photo-cap">
+            <b>The people behind it</b>
+            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
           </div>
-          <div class="small-12 large-6 columns">
-            <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg"
-                 alt="上次在巴黎會面"
-            >
+          <div class="donate-trust">
+            <span>自2012年成立的非營利組織</span>
+            <span>財務報表每年公開</span>
+            <span>在法國可享稅務減免</span>
           </div>
         </div>
-
-
-      </div>
-
-      <div class="columns small-12 medium-6 large-5 xlarge-4 xxlarge-3 text-center">
-        <div style="max-width:425px">
-          <script type="module" src="https://donorbox.org/widgets.js" async></script>
-          <dbox-widget campaign="help-open-food-facts-stay-afloat" type="donation_form" enable-auto-scroll="true"></dbox-widget>
-          <noscript>
-            <p>捐款表格正在載入。<br>您也可以<a href="https://donorbox.org/help-open-food-facts-stay-afloat">點擊此處</a>訪問。</p>
-          </noscript>
-
-          <div class="text-center">
-            <img src="https://static.openfoodfacts.org/images/misc/2023-donation/join-the-food-rev.png"
-                 alt="加入這場食物革命！" style="margin-top: -15%; margin-bottom: -20%; width:80%"
-            >
-            <!-- 
-            <h3>Where your donation goes</h3>
-
-            <p>
-              <strong>Technology:</strong> Development, maintenance, servers to keep the
-              database growing and to add cool new features to the Open Food
-              Facts mobile app and web site.
-            </p>
-
-            <p>
-              <strong>People and projects:</strong> To give our best support to the Open
-              Food Facts community, to work with researchers, and to make our
-              food products data have the biggest impact on our health, our
-              planet, and society.
-            </p -->
+        <div class="donate-section-buys">
+          <h3>您的捐款用途</h3>
+          <div class="donate-buys">
+            <div class="donate-buy"><b>&euro;3 / 月</b><span>維持每月 750 次食品查詢順暢運作</span></div>
+            <div class="donate-buy"><b>&euro;5 / 月</b><span>支援 1,250 次查詢，最常見的贊助額度</span></div>
+            <div class="donate-buy"><b>&euro;20</b><span>負擔整個資料庫一整天的伺服器開銷</span></div>
+          </div>
+        </div>
+        <div class="donate-section-budget">
+          <h3>170,000&nbsp;&euro; 預算規劃</h3>
+          <div class="donate-budget">伺服器與基礎架構、一位全職工程師、軟體訂閱費用。財務狀況每年公開。</div>
+        </div>
+        <div class="donate-section-faq">
+          <h3>常見問題</h3>
+          <div class="donate-faq">
+            <p><b>可以扣稅嗎？</b> 在法國享有66%的稅額扣抵。收據將以電子郵件寄發。</p>
+            <p><b>可以隨時停止每月定期定額贊助嗎？ </b> 可以，每封收據郵件中皆附有終止連結。</p>
+            <p><b>捐款由誰接收？ </b> 由 Open Food Facts 非營利協會接收。絕無食品工業或企業財團介入。</p>
+            <p><b>我已經捐過款了。 </b> 非常感謝您的慷慨支持！<button type="button" class="donate-link donate-hide-ask">一年內隱藏此提示</button><span class="donate-hide-ask-note" hidden>已隱藏一年。感謝您！ </span></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <script src="/js/donate.js"></script>
+    </div>
 
   </body>
 </html>

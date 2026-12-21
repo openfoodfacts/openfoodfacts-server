@@ -1,11 +1,23 @@
 {
   "type": "card",
+  [% IF knowledge_panels_options.activate_knowledge_panels_ingredients_nutrition_first %]
+  "expanded": false,
+  [% ELSE %]
   "expanded": true,
+  [% END %]
   "topics": ["product"],
   "title_element": {
     "title": "[% edq(lang('product_information')) %]"
   },
   "elements": [
     [% INCLUDE "api/knowledge-panels/product/product_tags_panels.tt.json" %]
+    [% FOREACH panel_id IN panel.text_panels %]
+    {
+      "element_type": "panel",
+      "panel_element": {
+        "panel_id": "[% panel_id %]"
+      }
+    },
+    [% END %]
   ]
 }

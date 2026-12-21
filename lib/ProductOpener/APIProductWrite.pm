@@ -212,7 +212,8 @@ sub update_tags_fields ($request_ref, $product_ref, $field, $add_to_existing_tag
 
 	my $request_body_ref = $request_ref->{body_json};
 	my $response_ref = $request_ref->{api_response};
-	my $source = get_source_for_site_and_org($request_ref->{org_id});
+	my $source = $options{users_tags_sources}{$request_ref->{user_id} // ''}
+		// get_source_for_site_and_org($request_ref->{org_id});
 
 	if (ref($value) ne 'ARRAY') {
 		add_error(
@@ -854,9 +855,23 @@ sub update_product_field_api_v2_and_cgi($product_ref, $target_lc, $field, $value
 		}
 	}
 	else {
+		my $old_value = $product_ref->{$field};
 		$product_ref->{$field} = $value;
 
-		if ($field =~ /^ingredients_text/) {
+		if ($field eq "packaging") {
+			if ($value eq "") {
+				delete $product_ref->{packaging};
+				delete $product_ref->{packaging_tags};
+				delete $product_ref->{packaging_old};
+				delete $product_ref->{packaging_old_before_taxonomization};
+				delete $product_ref->{packaging_hierarchy};
+				delete $product_ref->{packaging_lc};
+			}
+			elsif ((not defined $old_value) or ($old_value ne $value)) {
+				compute_field_tags($product_ref, $target_lc // $product_ref->{lc} // "en", "packaging");
+			}
+		}
+		elsif ($field =~ /^ingredients_text/) {
 			# the ingredients_text_with_allergens[_$lc] will be recomputed after
 			my $ingredients_text_with_allergens = $field;
 			$ingredients_text_with_allergens =~ s/ingredients_text/ingredients_text_with_allergens/;

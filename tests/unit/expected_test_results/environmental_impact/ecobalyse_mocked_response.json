@@ -1,77 +1,65 @@
 {
-   "results" : {
-      "distribution" : {
-         "total" : {
-            "ecs" : 0.23674
-         },
-         "transports" : {
-            "air" : 0,
-            "impacts" : {
-               "ecs" : 2.85979
-            },
-            "road" : 600,
-            "roadCooled" : 0,
-            "sea" : 0,
-            "seaCooled" : 0
+   "complements" : {},
+   "composition" : [
+      {
+         "complements" : {},
+         "mass" : 0.05,
+         "name" : "Sucre",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 13.1138
          }
       },
-      "packaging" : {
-         "ecs" : 17.23
-      },
-      "perKg" : {
-         "ecs" : 732.612
-      },
-      "preparation" : {
-         "ecs" : 0
-      },
-      "preparedMass" : 0.0935,
-      "recipe" : {
-         "ingredientsTotal" : {
-            "ecs" : 35.7587
-         },
-         "total" : {
-            "ecs" : 48.1727
-         },
-         "totalBonusImpact" : {
-            "cropDiversity" : 0,
-            "hedges" : -0.39,
-            "permanentPasture" : 0,
-            "plotSize" : -1.2779
-         },
-         "transform" : {
-            "ecs" : 1.954
-         },
-         "transports" : {
-            "air" : 18000,
-            "impacts" : {
-               "ecs" : 10.46
-            },
-            "road" : 9300,
-            "roadCooled" : 0,
-            "sea" : 36000,
-            "seaCooled" : 0
+      {
+         "complements" : {},
+         "mass" : 0.025,
+         "name" : "huile de palme",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 13.1169
          }
       },
-      "scoring" : {
-         "all" : 732.612,
-         "biodiversity" : 328.005,
-         "climate" : 221.911,
-         "health" : 82.7674,
-         "resources" : 117.882
+      {
+         "complements" : {},
+         "mass" : 0.013,
+         "name" : "NOISETTES",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 45.1123
+         }
       },
-      "total" : {
-         "ecs" : 68.4992
+      {
+         "complements" : {},
+         "mass" : 0.0087,
+         "name" : "LAIT écrémé en poudre",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 0.836148
+         }
       },
-      "totalMass" : 0.3083,
-      "transports" : {
-         "air" : 18000,
-         "impacts" : {
-            "ecs" : 13.3198
-         },
-         "road" : 9900,
-         "roadCooled" : 0,
-         "sea" : 36000,
-         "seaCooled" : 0
+      {
+         "complements" : {},
+         "mass" : 0.0033,
+         "name" : "cacao maigre",
+         "score" : {
+            "complements" : 0,
+            "ecs" : 4.37308
+         }
       }
+   ],
+   "productMass" : 0.1,
+   "score" : {
+      "complements" : 0,
+      "ecs" : 108.115
+   },
+   "stages" : {
+      "assembly" : 0,
+      "distribution" : 0.195975,
+      "endOfLife" : 0,
+      "materials" : 67.5346,
+      "packaging" : 17.24,
+      "transform" : 1.954,
+      "transports" : 21.1908,
+      "usage" : 0
    }
 }

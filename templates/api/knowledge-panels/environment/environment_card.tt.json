@@ -1,11 +1,21 @@
 {
     "type": "card",
+    [% IF knowledge_panels_options.activate_knowledge_panels_ingredients_nutrition_first %]
+    "expanded": false,
+    [% ELSE %]
     "expanded": true,
+    [% END %]
     "topics": [
         "environment"
     ],
     "title_element": {
+        [% IF panels.environmental_score.title_element.icon_url.defined %]
+        "icon_url": "[% panels.environmental_score.title_element.icon_url %]",
+        [% END %]
         "title": "[% edq(lang('environment_card_title')) %]",
+        [% IF panel.summary %]
+        "subtitle": `[% panel.summary %]`,
+        [% END %]
     },    
     "elements": [
         {
@@ -13,7 +23,15 @@
             "panel_element": {
                 "panel_id": "environmental_score",
             },
-        },      
+        },
+        [% IF panels.environmental_cost.defined %]
+        {
+            "element_type": "panel",
+            "panel_element": {
+                "panel_id": "environmental_cost",
+            },
+        },
+        [% END %]
         [% IF panels.carbon_footprint.defined %]
         {
             "element_type": "panel_group",

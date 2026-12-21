@@ -217,6 +217,9 @@ sub generate_nutrient_aggregated_set ($product_ref) {
 	if (defined $aggregated_set_ref) {
 		deep_set($product_ref, qw/nutrition aggregated_set/, $aggregated_set_ref);
 	}
+	else {
+		delete $product_ref->{nutrition}{aggregated_set};
+	}
 
 	remove_empty_nutrition_data($product_ref);
 
@@ -259,8 +262,12 @@ sub generate_nutrient_aggregated_set_from_sets ($input_sets_ref) {
 		# ie sets with unknow per quantity
 		@input_sets = grep {defined $_->{set}{per_quantity} && $_->{set}{per_quantity} ne ""} @input_sets;
 
-		# Remove sets that have a per quantity that is less than 5g or 5ml, so that we don't extrapolate very small quantities to 100g
-		@input_sets = grep {unit_to_g($_->{set}{per_quantity}, $_->{set}{per_unit}) >= 5} @input_sets;
+		# Do not extrapolate very small servings to 100g (or 1kg for petfood).
+		# The original values remain available in input_sets, which are serving-scoped.
+		my @input_sets_with_safe_conversion
+			= grep {unit_to_g($_->{set}{per_quantity}, $_->{set}{per_unit}) >= 5} @input_sets;
+		my $has_small_input_set = scalar @input_sets > scalar @input_sets_with_safe_conversion;
+		@input_sets = @input_sets_with_safe_conversion;
 
 		if (defined $input_sets[0] and %{$input_sets[0]} and %{$input_sets[0]{set}}) {
 			# set preparation and per of aggregated set as values of the nutrient_set with the highest priority
@@ -271,7 +278,7 @@ sub generate_nutrient_aggregated_set_from_sets ($input_sets_ref) {
 			if ($options{product_type} eq "petfood") {
 				$aggregated_nutrient_set_ref->{per} = "1kg";
 			}
-			else {
+			elsif (not defined $aggregated_nutrient_set_ref->{per}) {
 				my $standard_unit = get_standard_unit($input_sets[0]{set}{per_unit});
 				if ((not defined $standard_unit) or ($standard_unit eq "g")) {
 					$aggregated_nutrient_set_ref->{per} = "100g";
@@ -282,6 +289,9 @@ sub generate_nutrient_aggregated_set_from_sets ($input_sets_ref) {
 			}
 		}
 
+		if (!@input_sets && $has_small_input_set) {
+			return;
+		}
 		set_nutrient_values($aggregated_nutrient_set_ref, @input_sets);
 	}
 	return $aggregated_nutrient_set_ref;
@@ -450,6 +460,8 @@ sub set_nutrient_values ($aggregated_nutrient_set_ref, @input_sets) {
 			and exists $nutrient_set_ref->{nutrients}
 			and ref $nutrient_set_ref->{nutrients} eq 'HASH')
 		{
+			$aggregated_nutrient_set_ref->{nutrients} //= {};
+
 			foreach my $nutrient (sort keys %{$nutrient_set_ref->{nutrients}}) {
 
 				# for each nutrient, set its values if values are not already present in aggregated set
@@ -458,7 +470,9 @@ sub set_nutrient_values ($aggregated_nutrient_set_ref, @input_sets) {
 				# skip energy (we should have only energy-kj and/or energy-kcal in sets, so it should not happen)
 				next if $nutrient eq "energy";
 
-				if (!exists $aggregated_nutrient_set_ref->{nutrients}{$nutrient}) {
+				if (   !exists $aggregated_nutrient_set_ref->{nutrients}{$nutrient}
+					|| !defined $aggregated_nutrient_set_ref->{nutrients}{$nutrient}{value})
+				{
 					$aggregated_nutrient_set_ref->{nutrients}{$nutrient}
 						= clone($nutrient_set_ref->{nutrients}{$nutrient});
 					delete $aggregated_nutrient_set_ref->{nutrients}{$nutrient}{value_string};
@@ -490,18 +504,16 @@ sub set_nutrient_values ($aggregated_nutrient_set_ref, @input_sets) {
 
 			# We also add a energy nutrient (in kJ) which is equal to the energy-kj nutrient if it exists,
 			# or the energy-kcal set (with the value converted to kJ) if energy-kj does not exist
-			if (    exists $aggregated_nutrient_set_ref->{nutrients}{"energy-kj"}
-				and exists $aggregated_nutrient_set_ref->{nutrients}{"energy-kj"}{value})
-			{
-				$aggregated_nutrient_set_ref->{nutrients}{"energy"}
-					= clone($aggregated_nutrient_set_ref->{nutrients}{"energy-kj"});
-			}
-			elsif ( exists $aggregated_nutrient_set_ref->{nutrients}{"energy-kcal"}
-				and exists $aggregated_nutrient_set_ref->{nutrients}{"energy-kcal"}{value})
-			{
-				$aggregated_nutrient_set_ref->{nutrients}{"energy"}
-					= clone($aggregated_nutrient_set_ref->{nutrients}{"energy-kcal"});
-				convert_nutrient_to_standard_unit($aggregated_nutrient_set_ref->{nutrients}{"energy"}, "energy");
+			if (!defined deep_get($aggregated_nutrient_set_ref, qw/nutrients energy value/)) {
+				if (defined deep_get($aggregated_nutrient_set_ref, qw/nutrients energy-kj value/)) {
+					$aggregated_nutrient_set_ref->{nutrients}{"energy"}
+						= clone($aggregated_nutrient_set_ref->{nutrients}{"energy-kj"});
+				}
+				elsif (defined deep_get($aggregated_nutrient_set_ref, qw/nutrients energy-kcal value/)) {
+					$aggregated_nutrient_set_ref->{nutrients}{"energy"}
+						= clone($aggregated_nutrient_set_ref->{nutrients}{"energy-kcal"});
+					convert_nutrient_to_standard_unit($aggregated_nutrient_set_ref->{nutrients}{"energy"}, "energy");
+				}
 			}
 		}
 	}
@@ -576,13 +588,21 @@ sub convert_nutrient_to_standard_unit ($nutrient_ref, $nutrient_id) {
 
 =head2 convert_nutrient_to_100g
 
-Converts the value of the amount of the nutrient based on the wanted per reference if necessary.
+Converts the value of the amount of the nutrient to the wanted per reference if necessary
+(e.g. per 100g, per 100ml or per 1kg for pet food).
+
+Concentrations and dimensionless values (e.g. %, % vol, mmol/l, pH) do not depend on the quantity of product
+they are declared for, and are left unchanged.
 
 =head3 Arguments
 
 =head4 $nutrient_ref
 
 Hash of the nutrient set with the value to convert
+
+=head4 $original_per
+
+Current per reference of the nutrient set (e.g. 100g, 100ml, 1kg, serving)
 
 =head4 $original_per_quantity
 
@@ -592,24 +612,33 @@ Current per amount of the nutrient
 
 Current per unit of the nutrient
 
-=head4 $wanted_per_quantity
+=head4 $wanted_per
 
-Wanted per amount of the nutrient
-
-=head4 $wanted_per_unit
-
-Wanted per unit of the nutrient
+Wanted per reference (100g, 100ml or 1kg)
 
 =cut
 
 sub convert_nutrient_to_100g ($nutrient_ref, $original_per, $original_per_quantity, $original_per_unit, $wanted_per) {
+
+	# If the nutrient is unit-less (e.g. pH or glycemic index), or if the unit is a concentration or a
+	# percentage (% of fruits, % vol of alcohol), the value is the same for every per reference
+	if (   (not defined $nutrient_ref->{unit})
+		or ($nutrient_ref->{unit} eq '')
+		or ($nutrient_ref->{unit} eq '%')
+		or ($nutrient_ref->{unit} eq '% vol')
+		or ($nutrient_ref->{unit} eq 'mmol/l'))
+	{
+		return;
+	}
+
 	if ($original_per ne $wanted_per) {
 		my $original_value = $nutrient_ref->{value};
-		my $wanted_per_unit = $wanted_per eq "100g" ? "g" : "ml";
+		my $wanted_per_unit = $wanted_per eq "100ml" ? "ml" : "g";
+		my $wanted_per_quantity = $wanted_per eq "1kg" ? 1000 : 100;
 
 		# set value of nutrient according to wanted per unit
 		my $per_conversion_factor = g_to_unit(unit_to_g($original_per_quantity, $original_per_unit), $wanted_per_unit);
-		$nutrient_ref->{value} = ($original_value * 100) / $per_conversion_factor;
+		$nutrient_ref->{value} = ($original_value * $wanted_per_quantity) / $per_conversion_factor;
 
 	}
 	return;
@@ -1225,6 +1254,7 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 			my $recognized_unit = 0;
 			my $lc_unit = lc($unit);
 			$lc_unit =~ s/^\s+|\s+$//g;    # trim spaces
+
 			foreach my $unit_option_ref (@{$valid_units_ref}) {
 				if (lc($unit_option_ref->{id}) eq $lc_unit) {
 					$recognized_unit = 1;
@@ -2644,7 +2674,8 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 			}
 		}
 
-		foreach my $nid (keys %{$energy_from_nutrients{europe}}) {
+		# sort the nutrients so that the floating point sum is the same in every run
+		foreach my $nid (sort keys %{$energy_from_nutrients{europe}}) {
 
 			my $energy_per_gram = $energy_from_nutrients{europe}{$nid}{$lc_unit};
 			my $grams = 0;
@@ -2948,4 +2979,3 @@ sub add_misc_tags_for_input_nutrition_data_pers($product_ref) {
 }
 
 1;
-
