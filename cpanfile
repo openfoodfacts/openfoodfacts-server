@@ -151,6 +151,10 @@ on 'test' => sub {
   requires 'FindBin';
   requires 'Test::Pod';
   requires 'UUID';
+  # To validate API responses against docs/api/ref/, see ProductOpener::OpenAPIValidator
+  requires 'OpenAPI::Modern', '>= 0.152';
+  requires 'JSON::Schema::Modern';
+  requires 'YAML::PP';
 };
 
 on 'develop' => sub {
