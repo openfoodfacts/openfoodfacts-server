@@ -1233,8 +1233,6 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 		$modifier = undef;
 	}
 
-	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "modifier", $modifier);
-
 	if ((defined $value_string) and ($value_string eq '')) {
 		$value_string = undef;
 	}
@@ -1282,6 +1280,7 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 		$value = convert_string_to_number($value_string);
 	}
 
+	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "modifier", $modifier);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "value_string", $value_string);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "value", $value);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "unit", $unit);
