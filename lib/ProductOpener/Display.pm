@@ -1561,7 +1561,8 @@ sub display_text_content ($request_ref, $textid, $text_lc, $file) {
 	if ($textid ne 'index') {
 		$request_ref->{canon_url} = "/$textid";
 		# text ids are recognized on all language subdomains, and redirected to the translated route
-		$request_ref->{language_neutral_link} = "/$textid";
+		# (the home page of the pro platform needs to stay on / to have its product list)
+		$request_ref->{language_neutral_link} = "/$textid" unless $textid eq 'index-pro';
 	}
 
 	display_page($request_ref);
@@ -3185,7 +3186,8 @@ sub get_language_neutral_link ($request_ref, $target_lc) {
 
 	# Do not copy credentials passed in the url to the links
 	local $request_ref->{query_parameters} = join('&',
-		grep {!/^(?:user_id|user_session|password)=/} split(/[&;]/, $request_ref->{query_parameters} // ''));
+		grep {URI::Escape::XS::decodeURIComponent($_) !~ /^(?:user_id|user_session|password)=/}
+			split(/[&;]/, $request_ref->{query_parameters} // ''));
 
 	my $link = $request_ref->{language_neutral_link} . extension_and_query_parameters_to_redirect_url($request_ref);
 
@@ -8117,7 +8119,8 @@ JS
 			or (($titleid eq '') and ((defined $request_ref->{titleid}) and ($request_ref->{titleid} ne ''))))
 		)
 	{
-		$request_ref->{redirect} = $request_ref->{canon_url};
+		# Stay on the current subdomain: in English, canon_url is on the world subdomain
+		$request_ref->{redirect} = product_url($product_ref);
 		$log->debug(
 			"302 redirecting user because titleid is incorrect",
 			{

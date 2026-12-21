@@ -92,11 +92,17 @@ subtest 'Product page' => sub {
 	my $response = $ua_no_redirect->get(construct_test_url($link, 'fr-en'));
 	is($response->code, 302, 'the English subdomain redirects to the canonical product url');
 	like($response->header('Location'), qr{/product/$code/organic-carrots}, 'redirect to the English product url');
+	unlike($response->header('Location'), qr{//world\.}, 'the redirect stays on the country subdomain');
 };
 
 subtest 'Search page keeps the query parameters' => sub {
 	my $link = get_language_selector_link('/search?search_terms=carrots&page_size=5', 'fr', 'fr-en');
 	is($link, '/search?search_terms=carrots&amp;page_size=5', 'link keeps the (HTML escaped) query parameters');
+};
+
+subtest 'Tracking parameters are removed' => sub {
+	my $link = get_language_selector_link('/search?utm_source=newsletter', 'fr', 'fr-en');
+	is($link, '/search', 'link without an empty query string');
 };
 
 subtest 'Home page' => sub {

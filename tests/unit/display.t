@@ -769,7 +769,7 @@ is(
 
 	my $search_ref = {
 		language_neutral_link => '/search',
-		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&password=c&page=2'
+		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&passwor%64=c&page=2'
 	};
 	is(
 		get_language_neutral_link($search_ref, 'fr'),

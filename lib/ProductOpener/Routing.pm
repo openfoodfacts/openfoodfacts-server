@@ -867,8 +867,7 @@ sub sanitize_request($request_ref) {
 	# some sites like FB can add query parameters, remove all of them
 	# make sure that all query parameters of interest have already been consumed above
 
-	$request_ref->{query_string} =~ s/(?:\&|\?)(.*)//;
-	$request_ref->{query_parameters} = $1;
+	$request_ref->{query_parameters} = ($request_ref->{query_string} =~ s/(?:\&|\?)(.*)//) ? $1 : undef;
 
 	$log->debug("analyzing query_string, step 3 - removed all query parameters",
 		{query_string => $request_ref->{query_string}})
