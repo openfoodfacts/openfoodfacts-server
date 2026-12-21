@@ -3156,24 +3156,36 @@ sub _language_neutral_tag_path ($tagtype, $tagid, $tag_prefix = undef) {
 	return "/" . $tag_type_plural{$tagtype}{en} . "/" . ($tag_prefix // '') . $tag_lc . $tagid;
 }
 
-=head2 get_language_neutral_link ($request_ref)
+=head2 get_language_neutral_link ($request_ref, $target_lc)
 
-Return a link (path and query parameters, HTML escaped) to the current page that can be used on the subdomain of another language,
+Return a link (path and query parameters, HTML escaped) to the current page that can be used on the subdomain of the $target_lc language,
 so that the language selector can send users to the same page in another language.
 
 The link is set by the functions that display the different types of pages (products, tags, texts..),
 in $request_ref->{language_neutral_link}. The subdomain of the other language then redirects
 to the canonical url of the page in its language.
 
-If the page does not have such a link, the home page "/" is returned.
+If the page does not have such a link, or is a text that exists neither in $target_lc nor in English, the home page "/" is returned.
 
 =cut
 
-sub get_language_neutral_link ($request_ref) {
+sub get_language_neutral_link ($request_ref, $target_lc) {
 
 	if (not defined $request_ref->{language_neutral_link}) {
 		return "/";
 	}
+
+	my $textid = $request_ref->{text};
+	if (    (defined $textid)
+		and (not defined $texts{$textid}{$target_lc})
+		and (not defined $texts{$textid}{en}))
+	{
+		return "/";
+	}
+
+	# Do not copy credentials passed in the url to the links
+	local $request_ref->{query_parameters} = join('&',
+		grep {!/^(?:user_id|user_session|password)=/} split(/[&;]/, $request_ref->{query_parameters} // ''));
 
 	my $link = $request_ref->{language_neutral_link} . extension_and_query_parameters_to_redirect_url($request_ref);
 
@@ -7630,8 +7642,6 @@ sub display_page ($request_ref) {
 	my $en = 0;
 	my $langs = '';
 	my $selected_lang = '';
-	# Link to the current page in the other languages (or to the home page if we cannot link to the current page)
-	my $language_neutral_link = get_language_neutral_link($request_ref);
 
 	foreach my $olc (@{$country_languages{$request_ref->{cc}}}, 'en') {
 		if ($olc eq 'en') {
@@ -7644,6 +7654,7 @@ sub display_page ($request_ref) {
 		}
 		if (exists $Langs{$olc}) {
 			my $osubdomain = "$request_ref->{cc}-$olc";
+			my $language_neutral_link = get_language_neutral_link($request_ref, $olc);
 			if ($olc eq $country_languages{$request_ref->{cc}}[0]) {
 				$osubdomain = $request_ref->{cc};
 			}

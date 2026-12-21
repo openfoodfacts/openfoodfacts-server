@@ -17,6 +17,7 @@ use ProductOpener::HTTP qw/request_param/;
 use ProductOpener::Tags qw/build_tags_taxonomy build_all_taxonomies/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Text qw(get_decimal_formatter get_percent_formatter);
+use ProductOpener::Texts qw(%texts);
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
@@ -753,6 +754,30 @@ is(
 		add_params_to_query($params_ref, $query_ref);
 		is($query_ref, $expected_query_ref, "add_params_to_query: $name");
 	}
+}
+
+# links of the language selector
+{
+	$texts{'test-french-only'} = {fr => 'test-french-only.html'};
+	$texts{'test-english'} = {en => 'test-english.html'};
+	my $french_only_ref = {text => 'test-french-only', language_neutral_link => '/test-french-only'};
+	is(get_language_neutral_link($french_only_ref, 'de'), '/', 'text missing in the language and in English');
+	is(get_language_neutral_link($french_only_ref, 'fr'), '/test-french-only', 'text that exists in the language');
+	is(get_language_neutral_link({text => 'test-english', language_neutral_link => '/test-english'}, 'de'),
+		'/test-english', 'text shown in English when missing in the language');
+	delete @texts{'test-french-only', 'test-english'};
+
+	my $search_ref = {
+		language_neutral_link => '/search',
+		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&password=c&page=2'
+	};
+	is(
+		get_language_neutral_link($search_ref, 'fr'),
+		'/search?search_terms=&quot;&gt;&lt;b&gt;&amp;page=2',
+		'query parameters are escaped, without credentials'
+	);
+	like($search_ref->{query_parameters}, qr/user_session=b/, 'the request is not modified');
+	is(get_language_neutral_link({query_parameters => 'a=b'}, 'fr'), '/', 'page without a language neutral link');
 }
 
 done_testing();

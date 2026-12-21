@@ -69,21 +69,19 @@ sub get_language_selector_link ($path, $subdomain, $target_subdomain) {
 	return;
 }
 
-# Facet pages are tested on the world subdomains, as their products are not filtered by country:
-# the French version (world-fr) links to the English version (world)
 subtest 'Facet page' => sub {
-	my $link = get_language_selector_link('/facets/labels/en:organic', 'world-fr', 'world');
+	my $link = get_language_selector_link('/facets/labels/en:organic', 'fr', 'fr-en');
 	is($link, '/facets/labels/en:organic', 'link to the English version of the facet page');
 
 	# the link uses the canonical tag id, which is redirected to the translated tag name on other language subdomains
-	my $response = $ua_no_redirect->get(construct_test_url($link, 'world-fr'));
+	my $response = $ua_no_redirect->get(construct_test_url($link, 'fr'));
 	is($response->code, 302, 'the French subdomain redirects to its canonical url');
 	like($response->header('Location'), qr{/facets/labels/}, 'redirect to the labels facet');
 	unlike($response->header('Location'), qr{en:organic}, 'redirect to the French name of the label');
 };
 
 subtest 'Facet page with a negative tag and a group by' => sub {
-	my $link = get_language_selector_link('/facets/labels/-en:organic/categories', 'world-fr', 'world');
+	my $link = get_language_selector_link('/facets/labels/-en:organic/categories', 'fr', 'fr-en');
 	is($link, '/facets/labels/-en:organic/categories', 'link keeps the negative tag and the group by');
 };
 
