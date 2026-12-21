@@ -509,6 +509,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Oleoresin#Oleoresin_capsicum
 # < en:vegetable oil
 < en: E322i
 en: soya lecithin, soy lecithin, soybean lecithin, emulsifer soya lecithin
+ar: ليسيثين الصويا
 bg: соев лецитин, соеви лецитини
 bs: emulgator sojin lecitin
 ca: Lecitina de soja, lecitines de soja
@@ -1202,7 +1203,7 @@ hr: mljekarska kultura, mljekarske kulture, mlijekarske kulture, sirna kultura, 
 hu: tejsavbaktériumok, tejsavbaktérium, starterkultúra, starter kultúra, tejsavbaktérium-tenyészet, tejsavbaktérium kultúra, joghurtkultúra, joghurtkultúrák, sajtkultúra, sajtkultúrák, tejoltó enzim, tejsav baktérium kultúra
 it: fermenti lattici, coltura di batteri acidolattici, fermenti lattici vivi, fermenti latici vivi, fermenti lattici dello yogurt, fermenti lattici specifici vivi
 lt: jogurtinės bakterijos, pieno rūgšties bakterijų kultūros, pieno rūgšties bakterijos
-lv: pienskābes fermenti, pienskābes baktēriju ieraugs, Pienskābo baktēriju ieraugs
+lv: pienskābes fermenti, pienskābes baktēriju ieraugs, pienskābo baktēriju ieraugs, pienskābo baktēriju tīrkultūra
 nb: melkesyrekultur, starterkultur, yoghurtkultur, yoghurtbakterier, syrekultur
 nl: melkfermenten, melkkiemen, Melkzuurbacteriën, zuursel, yoghurtcultuur, yoghurtculturen
 pl: żywe kultury bakterii jogurtowych, bakterie fermentacji mlekowej, kultury bakterii mlekowych, kultury bakterii kwasu mlekowego, kultury bakterii jogurtowych, bakterie fermentacji kwasu mlekowego, bakterie kwasu mlekowego, żywe kultury bakterii mlekowych, kultury bakterii fermentacji mlekowej, kultury mleczarskie, żywe bakterie jogurtowe
@@ -2991,6 +2992,7 @@ bg: пастьоризирано обезмаслено мляко
 ca: llet desnatada pasteuritzada, llet pasteuritzada desnatada, llet pasteuritzada descremada, llet descremada pasteuritzada
 de: pasteurisierte Magermilch, pasteurisierter Magermilch
 es: leche desnatada pasteurizada, leche pasteurizada desnatada, leche pasteurizada descremada, leche descremada pasteurizada
+et: pastöriseeritud rasvata piim
 fi: pastöroitu rasvaton maito
 fr: lait écrémé pasteurisé
 # hr:pasterizirano obrano mlijeko # see ingredients_processing.txt
@@ -3745,6 +3747,7 @@ vegetarian:en: yes
 en: milk solids, dairy solids, reconstituted milk solids
 es: sólidos lácteos, sólidos lácteos reconstituidos
 fr: extrait sec laitier, extrait sec du lait
+id: padatan susu
 it: solidi del latte
 pt: sólidos lácteos, sólidos lácteos reconstituídos, sólidos de leite, concentrado de sólidos lácteos reconstituído
 vegan:en: no
@@ -3768,6 +3771,7 @@ fr: lait en poudre, poudre de lait
 he: אבקת חלב
 hr: mlijeko u prahu
 hu: tejpor
+id: susu bubuk
 is: mjólkurduft
 it: latte in polvere
 ja: 粉乳
@@ -3824,6 +3828,7 @@ ciqual_food_name:fr: Lait en poudre, demi-écrémé
 
 < en: milk powder
 en: skimmed milk powder, nonfat dry milk, skimmed cow's milk powder
+ar: بودرة حليب منزوع الدسم
 bg: обезмаслено сухо мляко, обезмаслено мляко на прах, сухо обезмаслено мляко, сухо обезмаслно краве мляко
 ca: llet desnatada en pols, llet en pols desnatada
 cs: Sušené odstředěné mléko, sušené odtučněné mléko
@@ -3837,6 +3842,7 @@ fr: lait en poudre écrémé, lait écrémé en poudre, poudre de lait écrémé
 he: אבקת חלב רזה
 # hr:obrano mlijeko u prahu, obrane mlijeko u prahu # see ingredients_processing.txt
 hu: sovány tejpor
+id: susu skim bubuk
 is: undanrennuduft
 it: latte scremato in polvere, latte in polvere scremato
 ja: 脱脂粉乳
@@ -3874,6 +3880,7 @@ fr: lait entier en poudre, poudre de lait entier, lait en poudre entier
 he: אבקת חלב מלא, חלב מלא מיובש, חלב מלא יבש
 # hr:punomasno mlijeko u prahu # see ingredients_processing.txt
 hu: zsiros tejpor, teljes tejpor
+id: susu bubuk full cream
 is: nýmjólkurduft
 it: latte intero in polvere
 ja: 全粉乳
@@ -4620,6 +4627,7 @@ usda_ndb_name:en: Whey, acid, fluid
 
 < en: whey
 en: whey powder, powdered whey, milk whey powder, lactoserum powder
+ar: مسحوق مصل الحليب
 bg: суроватка на прах, млечна суроватка на прах, млечна суха суроватка, суха млечна суроватка, суха суроватка
 ca: Xerigot en pols, sèrum en pols, sèrum làctic en pols
 cs: sušená syrovátka
@@ -9539,7 +9547,7 @@ he: מלח, מלח שולחן, מלח לבישול, מלח יבש
 hi: साधारण नमक
 hr: sol, kuhinjska sol, jestiva sol
 hu: só, étkezési só, konyhasó, asztali só
-id: Garam dapur
+id: Garam dapur, garam
 ig: Ńnú
 io: Manjebla salo
 is: salt, borðsalt, matarsalt
@@ -13216,6 +13224,7 @@ it: pancetta, bacon, speck, pancetta suina, pancetta di suino
 ja: ベーコン
 kk: Бекон
 ko: 베이컨
+lv: speķis, cūku speķis
 mk: Сланина
 ml: പന്നിയിറച്ചി
 mo: Bacon
@@ -14578,6 +14587,7 @@ de: Rinderkollagen
 fr: collagène de bœuf, collagène de boeuf
 hr: goveđi kolagen
 it: collagene di manzo
+lv: liellopu kolagēns
 pl: kolagen wołowy
 ciqual_proxy_food_code:en: undef
 
@@ -15082,7 +15092,7 @@ fr: amidon de maïs, amidon de mais, fécule de mais, fécule de maïs, maïzena
 he: עמילן תירס
 hr: kukuruzni škrob, kukuruz škrob
 hu: kukoricakeményítő
-id: tepung jagung
+id: tepung jagung, pati jagung
 is: maíssterkja
 it: amido di mais
 ja: コーンスターチ, とうもろこしでん粉
@@ -15148,6 +15158,7 @@ pl: niemodyfikowana skrobia kukurydziana, skrobia natywna
 < en: corn starch
 < en: modified starch
 en: modified corn starch, modified corn starches, modified maize starch, corn starch modified
+ar: نشاء الذرة المعدل
 bg: модифицирано царевично нишесте
 ca: Midó de moresc modificat, midó de panís modificat, midó modificat de blat de moro, midó de blat de moro modificat, midons de moresc modificat, midons de panís modificat, midons de blat de moro modificat
 cs: Modifikovaný kukuřičný škrob, kukuřičný modifikovaný škrob
@@ -15216,7 +15227,7 @@ pl: skrobia z fasoli mung
 
 < en: starch
 en: potato starch
-ar: نشا البطاطا
+ar: نشا البطاطا, نشاء البطاطس
 bg: картофено нишесте, нишесте картофено
 ca: fècula de patata, midó de patata
 cs: Bramborový škrob
@@ -15304,6 +15315,7 @@ fr: amidon de froment, amidon de blé
 he: עמילן חיטה
 hr: pšenični škrob, pšenica škrob
 hu: búzakeményítő
+id: pati gandum
 it: amido di frumento
 lt: kviečių krakmolas
 lv: kviešu ciete
@@ -16318,7 +16330,7 @@ sl: Rastlinska olja, rastlinsko olje, rastlinski olji
 sr: Биљно уље, biljno ulje, biljna ulja
 sv: vegetabilisk olja, vegetabiliska oljor, växtoljor
 th: น้ำมันพืช
-tr: Bitkisel yağ
+tr: Bitkisel yağ, bitkisel yağlar, bitkisel sıvı yağ
 uk: Рослинні жири й олії
 vi: Dầu thực vật
 zh: 植物油
@@ -16373,6 +16385,7 @@ fr: matière grasse végétale, matières grasses végétales, matière grasse v
 he: שמנים צמחיים, שמן צמחי, שומן צמחי, שומן מן הצומח
 hr: biljna mast, biljne masti, biljne mast, biljne masnoće, biljna masnoća
 hu: növényi zsír, növényi zsírok
+id: lemak nabati
 is: jurtafeiti, jurtafeta
 it: grasso vegetale, grassi vegetali, Grasso alimentare vegetale
 ja: 植物性脂肪
@@ -16413,9 +16426,6 @@ es: estearina vegetal
 fr: stéarines végétales, stéarine végétales
 it: stearina vegetale
 nl: plantaardige stearine
-
-< en: vegetable fat
-fr: matières grasses végétales de colza, matières grasses de colza
 
 #< en: compound
 < en: vegetable fat
@@ -16657,7 +16667,7 @@ it: olio di anacardi
 < en: cocoa
 < en: vegetable fat
 en: cocoa butter, cacao butter, cocoa fat
-ar: زبدة الكاكاو
+ar: زبدة الكاكاو, زبدة كاكاو
 bg: какаово масло
 bs: kakao maslac
 ca: mantega de cacau
@@ -16838,6 +16848,7 @@ pt: Óleo de algodão
 ru: Хлопковое масло
 ta: பருத்தி விதை எண்ணெய்
 te: పత్తిగింజల నూనె
+tr: pamuk yağı, pamuk çekirdeği yağı
 uk: Бавовняна олія
 uz: Paxta moyi
 zh: 棉籽油
@@ -17097,7 +17108,7 @@ ru: заменитель масла какао, заменитель какао 
 # <en:palm
 < en: palm oil and fat
 en: palm oil, palmoil, palm vegetable oil, vegetable palm oil
-ar: زيت النخيل
+ar: زيت النخيل, زيت نخيل
 be: Пальмавы алей
 bg: Палмово масло, палмово олио
 ca: Oli de palma, oli vegetal de palma
@@ -17309,6 +17320,7 @@ usda_ndb_name:en: Shortening frying (heavy duty), palm (hydrogenated)
 
 < en: palm oil
 en: palm olein, palmolein, palmolein oil
+ar: أولين النخيل
 bg: палмов олеин
 de: Palmolein
 es: oleína de palma
@@ -17355,6 +17367,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Palm_stearin
 
 < en: palm oil and fat
 en: palm fat
+ar: دهن النخيل
 bg: палмова мазнина, растителна мазнина палмова, растителна палмова мазнина
 ca: greix de palma, greix vegetal de palma
 cs: palmový tuk
@@ -17540,6 +17553,7 @@ sk: palmojadrový olej
 sl: olje palminih koščic
 sv: palmkärnolja, palmkärna, palmkärn
 te: పామ్‌కెర్నల్‌ నూనె
+tr: palm çekirdek yağı, palm çekirdeği yağı
 uk: Пальмоядрова олія
 # usage:de:Pflanzenfett (Palm, Palmkern)
 agribalyse_proxy_food_code:en: 16150
@@ -18394,7 +18408,7 @@ bg: рапично олио
 ca: oli de colza
 de: Kolzaöl, Kohlsaatöl
 es: aceite de colza
-fr: huile de colza, huile végétale de colza, huile colza, graisses végétales de colza, graisses vegetales de colza, huiles végétales de colza, huile de graines de colza, huile de graine de colza
+fr: huile de colza, huile végétale de colza, huile colza, graisses végétales de colza, graisses vegetales de colza, huiles végétales de colza, huile de graines de colza, huile de graine de colza, matières grasses végétales de colza, matières grasses de colza
 hr: uljana repica, uljane repice, ulje uljane repice, ulje repice
 it: olio di colza, olio vegetale di colza
 nl: koolzaadolie, plantaardige koolzaadolie
@@ -18760,6 +18774,7 @@ sk: sójový olej
 sl: sojino olje
 sr: sojino ulje
 sv: sojabönsolja, sojaolja, sojaböns olja
+tr: soya yağı
 uk: соєва олія
 zh: 大豆油
 # zh-min-nan:Toā-tāu-iû
@@ -19206,7 +19221,7 @@ it: olio di arachidi o olio di nocciole
 
 < en: vegetable oil
 en: sunflower oil, sunflower seed oil, sunflower vegetable oil
-ar: زيت زهرة الشمس
+ar: زيت زهرة الشمس, زيت دوار الشمس
 az: Günəbaxan yağı
 be: Сланечнікавы алей
 bg: Слънчогледово олио, слънчогледово масло, масло слънчогледово, растително слънчогледово масло, слънчогледова мазнина, слънчогледово растително масло
@@ -20014,7 +20029,7 @@ hi: सिरका
 hr: ocat
 hu: ecet
 hy: քացախ
-id: vinegar
+id: vinegar, cuka
 io: vinagro
 is: edik
 it: aceto
@@ -20162,6 +20177,7 @@ hr: vinski ocat
 hu: borecet
 it: aceto di vino
 ja: ワインビネガー
+lv: vīna etiķis
 nl: wijnazijn
 pl: ocet winny, octu winnego
 pt: vinagre de vinho
@@ -21702,6 +21718,7 @@ fr: extrait de vin blanc
 hr: ekstrakt bijelog vina
 hu: fehérbor kivonat
 it: estratto di vino bianco
+lv: baltvīna ekstrakts
 nl: witte wijnextract
 sv: vitvinsextrakt
 
@@ -22851,6 +22868,7 @@ sv: smakberedning
 
 < en: flavouring
 en: natural flavouring, natural flavour, natural flavor, natural flavoring, natural flavourings, natural flavorings, natural flavours, natural flavors, natural aroma, natural aromas
+ar: نكهة طبيعية
 bg: натурален аромат, натурални ароматизанти, натурален ароматизант, естествен ароматизант, естествени ароматизанти, натурални аромати, натурален ароматизатор, естествени овкусители, натурални овкусители
 ca: Aroma natural, aromes naturals
 cs: přírodní aroma, přirodni aromata
@@ -22864,6 +22882,7 @@ fr: arôme naturel, arômes naturels
 he: חומרי טעם טבעיים
 hr: prirodna aroma, prirodne arome, arome prirodne
 hu: természetes aroma, természetes aromák, természetazonos aroma, természetazonos aromák
+id: perisa alami
 is: náttúruleg bragðefni
 it: aroma naturale, aromi naturali
 lt: natūralios kvapiosios medžiagos, natūrali kvapioji medžiaga
@@ -22909,6 +22928,7 @@ it: aroma identico alla natura
 
 < en: flavouring
 en: artificial flavouring, artificial flavour, artificial flavor, artificial flavoring
+ar: نكهة صناعية
 bg: изкуствен аромат, изкуствен ароматизант
 cs: Umělá příchuť
 da: kunstig smag
@@ -22918,6 +22938,7 @@ fi: keinotekoinen aromi, keinotekoiset aromit
 fr: arôme artificiel, arômes artificiels
 hr: umjetna aroma
 hu: mesterséges aroma, mesterséges aromák
+id: perisa sintetik
 it: Aroma artificiale
 ko: 합성향료
 nl: Kunstmatige smaakstoffen
@@ -24167,7 +24188,7 @@ en: natural French vanilla flavouring
 en: artificial French vanilla flavouring
 
 en: vanillin
-ar: فانيلين
+ar: فانيلين, فانلين
 be: Ванілін
 bg: Ванилин
 ca: vanillina
@@ -25469,6 +25490,7 @@ ga: céréeale, céréales
 he: דגן
 hr: žita, žitarica, žitarice, proizvodi od žitarica
 hu: gabona, gabonafélék
+id: sereal
 it: cereali
 lv: Graudaugi
 nl: granen, gemaakt van granen
@@ -25500,6 +25522,7 @@ pl: zboża pełnoziarniste
 
 < en: cereal
 en: cereals containing gluten
+ar: حبوب تحتوي على الغلوتين
 de: Gluten enthaltendes Getreide, Gluten-enthaltendes-Getreide
 es: cereales con gluten, cereales que contienen gluten
 fi: gluteenia sisältävät viljat, gluteenia sisältävää viljaa
@@ -25757,7 +25780,7 @@ en: wheat
 af: koring
 am: ስንዴ
 an: trigo
-ar: قمح
+ar: قمح, القمح
 as: গম
 az: buğda
 ba: бойҙай
@@ -26802,6 +26825,7 @@ hr: pšenični griz
 hu: búzadara
 it: semolino di frumento
 lt: kviečių manų kruopos, kvietiniai manų kruopos, kvietinės manų kruopos, kvietinis manų kruopos
+lv: kviešu manna
 nl: tarwegries, tarwegriesmeel
 pt: sêmola de trigo
 sl: pšenični zdrob
@@ -27502,6 +27526,7 @@ fi: mallasuute
 fr: extrait de malt
 # hr:sladni ekstrakt # see ingredients_processing.txt
 hu: malátakivonat
+id: ekstrak malt
 it: estratto di malto
 ja: 麦芽エキス, モルトエキス
 nl: moutextract
@@ -28337,7 +28362,7 @@ hi: जई
 hr: zob, zobi, zobene
 ht: avwàn
 hu: zab
-id: haver
+id: haver, oat
 is: hafrar
 it: avena
 ja: エンバク, オーツ麦
@@ -28659,6 +28684,7 @@ hr: integralno zobeno brašno
 hu: teljes kiőrlésű zabliszt
 it: farina di avena integrale
 lt: visų grūdo dalių avižiniai miltai
+lv: pilngraudu auzu milti
 nl: volkorenhavermeel
 pl: mąka owsiana pełnoziarnista
 pt: farinha de aveia integral
@@ -29140,6 +29166,7 @@ de: Roggenkörner
 es: granos de centeno, grañones completos de centeno
 hr: zrna raži
 it: chicchi di segale
+lv: rudzu pilngraudi
 nl: roggegraan, roggegranen
 sv: rågkorn
 description:en: Rye grain hails from Central and Eastern Europe and Western Asia, favored for its hardiness in cold, poor soils. It has an earthy, slightly sour, tangy flavor with subtle spice notes. It's most often milled into flour for dense breads like pumpernickel, used for crispbreads, or malted for whiskey and beer. Nutritionally, it's high in fiber and B vitamins, with a lower glycemic impact than wheat.
@@ -30012,7 +30039,7 @@ nl: volkoren moutmeel
 < en: cereal flour
 < en: wheat
 en: wheat flour, wheatflour
-ar: طحين القمح
+ar: طحين القمح, دقيق القمح
 bg: пшенично брашно, пшеничено брашно
 bs: pšenično brašno
 ca: Farina de ble
@@ -30029,6 +30056,7 @@ fr: farine de blé, farines de blé, farine de froment
 he: קמח חיטה
 hr: pšenično bijelo brašno, pšenično brašno, pšenicno brašno
 hu: búzaliszt
+id: tepung terigu
 is: hveitimjöl
 it: farina di frumento, farina di grano
 ja: 小麦粉
@@ -30299,6 +30327,7 @@ ca: farina integral
 cs: Celozrnná mouka
 da: fuldkornsmel
 de: Vollkornmehl
+el: αλεύρι ολικής αλέσεως, αλεύρι ολικής άλεσης
 es: harina integral
 fi: täysjyväjauho
 fr: farine complète
@@ -30329,7 +30358,7 @@ ca: farina integral de blat, farina de blat integral
 cs: celozrnná pšeničná mouka, celozrnna pšenična mouka, pšeničná mouka celozrnná, pšeničná celozrnná mouka
 da: hvedefuldkornsmel, fuldkornshvedemel
 de: Vollkornweizenmehl, Weizenvollkornmehl, Weizen-Vollkornmehl, Vollkorn-Weizenmehl
-el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου
+el: αλεύρι σίτου ολικής άλεσης, αλεύρι ολικής άλεσης σίτου, αλεύρι σίτου ολικής αλέσεως, αλεύρι ολικής αλέσεως σίτου, αλεύρι σιταριού ολικής άλεσης, αλεύρι σιταριού ολικής αλέσεως
 es: harina de trigo integral, harina integral de trigo
 et: täistera nisujahu, täisteranisujahu
 fi: täysjyvävehnäjauho
@@ -30565,6 +30594,7 @@ fr: farine de malt d'orge, farine d'orge malté
 hr: brašno od ječmenog slado, ječmeno sladno brašno, sladno ječmeno brašno
 hu: árpamalátaliszt
 it: farina di orzo maltato, farina d'orzo maltato, farina di malto d'orzo
+lv: miežu iesala milti
 nl: gerstemoutmeel
 pl: mąka ze słodu jęczmiennego, mąka jęczmienna słodowa
 sv: kornmaltmjöl, maltmjöl av korn
@@ -31336,7 +31366,7 @@ lb: mais
 li: meis
 ln: lisángú
 lt: kukurūzai, paprastasis kukurūzas
-lv: kukurūza
+lv: kukurūza, kukurūzas
 mg: katsaka
 mk: пченка
 ml: ചോളം
@@ -33971,6 +34001,7 @@ fi: tomusokeri
 fr: sucre glace, sucre en poudre, sucre à glacer, sucre impalpable
 hr: šećerni posip
 hu: porcukor
+id: gula halus
 it: zucchero a velo, zucchero impalpabile
 lv: pūdercukurs
 nb: melis
@@ -34046,6 +34077,7 @@ fi: kidesokeri
 fr: Sucre cristal
 hr: šećer bijeli kristal, šećer kristal, bijeli kristal šećer
 hu: kristálycukor
+id: gula pasir
 nl: Kristalsuiker
 pt: Açúcar granulado
 comment:en: "granulated sugar" is generally white sugar, but other sugars can be in granulated form too.
@@ -35127,6 +35159,7 @@ wikipedia:en: https://en.wikipedia.org/wiki/Glucose
 # nova:en:glucose-syrup
 < en: glucose
 en: glucose syrup
+ar: شراب الجلوكوز
 bg: глюкозен сироп, сироп от глюкоза, глюкозов сироп
 bs: glukozni sirup
 ca: xarop de glucosa
@@ -35143,6 +35176,7 @@ gl: Almibre
 he: סירופ גלוקוז
 hr: glukozni sirup
 hu: glükózszirup, glükóz szirup
+id: sirup glukosa
 is: glúkósasiróp, glukósasiróp
 it: sciroppo di glucosio
 ja: 水飴, 水あめ
@@ -35549,6 +35583,7 @@ fi: isoglukoosi, maissitärkkelyssiirappi
 fr: sirop de maïs à haute teneur en fructose, sirop de glucose-fructose de maïs, isoglucose, isoglucosamine, SGHF
 hr: visokofruktozni kukuruzni sirup, izoglukozni sirup
 hu: Izocukor
+id: sirup jagung tinggi fruktosa
 it: Sciroppo di mais ad alto contenuto di fruttosio
 ja: 異性化糖, ぶどう糖果糖液糖, 異性化液糖
 ko: 고과당 옥수수 시럽
@@ -36062,6 +36097,7 @@ fr: dextrose
 he: דקסטרוז
 hr: dekstroza
 hu: dextróz
+id: dekstrosa
 is: dextrósi
 it: destrosio
 ja: デキストロース
@@ -36166,6 +36202,7 @@ de: Dextrosemonohydrat, Dextrose-Monohydrat
 es: dextrosa monohidrato, dextrosa monohidratada
 fr: dextrose monohydraté
 hr: dekstroza monohidrat
+id: dekstrosa monohidrat
 it: destrosio monoidrato
 nl: dextrose monohydraat
 pt: dextrose monohidratada
@@ -36638,6 +36675,7 @@ vegetarian:en: yes
 en: rehydrated plant protein
 fr: protéines végétales réhydratées
 hu: rehidratált növényi fehérjék
+lv: rehidrētas augu olbaltumvielas
 nl: gehydrolyseerde plantaardige eiwitten, plantaardig eiwithydrolysaat
 
 < en: plant protein
@@ -36689,7 +36727,7 @@ fr: protéines de pois, protéine de pois, matières protéiques de pois, matiè
 hr: bjelančevine graška, bjelančevina graška, protein graška, proteini graška
 hu: borsófehérje
 it: proteine di piselli
-lv: zirņu proteīns
+lv: zirņu proteīns, zirņu olbaltumvielas
 nb: erteprotein
 nl: boneneiwit, erwteiwit, erwteneiwit, erwteneiwitten
 pl: białko grochu, białka grochu, białka grochowego, białko grochowe
@@ -36795,6 +36833,7 @@ fi: perunaproteiini
 fr: protéine de pomme de terre, protéines de pomme de terre
 hr: protein krumpira
 it: proteina di patata
+lv: kartupeļu olbaltumvielas
 nl: aardappeleiwit
 pl: białko ziemniaczane
 pt: Proteína de batata
@@ -36815,7 +36854,7 @@ fr: protéine végétale hydrolysée, protéines végétales hydrolysées
 hr: hidrolizirane biljne bjelančevine, hidrolizirane bjelančevine povrća
 hu: hidrolizált növényi fehérjék, hidolizált növényi fehérje
 it: proteine vegetali idrolizzate, proteina vegetale idrolizzata, Proteine vegetali idrolisse
-lv: hidrolizēts augu proteīns
+lv: hidrolizēts augu proteīns, hidrolizētas augu olbaltumvielas
 nb: hydrolysert vegetabilsk protein
 nl: gehydroliseerde plantaardige eiwit, gehydroliseerd plantaardig eiwit, gehydrolyseerd plantaardig eiwit, gehydroliseerde plantaardige eiwitten
 pl: Hydrolizowane białko roślinne, hydrolizat białka roślinnego, hydrolizowane białka roślinne
@@ -37168,6 +37207,7 @@ vegetarian:en: no
 en: haemoglobin, hemoglobin
 de: Hämoglobin
 es: hemoglobina
+et: hemoglobin
 fr: hémoglobine
 it: emoglobina
 nl: hemoglobine
@@ -37711,6 +37751,7 @@ hr: kakao sa smanjenim udjelom masti
 
 < en: cocoa
 en: cocoa paste, cocoa mass, chocolate liquor
+ar: عجينة كاكاو, كتلة الكاكاو
 bg: какаова маса, какао маса
 bs: kakao masa
 ca: pasta de cacau, massa de cacau
@@ -37724,6 +37765,7 @@ fi: kaakaomassa, kaakaomassaa
 fr: pâte de cacao, cacao en pâte, masse de cacao
 hr: kakaova masa, kakao masa, kakao pasta
 hu: kakaómassza
+id: kakao massa
 is: kakómassi
 it: pasta di cacao, massa di cacao
 ja: カカオマス
@@ -37770,7 +37812,7 @@ it: pasta di cacao lavorata con alcali
 < en: cocoa
 #en:processing:en:powder
 en: cocoa powder
-ar: مسحوق الكاكاو
+ar: مسحوق الكاكاو, بودرة الكاكاو, بودرة كاكاو
 az: Kakao tozu
 be: Какава-парашок
 bg: какао на прах
@@ -37787,7 +37829,7 @@ fr: poudre de cacao, cacao en poudre
 he: אבקת קקאו
 #hr: kakao prah, kakaov prah # see ingredients_processing.txt
 hu: kakaópor
-id: Kakao padat
+id: Kakao padat, kakao bubuk
 it: cacao in polvere
 ja: ココアパウダー
 ko: 코코아 가루
@@ -37845,7 +37887,7 @@ da: fedtfattigt kakaopulver, fedtreduceret kakaopulver
 de: fettarmes Kakaopulver, Kakaopulver stark entölt, stark entöltes Kakaopulver, fettreduziertes Kakaopulver, Kakaopulver mit reduziertem Fettgehalt, stark entölter Kakao
 el: αποβουτυρωμένο κακάο σε σκόνη, αποβουτυρωμένο κακάο
 es: cacao magro en polvo, cacao desgrasado en polvo, cacao en polvo desgrasado, cacao en polvo reducido en grasa, cacao deshidratado rebajado en grasa, cacao en polvo semidesgrasado, cacao semidesgrasado en polvo
-et: lahja kakaopulber, vähendatud rasvasisaldusega kakaopulber
+et: lahja kakaopulber, vähendatud rasvasisaldusega kakaopulber, vähese rasvasisaldusega kakaopulber
 fi: vähärasvainen kaakaojauhe, vähärasvaista kaakaojauhetta
 fr: poudre de cacao maigre, poudre de cacao dégraissé, cacao dégraissé en poudre, cacao en poudre dégraissé, cacao maigre en poudre, cacao sec dégraissé, cacao en poudre fortement dégraissé, cacao fortement dégraissé en poudre, poudre de cacao à teneur réduite en matières grasses, poudre de cacao allegee
 hr: kakao u prahu smanjene masnoce, nemasni kakao prah, nemasni kakao u prahu, kakao prah smanjene masti, kakaov prahu smanjene masti, kakaov prah smanjene masti, kakao smanjene masnoće u prahu, kakaov prahu smanjene mast, kakao prah sa reduciranim sadržajem kakao maslaca, kakaov prah smanje masti, kakaov prah smanjene masti min, kakaov prah smanjenje masti
@@ -38489,6 +38531,7 @@ fr: chocolat mi-sucré
 < en: chocolate
 # <en:dairy
 en: milk chocolate, Milk chocolate bar
+ar: شوكولاتة بالحليب
 bg: млечен шоколад
 ca: xocolata amb llet
 cs: Mléčná čokoláda
@@ -39659,7 +39702,7 @@ ku: fasulyeya soyayê
 kw: faven soya
 la: glycine max
 lt: gauruotoji soja, sojų pupelės
-lv: sojas pupas
+lv: sojas pupas, sojas pupiņas
 ml: സോയാബീൻസ്
 mn: шар буурцаг
 mr: सोयबीन amit ामित
@@ -40039,6 +40082,7 @@ en: hydrolyzed wheat gluten, hydrolysed wheat gluten
 
 # nova:en:maltodextrin
 en: maltodextrin, maltodextrins, maltodextrine, malto dextrin
+ar: مالتوديكسترين, مالتودكسترين
 bg: Малтодекстрин
 ca: Maltodextrina
 cs: Maltodextriny, maltodextrin
@@ -40052,6 +40096,7 @@ fr: Maltodextrines, maltodextrine, malto-dextrine
 he: מלטודקסטרינים
 hr: maltodekstrin, maltodekstrini
 hu: Maltodextrin
+id: maltodekstrin
 is: maltódextrín
 it: Maltodestrine, maltodestrina
 ja: マルトデキストリン
@@ -40355,6 +40400,7 @@ sv: torrjäst, jästpulver
 #en:processing:en:powder
 #<en:raising agent???
 en: baking powder
+ar: مسحوق الخبيز
 bg: бакпулвер
 da: Bagepulver
 de: Backpulver
@@ -40512,6 +40558,7 @@ fi: hiivauute
 fr: extrait de levure, extrait de levures, extraits de levure
 hr: ekstrakt kvasca, ekstrakti kvasca, kvaščev ekstrakt, kvaščevi ekstrakti
 hu: élesztőkivonat
+id: ekstrak ragi
 is: gerseyði
 it: estratto di lievito
 ja: 酵母エキス
@@ -41784,7 +41831,7 @@ ky: Банан
 la: Musa
 ln: Etabé
 lt: bananai
-lv: Banāni
+lv: Banāns, banāni
 mg: Akondro
 mk: Банана
 ml: വാഴ
@@ -42700,7 +42747,7 @@ it: pesca, pesche
 ja: もも, モモ, 桃, ピーチ
 kk: Шабдалы
 lb: Piisch
-lv: persiks
+lv: persiks, persiki
 nb: fersken
 nl: perziken, perzik
 oc: Persec
@@ -43008,7 +43055,7 @@ lb: Bir, Bier
 li: paer
 lo: ໝາກຈອງ
 lt: kriaušė
-lv: bumbieris
+lv: bumbieris, bumbieri
 mi: pea
 mk: кру́ша
 ml: പിയർ
@@ -43872,7 +43919,7 @@ lb: Apel
 li: appel
 lo: ໝາກປົ່ມ
 lt: Obuolys, obuoliai
-lv: ābols, āboli
+lv: ābols, āboli, ābolu
 mg: Paoma
 mi: āporo
 mk: јаболко
@@ -47187,6 +47234,7 @@ es: acerola, cerecita, manzanita, semeruco
 fi: akerola, acerola
 fr: acérola, cerise des Antilles, cerises des Antilles, cerise de la Barbade, cerises de la Barbade
 hr: acerola, acerole
+lv: acerola
 pl: acerola, aceroli
 ru: Ацерола
 eurocode_2_group_2:en: 9.25
@@ -47205,6 +47253,7 @@ fi: akerola-uute, acerola-uute
 fr: extrait d'acérola, jus concentré d'acérola, extrait sec d'acérola
 hr: sok od acerole
 it: estratto d'acerola
+lv: acerolas sula
 nl: acerola-extract
 pl: sok z aceroli
 ru: Сок ацеролы
@@ -47224,6 +47273,7 @@ es: jugo de acerola concentrado
 fr: jus d'acérola concentré
 hr: sok acerole iz koncentrata
 it: succo di acerola concentrato
+lv: acerolas sula no koncentrētas sulas, acerolas sula no koncentrāta
 nl: acerolajuice uit concentraat
 
 #processing:en: en:powdered
@@ -48005,7 +48055,7 @@ de: Kirsch, Kirsche, Kirschen
 el: Κεράσι
 eo: ĉerizo
 es: cereza, cerezas, guindas
-et: kirsi, kirsid
+et: kirsi, kirsid, kirss
 eu: Gereziondo
 fa: گیلاس
 fi: kirsikka
@@ -48443,7 +48493,7 @@ kk: қара жемісті итжүзім
 ko: 아로니아
 la: Aronia
 lt: aronija
-lv: aronijas
+lv: aronija, aronijas, aroniju ogas
 mk: аронија
 nl: appelbes
 pl: aronia, aronii, aroniowa, aroniowy, aroniowe, owoc aronii, owoce aronii
@@ -48491,6 +48541,7 @@ fi: marja-aroniamehutiiviste
 fr: Jus concentré d'aronia
 hr: koncentrirani sok od aronije
 it: succo concentrato di aronia
+lv: aroniju sulas koncentrāts
 pl: zagęszczony sok z aronii
 sv: aroniajuicekoncentrat
 
@@ -51109,7 +51160,7 @@ ja: パイナップル
 kg: Nanasi
 la: Ananas comosus
 lo: ໝາກນັດ
-lv: ananāss
+lv: ananāss, ananāsi
 mk: ананас
 nb: ananas
 nl: ananas
@@ -51735,7 +51786,7 @@ ko: 라즈베리
 kv: Ӧмидз
 lo: ໝາກຟະລຳບວດ
 lt: avietė, avietės
-lv: aveņu, avene
+lv: aveņu, avenes, avene
 mk: Малина
 mr: रास्पबेरी
 ms: Raspberi
@@ -52083,7 +52134,7 @@ ko: 로즈힙
 ky: Ит мурун
 lb: Spackelter
 lt: erškėtuogė, Erškėtis, erškėtuogių
-lv: mežrožu
+lv: mežrozīte, mežrozītes
 ml: റോസ് ഹിപ്
 nb: Nype
 nl: Rozenbottel, rozebottel, rozenbottels
@@ -54652,6 +54703,7 @@ fr: légumes et jus de cuisson de légumes
 en: dried vegetables
 de: getrocknetes Gemüse
 hr: sušeno povrće
+id: sayuran kering
 it: verdure disidratate
 pl: suszone warzywa, warzywa suszone, susze warzywne
 ru: сушеные овощи и зелень, сушеные овощи, овощи сушеные
@@ -56368,7 +56420,7 @@ ku: tirşo
 ky: кызыл аткулак
 la: rumex acetosa
 lt: valgomoji rūgštynė
-lv: pļavas skābene
+lv: pļavas skābene, skābene, skābenes
 mk: киселец
 mr: चुका
 nb: engsyre
@@ -59530,7 +59582,7 @@ eurocode_2_group_2:en: 8.30
 < en: onion-family vegetable
 < en: root vegetable
 en: onion, onions
-ar: بصل
+ar: بصل, البصل
 bg: лук, кромид лук
 bn: পিঁয়াজ
 ca: ceba
@@ -59548,6 +59600,7 @@ fr: oignon, oignons
 he: בצל
 hr: luk, crni luk
 hu: hagyma, hagymák, vöröshagyma
+id: bawang bombay
 io: Onyono
 is: laukur
 it: cipolla, Cipolle
@@ -59944,6 +59997,7 @@ usda_ndb_name:en: Onions, dehydrated flakes
 #processing:en: en:powder
 < en: onion
 en: onion powder, granulated onion, dried minced onion, onion powders
+ar: مسحوق البصل
 bg: лук на прах
 ca: ceba en pols
 cs: sušená cibule, cibulový prášek
@@ -59958,6 +60012,7 @@ fr: oignon en poudre, oignons en poudre, poudre d'oignons, poudre d'oignon, gran
 he: אבקת בצל, בצל מיובש כתוש, בצל כתוש מיובש
 hr: luk u prahu
 hu: vöröshagymapor
+id: bawang bombay bubuk
 it: cipolla en polvere
 ja: 玉ねぎパウダー
 lt: svogūnų milteliai
@@ -60015,6 +60070,7 @@ en: fried onion
 bg: пържен лук
 cs: smažená cibule
 de: röstzwiebeln
+id: bawang goreng
 it: cipolla fritta
 pl: smażona cebula, cebula smażona
 ro: ceapă prajită
@@ -60062,7 +60118,7 @@ he: בצלצל
 hr: ljutika
 ht: echalot
 hu: mogyoróhagyma
-id: kunir
+id: bawang merah
 io: shaloto
 is: skalottlaukur
 it: scalogno
@@ -60571,6 +60627,7 @@ pt: massa de alho, pasta de alho
 #en:processing:en:powder removed due to specific nutritional data
 < en: garlic
 en: garlic powder, garlic powders
+ar: مسحوق الثوم
 bs: bijeli luk u prahu
 ca: all en pols
 cs: česnekový prášek
@@ -62207,13 +62264,14 @@ ga: taipióca
 he: טפיוקה
 hr: tapioka, tapiokin škrob, tapioka škrob
 hu: tápióka, tápiókakeményítő
-id: tapioka
+id: tapioka, pati tapioka
 io: tapiokao
 it: tapioca, amido di tapioca
 ja: タピオカ
 jv: tapioka
 kk: тапиока, tapïoka, تاپىيوكا
 ko: 타피오카
+lv: tapioka
 mt: tapjoka
 nb: tapioka, tapiokastivelse
 nl: tapiocazetmeel, tapioca zetmeel, tapioca, cassavezetmeel, cassave zetmeel
@@ -62406,6 +62464,7 @@ hr: krumpir
 ht: Pòm tè
 hu: burgonya, krumpli
 ia: patata
+id: kentang
 ik: Asiaġruaq
 io: Terpomo
 it: patata, patate
@@ -64504,7 +64563,7 @@ kk: бұрыш, паприка
 kn: ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ
 ko: 단고추
 lt: saldžioji paprika, saldžiosios paprikos
-lv: paprika (groente)
+lv: saldā paprika
 mg: sakaibe
 mk: бабура
 mr: ढोबळी मिरची
@@ -64765,7 +64824,7 @@ hr: čili, Čili paprike
 ht: Piman
 hu: Csilipaprika
 hy: Կարմիր պղպեղ
-id: Cabai
+id: Cabai, cabe
 is: Chilli pipar
 it: peperoncino
 ja: 唐辛子, チリ
@@ -65545,6 +65604,7 @@ hr: rajčica, rajčice, od rajčice, paradajz
 ht: Tomat
 hu: paradicsom
 ia: Tomato
+id: tomat
 it: pomodoro, pomodori
 iu: ᒥᓗᑦᓱᑳᒐᖅ
 ja: トマト
@@ -65910,6 +65970,7 @@ en: crushed tomato
 cs: drcená rajčata
 da: flåede tomater
 de: stückige Tomaten, Tomaten stückig
+et: värskelt purustatud tomatid
 # el:πουρές τομάτας is already puree
 fi: tomaattimurska, tomaattimurskaa
 fr: tomates écrasées
@@ -66056,6 +66117,7 @@ fr: concentré de tomate, concentré de tomates, pâte de tomate, concentre de t
 # hr:koncentrat rajčice # see ingredients_processing.txt
 hr: rajčice od koncentrirane kaše rajčice
 hu: Paradicsom sűrítmény, paradicsom sűrítményből
+id: pasta tomat
 it: concentrato di pomodoro
 ja: トマトペースト
 lt: pomidorų pasta
@@ -71231,7 +71293,7 @@ usda_ndb_name:en: Nuts, ginkgo nuts, raw
 en: hazelnut, hazelnuts, filbert, filberts
 af: Haselneut
 an: Avellana
-ar: بندق
+ar: بندق, البندق
 be: лясны арэх
 bg: лешник, лешници
 bn: হ্যাজেল বাদাম
@@ -71629,6 +71691,7 @@ he: בוטן, בוטנים, חמאת בוטנים
 hr: kikiriki, kikirikija
 hu: földimogyoró, amerikaimogyoró
 ia: cacahuete
+id: kacang tanah
 it: arachide, arachidi
 ja: ラッカセイ, 落花生
 ka: არაქისი
@@ -74147,6 +74210,7 @@ fi: Kokonainen mustapippuri, kokonaisia mustapippureita, kokonaiset mustapippuri
 fr: graines de poivre noir, poivre noir en grains
 hr: zrna crnog papra, papar crni zrno
 it: pepe nero in grani
+lv: melnie graudu pipari
 nl: zwarte peperkorrels
 
 < en: black pepper
@@ -74404,6 +74468,7 @@ fr: épice, épices, aromate
 he: תבלין
 hr: začin, začini, zači, začina, začinsko bilje, začinskog bilja, dekor začina
 hu: fűszerm fűszerek
+id: rempah rempah, rempah
 is: krydd
 it: spezie
 ja: 香辛料
@@ -75044,6 +75109,7 @@ nl: cayennepeper gedroogd
 < en: spice
 en: chili powder
 cs: chilli koření
+id: cabe bubuk
 sr: čili u prahu
 description:en: In the USDA FoodData Central database, chili powder is a seasoning blend, not a single-ingredient spice. It's typically listed as a blend of ground dried chili peppers combined with other spices — commonly cumin, oregano, garlic powder, onion powder, and salt, though blends vary by brand and recipe.
 usda_fdc_code:en: 171319
@@ -75423,6 +75489,7 @@ ka: ჯავზის ხე
 kn: ಜಾಪತ್ರೆ
 ko: 육두구
 la: myristica fragrans
+lv: muskatrieksts, muskatrieksti
 ml: ജാതിക്ക
 mr: जायफळ
 ms: buah pala
@@ -75507,7 +75574,7 @@ hr: muškatni oraščić, muškatni orašćić
 it: noce moscata in polvere
 kk: мускат жаңғағы
 lt: muskatmedis
-lv: muskatrieksti
+lv: muskata rieksts
 mk: морско оревче
 mt: noċemuskata
 nb: muskatnøtts
@@ -76744,6 +76811,7 @@ wikidata:en: Q1937700
 en: yellow mustard seed
 de: Gelbsenfsaat, Senfsaat gelb, gelbes Senfkorn
 es: semilla de mostaza amarilla, semillas de mostaza amarilla
+et: valge sinepi seemned
 fi: keltainen sinapinsiemen
 fr: graines de moutarde jaunes
 hr: zrno žute gorušice
@@ -76798,6 +76866,7 @@ es: mostaza en polvo, harina de mostaza
 et: sinepijahu, sinepipulber
 fi: sinappijauhe
 fr: moutarde en poudre, poudre de moutarde, farine de moutarde
+id: mustard bubuk
 is: sinnepsduft
 it: senape in polvere
 ja: マスタードパウダー
@@ -78927,7 +78996,7 @@ ja: ラベージ
 kk: Сүйментамыр
 la: Levisticum officinale
 lt: Vaistinė gelsvė
-lv: Ārstniecības lupstājs
+lv: Ārstniecības lupstājs, lupstājs
 nb: Løpstikke
 nl: lavas
 oc: Api salvatge
@@ -81784,6 +81853,7 @@ ko: 로젤
 la: Hibiscus sabdariffa
 ln: Ngai ngai
 lt: Jamaikinė kinrožė
+lv: hibiskrožu ziedi
 ml: പുളിവെണ്ട
 mr: अंबाडी
 ms: Asam belanda
@@ -82841,7 +82911,7 @@ pt: Chá preto descafeinado
 < en: plant
 en: vanilla
 af: Vanielje
-ar: فانيليا
+ar: فانيليا, الفانيليا
 az: Vanil
 bg: ванилия
 bo: དྲི་ཞིམ་ལྡན་པའི་རྩྭ།
@@ -83785,6 +83855,7 @@ es: alga marina deshidritada
 fi: kuivattu merilevä
 fr: algues déshydratées
 hr: dehidrirana morska trava
+id: rumput laut kering
 it: alghe disidratate
 
 < en: dehydrated seaweed
@@ -87776,7 +87847,7 @@ it: spratto
 ja: ヨーロピアンスプラット
 la: Sprattus Sprattus
 lt: šprotas
-lv: brētliņa
+lv: brētliņa, brētliņas, šprotes
 nl: sprot
 pl: szprot
 pt: espadilha
@@ -88291,7 +88362,7 @@ ja: ニシン
 kl: angmagssagssuaq
 ko: 대서양청어
 ln: Lamɛ́lɛ
-lv: reņģe
+lv: siļķe
 ms: Ikan hering
 nb: sild
 nl: haring
@@ -88371,7 +88442,7 @@ ja: タイセイヨウニシン
 la: Clupea harengus
 lb: Atlanteschen Hierk
 lt: Strimelė
-lv: strimala
+lv: atlantijas siļķe
 or: ହେରିଂଗ ସାଟନ
 pa: ਅਟਲਾਂਟਿਕ ਹੇਰਿੰਗ
 pl: śledź atlantycki, śledź oceaniczny, śledzia atlantyckiego, śledzia oceanicznego, śledzi atlantyckich, śledzi oceanicznych
@@ -88399,6 +88470,7 @@ en: Baltic herring
 hr: baltička haringa
 it: aringa baltica
 la: Clupea harengus membras
+lv: reņģes, reņģe
 nl: Oostzeeharing
 pl: śledź bałtycki, śledzia bałtyckiego, śledzie bałtyckie
 ru: балтийская сельдь
@@ -89090,7 +89162,7 @@ he: סרדין אירופי
 hr: srdela, sardele
 ht: sadin
 hu: szardínia
-id: sarden
+id: sarden, ikan sarden
 io: sardino
 is: evrópusardína
 it: sardina, sardine
@@ -94861,7 +94933,7 @@ hr: kofein
 hu: koffein, koffeint
 hy: կոֆեին
 ia: Caffeina
-id: kafeina
+id: kafeina, kafein
 io: Kafeino
 is: Koffín
 it: caffeina
@@ -97804,7 +97876,7 @@ en: egg, eggs
 af: eier
 ak: Kosua
 am: እንቁላል
-ar: بيض, بيضة
+ar: بيض, بيضة, البيض
 az: yumurta
 ba: Йомортҡа
 be: яйка
@@ -98237,6 +98309,7 @@ fi: munajauhe, kananmunajauhe
 fr: œuf en poudre, œuf en poudre, œufs en poudre, poudre d'œuf, poudre d'œuf, oeuf en poudre, oeuf en poudre, oeufs en poudre, poudre d'oeuf, poudre d'oeuf
 hr: jaja u prahu
 hu: tojáspor
+id: telur bubuk
 it: uova in polvere
 lt: kiaušinių milteliai, vištų kiaušinių milteliai
 lv: olu pulveris
@@ -99766,6 +99839,7 @@ hr: pšenična vlakna
 hu: búzarost
 it: fibra di frumento, fibre di frumento
 lt: kviečių ląsteliena, kviečių skaidulos, kvietiniai ląsteliena, kvietiniai skaidulos, kvietinės ląsteliena, kvietinės skaidulos, kvietinis ląsteliena, kvietinis skaidulos
+lv: kviešu šķiedrvielas
 nl: tarwevezel, tarwevezels
 pl: błonnik pszenny, błonnik pszeniczny
 pt: fibras de trigo
@@ -105582,6 +105656,7 @@ pl: ciemny sos sojowy, sos sojowy ciemny
 
 < en: soy sauce
 en: sweet soy sauce
+id: kecap manis
 it: salsa di soia dolce
 nl: ketjap manis
 
@@ -106743,6 +106818,7 @@ pt: fava tonka, fava de cumaru
 
 # listed as an ingredient in Japanese products
 en: creaming powder, creamer
+id: krimer
 it: crema in polvere
 ja: クリーミングパウダー
 
