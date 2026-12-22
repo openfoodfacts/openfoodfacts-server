@@ -23,7 +23,7 @@
 package ProductOpener::Config2;
 
 use utf8;
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use Exporter qw< import >;
 
 BEGIN {
@@ -49,6 +49,7 @@ BEGIN {
 		$events_password
 		$redis_url
 		$folksonomy_url
+		$google_drive_api_key
 		%server_options
 		$serialize_to_json
 		$oidc_implementation_level
@@ -104,9 +105,20 @@ $redis_url = '';
 # enable folksonomy features
 $folksonomy_url = 'https://api.folksonomy.openfoodfacts.org';
 
+# API key restricted to the Google Drive API, used on the producers platform to list the images
+# of public Google Drive folders that producers import photos from. Leave empty to disable the feature.
+$google_drive_api_key = '';
+
 %server_options = (
 
 	cookie_domain => "openfoodfacts.dev",    # if not set, default to $server _domain
+
+	# The session and OIDC cookies carry the authentication credential, so they must not be sent over
+	# plaintext HTTP. Keep this to 1 on any deployment served over HTTPS: a Secure cookie is never
+	# sent back over plain HTTP, so flagging it on a HTTP-only instance makes sign-in fail silently.
+	# Only turn it off for an instance that is deliberately served over plain HTTP.
+	secure_cookies => 1,
+
 	private_products => 1,    # Make products visible only to the owner
 							  # Tells that session_cookie (which is normally limitted by ip)
 							  # can be trusted also for those ip addresses

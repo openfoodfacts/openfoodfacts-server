@@ -1,0 +1,143 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "17130",
+         "ecobalyse_id" : "96b301d9-d21b-4cea-8903-bd7917e95a30",
+         "ecobalyse_name" : "Huile de colza par défaut -2025-",
+         "from_palm_oil" : "no",
+         "id" : "fr:huile-de-colza-vierge",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 57.1428571428571,
+         "percent_max" : 100,
+         "percent_min" : 14.2857142857143,
+         "text" : "Huile de colza vierge",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:cholecalciferol",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 21.4285714285714,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "Vitamine D3",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:vitamin-e",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.7142857142857,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "vitamine E",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:vitamins",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.35714285714286,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "vitamines",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:vitamin-b6",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.67857142857143,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "vitamine B6",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:vitamin-d",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.33928571428572,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "vitamine D",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:e306",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.33928571428572,
+         "percent_max" : 14.2857142857143,
+         "percent_min" : 0,
+         "text" : "extrait riche en tocophérol",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {},
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 7,
+   "ingredients_n_tags" : [
+      "7",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "fr:huile-de-colza-vierge",
+      "en:cholecalciferol",
+      "en:vitamin-e",
+      "en:vitamins",
+      "en:vitamin-b6",
+      "en:vitamin-d",
+      "en:e306"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "fr:huile-de-colza-vierge",
+      "en:colza-oil",
+      "en:rapeseed-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:cholecalciferol",
+      "en:vitamin-d",
+      "en:vitamins",
+      "en:vitamin-e",
+      "en:vitamin-b6",
+      "en:e306"
+   ],
+   "ingredients_text" : "Huile de colza vierge, Vitamine D3 d'origine végétale, vitamine E d’origine végétale, vitamines B6 et D, extrait riche en tocophérol.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 7,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:cholecalciferol",
+      "en:e306",
+      "en:vitamin-b6",
+      "en:vitamin-d",
+      "en:vitamin-e",
+      "en:vitamins"
+   ],
+   "ingredients_without_ciqual_codes_n" : 6,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:cholecalciferol",
+      "en:e306",
+      "en:vitamin-b6",
+      "en:vitamin-d",
+      "en:vitamin-e",
+      "en:vitamins"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 6,
+   "known_ingredients_n" : 7,
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}
