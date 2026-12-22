@@ -648,6 +648,43 @@ my @tests = (
 			ingredients_text_et =>
 				"suhkur. Võib sisaldada sellerit, pähklite jälgi, munatooteid, pähklite jääke, piimatooteid, soja osakesi, seesamiseemnete jälgi, sinepit."
 		}
+	],
+	# Turkish: "içerir" (contains) after the allergens, also in a parenthesis after an ingredient
+	[
+		'tr-contains-suffix',
+		{
+			lc => "tr",
+			lang => "tr",
+			ingredients_text_tr =>
+				"Buğday unu (gluten içerir), şeker, aroma vericiler (süt içerir). Yer fıstığı ve soya içerir. Fenilalanin kaynağı içerir. Bu ürün 8 porsiyon içerir."
+		}
+	],
+	# Turkish: statements after ":", with "/" or with a comma before "ve" (and)
+	[
+		'tr-contains-suffix-colon-and-slash',
+		{
+			lc => "tr",
+			lang => "tr",
+			ingredients_text_tr => "Şeker, tuz (süt/fındık içerir). Alerjen uyarısı: Gluten, susam, ve soya içerir."
+		}
+	],
+	# Turkish: line breaks and "&" in the list, a line break inside an allergen name
+	[
+		'tr-contains-suffix-line-break-and-ampersand',
+		{
+			lc => "tr",
+			lang => "tr",
+			ingredients_text_tr => "Şeker, tuz (yumurta & susam içerir). Süt ve\nsoya içerir. Yer\nfıstığı içerir."
+		}
+	],
+	# Turkish: "contains" sentence in all caps
+	[
+		'tr-contains-suffix-caps',
+		{
+			lc => "tr",
+			lang => "tr",
+			ingredients_text_tr => "Şeker, tuz. ALERJEN UYARISI: GLUTEN VE YUMURTA İÇERİR."
+		}
 	]
 );
 
