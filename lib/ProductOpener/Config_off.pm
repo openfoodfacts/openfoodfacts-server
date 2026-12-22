@@ -1232,6 +1232,7 @@ $options{apps_userids} = {
 	"labeleat" => "labeleat",
 	"prepperapp" => "speisekammer",
 	"scanfood" => "scanfood",
+	"smoothie-app" => "smoothie-app",
 	"swipe-studio" => "horizon",
 	"waistline-app" => "waistline",
 };

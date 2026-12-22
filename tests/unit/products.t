@@ -234,6 +234,19 @@ my @get_change_userid_or_uuid_tests = (
 		expected_userid => "waistline-app",
 	},
 	{
+		userid => "smoothie-app",
+		comment => "some comment",
+		app_uuid => "8dffad1f0ae3413e",
+		expected_app => "smoothie-app",
+		expected_userid => "smoothie-app.8dffad1f0ae3413e",
+	},
+	{
+		userid => "smoothie-app",
+		comment => "some comment",
+		expected_app => "smoothie-app",
+		expected_userid => "smoothie-app",
+	},
+	{
 		# App that does not send any userid, but sends an app uuid
 		comment => "some comment",
 		app_name => "Some App",

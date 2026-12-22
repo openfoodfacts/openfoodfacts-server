@@ -9854,9 +9854,21 @@ sub display_product_history ($request_ref, $code, $product_ref) {
 	}
 
 	my $revisions_ref = get_product_history_revisions($product_ref);
+	my $is_moderator
+		= (($request_ref && ($request_ref->{admin} || $request_ref->{moderator})) || $User{moderator}) ? 1 : 0;
 
 	foreach my $revision_ref (@{$revisions_ref}) {
 		$revision_ref->{date} = display_date_tag($revision_ref->{t});
+		if (   $is_moderator
+			&& defined $revision_ref->{uuid}
+			&& $revision_ref->{uuid} ne ''
+			&& defined $revision_ref->{userid}
+			&& $revision_ref->{userid} =~ /^([a-z0-9\-]+)\.(.+)$/
+			&& index($revision_ref->{uuid}, $2) != -1)
+		{
+			my $tagid = canonicalize_tag('editors', $revision_ref->{userid});
+			$revision_ref->{uuid_url} = encode_entities('/facets' . canonicalize_tag_link('editors', $tagid));
+		}
 	}
 
 	my $template_data_ref = {
