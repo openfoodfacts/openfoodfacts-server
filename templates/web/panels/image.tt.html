@@ -21,12 +21,18 @@
 </figure>
 
 <a data-reveal-id="drop_[% image.type %]" style="border-radius:10px;border-width:0;">
-    <button class="button small round white-button"><span class="material-icons material-symbols-button">zoom_in</span> <span>Zoom</span></button>
+    <button class="button small round white-button"><span class="material-icons material-symbols-button">zoom_in</span> <span id="image_zoom_label_[% image.type %]">Zoom</span></button>
 </a>
 
-<div id="drop_[% image.type %]" class="reveal-modal" data-reveal="" aria-labelledby="modalTitle_[% image.type %]" aria-hidden="true" role="dialog" about="[% image.full_url %]">
+<div id="drop_[% image.type %]" class="reveal-modal product-image-modal" data-reveal="" aria-labelledby="modalTitle_[% image.type %]" aria-hidden="true" role="dialog" about="[% image.full_url %]">
     <h2 id="modalTitle_[% image.type %]"></h2>
-    <img src="[% image.sizes.full.url %]" alt="[% image.alt %]" itemprop="contentUrl" loading="lazy">
+
+    <div class="product-image-modal-content">
+        <button type="button" class="product-image-modal-zoom" aria-labelledby="image_zoom_label_[% image.type %]" aria-pressed="false">
+            <img src="[% image.sizes.full.url %]" alt="[% image.alt %]" itemprop="contentUrl" loading="lazy">
+        </button>
+    </div>
+
     <a class="close-reveal-modal" aria-label="Close" href="#">×</a>
     <meta itemprop="representativeOfPage" content="false">
     <meta itemprop="license" content="https://creativecommons.org/licenses/by-sa/3.0/">

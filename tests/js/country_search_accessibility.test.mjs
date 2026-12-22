@@ -20,7 +20,12 @@ function countrySelector(label) {
         }
     };
     const window = {addEventListener() {}, location: {hostname: 'localhost'}};
-    const document = {querySelector() {return {dataset: {serverdomain: 'example.org'}};}};
+    const document = {
+        addEventListener() {},
+        querySelector() {
+            return {dataset: {serverdomain: 'example.org'}};
+        }
+    };
     function $(value) {
         if (typeof value === 'function') {
             value();

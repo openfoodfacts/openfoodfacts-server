@@ -172,3 +172,40 @@ $(function () {
         window.location.href = document.location.protocol + '//world.' + document.querySelector('html').dataset.serverdomain;
     });
 });
+
+
+function setProductImageZoom(modal, zoomed) {
+    modal.classList.toggle('is-zoomed', zoomed);
+
+    const zoomButton = modal.querySelector('.product-image-modal-zoom');
+    zoomButton.setAttribute('aria-pressed', String(zoomed));
+
+    const content = modal.querySelector('.product-image-modal-content');
+    content.scrollTop = 0;
+    content.scrollLeft = 0;
+}
+
+document.addEventListener('click', (event) => {
+    const trigger = event.target.closest?.('[data-reveal-id]');
+
+    if (trigger) {
+        const modal = document.getElementById(trigger.dataset.revealId);
+
+        if (modal?.classList.contains('product-image-modal')) {
+            setProductImageZoom(modal, false);
+        }
+
+        return;
+    }
+
+    const zoomButton = event.target.closest?.('.product-image-modal-zoom');
+
+    if (zoomButton) {
+        const modal = zoomButton.closest('.product-image-modal');
+
+        setProductImageZoom(
+            modal,
+            !modal.classList.contains('is-zoomed')
+        );
+    }
+}, true);

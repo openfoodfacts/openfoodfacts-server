@@ -245,6 +245,79 @@ html[dir="rtl"] .image_box figure figcaption {
 	height: 16px;
 }
 
+.product-image-modal {
+    --image-modal-padding: 2rem;
+    --image-modal-viewport-gap: 1rem;
+    --image-modal-max-height: calc(100vh - 2 * var(--image-modal-padding) - 2 * var(--image-modal-viewport-gap));
+
+    @supports (height: 100dvh) {
+        --image-modal-max-height: calc(100dvh - 2 * var(--image-modal-padding) - 2 * var(--image-modal-viewport-gap));
+    }
+
+    position: fixed;
+
+    // Override the inline position calculated by Foundation Reveal.
+    top: 50% !important;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
+    min-height: 0;
+    max-width: calc(100% - 2 * var(--image-modal-viewport-gap));
+    padding: var(--image-modal-padding);
+
+    > h2 {
+        margin: 0;
+    }
+
+    .product-image-modal-content {
+        max-height: var(--image-modal-max-height);
+        overflow: auto;
+    }
+
+    .product-image-modal-zoom {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        margin: 0 auto;
+        background: transparent;
+        cursor: zoom-in;
+
+        &:hover,
+        &:focus {
+            background: transparent;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $primary-color;
+            outline-offset: -2px;
+        }
+
+        > img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: var(--image-modal-max-height);
+        }
+    }
+
+    &.is-zoomed {
+        .product-image-modal-zoom {
+            max-width: none;
+            cursor: zoom-out;
+
+            > img {
+                max-width: none;
+                max-height: none;
+            }
+        }
+    }
+}
+
 .field_div {
 	display:inline;
 	float:left;
