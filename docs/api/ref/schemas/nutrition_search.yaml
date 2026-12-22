@@ -9,18 +9,16 @@ properties:
     schema:
       type: object
       patternProperties:
-        '(?<nutrient>\w+)(?<prepared>_prepared)?(?<portion>100g|serving)<(?<value>\d+)':
+        '(?<nutrient>\w+)_100g<(?<value>\d+)':
           type: string
           description: |
             Will search for products with nutrients lower than  `value`
-            per `portion` (100g or serving).
-
-            If `prepared` is "prepared" search in prepared product instead of "as sold".
+            per 100g.
 
             Important: the parameter value is discarded and should be empty
       examples:
         - salt_100g_lt_2:
-          summary: salt per 100g is lower than 2g (in product as sold)
+          summary: salt per 100g is lower than 2g
           value:
             "salt_100g<2": 1
   nutrient_greater_than:
@@ -31,18 +29,16 @@ properties:
     schema:
       type: object
       patternProperties:
-        '(?<nutrient>\w+)(?<prepared>_prepared)?(?<portion>100g|serving)>(?<value>\d+)':
+        '(?<nutrient>\w+)_100g>(?<value>\d+)':
           type: string
           description: |
             Will search for products with nutrients more than  `value`
-            per `portion` (100g or serving).
-
-            If `prepared` is "prepared" search in prepared product instead of "as sold".
+            per 100g.
 
             Important: the parameter value is discarded and should be empty
       examples:
-        - carbohydrates_prepared_serving_gt_10:
-          summary: carbohydrates per serving is greater than 10g in prepared product
+        - salt_100g_gt_10:
+          summary: salt per 100g is greater than 10g
           value:
             "salt_100g>10": 1
   nutrient_equal:
@@ -53,15 +49,13 @@ properties:
     schema:
       type: object
       patternProperties:
-        '(?<nutrient>\w+)(?<prepared>_prepared)?(?<portion>100g|serving)':
+        '(?<nutrient>\w+)_100g':
           type: string
           description: |
-            Will search for products with nutrients exactl  the parameter value
-            per `portion` (100g or serving).
-
-            If `prepared` is "prepared" search in prepared product instead of "as sold".
+            Will search for products with nutrients exactly the parameter value
+            per 100g.
       examples:
         - fat_100g_eq_5:
-          summary: fat per 100g is exactly equal to 5g (in product as sold)
+          summary: fat per 100g is exactly equal to 5g
           value:
             "fat_100g": 5

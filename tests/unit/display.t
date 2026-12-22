@@ -700,4 +700,59 @@ is(
 	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
 }
 
+# add_params_to_query: conditions on nutrients
+{
+	my $sugars = 'nutrition.aggregated_set.nutrients.sugars.value';
+	my $salt = 'nutrition.aggregated_set.nutrients.salt.value';
+
+	my @tests = (
+		# one condition
+		[{'sugars_100g' => '>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => '<=10g'}, {$sugars => {'$lte' => 10}}],
+		[{'sugars_100g' => '5'}, {$sugars => 5}],
+		[{'sugars_prepared_100g' => '<5'}, {$sugars => {'$lt' => 5}}],
+		# several conditions on the same nutrient: one operator per clause, as off-query applies only one
+		[{'sugars_100g' => '>=10,<20'}, {$sugars => {'$gte' => 10}, '$and' => [{$sugars => {'$lt' => 20}}]}],
+		[{'sugars_100g' => '5,>3'}, {$sugars => 5, '$and' => [{$sugars => {'$gt' => 3}}]}],
+		# operator in the parameter name
+		[{'sugars_100g>10g' => ''}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g>10' => undef}, {$sugars => {'$gt' => 10}}],
+		[{'salt_100g<2' => 1}, {$salt => {'$lt' => 2}}],
+		[{'sugars_100g>' => '10'}, {$sugars => {'$gte' => 10}}],
+		[
+			{'sugars_100g>10' => '', 'sugars_100g<20' => '', 'salt_100g<0.2' => ''},
+			{$salt => {'$lt' => 0.2}, $sugars => {'$lt' => 20}, '$and' => [{$sugars => {'$gt' => 10}}]}
+		],
+		# with several conditions on tags
+		[
+			{'labels_tags' => 'en:organic,en:fair-trade', 'sugars_100g' => '>10,<20'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{labels_tags => 'en:organic'}, {labels_tags => 'en:fair-trade'}, {$sugars => {'$lt' => 20}}]
+			}
+		],
+		[
+			{'sugars_100g' => '>10,<20', 'traces_tags' => 'en:milk,en:nuts'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{$sugars => {'$lt' => 20}}, {traces_tags => 'en:milk'}, {traces_tags => 'en:nuts'}]
+			}
+		],
+		# values that are not numbers
+		[{'sugars_100g' => '>abc'}, {}],
+		[{'sugars_100g' => '{"$gt":0}'}, {}],
+		[{'sugars_100g' => {'$gt' => 0}}, {}],
+		[{'sugars_100g' => 'nan,inf,>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => ''}, {}],
+	);
+
+	foreach my $test_ref (@tests) {
+		my ($params_ref, $expected_query_ref) = @$test_ref;
+		my $name = join('&', map {$_ . '=' . ($params_ref->{$_} // '')} sort keys %$params_ref);
+		my $query_ref = {};
+		add_params_to_query($params_ref, $query_ref);
+		is($query_ref, $expected_query_ref, "add_params_to_query: $name");
+	}
+}
+
 done_testing();
