@@ -113,7 +113,7 @@ You can help translate the Open Food Facts web version and the app at:
 <br><br>
 ## Helping with HTML and CSS
 
-- We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/master/templates) Product Opener, we use Gulp and NPM, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
+- We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/templates) Product Opener, we use Gulp and NPM, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
 - The content pages live in https://github.com/openfoodfacts/openfoodfacts-web
 
 ## Increasing the number of products on Open X Facts by working on data imports from public databases or producers
