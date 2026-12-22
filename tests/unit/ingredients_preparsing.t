@@ -1467,6 +1467,13 @@ my @tests = (
 		id => 'ar-vitamins-and',
 		lc => 'ar',
 		ingredients_text => 'سكر، فيتامين A و D3'
+	},
+	# Turkish allergens: "içerir" after the allergens, in a parenthesis or at the start of a sentence
+	{
+		id => 'tr-contains-suffix',
+		lc => 'tr',
+		ingredients_text =>
+			'Buğday unu (Gluten İçerir), şeker. Süt ürünü ve soya proteini içerir. Bu ürün 8 porsiyon içerir.'
 	}
 );
 
