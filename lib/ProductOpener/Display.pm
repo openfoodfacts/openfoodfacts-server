@@ -4787,61 +4787,57 @@ sub add_params_to_query ($params_ref, $query_ref) {
 
 		# Conditions on nutrients
 
-		# e.g. saturated-fat_prepared_serving=<3 , sugars_100g=<=10
-		# 2025/12/1: with the new nutrition schema update, we will remove support for searching nutrients per serving
-		# and we will search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
+		# e.g. sugars_100g=<=10 , or with the operator and the value in the parameter name: sugars_100g<10
+		# 2025/12/1: with the new nutrition schema update, we removed support for searching nutrients per serving
+		# and we search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
 
-		elsif ($field =~ /^(.*?)_(100g)$/) {
+		elsif ($field =~ /^(.*?)_100g([<>].*)?$/s) {
 
 			# We can have multiple conditions, separated with a comma
 			# e.g. sugars_100g=>10,<=20
 
 			my $nutrient = $1;
+			my $conditions = $2 // $params_ref->{$field} // '';
 			$nutrient =~ s/_prepared$//
 				;    # Matching against aggregated set, which will be prepared or as sold depending on category
 
-			my $conditions = $params_ref->{$field};
+			# sugars_100g>=10 is received as a parameter named "sugars_100g>" with the value 10
+			if ($conditions =~ /[<>]$/) {
+				$conditions .= '=' . ($params_ref->{$field} // '');
+			}
 
 			$log->debug("add_params_to_query - nutrient conditions", {field => $field, conditions => $conditions})
 				if $log->is_debug();
 
+			my %mongo_operators = (
+				'<' => '$lt',
+				'<=' => '$lte',
+				'>' => '$gt',
+				'>=' => '$gte',
+			);
+			my $mongo_field = "nutrition.aggregated_set.nutrients.$nutrient.value";
+
 			foreach my $condition (split(/,/, $conditions)) {
 
 				# the field value is a number, possibly preceded by <, >, <= or >=
-
-				my $operator;
-				my $value;
-
-				if ($condition =~ /^(<|>|<=|>=)(\d.*)$/) {
-					$operator = $1;
-					$value = $2;
-				}
-				else {
-					$operator = '=';
-					$value = $params_ref->{$field};
-				}
+				# conditions that are not on a number are ignored
+				next if $condition !~ /^(<=|>=|<|>)?\s*(-?\.?\d.*)$/;
+				my ($operator, $value) = ($1, $2 + 0.0);    # + 0.0 to force scalar to be treated as a number
 
 				$log->debug("add_params_to_query - nutrient condition",
 					{field => $field, condition => $condition, operator => $operator, value => $value})
 					if $log->is_debug();
 
-				my %mongo_operators = (
-					'<' => 'lt',
-					'<=' => 'lte',
-					'>' => 'gt',
-					'>=' => 'gte',
-				);
+				my $mongo_condition = defined $operator ? {$mongo_operators{$operator} => $value} : $value;
 
-				if ($operator eq '=') {
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						= $value + 0.0;    # + 0.0 to force scalar to be treated as a number
+				# If there is more than one condition on the same nutrient, we need to use a $and query:
+				# off-query applies only one operator per field
+				if (defined $query_ref->{$mongo_field}) {
+					push @$and, {$mongo_field => $mongo_condition};
+					$query_ref->{"\$and"} = $and;
 				}
 				else {
-					if (not defined $query_ref->{$field}) {
-						$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"} = {};
-					}
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						{'$' . $mongo_operators{$operator}} = $value + 0.0;
+					$query_ref->{$mongo_field} = $mongo_condition;
 				}
 			}
 		}
