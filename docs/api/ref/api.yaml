@@ -521,6 +521,113 @@ paths:
                   value: "session=user123&testuser&user_session&abcdef1234567890; domain=.example.net; path=/; SameSite=Lax"
         "401":
           description: Authentication failed
+  /cgi/auth.pl:
+    get:
+      summary: Check Authentication
+      operationId: get-cgi-auth.pl
+      description: |
+        Check whether the request is authenticated, i.e. whether the session cookie
+        (obtained from `/cgi/session.pl`, or from a POST request to `/cgi/auth.pl`) is valid.
+
+        The HTTP status code gives the answer: 200 if the user is signed in, 403 if not.
+
+        By default the response has an empty body.
+        Add the `body=1` parameter to get a JSON body with basic information about the signed-in user.
+      tags:
+        - Authentication
+      parameters:
+        - $ref: "#/components/parameters/auth_body"
+      security:
+        - cookieAuth: []
+          userAgentAuth: []
+      responses:
+        "200":
+          description: The user is signed in
+          content:
+            application/json:
+              schema:
+                $ref: ./responses/auth.yaml
+              examples:
+                signed-in:
+                  $ref: "#/components/examples/auth_signed_in"
+        "403":
+          description: The user is not signed in
+          content:
+            application/json:
+              schema:
+                $ref: ./responses/auth.yaml
+              examples:
+                not-signed-in:
+                  $ref: "#/components/examples/auth_not_signed_in"
+    post:
+      summary: Sign In and Check Authentication
+      operationId: post-cgi-auth.pl
+      description: |
+        Sign in with a username and password.
+        If they are correct, the response sets a session cookie for subsequent authenticated requests,
+        like `/cgi/session.pl` does.
+
+        The HTTP status code gives the answer: 200 if the user is signed in, 403 if not.
+
+        By default the response has an empty body.
+        Add the `body=1` parameter to get a JSON body with basic information about the signed-in user.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: string
+                  description: |
+                    Username for login
+
+                    Note: you must always use the username (and not the email)
+                    as it is far less brittle.
+                password:
+                  type: string
+                  description: Password for login
+                  format: password
+                body:
+                  type: integer
+                  enum:
+                    - 0
+                    - 1
+                  default: 0
+                  description: Set to 1 to get a JSON body in the response. Without it, the response body is empty.
+              required:
+                - user_id
+                - password
+      responses:
+        "200":
+          description: Successful login
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                description: Session cookie for subsequent authenticated requests
+              examples:
+                sessionCookie:
+                  value: "session=user123&testuser&user_session&abcdef1234567890; domain=.example.net; path=/; HttpOnly; SameSite=Lax"
+          content:
+            application/json:
+              schema:
+                $ref: ./responses/auth.yaml
+              examples:
+                signed-in:
+                  $ref: "#/components/examples/auth_signed_in"
+        "403":
+          description: Wrong username or password
+          content:
+            application/json:
+              schema:
+                $ref: ./responses/auth.yaml
+              examples:
+                not-signed-in:
+                  $ref: "#/components/examples/auth_not_signed_in"
 
 components:
   securitySchemes:
@@ -664,6 +771,36 @@ components:
         example: f
       in: query
       name: term
+    auth_body:
+      schema:
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
+      in: query
+      name: body
+      description: |
+        Set to 1 to get a JSON body in the response. Without it, the response body is empty.
+  examples:
+    auth_signed_in:
+      summary: The user is signed in (with `body=1`)
+      value:
+        status: 1
+        status_verbose: user signed-in
+        user_id: tests
+        user:
+          name: Test
+          moderator: 0
+          admin: 0
+          preferred_language: en
+          country: en:united-states
+          cc: us
+    auth_not_signed_in:
+      summary: The user is not signed in (with `body=1`)
+      value:
+        status: 0
+        status_verbose: user not signed-in
 
 security:
   - userAgentAuth: [] # No authentication required by default (for read requests), but we recommend sending a User-Agent header in all requests.

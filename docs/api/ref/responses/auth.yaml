@@ -1,0 +1,62 @@
+title: auth_response
+type: object
+description: |
+  Whether the user is signed in, and if so, basic information about them.
+
+  This body is only sent when the request has the `body=1` parameter.
+properties:
+  status:
+    type: integer
+    enum:
+      - 0
+      - 1
+    description: 1 if the user is signed in, 0 if not.
+  status_verbose:
+    type: string
+    enum:
+      - user signed-in
+      - user not signed-in
+  user_id:
+    type: string
+    description: Id (username) of the signed-in user. Only sent when the user is signed in.
+  user:
+    type: object
+    description: Basic information about the signed-in user. Only sent when the user is signed in.
+    properties:
+      name:
+        type: string
+        description: Display name of the user
+      moderator:
+        type: integer
+        enum:
+          - 0
+          - 1
+        description: 1 if the user is a moderator, 0 if not
+      admin:
+        type: integer
+        enum:
+          - 0
+          - 1
+        description: 1 if the user is an administrator, 0 if not
+      preferred_language:
+        type: string
+        description: Preferred language of the user, as a 2-letter language code. Only sent if the user set it.
+        examples:
+          - en
+      country:
+        type: string
+        description: Country of the user, as a country tag. Only sent if the user set it.
+        examples:
+          - en:united-states
+      cc:
+        type: string
+        description: 2-letter code of the user's country. Only sent if the user set a known country.
+        examples:
+          - us
+    required:
+      - name
+      - moderator
+      - admin
+required:
+  - status
+  - status_verbose
