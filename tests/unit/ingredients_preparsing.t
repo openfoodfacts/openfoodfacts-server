@@ -1435,6 +1435,38 @@ my @tests = (
 		lc => 'fr',
 		ingredients_text =>
 			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
+	},
+	# Arabic: "may contain" and "contains" statements, and "cereals containing gluten" kept as an ingredient
+	{
+		id => 'ar-traces-may-contain',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. قد يحتوي على آثار من الحليب و البندق.'
+	},
+	{
+		id => 'ar-allergens-contains',
+		lc => 'ar',
+		ingredients_text => 'دقيق القمح، سكر. يحتوي على: الحليب. قد يحتوي على الفول السوداني.'
+	},
+	{
+		id => 'ar-cereals-containing-gluten',
+		lc => 'ar',
+		ingredients_text => 'سكر، حبوب تحتوي على الغلوتين، ملح.'
+	},
+	# the word right before the "may contain" phrase is dropped (known limitation)
+	{
+		id => 'ar-traces-after-arabic-comma-list',
+		lc => 'ar',
+		ingredients_text => 'قمح، غلوتين، صويا، حليب قد يحتوي على: بيض.'
+	},
+	{
+		id => 'ar-allergens-contains-after-colon',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. مسببات الحساسية: يحتوي على السمسم.'
+	},
+	{
+		id => 'ar-vitamins-and',
+		lc => 'ar',
+		ingredients_text => 'سكر، فيتامين A و D3'
 	}
 );
 

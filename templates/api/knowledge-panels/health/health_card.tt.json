@@ -9,9 +9,23 @@
         "health"
     ],
     "title_element": {
+        [% IF panels.nutriscore_2023.title_element.icon_url.defined %]
+        "icon_url": "[% panels.nutriscore_2023.title_element.icon_url %]",
+        [% END %]
+        [% has_nova_icon = product.nova_group AND panels.nova.title_element.icon_url.defined %]
+        [% IF panels.nutriscore_2023.title_element.icon_url.defined OR has_nova_icon %]
+        "icon_urls": [
+            [% IF panels.nutriscore_2023.title_element.icon_url.defined %]
+            "[% panels.nutriscore_2023.title_element.icon_url %]",
+            [% END %]
+            [% IF has_nova_icon %]
+            "[% panels.nova.title_element.icon_url %]",
+            [% END %]
+        ],
+        [% END %]
         "title": "[% edq(lang('health')) %]",
         [% IF panel.summary %]
-        "subtitle": "[% edq(panel.summary) %]",
+        "subtitle": `[% panel.summary %]`,
         [% END %]
     },    
     "elements": [

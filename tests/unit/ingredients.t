@@ -2521,6 +2521,22 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'id-frequent-unknown-ingredients',
+		{
+			lc => "id",
+			ingredients_text =>
+				"garam, perisa sintetik, tepung terigu, maltodekstrin, perisa alami, kacang tanah, rempah rempah, rempah, ekstrak ragi, lemak nabati, sirup glukosa, susu skim bubuk, ekstrak malt, kakao massa, padatan susu, dekstrosa, gula pasir, oat, pasta tomat, susu bubuk, susu bubuk full cream, pati jagung, pati tapioka, sayuran kering, kecap manis, bawang goreng, kakao bubuk, mustard bubuk, pati gandum, telur bubuk, krimer, rumput laut kering, tomat, cabe bubuk, cuka, ikan sarden, kafein, sereal, sirup jagung tinggi fruktosa, bawang bombay bubuk, cabe, gula halus, dekstrosa monohidrat, kentang, bawang bombay, kalium sorbat, asesulfam k, sukralosa, dinatrium 5 ribonukleotida, dinatrium 5' ribonukleotida, askorbil palmitat, mononatrium l glutamat, asam askorbat, trinatrium sitrat, kalsium laktat, dinatrium 5' guanilat, dinatrium 5 guanilat, dinatrium 5' inosinat, dinatrium 5 inosinat, tokoferol, gom xanthan, kalium klorida, asam fosfat, amonium bikarbonat, magnesium karbonat, natrium sitrat, natrium askorbat, zat besi, penguat rasa (E621), pengawet (E200), pengembang (E500), penstabil (E407), pengemulsi (E181), pemanis buatan (E420), antioksidan (E306), sekuestran (E385), pengental (E415), pati termodifikasi (E1422), pewarna alami (E100), antikempal (E551), anti kempal (E551).",
+		}
+	],
+	[
+		'ar-frequent-unknown-ingredients',
+		{
+			lc => "ar",
+			ingredients_text =>
+				"دقيق القمح, ليسيثين الصويا, شراب الجلوكوز, أولين النخيل, زبدة كاكاو, عجينة كاكاو, كتلة الكاكاو, فانلين, البصل, نكهة طبيعية, مالتوديكسترين, مالتودكسترين, البندق, البيض, الفانيليا, بودرة الكاكاو, بودرة كاكاو, زيت نخيل, مسحوق البصل, مسحوق الثوم, مسحوق الخبيز, نشاء البطاطس, نشاء الذرة المعدل, القمح, بودرة حليب منزوع الدسم, حبوب تحتوي على الغلوتين, دهن النخيل, زيت دوار الشمس, شوكولاتة بالحليب, مسحوق مصل الحليب, نكهة صناعية, سيترات الصوديوم, حامض الستريك, حمض الستريك, إي ٤٠٧, إي٤٧٥, الانثوسيانين, تارترازين, إي 500, إي ٣٢٢, حمض اللاكتيك, حمض الماليك, صمغ الزانثان, غليسيرول, فيتامينات, فيتامين ب12, فيتامين أ, مستحلب (E181), مواد حافظة (E200), لون (E100), ألوان (E100), مواد رافعة (E500), عوامل رفع (E500), منظم حموضة (E331), منظم الحموضة (E331), مادة منظمة للحموضة (E331), منظمات الحموضة (E331), محسنات النكهة (E621), محسن نكهة (E621), مادة مرطبة (E422), مرطب (E422), مادة مثبتة (E407), مانع للتكتل (E551), مانع تكتل (E551), نشاء معدل (E1422), مادة حمضية (E330), مواد حمضية (E330).",
+		}
+	],
+	[
 		'tr-oil-lists',
 		{
 			lc => "tr",
@@ -2826,6 +2842,7 @@ foreach my $case (
 	['pl', 'syrop z buraków cukrowych', 'en:sugar-beet-syrup'],
 	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
 	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
+	['ar', 'فيتامينات', 'en:vitamins'],
 	)
 {
 	my ($lc, $text, $id) = @$case;
