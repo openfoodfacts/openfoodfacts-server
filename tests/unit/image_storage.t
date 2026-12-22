@@ -42,11 +42,11 @@ subtest 'image artifact type classification' => sub {
 	is(get_image_type('1.jpg.orig'), 'original', 'numeric jpg.orig classified as original');
 	is(get_image_type('2.png.orig'), 'original', 'numeric png.orig classified as original');
 
-	is(get_image_type('1.100.jpg'), 'thumbnail', 'raw 100 thumbnail classified as thumbnail');
-	is(get_image_type('1.400.jpg'), 'thumbnail', 'raw 400 thumbnail classified as thumbnail');
-	is(get_image_type('front_en.4.100.jpg'), 'thumbnail', 'selected 100 thumbnail classified as thumbnail');
-	is(get_image_type('front_en.4.200.jpg'), 'thumbnail', 'selected 200 thumbnail classified as thumbnail');
-	is(get_image_type('nutrition_fr.12.400.jpg'), 'thumbnail', 'selected 400 thumbnail classified as thumbnail');
+	is(get_image_type('1.100.jpg'), 'raw_thumbnail', 'raw 100 thumbnail classified as raw_thumbnail');
+	is(get_image_type('1.400.jpg'), 'raw_thumbnail', 'raw 400 thumbnail classified as raw_thumbnail');
+	is(get_image_type('front_en.4.100.jpg'), 'selected_thumbnail', 'selected 100 thumbnail classified');
+	is(get_image_type('front_en.4.200.jpg'), 'selected_thumbnail', 'selected 200 thumbnail classified');
+	is(get_image_type('nutrition_fr.12.400.jpg'), 'selected_thumbnail', 'selected 400 thumbnail classified');
 
 	is(get_image_type('front_en.4.full.jpg'), 'selected', 'selected full image classified as selected');
 	is(get_image_type('ingredients_fr.21.full.jpg'), 'selected', 'ingredients full image classified as selected');
@@ -60,6 +60,7 @@ subtest 'image artifact type classification' => sub {
 	is(get_image_type('1.lock'), 'lock', 'upload lock directory classified as lock');
 
 	is(get_image_type('foo.txt'), 'unknown', 'unrecognized filename classified as unknown');
+	is(get_image_type('.100.jpg'), 'unknown', 'leading-dot thumbnail without stem classified as unknown');
 	is(get_image_type('front_en.4.999.jpg'), 'unknown', 'unsupported size classified as unknown');
 	is(get_image_type(''), undef, 'empty string returns undef');
 	is(get_image_type(undef), undef, 'undef returns undef');
@@ -67,7 +68,7 @@ subtest 'image artifact type classification' => sub {
 };
 
 subtest 'default per-type root resolution and product subpath mapping' => sub {
-	foreach my $type (qw(raw original thumbnail selected ocr debug lock)) {
+	foreach my $type (qw(raw original raw_thumbnail selected selected_thumbnail ocr debug lock)) {
 		is(get_root_for_image_type($type), $images_root, "$type defaults to PRODUCTS_IMAGES");
 	}
 	is(get_root_for_image_type('unknown'), $images_root, 'unknown type falls back to PRODUCTS_IMAGES');
@@ -378,35 +379,40 @@ subtest 'renaming selected image files across sizes' => sub {
 
 subtest 'simulated separate storage roots by image type' => sub {
 	my $raw_root = "$tmp_root/split_raw";
-	my $thumb_root = "$tmp_root/split_thumbs";
+	my $raw_thumb_root = "$tmp_root/split_raw_thumbs";
 	my $selected_root = "$tmp_root/split_selected";
+	my $sel_thumb_root = "$tmp_root/split_selected_thumbs";
 	my $ocr_root = "$tmp_root/split_ocr";
-	foreach my $d ($raw_root, $thumb_root, $selected_root, $ocr_root) {
+	foreach my $d ($raw_root, $raw_thumb_root, $selected_root, $sel_thumb_root, $ocr_root) {
 		mkdir($d, oct(755)) or die "Could not create $d: $!\n";
 	}
 
 	local $IMAGE_TYPE_ROOTS{raw} = sub {return $raw_root};
 	local $IMAGE_TYPE_ROOTS{original} = $raw_root;
-	local $IMAGE_TYPE_ROOTS{thumbnail} = $thumb_root;
+	local $IMAGE_TYPE_ROOTS{raw_thumbnail} = $raw_thumb_root;
 	local $IMAGE_TYPE_ROOTS{selected} = $selected_root;
+	local $IMAGE_TYPE_ROOTS{selected_thumbnail} = $sel_thumb_root;
 	local $IMAGE_TYPE_ROOTS{ocr} = $ocr_root;
 	local $IMAGE_TYPE_ROOTS{debug} = $raw_root;
 	local $IMAGE_TYPE_ROOTS{lock} = $raw_root;
 
 	is(get_root_for_image_type('raw'), $raw_root, 'raw resolves to simulated raw root');
-	is(get_root_for_image_type('thumbnail'), $thumb_root, 'thumbnail resolves to simulated thumbnail root');
+	is(get_root_for_image_type('raw_thumbnail'), $raw_thumb_root, 'raw_thumbnail resolves to raw thumb root');
 	is(get_root_for_image_type('selected'), $selected_root, 'selected resolves to simulated selected root');
+	is(get_root_for_image_type('selected_thumbnail'), $sel_thumb_root, 'selected_thumbnail resolves to sel thumb root');
 	is(get_root_for_image_type('ocr'), $ocr_root, 'ocr resolves to simulated ocr root');
 	my @roots = get_image_storage_roots();
-	is(\@roots, [$raw_root, $thumb_root, $selected_root, $ocr_root], 'storage roots returns all unique split roots');
+	my @expected_roots = ($raw_root, $raw_thumb_root, $selected_root, $sel_thumb_root, $ocr_root);
+	is(\@roots, \@expected_roots, 'storage roots returns all unique split roots');
 
 	my $split_code = '4000000000001';
 	my $split_sub = '400/000/000/0001';
 	is(get_product_raw_image_path($split_code, 1), "$raw_root/$split_sub/1.jpg", 'raw path uses raw root');
 	is(get_product_original_image_path($split_code, 1, 'jpg'), "$raw_root/$split_sub/1.jpg.orig", 'orig uses raw');
-	is(get_product_thumbnail_path($split_code, 1, 100), "$thumb_root/$split_sub/1.100.jpg", 'raw thumb uses thumb');
+	my $raw_thumb = get_product_thumbnail_path($split_code, 1, 100);
+	is($raw_thumb, "$raw_thumb_root/$split_sub/1.100.jpg", 'raw thumb uses raw_thumbnail root');
 	my $sel_thumb = get_product_thumbnail_path($split_code, 'front_en.2', 400);
-	is($sel_thumb, "$thumb_root/$split_sub/front_en.2.400.jpg", 'selected thumb uses thumb root');
+	is($sel_thumb, "$sel_thumb_root/$split_sub/front_en.2.400.jpg", 'selected thumb uses selected_thumbnail root');
 	my $sel_full = get_product_selected_image_path($split_code, 'front_en.2');
 	is($sel_full, "$selected_root/$split_sub/front_en.2.full.jpg", 'selected full uses selected root');
 	is(get_product_ocr_json_path($split_code, '1'), "$ocr_root/$split_sub/1.json.gz", 'OCR path uses ocr root');
@@ -415,11 +421,11 @@ subtest 'simulated separate storage roots by image type' => sub {
 	is($rebased_ocr, "$ocr_root/$split_sub/1.json.gz", 'get_ocr_json_path_for_image_path rebases raw to ocr root');
 
 	ok(ensure_product_images_dir_created_or_die($split_code), 'creates product dir across all split roots');
-	foreach my $r ($raw_root, $thumb_root, $selected_root, $ocr_root) {
+	foreach my $r (@expected_roots) {
 		ok(-d "$r/$split_sub", "product subdir created under $r");
 	}
 
-	# Populate files across all 4 split roots
+	# Populate files across all 5 split roots
 	my @split_files = (
 		get_product_raw_image_path($split_code, 1),
 		get_product_thumbnail_path($split_code, 1, 100),
@@ -439,14 +445,14 @@ subtest 'simulated separate storage roots by image type' => sub {
 	my $split_link = get_new_image_processing_link_path($split_code, 1, 1700000999);
 	is(readlink($split_link), "$raw_root/$split_sub/1.jpg", 'symlink targets simulated raw root');
 
-	# Selected rename updates both selected root (full) and thumbnail root (200)
+	# Selected rename updates both selected root (full) and selected_thumbnail root (200)
 	ok(rename_selected_image_files($split_code, 'front_fr', 'front_en', 2, [200, 'full']), 'split rename ok');
 	ok(-e "$selected_root/$split_sub/front_en.2.full.jpg", 'renamed full image in selected root');
-	ok(-e "$thumb_root/$split_sub/front_en.2.200.jpg", 'renamed thumbnail in thumbnail root');
+	ok(-e "$sel_thumb_root/$split_sub/front_en.2.200.jpg", 'renamed thumbnail in selected_thumbnail root');
 
-	# Prefix deletion sweeps across raw, thumbnail, and OCR roots
+	# Prefix deletion sweeps across raw, raw_thumbnail, and OCR roots
 	my $split_deleted = move_product_images_by_prefix_to_deleted($split_code, '1');
-	is($split_deleted, 4, 'prefix deletion sweeps across raw, thumbnail, and ocr roots');
+	is($split_deleted, 4, 'prefix deletion sweeps across raw, raw_thumbnail, and ocr roots');
 	foreach my $name ('1.jpg', '1.100.jpg', '1.400.jpg', '1.json.gz') {
 		ok(-e "$deleted_root/$split_code/$name", "$name moved to DELETED_IMAGES from split roots");
 	}
@@ -458,25 +464,31 @@ subtest 'simulated separate storage roots by image type' => sub {
 	ok(move_product_images_dir($split_code, $moved_code), 'barcode move succeeds across all split roots');
 	ok(!product_images_dir_exists($split_code), 'old product dirs removed across all split roots');
 	ok(-e "$selected_root/$moved_sub/front_en.2.full.jpg", 'selected image moved to new barcode under selected root');
-	ok(-e "$thumb_root/$moved_sub/front_en.2.200.jpg", 'thumbnail moved to new barcode under thumbnail root');
+	ok(-e "$sel_thumb_root/$moved_sub/front_en.2.200.jpg", 'selected thumbnail moved to new barcode');
 
 	# Owner move keeps split roots separated under per-type destination directories
 	my $split_owner = 'org-split';
 	mkdir("$raw_root/$split_owner", oct(755)) or die $!;
-	mkdir("$thumb_root/$split_owner", oct(755)) or die $!;
+	mkdir("$raw_thumb_root/$split_owner", oct(755)) or die $!;
+	mkdir("$sel_thumb_root/$split_owner", oct(755)) or die $!;
 	open(my $rfh, '>:raw', "$raw_root/$split_owner/1.jpg") or die $!;
 	print {$rfh} 'r';
 	close($rfh);
-	open(my $tfh, '>:raw', "$thumb_root/$split_owner/1.100.jpg") or die $!;
-	print {$tfh} 't';
-	close($tfh);
+	open(my $rtfh, '>:raw', "$raw_thumb_root/$split_owner/1.100.jpg") or die $!;
+	print {$rtfh} 'rt';
+	close($rtfh);
+	open(my $stfh, '>:raw', "$sel_thumb_root/$split_owner/front_en.1.200.jpg") or die $!;
+	print {$stfh} 'st';
+	close($stfh);
 
 	my $split_owner_dest = "$tmp_root/deleted_split_owner";
 	ok(move_owner_images_dir($split_owner, $split_owner_dest), 'owner move succeeds across split roots');
 	ok(!-e "$raw_root/$split_owner", 'raw owner directory moved out of raw root');
-	ok(!-e "$thumb_root/$split_owner", 'thumbnail owner directory moved out of thumbnail root');
+	ok(!-e "$raw_thumb_root/$split_owner", 'raw_thumbnail owner directory moved out of raw_thumbnail root');
+	ok(!-e "$sel_thumb_root/$split_owner", 'selected_thumbnail owner directory moved out of selected_thumbnail root');
 	ok(-e "$split_owner_dest/raw/1.jpg", 'raw file moved into per-type raw destination');
-	ok(-e "$split_owner_dest/thumbnail/1.100.jpg", 'thumbnail file moved into per-type thumbnail destination');
+	ok(-e "$split_owner_dest/raw_thumbnail/1.100.jpg", 'raw thumb moved into raw_thumbnail destination');
+	ok(-e "$split_owner_dest/selected_thumbnail/front_en.1.200.jpg", 'selected thumb moved into selected_thumbnail');
 	ok(!-e "$split_owner_dest/1.jpg", 'split roots are not merged directly into destination root');
 };
 

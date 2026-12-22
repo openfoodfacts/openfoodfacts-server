@@ -122,7 +122,7 @@ use Log::Any qw($log);
 use ProductOpener::Config qw/%server_options/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
 
-my @IMAGE_TYPE_ORDER = qw(raw original thumbnail selected ocr debug lock);
+my @IMAGE_TYPE_ORDER = qw(raw original raw_thumbnail selected selected_thumbnail ocr debug lock);
 
 # Logical root resolvers per image artifact type.
 # Each entry may be a coderef returning a directory path or a plain path string.
@@ -130,8 +130,9 @@ my @IMAGE_TYPE_ORDER = qw(raw original thumbnail selected ocr debug lock);
 %IMAGE_TYPE_ROOTS = (
 	raw => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 	original => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
-	thumbnail => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	raw_thumbnail => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 	selected => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
+	selected_thumbnail => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 	ocr => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 	debug => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
 	lock => sub {return $BASE_DIRS{PRODUCTS_IMAGES}},
@@ -181,7 +182,8 @@ sub _ensure_subdir_under_root ($root, $subpath = undef) {
 =head2 get_image_type($image_name)
 
 Classify an image artifact filename (or path) into its logical storage type:
-C<ocr>, C<debug>, C<lock>, C<original>, C<thumbnail>, C<selected>, C<raw>, or C<unknown>.
+C<ocr>, C<debug>, C<lock>, C<original>, C<raw_thumbnail>, C<selected_thumbnail>,
+C<selected>, C<raw>, or C<unknown>.
 Return C<undef> if C<$image_name> is undefined or empty.
 
 =cut
@@ -197,7 +199,8 @@ sub get_image_type ($image_name) {
 	return 'debug' if $name =~ /\.background\.jpg$/;
 	return 'lock' if $name =~ /\.lock$/;
 	return 'original' if $name =~ /^\d+\.[^.\/]+\.orig$/;
-	return 'thumbnail' if $name =~ /\.(?:100|200|400)\.jpg$/;
+	return 'raw_thumbnail' if $name =~ /^\d+\.(?:100|200|400)\.jpg$/;
+	return 'selected_thumbnail' if $name =~ /^[^.\/].*\.(?:100|200|400)\.jpg$/;
 	return 'selected' if $name =~ /\.full\.jpg$/;
 	return 'raw' if $name =~ /^\d+\.[^.\/]+$/;
 	return 'unknown';
@@ -735,7 +738,7 @@ Move all image directories for a producers platform owner across all active stor
 into C<$destination_dir>.
 When multiple distinct storage roots are configured, each root is moved into a separate
 per-type directory under C<$destination_dir> (for example C<$destination_dir/raw> and
-C<$destination_dir/thumbnail>) so separated roots do not collide.
+C<$destination_dir/selected_thumbnail>) so separated roots do not collide.
 Return true if at least one source directory existed and all moves succeeded, false otherwise.
 
 =cut

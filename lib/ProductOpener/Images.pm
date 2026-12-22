@@ -139,6 +139,7 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created_or_die/;
 use ProductOpener::ImageStorage qw(
 	ensure_product_images_dir_created_or_die
+	get_image_type
 	get_ocr_json_age
 	get_product_background_image_path
 	get_product_lock_path
@@ -147,6 +148,7 @@ use ProductOpener::ImageStorage qw(
 	get_product_raw_image_path
 	get_product_selected_image_path
 	get_product_thumbnail_path
+	get_thumbnail_filename
 	link_new_image_for_processing
 	move_product_images_by_prefix_to_deleted
 	read_image_bytes
@@ -815,7 +817,8 @@ sub generate_resized_images ($product, $filename, $image_source, $sizes_ref, @si
 
 	$sizes_ref->{full} = {w => $full_width, h => $full_height};
 
-	ensure_product_images_dir_created_or_die($product, 'thumbnail');
+	my $thumbnail_type = get_image_type(get_thumbnail_filename($filename, $sizes[0] // 100));
+	ensure_product_images_dir_created_or_die($product, $thumbnail_type);
 
 	my $imagemagick_error;    # returned to caller if we cannot write the resized images
 
