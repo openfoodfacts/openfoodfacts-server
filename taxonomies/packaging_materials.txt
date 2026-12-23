@@ -121,11 +121,13 @@ wikidata:en: Q11474
 en: soft plastic
 da: blød plast, blød plastik
 fi: pehmeä muovi
+pt: plástico flexível
 sv: mjukplast
 
 < en: Plastic
 en: hard plastic
 da: hård plast, hård plastik
+pt: plástico rígido
 sv: hårdplast
 
 en: composite material, Multilayer composite, multilayer, composite, composite materials, polycoat, multi-material, multimaterial
@@ -340,6 +342,7 @@ en: Cellophane
 bg: Целофан
 fr: Cellophane
 it: Cellophane, cellofan, cellofane, cellofano
+pt: celofane
 
 # Plastics:
 # use the following conventions for plastic:
@@ -408,8 +411,9 @@ wikidata:en: Q145863
 < en: PET 1 - Polyethylene terephthalate
 en: APET - Amorphous polyethylene terephthalate, Amorphous polyethylene terephthalate
 xx: APET
+pt: APET
 
-< en: Other plastics
+< en: O 7 - Other plastics
 < en: Plastic
 en: PVDC 7 - Polyvinylidene chloride, PVDC - Polyvinylidene chloride, Polyvinylidene chloride
 xx: PVDC, 07 PVDC, PVDC 07, 07PVDC, PVDC07, 7 PVDC, PVDC 7, 7PVDC, PVDC7
@@ -420,6 +424,7 @@ hu: PVDC 7 - polivinilidén-klorid, PVDC - polivinilidén-klorid, polivinilidén
 it: PVDC 7 - Polivinildencloruro, PVDC - Polivinildencloruro, Polivinildencloruro
 nl: PVDC 7 - Polyvinylidene chloride, PVDC - Polyvinylidene chloride, Polyvinylidene chloride
 nn: PVDC 7 - polyvinylidenklorid, PDVC - polyvinylidenklorid, polyvinylidenklorid
+pt: policloreto de vinilideno
 ru: PVDC 7 - поливинилиденхлорид, PDVC -  поливинилиденхлорид, поливинилиденхлорид
 sv: PVDC 7 - Polyvinylidenklorid, PDVC - Polyvinylidenklorid, Polyvinylidenklorid
 description:en: Polyvinylidene chloride is applied as a water-based coating to films made of other plastics, which increases the shelf life of the packaged food.
@@ -471,12 +476,13 @@ description:it: Plastica PET riciclata, principalmente basata su bottiglie di co
 description:nl: Gerecycleerde PET plastic, voornamelijk gebaseerd op flessen voor consumenten.
 description:pt: Plástico PET reciclado, principalmente baseado em garrafas de consumo.
 
-< en: Other plastics
 # Not really PET
+< en: O 7 - Other plastics
 < en: Plastic
 en: PETG- Polyethylene terephthalate glycol, Polyethylene terephthalate glycol, Glycolized Polyethylene terephthalate, Glycolised Polyethylene terephthalate
 xx: PETG
 fr: PETG - Polyéthylène téréphtalate glycolisé, Polyéthylène téréphtalate glycolisé
+pt: PETG
 
 # Not exactly a plastic
 # Plastique / Silicone in data from Les Mousquetaires
@@ -867,12 +873,13 @@ description:pt: O polipropileno (PP) é um polímero termoplástico criado a par
 non_recyclable_and_non_biodegradable:en: no
 wikidata:en: Q146174
 
-< xx: PP
+< en: PP 5 - Polypropylene
 en: CPP - Cast PolyPropylen, Cast PolyPropylen
 xx: CPP, PP-C, 05 CPP, CPP 05, 5 CPP, CPP 5, 05CPP, CPP05, 5CPP, CPP5, 05 PP-C, PP-C 05, 5 PP-C, PP-C 5, 05PP-C, PP-C05, 5PP-C, PP-C5
 de: CPP - Ungerecktes Polypropylen, Ungerecktes Polypropylen
 fr: CPP - Polypropylène coulé, Polypropylène coulé
 nl: CPP - Gegoten polypropeen, Gegoten polypropeen
+pt: polipropileno cast
 description:en: CPP, or cast polypropylene, is a type of plastic that is created by casting molten polypropylene into a mold. It is commonly used in food packaging because it is lightweight, durable, and has good barrier properties to protect food from moisture, light, and other contaminants. CPP can be recycled, but it is not widely accepted in most curbside recycling programs and may need to be taken to a specialized facility for proper processing.
 description:de: CPP oder gegossenes Polypropylen ist eine Kunststoffart, die durch Gießen von geschmolzenem Polypropylen in eine Form hergestellt wird. Es wird häufig in Lebensmittelverpackungen verwendet, da es leicht und langlebig ist und gute Barriereeigenschaften aufweist, um Lebensmittel vor Feuchtigkeit, Licht und anderen Verunreinigungen zu schützen. CPP kann recycelt werden, wird jedoch von den meisten Recyclingprogrammen am Straßenrand nicht allgemein akzeptiert und muss möglicherweise zu einer spezialisierten Einrichtung zur ordnungsgemäßen Verarbeitung gebracht werden.
 description:es: CPP, o polipropileno fundido, es un tipo de plástico que se crea al colar polipropileno fundido en un molde. Se usa comúnmente en el empaque de alimentos porque es liviano, duradero y tiene buenas propiedades de barrera para proteger los alimentos de la humedad, la luz y otros contaminantes. El CPP se puede reciclar, pero no es ampliamente aceptado en la mayoría de los programas de reciclaje en la acera y es posible que deba llevarse a una instalación especializada para su procesamiento adecuado.
@@ -881,12 +888,13 @@ description:it: Il CPP, o polipropilene fuso, è un tipo di plastica che viene c
 description:nl: CPP, of gegoten polypropyleen, is een soort plastic dat wordt gemaakt door gesmolten polypropyleen in een mal te gieten. Het wordt vaak gebruikt in voedselverpakkingen omdat het lichtgewicht en duurzaam is en goede barrière-eigenschappen heeft om voedsel te beschermen tegen vocht, licht en andere verontreinigingen. CPP kan worden gerecycled, maar wordt niet algemeen geaccepteerd in de meeste recyclingprogramma's aan de straatkant en moet mogelijk naar een gespecialiseerde faciliteit worden gebracht voor juiste verwerking.
 description:pt: CPP, ou polipropileno fundido, é um tipo de plástico criado pela fundição de polipropileno fundido em um molde. É comumente usado em embalagens de alimentos porque é leve, durável e possui boas propriedades de barreira para proteger os alimentos da umidade, luz e outros contaminantes. O CPP pode ser reciclado, mas não é amplamente aceito na maioria dos programas de reciclagem na calçada e pode precisar ser levado a uma instalação especializada para processamento adequado.
 
-< xx: PP
+< en: PP 5 - Polypropylene
 en: OPP - Oriented PolyPropylen, Oriented PolyPropylen
 xx: OPP, PP-O, 05 OPP, OPP 05, 5 OPP, OPP 5, 05OPP, OPP05, 5OPP, OPP5, 05 PP-O, PP-O 05, 5 PP-O, PP-O 5, 05PP-O, PP-O05, 5PP-O, PP-O5
 de: OPP - Orientiertes Polypropylen
 fr: OPP - PolyPropylène Orienté, PolyPropylène Orienté
 nl: OPP - Georienteerde polypropeen, Georienteerde polypropeen
+pt: polipropileno orientado
 description:en: OPP, or oriented polypropylene, is a type of plastic film that is created by stretching the material in one direction. This gives it strength and clarity, making it useful for food packaging, particularly for items like candy and baked goods. OPP is recyclable, but it is not commonly collected by most curbside recycling programs.
 description:de: OPP oder orientiertes Polypropylen ist eine Art Kunststofffolie, die durch Strecken des Materials in eine Richtung entsteht. Dies verleiht ihm Stärke und Klarheit, was es für Lebensmittelverpackungen nützlich macht, insbesondere für Artikel wie Süßigkeiten und Backwaren. OPP ist recycelbar, wird jedoch von den meisten Recyclingprogrammen am Straßenrand nicht gesammelt.
 description:es: OPP, o polipropileno orientado, es un tipo de película plástica que se crea estirando el material en una dirección. Esto le da fuerza y claridad, lo que lo hace útil para el envasado de alimentos, en particular para artículos como dulces y productos horneados. El OPP es reciclable, pero la mayoría de los programas de reciclaje en la acera no lo recolectan comúnmente.
@@ -1214,9 +1222,9 @@ sv: CPLA - Kristalliserad polyaktisk syra, Kristalliserad polyaktisk syra
 tr: CPLA - Kristalize polilaktik asit, Kristalize polilaktik asit
 uk: CPLA - Кристалізована полімолочна кислота, Кристалізована полімолочна кислота
 
-< en: Other plastics
+< en: O 7 - Other plastics
 < en: Plastic
-< xx: PE
+< en: PE 7 - Polyethylene
 en: LLDPE - Linear low-density polyethylene, Linear low-density polyethylene
 xx: LLDPE, 07 LLDPE, LLDPE 07, 07LLDPE, LLDPE07, 7 LLDPE, LLDPE 7, 7LLDPE, LLDPE7, PE-LLD, 07 PE-LLD, PE-LLD 07, 07PE-LLD, PE-LLD07, 7 PE-LLD, PE-LLD 7, 7PE-LLD, PE-LLD7
 de: LLDPE - Lineares Polyethylen niedriger Dichte, Lineares Polyethylen niedriger Dichte
@@ -1224,6 +1232,7 @@ fr: LLDPE - Polyéthylène basse densité linéaire, Polyéthylène basse densit
 it: LLDPE - Polietilene lineare a bassa densità, Polietilene lineare a bassa densità
 nl: LLDPE - Lineair lagedichtheidpolyethyleen, Lineair lagedichtheidpolyethyleen
 nn: LLDPE - lineært polyeten med låg tettleik, lineært polyeten med låg tettleik
+pt: polietileno linear de baixa densidade
 description:en: LLDPE, or linear low-density polyethylene, is a type of plastic that is produced through a process called copolymerization. It is commonly used in food packaging due to its flexibility and durability. Unfortunately, LLDPE can be difficult to recycle and often ends up in landfills, although some recycling solutions are being developed.
 description:de: LLDPE oder lineares Polyethylen niedriger Dichte ist eine Kunststoffart, die durch einen Prozess namens Copolymerisation hergestellt wird. Aufgrund seiner Flexibilität und Haltbarkeit wird es häufig in Lebensmittelverpackungen verwendet. Leider kann LLDPE schwierig zu recyceln sein und landet oft auf Deponien, obwohl einige Recyclinglösungen entwickelt werden.
 description:fr: Le LLDPE, ou polyéthylène linéaire basse densité, est un type de plastique produit par un processus appelé copolymérisation. Il est couramment utilisé dans les emballages alimentaires en raison de sa flexibilité et de sa durabilité. Malheureusement, le LLDPE peut être difficile à recycler et finit souvent dans les décharges, bien que certaines solutions de recyclage soient en cours de développement.
@@ -1233,12 +1242,13 @@ description:pt: LLDPE, ou polietileno linear de baixa densidade, é um tipo de p
 descrption:es: El LLDPE, o polietileno lineal de baja densidad, es un tipo de plástico que se produce mediante un proceso llamado copolimerización. Se utiliza comúnmente en el envasado de alimentos debido a su flexibilidad y durabilidad. Desafortunadamente, el LLDPE puede ser difícil de reciclar y, a menudo, termina en vertederos, aunque se están desarrollando algunas soluciones de reciclaje.
 wikidata:en: Q1863987
 
-< en: Multilayer composite
-< xx: PET
+< en: composite material
+< en: PET 1 - Polyethylene terephthalate
 en: PETmet - Metalized polyethylene terephthalate, Metalized polyethylene terephthalate
 xx: PETmet, 07 PETmet, PETmet 07, 07PETmet, PETmet07, 7 PETmet, PETmet 7, 7PETmet, PETmet7, met-PET, 07 met-PET, met-PET 07, 07met-PET, met-PET07, 7 met-PET, met-PET 7, 7met-PET, met-PET7
 de: PETmet - Metallisiertes Polyethylenterephthalat, Metallisiertes Polyethylenterephthalat
 fr: PETmet - Polyéthylène téréphtalate métallisé
+pt: PET metalizado
 description:en: Material from PETmet (metallized Polyethylene terephthalate)
 description:nl: Uit PETmet (gemetalliseerd Polyethylene terephthalate) samengesteld materiaal
 
@@ -1255,14 +1265,15 @@ description:en: PEmet (metallized polyethylene)
 description:de: PEmet (Metallisiertes Polyethylen)
 description:nl: PEmet (gemetalliseerd polyethyleen)
 
-< en: Other plastics
+< en: O 7 - Other plastics
 < en: Plastic
-< xx: PE
+< en: PE 7 - Polyethylene
 en: MDPE - Medium-density polyethylene, Medium-density polyethylene
 xx: MDPE, 07 MDPE, MDPE 07, 07MDPE, MDPE07, 7 MDPE, MDPE 7, 7MDPE, MDPE7, PE-MD, 07 PE-MD, PE-MD 07, 07PE-MD, PE-MD07, 7 PE-MD, PE-MD 7, 7PE-MD, PE-MD7
 de: MDPE - Polyethylen mittlerer Dichte, Polyethylen mittlerer Dichte
 fr: MDPE - Polyéthylène moyenne densité, Polyéthylène moyenne densité
 nl: MDPE - Gemiddelde dichtheidspolyethyleen, Gemiddelde dichtheidspolyethyleen
+pt: polietileno de média densidade
 description:en: MDPE is a medium density polyethylene suitable for making flexible, but rigid bottles; for packaging fried foods. MDPE can be reused.
 description:de: MDPE ist ein Polyethylen mittlerer Dichte, das zur Herstellung flexibler, aber starrer Flaschen geeignet ist; zum Verpacken frittierter Lebensmittel. MDPE kann wiederverwendet werden.
 description:es: MDPE es un polietileno de densidad media adecuado para fabricar botellas flexibles pero rígidas; para envasar frituras. El MDPE se puede reutilizar.
@@ -1414,10 +1425,12 @@ wikidata:en: Q28765
 en: Paper or cardboard
 fr: Papier ou carton
 it: Carta o cartone
+pt: papel ou papelão
 sv: Papper eller kartong
 
 < en: Paper or cardboard
 en: Paper packaging
+pt: embalagem de papelão
 sv: Pappersförpackning
 description:en: “Paper packaging” is a category used in Sweden to denote both cardboard and non-cardboard forms of paper used for packaging food and other types of products.
 
@@ -1484,7 +1497,7 @@ description:nl: Materiaal, bestaande uit één of meer lagen dun, gegolfd karton
 description:pt: Material, consistindo de uma ou mais camadas de papelão ondulado fino feito de madeira, trapos e gramíneas (e papelão reciclado). O papelão ondulado é usado principalmente para embalagens externas. O papelão ondulado é reciclável até 7 vezes.
 wikipedia:en: Q7463524
 
-< en: cardboard
+< en: Cardboard
 en: Non-corrugated cardboard
 xx: 21 PAP, PAP 21, 21PAP, PAP21
 bg: Друг картон
@@ -1493,6 +1506,7 @@ es: Cartón no ondulado, Cartón no corrugado
 fr: Carton non ondulé, carton plat, Cellulosique / Carton plat
 hr: ravna ljepenka
 it: Cartone non ondulato
+pt: papelão não ondulado
 
 < en: cardboard
 en: Armed cardboard
@@ -1565,6 +1579,7 @@ zh: FSC纸板
 < en: Cardboard
 en: Grass carton
 de: Graskarton
+pt: papelão de fibra de grama
 
 < en: Paper or cardboard
 en: Paper
@@ -1621,6 +1636,7 @@ bg: Целулоза
 es: Celulosa
 fr: Cellulose, Cellulose moulée, Cellulosique / Cellulose moulée, Cellulosique / Autres fibres cellulosiques / végétales
 it: Cellulosa
+pt: Celulose
 
 en: Rubber
 bg: Каучук
@@ -1967,19 +1983,21 @@ description:it: La produzione di alluminio dal minerale ha una grande impronta d
 description:nl: Aluminiumproductie vanuit erts heeft een grote koolstofvoetafdruk, maar door hergebruik kan dit 20x beter worden. Dun aluminium wordt bijvoorbeeld gebruikt als folie. Dun aluminium is moeilijk recycleerbaar, omdat het niet uit afvalstromen kan worden gehaald.
 description:pt: A produção de alumínio a partir do minério tem uma grande pegada de carbono, mas a reciclagem pode melhorar isso em 20 vezes. Por exemplo, alumínio fino é usado como folha. O alumínio fino é difícil de reciclar porque não pode ser extraído dos fluxos de resíduos.
 
-< en: light aluminium
+< en: Light aluminium
 en: aluminium foil, aluminum foil, tin foil
 da: stanniol, alufolie, sølvpapir, tinfolie
 eo: aluminifolio
 fi: alumiinifolio
+pt: folha de alumínio
 se: silbabábir
 sv: aluminiumfolie
 packaging_shapes:en: en:film
 wikidata:en: Q447349
 
-< en: aluminium
-< en: recycled material
+< en: Aluminium
+< en: Recycled material
 en: recycled aluminium
+pt: alumínio reciclado
 sv: återvunnen aluminium, 100% återvunnen aluminium
 
 en: Wood, wooden
@@ -2312,12 +2330,14 @@ wikidata:en: Q28869937
 en: Uncoloured Glass, Uncolored Glass
 da: ufarvet glas
 fr: Verre incolore
+pt: vidro incolor
 sv: ofärgat glas
 
 < en: Glass
 en: Coloured Glass, Colored Glass
 da: farvet glas
 fr: Verre coloré
+pt: vidro colorido
 sv: färgat glas
 
 < en: Coloured Glass
@@ -2409,6 +2429,7 @@ hr: ostalih boja staklo
 hu: Sötét válogatott üveg
 it: Vetro scuro
 nl: Donker glas, donkere glazen
+pt: vidro escuro
 
 < en: Glass
 en: Light Sort Glass
@@ -2419,6 +2440,7 @@ fr: Verre clair
 hu: Világos válogatott üveg
 it: Vetro chiaro
 nl: Lichtgekleurd glas
+pt: vidro claro
 
 < en: Glass
 en: Light Leaded Glass
@@ -2428,6 +2450,7 @@ es: Vidrio con un poco de plomo
 fr: Verre plombé léger
 it: Vetro al piombo leggero
 nl: Licht loodglas
+pt: vidro com baixo teor de chumbo
 
 < en: Glass
 en: 76 GL - Leaded Glass, Leaded Glass
@@ -2460,22 +2483,26 @@ wikidata:en: Q392551
 en: Copper Mixed/Copper Backed Glass, Copper Mixed Glass, Copper Backed Glass
 xx: 77 GL, GL 77, 77GL, GL77, 77 GLS, GLS 77, 77GLS, GLS77
 de: Kupfer gemischt/Glas mit Kupfer hinterlegt, Kupfer gemischt Glas, Glas mit Kupfer hinterlegt
+pt: vidro com revestimento de cobre
 
 < en: Glass
 en: Silver Mixed/Silver Backed Glass, Silver Mixed Glass, Silver Backed Glass
 xx: 78 GL, GL 78, 78GL, GL78, 78 GLS, GLS 78, 78GLS, GLS78
 de: Silber gemischt/Glas mit Silber hinterlegt, Silber gemischt Glas, Glas mit Silber hinterlegt
+pt: vidro com revestimento de prata
 
 < en: Glass
 en: Gold Mixed/Gold Backed Glass, Gold Mixed Glass, Gold Backed Glass
 xx: 79 GL, GL 79, 79GL, GL79, 79 GLS, GLS 79, 79GLS, GLS79
 de: Gold gemischt/Glas mit Gold hinterlegt, Gold gemischt Glas, Glas mit Gold hinterlegt
+pt: vidro com revestimento de ouro
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and fibreboard/miscellaneous metals, Paper and fibreboard + miscellaneous metals
 xx: 80 C/X, 80 C/*, 80 CX, 80 C*
 de: Papier und Pappe/verschiedene Metalle, Papier und Pappe + verschiedene Metalle
 hr: papir i karton/raznovrsni metali
+pt: papel, fibra de papelão e metais diversos
 
 #<xx:80 C/X
 #xx:80 C/PAP
@@ -2597,11 +2624,12 @@ xx: 81 C/EVOH
 description:en: Composite material with paper, fibreboard and EVOH (ethylene vinyl alcohol)
 description:nl: Uit papier, karton en EVOH (etheen-vinylalcohol) samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and fibreboard/aluminium, Paper and fibreboard + aluminium
 xx: 82 C/X, 82 C/*, 82 CX, 82 C*
 de: Papier und Pappe/Aluminium, Papier und Pappe + Aluminium
 hr: papir i karton/aluminij
+pt: papel, fibra de papelão e alumínio
 
 < xx: 82 C/X
 xx: 82 C/PAP
@@ -2611,11 +2639,12 @@ comment:en: This should not exist as 82 by definitions contains paper/fibreboard
 xx: 82 C/ALU
 comment:en: This should not exist as 82 by definitions contains aluminium
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and fibreboard/tinplate, Paper and fibreboard + tinplate
 xx: 83 C/X, 83 C/*, 83 CX, 83 C*
 de: Papier und Pappe/Weißblech, Papier und Pappe + Weißblech, Papier und Pappe/Weissblech, Papier und Pappe + Weissblech
 hr: papir i karton/bijeli lim
+pt: papel, fibra de papelão e folha de flandres
 
 < xx: 83 C/X
 xx: 83 C/PAP
@@ -2625,13 +2654,14 @@ comment:en: This should not exist as 82 by definitions contains paper and fibreb
 xx: 83 C/FE
 comment:en: This should not exist as 82 by can not contain iron
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and cardboard / Plastic / Aluminium, Paper and fibreboard/plastic/aluminium, Paper and fibreboard + plastic + aluminium
 xx: 84 C/X, 84 C/*, 84 CX, 84 C*, PapAl
 bg: Хартия и картон / Пластмаси / Алуминий
 de: Papier und Pappe/Kunststoff/Aluminium, Papier und Pappe + Kunststoff + Aluminium
 hr: papir i karton/plastika/aluminij
 hu: Papír és karton / Műanyag / Alumínium
+pt: papel, papelão, plástico e alumínio
 
 < xx: 84 C/X
 xx: 84 C/PAP, C/PAP 84
@@ -2738,11 +2768,12 @@ description:nl: Uit papier, karton, aluminium en EVOH (etheen-vinylalcohol) same
 < xx: 84 C/X
 xx: 84 C/ALU
 
-< en: Multilayer composite
+< en: composite material
 en: Paper and fibreboard/plastic/aluminium/tinplate, Paper and fibreboard + plastic + aluminium + tinplate
 xx: 85 C/X, 85 C/*, 85 CX, 85 C*
 de: Papier und Pappe/Kunststoff/Aluminium/Weißblech, Papier und Pappe + Kunststoff + Aluminium + Weißblech, Papier und Pappe/Kunststoff/Aluminium/Weissblech, Papier und Pappe + Kunststoff + Aluminium + Weissblech
 hr: papir i karton/plastika/aluminij/bijeli lim
+pt: papel, fibra de papelão, plástico, alumínio e folha de flandres
 
 < xx: 85 C/X
 xx: 85 C/PAP
@@ -2857,11 +2888,12 @@ pt: Plástico biodegradável
 description:en: Biodegradable plastic
 description:nl: Biologisch afbreekbaar plastic
 
-< en: Multilayer composite
+< en: composite material
 en: Plastic/aluminium, Plastic + aluminium
 xx: 90 C/ALU, C/ALU 90, 90 C/*, 90 CX, 90 C*, 90 C/X
 de: Kunststoff/Aluminium, Kunststoff + Aluminium
 hr: plastika/aluminij
+pt: plástico e alumínio
 description:en: Composite material with plastic and aluminium
 description:nl: Uit plastic en aluminium samengesteld materiaal
 
@@ -2955,11 +2987,12 @@ xx: 90 C/EVOH
 description:en: Composite material from EVOH (ethylene vinyl alcohol) and aluminium
 description:nl: Uit EVOH (etheen-vinylalcohol) en aluminium samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Plastic/steelplate, Plastic + steelplate
 xx: 91 C/FE, C/FE 91, 91 C/*, 91 CX, 91 C*, 91 C/X
 de: Kunststoff/Weißblech, Kunststoff + Weißblech, Kunststoff/Weissblech, Kunststoff + Weissblech
 hr: plastika/bijeli lim
+pt: plástico e aço
 description:en: Composite material with plastic and steel plate
 description:nl: Uit plastic en blik samengesteld materiaal
 
@@ -3052,11 +3085,12 @@ xx: 91 C/EVOH
 description:en: Composite material from EVOH (ethylene vinyl alcohol) and steel plate
 description:nl: Uit EVOH (etheen-vinylalcohol) en blik samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Plastic/miscellaneous metals, Plastic + miscellaneous metals
 xx: 92 C/X, 92 C/*, 92 CX, 92 C*
 de: Kunststoff/verschiedene Metalle, Kunststoff + verschiedene Metalle
 hr: plastika/raznovrsni metali
+pt: plástico e metais diversos
 description:en: Composite material with plastic and metal
 description:nl: Uit plastic en metaal samengesteld materiaal
 
@@ -3157,11 +3191,12 @@ xx: 92 C/FE
 description:en: Composite plastic with plastic and iron
 description:nl: Uit plastic en ijzer samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Glass/Plastic, Glass + Plastic
 xx: 95 C/X, 95 C/*, 95 CX, 95 C*
 de: Glas/Kunststoff, Glas + Kunststoff
 hr: staklo/plastika
+pt: vidro e plástico
 description:en: Composite material with glass and plastic
 description:nl: Uit glas en aluminium samengesteld materiaal
 
@@ -3269,11 +3304,12 @@ xx: 95 C/EVOH
 description:en: Composite material with glass and EVOH (ethylene vinyl alcohol)
 description:nl: Uit glas en EVOH (etheen-vinylalcohol) samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Glass/aluminium, Glass + aluminium
 xx: 96 C/X, 96 C/*, 96 CX, 96 C*
 de: Glas/Aluminium, Glas + Aluminium
 hr: staklo/aluminij
+pt: vidro e alumínio
 description:en: Composite material with glass and aluminium
 description:nl: Uit glas en aluminium samengesteld materiaal
 
@@ -3287,11 +3323,12 @@ comment:en: This is superfluous, as it is already defined by 96, but maybe C/ALU
 description:en: Composite material with glass and aluminium
 description:nl: Uit glas en aluminium samengesteld materiaal
 
-< en: Multilayer composite
+< en: composite material
 en: Glass/tinplate, Glass + tinplate
 xx: 97 C/X, 97 C/*, 97 CX, 97 C*
 de: Glas/Weißblech, Glas + Weißblech, Glas/Weissblech, Glas + Weissblech
 hr: staklo/bijeli lim
+pt: vidro e folha de flandres
 description:en: Composite material with glass and tin plate (steel coated with tin)
 description:nl: Uit glas en blik (vertind plaatstaal) samengesteld materiaal
 
@@ -3305,11 +3342,12 @@ description:en: Composite material with glass and tin plate (steel coated with t
 description:nl: Uit glas en blik (vertind plaatstaal) samengesteld materiaal
 #comment:en:This should not exist, as 97 is for glass with a tin plate (but that is in part also Fe)
 
-< en: Multilayer composite
+< en: composite material
 en: Glass/miscellaneous metals, Glass + miscellaneous metals
 xx: 98 C/X, 98 C/*, 98 CX, 98 C*
 de: Glas/verschiedene Metalle, Glas + verschiedene Metalle
 hr: staklo/raznovrsni metali
+pt: vidro e metais diversos
 description:en: Composite material with glass and metal
 description:nl: Uit glas en metaal samengesteld materiaal
 
@@ -3333,6 +3371,7 @@ description:nl: Uit glas en aluminium samengesteld materiaal
 
 en: SIG
 xx: SIG
+pt: SIG
 description:en: Producer of packaging
 web:en: https://www.sig.biz/en
 wikidata:en: Q1397471
@@ -3340,14 +3379,16 @@ wikidata:en: Q1397471
 < en: SIG
 en: SIG Combibloc
 xx: SIG Combibloc
+pt: SIG Combibloc
 description:en: Packaging for fluid foods
 web:en: https://www.sig.biz/en/packaging/packaging-explorer
 
-< en: Multilayer composite
+< en: composite material
 en: Tetra Pak, Tetrapak, Tetra Pack, Tetrapack, Standard Tetra Pak
 xx: Tetra Pak, Tetrapak, Tetra Pack, Tetrapack, Standard Tetra Pak
 fr: Tetra Pak, Tetra Pak Standard, Brique type Tetra Pak standard
 it: Tetra pak, Tetrapak
+pt: Tetra Pak
 description:en: Producer of packaging for wet (mainly liquid) foods
 packaging_shapes:en: en:brick
 web:en: https://www.tetrapak.com
@@ -3358,10 +3399,12 @@ wikidata:en: Q659200
 en: Biobased Tetra Pak
 de: Biobasiertes Tetra Pak, Biobasiertes Tetrapak
 fr: Tetra Pak biosourcé, Brique type Tetra Pak biosourcé
+pt: Tetra Pak de base biológica
 
 < en: Tetra Pak
 en: Tetra Brik
 xx: Tetra Brik
+pt: Tetra Brik
 description:en: drink cartons in various shapes and with various openings
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-brik
 wikidata:en: Q3822538
@@ -3369,36 +3412,42 @@ wikidata:en: Q3822538
 < en: Tetra Pak
 en: Tetra Brik Aseptic
 xx: Tetra Brik Aseptic
+pt: Tetra Brik Asséptica
 description:en: drink cartons in various shapes and with various openings
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-brik-aseptic
 
 < en: Tetra Pak
 en: Tetra Rex
 xx: Tetra Rex
+pt: Tetra Rex
 description:en: Tetra Rex®Plant-based is manufactured solely from a combination of plastics derived from sugar cane and paperboard. The plant-based plastics used by Tetra Pak are produced by Brazilian chemical company, Braskem, which sources all of its feedstock from sugar cane.
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-rex
 
 < en: Tetra Pak
 en: Tetra Top
 xx: Tetra Top
+pt: Tetra Top
 description:en: Drink cartons with a large separable top
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-top
 
 < en: Tetra Pak
 en: Tetra Stelo Aseptic, Tetra Stelo
 xx: Tetra Stelo Aseptic, Tetra Stelo
+pt: Tetra Stelo Asséptica
 description:en: Carton drink cartons
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-stelo-aseptic
 
 < en: Tetra Pak
 en: Tetra Fino Aseptic, Tetra Fino
 xx: Tetra Fino Aseptic, Tetra Fino
+pt: Tetra Fino Asséptica
 description:en: Pillow-shape drink packaging, staw hole optional
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-fino-aseptic
 
 < en: Tetra Pak
 en: Tetra Classic Aseptic, Tetra Classic
 xx: Tetra Classic Aseptic, Tetra Classic
+pt: Tetra Classic Asséptica
 description:en: Packaging with a tetrahedron shape
 description:de: Verpackung mit tetraedrischer Form
 description:es: Embalaje con forma de tetraedro
@@ -3409,86 +3458,100 @@ wikidata:en: Q4050869
 < en: Tetra Pak
 en: Tetra Gemina Aseptic, Tetra Gemina
 xx: Tetra Gemina Aseptic, Tetra Gemina
+pt: Tetra Gemina Asséptica
 description:en: Carton packages, Tetra Gemina Aseptic is made mainly from paper, a renewable source, and is available with FSC certified packaging material
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-gemina-aseptic
 
 < en: Tetra Pak
 en: Tetra Wedge Aseptic, Tetra Wedge
 xx: Tetra Wedge Aseptic, Tetra Wedge
+pt: Tetra Wedge Asséptica
 description:en: Drink cartons with a pre-punched straw hole
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-wedge-aseptic
 
 < en: Tetra Pak
 en: Tetra Prisma Aseptic, Tetra Prisma
 xx: Tetra Prisma Aseptic, Tetra Prisma
+pt: Tetra Prisma Asséptica
 description:en: Drink cartons. Tetra Prisma Aseptic is made mainly from paper, a renewable source & is available with FSC™ (Forest Stewardship Council™) certified packaging material
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-prisma-aseptic
 
 < en: Tetra Pak
 en: Tetra Recart
 xx: Tetra Recart
+pt: Tetra Recart
 description:en: Retortable carton designed for shelf-stable food products, an alternative to cans, glass jars or pouches.
 web:en: https://www.tetrapak.com/solutions/packaging/packages/tetra-recart
 
 en: Elopak, Elo-Pak
 xx: Elopak, Elo-Pak
+pt: Elopak
 description:en: Producer of packaging cartons
 web:en: https://www.elopak.com/
 wikidata:en: Q819899
 
 < en: Elopak
-< en: Multilayer composite
+< en: composite material
 en: D-PAK, D-PAK cartons
 xx: D-PAK
+pt: D-PAK
 description:en: cartons for fluid non-food products, like detergents, softeners, etc.
 packaging_shapes:en: en:brick
 web:en: https://www.elopak.com/d-pak-cartons/
 
 < en: Elopak
-< en: Multilayer composite
+< en: composite material
 en: Pure-Pak, PurePak
 xx: Pure-Pak, PurePak
+pt: Pure-Pak
 description:en: drink cartons for chilled or ambient distribution
 packaging_shapes:en: en:brick
 
 < en: Pure-Pak
 en: Pure-Pak Classic, PurePak Classic
 xx: Pure-Pak Classic, PurePak Classic
+pt: Pure-Pak Classic
 description:en: drink cartons
 web:en: https://www.elopak.com/pure-pak-classic/
 
 < en: Pure-Pak
 en: Pure-Pak Sense, PurePak Sense
 xx: Pure-Pak Sense, PurePak Sense
+pt: Pure-Pak Sense
 description:en: drink cartons
 web:en: https://www.elopak.com/range-of-ambient-packages/
 
 < en: Pure-Pak
 en: Pure-Pak Sense Aseptic, PurePak Sense Aseptic
 xx: Pure-Pak Sense Aseptic, PurePak Sense Aseptic
+pt: Pure-Pak Sense Asséptica
 description:en: drink carton for milk, milk alternatives and juice
 web:en: https://www.elopak.com/pure-pak-sense-aseptic-3/
 
 < en: Pure-Pak
 en: Pure-Pak eSense, PurePak eSense
 xx: Pure-Pak eSense, PurePak eSense
+pt: Pure-Pak eSense
 description:en: Pure-Pak eSense is an aseptic carton for low and high acid products which is aluminium-free, made with sustainably sourced paperboard and polyolefin blend barrier
 web:en: https://www.elopak.com/pure-pak-esense/
 
 < en: Pure-Pak
 en: Naturally Pure-Pak, Naturally PurePak, Pure-Pak Naturally, PurePak Naturally
 xx: Naturally Pure-Pak, Naturally PurePak, Pure-Pak Naturally, PurePak Naturally
+pt: Pure-Pak Natural
 description:en: Cartons made with Natural Brown Board are fully renewable, recyclable and have a lower carbon footprint than cartons made with our standard board.
 web:en: https://www.elopak.com/naturally-pure-pak/
 
 < en: Pure-Pak
 en: Pure-Pak Imagine, PurePak Imagine
 xx: Pure-Pak Imagine, PurePak Imagine
+pt: Pure-Pak Imagine
 description:en: The Pure-Pak Imagine carton has no plastic screw cap and is 100% forest based made with Natural Brown Board. The carton is fully renewable and carbon neutral, creating the perfect low carbon, circular economy approach.
 web:en: https://www.elopak.com/pure-pak-imagine/
 
 en: Italpack, Italpack Cartons
 xx: Italpack, Italpack Cartons
+pt: Italpack
 description:en: packaging for for powdery and granular products in pre-made square-bottom paper bags
 description:de: Verpackung für pulverförmige und granuläre Produkte in vorgefertigten quadratischen Papiertüten
 description:es: envase para productos en polvo y granulares en bolsas de papel preformadas de fondo cuadrado
@@ -3509,6 +3572,7 @@ io: greso
 it: gres
 nl: zandsteen
 po: piaskowiec
+pt: arenito
 ru: песчаник
 sv: sandsten
 description:fr: Glaise mêlée de sable fin, et dont on fait des poteries
@@ -3553,6 +3617,7 @@ de: Stoff, Stoffe, Gewebe
 fr: tissu, tissus
 it: stoffa, stoffe, tessuto, tessuti
 nl: stof, stoffen
+pt: tecido
 description:nl: uit draden geweven materiaal en daaruit gemaakte voorwerpen
 wikidata:en: Q28823
 
