@@ -977,7 +977,7 @@ msgstr "Perguntas frequentes"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr ""
+msgstr "/perguntas-frequentes"
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -6600,11 +6600,11 @@ msgstr "As condições de armazenamento do produto são desconhecidas: presumimo
 
 msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
 msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
-msgstr ""
+msgstr "O país onde o produto foi fabricado é desconhecido: o Ecobalyse utiliza distâncias de transporte padrão para uma origem desconhecida."
 
 msgctxt "environmental_cost_assumption_transformations_in_france"
 msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
-msgstr ""
+msgstr "O local de fabricação do produto é desconhecido: presumimos que seu processamento (por exemplo, cozimento ou enlatamento) tenha sido feito na França."
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
@@ -6717,59 +6717,59 @@ msgstr "Ingrediente Ecobalyse"
 
 msgctxt "environmental_cost_quantity_g"
 msgid "Quantity (g)"
-msgstr ""
+msgstr "Quantidade (g)"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_other_ingredients"
 msgid "Other ingredients ({number})"
-msgstr ""
+msgstr "Outros ingredientes ({number})"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
-msgstr ""
+msgstr "{ingredients_mass} g de ingredientes antes do cozimento, incluindo {water_loss} g de água que evapora durante o cozimento (estimativa), para {product_mass} g de produto."
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_coverage"
 msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
-msgstr ""
+msgstr "Estimativa baseada nos ingredientes que representam {percent}% do produto: as quantidades dos outros ingredientes, que ainda não estão no Ecobalyse, são distribuídas entre esses ingredientes."
 
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
-msgstr ""
+msgstr "Impacto positivo: serviços ecossistêmicos"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_positive_impact_points"
 msgid "-{points} points"
-msgstr ""
+msgstr "-{points} pontos"
 
 msgctxt "environmental_cost_ecosystem_services_description"
 msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
-msgstr ""
+msgstr "Algumas práticas agrícolas são benéficas para o meio ambiente: cercas vivas, pastagens permanentes, pequenos terrenos, diversidade de culturas. Esses benefícios são deduzidos do custo ambiental."
 
 msgctxt "environmental_cost_ecosystem_service"
 msgid "Ecosystem service"
-msgstr ""
+msgstr "Serviço ecossistêmico"
 
 msgctxt "environmental_cost_complement_permanent_pasture"
 msgid "Permanent pastures"
-msgstr ""
+msgstr "Pastagens permanentes"
 
 msgctxt "environmental_cost_complement_hedges"
 msgid "Hedges"
-msgstr ""
+msgstr "Cercas vivas"
 
 msgctxt "environmental_cost_complement_plot_size"
 msgid "Plot size"
-msgstr ""
+msgstr "Tamanho do lote"
 
 msgctxt "environmental_cost_complement_crop_diversity"
 msgid "Crop diversity"
-msgstr ""
+msgstr "Diversidade de culturas"
 
 msgctxt "environmental_cost_ecosystem_services_ingredients"
 msgid "Ingredients concerned:"
-msgstr ""
+msgstr "Ingredientes em questão:"
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -8356,7 +8356,7 @@ msgstr "resposta da Ecobalyse"
 
 msgctxt "forest_footprint_2026_methodology"
 msgid "The Forest Footprint is a methodology developed by the association <a href=\"https://envol-vert.org/\">Envol Vert</a> to estimate the risk of deforestation related to our consumption."
-msgstr ""
+msgstr "A Pegada Florestal é uma metodologia desenvolvida pela associação <a href=\"https://envol-vert.org/\">Envol Vert</a> para estimar o risco de desmatamento relacionado ao nosso consumo."
 
 msgctxt "forest_footprint_2026_methodology_more_info"
 msgid "More information on the methodology"
@@ -8416,7 +8416,7 @@ msgstr "Categorias relacionadas"
 
 msgctxt "nova_unknown_why"
 msgid "Why the NOVA group of some products is unknown"
-msgstr ""
+msgstr "Por que o grupo NOVA de alguns produtos é desconhecido"
 
 msgctxt "product_history_revision"
 msgid "Revision"
@@ -8452,7 +8452,7 @@ msgstr "Importar fotos de uma pasta do Google Drive"
 
 msgctxt "google_drive_import_description"
 msgid "Share the Google Drive folder with \"Anyone with the link\", then copy its URL below. The photos of the folder and of its subfolders are processed in the order of their file names: a photo that does not have a barcode in its file name or in the image is added to the product of the previous photo."
-msgstr ""
+msgstr "Compartilhe a pasta do Google Drive com \"Qualquer pessoa com o link\" e copie o URL abaixo. As fotos da pasta e de suas subpastas são processadas na ordem de seus nomes de arquivo: uma foto que não possui um código de barras no nome do arquivo ou na imagem é adicionada ao produto da foto anterior."
 
 msgctxt "google_drive_folder_url"
 msgid "Google Drive folder URL"
@@ -8472,7 +8472,7 @@ msgstr "A importação de fotos do Google Drive não está disponível: nenhuma 
 
 msgctxt "google_drive_folder_not_found"
 msgid "The Google Drive folder could not be found. Check that it is shared with \"Anyone with the link\"."
-msgstr ""
+msgstr "A pasta do Google Drive não foi encontrada. Verifique se ela está compartilhada com \"Qualquer pessoa com o link\"."
 
 msgctxt "google_drive_folder_too_many_items"
 msgid "The Google Drive folder contains too many files."
