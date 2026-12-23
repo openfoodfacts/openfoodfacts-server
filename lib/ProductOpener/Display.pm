@@ -65,6 +65,7 @@ BEGIN {
 		&display_search_results
 		&display_error
 		&display_error_and_exit
+		&is_api_request
 
 		&compare_product_nutrition_facts_to_categories
 		&data_to_display_nutrition_table
@@ -848,7 +849,7 @@ sub init_request ($request_ref = {}) {
 			$log->debug("init_request - init_user error - /cgi/auth.pl: continue", {init_user_error => $error})
 				if $log->is_debug();
 		}
-		# Otherwise we return an error page in HTML (including for v0 / v1 / v2 API queries)
+		# Otherwise we return an error (in JSON for v0 / v1 / v2 API queries, and in HTML for web pages)
 		else {
 			$log->debug("init_request - init_user error - display error page", {init_user_error => $error})
 				if $log->is_debug();
@@ -1089,11 +1090,92 @@ The request is not terminated by this function, it will continue to run.
 
 =cut
 
+=head2 is_api_request ( $request_ref )
+
+Return 1 if the request is an API request (for which errors should be returned in JSON instead of HTML):
+
+- API requests routed by Routing.pm (e.g. /api/v2/product/[code]) for which $request_ref->{api} is set
+- API requests detected in display.pl before routing (e.g. authentication errors), for which $request_ref->{api_request} is set
+- requests to the CGI scripts of the API (e.g. /cgi/product_jqm2.pl for the WRITE API)
+- requests to /cgi/session.pl with jqm=1
+- requests with a json, jsonp or xml parameter or extension (e.g. /product/[code].json)
+- requests to display.pl with a fields parameter (e.g. /product/[code]?fields=product_name)
+
+=cut
+
+# CGI scripts that are part of the API (see docs/api/ref/api.yaml)
+my %api_cgi_scripts = map {$_ => 1} qw(
+	product_jqm2.pl
+	product_jqm_multilingual.pl
+	product_image_upload.pl
+	product_image_crop.pl
+	product_image_unselect.pl
+	ingredients.pl
+	nutrients.pl
+	suggest.pl
+);
+
+sub is_api_request ($request_ref) {
+
+	if ((defined $request_ref->{api}) or ($request_ref->{api_request})) {
+		return 1;
+	}
+
+	my $script_name = $ENV{SCRIPT_NAME} // '';
+	if (($script_name =~ /\/cgi\/([^\/]+)$/) and (exists $api_cgi_scripts{$1})) {
+		return 1;
+	}
+
+	# session.pl is also the target of sign-in forms on the website: it is an API request only with jqm=1,
+	# for which it returns JSON
+	if (($script_name =~ /\/cgi\/session\.pl$/) and (single_param('jqm'))) {
+		return 1;
+	}
+
+	foreach my $parameter ('json', 'jsonp', 'xml') {
+		if (single_param($parameter)) {
+			return 1;
+		}
+	}
+
+	# /product/[code]?fields=... is handled as an API request by display.pl
+	# (but the product edit form also has a fields parameter)
+	if (($script_name =~ /\/cgi\/display\.pl$/) and (single_param('fields'))) {
+		return 1;
+	}
+
+	# .json, .jsonp and .xml extensions are turned into parameters by Routing.pm, after the user is authenticated
+	if (($request_ref->{original_query_string} // '') =~ /^[^?&=]*\.(?:json|jsonp|xml)\b/) {
+		return 1;
+	}
+
+	return 0;
+}
+
 sub display_error ($request_ref, $error_message, $status_code) {
 
 	$log->debug("display_error",
 		{error_message => $error_message, status_code => $status_code, request_ref => sanitize($request_ref)})
 		if $log->is_debug();
+
+	# For API requests, return the error in JSON (or JSONP / XML if requested) instead of an HTML page
+	# using the same format as other errors of the API v0 / v1 / v2 (e.g. product not found)
+	if (is_api_request($request_ref)) {
+		# Error messages can contain HTML (e.g. a link to reset a password): keep only the text
+		my $message = $error_message // '';
+		$message =~ s/<\/?[a-z][^>]*>//gi;
+		$message = decode_entities($message);
+		$message =~ s/\s+/ /g;
+		$message =~ s/^\s+|\s+$//g;
+
+		$request_ref->{status_code} = $status_code;
+		$request_ref->{structured_response} = {
+			status => 0,
+			status_verbose => $message,
+		};
+		display_structured_response($request_ref);
+		return;
+	}
 
 	# We need to remove the canonical URL from the request so that it does not get displayed in the error page
 	# This is needed in particular for facet pages like /some-facet/some-spam-value-that-we-don-t-want-to-output-in-the-error-page
