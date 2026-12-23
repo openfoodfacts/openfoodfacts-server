@@ -1277,7 +1277,7 @@ nl: skyr-culturen
 < en: lactic ferments
 en: sourdough starter, sour dough starter, sourdough culture
 da: surdejskultur
-de: Sauerteig-Starter, Sauerteigstarter, Sauerteigstarterkulturen, Sauerteigkulturen
+de: Sauerteig-Starter, Sauerteigstarter, Sauerteigstarterkulturen, Sauerteigkultur, Sauerteigkulturen
 es: levadura natural de masa madre, levadura de masa madre
 fr: Starters pour levain
 hr: predjelo od kiselog tijesta
@@ -26075,6 +26075,7 @@ en: wheat flakes, wheatflakes
 bg: пшеница люспи
 ca: flocs de blat
 cs: pšeničné vločky
+da: hvedeflager
 de: Weizenflocken
 el: νιφάδες σίτου
 es: copos de trigo
@@ -27630,7 +27631,7 @@ en: barley malt extract
 bg: екстракт от ечемичен малц, ечемичен малцов екстракт
 ca: extracte de malta d'ordi
 cs: sladový výtažek z ječmene, extrakt z ječného sladu, ječný sladový extrakt, ječný sladový výtažek, sladový extrakt z ječmene
-da: bygmaltekstrakt
+da: bygmaltekstrakt, byg maltekstrakt
 de: Gerstenmalzextrakt
 el: εκχύλισμα βύνης από κριθάρι, εκχύλισμα βύνης κριθαριού
 es: extracto de malta de cebada, extracto de cebada malteada, jarabe de cebada malteada, sirope de cebada malteada
@@ -37290,6 +37291,11 @@ hr: hidrolizirani svinjski protein
 hu: hidrolizált sertésfehérje
 nl: gehydroliseerd varkenseiwit
 vegetarian:en: no
+
+< en: animal protein
+en: turkey protein
+da: protein fra kalkun
+fr: protéine de dinde, protéines de dinde
 
 # nova:en:milk-proteins
 < en: animal protein
@@ -73733,6 +73739,7 @@ usda_ndb_name:en: Seeds, sesame meal, partially defatted
 en: sesame paste, sesame seed paste
 bg: паста от сусам
 cs: sezamová pasta
+da: sesamfrøpasta
 de: Sesampaste, Sesammus
 es: pasta de sésamo
 fi: seesamitahna, sesamtahna
@@ -97514,7 +97521,7 @@ ciqual_food_name:fr: Foie, dinde, cru
 en: turkey meat
 bg: пуешко месо
 ca: Carn de gall dindi
-da: kalkunkød
+da: kalkunkød, kalkun kød
 de: Trutenfleisch, Truthahnfleisch
 eo: meleagraĵo
 es: carne de pavo
@@ -99557,7 +99564,7 @@ nl: agavevezel
 
 < en: vegetable fiber
 en: apple fiber
-de: Apfelfaser
+de: Apfelfaser, Apfelfasern
 es: Fibra de manzana
 fi: omenakuitu
 fr: fibre de pomme, fibres de pomme
