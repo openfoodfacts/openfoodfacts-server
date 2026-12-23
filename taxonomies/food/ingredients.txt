@@ -23795,7 +23795,7 @@ hr: prirodna aroma marelice
 hu: természetes sárgabarack aroma
 it: Aroma naturale all'albicocca
 
-< en: flavouring
+< en: fruit flavouring
 # derivedFrom:en:strawberry
 en: strawberry flavouring
 bg: ароматизант ягода
@@ -23809,6 +23809,8 @@ it: Aroma di fragola
 nl: aardbeienaroma
 pl: aromat truskawkowy
 ro: aromă de căpșuni
+sv: jordgubbsarom
+wikidata:en: Q57271744
 
 < en: strawberry flavouring
 en: strawberry flavoured cream
@@ -41166,6 +41168,12 @@ hr: priprema bobičastog voća
 it: preparazione di bacche
 sv: bärsprodukt
 # usage:fr:préparation de fruits rouges 11 % (sirop de glucose-fructose, fruits 4,4 %* (fraise, mûre, myrtille, framboise)
+
+#<en:compound
+en: mincemeat
+xx: mincemeat
+description:en: Mincemeat is a mixture of chopped apples and dried fruit, distilled spirits or vinegar, spices, and optionally, meat and beef suet. Mincemeat is usually used as a pie or pastry filling.
+wikidata:en: Q1553789
 
 # <compound:en:This is a compound ingredient
 fr: fruits confits, fruits glacés
@@ -80632,7 +80640,10 @@ bg: женшен
 cs: ženšen
 de: Ginseng
 fr: gingseng
+la: Panax
 pl: żeńszeń, żeń-szeń, żeń-szenia, żeńszenia
+description:en: Ginseng is the root of plants in the genus Panax (family: Araliaceae) characterized by the presence of ginsenosides and gintonin.
+wikidata:en: Q20817212
 
 < en: ginseng
 en: ginseng root extract
@@ -80656,7 +80667,8 @@ it: estratto di radice di Panax ginseng
 ru: экстракт женьшеня
 sv: panax ginseng rotextrakt
 
-< en: ginseng
+# note: Siberian ginseng is a different plant from ginseng
+< en: plant
 en: Siberian ginseng
 ca: Eleuterococ, ginseng siberià, eleuter
 de: Borstige Taigawurzel, Taigawurzel
@@ -80670,6 +80682,7 @@ la: Eleutherococcus senticosus
 pl: Eleuterokok kolczasty
 pt: eleutero
 tr: Sibirya ginsengi
+description:en: Eleutherococcus senticosus is a species of small, woody shrub in the family Araliaceae. It is native to Northeastern Asia.
 wikidata:en: Q894245
 
 ###################################################################################################
