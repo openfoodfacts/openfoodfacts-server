@@ -325,7 +325,7 @@ COPY ./docker/docker-entrypoint.sh /
 WORKDIR /opt/product-opener/
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost/api/v3/health || exit 1
+    CMD curl -f 'http://localhost/cgi/display.pl?/api/v3/health' || exit 1
 
 USER www-data
 ENTRYPOINT [ "/docker-entrypoint.sh" ]
