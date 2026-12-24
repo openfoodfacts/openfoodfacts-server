@@ -74,7 +74,8 @@ while (my $product_ref = $cursor->next) {
 
 	if ((defined $product_ref) and ($productid ne '')) {
 
-		make_sure_numbers_are_stored_as_numbers($product_ref);
+		$product_ref->{_id} .= '';
+		$product_ref->{code} .= '';
 		$products_collection->delete_one({"_id" => $product_ref->{_id}});
 		$obsolete_products_collection->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 

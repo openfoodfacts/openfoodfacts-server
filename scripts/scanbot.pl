@@ -40,15 +40,8 @@ use ProductOpener::Users qw/:all/;
 use ProductOpener::Images qw/:all/;
 use ProductOpener::Lang qw/:all/;
 use ProductOpener::Mail qw/:all/;
-use ProductOpener::Products qw(
-	get_server_for_product
-	get_source_for_site_and_org
-	make_sure_numbers_are_stored_as_numbers
-	product_path
-	product_path_from_id
-	retrieve_product
-	store_product
-);
+use ProductOpener::Products
+	qw/get_source_for_site_and_org product_path product_path_from_id retrieve_product store_product/;
 use ProductOpener::Food qw/:all/;
 use ProductOpener::Ingredients qw/:all/;
 use ProductOpener::Images qw/:all/;
@@ -71,189 +64,6 @@ my $update_scans;
 my $add_countries;
 my $incremental;
 my $dry_run;
-
-=head2 get_scanbot_target_database ( $product_ref )
-
-Returns the configured non-empty MongoDB database name for C<$product_ref>'s
-product type or flavor from C<%ProductOpener::Config::options>, or C<undef> if
-the target server or database configuration is missing or empty.
-
-=cut
-
-sub get_scanbot_target_database ($product_ref) {
-	my $target_server = get_server_for_product($product_ref);
-	my $servers_ref = $ProductOpener::Config::options{other_servers};
-	return
-		   if (not defined $target_server)
-		or ($target_server eq '')
-		or (ref($servers_ref) ne 'HASH')
-		or (not exists $servers_ref->{$target_server})
-		or (ref($servers_ref->{$target_server}) ne 'HASH');
-
-	my $target_database = $servers_ref->{$target_server}{mongodb};
-	return if (not defined $target_database) or ($target_database eq '');
-
-	return $target_database;
-}
-
-=head2 persist_scanbot_product_update ( $product_ref, $path, $year )
-
-Normalizes timestamps and numeric fields on C<$product_ref>, validates the
-target MongoDB database before modifying persisted product data when the product
-is not deleted, writes to Storable and MongoDB, and publishes the Redis update
-only after required persistence succeeds. Returns 1 on success, or 0 on skip.
-
-=cut
-
-sub persist_scanbot_product_update ($product_ref, $path, $year) {
-	my $target_database;
-	if (not $product_ref->{deleted}) {
-		$target_database = get_scanbot_target_database($product_ref);
-		if ((not defined $target_database) or ($target_database eq '')) {
-			my $target_server = get_server_for_product($product_ref);
-			my $code = $product_ref->{code} // $product_ref->{_id} // 'unknown';
-			warn "Skipping product persistence for $code: no configured database for target server "
-				. ($target_server // "undef") . "\n";
-			return 0;
-		}
-	}
-
-	$product_ref->{last_updated_t} = CORE::time();
-	make_sure_numbers_are_stored_as_numbers($product_ref);
-	store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
-
-	if (not $product_ref->{deleted}) {
-		my $replace_result = get_products_collection(
-			{
-				database => $target_database,
-				obsolete => $product_ref->{obsolete},
-			}
-		)->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
-		if (not $replace_result) {
-			my $code = $product_ref->{code} // $product_ref->{_id} // 'unknown';
-			warn "MongoDB persistence failed for $code in database $target_database; skipping Redis notification.\n";
-			return 0;
-		}
-	}
-
-	push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
-	return 1;
-}
-
-=head2 update_scanbot_scans_json ( $path, $target_year, $scans_n, $unique_scans_n, $by_country_ref, $ranks_ref )
-
-Persists per-year scan counts and country rankings into C<scans.json> for the
-product at C<$path>.
-
-=cut
-
-sub update_scanbot_scans_json ($path, $target_year, $scans_n, $unique_scans_n, $by_country_ref, $ranks_ref) {
-	my $scans_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/scans");
-	if (not defined $scans_ref) {
-		$scans_ref = {};
-	}
-
-	$scans_ref->{$target_year} = {
-		scans_n => $scans_n + 0,
-		unique_scans_n => $unique_scans_n + 0,
-		unique_scans_n_by_country => $by_country_ref,
-		unique_scans_rank_by_country => $ranks_ref,
-	};
-
-	#11901: Switch to using store_object after migration. We always want to save these to JSON
-	write_json("$BASE_DIRS{PRODUCTS}/$path/scans.json", $scans_ref);
-	return 1;
-}
-
-=head2 persist_scanbot_scans_and_product ( $args_ref )
-
-Coordinates product persistence and C<scans.json> updates for a scanned product.
-When C<update_popularity> is enabled, product persistence executes before updating
-C<scans.json> so failed or skipped persistence leaves C<scans.json> stale for
-future C<--incremental> retries. Returns 1 on success (or when only scan stats
-are updated), or 0 on dry-run or skipped/failed persistence.
-
-=cut
-
-sub persist_scanbot_scans_and_product ($args_ref) {
-	my $product_persisted = 1;
-
-	if ($args_ref->{update_popularity}) {
-		if ($args_ref->{dry_run}) {
-			print "dry run: not updating $args_ref->{code}\n";
-			$product_persisted = 0;
-		}
-		elsif (($args_ref->{comment} // '') ne '') {
-			print "adding countries for $args_ref->{code} - $args_ref->{comment}\n";
-			$product_persisted = store_product('scanbot', $args_ref->{product_ref}, $args_ref->{comment}) ? 1 : 0;
-		}
-		else {
-			print "updating scan count for $args_ref->{code}\n";
-			$product_persisted
-				= persist_scanbot_product_update($args_ref->{product_ref}, $args_ref->{path}, $args_ref->{year});
-		}
-	}
-	elsif ($args_ref->{dry_run}) {
-		$product_persisted = 0;
-	}
-
-	if ($args_ref->{update_scans} and (not $args_ref->{dry_run}) and $product_persisted) {
-		update_scanbot_scans_json(
-			$args_ref->{path}, $args_ref->{year}, $args_ref->{scans_n},
-			$args_ref->{unique_scans_n},
-			$args_ref->{by_country_ref},
-			$args_ref->{ranks_ref},
-		);
-	}
-
-	return $product_persisted;
-}
-
-=head2 previous_state_from_scans_json ( $code, [$target_year] )
-
-Build the previous state of a product from its scans.json file, when there is no state file yet.
-
-=cut
-
-sub previous_state_from_scans_json ($code, $target_year = $year) {
-	my $scans_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/" . product_path_from_id($code) . "/scans");
-	return if not((defined $scans_ref) and (defined $scans_ref->{$target_year}));
-	my $year_ref = $scans_ref->{$target_year};
-	return {
-		f => 1,
-		n => $year_ref->{scans_n} // 0,
-		u => $year_ref->{unique_scans_n} // 0,
-		c => $year_ref->{unique_scans_n_by_country} // {},
-		# popularity tags and countries added are unknown
-		from_scans_json => 1,
-	};
-}
-
-=head2 same_scan_data ( $previous_ref, $new_ref )
-
-Return 1 if the scan data of a product is the same as in the previous run.
-
-=cut
-
-sub same_scan_data ($previous_ref, $new_ref) {
-
-	return 0 if ($previous_ref->{n} != $new_ref->{n}) or ($previous_ref->{u} != $new_ref->{u});
-
-	my ($previous_c, $new_c) = ($previous_ref->{c}, $new_ref->{c});
-	return 0 if (scalar keys %$previous_c) != (scalar keys %$new_c);
-	foreach my $cc (keys %$new_c) {
-		return 0 if ($previous_c->{$cc} // -1) != $new_c->{$cc};
-	}
-
-	# Popularity tags are unknown when the previous state comes from scans.json
-	if (defined $previous_ref->{t}) {
-		return 0 if join(",", @{$previous_ref->{t}}) ne join(",", @{$new_ref->{t}});
-	}
-
-	return 1;
-}
-
-return 1 if caller;
 
 GetOptions(
 	'year=s' => \$year,
@@ -675,6 +485,51 @@ sub popularity_tags_for_year ($code, $unique_scans_n, $cumulative_scans) {
 	return \@tags;
 }
 
+=head2 previous_state_from_scans_json ($code)
+
+Build the previous state of a product from its scans.json file, when there is no state file yet.
+
+=cut
+
+sub previous_state_from_scans_json ($code) {
+
+	my $scans_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/" . product_path_from_id($code) . "/scans");
+	return if not((defined $scans_ref) and (defined $scans_ref->{$year}));
+	my $year_ref = $scans_ref->{$year};
+	return {
+		f => 1,
+		n => $year_ref->{scans_n} // 0,
+		u => $year_ref->{unique_scans_n} // 0,
+		c => $year_ref->{unique_scans_n_by_country} // {},
+		# popularity tags and countries added are unknown
+		from_scans_json => 1,
+	};
+}
+
+=head2 same_scan_data ($previous_ref, $new_ref)
+
+Return 1 if the scan data of a product is the same as in the previous run.
+
+=cut
+
+sub same_scan_data ($previous_ref, $new_ref) {
+
+	return 0 if ($previous_ref->{n} != $new_ref->{n}) or ($previous_ref->{u} != $new_ref->{u});
+
+	my ($previous_c, $new_c) = ($previous_ref->{c}, $new_ref->{c});
+	return 0 if (scalar keys %$previous_c) != (scalar keys %$new_c);
+	foreach my $cc (keys %$new_c) {
+		return 0 if ($previous_c->{$cc} // -1) != $new_c->{$cc};
+	}
+
+	# Popularity tags are unknown when the previous state comes from scans.json
+	if (defined $previous_ref->{t}) {
+		return 0 if join(",", @{$previous_ref->{t}}) ne join(",", @{$new_ref->{t}});
+	}
+
+	return 1;
+}
+
 print STDERR "Process and update all products\n";
 
 # Log products scan counts
@@ -787,6 +642,26 @@ foreach my $code (@sorted_codes) {
 
 		$new_state{$code} = {%$new_state_ref, f => 1, s => $source};
 
+		# Update scans.json
+
+		if ($update_scans and not $dry_run) {
+
+			my $scans_ref = retrieve_object("$BASE_DIRS{PRODUCTS}/$path/scans");
+			if (not defined $scans_ref) {
+				$scans_ref = {};
+			}
+
+			$scans_ref->{$year} = {
+				scans_n => $scans_n + 0,
+				unique_scans_n => $unique_scans_n + 0,
+				unique_scans_n_by_country => $countries_for_products{$code},
+				unique_scans_rank_by_country => $countries_ranks_for_products{$code},
+			};
+
+			#11901: Switch to using store_object after migration. We always want to save these to JSON
+			write_json("$BASE_DIRS{PRODUCTS}/$path/scans.json", $scans_ref);
+		}
+
 		# Update popularity_tags + add countries
 
 		if ($update_popularity) {
@@ -848,34 +723,27 @@ foreach my $code (@sorted_codes) {
 				}
 			}
 
-			if ($added_countries_list ne "") {
+			if ($dry_run) {
+				print "dry run: not updating $code\n";
+				$changed_products++ if $added_countries_list ne "";
+			}
+			elsif ($added_countries_list ne "") {
+				$product_ref->{"countries_beforescanbot"} = $current_countries;
 				$changed_products++;
-				$product_ref->{"countries_beforescanbot"} = $current_countries if not $dry_run;
-			}
-		}
 
-		my $product_persisted = persist_scanbot_scans_and_product(
-			{
-				code => $code,
-				product_ref => $product_ref,
-				path => $path,
-				year => $year,
-				scans_n => $scans_n,
-				unique_scans_n => $unique_scans_n,
-				by_country_ref => $countries_for_products{$code},
-				ranks_ref => $countries_ranks_for_products{$code},
-				update_scans => $update_scans,
-				update_popularity => $update_popularity,
-				dry_run => $dry_run,
-				comment => ($added_countries_list ne "" ? $bot : ''),
-			}
-		);
-		if ((not $dry_run) and (not $product_persisted)) {
-			if ($have_previous_state and defined $previous_state{$code}) {
-				$new_state{$code} = $previous_state{$code};
+				my $comment = $bot;
+
+				print "adding countries for $code - $bot\n";
+				store_product('scanbot', $product_ref, $comment);
 			}
 			else {
-				delete $new_state{$code};
+				print "updating scan count for $code\n";
+				$product_ref->{last_updated_t} = time() + 0;
+				# this path bypasses store_product(): make sure timestamps (_t fields) are stored as integers
+				ProductOpener::Products::make_sure_numbers_are_stored_as_numbers($product_ref);
+				store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
+				get_products_collection()->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
+				push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
 			}
 		}
 	}
