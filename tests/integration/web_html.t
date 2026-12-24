@@ -611,6 +611,13 @@ my $tests_ref = [
 		path => '/product/3300000000001/apple-pie-bob-s-pies?content_only=1',
 		expected_type => 'html',
 	},
+	# activate_knowledge_panels_ingredients_nutrition_first sends cards with "expanded": false
+	{
+		test_case => 'world-product-cards-collapsed',
+		path =>
+			'/product/3300000000001/apple-pie-bob-s-pies?content_only=1&activate_knowledge_panels_ingredients_nutrition_first=1',
+		expected_type => 'html',
+	},
 	# Use ?user_agent=smoothie to test the smoothie user agent
 	{
 		test_case => 'world-product-smoothie',
