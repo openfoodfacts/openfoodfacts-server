@@ -23,6 +23,10 @@ Enter `/update_tests_results` in a comment to have the tests refresh their expec
 
 Be careful to check the changes after that, to make sure they are correct and you didn't introduce a bug.
 
+## Merging main and updating test results
+
+If `main` has moved and the generated files in `.test_groups_cache` conflict, enter `/merge+update_test_results` in a comment. The action merges `main` into the pull request branch, resolves conflicts in `.test_groups_cache` by regenerating those files from the merged tree, and updates the test results.
+
 ## Troubleshooting
 
 Normally, after the action finishes, it commits to your PR and it restarts the checks.

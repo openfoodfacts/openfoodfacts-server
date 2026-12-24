@@ -919,6 +919,7 @@ endif
 # Force regeneration of unit test groups (ignores cache)
 regenerate_unit_groups:
 	@echo "🥫 Forcing regeneration of unit test groups (auto-calculated count)..."
+	@mkdir -p .test_groups_cache
 	@python3 scripts/dynamic_test_grouper.py --type=unit --force > .test_groups_cache/unit_groups.mk
 	@echo "🥫 Unit test groups regenerated"
 
@@ -963,6 +964,7 @@ endif
 # Force regeneration of integration test groups (ignores cache)
 regenerate_integration_groups:
 	@echo "🥫 Forcing regeneration of integration test groups (auto-calculated count)..."
+	@mkdir -p .test_groups_cache
 	@python3 scripts/dynamic_test_grouper.py --type=integration --force > .test_groups_cache/integration_groups.mk
 	@echo "🥫 Integration test groups regenerated"
 

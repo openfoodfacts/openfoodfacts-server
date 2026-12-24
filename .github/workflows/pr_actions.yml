@@ -163,3 +163,82 @@ jobs:
         skip_dirty_check: false
         create_branch: no
     - *step-reaction-completed
+
+  # Action to merge main into the PR branch, then update test results and test groups
+  merge_and_update_test_results:
+    name: "On demand merge with main and update of test results"
+    # See the comment on the run_lint job
+    if: |
+      github.event.issue.pull_request &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      ((github.event.comment.body == '/merge+update_test_results') ||
+      (github.event.comment.body == '/merge+update_tests_results'))
+    runs-on: ubuntu-latest
+    steps:
+    - *step-reaction-seen
+    - *get-repository-owner-branch
+    - &checkout-fork-repo-full-history
+      name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Merging main needs the history to find the merge base.
+        fetch-depth: 0
+        repository: "${{ steps.get-branch.outputs.repository }}"
+        ref: "${{ steps.get-branch.outputs.branch }}"
+        token: ${{ github.token }}
+        persist-credentials: false
+    - &fetch-base-main
+      name: Fetch main from the base repository
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        REPOSITORY: ${{ github.repository }}
+      run: |
+        git fetch --no-tags "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git" main:refs/remotes/base/main
+    - &merge-main-and-regenerate-test-groups
+      name: Merge main and regenerate test groups
+      run: |
+        # Conflicts in .test_groups_cache are expected because the files are generated:
+        # resolve them with main's version, then regenerate them from the merged tree.
+        if ! git merge --no-commit --no-ff base/main; then
+          unmerged=$(git diff --name-only --diff-filter=U)
+          if [ -z "$unmerged" ]; then
+            echo "::error::git merge failed without conflicted files"
+            exit 1
+          fi
+          other_conflicts=$(printf '%s\n' "$unmerged" | grep -v '^\.test_groups_cache/' || true)
+          if [ -n "$other_conflicts" ]; then
+            echo "::error::Merge conflict outside .test_groups_cache:"
+            printf '%s\n' "$other_conflicts"
+            exit 1
+          fi
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            if git cat-file -e ":3:${file}" 2>/dev/null; then
+              git checkout --theirs -- "${file}"
+              git add -- "${file}"
+            else
+              git rm --force -- "${file}"
+            fi
+          done <<< "$unmerged"
+        fi
+        if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+          echo "::error::Unresolved merge conflicts:"
+          git diff --name-only --diff-filter=U
+          exit 1
+        fi
+        make regenerate_test_groups
+    - *run-update-tests-results
+    - *authenticate-for-push
+    - &commit-and-push-changes
+      name: Commit and push changes
+      run: |
+        git config user.name "Open Food Facts Bot"
+        git config user.email "contact@openfoodfacts.org"
+        # Keep the merge's staged changes and only add the generated files and test results,
+        # like the /update_tests_results job does.
+        git add -- .test_groups_cache tests/unit/expected_test_results tests/integration/expected_test_results
+        if [ -f "$(git rev-parse --git-path MERGE_HEAD)" ] || ! git diff --cached --quiet; then
+          git commit --allow-empty -m "chore: Merge main and update test results"
+        fi
+        git push origin "HEAD:${{ steps.get-branch.outputs.branch }}"
+    - *step-reaction-completed
