@@ -3016,12 +3016,12 @@ We use a small dash (instead of a minus -) as a separator between the product na
 sub product_name_brand_quantity ($ref) {
 
 	my $full_name = product_name_brand($ref);
-	my $full_name_id = '–' . get_string_id_for_lang($lc, $full_name) . '–';
+	my $full_name_id = '-' . get_string_id_for_lang($lc, $full_name) . '-';
 
 	if (defined $ref->{quantity}) {
 		my $quantity = $ref->{quantity};
-		my $quantityid = '–' . get_string_id_for_lang($lc, $quantity) . '–';
-		if (($quantity ne '') and ($full_name_id !~ /$quantityid/i)) {
+		my $quantityid = get_string_id_for_lang($lc, $quantity);
+		if (($quantityid ne '') and ($full_name_id !~ /-$quantityid-/i)) {
 			# Put non breaking spaces between numbers and units
 			$quantity =~ s/(\d) (\w)/$1\xA0$2/g;
 			$full_name .= ' – ' . $quantity;
