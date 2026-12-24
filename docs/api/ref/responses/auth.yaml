@@ -50,7 +50,7 @@ properties:
           - en:united-states
       cc:
         type: string
-        description: 2-letter code of the user's country. Only sent if the user set a known country.
+        description: 2-letter code of the user's country, or `world` when the account's country is `en:world`. Only sent if the user set a known country.
         examples:
           - us
     required:
