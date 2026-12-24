@@ -184,7 +184,7 @@ jobs:
         # Merging main needs the history to find the merge base.
         fetch-depth: 0
         repository: "${{ steps.get-branch.outputs.repository }}"
-        ref: "${{ steps.get-branch.outputs.branch }}"
+        ref: "${{ steps.get-branch.outputs.sha }}"
         token: ${{ github.token }}
         persist-credentials: false
     - &fetch-base-main
