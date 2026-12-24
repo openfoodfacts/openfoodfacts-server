@@ -79,7 +79,7 @@ Visit the [website](https://world.openfoodfacts.org) for more info.
 - [P1 candidates](https://github.com/openfoodfacts/openfoodfacts-server/issues?q=is%3Aopen%20label%3A%22%F0%9F%8E%AF%20P1%20candidate%22%20)
 <br><br>
 ## How do I get started?
-- Join us on Slack at <https://openfoodfacts.slack.com/> in the channels: `#api`, `#productopener`, `#dev`.
+- Join us on Slack at <https://slack.openfoodfacts.org/> in the channels: `#api`, `#productopener`, `#dev`.
 - Open Food Facts API documentation:
   - [Introduction to the API](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) and links to the full reference ([source](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/docs/api))
 - Developer documentation:
