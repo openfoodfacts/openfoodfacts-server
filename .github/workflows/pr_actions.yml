@@ -36,6 +36,7 @@ jobs:
       id: get-branch
       run: |
         echo branch=$(gh pr view $PR_NO --repo $REPO --json headRefName --jq '.headRefName') >> $GITHUB_OUTPUT
+        echo sha=$(gh pr view $PR_NO --repo $REPO --json headRefOid --jq '.headRefOid') >> $GITHUB_OUTPUT
         echo owner=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner --jq '.headRepositoryOwner.login') >> $GITHUB_OUTPUT
         echo repository=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner,headRepository --jq '.headRepositoryOwner.login + "/" + .headRepository.name')  >> $GITHUB_OUTPUT
       env:
@@ -193,7 +194,11 @@ jobs:
         GITHUB_TOKEN: ${{ github.token }}
         REPOSITORY: ${{ github.repository }}
       run: |
-        git fetch --no-tags "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git" main:refs/remotes/base/main
+        auth="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)"
+        git -c "http.https://github.com/.extraHeader=AUTHORIZATION: basic ${auth}" \
+          fetch --no-tags --no-write-fetch-head \
+          "https://github.com/${REPOSITORY}.git" \
+          main:refs/remotes/base/main
     - &merge-main-and-regenerate-test-groups
       name: Merge main and regenerate test groups
       run: |
