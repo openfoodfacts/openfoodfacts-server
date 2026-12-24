@@ -432,6 +432,8 @@ sub api_route($request_ref) {
 #
 sub search_route($request_ref) {
 	$request_ref->{search} = 1;
+	# the search route is the same in all languages (used by the language selector, see get_language_neutral_link())
+	$request_ref->{language_neutral_link} = "/search";
 	set_request_stats_value($request_ref->{stats}, "route", "search");
 	$request_ref->{rate_limiter_bucket} = "search";
 	return 1;
@@ -865,8 +867,7 @@ sub sanitize_request($request_ref) {
 	# some sites like FB can add query parameters, remove all of them
 	# make sure that all query parameters of interest have already been consumed above
 
-	$request_ref->{query_string} =~ s/(?:\&|\?)(.*)//;
-	$request_ref->{query_parameters} = $1;
+	$request_ref->{query_parameters} = ($request_ref->{query_string} =~ s/(?:\&|\?)(.*)//) ? $1 : undef;
 
 	$log->debug("analyzing query_string, step 3 - removed all query parameters",
 		{query_string => $request_ref->{query_string}})

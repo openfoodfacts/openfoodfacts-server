@@ -1418,6 +1418,62 @@ my @tests = (
 		id => 'hu-traces-stop-word-at-end-after-sentence',
 		lc => 'hu',
 		ingredients_text => 'Cukor, tej, búzaliszt. Földimogyorót és szóját tartalmazhat.'
+	},
+	# Turkish traces: "eser miktarda" before the allergens, "içerebilir" after them
+	{
+		id => 'tr-traces-prefix-and-suffix',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Eser miktarda yumurta, susam ve fındık içerebilir.'
+	},
+	{
+		id => 'tr-traces-suffix-only',
+		lc => 'tr',
+		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
+	},
+	{
+		id => 'fr-oil-and-fat-lists',
+		lc => 'fr',
+		ingredients_text =>
+			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
+	},
+	# Arabic: "may contain" and "contains" statements, and "cereals containing gluten" kept as an ingredient
+	{
+		id => 'ar-traces-may-contain',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. قد يحتوي على آثار من الحليب و البندق.'
+	},
+	{
+		id => 'ar-allergens-contains',
+		lc => 'ar',
+		ingredients_text => 'دقيق القمح، سكر. يحتوي على: الحليب. قد يحتوي على الفول السوداني.'
+	},
+	{
+		id => 'ar-cereals-containing-gluten',
+		lc => 'ar',
+		ingredients_text => 'سكر، حبوب تحتوي على الغلوتين، ملح.'
+	},
+	# the word right before the "may contain" phrase is dropped (known limitation)
+	{
+		id => 'ar-traces-after-arabic-comma-list',
+		lc => 'ar',
+		ingredients_text => 'قمح، غلوتين، صويا، حليب قد يحتوي على: بيض.'
+	},
+	{
+		id => 'ar-allergens-contains-after-colon',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. مسببات الحساسية: يحتوي على السمسم.'
+	},
+	{
+		id => 'ar-vitamins-and',
+		lc => 'ar',
+		ingredients_text => 'سكر، فيتامين A و D3'
+	},
+	# Turkish allergens: "içerir" after the allergens, in a parenthesis or at the start of a sentence
+	{
+		id => 'tr-contains-suffix',
+		lc => 'tr',
+		ingredients_text =>
+			'Buğday unu (Gluten İçerir), şeker. Süt ürünü ve soya proteini içerir. Bu ürün 8 porsiyon içerir.'
 	}
 );
 
@@ -1443,6 +1499,22 @@ foreach my $test (
 	['fr', 'vitamines A, C  et  E 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	['en', 'vitamins A, C and E 105 mg', 'vitamins, vitamin A, vitamin C, vitamin E 105 mg'],
 	['pl', 'witaminy A, C i E 105 mg', 'witaminy, witamina A, witamina C, witamina E 105 mg'],
+	['el', 'βιταμίνες A, B6 και D', 'βιταμίνες, vitamin A, vitamin B6, vitamin D'],
+	['gl', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['id', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['lt', 'vitaminai A, B6 ir D', 'vitaminai, vitamin A, vitamin B6, vitamin D'],
+	['lv', 'vitamīni A, B6 un D', 'vitamīni, vitamin A, vitamin B6, vitamin D'],
+	['ms', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['nn', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['no', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['oc', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'vitamin A, B6 ve D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'Vitaminler (E, A, D)', 'vitamin, vitamin E, vitamin A, vitamin D'],
+	['sq', 'vitamina A, B6 dhe D', 'vitaminat, vitamin A, vitamin B6, vitamin D'],
+	['tl', 'bitamina A, B6 at D', 'bitamina, vitamin A, vitamin B6, vitamin D'],
+	['uk', 'вітаміни A, B6 i D', 'вітаміни, vitamin A, vitamin B6, vitamin D'],
+	['uz', 'vitaminlar A, B6 va D', 'vitaminlar, vitamin A, vitamin B6, vitamin D'],
+	['vi', 'vitamin A, B6 và D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
 	['fr', 'vitamines (A, C et E) 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	[
 		'fr',
@@ -1775,6 +1847,39 @@ foreach my $test (
 	)
 {
 	is(protect_compound_unit_slashes($test->[0]), $test->[1], "compound unit slashes: $test->[0]");
+}
+
+# coordinated modifiers sharing the last word (noun) of an ingredient:
+# expanded only if every "modifier noun" combination is a known ingredient
+foreach my $test (
+	['nl', "rode en witte druiven", "rode druiven, witte druiven"],
+	['nl', "witte en rode druiven", "witte druiven, rode druiven"],
+	['nl', "rode en witte druiven, suiker", "rode druiven, witte druiven, suiker"],
+	['nl', "suiker, rode en witte druiven", "suiker, rode druiven, witte druiven"],
+	['nl', "Rode en Witte Druiven", "Rode Druiven, Witte Druiven"],
+	['en', "red and white grapes", "red grapes, white grapes"],
+	['de', "rote und weiße Trauben", "rote Trauben, weiße Trauben"],
+	# combined with the dash abbreviated compound words rule
+	['nl', "tarwekiemen en -zemelen, rode en witte druiven", "tarwekiemen, tarwezemelen, rode druiven, witte druiven"],
+	# unchanged: "modifier noun" combinations that are not known ingredients
+	['nl', "zoute en zoete drop", "zoute en zoete drop"],
+	['nl', "rode, witte en gele druiven", "rode, witte en gele druiven"],
+	# unchanged: no shared noun after the "and"
+	['nl', "suiker en zout", "suiker en zout"],
+	# unchanged: the words before "and" are ingredients on their own, not modifiers
+	['en', "fish and fish derivatives", "fish and fish derivatives"],
+	['en', "egg and egg yolk", "egg and egg yolk"],
+	['en', "sugar and glucose syrup", "sugar and glucose syrup"],
+	['en', "milk and cocoa powder", "milk and cocoa powder"],
+	['en', "water, sugar and glucose syrup, salt", "water, sugar and glucose syrup, salt"],
+	# unchanged: mono-/di- prefixes, French elided preposition, English "infusions from"
+	['nl', "mono- en diglyceriden van vetzuren", "mono- en diglyceriden van vetzuren"],
+	['fr', "jus de carotte, d'aronia et de raisin", "jus de carotte, d'aronia et de raisin"],
+	['en', "strong infusions from rooibos 1,4% and camomile", "strong infusions from rooibos 1.4% and camomile"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "coordinated modifiers with shared noun: $test->[0] / $test->[1]");
 }
 
 # a footnote legend naming the organic label is removed, its symbol becomes the label

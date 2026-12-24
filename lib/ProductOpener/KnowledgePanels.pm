@@ -1053,6 +1053,14 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		push @complements, {label => $label, %{$values->($value)}};
 	}
 
+	# Assumptions and default values used because some product data is missing (see add_ecobalyse_assumption()):
+	# we show a warning for each of them, with the string environmental_cost_assumption_[assumption]
+	my @assumptions = ();
+	foreach my $assumption (@{$input_ref->{assumptions} // []}) {
+		my $assumption_id = $assumption =~ s/-/_/gr;
+		push @assumptions, "environmental_cost_assumption_$assumption_id";
+	}
+
 	my $panel_data_ref = {
 		ecs_per_100 => format_ecs_value($ecs_per_100),
 		unit => $unit,
@@ -1069,9 +1077,24 @@ sub create_environmental_cost_panel ($product_ref, $target_lc, $target_cc, $opti
 		ingredients_total_mass => sprintf("%.0f", $ingredients_total_mass // 0),
 		water_loss => ($water_loss >= 1 ? sprintf("%.0f", $water_loss) : 0),
 		reference_quantity => $reference_quantity,
+		# Share of the ingredients (by mass) that have an Ecobalyse id: the masses of the other ingredients
+		# are distributed to the matched ingredients (see estimate_environmental_impact_service())
+		ingredients_coverage_percent => (
+			looks_like_number($input_ref->{ingredients_coverage_percent})
+			? $input_ref->{ingredients_coverage_percent} + 0
+			: undef
+		),
+		# Set only when the masses were scaled: results computed before the scaling was introduced
+		# have a coverage below 100% but unscaled masses, the coverage note must not be shown for them
+		ingredients_scaling_factor => (
+			looks_like_number($input_ref->{ingredients_scaling_factor})
+			? $input_ref->{ingredients_scaling_factor} + 0
+			: undef
+		),
 		complements_rows => \@complements,
 		# The results were computed before the latest changes to the product (we could not get new results)
 		stale => ($environmental_impact_ref->{ecobalyse_stale} ? 1 : 0),
+		assumptions => \@assumptions,
 		# Image of the label, rendered by nginx, used as the icon of the panel
 		label_path =>
 			($has_per_product ? get_environmental_cost_label_path($ecs_per_product, $ecs_per_100, $unit) : undef),
@@ -1177,9 +1200,14 @@ sub create_environment_card_panel ($product_ref, $target_lc, $target_cc, $option
 	# Create the environment_card panel
 	$panel_data_ref->{packaging_image} = data_to_display_image($product_ref, "packaging", $target_lc);
 	if ($options_ref->{activate_knowledge_panels_ingredients_nutrition_first}) {
-		$panel_data_ref->{summary} = panel_titles_summary(
-			$product_ref->{"knowledge_panels_" . $target_lc},
-			qw(environmental_score carbon_footprint forest_footprint)
+		my $forest_grade = deep_get($product_ref, qw(forest_footprint_2026 grade)) // 'unknown';
+		$panel_data_ref->{summary} = join(
+			"\n",
+			panel_titles_summary(
+				$product_ref->{"knowledge_panels_" . $target_lc},
+				qw(environmental_score carbon_footprint packaging origins_of_ingredients threatened_species),
+				($forest_grade =~ /^(unknown|not_computed)$/) ? () : 'forest_footprint'
+			)
 		);
 	}
 	create_panel_from_json_template("environment_card", "api/knowledge-panels/environment/environment_card.tt.json",
@@ -1478,12 +1506,24 @@ sub create_manufacturing_place_panel ($product_ref, $target_lc, $target_cc, $opt
 
 =head2 panel_titles_summary ($panels_ref, @panel_ids)
 
-Join the titles of the existing panels among @panel_ids, to summarize a collapsed card in its subtitle.
+Titles of the existing panels among @panel_ids, to summarize a collapsed card in its subtitle.
+
+Skips panels with an unknown evaluation, and ingredients analysis panels with a good evaluation (e.g. "Vegan").
+The origins of ingredients panel gives its subtitle: its title is the same for every product.
 
 =cut
 
 sub panel_titles_summary ($panels_ref, @panel_ids) {
-	return join(' - ', grep {$_} map {deep_get($panels_ref, $_, qw(title_element title))} @panel_ids);
+	my @titles;
+	foreach my $panel_id (@panel_ids) {
+		my $panel_ref = $panels_ref->{$panel_id} or next;
+		my $evaluation = $panel_ref->{evaluation} // '';
+		next if $evaluation eq 'unknown';
+		next if $evaluation eq 'good' and $panel_id =~ /^ingredients_analysis_/;
+		push @titles,
+			deep_get($panel_ref, 'title_element', ($panel_id eq 'origins_of_ingredients') ? 'subtitle' : 'title');
+	}
+	return grep {$_} @titles;
 }
 
 =head2 create_health_card_panel ( $product_ref, $target_lc, $target_cc, $options_ref, $request_ref)
@@ -1603,7 +1643,17 @@ sub create_health_card_panel ($product_ref, $target_lc, $target_cc, $options_ref
 		return 0
 			if not grep {defined $panels_ref->{$_}}
 			qw(recommendation_health recommendation_health2 nutriscore nutriscore_2023 nova additives ingredients_analysis);
-		$panel_data_ref->{summary} = panel_titles_summary($panels_ref, qw(nutriscore_2023 nova));
+		my $additives_n = feature_enabled("additives") ? $product_ref->{additives_n} : 0;
+		$panel_data_ref->{summary} = join(
+			"\n",
+			panel_titles_summary($panels_ref, 'nutriscore_2023', $product_ref->{nova_group} ? 'nova' : ()),
+			$additives_n
+			? $additives_n . " " . lang_in_other_lc($target_lc, ($additives_n == 1) ? "additives_s" : "additives_p")
+			: (),
+			panel_titles_summary(
+				$panels_ref, map {"ingredients_analysis_$_"} @{$product_ref->{ingredients_analysis_tags} // []}
+			)
+		);
 	}
 
 	create_panel_from_json_template("health_card", "api/knowledge-panels/health/health_card.tt.json",
