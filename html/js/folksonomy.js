@@ -61,9 +61,9 @@ function folskonomy_engine_init() {
  * (Use //ajax... so that https or http is selected as appropriate to avoid "mixed content".)
  */
 
-@import url("https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/redmond/jquery-ui.css");
+
 @import url("https://rawgit.com/free-jqgrid/jqGrid/master/css/ui.jqgrid.css");
-@import url("https://netdna.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css");
+
 
 .feus {
   margin-bottom: 1rem;
@@ -376,7 +376,7 @@ function delPropertyValue(_this) {
     /* curl -X 'DELETE' \
         'https://api.folksonomy.openfoodfacts.org/product/3760256070970/Test1620205047424?version=1' \
         -H 'accept: application/json' \
-        -H 'Authorization: Bearer charlesnepote__U0da47a42-eb96-4386-b2eb-6e1657b7f969'
+        -H 'Authorization: Bearer ...'
     */
     console.log("FEUS - delPropertyValue() - start");
     console.log($(_this).parent().text());
@@ -425,7 +425,7 @@ function addKV(_code, _k, _v, _owner) {
     /* curl -X 'POST' \
                 'https://api.folksonomy.openfoodfacts.org/product' \
                 -H 'accept: application/json' \
-                -H 'Authorization: Bearer charlesnepote__U68ee7c02-20ff-42ab-a5a7-9436df6d5300' \
+                -H 'Authorization: Bearer ...' \
                 -H 'Content-Type: application/json' \
                 -d '{
                     "product": "3760256070970",
@@ -544,7 +544,7 @@ function updatePropertyValue(_code, _k, _v, _owner, _version) {
     /* curl -X 'PUT' \
                 'https://api.folksonomy.openfoodfacts.org/product' \
                 -H 'accept: application/json' \
-                -H 'Authorization: Bearer charlesnepote__U68ee7c02-20ff-42ab-a5a7-9436df6d5300' \
+                -H 'Authorization: Bearer ...' \
                 -H 'Content-Type: application/json' \
                 -d '{
                     "product": "3760256070970",
@@ -702,19 +702,14 @@ function isPageType() {
 
 
 function loginProcess(callback) {
-    // Try to authenticate using the Open Food Facts cookie first
-    const cookie = $.cookie('session') ? $.cookie('session') : "";
-    if (cookie) {
-        console.log("FEUS - loginProcess(callback) => getCredentialsFromCookie()");
-        getCredentialsFromCookie(cookie, callback);
-        
-        //return;
-    }
-    else {
-        window.alert("You must be logged in first!");
+    // Authenticate against the Folksonomy Engine using the Open Food Facts session cookie.
+    // Note: the cookie is HttpOnly, so we must not read it from JavaScript: the browser attaches
+    // it to the cross-origin request by itself, because of credentials: 'include' below.
+    // We therefore cannot tell whether the user is signed in before making the request, and rely
+    // on the response to tell us instead.
+    console.log("FEUS - loginProcess(callback) => getCredentialsFromCookie()");
+    getCredentialsFromCookie(callback);
 
-        //return;
-    }
     // TODO: Reenable login ?
     // Else display a form
     // const loginWindow =
@@ -749,16 +744,16 @@ function loginProcess(callback) {
 }
 
 
-function getCredentialsFromCookie(_cookie, callback) {
+function getCredentialsFromCookie(callback) {
     console.log("FEUS - getCredentialsFromCookie - call " + feAPI + "/auth with callback", callback);
     console.log(`
     curl -X 'POST' \\
         'http://api.fr.openfoodfacts.localhost:8000/auth_by_cookie' \\
         -H 'accept: application/json' \\
-        -H 'Cookie: ${_cookie}' \\
         -d ''`
     );
-    // Cookie should be in the form: session=user_session&1WVzzIhNZgV1WtUtuw2s4vuSkeBqBn3bBC9I4tcRcYX5FlMTnPXSz89Fh0MO4hIR&user_id&charlesnepote'
+    // The session cookie is HttpOnly: the browser attaches it to this cross-origin request by
+    // itself, thanks to credentials: 'include', so we never handle the credential in JavaScript.
     fetch(feAPI + '/auth_by_cookie',{
         method: 'POST',
         //credentials: 'same-origin',
@@ -776,12 +771,19 @@ function getCredentialsFromCookie(_cookie, callback) {
             console.log("FEUS - getCredentialsFromCookie - bearer: " + bearer);
             localStorage.setItem('bearer',resp.access_token);
             localStorage.setItem('date',new Date().getTime());
+            // Callers send authenticated requests using `bearer`, so we must only continue once it
+            // is set: calling back on failure would fire requests with "Bearer undefined".
+            // Note: several callers do not pass a callback.
+            if (typeof callback === 'function') {
+                return callback();
+            }
         }
         else {
-            console.log("FEUS - getCredentialsFromCookie - Enable to get credentials!");
-            window.alert("Enable to get credentials!");
+            // No access token: the user is not signed in, or the cookie was not sent.
+            // Do not call the callback: the callers would send unauthenticated requests.
+            console.log("FEUS - getCredentialsFromCookie - Could not get credentials!");
+            window.alert("You must be logged in first!");
         }
-        callback();
     }).
         catch((err) => {
         console.log('FEUS - getCredentialsFromCookie - ERROR. Something went wrong:' + err);

@@ -23,7 +23,7 @@
 package ProductOpener::Config;
 
 use utf8;
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use Exporter qw< import >;
 
 BEGIN {
@@ -175,6 +175,12 @@ $flavor = 'off';
 		unaccent => 1,
 		lowercase => 1,
 	},
+	# Romanian: diacritics (ă â î ș ț, and the legacy cedilla forms ş ţ) are very often missing,
+	# and there are very few conflicts in ingredients, labels etc. (ă vs a mostly marks the definite article)
+	ro => {
+		unaccent => 1,
+		lowercase => 1,
+	},
 	sk => {
 		unaccent => 1,
 		lowercase => 1,
@@ -217,6 +223,27 @@ $flavor = 'off';
 <meta name="theme-color" content="#ffffff">
 HTML
 	,
+	# Ecobalyse API minimum ingredients coverage percentage (0-100)
+	# Only call Ecobalyse API if ingredients with ecobalyse IDs cover at least this percentage
+	ecobalyse_min_ingredients_coverage_percent => $ProductOpener::Config2::ecobalyse_min_ingredients_coverage_percent
+		// 80,
+	# Range of plausible product quantities (in g or ml) to compute the Ecobalyse environmental cost.
+	# The packaging is for a whole package, so a wrong product quantity (e.g. 1 ml for a 250 ml juice shot)
+	# gives meaningless values per 100 g or 100 ml: the Ecobalyse API is not called outside of this range.
+	ecobalyse_min_product_quantity => 10,
+	ecobalyse_max_product_quantity => 50000,
+	# Call the Ecobalyse API each time a product is updated or reprocessed (if ECOBALYSE_API_TOKEN is also set).
+	# Otherwise we only prepare the request payload, and the API is called only by update_all_products.pl --compute-ecobalyse
+	ecobalyse_call_api_on_product_update => $ENV{ECOBALYSE_CALL_API_ON_PRODUCT_UPDATE} // 0,
+	# Tags rules (rules/food/, lib/ProductOpener/TagsRules.pm), see docs/dev/explain-tags-rules.md
+	# Flavors without this setting do not run tags rules.
+	tags_rules => {
+		# Tag fields that rule conditions can test (e.g. "labels: en:organic")
+		condition_tag_fields => [qw(categories labels countries origins states)],
+		# Tag fields that rules can add tags to (stored in tags_sources.[field].rules).
+		# Data quality tags (data_quality_warnings, data_quality_info) can always be added.
+		add_tag_fields => [qw(categories)],
+	},
 );
 
 $options{export_limit} = 10000;
@@ -224,6 +251,11 @@ $options{export_limit} = 10000;
 # Recent changes limits
 $options{default_recent_changes_page_size} = 20;
 $options{max_recent_changes_page_size} = 1000;
+# Maximum number of changes that can be skipped before the first one returned. MongoDB walks over
+# every skipped document on a $natural sort, and both page and page size are capped separately,
+# so without this a request for the last allowed page of the largest allowed page size asks for a
+# skip of 999,000.
+$options{max_recent_changes_skip} = 10_000;
 
 # List of products limits
 $options{default_api_products_page_size} = 20;
@@ -245,6 +277,12 @@ $options{users_who_can_upload_small_images} = {
 		)
 };
 
+# Users whose tags fields edits through the API are stored in their own entry of tags_sources
+# instead of the default source, e.g. "some-bot-user" => "some-bot-source"
+# This works only if the user (usually a bot) writes using API v3.6+
+# and bases its updates on tags_sources.categories.<bot-source>.tags, and not categories_tags
+$options{users_tags_sources} = {"categories-llm-bot" => "predictions", "usda-import-bot" => "database-usda"};
+
 # edit rules
 # see ProductOpener::Products::process_product_edit_rules for documentation
 @edit_rules = (
@@ -262,6 +300,14 @@ $options{users_who_can_upload_small_images} = {
 			qw (
 				slack_channel_edit-alert
 			)
+		],
+	},
+
+	{
+		name => "Ignore unknown French product name placeholder",
+		actions => [
+			["ignore_if_regexp_match_product_name", '^\\s*produit inconnu\\s*$'],
+			["ignore_if_regexp_match_product_name_fr", '^\\s*produit inconnu\\s*$'],
 		],
 	},
 
@@ -725,7 +771,7 @@ $options{replace_existing_values_when_importing_those_tags_fields} = {
 # improvements
 # ingredients_analysis
 # ingredients_processing:
-# ingredients (additives_classes, additives, minerals, vitamins, nucleotides, other_nutritional_substances): labels
+# ingredients (additives_classes, additives, minerals, vitamins, amino_acids, nucleotides, other_nutritional_substances): labels
 # labels: categories
 # languages:
 # minerals
@@ -963,7 +1009,7 @@ $options{import_export_fields_groups} = [
 			"preparation", "nutriscore_score_producer",
 			"nutriscore_grade_producer", "nova_group_producer",
 			"recipe_idea", "customer_service",
-			"link",
+			"link", "teams",
 		]
 	],
 	[
@@ -1325,6 +1371,8 @@ $options{nova_groups_tags} = {
 	# has glucose as parent, so can be removed aleene@2018-10-09
 
 	# other ingredients that we can consider as ultra-processed
+	"ingredients/en:wheat-protein" => 4,
+	# is very close to gluten and produced/used in the same way
 
 	"ingredients/en:dextrose" => 4,
 	# This can be deleted, it is a synonym of en:glucose in the ingredients taxo aleene@2018-10-09

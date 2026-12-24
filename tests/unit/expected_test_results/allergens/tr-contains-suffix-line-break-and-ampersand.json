@@ -1,0 +1,118 @@
+{
+   "allergens_tags" : [
+      "en:eggs",
+      "en:milk",
+      "en:peanuts",
+      "en:sesame-seeds",
+      "en:soybeans"
+   ],
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 75,
+         "percent_max" : 100,
+         "percent_min" : 50,
+         "text" : "Şeker",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 25,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "tuz",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegan" : [
+         "en:sugar"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "tr",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:salt"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:salt"
+   ],
+   "ingredients_text" : "Şeker, tuz (yumurta & susam içerir). Süt ve\nsoya içerir. Yer\nfıstığı içerir.",
+   "ingredients_text_tr" : "Şeker, tuz (yumurta & susam içerir). Süt ve\nsoya içerir. Yer\nfıstığı içerir.",
+   "ingredients_text_with_allergens" : "Şeker, tuz (yumurta & susam içerir). Süt ve\nsoya içerir. Yer\nfıstığı içerir.",
+   "ingredients_text_with_allergens_tr" : "Şeker, tuz (yumurta & susam içerir). Süt ve\nsoya içerir. Yer\nfıstığı içerir.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 2,
+   "lang" : "tr",
+   "languages" : {
+      "en:turkish" : 1
+   },
+   "languages_codes" : {
+      "tr" : 1
+   },
+   "languages_hierarchy" : [
+      "en:turkish"
+   ],
+   "languages_tags" : [
+      "en:turkish",
+      "en:1"
+   ],
+   "lc" : "tr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "tags_sources" : {
+      "allergens" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:eggs",
+               "en:sesame-seeds",
+               "en:milk",
+               "en:soybeans",
+               "en:peanuts"
+            ]
+         }
+      },
+      "traces" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : []
+         }
+      }
+   },
+   "traces_tags" : [],
+   "unknown_ingredients_n" : 0
+}

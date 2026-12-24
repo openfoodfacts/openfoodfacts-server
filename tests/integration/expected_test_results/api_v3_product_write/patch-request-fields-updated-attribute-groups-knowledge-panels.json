@@ -245,7 +245,7 @@
          {
             "attributes" : [
                {
-                  "description" : "",
+                  "description" : "The ingredients of the product must be specified in order to determine the NOVA group.",
                   "description_short" : "Food processing level unknown",
                   "grade" : "unknown",
                   "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-unknown.svg",
@@ -366,6 +366,7 @@
             ],
             "expanded" : true,
             "title_element" : {
+               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/green-score-unknown.svg",
                "title" : "Environment"
             },
             "topics" : [
@@ -473,6 +474,10 @@
             ],
             "expanded" : true,
             "title_element" : {
+               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg",
+               "icon_urls" : [
+                  "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg"
+               ],
                "title" : "Health"
             },
             "topics" : [
@@ -802,13 +807,22 @@
                               {
                                  "level" : 0,
                                  "style" : "max-width:15rem",
-                                 "text" : "Fruits‚ vegetables‚ legumes"
+                                 "text" : "Fruits, vegetables, legumes"
                               }
                            ]
                         }
                      ],
                      "title" : "Nutrition facts"
                   }
+               },
+               {
+                  "action_element" : {
+                     "actions" : [
+                        "add_nutrition_facts"
+                     ],
+                     "html" : "Could you add the nutrition facts?"
+                  },
+                  "element_type" : "action"
                },
                {
                   "element_type" : "panel",
@@ -921,7 +935,7 @@
                               {
                                  "level" : 0,
                                  "style" : "max-width:15rem",
-                                 "text" : "Fruits‚ vegetables‚ legumes"
+                                 "text" : "Fruits, vegetables, legumes"
                               }
                            ]
                         }
@@ -1007,9 +1021,9 @@
                   "text_element" : {
                      "evaluation" : "neutral",
                      "html" : "\n                        \n                            \n                                1 × \n                                <strong>\n                                    bag\n                                    \n                                </strong>\n                                    \n                                        (Plastic)\n                                    \n                                    \n                                        \n                                            - In contact with food\n                                        \n                                    \n                                    <br>\n                            \n                        \n                        ",
-                     "icon_alt" : "Unknown",
+                     "icon_alt" : "Packaging",
                      "icon_color_from_evaluation" : true,
-                     "icon_url" : "http://static.openfoodfacts.localhost/images/icons/dist/help.svg",
+                     "icon_url" : "http://static.openfoodfacts.localhost/images/icons/dist/packaging.svg",
                      "type" : "summary"
                   }
                }

@@ -5,7 +5,7 @@ ARG USER_GID=1000
 # Cache busting argument to force rebuilds when needed
 ARG CACHE_BUST=""
 
-FROM node:26 AS builder
+FROM node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS builder
 ARG USER_UID
 ARG USER_GID
 ARG CACHE_BUST
@@ -34,7 +34,7 @@ COPY --chown=node:node .snyk /opt/product-opener/
 RUN find . -xtype l | xargs -I {} sh -c "origin=\$(readlink {} | tr '\\\\\\\\' '/') && ln -sf \$origin {}"
 RUN npm run build
 
-FROM nginx:stable
+FROM nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
 ARG CACHE_BUST
 WORKDIR /opt/product-opener
 ARG USER_UID
@@ -44,6 +44,8 @@ RUN usermod -u "$USER_UID" www-data && \
     apt-get update && apt-get install -y --no-install-recommends curl && \
     rm -rf /var/lib/apt/lists/*
 COPY --from=builder /opt/product-opener/html/ /opt/product-opener/html/
+# load the njs module, used to render the environmental cost label (see conf/nginx/njs/README.md)
+RUN sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
     CMD curl -f http://localhost/nginx_status || curl -f http://localhost/robots.txt || exit 1
