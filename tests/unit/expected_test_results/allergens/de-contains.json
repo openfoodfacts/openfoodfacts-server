@@ -1,0 +1,111 @@
+{
+   "allergens_tags" : [
+      "en:mustard"
+   ],
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 75,
+         "percent_max" : 100,
+         "percent_min" : 50,
+         "text" : "Zucker",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11081",
+         "id" : "en:spice",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 25,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "Gewürze",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:maybe-vegan" : [
+         "en:sugar"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "de",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:sugar",
+      "en:spice"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:spice",
+      "en:condiment"
+   ],
+   "ingredients_text" : "Zucker, Gewürze (enthält Senf).",
+   "ingredients_text_de" : "Zucker, Gewürze (enthält Senf).",
+   "ingredients_text_with_allergens" : "Zucker, Gewürze (enthält <span class=\"allergen\">Senf</span>).",
+   "ingredients_text_with_allergens_de" : "Zucker, Gewürze (enthält <span class=\"allergen\">Senf</span>).",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:spice"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 2,
+   "lang" : "de",
+   "languages" : {
+      "en:german" : 1
+   },
+   "languages_codes" : {
+      "de" : 1
+   },
+   "languages_hierarchy" : [
+      "en:german"
+   ],
+   "languages_tags" : [
+      "en:german",
+      "en:1"
+   ],
+   "lc" : "de",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "tags_sources" : {
+      "allergens" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : [
+               "en:mustard"
+            ]
+         }
+      },
+      "traces" : {
+         "ingredients" : {
+            "last_updated_t" : "--ignore--",
+            "tags" : []
+         }
+      }
+   },
+   "traces_tags" : [],
+   "unknown_ingredients_n" : 0
+}

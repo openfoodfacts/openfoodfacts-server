@@ -300,6 +300,7 @@ my @tests = (
 		{lc => 'fr', ingredients_text => 'vitamine E 105 mg, E 330, E-160a(ii), INS 471'},
 		['en:e330', 'en:e160aii', 'en:e471']
 	],
+	[{lc => 'en', ingredients_text => 'water, cellulose gel, salt'}, ['en:e460i']],
 	[{lc => 'ru', ingredients_text => 'е 330'}, ['en:e330']],
 	[{lc => 'ru', ingredients_text => 'подсластитель эритритол'}, ['en:e968']],
 	# 3b405 was moved to the minerals taxonomy: no additive tag for it

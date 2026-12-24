@@ -1,0 +1,411 @@
+.show-when-logged-in {
+  display: none;
+}
+p {
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.wrapper {
+  background-image: url("https://static.openfoodfacts.org/images/misc/2023-donation/background.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  z-index: 0;
+}
+#donate-v2 {
+  font-family: "Plus Jakarta Sans", "Public Sans", Helvetica, Roboto, Arial, sans-serif;
+  color: #201A17;
+}
+#donate-v2 button {
+  background: #341100;
+  margin-bottom: 0;
+  padding: 0;
+  border: 0;
+}
+#donate-v2 input[type="text"] {
+  border-radius: 0;
+  height: auto;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+#donate-v2 h1,
+#donate-v2 h3,
+#donate-v2 p {
+  margin: 0;
+}
+#donate-v2 [hidden]:not(dbox-widget *) {
+  display: none !important;
+}
+#donate-v2 small {
+  font-size: 60%;
+}
+#donate-v2 .donate-logo {
+  padding-top: 18px;
+}
+#donate-v2 .donate-grid {
+  padding: 18px 16px 28px;
+}
+#donate-v2 h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+#donate-v2 .donate-lead {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #52443D;
+  margin-bottom: 14px;
+}
+#donate-v2 h3 {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 16px 0 8px;
+  color: #52443D;
+}
+#donate-v2 .donate-meter {
+  background: #fff;
+  border: 1px solid #EDE0DB;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+#donate-v2 .donate-meter-amount {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#donate-v2 .donate-meter-amount span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #85746C;
+}
+#donate-v2 .donate-bar {
+  height: 10px;
+  background: #EDE0DB;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+#donate-v2 .donate-bar-fill {
+  display: block;
+  height: 100%;
+  background: #ff8714;
+}
+#donate-v2 .donate-meter-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #52443D;
+}
+#donate-v2 .donate-form {
+  background: #fff;
+  border: 1px solid #EDE0DB;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(52, 17, 0, 0.08);
+  margin-bottom: 18px;
+}
+#donate-v2 .donate-form-head {
+  background: #201A17;
+  color: #fff;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+#donate-v2 .donate-form-body {
+  padding: 14px 14px 16px;
+}
+#donate-v2 .donate-iv {
+  display: flex;
+  border: 1.5px solid #201A17;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+#donate-v2 .donate-iv-btn {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  background: #fff;
+  color: #201A17;
+}
+#donate-v2 .donate-iv-btn[aria-pressed="true"] {
+  background: #201A17;
+  color: #fff;
+}
+#donate-v2 .donate-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#donate-v2 .donate-tier {
+  display: block;
+  width: 100%;
+  border: 1.5px solid #D9CFC8;
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  position: relative;
+  background: #fff;
+  color: #201A17;
+  text-align: left;
+}
+#donate-v2 .donate-tier small {
+  display: block;
+  font-weight: 500;
+  color: #85746C;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+#donate-v2 .donate-tier[aria-pressed="true"] {
+  border-color: #201A17;
+  background: #FFF3E8;
+}
+#donate-v2 .donate-pop {
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  background: #ff8714;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+#donate-v2 .donate-orow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+#donate-v2 .donate-other-input {
+  flex: 1;
+  border: 1.5px solid #D9CFC8;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  color: #201A17;
+}
+#donate-v2 .donate-cur {
+  border: 1.5px solid #D9CFC8;
+  border-radius: 12px;
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 24px 0 10px;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: #52443D;
+  background-color: #F6F3F0;
+}
+#donate-v2 .donate-other-min {
+  font-size: 12px;
+  color: #B3261E;
+  margin: -8px 0 12px;
+}
+#donate-v2 .donate-pay-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #85746C;
+  margin-bottom: 8px;
+  text-align: center;
+}
+#donate-v2 dbox-widget {
+  display: block;
+}
+#donate-v2 .donate-next-note {
+  font-size: 12px;
+  color: #85746C;
+  text-align: center;
+  margin: 8px 0;
+}
+#donate-v2 .donate-fine {
+  font-size: 11px;
+  color: #85746C;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 4px;
+}
+#donate-v2 .donate-photo {
+  background: #fff;
+  border: 1px solid #EDE0DB;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 14px;
+}
+#donate-v2 .donate-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+#donate-v2 .donate-photo-cap {
+  font-size: 13px;
+  color: #52443D;
+  line-height: 1.45;
+  padding: 8px 4px 2px;
+}
+#donate-v2 .donate-photo-cap b {
+  display: block;
+  color: #201A17;
+}
+#donate-v2 .donate-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #52443D;
+  margin: 8px 4px 2px;
+  list-style: none;
+  padding: 0;
+}
+#donate-v2 .donate-trust span::before {
+  content: "\2713\00a0";
+  color: #009664;
+  font-weight: 800;
+}
+#donate-v2 .donate-buys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+#donate-v2 .donate-buy {
+  background: #fff;
+  border: 1px solid #EDE0DB;
+  border-radius: 10px;
+  padding: 8px;
+}
+#donate-v2 .donate-buy b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+#donate-v2 .donate-buy span {
+  font-size: 11px;
+  color: #52443D;
+  line-height: 1.35;
+}
+#donate-v2 .donate-section-budget,
+#donate-v2 .donate-section-faq {
+  background: #fff;
+  border: 1px solid #EDE0DB;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+#donate-v2 .donate-section-budget h3,
+#donate-v2 .donate-section-faq h3 {
+  margin-top: 0;
+}
+#donate-v2 .donate-budget {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #52443D;
+}
+#donate-v2 .donate-faq {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #52443D;
+}
+#donate-v2 .donate-faq p {
+  margin: 0 0 8px;
+}
+#donate-v2 .donate-faq b {
+  display: block;
+  color: #201A17;
+  margin-top: 8px;
+}
+#donate-v2 .donate-link {
+  display: inline;
+  width: auto;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+}
+@media (min-width: 1024px) {
+  #donate-v2 .donate-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 10px 48px;
+    padding: 36px 6% 48px;
+    max-width: 1440px;
+    margin: 0 auto;
+    grid-template-areas:
+      "intro form"
+      "meter form"
+      "photo form"
+      "buys form"
+      "budget form"
+      "faq form";
+  }
+  #donate-v2 .donate-intro {
+    grid-area: intro;
+  }
+  #donate-v2 .donate-meter {
+    grid-area: meter;
+  }
+  #donate-v2 .donate-photo {
+    grid-area: photo;
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(180px, 1fr);
+    gap: 4px 16px;
+    align-items: start;
+    padding: 10px;
+  }
+  #donate-v2 .donate-photo img {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  #donate-v2 .donate-photo-cap {
+    padding: 4px 0 0;
+    font-size: 14px;
+  }
+  #donate-v2 .donate-trust {
+    margin: 4px 0 0;
+    font-size: 13px;
+  }
+  #donate-v2 .donate-section-buys {
+    grid-area: buys;
+  }
+  #donate-v2 .donate-section-budget {
+    grid-area: budget;
+  }
+  #donate-v2 .donate-section-faq {
+    grid-area: faq;
+  }
+  #donate-v2 .donate-form {
+    grid-area: form;
+    align-self: start;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+  }
+  #donate-v2 h1 {
+    font-size: 38px;
+  }
+  #donate-v2 .donate-lead {
+    font-size: 17px;
+    max-width: 58ch;
+  }
+}
