@@ -35,6 +35,13 @@ jobs:
       # see https://github.com/actions/checkout/issues/331
       id: get-branch
       run: |
+        # Refuse to run if the pull request was pushed to after the triggering comment,
+        # so the code executed is the code the commenter saw.
+        pushed_at=$(gh api "/repos/${REPO}/pulls/${PR_NO}" --jq '.pushed_at')
+        if [[ $(date -d "$pushed_at" +%s) -gt $(date -d "$COMMENT_AT" +%s) ]]; then
+          echo "::error::The pull request was pushed to after the triggering comment"
+          exit 1
+        fi
         echo branch=$(gh pr view $PR_NO --repo $REPO --json headRefName --jq '.headRefName') >> $GITHUB_OUTPUT
         echo sha=$(gh pr view $PR_NO --repo $REPO --json headRefOid --jq '.headRefOid') >> $GITHUB_OUTPUT
         echo owner=$(gh pr view $PR_NO --repo $REPO --json headRepositoryOwner --jq '.headRepositoryOwner.login') >> $GITHUB_OUTPUT
@@ -42,6 +49,7 @@ jobs:
       env:
         REPO: ${{ github.repository }}
         PR_NO: ${{ github.event.issue.number }}
+        COMMENT_AT: ${{ github.event.comment.updated_at }}
         GITHUB_TOKEN: ${{ github.token }}
     - &checkout-fork-repo
       name: Checkout
