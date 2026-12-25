@@ -1283,7 +1283,7 @@ nl: skyr-culturen
 < en: lactic ferments
 en: sourdough starter, sour dough starter, sourdough culture
 da: surdejskultur
-de: Sauerteig-Starter, Sauerteigstarter, Sauerteigstarterkulturen, Sauerteigkulturen
+de: Sauerteig-Starter, Sauerteigstarter, Sauerteigstarterkulturen, Sauerteigkultur, Sauerteigkulturen
 es: levadura natural de masa madre, levadura de masa madre
 fr: Starters pour levain
 hr: predjelo od kiselog tijesta
@@ -8540,7 +8540,7 @@ ca: formatge parmesà
 cs: Parmezán
 cv: Пармиджано Реджано
 cy: Caws Parmesan
-da: Parmesan, Parmigiano-Reggiano
+da: Parmesan, Parmigiano-Reggiano, Parmigiano Reggiano ost
 de: Parmesan, parmigiano reggiano, Parmigiano Reggiano Käse
 el: Παρμεζάνα
 eo: Parma fromaĝo
@@ -13884,6 +13884,7 @@ fr: plasma de porc
 en: pork loin
 bg: свинско филе, свинско контрафиле
 ca: Llom de porc
+da: svinekam
 de: Schweinelende
 es: Lomo de cerdo
 eu: txerri-solomo
@@ -13992,7 +13993,7 @@ en: pork liver
 bg: свински черен дроб
 ca: fetge de porc
 cs: vepřová játra
-da: svinelever
+da: svinelever, griselever
 de: Schweineleber
 eo: porka hepataĵo
 es: higado de cerdo, tocino de hígado de cerdo
@@ -14251,7 +14252,7 @@ en: pork fat
 ar: دهن خنزير
 bg: свинска мас, свинска мазнина
 cs: vepřový tuk
-da: svinefedt, grisefedt
+da: svinefedt, grisefedt, grisespæk
 de: schweinefett
 el: χοιρινό λίπος
 es: grasa de cerdo, grasa animal de cerdo
@@ -26091,6 +26092,7 @@ en: wheat flakes, wheatflakes
 bg: пшеница люспи
 ca: flocs de blat
 cs: pšeničné vločky
+da: hvedeflager
 de: Weizenflocken
 el: νιφάδες σίτου
 es: copos de trigo
@@ -35542,7 +35544,7 @@ en: glucose-fructose syrup, fructose-glucose syrup, glucose and fructose syrup
 bg: глюкозо-фруктозен сироп, сироп от глюкоза и фруктоза, фруктозо-глюкозен сироп
 ca: Xarop de glucosa-fructosa, xarop de glicosa-fructosa, xarop de glucosa i fructosa
 cs: glukózo-fruktózový sirup, glukózový-fruktózový sirup, glukózovo-fruktózový sirup, fruktózo-glukózový sirup
-da: glukose-fruktosesirup, fruktose-glucosesirup, glukosefruktosesirup
+da: glukose-fruktosesirup, fruktose-glucosesirup, glukosefruktosesirup, glukose-fruktose sirup
 de: Glukose-Fruktose-Sirup, Glukose-Fruktosesirup, Glukose Fruktose sirup, Glucose-Fructose-Sirup, Fruktose-Glukose-Sirup
 el: σιρόπι γλυκόζης-φρουκτόζης
 es: jarabe de glucosa y fructosa, jarabe de glucosa-fructosa, sirope de glucosa y fructosa, sirope de glucosa-fructosa
@@ -37250,6 +37252,7 @@ wikidata:en: Q43041
 en: pork protein
 bg: свински протеин, свински белтък
 cs: vepřová bílkovina
+da: svineprotein
 de: Schweineprotein
 el: πρωτεΐνες χοιρινού κρέατος, πρωτεΐνη χοιρινού
 es: proteina de cerdo
@@ -37317,6 +37320,11 @@ hr: hidrolizirani svinjski protein
 hu: hidrolizált sertésfehérje
 nl: gehydroliseerd varkenseiwit
 vegetarian:en: no
+
+< en: animal protein
+en: turkey protein
+da: protein fra kalkun
+fr: protéine de dinde, protéines de dinde
 
 # nova:en:milk-proteins
 < en: animal protein
@@ -73777,6 +73785,7 @@ usda_ndb_name:en: Seeds, sesame meal, partially defatted
 en: sesame paste, sesame seed paste
 bg: паста от сусам
 cs: sezamová pasta
+da: sesamfrøpasta
 de: Sesampaste, Sesammus
 es: pasta de sésamo
 fi: seesamitahna, sesamtahna
@@ -86420,6 +86429,7 @@ nl: visextract
 < en: fish
 en: fish meat
 bg: месо от риба
+da: fiskekød
 ca: carn de peix
 de: Fischfleisch
 es: carne de pescado
@@ -96480,7 +96490,7 @@ ca: Pollastre, gall
 ce: Kotam
 cs: kur
 cy: Iâr
-da: høns
+da: kylling, høns
 de: Hühnchen, Huhn, Hühner, hähnchen
 ee: Koklo
 el: Όρνιθα, κοτόπουλο
@@ -96774,6 +96784,7 @@ it: collo di pollo
 < en: poultry skin
 en: chicken skin
 bg: пилешка кожа
+da: kyllingeskind
 de: Hähnchenhaut, Hühnchenhaut
 es: piel de pollo
 fi: kanannahka
@@ -96805,8 +96816,8 @@ en: chicken meat
 bg: пилешко месо
 ca: carn de pollastre, carn de gallina
 cs: kuřecí maso
-da: Kylling
-de: Pouletfleisch, Hühnerfleisch, Hühnchenfleisch, Huhnfleisch
+da: kyllingekød, hønsekød
+de: Hühnerfleisch, Hühnchenfleisch, Huhnfleisch, Pouletfleisch
 es: Carne de pollo
 et: broileriliha
 fi: kananliha
@@ -99608,7 +99619,7 @@ nl: agavevezel
 
 < en: vegetable fiber
 en: apple fiber
-de: Apfelfaser
+de: Apfelfaser, Apfelfasern
 es: Fibra de manzana
 fi: omenakuitu
 fr: fibre de pomme, fibres de pomme
