@@ -1326,6 +1326,47 @@ foreach my $test_ref (@tests) {
 		$update_expected_results, {id => $testid});
 }
 
+# API ingestion validates per reference units
+for my $case (
+	{per => "100kj", valid => 0},
+	{per => "100foobar", valid => 0},
+	{per => "200ml", valid => 1},
+	{per => "100g", valid => 1},
+	{per => "serving", valid => 1},
+	)
+{
+	my $req = {
+		body_json => {
+			product => {
+				nutrition => {
+					input_sets => [
+						{
+							source => "packaging",
+							preparation => "as_sold",
+							per => $case->{per},
+							nutrients => {fat => {value_string => "10"}}
+						}
+					]
+				}
+			}
+		},
+		api_response => {errors => [], warnings => []},
+		updated_product_fields => {},
+	};
+	my $prod = {};
+	ProductOpener::Nutrition::assign_nutrition_values_from_request_object($req, $prod);
+	if ($case->{valid}) {
+		is(scalar(@{$req->{api_response}{errors}}), 0, "valid per ($case->{per}) triggers no API errors");
+		is($prod->{nutrition}{input_sets}[0]{per}, $case->{per}, "valid input set ($case->{per}) is kept");
+	}
+	else {
+		is(scalar(@{$req->{api_response}{errors}}), 1, "invalid per ($case->{per}) triggers API error");
+		is($req->{api_response}{errors}[0]{message}{id},
+			"unrecognized_value", "error for $case->{per} is unrecognized_value");
+		is($prod->{nutrition}{input_sets}, [], "invalid input set ($case->{per}) is ignored");
+	}
+}
+
 # Other tests
 
 # Computing the populated nutrition fields to export to CSV
