@@ -106,35 +106,41 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
                "ecobalyse_name" : "Farine UE agrégée -2025-",
                "id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa",
-               "mass" : 60,
+               "mass" : 63.1578947368421,
                "name" : "wheat flour"
             },
             {
                "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
                "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
-               "mass" : 20,
+               "mass" : 21.0526315789474,
                "name" : "sugar"
             },
             {
                "ecobalyse_name" : "Huile de palme -raffinée- par défaut -2025-",
                "id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
-               "mass" : 10,
+               "mass" : 10.5263157894737,
                "name" : "palm oil"
             },
             {
                "ecobalyse_name" : "Noisette, décortiquée Origine Inconnue",
                "id" : "79b53a3e-0cad-4a78-a779-a6e88e1549b7",
-               "mass" : 5,
+               "mass" : 5.26315789473684,
                "name" : "hazelnuts"
             }
          ],
          "ingredients_coverage_percent" : 95,
-         "ingredients_total_mass" : 95,
+         "ingredients_matched_mass" : 95,
+         "ingredients_scaling_factor" : 1.0526,
+         "ingredients_total_mass" : 100,
          "packaging_skip_reason" : "unknown_product_quantity",
          "reference_quantity" : 100,
          "reference_quantity_source" : "default",
@@ -146,7 +152,7 @@
                {
                   "elements" : [
                      {
-                        "amount" : 0.06,
+                        "amount" : 0.063158,
                         "material" : {
                            "id" : "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa"
                         },
@@ -159,7 +165,7 @@
                {
                   "elements" : [
                      {
-                        "amount" : 0.02,
+                        "amount" : 0.021053,
                         "material" : {
                            "id" : "5fc8032f-ca1c-4497-844b-f9213075eab3"
                         },
@@ -172,7 +178,7 @@
                {
                   "elements" : [
                      {
-                        "amount" : 0.01,
+                        "amount" : 0.010526,
                         "material" : {
                            "id" : "45658c32-66d9-4305-a34b-21d6a4cef89c"
                         },
@@ -185,7 +191,7 @@
                {
                   "elements" : [
                      {
-                        "amount" : 0.005,
+                        "amount" : 0.005263,
                         "material" : {
                            "id" : "79b53a3e-0cad-4a78-a779-a6e88e1549b7"
                         },
@@ -776,6 +782,12 @@
                   "source_text" : "Wikipedia",
                   "source_url" : "https://en.wikipedia.org/wiki/Lecithin"
                }
+            },
+            {
+               "element_type" : "text",
+               "text_element" : {
+                  "html" : "<p><strong>Functions</strong>:</p>\n<ul>\n<li><strong>Antioxidant</strong>: Antioxidants are substances which prolong the shelf-life of foods by protecting them against deterioration caused by oxidation, such as fat rancidity and colour changes.</li>\n<li><strong>Emulsifier</strong>: Emulsifiers are substances which make it possible to form or maintain a homogenous mixture of two or more immiscible phases such as oil and water in a foodstuff.</li>\n</ul>"
+               }
             }
          ],
          "level" : "info",
@@ -797,6 +809,12 @@
                   "source_lc" : "en",
                   "source_text" : "Wikipedia",
                   "source_url" : "https://en.wikipedia.org/wiki/Lecithin"
+               }
+            },
+            {
+               "element_type" : "text",
+               "text_element" : {
+                  "html" : "<p><strong>Functions</strong>:</p>\n<ul>\n<li><strong>Antioxidant</strong>: Antioxidants are substances which prolong the shelf-life of foods by protecting them against deterioration caused by oxidation, such as fat rancidity and colour changes.</li>\n<li><strong>Emulsifier</strong>: Emulsifiers are substances which make it possible to form or maintain a homogenous mixture of two or more immiscible phases such as oil and water in a foodstuff.</li>\n</ul>"
                }
             }
          ],
@@ -1006,7 +1024,8 @@
          ],
          "expanded" : false,
          "title_element" : {
-            "subtitle" : "Green-Score D - Equal to driving 1.9 km in a petrol car - Medium risk of deforestation",
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/green-score-d.svg",
+            "subtitle" : "Green-Score D\nEqual to driving 1.9 km in a petrol car\nContains palm oil\nMedium risk of deforestation",
             "title" : "Environment"
          },
          "topics" : [
@@ -1496,7 +1515,12 @@
          ],
          "expanded" : false,
          "title_element" : {
-            "subtitle" : "Nutri-Score D - Ultra-processed foods",
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+            "icon_urls" : [
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-4.svg"
+            ],
+            "subtitle" : "Nutri-Score D\nUltra-processed foods\n1 additive\nPalm oil\nMaybe vegan",
             "title" : "Health"
          },
          "topics" : [
@@ -2851,7 +2875,7 @@
       },
       "product_card" : {
          "elements" : [],
-         "expanded" : true,
+         "expanded" : false,
          "title_element" : {
             "title" : "Product information"
          },
@@ -2980,6 +3004,8 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-changed",
