@@ -110,6 +110,7 @@ services:
             - static.${PRODUCT_OPENER_DOMAIN}
             - images.${PRODUCT_OPENER_DOMAIN}
             - fr.${PRODUCT_OPENER_DOMAIN}
+            - fr-en.${PRODUCT_OPENER_DOMAIN}
             - world-be.${PRODUCT_OPENER_DOMAIN}
             - world-de.${PRODUCT_OPENER_DOMAIN}
             - world-it.${PRODUCT_OPENER_DOMAIN}
