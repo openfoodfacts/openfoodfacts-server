@@ -6,12 +6,12 @@ This document explains how to generate and update the `cpanfile.snapshot` file f
 
 `cpanfile.snapshot` is a lockfile that records the exact versions of all Perl dependencies (including transitive dependencies) installed from CPAN. This ensures reproducible builds across different environments and times. It uses the [Carton](https://metacpan.org/pod/Carton) format.
 
-## Why cpm for install and Carton for snapshot?
+## Why cpm for install and Carton::Snapshot for the lockfile?
 
 * **`cpm`** is used for installation (`Dockerfile` builder stage): parallel, `--show-build-log-on-failure -w $(nproc)`, `--snapshot` auto-loaded when `cpanfile.snapshot` exists.
-* **`Carton`** is used only for **generating** the snapshot: `cpm` can *consume* a snapshot (`--snapshot` / `--resolver snapshot` via `Carton::Snapshot`, see `skaji/cpm#174`) but cannot *create* it. The Debian `carton` package is therefore kept in `Dockerfile` solely for `scripts/generate_cpanfile_snapshot.sh`.
+* **`Carton::Snapshot`** is used only to read/write the lockfile: `cpm` can *consume* a snapshot (`--snapshot` / `--resolver snapshot` via `Carton::Snapshot`, see `skaji/cpm#174`) but cannot *create* it. The Debian `carton` package is therefore kept in `Dockerfile` for `Carton::Snapshot`, and `scripts/generate_cpanfile_snapshot.sh` writes the snapshot from cpm's installed `.meta/install.json` metadata. It does **not** run `carton install`, which would reinstall the whole dependency graph with cpanm and is much slower than cpm.
 
-> Note on `cpm` snapshot semantics: plain `cpm install` (no ARGV) auto-adds a `Snapshot` resolver if `cpanfile.snapshot` exists (see `generate_resolver` in `App::cpm::CLI`), consulting it first and falling back to `MetaCPAN`/`MetaDB` for anything missing. Snapshot-only resolution (`--resolver snapshot --no-default-resolvers`) is deliberately NOT used: `carton` omits distributions satisfied by the system at snapshot generation time, so a strict snapshot-only resolver can never resolve a full `cpanfile` graph (observed on CI with `ExtUtils::CppGuess`, `Alien::FFI`, `Devel::CheckLib`, `Test::MockObject`, etc.).
+> Note on `cpm` snapshot semantics: plain `cpm install` (no ARGV) auto-adds a `Snapshot` resolver if `cpanfile.snapshot` exists (see `generate_resolver` in `App::cpm::CLI`), consulting it first and falling back to `MetaCPAN`/`MetaDB` for anything missing. Snapshot-only resolution (`--resolver snapshot --no-default-resolvers`) is deliberately NOT used: the snapshot only contains distributions installed by cpm, not those satisfied by system packages at snapshot generation time, so a strict snapshot-only resolver cannot resolve a full `cpanfile` graph (observed on CI with `ExtUtils::CppGuess`, `Alien::FFI`, `Devel::CheckLib`, `Test::MockObject`, etc.).
 >
 > Note on feature flags: `cpm` accepts `--with-develop` (like `cpanm`) and `--feature=<name>`, but NOT `--with-feature=<name>`. If you need `off_server_dev_tools` from `cpanfile`, pass `--feature=off_server_dev_tools` to `cpm` (the `--with-feature=` spelling in `cpanfile:174` and `docker/devcontainer.yml` is `cpanm` syntax and will fail under `cpm` — pre-existing on `main`, out of scope here).
 
@@ -35,7 +35,7 @@ To generate the snapshot, you need:
 
 - Docker installed on your system
 - Access to the openfoodfacts-server repository
-- Sufficient disk space (~5GB) and time (~15-30 minutes) - faster with `cpm`
+- Sufficient disk space (~5GB) and time (~15-30 minutes for a cold Docker build; writing the snapshot itself takes seconds)
 
 ## Generating cpanfile.snapshot
 
@@ -52,7 +52,7 @@ This runs `scripts/generate_cpanfile_snapshot.sh`, which:
 
 1. Backs up the existing `cpanfile.snapshot`
 2. Builds the Docker `builder` stage without a snapshot (cpm resolves from `cpanfile`)
-3. Runs Carton inside the built image to generate `cpanfile.snapshot`
+3. Uses `Carton::Snapshot` inside the built image to write `cpanfile.snapshot` from the distribution metadata cpm installed
 4. Extracts the snapshot to the repository root (via `docker cp`)
 
 If any step fails, the script restores the previous `cpanfile.snapshot` and
@@ -79,17 +79,22 @@ rm -f cpanfile.snapshot
 # Build the Docker image (this uses cpm to install dependencies)
 docker build --target builder --build-arg CPANMOPTS=--with-develop -t off-builder .
 
-# Create a container to run Carton and generate the snapshot
-# Note: We use docker cp instead of stdout redirection because carton install
-# outputs logs that would contaminate the snapshot file
-CONTAINER_ID=$(docker create off-builder bash -c "
-  export PERL_CARTON_PATH=/tmp/local
-  cd /tmp
-  carton install
-")
+# Create a container to write the snapshot from cpm's installed metadata
+# Note: We use docker cp instead of stdout redirection because container output
+# would contaminate the snapshot file
+CONTAINER_ID=$(docker create off-builder perl -e '
+  use Carton::Snapshot;
+  use Carton::CPANfile;
+  my $cpanfile = Carton::CPANfile->new(path => "/tmp/cpanfile");
+  $cpanfile->load;
+  my $snapshot = Carton::Snapshot->new(path => "/tmp/cpanfile.snapshot");
+  $snapshot->find_installs("/tmp/local", $cpanfile->requirements);
+  $snapshot->save;
+')
 
 # Run the container and let it generate the snapshot
-docker start -a "$CONTAINER_ID"
+docker start "$CONTAINER_ID"
+docker wait "$CONTAINER_ID"
 
 # Extract the snapshot from the container
 docker cp "$CONTAINER_ID:/tmp/cpanfile.snapshot" cpanfile.snapshot
@@ -143,10 +148,10 @@ If the build fails after updating the snapshot:
 If snapshot generation fails:
 
 1. Ensure you have enough disk space
-2. Check your internet connection (Carton needs to download from CPAN)
+2. Check your internet connection (cpm needs to download from CPAN)
 3. Look for error messages in the build logs
 4. Try cleaning the build cache: `docker system prune -af`
-5. Ensure `carton` is installed in the builder image (Debian `carton` package or `Carton::Snapshot` CPAN module - required for `cpm --snapshot` to work)
+5. Ensure `Carton::Snapshot` is available (the Debian `carton` package is installed in the builder image; it is required by `cpm --snapshot` and the generation script)
 
 ## CI/CD Integration
 
@@ -166,7 +171,7 @@ A GitHub Action workflow could be added to automatically check for dependency up
 - `cpanfile.snapshot` - Lockfile with exact versions of all dependencies (Carton format, read by cpm)
 - `Dockerfile` - Uses `cpm` to install dependencies (auto-loads snapshot when present)
 - `Makefile` - `make generate_cpanfile_snapshot` target
-- `scripts/generate_cpanfile_snapshot.sh` - Generates snapshot via Carton from a cpm-built image
+- `scripts/generate_cpanfile_snapshot.sh` - Generates snapshot via Carton::Snapshot from cpm's installed metadata
 - `.github/workflows/container-build.yml` - CI/CD workflow using the snapshot
 
 ## Additional Resources

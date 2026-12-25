@@ -23,26 +23,26 @@ Previously, Perl dependencies were installed without strict version locking, mak
 
 ### 1. Dockerfile Updates
 - **Kept `cpm`** as primary installer; build command identical to `main` (`cpm install $CPANMOPTS --show-build-log-on-failure -w $(nproc) -g`), which auto-loads `cpanfile.snapshot` when present
-- **Added `carton` Debian package** to base image *only* for snapshot generation / `Carton::Snapshot` runtime dep for `cpm --snapshot` (cpm can read `cpanfile.snapshot` via `--snapshot` / `--resolver snapshot` but cannot write it - see `skaji/cpm#174`)
+- **Added `carton` Debian package** to base image for `Carton::Snapshot`, which `cpm` uses to read `cpanfile.snapshot` and the snapshot generation script uses to write it (cpm can read `cpanfile.snapshot` via `--snapshot` / `--resolver snapshot` but cannot write it - see `skaji/cpm#174`)
 - **Builder stage** matches `main`'s install command; `cpm` auto-detects `cpanfile.snapshot` after `COPY ./cpanfile* /tmp/` (fixes a pre-existing trailing space after `\` on the `PERL_MM_OPT` line from `main`)
 - Added comments linking to `docs/dev/how-to-generate-cpanfile-snapshot.md`
 
 ### 2. Scripts
 - **Created `scripts/generate_cpanfile_snapshot.sh`**: Automated snapshot generation
   - Builds `builder` stage *without* snapshot (forces `cpm` to resolve from `cpanfile`)
-  - Runs `carton install` inside the built image to generate `cpanfile.snapshot`
+  - Uses `Carton::Snapshot` to write `cpanfile.snapshot` from cpm's installed `.meta/install.json` metadata (no slow `carton install`)
   - Extracts snapshot via `docker cp` to repository root
   - Updated from `cpanm`-centric to `cpm`-centric wording
 
 ### 3. Documentation
 - **`docs/dev/how-to-generate-cpanfile-snapshot.md`**: Complete guide
-  - Explains `cpm` install + `Carton` generate split
+  - Explains `cpm` install + `Carton::Snapshot` lockfile writing
   - Documents `--snapshot` vs `--resolver snapshot` distinction
   - Multiple generation methods
 
 - **`docs/dev/how-to-automate-perl-dependency-updates.md`**: Future enhancement guide
 
-- **Updated `docker/README.md`**: Reproducible builds section now mentions `cpm`+`Carton`
+- **Updated `docker/README.md`**: Reproducible builds section now mentions `cpm`+`Carton::Snapshot`
 
 ### 4. Git Configuration
 - **Updated `.gitattributes`**: Ensure consistent line endings for `cpanfile` and `cpanfile.snapshot`
@@ -63,7 +63,7 @@ COPY ./cpanfile* /tmp/
 RUN cpm install $CPANMOPTS --show-build-log-on-failure -w $(nproc) -g
 ```
 
-Both modes use the **same** command. When `cpanfile.snapshot` exists, `cpm` auto-adds a `Snapshot` resolver ahead of `MetaCPAN`/`MetaDB` (`generate_resolver` in `App::cpm::CLI`). Snapshot-only resolution (`--resolver snapshot --no-default-resolvers`) is deliberately avoided: `carton` omits distributions satisfied by the system at snapshot generation time, so a strict snapshot-only resolver can never resolve a full `cpanfile` graph (observed on CI with `ExtUtils::CppGuess`, `Alien::FFI`, `Devel::CheckLib`, `Test::MockObject`, etc.).
+Both modes use the **same** command. When `cpanfile.snapshot` exists, `cpm` auto-adds a `Snapshot` resolver ahead of `MetaCPAN`/`MetaDB` (`generate_resolver` in `App::cpm::CLI`). Snapshot-only resolution (`--resolver snapshot --no-default-resolvers`) is deliberately avoided: the snapshot only contains distributions installed by cpm, not those satisfied by system packages at snapshot generation time, so a strict snapshot-only resolver cannot resolve a full `cpanfile` graph (observed on CI with `ExtUtils::CppGuess`, `Alien::FFI`, `Devel::CheckLib`, `Test::MockObject`, etc.).
 
 ## Usage
 
@@ -72,7 +72,7 @@ Both modes use the **same** command. When `cpanfile.snapshot` exists, `cpm` auto
 # Build normally (cpm uses snapshot if available, otherwise cpanfile)
 make build
 
-# Generate or update snapshot (uses Carton inside cpm-built image)
+# Generate or update snapshot (cpm install + Carton::Snapshot writer in Docker)
 make generate_cpanfile_snapshot
 
 # Commit the snapshot
@@ -102,13 +102,13 @@ No changes needed! The build automatically:
 - Backward compatible with `main`
 
 ### ✅ Maintainability
-- `cpm` fatpacked single-file installer; `carton` Debian package only for snapshot generation
+- `cpm` fatpacked single-file installer; `carton` Debian package only for `Carton::Snapshot`
 - `cpanfile.snapshot` standard Carton format
 
 ## Migration Path
 
 ### Phase 1: Current State ✅
-- `cpm` for install, `carton` for snapshot generation
+- `cpm` for install, `Carton::Snapshot` for lockfile reading/writing
 - Build system supports both modes (with/without snapshot)
 - Documentation and helper script available
 
@@ -128,7 +128,7 @@ No changes needed! The build automatically:
 ## Technical Details
 
 ### Why not Carton for install?
-Performance: `cpm` is parallel and an order of magnitude faster. Carton is retained only because `cpm` has no snapshot writer (`--snapshot` is read-only, `--resolver snapshot` documented in `skaji/cpm#174#629747948`).
+Performance: `cpm` is parallel and an order of magnitude faster. The Debian `carton` package is retained only for `Carton::Snapshot` because `cpm` has no snapshot writer (`--snapshot` is read-only, `--resolver snapshot` documented in `skaji/cpm#174#629747948`).
 
 ### Snapshot Format
 - Carton `version 1.0` text format
@@ -158,7 +158,7 @@ make build  # cpm loads snapshot
 
 - `Dockerfile`: cpm install logic (matches main + carton)
 - `cpanfile`: Declares dependencies and constraints
-- `cpanfile.snapshot`: Lockfile (generated by Carton, read by cpm)
+- `cpanfile.snapshot`: Lockfile (Carton format, written with `Carton::Snapshot` from cpm metadata, read by cpm)
 - `scripts/generate_cpanfile_snapshot.sh`: Snapshot generation helper
 - `docs/dev/how-to-generate-cpanfile-snapshot.md`: User guide
 - `.gitattributes`: Git configuration
@@ -179,4 +179,4 @@ make build  # cpm loads snapshot
 
 ---
 
-**Status**: ✅ Implementation Complete - cpm for install, Carton for snapshot generation
+**Status**: ✅ Implementation Complete - cpm for install, Carton::Snapshot for lockfile reading/writing

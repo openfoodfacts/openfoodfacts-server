@@ -643,7 +643,7 @@ build_packager_codes: create_folders
 	@echo "🥫 build packager codes"
 	${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend /opt/product-opener/scripts/update_packager_codes.pl
 
-# Generate cpanfile.snapshot using Carton inside a temporary Docker build container.
+# Generate cpanfile.snapshot using Carton::Snapshot inside a temporary Docker build container.
 # See docs/dev/how-to-generate-cpanfile-snapshot.md
 generate_cpanfile_snapshot:
 	@echo "🥫 Generating cpanfile.snapshot …"

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 
 # Script to generate cpanfile.snapshot for reproducible Perl builds
-# Uses cpm for fast installation and Carton only for snapshot generation
-# (cpm can consume cpanfile.snapshot via --snapshot / --resolver snapshot
-#  using Carton::Snapshot, but cannot create it)
+# Uses cpm for fast installation and Carton::Snapshot only to write the
+# snapshot (cpm can consume cpanfile.snapshot via --snapshot / --resolver
+# snapshot, but cannot create it; running `carton install` would reinstall
+# everything with cpanm, which is much slower)
 
 set -euo pipefail
 
@@ -66,28 +67,33 @@ echo "🥫 This will install all dependencies (including development deps) via c
 if docker build --target builder --build-arg CPANMOPTS=--with-develop -t "$BUILD_IMAGE" . ; then
     echo ""
     echo "🥫 Build successful!"
-    echo "🥫 Now generating the snapshot using Carton..."
+    echo "🥫 Now writing the snapshot from cpm's installed distribution metadata..."
 
-    # Create a temporary container to run Carton and extract the snapshot
-    # We need to use docker cp because carton install outputs logs to stdout
-    # which would contaminate the snapshot file if we used stdout redirection
-    # cpm is used for installation; Carton is only used here to *generate*
-    # the snapshot (cpm has --snapshot / --resolver snapshot for reading,
-    # but no writer - see skaji/cpm#174).
-    CONTAINER_ID=$(docker create "$BUILD_IMAGE" bash -c "
-        export PERL_CARTON_PATH=/tmp/local
-        cd /tmp
-        carton install
-    ")
+    # Create a temporary container to write the snapshot with Carton::Snapshot
+    # from the metadata cpm wrote under /tmp/local/lib/perl5/$archname/.meta.
+    # This avoids `carton install`, which would reinstall the whole dependency
+    # graph with cpanm (slow). We use docker cp to extract the snapshot because
+    # container stdout would otherwise be mixed with the snapshot file.
+    # cpm has --snapshot / --resolver snapshot for reading, but no writer - see
+    # skaji/cpm#174.
+    CONTAINER_ID=$(docker create "$BUILD_IMAGE" perl -e '
+        use Carton::Snapshot;
+        use Carton::CPANfile;
+        my $cpanfile = Carton::CPANfile->new(path => "/tmp/cpanfile");
+        $cpanfile->load;
+        my $snapshot = Carton::Snapshot->new(path => "/tmp/cpanfile.snapshot");
+        $snapshot->find_installs("/tmp/local", $cpanfile->requirements);
+        $snapshot->save;
+    ')
 
-    echo "🥫 Running Carton to generate snapshot in container $CONTAINER_ID..."
+    echo "🥫 Running Carton::Snapshot to write cpanfile.snapshot in container $CONTAINER_ID..."
     # Start detached and wait: attaching with `docker start -a` can fail with
     # "error waiting for container: unexpected EOF" on long-running containers
     # even though the container keeps running and finishes successfully.
     docker start "$CONTAINER_ID" > /dev/null
     CONTAINER_EXIT_CODE="$(docker wait "$CONTAINER_ID")"
     if [[ "$CONTAINER_EXIT_CODE" != "0" ]]; then
-        echo "ERROR: Carton failed inside the container (exit code $CONTAINER_EXIT_CODE)" >&2
+        echo "ERROR: Snapshot generation failed inside the container (exit code $CONTAINER_EXIT_CODE)" >&2
         docker logs "$CONTAINER_ID" >&2 || true
         exit 1
     fi

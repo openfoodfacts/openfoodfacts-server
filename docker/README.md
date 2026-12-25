@@ -13,7 +13,7 @@ The step-by-step guide to setup the Product Opener using Docker is available on 
 
 ## Reproducible Builds
 
-Product Opener uses [`cpm`](https://github.com/skaji/cpm) to install Perl dependencies and [`Carton`](https://metacpan.org/pod/Carton) (`cpanfile.snapshot`) as a lockfile for reproducible builds. `cpm` auto-loads `cpanfile.snapshot` when present (no ARGV, via `Carton::Snapshot` / `--snapshot`), using it as the primary resolver with a `MetaCPAN` fallback; `Carton` is kept only to *generate* the snapshot because `cpm` cannot create snapshots.
+Product Opener uses [`cpm`](https://github.com/skaji/cpm) to install Perl dependencies and [`Carton`](https://metacpan.org/pod/Carton) (`cpanfile.snapshot`) as a lockfile for reproducible builds. `cpm` auto-loads `cpanfile.snapshot` when present (no ARGV, via `Carton::Snapshot` / `--snapshot`), using it as the primary resolver with a `MetaCPAN` fallback; `Carton::Snapshot` is kept only to *write* the snapshot because `cpm` cannot create snapshots; the script writes it from cpm's installed metadata without running the slow `carton install`.
 
 For details on generating and updating the lockfile, see [how to generate cpanfile.snapshot](../docs/dev/how-to-generate-cpanfile-snapshot.md). To regenerate it, run `make generate_cpanfile_snapshot`.
 

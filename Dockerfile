@@ -15,8 +15,9 @@ FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a63
 ARG CACHE_BUST
 
 # Install cpm to install cpanfile dependencies
-# carton is kept only for generating cpanfile.snapshot (cpm cannot create snapshots,
-# but can consume them via --snapshot / --resolver snapshot using Carton::Snapshot)
+# carton provides Carton::Snapshot, which cpm uses to read cpanfile.snapshot
+# (--snapshot / --resolver snapshot) and scripts/generate_cpanfile_snapshot.sh
+# uses to write it (cpm cannot create snapshots itself)
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=lib-apt-cache,target=/var/lib/apt set -x && \
     apt-get update && \
