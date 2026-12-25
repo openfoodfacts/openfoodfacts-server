@@ -629,16 +629,40 @@ my $tests_ref = [
 		path => '/cgi/product_image.pl?code=3300000000013&id=front_fr',
 		expected_type => 'html',
 	},
-	# search.pl scatter plot on nutrition data
+	# search.pl scatter plot on nutrition data (the graph title contains markup characters
+	# that Highcharts must display literally instead of parsing them as HTML)
 	{
 		test_case => 'world-search-scatter-plot-nutrition-sugars-fat',
-		path => '/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&axis_y=fat&graph=1',
+		path =>
+			'/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&axis_y=fat&graph=1&graph_title=fat%3Csalt%20%26%20pepper',
 		expected_type => 'html',
 	},
 	# histogram on nutrition data
 	{
 		test_case => 'world-search-histogram-nutrition-sugars',
 		path => '/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&graph_type=histogram&graph=1',
+		expected_type => 'html',
+	},
+	# graph with no axis: display a friendly message instead of a 500 error
+	# (the error branch calls search_permalink(), which must be exported by Display.pm)
+	{
+		test_case => 'world-search-graph-missing-axis-x',
+		path => '/cgi/search.pl?action=process&search_terms=apple&graph=1',
+		expected_type => 'html',
+	},
+	# user supplied graph title is embedded in an inline script: it must not be able
+	# to close the script element
+	{
+		test_case => 'world-search-graph-title-escaped',
+		path =>
+			'/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&graph=1&graph_title=%3C%2Fscript%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E',
+		expected_type => 'html',
+	},
+	# user supplied map title is displayed in a HTML attribute: it must be escaped
+	{
+		test_case => 'world-search-map-title-escaped',
+		path =>
+			'/cgi/search.pl?action=process&search_terms=apple&generate_map=1&map_title=%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E',
 		expected_type => 'html',
 	},
 	# manifest file
