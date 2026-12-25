@@ -25,19 +25,59 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - name: Matrix
+      with:
+        ref: main
+    - name: Download Crowdin translations
       uses: crowdin/github-action@9c23991700c0ec5256fd41089b9d9d7d540e424e #v3.3.0
       with:
+         upload_sources: true
          upload_translations: false # default is false
          download_translations: true
          skip_untranslated_files: false
-         commit_message: "l10n: New Crowdin translations - ${{ matrix.lc }}"
-         localization_branch_name: l10n_main_${{ matrix.lc }}
-         pull_request_base_branch_name: main
-         pull_request_title: "l10n: New translations - ${{ matrix.lc }}"
-         pull_request_labels: "translations"
+         # Keep the explicit ref: main checkout instead of switching to GITHUB_REF (crowdin-trigger-per-language).
+         skip_ref_checkout: true
+         # Download only; validate this exact snapshot before committing or opening a PR.
+         push_translations: false
+         create_pull_request: false
          download_language: ${{ matrix.lc }}
       env:
          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+    - name: Install gettext (i18n) tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gettext
+    - name: Validate translation syntax (msgfmt)
+      run: |
+        scripts/check-translations.sh
+        git checkout -- messages.mo
+    - name: Set up Python
+      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: '3.x'
+    - name: Run translation validation
+      env:
+        TRANSLATIONS_BASE_REF: HEAD
+      run: python3 .github/scripts/validate_translations.py
+    - name: Create or update Crowdin pull request
+      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        branch: l10n_main_${{ matrix.lc }}
+        base: main
+        commit-message: "l10n: New Crowdin translations - ${{ matrix.lc }}"
+        title: "l10n: New translations - ${{ matrix.lc }}"
+        labels: translations
+        add-paths: |
+          po
+          html
+        body: |
+          ### What
+          - Automated pull request pulling in new or updated translations from Crowdin (https://translate.openfoodfacts.org).
+          ## Checklist
+          - [ ] Check that they are no bad translations. If there are, correct them directly in Crowdin so that they are not resynced again. Then you can correct them here as well, or wait 24 hours for the sync to happen automatically.
+          - [ ] Put extra attention on Acholi, which is used mistakenly as a sandbox by people discovering the self-service translation button on Open Food Facts
+          - [ ] Once you are happy, that automated checks pass, you can approve the PR and merge it.
+          ### Part of
+          - Translations

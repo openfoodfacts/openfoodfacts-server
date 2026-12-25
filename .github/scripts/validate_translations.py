@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from collections import Counter
 import os
 import re
 import sys
@@ -258,12 +259,45 @@ def validate_placeholders_and_html(po_file, msgid, msgstr):
             if sorted([t for _, t in id_pf]) != sorted([t for _, t in str_pf]):
                 issues.append(f"- **Printf placeholder mismatch** in `{po_file}`: Expected `{id_pf_raw}`, found `{str_pf_raw}` in `{msgstr}`")
 
-    # 2. Check template variables and brackets ({count}, %(name)s, <NAME>, <USERID>, <tag>, <SITE>, <site_name>)
-    var_pattern = r"\{[^}]+\}|%\([^)]+\)s|<NAME>|<USERID>|<tag>|<SITE>|<site_name>"
+    # 2. Check template variables and brackets (<<site_name>>, {count}, %(name)s, <NAME>, ...)
+    # Match double-angle identifier placeholders (<<...>>) before single-angle
+    # tokens so nested placeholders like <<producers_platform_url>> are parsed
+    # as one token, single-bracket corruptions like <site_name> do not satisfy
+    # <<site_name>>, and ordinary prose like "<<Bonjour le monde>>" or "{1, 2}"
+    # is not confused with placeholders.
+    var_pattern = (
+        r"<<[A-Za-z_][A-Za-z0-9_]*>>"
+        r"|\{[A-Za-z_][A-Za-z0-9_]*\}"
+        r"|%\([A-Za-z_][A-Za-z0-9_]*\)s"
+        r"|<NAME>|<USERID>|<tag>|<SITE>|<RESET_URL>|<nb_products>|<producers_platform_url>"
+    )
     id_vars = re.findall(var_pattern, msgid)
     str_vars = re.findall(var_pattern, msgstr)
-    if sorted(id_vars) != sorted(str_vars):
-        issues.append(f"- **Template variable mismatch** in `{po_file}`: Expected `{id_vars}`, found `{str_vars}` in `{msgstr}`")
+    id_counts = Counter(id_vars)
+    str_counts = Counter(str_vars)
+    if id_counts != str_counts:
+        missing_counts = id_counts - str_counts
+        unexpected_counts = str_counts - id_counts
+        for var in sorted(missing_counts):
+            if id_counts[var] > 1:
+                issues.append(
+                    f"- **Template variable mismatch** in `{po_file}`: Missing `{var}` "
+                    f"(expected {id_counts[var]}, found {str_counts[var]}) in `{msgstr}`"
+                )
+            else:
+                issues.append(
+                    f"- **Template variable mismatch** in `{po_file}`: Missing `{var}` in `{msgstr}`"
+                )
+        for var in sorted(unexpected_counts):
+            if str_counts[var] > 1 or id_counts[var] > 0:
+                issues.append(
+                    f"- **Template variable mismatch** in `{po_file}`: Unexpected `{var}` "
+                    f"(expected {id_counts[var]}, found {str_counts[var]}) in `{msgstr}`"
+                )
+            else:
+                issues.append(
+                    f"- **Template variable mismatch** in `{po_file}`: Unexpected `{var}` in `{msgstr}`"
+                )
 
     # 3. Check HTML tags
     clean_id = re.sub(var_pattern, "", msgid)
@@ -275,7 +309,7 @@ def validate_placeholders_and_html(po_file, msgid, msgstr):
 
     def parse_tags(text):
         tags = []
-        for m in re.finditer(r"</?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", text):
+        for m in re.finditer(r"(?<!<)</?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>(?!>)", text):
             full = m.group(0)
             name = m.group(1).lower()
             if name in ("br", "hr", "img") or full.rstrip().endswith("/>"):
@@ -333,7 +367,6 @@ def validate_placeholders_and_html(po_file, msgid, msgstr):
     if id_core != str_core:
         issues.append(f"- **Structural HTML tag mismatch** in `{po_file}`: Expected `{id_core}`, found `{str_core}` in `{msgstr}`")
     else:
-        from collections import Counter
         missing = list((Counter(n for n in id_struct if n in ("sub", "sup")) - Counter(n for n in str_struct if n in ("sub", "sup"))).elements())
         if missing:
             issues.append(f"- **Structural HTML tag mismatch** in `{po_file}`: Missing `{sorted(missing)}` (expected `{sorted(id_struct)}`, found `{sorted(str_struct)}`) in `{msgstr}`")
@@ -519,6 +552,17 @@ def check_po_consistency():
     # Simplified consistency check logic that could be added in the future
     return issues
 
+def ends_with_po_newline(text):
+    """Return True if a raw PO string literal ends with an unescaped \\n."""
+    if not text.endswith(r"\n"):
+        return False
+    backslashes = 0
+    idx = len(text) - 2
+    while idx >= 0 and text[idx] == "\\":
+        backslashes += 1
+        idx -= 1
+    return (backslashes % 2) == 1
+
 def route_translation_ids(root="."):
     with open(os.path.join(root, "lib", "ProductOpener", "Texts.pm"), encoding="utf-8") as f:
         block = f.read().split("%texts_text_id_to_translation_id = (", 1)[1].split(");", 1)[0]
@@ -546,13 +590,21 @@ def check_server_breaking_issues(root="."):
                 issues.append(f"- **Route used twice** in `{rel}`: `{translation_id}` is `/{route}`, already the route of `{route_owner[route]}`")
 
     for po_file in sorted(glob.glob(os.path.join(root, "po", "**", "*.po"), recursive=True)):
-        if os.path.basename(po_file) == "en.po":
-            continue
         rel = os.path.relpath(po_file, root)
+        is_english = os.path.basename(po_file) == "en.po"
         for msgctxt, msgid, msgstr in parse_po(po_file):
-            lost = set(re.findall(r"<<\w+>>", msgid)) - set(re.findall(r"<<\w+>>", msgstr))
-            if msgstr and lost:
-                issues.append(f"- **Lost placeholder** in `{rel}`: `{msgctxt}` has no `{' '.join(sorted(lost))}`")
+            if not msgstr:
+                continue
+            if not is_english:
+                lost = set(re.findall(r"<<\w+>>", msgid)) - set(re.findall(r"<<\w+>>", msgstr))
+                if lost:
+                    issues.append(f"- **Lost placeholder** in `{rel}`: `{msgctxt}` has no `{' '.join(sorted(lost))}`")
+            src_nl = ends_with_po_newline(msgid)
+            dst_nl = ends_with_po_newline(msgstr)
+            if src_nl and not dst_nl:
+                issues.append(f"- **Missing trailing newline** in `{rel}`: `{msgctxt}` must end with `\\n` to match the source string")
+            elif not src_nl and dst_nl:
+                issues.append(f"- **Unexpected trailing newline** in `{rel}`: `{msgctxt}` ends with `\\n` while the source string does not")
     return issues
 
 def git_show(ref, path, root="."):
