@@ -17,6 +17,8 @@ init_emb_codes();
 # dummy product for testing
 
 my @tests = (
+	[{lc => "en", ingredients_text => "guajillo chili"}, ["en:guajillo-chili"]],
+	[{lc => "en", ingredients_text => "guajillo chilli pepper"}, ["en:guajillo-chili"]],
 	[{lc => "en", ingredients_text => "sugar and water"}, ["en:sugar", "en:water"],],
 	[{lc => "en", ingredients_text => "something and something else"}, ["en:something and something else",],],
 	[
