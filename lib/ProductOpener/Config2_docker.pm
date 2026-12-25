@@ -56,6 +56,7 @@ BEGIN {
 		$ecobalyse_api_token
 		$robotoff_url
 		$query_url
+		$search_a_licious_url
 		$events_url
 		$facets_kp_url
 		$events_username
@@ -145,6 +146,10 @@ $robotoff_url = $ENV{ROBOTOFF_URL};
 # Set this to your instance of https://github.com/openfoodfacts/openfoodfacts-query/ to
 # enable product counts and aggregations / facets
 $query_url = $ENV{QUERY_URL};
+
+# Set this to your instance of https://github.com/openfoodfacts/search-a-licious to
+# fulfill Classic search queries via Search-a-licious
+$search_a_licious_url = $ENV{SEARCH_A_LICIOUS_URL};
 
 # Set this to your instance of https://github.com/openfoodfacts/openfoodfacts-events
 # enable creating events for some actions (e.g. when a product is edited)

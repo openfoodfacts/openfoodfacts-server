@@ -44,6 +44,7 @@ BEGIN {
 		$crowdin_project_key
 		$robotoff_url
 		$query_url
+		$search_a_licious_url
 		$events_url
 		$events_username
 		$events_password
@@ -92,6 +93,7 @@ $crowdin_project_key = '';
 # enable an in-site robotoff-asker in the product page
 $robotoff_url = '';
 $query_url = '';
+$search_a_licious_url = '';
 
 # Set this to your instance of https://github.com/openfoodfacts/openfoodfacts-events
 # enable creating events for some actions (e.g. when a product is edited)

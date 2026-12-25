@@ -303,6 +303,9 @@ for (my $i = 0; defined single_param("nutriment_$i"); $i++) {
 }
 
 my $sort_by = remove_tags_and_quote(decode utf8 => single_param("sort_by"));
+if (defined single_param("sort_by") and single_param("sort_by") ne '') {
+	$request_ref->{sort_by_explicit} = 1;
+}
 if (    ($sort_by ne 'created_t')
 	and ($sort_by ne 'last_modified_t')
 	and ($sort_by ne 'scans_n')
@@ -667,6 +670,7 @@ elsif ($action eq 'process') {
 			}
 			if (scalar keys %terms > 0) {
 				$query_ref->{_keywords} = {'$all' => [keys %terms]};
+				$request_ref->{search_terms} = $search_terms;
 				$current_link .= "\&search_terms=" . URI::Escape::XS::encodeURIComponent($search_terms);
 			}
 		}
