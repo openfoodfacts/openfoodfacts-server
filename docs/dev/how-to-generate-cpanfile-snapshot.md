@@ -27,7 +27,7 @@ When `cpanfile.snapshot` exists:
 
 When `cpanfile.snapshot` doesn't exist:
 - `Dockerfile` runs plain `cpm install` resolving from `cpanfile` constraints (`cpm install --with-develop` etc. via `CPANMOPTS`)
-- Snapshot can be generated afterward with `scripts/generate_cpanfile_snapshot.sh`
+- Snapshot can be generated afterward with `make generate_cpanfile_snapshot`
 
 ## Prerequisites
 
@@ -39,23 +39,38 @@ To generate the snapshot, you need:
 
 ## Generating cpanfile.snapshot
 
-### Method 1: Using the Helper Script (Recommended)
+We recommend running everything in Docker through the Makefile. No local Perl or
+Carton installation is needed on the host.
 
-We provide a helper script that automates the snapshot generation:
+### Method 1: Using the Makefile (Recommended)
 
 ```bash
-# Run the snapshot generation script
-./scripts/generate_cpanfile_snapshot.sh
-
-# The script will:
-# 1. Build the Docker image (builder stage) without a snapshot (cpm resolves from cpanfile)
-# 2. Run Carton inside the built image to generate cpanfile.snapshot
-# 3. Extract the snapshot to the repository root (via docker cp)
+make generate_cpanfile_snapshot
 ```
 
-### Method 2: Using Docker Build Directly
+This runs `scripts/generate_cpanfile_snapshot.sh`, which:
 
-You can also generate the snapshot manually:
+1. Backs up the existing `cpanfile.snapshot`
+2. Builds the Docker `builder` stage without a snapshot (cpm resolves from `cpanfile`)
+3. Runs Carton inside the built image to generate `cpanfile.snapshot`
+4. Extracts the snapshot to the repository root (via `docker cp`)
+
+If any step fails, the script restores the previous `cpanfile.snapshot` and
+removes the temporary container and builder image.
+
+### Method 2: Using the Helper Script Directly
+
+If you cannot use `make`, the Makefile target simply runs the helper script:
+
+```bash
+./scripts/generate_cpanfile_snapshot.sh
+```
+
+It performs the same Docker build and snapshot generation as Method 1.
+
+### Method 3: Using Docker Build Manually (Advanced)
+
+For debugging the snapshot generation, you can run the steps by hand:
 
 ```bash
 # Remove existing snapshot to force cpm to resolve from cpanfile
@@ -86,39 +101,7 @@ docker rm "$CONTAINER_ID"
 ls -lh cpanfile.snapshot
 ```
 
-### Method 3: Using docker-compose (Advanced)
-
-For environments where docker-compose is preferred:
-
-```bash
-# Remove existing snapshot
-rm -f cpanfile.snapshot
-
-# Build without snapshot
-docker compose build backend
-
-# The easiest approach is to use the helper script from within compose:
-docker compose run --rm backend bash /opt/product-opener/scripts/generate_cpanfile_snapshot.sh
-
-# Alternatively, manually generate and extract:
-# 1. Start a temporary container
-docker compose run --rm -d --name snapshot-gen backend sleep 300
-
-# 2. Generate snapshot inside
-docker compose exec snapshot-gen bash -c "
-  export PERL_CARTON_PATH=/opt/perl/local
-  cd /opt/product-opener
-  carton install
-"
-
-# 3. Copy the file out
-docker cp snapshot-gen:/opt/product-opener/cpanfile.snapshot cpanfile.snapshot
-
-# 4. Stop the container
-docker stop snapshot-gen
-```
-
-**Note:** Method 1 (helper script) is recommended for most use cases.
+**Note:** Method 1 (`make generate_cpanfile_snapshot`) is recommended for most use cases.
 
 ## When to Update cpanfile.snapshot
 
@@ -182,6 +165,7 @@ A GitHub Action workflow could be added to automatically check for dependency up
 - `cpanfile` - Declares direct dependencies and version constraints
 - `cpanfile.snapshot` - Lockfile with exact versions of all dependencies (Carton format, read by cpm)
 - `Dockerfile` - Uses `cpm` to install dependencies (auto-loads snapshot when present)
+- `Makefile` - `make generate_cpanfile_snapshot` target
 - `scripts/generate_cpanfile_snapshot.sh` - Generates snapshot via Carton from a cpm-built image
 - `.github/workflows/container-build.yml` - CI/CD workflow using the snapshot
 

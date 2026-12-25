@@ -41,7 +41,7 @@ jobs:
         run: rm -f cpanfile.snapshot
       
       - name: Generate new snapshot with latest versions
-        run: ./scripts/generate_cpanfile_snapshot.sh
+        run: make generate_cpanfile_snapshot
       
       - name: Check if snapshot changed
         id: check-changes

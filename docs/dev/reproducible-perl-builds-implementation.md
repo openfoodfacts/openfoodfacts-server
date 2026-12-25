@@ -73,7 +73,7 @@ Both modes use the **same** command. When `cpanfile.snapshot` exists, `cpm` auto
 make build
 
 # Generate or update snapshot (uses Carton inside cpm-built image)
-./scripts/generate_cpanfile_snapshot.sh
+make generate_cpanfile_snapshot
 
 # Commit the snapshot
 git add cpanfile.snapshot
@@ -113,7 +113,7 @@ No changes needed! The build automatically:
 - Documentation and helper script available
 
 ### Phase 2: Initial Snapshot (Next Steps)
-- Run `./scripts/generate_cpanfile_snapshot.sh`
+- Run `make generate_cpanfile_snapshot`
 - Review and test the generated snapshot
 - Commit to repository
 
@@ -150,7 +150,7 @@ make build  # cpm resolves from cpanfile
 
 ### With Snapshot
 ```bash
-./scripts/generate_cpanfile_snapshot.sh
+make generate_cpanfile_snapshot
 make build  # cpm loads snapshot
 ```
 
