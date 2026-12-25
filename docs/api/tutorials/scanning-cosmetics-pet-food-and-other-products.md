@@ -27,7 +27,7 @@
 
 - No nutrition table
 - No Green-Score, Nutri-Score or NOVA groups for ultra-processing
-- Most data will be modelled using the [Folksonomy Engine](docs/api/tutorials/folksonomy-engine.md)
+- Most data will be modelled using the [Folksonomy Engine](folksonomy-engine.md)
 
 ### Important APIs if you want to scan any kind of product (or help your users avoid adding cosmetics by mistake in Open Food Facts)
 
