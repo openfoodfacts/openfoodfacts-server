@@ -727,15 +727,15 @@ $(function() {
                 text: ""
             },
             subtitle: {
-                text: 'Data source: //world.openfoodfacts.localhost'
+                text: "Data source: //world.openfoodfacts.localhost"
             },
             xAxis: {
                 title: {
                     enabled: true,
-                    text: 'Sugars (g for 100 g / 100 ml)'
+                    text: "Sugars (g for 100 g / 100 ml)"
                 },
 				categories: [
-					">10 <11", ">11 <12", ">12 <13", ">13 <14", ">14 <15", ">15 <16", ">16 <17", ">17 <18", ">18 <19", ">19 <20"
+					"&gt;10 &lt;11", "&gt;11 &lt;12", "&gt;12 &lt;13", "&gt;13 &lt;14", "&gt;14 &lt;15", "&gt;15 &lt;16", "&gt;16 &lt;17", "&gt;17 &lt;18", "&gt;18 &lt;19", "&gt;19 &lt;20"
 				]
             },
             yAxis: {
@@ -744,7 +744,7 @@ $(function() {
 
 				min:0,
                 title: {
-                    text: 'Number of products'
+                    text: "Number of products"
                 },
 				stackLabels: {
                 enabled: true,
@@ -755,14 +755,14 @@ $(function() {
             }
             },
         tooltip: {
-            headerFormat: '<b>Sugars {point.key}</b><br> (g for 100 g / 100 ml)<table>',
+            headerFormat: '<b>' + "Sugars" + ' {point.key}</b><br>' + " (g for 100 g / 100 ml)" + '<table>',
             pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
                 '<td style="padding:0"><b>{point.y}</b></td></tr>',
             footerFormat: '</table>Total: <b>{point.total}</b>',
             shared: true,
             useHTML: true,
 			formatter: function() {
-            var points='<table class="tip"><caption>Sugars ' + this.x + '</b><br> (g for 100 g / 100 ml)</caption><tbody>';
+            var points='<table class="tip"><caption>' + "Sugars" + ' ' + this.x + '</b><br>' + " (g for 100 g / 100 ml)" + '</caption><tbody>';
             //loop each point in this.points
             $.each(this.points,function(i,point){
                 points+='<tr><th style="color: '+point.series.color+'">'+point.series.name+': </th>'
@@ -796,9 +796,9 @@ $(function() {
             },
 			series: [
 							{
-                name: 'Other products',
+                name: "Other products",
 				total: 3,
-				shortname: 'Other products',
+				shortname: "Other products",
                 color: 'rgba(0, 0, 255, .9)',
 				turboThreshold : 0,
                 data: [

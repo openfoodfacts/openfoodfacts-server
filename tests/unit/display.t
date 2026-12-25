@@ -718,4 +718,20 @@ is(
 	'inline JS encoding escapes double quotes'
 );
 
+# Highcharts parses HTML markup in text options: markup characters must be encoded as
+# HTML entities before being embedded in the inline script, otherwise "fat<salt" renders
+# as "fat" and "&lt;b&gt;" could become markup after Highcharts parses it.
+is(ProductOpener::Display::_encode_for_highcharts_text(q{fat<salt}),
+	qq{"fat&lt;salt"}, 'Highcharts text encoding displays "<" literally');
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{</script><script>alert(1)</script>}),
+	qq{"&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;"},
+	'Highcharts text encoding neutralizes script tags and does not leave "<" in the inline script'
+);
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{A & B "quoted" it's}),
+	qq{"A &amp; B &quot;quoted&quot; it's"},
+	'Highcharts text encoding escapes "&" and double quotes, JSON handles the rest'
+);
+
 done_testing();

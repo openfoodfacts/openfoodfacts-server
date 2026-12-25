@@ -622,10 +622,12 @@ my $tests_ref = [
 		path => '/cgi/product_image.pl?code=3300000000013&id=front_fr',
 		expected_type => 'html',
 	},
-	# search.pl scatter plot on nutrition data
+	# search.pl scatter plot on nutrition data (the graph title contains markup characters
+	# that Highcharts must display literally instead of parsing them as HTML)
 	{
 		test_case => 'world-search-scatter-plot-nutrition-sugars-fat',
-		path => '/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&axis_y=fat&graph=1',
+		path =>
+			'/cgi/search.pl?action=process&search_terms=apple&axis_x=sugars&axis_y=fat&graph=1&graph_title=fat%3Csalt%20%26%20pepper',
 		expected_type => 'html',
 	},
 	# histogram on nutrition data

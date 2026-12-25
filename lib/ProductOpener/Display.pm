@@ -150,8 +150,7 @@ use ProductOpener::MissionsConfig qw(:all);
 use ProductOpener::URL qw(format_subdomain get_owner_pretty_path get_producers_platform_url);
 use ProductOpener::Data qw(:all);
 use ProductOpener::Numbers qw/$number_regexp/;
-use ProductOpener::Text
-	qw(escape_char escape_single_quote_and_newlines get_decimal_formatter get_percent_formatter remove_tags_and_quote);
+use ProductOpener::Text qw(escape_char get_decimal_formatter get_percent_formatter remove_tags_and_quote);
 use ProductOpener::Nutriscore qw(%points_thresholds compute_nutriscore_grade);
 use ProductOpener::EnvironmentalScore qw(localize_environmental_score);
 use ProductOpener::Attributes qw(compute_attributes list_attributes);
@@ -2382,7 +2381,7 @@ HTML
 			or ($request_ref->{groupby_tagtype} eq 'nova_groups'))
 		{
 
-			my $categories;
+			my @categories;
 			my $series_data;
 			my $colors;
 
@@ -2392,7 +2391,7 @@ HTML
 			if (   ($request_ref->{groupby_tagtype} eq 'nutrition_grades')
 				or ($request_ref->{groupby_tagtype} eq 'nutriscore'))
 			{
-				$categories = "'A','B','C','D','E','" . lang("not_applicable") . "','" . lang("unknown") . "'";
+				@categories = ('A', 'B', 'C', 'D', 'E', lang("not_applicable"), lang("unknown"));
 				$colors = "'#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
 				foreach my $nutrition_grade ('a', 'b', 'c', 'd', 'e', 'not-applicable', 'unknown') {
@@ -2402,7 +2401,7 @@ HTML
 			elsif (($request_ref->{groupby_tagtype} eq 'ecoscore')
 				or ($request_ref->{groupby_tagtype} eq 'environmental_score'))
 			{
-				$categories = "'A+','A','B','C','D','E','F','" . lang("not_applicable") . "','" . lang("unknown") . "'";
+				@categories = ('A+', 'A', 'B', 'C', 'D', 'E', 'F', lang("not_applicable"), lang("unknown"));
 				$colors = "'#1E8F4E','#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
 				foreach
@@ -2412,7 +2411,7 @@ HTML
 				}
 			}
 			elsif ($request_ref->{groupby_tagtype} eq 'nova_groups') {
-				$categories = "'NOVA 1','NOVA 2','NOVA 3','NOVA 4','" . lang("unknown") . "'";
+				@categories = ('NOVA 1', 'NOVA 2', 'NOVA 3', 'NOVA 4', lang("unknown"));
 				$colors = "'#00ff00','#ffff00','#ff6600','#ff0000','#a0a0a0'";
 				$series_data = '';
 				foreach my $nova_group (
@@ -2428,6 +2427,16 @@ HTML
 
 			my $sep = separator_before_colon($lc);
 
+			# Highcharts parses HTML markup in text options, and the chart is embedded in an
+			# inline <script>: encode every dynamic text value for both contexts.
+			my $title_js = _encode_for_highcharts_text($request_ref->{title});
+			my $subtitle_js
+				= _encode_for_highcharts_text(
+				($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+			my $x_title_js = _encode_for_highcharts_text($x_title);
+			my $y_title_js = _encode_for_highcharts_text($y_title);
+			my $categories_js = join(',', map {_encode_for_highcharts_text($_)} @categories);
+
 			my $js = <<JS
 			chart = new Highcharts.Chart({
 				chart: {
@@ -2438,18 +2447,18 @@ HTML
 					enabled: false
 				},
 				title: {
-					text: '$request_ref->{title}'
+					text: $title_js
 				},
 				subtitle: {
-					text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+					text: $subtitle_js
 				},
 				xAxis: {
 					title: {
 						enabled: true,
-						text: '${x_title}'
+						text: $x_title_js
 					},
 					categories: [
-						$categories
+						$categories_js
 					]
 				},
 				colors: [
@@ -2459,7 +2468,7 @@ HTML
 
 					min:0,
 					title: {
-						text: '${y_title}'
+						text: $y_title_js
 					}
 				},
 
@@ -2480,7 +2489,7 @@ HTML
 				},
 				series: [
 					{
-						name: "${y_title}",
+						name: $y_title_js,
 						data: [$series_data]
 					}
 				]
@@ -6045,29 +6054,29 @@ sub get_search_field_title_and_details ($field) {
 
 	if ($field eq 'additives_n') {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("number_of_additives"));
+		$title = lang("number_of_additives");
 	}
 	elsif ($field eq "forest_footprint") {
 		$allow_decimals = "allowDecimals:true,\n";
-		$title = escape_single_quote_and_newlines(lang($field));
+		$title = lang($field);
 	}
 	elsif ($field =~ /_n$/) {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang($field . "_s"));
+		$title = lang($field . "_s");
 	}
 	elsif ($field eq "product_quantity") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("quantity"));
+		$title = lang("quantity");
 		$unit = ' (g)';
 		$unit2 = 'g';
 	}
 	elsif ($field eq "nova_group") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("nova_groups_s"));
+		$title = lang("nova_groups_s");
 	}
 	elsif ($field eq "environmental_score_score") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("environmental_score_score"));
+		$title = lang("environmental_score_score");
 	}
 	elsif ($field =~ /^packagings_materials\.([^.]+)\.([^.]+)$/) {
 		my $material = $1;
@@ -6095,7 +6104,7 @@ sub get_search_field_title_and_details ($field) {
 	}
 	elsif ($field =~ /^folksonomy\.(.+)$/) {
 		$allow_decimals = "allowDecimals:true,\n";
-		$title = escape_single_quote_and_newlines($1);
+		$title = $1;
 	}
 	else {
 		$title = display_taxonomy_tag($lc, "nutrients", "zz:" . $field);
@@ -6119,6 +6128,16 @@ sub _escape_inline_js ($encoded) {
 # escaping "<" prevents "</script>" from closing the element early.
 sub _encode_for_inline_js ($value) {
 	return _escape_inline_js($json->encode($value // ''));
+}
+
+# Encode a plain-text label (graph title, axis title, category, series name) for a
+# Highcharts text option that is embedded in an inline <script> element.
+# Highcharts parses HTML markup in text options, so markup characters must be encoded as
+# HTML entities first (otherwise e.g. "fat<salt" is rendered as "fat"). "&" is encoded as
+# well so that a literal input like "&lt;b&gt;" is not turned into markup. JSON encoding
+# then makes the value safe to embed in the inline <script> element.
+sub _encode_for_highcharts_text ($value) {
+	return _encode_for_inline_js(encode_entities($value // '', '<>&"'));
 }
 
 =head2 display_scatter_plot ($graph_ref, $products_ref)
@@ -6269,7 +6288,12 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		$series{$seriesid} = $series{$seriesid} // '';
 
-		$data{product_name} = $product_ref->{product_name};
+		# product_name is inserted into the HTML tooltip (useHTML: true), so markup
+		# characters must be escaped. img is intentional HTML and must stay untouched.
+		$data{product_name}
+			= defined $product_ref->{product_name}
+			? encode_entities($product_ref->{product_name}, '<>&"')
+			: undef;
 		$data{url} = $request_ref->{formatted_subdomain} . product_url($product_ref->{code});
 		$data{img} = display_image($product_ref, "front", $request_ref->{lc}, $thumb_size);
 
@@ -6314,10 +6338,11 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 	if ($graph_ref->{"series_nutrition_grades"}) {
 
 		my $title_text = lang("nutrition_grades_p");
+		my $title_text_js = _encode_for_highcharts_text($title_text);
 		$legend_title = <<JS
 title: {
 style: {"text-align" : "center"},
-text: "$title_text"
+text: $title_text_js
 },
 JS
 			;
@@ -6332,9 +6357,11 @@ JS
 			my $b = $nutrition_grades_colors{$nutrition_grade}{b};
 			my $seriesid = $nutrition_grade;
 			$series_n{$seriesid} //= 0;
+			my $series_name_js = _encode_for_highcharts_text(
+				$title . ' : ' . $series_n{$seriesid} . ' ' . ($Lang{products}{$lc} // ''));
 			$series_data .= <<JS
 {
-	name: '$title : $series_n{$seriesid} $Lang{products}{$lc}',
+	name: $series_name_js,
 	color: 'rgba($r, $g, $b, .9)',
 	turboThreshold : 0,
 	data: [ $series{$seriesid} ]
@@ -6386,9 +6413,11 @@ JS
 			$g = int($g / $matching_series);
 			$b = int($b / $matching_series);    ## no critic (RequireLocalizedPunctuationVars)
 
+			my $series_name_js = _encode_for_highcharts_text(
+				$title . ' : ' . $series_n{$seriesid} . ' ' . ($Lang{products}{$lc} // ''));
 			$series_data .= <<JS
 {
-	name: '$title : $series_n{$seriesid} $Lang{products}{$lc}',
+	name: $series_name_js,
 	color: 'rgba($r, $g, $b, .9)',
 	turboThreshold : 0,
 	data: [ $series{$seriesid} ]
@@ -6406,8 +6435,20 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
-	# user supplied graph title, embedded in the inline script below
-	my $graph_title_js = _encode_for_inline_js($graph_ref->{graph_title});
+	# User supplied graph title and all other dynamic Highcharts text: Highcharts parses
+	# HTML markup in text options and the chart is embedded in an inline <script>.
+	my $graph_title_js = _encode_for_highcharts_text($graph_ref->{graph_title});
+	my $subtitle_js
+		= _encode_for_highcharts_text(
+		($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+	my $nutrition_data_per_100g_js = _encode_for_highcharts_text($Lang{nutrition_data_per_100g}{$lc});
+	foreach my $axis ("x", "y") {
+		$axis_details{$axis}{axis_title_js}
+			= _encode_for_highcharts_text($axis_details{$axis}{title} . $axis_details{$axis}{unit});
+		$axis_details{$axis}{tooltip_title_js}
+			= _encode_for_highcharts_text($axis_details{$axis}{title} . $sep . ': ');
+		$axis_details{$axis}{unit2_js} = _encode_for_highcharts_text(' ' . $axis_details{$axis}{unit2});
+	}
 
 	my $js = <<JS
         chart = new Highcharts.Chart({
@@ -6424,14 +6465,14 @@ JS
                 text: $graph_title_js
             },
             subtitle: {
-                text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+                text: $subtitle_js
             },
             xAxis: {
 				$axis_details{x}{allow_decimals}
 				min:$min{x},
                 title: {
                     enabled: true,
-                    text: '$axis_details{x}{title}$axis_details{x}{unit}'
+                    text: $axis_details{x}{axis_title_js}
                 },
                 startOnTick: true,
                 endOnTick: true,
@@ -6441,7 +6482,7 @@ JS
 				$axis_details{y}{allow_decimals}
 				min:$min{y},
                 title: {
-                    text: '$axis_details{y}{title}$axis_details{y}{unit}'
+                    text: $axis_details{y}{axis_title_js}
                 }
             },
             tooltip: {
@@ -6451,9 +6492,9 @@ JS
 				formatter: function() {
                     return '<a href="' + this.point.url + '">' + this.point.product_name + '<br>'
 						+ this.point.img + '</a><br>'
-						+ '$Lang{nutrition_data_per_100g}{$lc} :'
-						+ '<br>$axis_details{x}{title}$sep: '+ this.x + ' $axis_details{x}{unit2}'
-						+ '<br>$axis_details{y}{title}$sep: ' + this.y + ' $axis_details{y}{unit2}';
+						+ $nutrition_data_per_100g_js + ' :'
+						+ '<br>' + $axis_details{x}{tooltip_title_js} + this.x + $axis_details{x}{unit2_js}
+						+ '<br>' + $axis_details{y}{tooltip_title_js} + this.y + $axis_details{y}{unit2_js};
                 }
 			},
 
@@ -6578,7 +6619,7 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 	}
 
 	$axis_details{"y"} = {
-		title => escape_single_quote_and_newlines(lang("number_of_products")),
+		title => lang("number_of_products"),
 		allow_decimals => "allowDecimals:false,\n",
 		unit => '',
 		unit2 => '',
@@ -6710,7 +6751,7 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 	my $categories = '';
 
 	for (my $k = 0; $k < $intervals; $k++) {
-		$categories .= '"' . $intervals[$k][2] . '", ';
+		$categories .= _encode_for_highcharts_text($intervals[$k][2]) . ', ';
 	}
 	$categories =~ s/,\s*$//;
 
@@ -6774,11 +6815,12 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 		$g = int($g / $matching_series);
 		$b = int($b / $matching_series);    ## no critic (RequireLocalizedPunctuationVars)
 
+		my $series_name_js = _encode_for_highcharts_text($title);
 		$series_data .= <<JS
 			{
-                name: '$title',
+                name: $series_name_js,
 				total: $series_n{$seriesid},
-				shortname: '$title',
+				shortname: $series_name_js,
                 color: 'rgba($r, $g, $b, .9)',
 				turboThreshold : 0,
                 data: [
@@ -6801,8 +6843,16 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
-	# user supplied graph title, embedded in the inline script below
-	my $graph_title_js = _encode_for_inline_js($graph_ref->{graph_title});
+	# User supplied graph title and all other dynamic Highcharts text: Highcharts parses
+	# HTML markup in text options and the chart is embedded in an inline <script>.
+	my $graph_title_js = _encode_for_highcharts_text($graph_ref->{graph_title});
+	my $subtitle_js
+		= _encode_for_highcharts_text(
+		($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+	my $x_title_js = _encode_for_highcharts_text($axis_details{x}{title});
+	my $x_unit_js = _encode_for_highcharts_text($axis_details{x}{unit});
+	my $x_axis_title_js = _encode_for_highcharts_text($axis_details{x}{title} . $axis_details{x}{unit});
+	my $y_title_js = _encode_for_highcharts_text($axis_details{y}{title});
 
 	my $js = <<JS
         chart = new Highcharts.Chart({
@@ -6820,12 +6870,12 @@ JS
                 text: $graph_title_js
             },
             subtitle: {
-                text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+                text: $subtitle_js
             },
             xAxis: {
                 title: {
                     enabled: true,
-                    text: '$axis_details{x}{title}$axis_details{x}{unit}'
+                    text: $x_axis_title_js
                 },
 				categories: [
 					$categories
@@ -6836,7 +6886,7 @@ JS
 				$axis_details{y}{allow_decimals}
 				min:0,
                 title: {
-                    text: '$axis_details{y}{title}'
+                    text: $y_title_js
                 },
 				stackLabels: {
                 enabled: true,
@@ -6847,14 +6897,14 @@ JS
             }
             },
         tooltip: {
-            headerFormat: '<b>$axis_details{x}{title} {point.key}</b><br>$axis_details{x}{unit}<table>',
+            headerFormat: '<b>' + $x_title_js + ' {point.key}</b><br>' + $x_unit_js + '<table>',
             pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
                 '<td style="padding:0"><b>{point.y}</b></td></tr>',
             footerFormat: '</table>Total: <b>{point.total}</b>',
             shared: true,
             useHTML: true,
 			formatter: function() {
-            var points='<table class="tip"><caption>$axis_details{x}{title} ' + this.x + '</b><br>$axis_details{x}{unit}</caption><tbody>';
+            var points='<table class="tip"><caption>' + $x_title_js + ' ' + this.x + '</b><br>' + $x_unit_js + '</caption><tbody>';
             //loop each point in this.points
             \$.each(this.points,function(i,point){
                 points+='<tr><th style="color: '+point.series.color+'">'+point.series.name+': </th>'
