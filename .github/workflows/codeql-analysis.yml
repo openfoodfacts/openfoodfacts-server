@@ -20,7 +20,6 @@ on:
       - 'taxonomies/**'  # No need to run for taxonomy-only changes
       - 'docs/**'
       - '**.md'
-      - 'conf/**'
       - 'lib/**'       # Perl code — not analyzed by CodeQL
       - 'cgi/**'       # Perl code — not analyzed by CodeQL
       - 'emb_codes/**'
