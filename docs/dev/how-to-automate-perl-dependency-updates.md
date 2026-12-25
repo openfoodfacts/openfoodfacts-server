@@ -73,11 +73,8 @@ jobs:
             - [ ] The build completes successfully
             
             ## Security
-            Check for security vulnerabilities in updated dependencies using:
-            ```bash
-            # Manual review of changes
-            git diff main...HEAD cpanfile.snapshot
-            ```
+            Check for security vulnerabilities in updated dependencies using
+            `git diff main...HEAD cpanfile.snapshot`.
             
             Generated automatically by the Update Perl Dependencies workflow.
           branch: automated/update-perl-dependencies
