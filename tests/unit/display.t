@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w
 
-use Modern::Perl '2017';
+use ProductOpener::PerlStandards;
 use utf8;
 
 use Test2::V0;
@@ -17,6 +17,7 @@ use ProductOpener::HTTP qw/request_param/;
 use ProductOpener::Tags qw/build_tags_taxonomy build_all_taxonomies/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Text qw(get_decimal_formatter get_percent_formatter);
+use ProductOpener::Texts qw(%texts);
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
@@ -486,6 +487,73 @@ foreach my $test_ref (@display_tests) {
 
 }
 
+# Test that the nutrition values are localized: they are stored in a language independent format
+# (e.g. 1.1 and 1300.366), so they must be displayed with the decimal and thousand separators of the
+# current language, and comparison percentages must use the percent and plus signs of the language.
+# Values are also rounded for display (as in the rest of the website), and values that are not 0
+# must not be displayed as a 0.
+# Also test the category stats column, and the energy value in kcal in the comparison column.
+
+my $product_localized_ref = {
+	nutrition_data => "on",
+	serving_size => "100g",
+	serving_quantity => 100,
+	nutrition_data_per => "100g",
+	product_type => "food",
+	code => "0000109165808",
+	id => "0000109165808",
+	categories => "",
+	categories_tags => [],
+	# category stats, displayed in a column
+	stats => 1,
+	values => {
+		energy => {mean => 1234.5678},
+		fat => {mean => 0.0502},
+	},
+	nutrition => {
+		aggregated_set => {
+			nutrients => {
+				energy => {unit => "kJ", value => 1890.5},
+				fat => {unit => "g", value => 12.34},
+				carbohydrates => {unit => "g", value => 14.0666666666667},
+				salt => {unit => "g", value => 0.0502},
+				sugars => {unit => "g", value => 0.0000718},
+			},
+			preparation => "as_sold",
+			per => "100g",
+		}
+	}
+};
+
+my $comparisons_localized_ref = [
+	{
+		name => "Aufstriche",
+		n => 1,
+		count => 100,
+		show => 1,
+		link => "/facets/categories/de:aufstriche",
+		id => "de:aufstriche",
+		nutrients => {
+			energy => {mean => 1500, mean_percent => 25.5},
+			fat => {mean => 10, mean_percent => -19},
+			carbohydrates => {mean => 14, mean_percent => 0.2},
+			salt => {mean => 0.6, mean_percent => 11},
+		},
+	}
+];
+
+$lc = 'de';
+
+my $nutrition_facts_panel_localized
+	= data_to_display_nutrition_table($product_localized_ref, $comparisons_localized_ref, {styles => ''});
+
+compare_to_expected_results(
+	$nutrition_facts_panel_localized, "$expected_result_dir/nutrition-facts-table-localized.json",
+	$update_expected_results, {id => 'nutrition-facts-table-localized'}
+);
+
+$lc = 'en';
+
 # test the generation of the comparison column of products with the new nutrition schema (version 1003)
 my @comparison_tests = (
 	[
@@ -548,6 +616,23 @@ foreach my $test_ref (@comparison_tests) {
 
 }
 
+# compare_product_nutrition_facts_to_categories ignores categories that are not taxonomized (#6853)
+my $comparisons_with_untaxonomized = compare_product_nutrition_facts_to_categories(
+	{
+		nutrition_data_per => "100g",
+		nutrition => {
+			aggregated_set => {
+				nutrients => {"fat" => {value => 10}},
+				preparation => "as_sold",
+				per => "100g",
+			}
+		},
+		categories_tags => ["en:vegan", "en:non-existent-category-12345"]
+	},
+	"en", "fr", 3
+);
+is(scalar @$comparisons_with_untaxonomized, 0, "untaxonomized categories are ignored for comparisons");
+
 is([ProductOpener::Display::get_search_field_title_and_details("additives_n")],
 	["Number of additives", "", "", "allowDecimals:false,\n"]);
 is([ProductOpener::Display::get_search_field_title_and_details("nova_group")],
@@ -572,5 +657,127 @@ is(
 		}
 	]
 ) or diag Dumper $tags_ref;
+
+# JSON facet requests must keep their requested taxonomy id. Canonical redirects
+# to display-name URLs can fail on staging and break API clients.
+my $json_facet_request_ref = {
+	tags => [{tagtype => "categories", tagid => "breakfast-cereals"}],
+	extension => "json",
+	api => "v0",
+};
+ProductOpener::Display::canonicalize_request_tags_and_redirect_to_canonical_url($json_facet_request_ref);
+is($json_facet_request_ref->{redirect}, undef, "API facet requests are not redirected");
+
+my $html_facet_request_ref = {tags => [{tagtype => "categories", tagid => "breakfast-cereals"}]};
+ProductOpener::Display::canonicalize_request_tags_and_redirect_to_canonical_url($html_facet_request_ref);
+isnt($html_facet_request_ref->{redirect}, undef, "HTML facet requests retain canonical redirects");
+
+# get_all_request_params handles defined body_json whether hash or non-hash
+is(ProductOpener::Display::get_all_request_params({body_json => [1, 2, 3]}),
+	{}, 'get_all_request_params safely ignores array body_json');
+is(
+	ProductOpener::Display::get_all_request_params({body_json => {tag => 'val'}}),
+	{tag => 'val'},
+	'get_all_request_params extracts hash body_json'
+);
+
+# a link to another host of the same domain would open the app on Android
+{
+	# assigned, not localized: local would only swap this file's imported aliases
+	my ($saved_domain, $saved_lc) = ($ProductOpener::Config::server_domain, $lc);
+	($ProductOpener::Config::server_domain, $lc) = ('openfoodfacts.org', 'de');
+	is(
+		donate_link({formatted_subdomain => 'https://de.openfoodfacts.org'}),
+		'https://de.openfoodfacts.org/spenden',
+		'donate_link uses the host of the request'
+	);
+	is(donate_link({}), 'https://world-de.openfoodfacts.org/spenden', 'donate_link without a request host');
+	$ProductOpener::Config::server_domain = 'openbeautyfacts.org';
+	is(
+		donate_link({formatted_subdomain => 'https://de.openbeautyfacts.org'}),
+		'https://world-de.openfoodfacts.org/spenden',
+		'donate_link to another domain is kept'
+	);
+	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
+}
+
+# add_params_to_query: conditions on nutrients
+{
+	my $sugars = 'nutrition.aggregated_set.nutrients.sugars.value';
+	my $salt = 'nutrition.aggregated_set.nutrients.salt.value';
+
+	my @tests = (
+		# one condition
+		[{'sugars_100g' => '>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => '<=10g'}, {$sugars => {'$lte' => 10}}],
+		[{'sugars_100g' => '5'}, {$sugars => 5}],
+		[{'sugars_prepared_100g' => '<5'}, {$sugars => {'$lt' => 5}}],
+		# several conditions on the same nutrient: one operator per clause, as off-query applies only one
+		[{'sugars_100g' => '>=10,<20'}, {$sugars => {'$gte' => 10}, '$and' => [{$sugars => {'$lt' => 20}}]}],
+		[{'sugars_100g' => '5,>3'}, {$sugars => 5, '$and' => [{$sugars => {'$gt' => 3}}]}],
+		# operator in the parameter name
+		[{'sugars_100g>10g' => ''}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g>10' => undef}, {$sugars => {'$gt' => 10}}],
+		[{'salt_100g<2' => 1}, {$salt => {'$lt' => 2}}],
+		[{'sugars_100g>' => '10'}, {$sugars => {'$gte' => 10}}],
+		[
+			{'sugars_100g>10' => '', 'sugars_100g<20' => '', 'salt_100g<0.2' => ''},
+			{$salt => {'$lt' => 0.2}, $sugars => {'$lt' => 20}, '$and' => [{$sugars => {'$gt' => 10}}]}
+		],
+		# with several conditions on tags
+		[
+			{'labels_tags' => 'en:organic,en:fair-trade', 'sugars_100g' => '>10,<20'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{labels_tags => 'en:organic'}, {labels_tags => 'en:fair-trade'}, {$sugars => {'$lt' => 20}}]
+			}
+		],
+		[
+			{'sugars_100g' => '>10,<20', 'traces_tags' => 'en:milk,en:nuts'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{$sugars => {'$lt' => 20}}, {traces_tags => 'en:milk'}, {traces_tags => 'en:nuts'}]
+			}
+		],
+		# values that are not numbers
+		[{'sugars_100g' => '>abc'}, {}],
+		[{'sugars_100g' => '{"$gt":0}'}, {}],
+		[{'sugars_100g' => {'$gt' => 0}}, {}],
+		[{'sugars_100g' => 'nan,inf,>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => ''}, {}],
+	);
+
+	foreach my $test_ref (@tests) {
+		my ($params_ref, $expected_query_ref) = @$test_ref;
+		my $name = join('&', map {$_ . '=' . ($params_ref->{$_} // '')} sort keys %$params_ref);
+		my $query_ref = {};
+		add_params_to_query($params_ref, $query_ref);
+		is($query_ref, $expected_query_ref, "add_params_to_query: $name");
+	}
+}
+
+# links of the language selector
+{
+	$texts{'test-french-only'} = {fr => 'test-french-only.html'};
+	$texts{'test-english'} = {en => 'test-english.html'};
+	my $french_only_ref = {text => 'test-french-only', language_neutral_link => '/test-french-only'};
+	is(get_language_neutral_link($french_only_ref, 'de'), '/', 'text missing in the language and in English');
+	is(get_language_neutral_link($french_only_ref, 'fr'), '/test-french-only', 'text that exists in the language');
+	is(get_language_neutral_link({text => 'test-english', language_neutral_link => '/test-english'}, 'de'),
+		'/test-english', 'text shown in English when missing in the language');
+	delete @texts{'test-french-only', 'test-english'};
+
+	my $search_ref = {
+		language_neutral_link => '/search',
+		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&passwor%64=c&page=2'
+	};
+	is(
+		get_language_neutral_link($search_ref, 'fr'),
+		'/search?search_terms=&quot;&gt;&lt;b&gt;&amp;page=2',
+		'query parameters are escaped, without credentials'
+	);
+	like($search_ref->{query_parameters}, qr/user_session=b/, 'the request is not modified');
+	is(get_language_neutral_link({query_parameters => 'a=b'}, 'fr'), '/', 'page without a language neutral link');
+}
 
 done_testing();

@@ -23,6 +23,11 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "transformations-in-france",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -33,28 +38,48 @@
             }
          ],
          "ingredients_coverage_percent" : 69,
-         "transform" : {
-            "id" : "a2836bb8-7f45-5cfa-bb00-8b38046291cf",
-            "mass" : 100,
-            "name" : "Cooking, industrial, 1kg of cooked product {FR} U",
-            "name_fr" : "Cuisson"
-         }
+         "ingredients_total_mass" : 69,
+         "reference_quantity" : 100,
+         "reference_quantity_source" : "default",
+         "reference_quantity_unit" : "g",
+         "transformations" : [
+            {
+               "country" : "FR",
+               "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72",
+               "name" : "Cooking",
+               "name_fr" : "Cuisson"
+            }
+         ]
       },
       "ecobalyse_request" : {
          "data" : {
-            "distribution" : "ambient",
-            "ingredients" : [
+            "components" : [
                {
-                  "id" : "5a29aa60-9bb9-5a93-acf3-bbba3afb2edd",
-                  "mass" : 69
+                  "elements" : [
+                     {
+                        "amount" : 0.069,
+                        "material" : {
+                           "id" : "5a29aa60-9bb9-5a93-acf3-bbba3afb2edd"
+                        },
+                        "transforms" : [
+                           {
+                              "country" : "FR",
+                              "id" : "e297d2a0-1945-4f48-838f-fbbb4a6cde72"
+                           }
+                        ]
+                     }
+                  ],
+                  "name" : "Pleurotes",
+                  "quantity" : 1
                }
             ],
-            "transform" : {
-               "id" : "a2836bb8-7f45-5cfa-bb00-8b38046291cf",
-               "mass" : 100
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "transportOptions" : {
+               "cooling" : false
             }
          },
-         "url" : "https://ecobalyse.beta.gouv.fr/api/food"
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
       },
       "ecobalyse_skip_reason" : "insufficient_ingredients_coverage",
       "ecobalyse_skipped" : 1
@@ -157,7 +182,11 @@
       "en:nutrition-fruits-vegetables-legumes-estimate-from-ingredients",
       "en:nutriscore-2021-same-as-2023",
       "en:nutriscore-2021-a-2023-a",
+      "en:ecobalyse-reference-quantity-from-default",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
+      "en:ecobalyse-assumption-transformations-in-france",
       "en:ecobalyse-ingredients-matched-between-60-and-69",
+      "en:ecobalyse-assumption-ambient-storage",
       "en:ecobalyse-api-not-called",
       "en:forest-footprint-computed",
       "en:forest-footprint-grade-a",
@@ -208,7 +237,9 @@
             "is_fat" : 0,
             "is_water" : 0,
             "negative_points" : 6,
+            "negative_points_max" : 0,
             "positive_points" : 8,
+            "positive_points_max" : 0,
             "proteins" : 2.4,
             "proteins_points" : 1,
             "proteins_value" : 2.4,
