@@ -71,6 +71,7 @@ BEGIN {
 		&display_product
 		&display_product_api
 		&display_product_history
+		&get_language_neutral_link
 		&get_product_history_revisions
 
 		&get_search_field_path_components
@@ -1101,6 +1102,8 @@ sub display_error ($request_ref, $error_message, $status_code) {
 	delete $request_ref->{canon_rel_url};
 	delete $request_ref->{url};
 	delete $request_ref->{current_link};
+	# the language selector of error pages links to the home page of the other languages
+	delete $request_ref->{language_neutral_link};
 
 	my $html = "<p>$error_message</p>";
 	$request_ref->{status_code} = $status_code;
@@ -1557,6 +1560,9 @@ sub display_text_content ($request_ref, $textid, $text_lc, $file) {
 	$request_ref->{content_ref} = \$html;
 	if ($textid ne 'index') {
 		$request_ref->{canon_url} = "/$textid";
+		# text ids are recognized on all language subdomains, and redirected to the translated route
+		# (the home page of the pro platform needs to stay on / to have its product list)
+		$request_ref->{language_neutral_link} = "/$textid" unless $textid eq 'index-pro';
 	}
 
 	display_page($request_ref);
@@ -3130,6 +3136,64 @@ HEADER
 	return;
 }
 
+=head2 _language_neutral_tag_path ($tagtype, $tagid, $tag_prefix)
+
+Return a path for a tag (e.g. /states/en:to-be-completed) that is recognized on all language subdomains:
+the tag type is in English, and the tag id is the canonical tag id (prefixed with its language code for taxonomized tags).
+
+=cut
+
+sub _language_neutral_tag_path ($tagtype, $tagid, $tag_prefix = undef) {
+
+	my $tag_lc = '';
+	if ($tagid =~ /^(\w\w):/) {
+		$tag_lc = "$1:";
+		$tagid = $';
+	}
+	if ($tagid =~ /[^a-zA-Z0-9-]/) {
+		$tagid = URI::Escape::XS::encodeURIComponent($tagid);
+	}
+
+	return "/" . $tag_type_plural{$tagtype}{en} . "/" . ($tag_prefix // '') . $tag_lc . $tagid;
+}
+
+=head2 get_language_neutral_link ($request_ref, $target_lc)
+
+Return a link (path and query parameters, HTML escaped) to the current page that can be used on the subdomain of the $target_lc language,
+so that the language selector can send users to the same page in another language.
+
+The link is set by the functions that display the different types of pages (products, tags, texts..),
+in $request_ref->{language_neutral_link}. The subdomain of the other language then redirects
+to the canonical url of the page in its language.
+
+If the page does not have such a link, or is a text that exists neither in $target_lc nor in English, the home page "/" is returned.
+
+=cut
+
+sub get_language_neutral_link ($request_ref, $target_lc) {
+
+	if (not defined $request_ref->{language_neutral_link}) {
+		return "/";
+	}
+
+	my $textid = $request_ref->{text};
+	if (    (defined $textid)
+		and (not defined $texts{$textid}{$target_lc})
+		and (not defined $texts{$textid}{en}))
+	{
+		return "/";
+	}
+
+	# Do not copy credentials passed in the url to the links
+	local $request_ref->{query_parameters} = join('&',
+		grep {URI::Escape::XS::decodeURIComponent($_) !~ /^(?:user_id|user_session|password)=/}
+			split(/[&;]/, $request_ref->{query_parameters} // ''));
+
+	my $link = $request_ref->{language_neutral_link} . extension_and_query_parameters_to_redirect_url($request_ref);
+
+	return encode_entities($link, '<>&"\'');
+}
+
 =head2 canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref)
 
 This function goes through the tags filters from the request and canonicalizes them.
@@ -3141,6 +3205,8 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 
 	$request_ref->{current_link} = '/facets';
 	$request_ref->{world_current_link} = '/facets';
+	# link to the same page that can be used on another language subdomain (see get_language_neutral_link())
+	$request_ref->{language_neutral_link} = '/facets';
 
 	my $header_meta_noindex = 0;    # Will be set if one of the tags is related to a user
 	my $redirect_to_canonical_url = 0;    # Will be set if one of the tags is not canonical
@@ -3199,6 +3265,9 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 				if $log->is_debug();
 		}
 
+		$request_ref->{language_neutral_link}
+			.= _language_neutral_tag_path($tagtype, $canon_tagid // $new_tagid, $tag_prefix);
+
 		$tag_ref->{canon_tagid} = $canon_tagid;
 		$tag_ref->{new_tagid} = $new_tagid;
 		$tag_ref->{new_tagid_path} = '/facets' . $new_tagid_path;
@@ -3215,6 +3284,7 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 	if (defined $request_ref->{groupby_tagtype}) {
 		$request_ref->{current_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{$lc};
 		$request_ref->{world_current_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{$lc};
+		$request_ref->{language_neutral_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{en};
 	}
 
 	# If the query contained tags in non-canonical form, redirect to the form with the canonical tags
@@ -4787,61 +4857,57 @@ sub add_params_to_query ($params_ref, $query_ref) {
 
 		# Conditions on nutrients
 
-		# e.g. saturated-fat_prepared_serving=<3 , sugars_100g=<=10
-		# 2025/12/1: with the new nutrition schema update, we will remove support for searching nutrients per serving
-		# and we will search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
+		# e.g. sugars_100g=<=10 , or with the operator and the value in the parameter name: sugars_100g<10
+		# 2025/12/1: with the new nutrition schema update, we removed support for searching nutrients per serving
+		# and we search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
 
-		elsif ($field =~ /^(.*?)_(100g)$/) {
+		elsif ($field =~ /^(.*?)_100g([<>].*)?$/s) {
 
 			# We can have multiple conditions, separated with a comma
 			# e.g. sugars_100g=>10,<=20
 
 			my $nutrient = $1;
+			my $conditions = $2 // $params_ref->{$field} // '';
 			$nutrient =~ s/_prepared$//
 				;    # Matching against aggregated set, which will be prepared or as sold depending on category
 
-			my $conditions = $params_ref->{$field};
+			# sugars_100g>=10 is received as a parameter named "sugars_100g>" with the value 10
+			if ($conditions =~ /[<>]$/) {
+				$conditions .= '=' . ($params_ref->{$field} // '');
+			}
 
 			$log->debug("add_params_to_query - nutrient conditions", {field => $field, conditions => $conditions})
 				if $log->is_debug();
 
+			my %mongo_operators = (
+				'<' => '$lt',
+				'<=' => '$lte',
+				'>' => '$gt',
+				'>=' => '$gte',
+			);
+			my $mongo_field = "nutrition.aggregated_set.nutrients.$nutrient.value";
+
 			foreach my $condition (split(/,/, $conditions)) {
 
 				# the field value is a number, possibly preceded by <, >, <= or >=
-
-				my $operator;
-				my $value;
-
-				if ($condition =~ /^(<|>|<=|>=)(\d.*)$/) {
-					$operator = $1;
-					$value = $2;
-				}
-				else {
-					$operator = '=';
-					$value = $params_ref->{$field};
-				}
+				# conditions that are not on a number are ignored
+				next if $condition !~ /^(<=|>=|<|>)?\s*(-?\.?\d.*)$/;
+				my ($operator, $value) = ($1, $2 + 0.0);    # + 0.0 to force scalar to be treated as a number
 
 				$log->debug("add_params_to_query - nutrient condition",
 					{field => $field, condition => $condition, operator => $operator, value => $value})
 					if $log->is_debug();
 
-				my %mongo_operators = (
-					'<' => 'lt',
-					'<=' => 'lte',
-					'>' => 'gt',
-					'>=' => 'gte',
-				);
+				my $mongo_condition = defined $operator ? {$mongo_operators{$operator} => $value} : $value;
 
-				if ($operator eq '=') {
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						= $value + 0.0;    # + 0.0 to force scalar to be treated as a number
+				# If there is more than one condition on the same nutrient, we need to use a $and query:
+				# off-query applies only one operator per field
+				if (defined $query_ref->{$mongo_field}) {
+					push @$and, {$mongo_field => $mongo_condition};
+					$query_ref->{"\$and"} = $and;
 				}
 				else {
-					if (not defined $query_ref->{$field}) {
-						$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"} = {};
-					}
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						{'$' . $mongo_operators{$operator}} = $value + 0.0;
+					$query_ref->{$mongo_field} = $mongo_condition;
 				}
 			}
 		}
@@ -7590,16 +7656,25 @@ sub display_page ($request_ref) {
 		}
 		if (exists $Langs{$olc}) {
 			my $osubdomain = "$request_ref->{cc}-$olc";
+			my $language_neutral_link = get_language_neutral_link($request_ref, $olc);
 			if ($olc eq $country_languages{$request_ref->{cc}}[0]) {
 				$osubdomain = $request_ref->{cc};
 			}
 			if (($olc eq $lc)) {
 				$selected_lang
-					= "<a href=\"" . format_subdomain($osubdomain) . "/\">" . ($Langs{$olc} // $olc) . "</a>\n";
+					= "<a href=\""
+					. format_subdomain($osubdomain)
+					. $language_neutral_link . "\">"
+					. ($Langs{$olc} // $olc)
+					. "</a>\n";
 			}
 			else {
 				$langs
-					.= "<li><a href=\"" . format_subdomain($osubdomain) . "/\">" . ($Langs{$olc} // $olc) . "</a></li>";
+					.= "<li><a href=\""
+					. format_subdomain($osubdomain)
+					. $language_neutral_link . "\">"
+					. ($Langs{$olc} // $olc)
+					. "</a></li>";
 			}
 		}
 	}
@@ -8018,6 +8093,9 @@ JS
 
 	$request_ref->{canon_url} = product_url($product_ref);
 
+	# A product url without the product name is redirected to the canonical url in the language of the subdomain
+	$request_ref->{language_neutral_link} = "/" . $tag_type_singular{products}{en} . "/" . $code;
+
 	if ($lc eq 'en') {
 		$request_ref->{canon_url} = get_world_subdomain() . product_url($product_ref);
 	}
@@ -8041,7 +8119,8 @@ JS
 			or (($titleid eq '') and ((defined $request_ref->{titleid}) and ($request_ref->{titleid} ne ''))))
 		)
 	{
-		$request_ref->{redirect} = $request_ref->{canon_url};
+		# Stay on the current subdomain: in English, canon_url is on the world subdomain
+		$request_ref->{redirect} = product_url($product_ref);
 		$log->debug(
 			"302 redirecting user because titleid is incorrect",
 			{
