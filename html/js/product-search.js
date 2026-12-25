@@ -462,7 +462,9 @@ function display_product_summary(target, product) {
           card_html =
             '<a href="#' +
             panel_element_id +
-            '" onclick="document.getElementById(\'' +
+            '" onclick="$(document.getElementById(\'' +
+            panel_element_id +
+            "')).parents('.accordion-navigation').addClass('active').children('.content').addClass('active'); document.getElementById('" +
             panel_element_id +
             "_content').classList.add('active'); $(document).foundation('equalizer', 'reflow');\"" +
             card_html +

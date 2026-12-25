@@ -22,6 +22,9 @@
     panel             = panels.$panel_id;
     is_card_or_inline = (panel.type == "card") OR (panel.type == "inline");
     has_elements      = panel.elements.defined AND panel.elements.size > 0;
+    is_open           = panel.expanded OR (panel.expand_for == 'large')
+                        OR (panel.type == "card" AND NOT panel.expanded.defined);
+    is_collapsible_card = (panel.type == "card") AND has_elements AND panel.title_element.defined;
     wrapper_name      = is_card_or_inline ? "wrapper_for_card_or_inline" : "wrapper_for_other_types";   %]
 
 	<!-- start templates/[% template.name %] - panel_id: [% panel_id %] -->
@@ -31,7 +34,7 @@
 	   	 <div
 	   	    id="panel_[% panel_id | replace(':','-') %]_content"
 	   	    class="content panel_content[% IF is_card_or_inline %]_[% panel.type %][% END %]
-	   	           [%~ IF (panel.expanded) OR (panel.expand_for == 'large') %] active[% END %]
+	   	           [%~ IF is_open %] active[% END %]
 	   	           [%~ IF panel.expand_for %] expand-for-[% panel.expand_for %][% END %]"
 	   	  >
           [% FOREACH element_ref IN panel.elements %]
@@ -68,14 +71,22 @@
         style="margin-top:0.5rem;margin-bottom:1.5rem;"
     [% END %]
 >
-    [% IF panel.title_element.defined %]
+    [% IF is_collapsible_card %]
+<ul data-accordion class="panel_accordion accordion">
+<li class="accordion-navigation[% IF is_open %] active[% END %]">
+        <a href="#panel_[% panel_id | replace(':','-') %]_content"><h2 class="panel_title_card text-medium">[% panel.title_element.title %]</h2></a>
+    [% ELSIF panel.title_element.defined %]
         [% IF (panel.type == "card") %]
             <h2 class="panel_title_[% panel.type %] text-medium">[% panel.title_element.title %]</h2>
-        [% ELSE %]        
+        [% ELSE %]
             <h3 class="panel_title_[% panel.type %]">[% panel.title_element.title %]</h3>
         [% END %]
     [% END %]
 [% content %]
+    [% IF is_collapsible_card %]
+</li>
+</ul>
+    [% END %]
 </div>
 [% #----------------------------------------------------------------------
    END; # BLOCK wrapper_for_card_or_inline
