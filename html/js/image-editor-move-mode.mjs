@@ -3,9 +3,9 @@ export function setImageMoveMode(canvasHandle, selection, enabled) {
     return false;
   }
 
-  canvasHandle.action = enabled ? 'move' : 'select';
+  canvasHandle.action = enabled ? "move" : "select";
   if (selection) {
-    selection.style.pointerEvents = enabled ? 'none' : '';
+    selection.style.pointerEvents = enabled ? "none" : "";
   }
 
   return enabled;

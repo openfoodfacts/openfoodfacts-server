@@ -18,27 +18,27 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { Map as LeafletMap, Marker, TileLayer } from 'leaflet';
-import { MarkerClusterGroup } from 'leaflet.markercluster';
+import { Map as LeafletMap, Marker, TileLayer } from "leaflet";
+import { MarkerClusterGroup } from "leaflet.markercluster";
 
 function createSafeLink(url, text) {
-  const link = document.createElement('a');
-  link.setAttribute('href', String(url ?? ''));
-  link.textContent = String(text ?? '');
+  const link = document.createElement("a");
+  link.setAttribute("href", String(url ?? ""));
+  link.textContent = String(text ?? "");
 
   return link;
 }
 
 function appendTrustedImage(container, imgHtml, url) {
-  if (imgHtml === null || typeof imgHtml === 'undefined' || imgHtml === '') {
+  if (imgHtml === null || typeof imgHtml === "undefined" || imgHtml === "") {
     return;
   }
 
-  const imageLink = document.createElement('a');
-  imageLink.setAttribute('href', String(url ?? ''));
+  const imageLink = document.createElement("a");
+  imageLink.setAttribute("href", String(url ?? ""));
   imageLink.innerHTML = String(imgHtml);
   container.appendChild(imageLink);
-  container.appendChild(document.createElement('br'));
+  container.appendChild(document.createElement("br"));
 }
 
 // Server sends `origins` as an array of plain-text lines (see
@@ -50,25 +50,25 @@ function appendOrigins(container, origins) {
   }
 
   lines.forEach((line) => {
-    if (line === null || typeof line === 'undefined' || line === '') {
+    if (line === null || typeof line === "undefined" || line === "") {
       return;
     }
 
     container.appendChild(document.createTextNode(String(line)));
-    container.appendChild(document.createElement('br'));
+    container.appendChild(document.createElement("br"));
   });
 }
 
 function createPopupContent(pointer) {
-  const container = document.createElement('div');
+  const container = document.createElement("div");
 
-  container.appendChild(createSafeLink(pointer.url, pointer.product_name ?? ''));
-  container.appendChild(document.createElement('br'));
+  container.appendChild(createSafeLink(pointer.url, pointer.product_name ?? ""));
+  container.appendChild(document.createElement("br"));
 
-  const brands = document.createElement('span');
-  brands.textContent = String(pointer.brands ?? '');
+  const brands = document.createElement("span");
+  brands.textContent = String(pointer.brands ?? "");
   container.appendChild(brands);
-  container.appendChild(document.createElement('br'));
+  container.appendChild(document.createElement("br"));
 
   appendTrustedImage(container, pointer.img, pointer.url);
 
@@ -80,9 +80,9 @@ function createPopupContent(pointer) {
 export function displayMap(containerId, pointers) {
   const map = new LeafletMap(containerId, { maxZoom: 12 });
 
-  const tileLayer = new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const tileLayer = new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   });
   tileLayer.addTo(map);
 
