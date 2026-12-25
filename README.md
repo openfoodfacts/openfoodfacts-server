@@ -79,7 +79,7 @@ Visit the [website](https://world.openfoodfacts.org) for more info.
 - [P1 candidates](https://github.com/openfoodfacts/openfoodfacts-server/issues?q=is%3Aopen%20label%3A%22%F0%9F%8E%AF%20P1%20candidate%22%20)
 <br><br>
 ## How do I get started?
-- Join us on Slack at <https://openfoodfacts.slack.com/> in the channels: `#api`, `#productopener`, `#dev`.
+- Join us on Slack at <https://slack.openfoodfacts.org/> in the channels: `#api`, `#productopener`, `#dev`.
 - Open Food Facts API documentation:
   - [Introduction to the API](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) and links to the full reference ([source](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/docs/api))
 - Developer documentation:
@@ -123,7 +123,7 @@ In particular, you can [help with issues on the new design](https://github.com/o
 **For most contributors using Docker (recommended):**  
 You don't need to run any npm commands manually! When you run `make up`, a container called `dynamicfront` automatically handles building and watching your frontend assets (CSS, JS, and icons).
 
-For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/explain-frontend-build-scripts.md).
+For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/dev/explain-frontend-build-scripts.md).
 
 <br><br>
 ## Who do I talk to?
