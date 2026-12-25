@@ -1,0 +1,117 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "26036",
+         "ecobalyse_proxy_id" : "cacf491b-5529-4e0c-af3f-75ab1d007659",
+         "ecobalyse_proxy_name" : "Poissons ingrédients secondaires Origine Inconnue",
+         "id" : "en:salmon-fillet",
+         "is_in_taxonomy" : 1,
+         "percent" : 97,
+         "percent_estimate" : 97,
+         "percent_max" : 97,
+         "percent_min" : 97,
+         "text" : "Laxfilé",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 3,
+         "percent_max" : 3,
+         "percent_min" : 3,
+         "text" : "salt",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "ingredients" : [],
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0,
+         "percent_max" : 0,
+         "percent_min" : 0,
+         "text" : "socker",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "sv:Energidryck",
+         "is_in_taxonomy" : 0,
+         "percent_estimate" : 0,
+         "percent_max" : 0,
+         "percent_min" : 0,
+         "text" : "Energidryck"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:salmon-fillet"
+      ],
+      "en:non-vegetarian" : [
+         "en:salmon-fillet"
+      ],
+      "en:vegan-status-unknown" : [
+         "sv:Energidryck"
+      ],
+      "en:vegetarian-status-unknown" : [
+         "sv:Energidryck"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "sv",
+   "ingredients_n" : 4,
+   "ingredients_n_tags" : [
+      "4",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:salmon-fillet",
+      "en:salt",
+      "en:sugar",
+      "sv:Energidryck"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:salmon-fillet",
+      "en:salmon",
+      "en:fish",
+      "en:oily-fish",
+      "en:salt",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "sv:Energidryck"
+   ],
+   "ingredients_text" : "Laxfilé 97%, salt, socker*. Enstaka ben kan förekomma. Kan innehålla spår av nötter (inga jordnötter). *Ursprung: Sverige. Fött, uppfött och slaktat i Sverige. Förpackad i en skyddande atmosfär. Förvaras svalt och torrt. Bäst före: se botten. Nettovikt: 250 g. Näringsvärde per 100 g. Energi 195 kJ, varav mättat fett 1,5 g, Energidryck.",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 97,
+   "ingredients_with_unspecified_percent_n" : 2,
+   "ingredients_with_unspecified_percent_sum" : 3,
+   "ingredients_without_ciqual_codes" : [
+      "sv:Energidryck"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "sv:Energidryck"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 3,
+   "lc" : "sv",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 1
+}
