@@ -526,4 +526,67 @@ is(
 is(product_titleid({code => '7290098414916', product_name => 'a' x 199, brands => 'bb'}),
 	'a' x 199, 'trailing hyphen after truncation is stripped from titleid');
 
+# Test is_owner_field, skip_protected_field, and API v3 protected field handling
+use ProductOpener::APIProductWrite qw/skip_protected_field/;
+
+my $owner_product_ref = {
+	code => '1234567890123',
+	ingredients_text_fr => 'Eau, sucre',
+	owner_fields => {
+		'ingredients_text_fr' => 1620000000,
+		'abbreviated_product_name' => 1620000000,
+		'quantity' => 1620000000,
+	},
+};
+
+is(is_owner_field($owner_product_ref, 'ingredients_text_fr'), 1, 'is_owner_field detects exact localized owner field');
+is(is_owner_field($owner_product_ref, 'abbreviated_product_name'), 1, 'is_owner_field detects exact base owner field');
+is(is_owner_field($owner_product_ref, 'abbreviated_product_name_de'),
+	0, 'is_owner_field does not block other languages when only base field is owned');
+is(is_owner_field($owner_product_ref, 'quantity'), 1, 'is_owner_field detects simple owner field');
+is(is_owner_field($owner_product_ref, 'product_name'), 0, 'is_owner_field returns 0 for non-owner field');
+
+is(skip_protected_field($owner_product_ref, 'ingredients_text_fr', 0),
+	1, 'skip_protected_field skips owner field for regular user');
+is(skip_protected_field($owner_product_ref, 'ingredients_text_fr', 1),
+	0, 'skip_protected_field allows owner field for moderator');
+
+my $v3_response_ref = {warnings => [], errors => []};
+ProductOpener::APIProductWrite::update_product_fields(
+	{
+		moderator => 0,
+		body_json => {
+			product => {
+				'ingredients_text_fr' => 'Modified',
+				"ingredients_text_fr\n" => 'Bypassed',
+			},
+		},
+	},
+	$owner_product_ref,
+	$v3_response_ref
+);
+is($owner_product_ref->{ingredients_text_fr},
+	'Eau, sucre', 'API v3 skips protected field and rejects trailing-newline key');
+is(
+	[map {$_->{message}{id}} @{$v3_response_ref->{warnings}}],
+	['field_protected_by_producer', 'unrecognized_field'],
+	'API v3 emits field_protected_by_producer and unrecognized_field warnings'
+);
+
+my $v3_mod_response_ref = {warnings => [], errors => []};
+ProductOpener::APIProductWrite::update_product_fields(
+	{
+		moderator => 1,
+		body_json => {
+			product => {
+				'ingredients_text_fr' => 'Moderator update',
+			},
+		},
+	},
+	$owner_product_ref,
+	$v3_mod_response_ref
+);
+is($owner_product_ref->{ingredients_text_fr}, 'Moderator update', 'API v3 allows moderator to update protected field');
+is($v3_mod_response_ref->{warnings}, [], 'API v3 emits no warnings when moderator updates protected field');
+
 done_testing();

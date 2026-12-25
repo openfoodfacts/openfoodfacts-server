@@ -47,6 +47,7 @@ BEGIN {
 		&get_initialized_response
 		&add_warning
 		&add_error
+		&add_localized_messages_to_api_response
 		&process_api_request
 		&read_request_body
 		&decode_json_request_body
