@@ -114,7 +114,7 @@ Use `exit` to exit the container.
 
 In the dev environment, any code change to the local directory will be written 
 to the container. That said, some code changes require a restart of the `backend` 
-container, or rebuilding the NPM assets.
+container, or rebuilding the npm assets.
 
 
 ## Getting away from make up
