@@ -190,8 +190,8 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
 #
 # To update cpm, bump both arguments at once, and keep the hash that the pinned commit serves:
 #   curl -fsSL https://raw.githubusercontent.com/skaji/cpm/<commit>/cpm | sha256sum
-ARG CPM_COMMIT=1e93312a5e801b1f3a27182309a8e62c16e9d7c5
-ARG CPM_SHA256=2e7cdae8f84a673384d40e2486aa236955b7f69547d66f9920564c05b330f9e0
+ARG CPM_COMMIT=v1.1.7
+ARG CPM_SHA256=7375479d039ed1fc97e79e6a333b72e5536247d6fd52ca7e2aac16b0142da959
 RUN curl -fsSL "https://raw.githubusercontent.com/skaji/cpm/${CPM_COMMIT}/cpm" -o /tmp/cpm && \
     echo "${CPM_SHA256}  /tmp/cpm" >/tmp/cpm.sha256 && \
     sha256sum -c /tmp/cpm.sha256 && \
