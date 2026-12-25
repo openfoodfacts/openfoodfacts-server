@@ -354,6 +354,51 @@ is(
 	"don't add brand when already in product name"
 );
 
+is(
+	product_name_brand(
+		{
+			brands => '',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when brands is empty"
+);
+
+is(
+	product_name_brand(
+		{
+			brands => '   ',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when brands is whitespace only"
+);
+
+is(
+	product_name_brand(
+		{
+			brands => ', Foo',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when first brand is empty"
+);
+
+is(
+	product_name_brand_quantity(
+		{
+			brands => '',
+			product_name => 'Light & Free SKYR A BOIRE',
+			quantity => '',
+		}
+	),
+	'Light & Free SKYR A BOIRE',
+	"don't add trailing dash when brands and quantity are empty"
+);
+
 is(product_id_from_path("$BASE_DIRS{PRODUCTS}/123/456/789/product"), "123456789");
 
 # Test is_valid_code()
@@ -460,5 +505,25 @@ foreach my $test_ref (@uploaded_images_misc_tags_tests) {
 	is([grep {/^en:number-of-uploaded-images-/} @{$product_ref->{states_tags}}],
 		[], 'uploaded image count tags are not exposed as product states');
 }
+
+# Test product_titleid and product_url length capping
+is(product_titleid({code => '7290098414916'}), '', 'empty product name and brand yields empty titleid');
+is(product_url({code => '7290098414916'}), '/product/7290098414916', 'product_url omits slug when titleid is empty');
+is(product_titleid({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'nutella-ferrero', 'normal product name and brand are kept intact in titleid');
+is(
+	product_url({code => '7290098414916', product_name => 'Nutella', brands => 'Ferrero'}),
+	'/product/7290098414916/nutella-ferrero',
+	'normal product_url includes full titleid'
+);
+is(product_titleid({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'z' x 200, 'overlong product titleid is truncated to 200 characters');
+is(
+	product_url({code => '7290098414916', product_name => 'z' x 5000, brands => 'b'}),
+	'/product/7290098414916/' . ('z' x 200),
+	'product_url truncates overlong slug to 200 characters'
+);
+is(product_titleid({code => '7290098414916', product_name => 'a' x 199, brands => 'bb'}),
+	'a' x 199, 'trailing hyphen after truncation is stripped from titleid');
 
 done_testing();
