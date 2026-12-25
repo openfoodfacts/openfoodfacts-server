@@ -123,7 +123,7 @@ In particular, you can [help with issues on the new design](https://github.com/o
 **For most contributors using Docker (recommended):**  
 You don't need to run any npm commands manually! When you run `make up`, a container called `dynamicfront` automatically handles building and watching your frontend assets (CSS, JS, and icons).
 
-For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/explain-frontend-build-scripts.md).
+For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/dev/explain-frontend-build-scripts.md).
 
 <br><br>
 ## Who do I talk to?
