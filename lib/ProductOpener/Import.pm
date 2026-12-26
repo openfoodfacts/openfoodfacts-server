@@ -1360,11 +1360,10 @@ sub import_tags_sources_fields (
 			}
 
 			# We should also have a last_updated_t field
-			my $last_updated_t = $imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"};
-			# Convert it to a number
-			if (defined $last_updated_t) {
-				$last_updated_t += 0;
-			}
+			# Convert it to an integer. A value that is not a number (e.g. "2025-06-01") is treated
+			# like an empty value (undef), so that the current time is used instead.
+			my $last_updated_t
+				= get_integer_timestamp($imported_product_ref->{"tags_sources.${tags_field}.${source}.last_updated_t"});
 
 			$log->debug(
 				"importing tags_sources field",

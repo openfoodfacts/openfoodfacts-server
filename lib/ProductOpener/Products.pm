@@ -107,6 +107,7 @@ BEGIN {
 		&product_data_is_protected
 
 		&make_sure_numbers_are_stored_as_numbers
+		&get_integer_timestamp
 		&change_product_code
 		&change_product_type
 
@@ -189,6 +190,64 @@ use GS1::SyntaxEngine::FFI::GS1Encoder;
 
 =head1 FUNCTIONS
 
+=head2 get_integer_timestamp ( $value )
+
+Returns C<$value> as an integer number of seconds (fractional seconds are dropped),
+so that MongoDB stores it as an integer and not as a double.
+C<$value> can be a number or a string containing a number (e.g. "1794920930.75").
+
+Returns undef if C<$value> is undefined, a reference, or not a usable number
+(e.g. "", "2025-06-01", NaN, infinity, or a number too large for a 64-bit integer).
+
+=cut
+
+sub get_integer_timestamp ($value) {
+	return if (not defined $value) or ref($value) or (not looks_like_number($value));
+
+	my $integer_value = int($value);
+	# int() leaves NaN, infinity and numbers beyond the 64-bit integer range as floats.
+	# Check a copy (sprintf), as using $integer_value as a string could make MongoDB store it as a string.
+	return if sprintf("%s", $integer_value) !~ /\A-?\d+\z/;
+
+	return $integer_value;
+}
+
+=head2 make_sure_timestamps_are_stored_as_integers ( $data_ref )
+
+Goes through C<$data_ref> and all the hashes and arrays it contains,
+and turns the value of every hash key ending with C<_t> (e.g. last_modified_t,
+images.uploaded.1.uploaded_t, sources.0.import_t) into an integer.
+
+Fields ending with C<_t> are Unix timestamps in seconds (see issue #15719).
+Values that are not numbers are left unchanged.
+
+=cut
+
+sub make_sure_timestamps_are_stored_as_integers ($data_ref) {
+
+	if (ref($data_ref) eq 'HASH') {
+		foreach my $key (keys %$data_ref) {
+			my $value = $data_ref->{$key};
+			if (ref($value)) {
+				make_sure_timestamps_are_stored_as_integers($value);
+			}
+			elsif ($key =~ /_t\z/) {
+				my $integer_value = get_integer_timestamp($value);
+				if (defined $integer_value) {
+					$data_ref->{$key} = $integer_value;
+				}
+			}
+		}
+	}
+	elsif (ref($data_ref) eq 'ARRAY') {
+		foreach my $item (@$data_ref) {
+			make_sure_timestamps_are_stored_as_integers($item);
+		}
+	}
+
+	return;
+}
+
 =head2 make_sure_numbers_are_stored_as_numbers ( PRODUCT_REF )
 
 C<make_sure_numbers_are_stored_as_numbers()> forces numbers contained in the product data to be stored
@@ -224,6 +283,9 @@ sub make_sure_numbers_are_stored_as_numbers ($product_ref) {
 			}
 		}
 	}
+
+	# Timestamps (fields ending with _t, including in nested structures) must be integers
+	make_sure_timestamps_are_stored_as_integers($product_ref);
 
 	# Make sure product _id and code are saved as string and not a number
 	# see bug #1077 - https://github.com/openfoodfacts/openfoodfacts-server/issues/1077
@@ -1633,7 +1695,7 @@ sub store_product ($user_id, $product_ref, $comment, $client_id = undef) {
 	$product_ref->{popularity_key} += 0;
 	$product_ref->{rev} += 0;
 
-	# make sure nutrient values are numbers
+	# make sure nutrient values are numbers, and timestamps (fields ending with _t) are integers
 	make_sure_numbers_are_stored_as_numbers($product_ref);
 
 	$change_ref = $changes_ref->[-1];

@@ -739,6 +739,8 @@ foreach my $code (@sorted_codes) {
 			else {
 				print "updating scan count for $code\n";
 				$product_ref->{last_updated_t} = time() + 0;
+				# this path bypasses store_product(): make sure timestamps (_t fields) are stored as integers
+				ProductOpener::Products::make_sure_numbers_are_stored_as_numbers($product_ref);
 				store_object("$BASE_DIRS{PRODUCTS}/$path/product", $product_ref);
 				get_products_collection()->replace_one({"_id" => $product_ref->{_id}}, $product_ref, {upsert => 1});
 				push_product_update_to_redis($product_ref, {"userid" => 'scanbot', "comment" => $year}, "updated");
