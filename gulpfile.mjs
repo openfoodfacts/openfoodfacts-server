@@ -32,7 +32,7 @@ const jsSrc = [
   "./html/js/external-knowledge-panels.js",
   "./html/js/matomo-events.js",
   "./html/js/image-editor.js",
-  "./html/js/image-editor-move-mode.mjs",
+  "./html/js/image-editor-move-mode.js",
   "./html/js/image-editor-selection.js",
 ];
 
