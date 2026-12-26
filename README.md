@@ -115,7 +115,7 @@ You can help translate the Open Food Facts web version and the app at:
 <br><br>
 ## Helping with HTML and CSS
 
-We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/master/templates) Product Opener, we use Gulp and NPM, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
+We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/master/templates) Product Opener, we use Gulp and npm, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
 In particular, you can [help with issues on the new design](https://github.com/openfoodfacts/openfoodfacts-server/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22%F0%9F%8E%A8%20New%20design%22).
 
 ### Frontend Build Scripts

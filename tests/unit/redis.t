@@ -65,9 +65,10 @@ subtest 'user registration from redis to minion' => sub {
 				bless $self, shift;
 				return $self;
 			},
-			'find_user_by_username' => sub {
+			'find_user_by_username' => sub ($self, $userid) {
 				++$find_user_by_username_called;
-				return {};
+				# Keycloak returns the user id: without it, the preferences would be stored without a user id
+				return {userid => $userid};
 			}
 		]
 	);
