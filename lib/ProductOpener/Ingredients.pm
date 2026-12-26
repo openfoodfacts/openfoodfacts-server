@@ -6556,6 +6556,39 @@ sub normalize_additives_enumeration ($ingredients_lc, $enumeration) {
 	return join(", ", map {"E" . $_} @list);
 }
 
+=head2 add_e_to_known_additive_numbers ($list, $separators_regexp)
+
+Adds an E before each number of a list of additive numbers written without E or INS,
+e.g. "330 & 331(iii)" -> "E330, E331(iii)", so that the rest of the parsing reads them as additives.
+
+A number gets an E only if E + number is an additive of the additives taxonomy (e.g. en:e330).
+
+The separators between the numbers (matched by $separators_regexp: commas, "&", "/" or "and")
+all become ", ": "E508&E412" would be read as one unknown ingredient.
+
+=head3 Return value
+
+The list with the E added.
+
+=cut
+
+sub add_e_to_known_additive_numbers ($list, $separators_regexp) {
+
+	my $add_e_if_known_additive = sub ($number) {
+		if (exists_taxonomy_tag("additives", "en:e" . lc($number))) {
+			return "E" . $number;
+		}
+		return $number;
+	};
+
+	# a number with an optional letter (150d, 472e), not part of a longer word or number
+	$list =~ s/(?<![\w.])(\d{3,4}[a-h]?)(?![\w.])/$add_e_if_known_additive->($1)/eig;
+
+	$list =~ s/$separators_regexp/, /g;
+
+	return $list;
+}
+
 sub normalize_vitamin ($lc, $a) {
 
 	$log->debug("normalize vitamin", {vitamin => $a}) if $log->is_debug();
@@ -9209,6 +9242,28 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		. '|[1-9][ab])\s+'
 		. $quantity_with_unit_regexps{$ingredients_lc}
 		. '(*SKIP)(*F)|';
+
+	# Additive numbers without E or INS, in brackets right after an additive class,
+	# as on labels from India, Australia and Hong Kong:
+	# "acidity regulators (330, 331(iii))" -> "acidity regulators (E330, E331(iii))"
+	# "raising agents [503(ii) & 500(ii)]" -> "raising agents [E503(ii), E500(ii)]"
+	# Without the E, the numbers are dropped or read as unknown ingredients ("ii").
+	# Only brackets with nothing but additive numbers are changed, so "(330 g)" or "(12%)" are kept.
+	if (defined $additives_classes_regexps{$ingredients_lc}) {
+		my $bare_additive_number = '\d{3,4}[a-h]?(?:\s*\(\s*(?:' . $roman_numerals . ')\s*\))?';
+		my $bare_additive_numbers_separator = '\s*(?:,|&|/|' . $and . ')\s*';
+		my $separators_regexp = compiled_regexp($bare_additive_numbers_separator);
+		my $class_with_bare_additive_numbers_regexp
+			= compiled_regexp('\b('
+				. $additives_classes_regexps{$ingredients_lc}
+				. ')(\s*[\(\[])(\s*'
+				. $bare_additive_number . '(?:'
+				. $bare_additive_numbers_separator
+				. $bare_additive_number
+				. ')*\s*)(?=[\)\]])');
+		$text
+			=~ s/$class_with_bare_additive_numbers_regexp/$1 . $2 . add_e_to_known_additive_numbers($3, $separators_regexp)/eg;
+	}
 
 	# colorants alimentaires E (124,122,133,104,110)
 	my $additivesregexp;

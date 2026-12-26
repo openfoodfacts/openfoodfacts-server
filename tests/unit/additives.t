@@ -477,6 +477,16 @@ my @tests = (
 		}
 	],
 
+	# Products in India list additive numbers without E, with variants like 500(ii)
+	[
+		'en-india-numbers-no-e',
+		{
+			lc => "en",
+			ingredients_text =>
+				"wheat flour, sugar, raising agents [503(ii), 500(ii)], humectant (451(i)), acidity regulators (330 & 331), emulsifier (471)"
+		}
+	],
+
 	# Test sugars, glycerol, xanthane
 	[
 		'fr-sugars-glycerol-xanthane',
