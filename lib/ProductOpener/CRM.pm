@@ -114,10 +114,20 @@ sub sync_org_with_crm($org_ref, $salesperson_user_id) {
 		my $partner_id;
 		if (defined $main_contact_user) {
 			my $user_ref = retrieve_user_preferences($main_contact_user);
-			$partner_id = $user_ref->{crm_user_id} // find_or_create_contact($user_ref);
-			defined $partner_id or die "Failed to get contact";
-			$user_ref->{crm_user_id} = $partner_id;
-			store_user_preferences($user_ref);
+			if (defined $user_ref) {
+				$partner_id = $user_ref->{crm_user_id} // find_or_create_contact($user_ref);
+				defined $partner_id or die "Failed to get contact";
+				$user_ref->{crm_user_id} = $partner_id;
+				store_user_preferences($user_ref);
+			}
+			else {
+				# The user was deleted or renamed: sync the company without a main contact,
+				# instead of creating a contact for nobody and storing it in the preferences file ".sto"
+				$log->warn(
+					"the main contact of the org has no user preferences, it is not added to the CRM",
+					{org_id => $org_ref->{org_id}, main_contact => $main_contact_user}
+				) if $log->is_warn();
+			}
 		}
 
 		my $company_id = find_or_create_company($org_ref, $partner_id);
@@ -141,7 +151,7 @@ sub sync_org_with_crm($org_ref, $salesperson_user_id) {
 
 		# also, add the other members to the CRM, in the company
 		foreach my $user_id (keys %{$org_ref->{members}}) {
-			if ($user_id ne $main_contact_user) {
+			if ((not defined $main_contact_user) or ($user_id ne $main_contact_user)) {
 				add_user_to_company($user_id, $org_ref->{crm_org_id});
 			}
 		}
@@ -354,6 +364,20 @@ sub find_or_create_company($org_ref, $contact_id = undef) {
 	return $company_id;
 }
 
+=head2 _get_main_contact_crm_id ($org_ref)
+
+Return the CRM contact id of the main contact of an org, or undef if the org has no main contact,
+if the main contact has no user preferences (deleted or renamed user), or if it has no CRM contact yet.
+
+=cut
+
+sub _get_main_contact_crm_id ($org_ref) {
+	return if not defined $org_ref->{main_contact};
+	my $user_ref = retrieve_user_preferences($org_ref->{main_contact});
+	return if not defined $user_ref;
+	return $user_ref->{crm_user_id};
+}
+
 =head2 link_org_with_company ($org_ref, $company_id)
 
 Set the off_org field of a contact to the org_id  
@@ -371,7 +395,7 @@ Set the off_org field of a contact to the org_id
 =cut
 
 sub link_org_with_company($org_ref, $company_id) {
-	my $user_ref = retrieve_user_preferences($org_ref->{main_contact});
+	my $main_contact_crm_id = _get_main_contact_crm_id($org_ref);
 	my $country_id = _get_country_id($org_ref->{country});
 	my $req = make_odoo_request(
 		'res.partner',
@@ -384,7 +408,7 @@ sub link_org_with_company($org_ref, $company_id) {
 				phone => $org_ref->{commercial_service}{phone},
 				email => $org_ref->{commercial_service}{email},
 				website => $org_ref->{link},
-				x_off_main_contact => $user_ref->{crm_user_id},
+				$main_contact_crm_id ? (x_off_main_contact => $main_contact_crm_id) : (),
 				$country_id ? (country_id => $country_id) : ()
 			}
 		]
@@ -477,8 +501,6 @@ the id of the created company
 =cut
 
 sub create_company ($org_ref) {
-	my $main_contact_user_ref = retrieve_user_preferences($org_ref->{main_contact});
-
 	my $company = {
 		name => $org_ref->{name},
 		phone => $org_ref->{commercial_service}{phone},
@@ -487,8 +509,12 @@ sub create_company ($org_ref) {
 		category_id => [$crm_data->{category}{Producer}],    # "Producer" category id in Odoo
 		is_company => 1,
 		x_off_org_id => $org_ref->{org_id},
-		x_off_main_contact => $main_contact_user_ref->{crm_user_id},
 	};
+
+	my $main_contact_crm_id = _get_main_contact_crm_id($org_ref);
+	if (defined $main_contact_crm_id) {
+		$company->{x_off_main_contact} = $main_contact_crm_id;
+	}
 
 	my $country_id = _get_country_id($org_ref->{country});
 	if (defined $country_id) {
@@ -585,12 +611,19 @@ side effect: update user_ref with the corresponding CRM contact_id
 
 =head3 Return values
 
-the contact_id, undef if an error occurred while getting the contact_id
+the contact_id, undef if the user has no user preferences or if an error occurred while getting the contact_id
 
 =cut
 
 sub add_user_to_company($user_id, $company_id) {
 	my $user_ref = retrieve_user_preferences($user_id);
+	if (not defined $user_ref) {
+		# The user was deleted or renamed: do not create a contact for nobody
+		$log->warn("the user has no user preferences, it is not added to the CRM company",
+			{user_id => $user_id, company_id => $company_id})
+			if $log->is_warn();
+		return;
+	}
 	my $contact_id = find_contact($user_ref);
 	if (not defined $contact_id) {
 		$contact_id = create_contact($user_ref);
@@ -606,6 +639,8 @@ sub add_user_to_company($user_id, $company_id) {
 
 sub remove_user_from_company($user_id, $company_id) {
 	my $user_ref = retrieve_user_preferences($user_id);
+	# The user was deleted or renamed, or was never linked to a CRM contact: nothing to unlink
+	return if (not defined $user_ref) or (not defined $user_ref->{crm_user_id});
 	my $req = make_odoo_request('res.partner', 'write',
 		[[$company_id], {child_ids => [[$commands{unlink}, $user_ref->{crm_user_id}]]}]);
 	my $result = make_odoo_request('res.partner', 'write', [[$user_ref->{crm_user_id}], {parent_id => 0}]);
