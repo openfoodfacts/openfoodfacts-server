@@ -24,6 +24,8 @@
     - ./debug:/mnt/podata/debug/
     # sftp folder for the pro platform
     - ./sftp:/mnt/podata/sftp/
+    # Legacy products folder
+    - products:/mnt/podata/products-old # .sto
   extra_hosts:
     # Allow the containers to connect to the host when using Linux.
     # This is needed to access other services that are running outside of Docker
@@ -125,7 +127,6 @@ services:
 volumes:
   html_data:
   other_servers:
-  products:
   icons_dist:
   js_dist:
   css_dist:
@@ -144,6 +145,7 @@ volumes:
   product_images:
     name: ${PO_COMMON_PREFIX:-}${PO_AGENT_PREFIX:-}po_off_product_images
   podata:
+  products:
 
 networks:
   # this is a specific network to enable pro platform to join the postgres db
