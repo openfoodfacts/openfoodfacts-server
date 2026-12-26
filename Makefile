@@ -474,6 +474,7 @@ integration_test: create_folders
 brands_sort_test:
 	@echo "🥫 checking order of brands.txt"
 	@diff -u <(git grep -ih '^xx:' taxonomies/brands.txt) <(git grep -ih '^xx:' taxonomies/brands.txt|LANG='C.UTF-8' sort -bf)
+	@diff -u <(git grep -ih '^xx:' taxonomies/beauty/brands.txt) <(git grep -ih '^xx:' taxonomies/beauty/brands.txt|LANG='C.UTF-8' sort -bf)
 	@echo "🥫 brands.txt ordered as expected"
 
 # stop all tests dockers
