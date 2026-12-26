@@ -1213,6 +1213,12 @@ Nutrient id
 
 =head4 unit
 
+=head3 Return values
+
+Returns undef on success, or a hash reference describing the validation error
+(C<{message =E<gt> {id =E<gt> ...}, field =E<gt> "nutrient"|"unit", value =E<gt> ...}>)
+when the nutrient id or unit is not recognized.
+
 =cut
 
 sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $source, $preparation, $per, $nid, $modifier,
@@ -1237,7 +1243,11 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 		$log->error("assign_nutrient_modifier_value_string_and_unit: nutrient does not exist in the nutrients taxonomy",
 			{nutrient_id => $nutrient_id, nid => $nid})
 			if $log->is_error();
-		return;
+		return {
+			message => {id => "unknown_nutrient"},
+			field => "nutrient",
+			value => $nid,
+		};
 	}
 
 	normalize_nutrient_value_string_and_modifier(\$value_string, \$modifier);
@@ -1248,8 +1258,6 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 	if ((defined $modifier) and ($modifier eq '')) {
 		$modifier = undef;
 	}
-
-	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "modifier", $modifier);
 
 	if ((defined $value_string) and ($value_string eq '')) {
 		$value_string = undef;
@@ -1285,19 +1293,23 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 					last;
 				}
 			}
-			# If we did not recognize the unit, add an error and skip the value
+			# If we did not recognize the unit, return an error and skip the value without mutating the input set
 			if (not $recognized_unit) {
-				# FIXME: for API v3, we need to return an error to the caller
 				$log->error("assign_nutrient_modifier_value_string_and_unit: unrecognized unit",
 					{unit => $unit, nid => $nid})
 					if $log->is_error();
-				return;
+				return {
+					message => {id => "unrecognized_value"},
+					field => "unit",
+					value => $unit,
+				};
 			}
 		}
 
 		$value = convert_string_to_number($value_string);
 	}
 
+	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "modifier", $modifier);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "value_string", $value_string);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "value", $value);
 	deep_set($input_sets_hash_ref, $source, $preparation, $per, "nutrients", $nid, "unit", $unit);
@@ -2115,8 +2127,24 @@ sub assign_nutrition_values_from_request_object ($request_ref, $product_ref) {
 								);
 								next;
 							}
-							assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source, $preparation,
-								$per, $nid, $modifier, $value_string, $unit);
+							my $error_ref
+								= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source,
+								$preparation, $per, $nid, $modifier, $value_string, $unit);
+							if (defined $error_ref) {
+								my $field_id = "nutrition.inputs_sets[$input_set_index].nutrients.$nid";
+								if ($error_ref->{field} eq "unit") {
+									$field_id .= ".unit";
+								}
+								add_error(
+									$response_ref,
+									{
+										message => $error_ref->{message},
+										field => {id => $field_id, value => $error_ref->{value}},
+										impact => {id => "nutrient_ignored"},
+									},
+									200
+								);
+							}
 
 						}
 					}
