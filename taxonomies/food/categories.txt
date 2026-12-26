@@ -1492,6 +1492,7 @@ fr: Boissons
 he: משקאות
 hr: Pića, piće
 hu: Italok
+id: Minuman
 it: Bevande
 ja: 飲料
 ko: 음료
@@ -1510,7 +1511,7 @@ sk: Nápoje
 sl: Pijače
 sv: Dryckor, Dricka, Dryck, Drycker
 th: เครื่องดื่ม
-tr: İçecekler
+tr: İçecekler, İçecek
 uk: Напої
 zh: 饮料, 飲品
 default_nutrition_as_sold_per:en: 100ml
@@ -12848,6 +12849,7 @@ fr: Eaux minérales, eau minérale, Eau minérale en bouteille
 he: מים מינרליים
 hr: mineralne vode, mineralna voda
 hu: Ásványvizek, Ásványvíz, Palackos ásványvíz
+id: Air mineral
 it: Acque minerali, acqua minerale
 ja: ミネラルウォーター, 鉱泉水
 lt: Mineralinis vanduo
@@ -12856,6 +12858,7 @@ pl: Woda mineralna
 pt: Água Mineral
 ru: Минеральная вода, Минеральные воды, Минералка
 sv: Mineralvatten
+tr: Maden suları, Maden suyu
 zh: 矿泉水, 矿物质水
 # In case we want to re-add granularity: https://github.com/openfoodfacts/openfoodfacts-server/pull/4336/files
 ciqual_food_code:en: 18044
@@ -34890,6 +34893,7 @@ fr: Pains, pain
 he: לחמים
 hr: kruhovi, kruh
 hu: Kenyerek
+id: Roti
 it: Pani, Pane
 ja: パン
 lt: Duona, Duonos
@@ -36568,16 +36572,16 @@ fr: Pain ukrainien nouveau
 nl: Nieuwe Oekraïense broden
 
 < en: Breads
-en: Sliced breads, sandwich breads, Sandwich loaf, sandwich loaves, soft breads
+en: Club sandwich breads, Sliced breads, sandwich breads, Sandwich loaf, sandwich loaves, soft breads
 bg: Нарязан хляб
 ca: Pa de motlle
-da: Skiveskårne brød, Brød i skiver
-de: geschnittenes Brot
+da: Toastbrød
+de: Toastbrote, Toastbrot
 es: Panes de molde
-fi: viipaloidut leivät
+fi: Paahtoleivät, paahtoleipä
 fr: Pains de mie, pain de mie
-hr: Narezani kruhovi
-hu: Szeletelt kenyerek
+hr: Tost-kruhovi, tost-kruh
+hu: Toastkenyerek, toastkenyér
 it: Pancarré
 lt: Pjaustytos duonos, sumuštinių duonos, sumuštinių kepalas, sumuštinių kepalai, minkšta duona
 nl: Gesneden broden
@@ -36592,8 +36596,8 @@ ciqual_food_name:en: Sandwich loaf, prepacked
 ciqual_food_name:fr: Pain de mie blanc, préemballé
 wikidata:en: Q134152
 
-< en: Sliced breads
-en: Sliced breads without crust, English bread without crust, Sandwich loaf without crust
+< en: Club sandwich breads
+en: Club sandwich bread without crust, Sliced breads without crust, English bread without crust, Sandwich loaf without crust
 da: Skiveskårne brød uden skorpe
 de: Brot ohne Kruste
 es: Pan inglés sin corteza, Pan de molde sin corteza
@@ -36607,9 +36611,9 @@ ciqual_food_code:en: 7201
 ciqual_food_name:en: Sandwich loaf, crustless, prepacked
 ciqual_food_name:fr: Pain de mie blanc, sans croûte, préemballé
 
+< en: Club sandwich breads
 < en: Multigrain breads
-< en: Sliced breads
-en: Multigrain sliced breads, Sliced breads with cereals, Multigrain sandwich loaf
+en: Multigrain club sandwich breads, Multigrain sliced breads, Sliced breads with cereals, Multigrain sandwich loaf
 de: Geschnittenes Mehrkornbrot
 es: Panes de molde con cereales
 fi: viipaloidut siemenleivät
@@ -36625,9 +36629,9 @@ ciqual_food_code:en: 7113
 ciqual_food_name:en: Sandwich loaf, multigrain and/or with seeds, prepacked
 ciqual_food_name:fr: Pain de mie aux céréales et/ou graines, préemballé
 
-< en: Sliced breads
+< en: Club sandwich breads
 < en: Wholemeal breads
-en: Wholemeal sliced breads, Wholemeal English bread, Wholemeal sandwich loaf
+en: Wholemeal club sandwich breads, Wholemeal sliced breads, Wholemeal English bread, Wholemeal sandwich loaf
 bg: Пълнозърнест нарязан хляб
 da: Skiveskårne fuldkornsbrød
 de: Vollkorntoast
@@ -36643,36 +36647,33 @@ ciqual_food_code:en: 7111
 ciqual_food_name:en: Sandwich loaf, wholemeal, prepacked
 ciqual_food_name:fr: Pain de mie complet, préemballé
 
-< en: Sliced breads
+< en: Club sandwich breads
 < en: Sourdough breads
 en: Sourdough sliced breads
 da: Skiveskårne surdejsbrød
 sv: Skivade surdegsbröd
 
-< en: Sliced breads
-en: Brioche sandwich bread
+< en: Club sandwich breads
+en: Club sandwich breads with egg, Brioche sandwich bread
 fr: Pains de mie briochés
 agribalyse_food_code:en: 7210
 ciqual_food_code:en: 7210
 ciqual_food_name:en: Brioche sandwich bread, prepacked
 ciqual_food_name:fr: Pain de mie brioché, préemballé
 
-< en: Sliced breads
-en: Bran sliced breads, Bran grain sandwich loaf
-fr: Pain de mie au son
+< en: Club sandwich breads
+en: Club sandwich breads with bran, Bran sliced breads, Bran grain sandwich loaf
+fr: Pains de mie au son, Pain de mie au son
 agribalyse_food_code:en: 7112
-ciqual_food_code:en: 7115
-ciqual_food_name:en: Bread, bran grain
-ciqual_food_name:fr: Pain au son
 
+< en: Club sandwich breads
 < en: Danish style rye breads
-< en: Sliced breads
 en: Sliced Danish style rye breads
 da: Skiveskårne rugbrød, Rugbrød i skiver
 sv: Skivade rågbröd
 
+< en: Club sandwich breads
 < en: Gluten-free breads
-< en: Sliced breads
 en: Gluten-free sliced breads
 da: Skiveskårne glutenfrie brød
 de: Glutenfreies geschnittenes Brot
@@ -36686,19 +36687,19 @@ pl: Chleb krojony bezglutenowy
 sv: Skivade glutenfria bröd
 
 < en: Breads
-en: Toasts
+en: Toasts, toasted breads
 bg: Тостове
-da: Toastbrød
-de: Toastbrote, Toastbrot
+da: Ristet brød
+de: Getoastetes Brot
 es: Pan tostado, Tostadas
-fi: paahtoleivät
+fi: Paahdetut leivät, paahdettu leipä
 fr: Pains grillés, Pain grillé
 hr: Zdravice
-it: Toast
+it: Pane tostato
 ja: トースト
 lt: Skrudintos duonos
 nl: Toasts, Toast
-pt: Tostas
+pt: Tostas, tostadas
 zh: 吐司面包
 agribalyse_proxy_food_code:en: 7407
 ciqual_proxy_food_code:en: 7407
@@ -36803,16 +36804,16 @@ foodex2_scope_note:en: The group includes any type of Traditional unleavened or 
 wikidata:en: Q13365777
 
 < en: Unleavened breads
-fr: Pains azymes à la farine complète, Pain azyme à la farine complète
+en: Whole wheat unleavened breads
+fr: Pains azymes de froment complet, Pains azymes à la farine complète, Pain azyme à la farine complète
 
 < en: Unleavened breads
-fr: Pains azymes à la farine d'épeautre, Pain azyme à la farine d'épeautre
+en: Spelt unleavened breads
+fr: Pains azymes d'épeautre, Pains azymes à la farine d'épeautre, Pain azyme à la farine d'épeautre
 
 < en: Unleavened breads
-fr: Pains azymes à la farine de blé, Pain azyme à la farine de blé
-
-< en: Unleavened breads
-fr: Pains azymes à la farine de froment, Pain azyme à la farine de froment, Pains azymes au froment
+en: Refined wheat unleavened breads
+fr: Pains azymes de froment blanc, Pains azymes à la farine de froment, Pain azyme à la farine de froment, Pains azymes au froment, Pains azymes à la farine de blé, Pain azyme à la farine de blé
 
 < en: Wheat breads
 en: White breads
@@ -39065,6 +39066,7 @@ fr: Snacks
 he: חטיפים
 hr: Grickalice
 hu: Snackek
+id: Camilan, Cemilan
 it: Snack
 lt: Užkandžiai
 nl: Snacks
@@ -39075,7 +39077,7 @@ ro: Gustări
 ru: Закуски
 sv: Snacks, Tilltugg
 th: ขนม-ของว่าง
-tr: Atıştırmalıklar
+tr: Atıştırmalıklar, Atıştırmalık
 zh: 零食
 google_product_taxonomy_id:en: 423
 wikidata:en: Q749316
@@ -39407,7 +39409,7 @@ ru: Шоколад, шоколадные продукты
 sl: čokolada
 sv: Choklader
 th: ช็อกโกแลต
-tr: Çikolatalar, Çikolatalı ürünler
+tr: Çikolatalar, Çikolatalı ürünler, Çikolata
 zh: 巧克力
 agribalyse_proxy_food_code:en: 31085
 agribalyse_proxy_food_name:fr: Chocolat noir à 40% de cacao minimum, à pâtisser, tablette
@@ -40719,10 +40721,16 @@ gpc_category_code:en: 10000045
 gpc_category_description:en: Includes any products that can be described/observed as a portion of chocolate or chocolate substitute confectionery or a confectionery item that is a combination of chocolate and sugar candy that may contain additional ingredients such as fondant, nougat, marzipan, caramel, candy cream, nuts, coconut, dried fruits, and other soft fillings. These products may be sold individually, or packaged to provide a quantity of similar items. Definition Excludes: Excludes products such as pure Sugar Candy Products with no chocolate coating. Excludes products such as Cooking Chocolate.
 gpc_category_name:en: Chocolate and Chocolate/Sugar Candy Combinations - Confectionery
 
+< en: Confectioneries
+en: Coated marshmallow treats
+da: Flødeboller, Flødebolle, Negerbolle, Negerkys
+de: Schaumküsse, Schaumkuss
+fi: Suukot, suukko
+
 < en: Chocolate candies
+< en: Coated marshmallow treats
 en: Chocolate-coated marshmallow treats, Walnut whips
-da: Flødebolle, Negerbolle, Negerkys
-de: Schokokuss
+de: Schokoküsse, Schokokuss
 es: Beso de moza, Beso de Negro
 fr: Têtes choco
 he: קרמבו
@@ -40731,6 +40739,9 @@ hu: Négercsók
 lt: Šokoladu dengti zefyrų skanėstai
 nl: Negerzoenen, Negerinnentetten
 wikidata:en: Q1578239
+
+< en: Coated marshmallow treats
+en: Cocoa glaze coated marshmallow treats
 
 < en: Chocolate candies
 en: Sugar coated chocolate confectioneries
@@ -41206,6 +41217,7 @@ lt: Guminukai, Želė saldainiai
 nl: Gelatine-snoep
 pl: Żelki
 pt: Gomas, balas de goma
+tr: Jelibonlar, Jelibon
 agribalyse_food_code:en: 31060
 ciqual_food_code:en: 31060
 ciqual_food_name:en: Jelly candy
@@ -45092,6 +45104,7 @@ pl: Chipsy, Czipsy
 ru: Чипсы
 sl: čips
 th: มันฝรั่งทอด
+tr: Cips
 zh: 薯片
 foodex2_code:en: A0EQX
 foodex2_extended_name:en: Chips/crisps
@@ -53978,6 +53991,7 @@ fi: UHT-maidot
 fr: Laits UHT, lait UHT
 hr: Uht mlijeka
 hu: UHT Tejek
+id: Susu UHT
 it: Latte UHT
 lt: Sterilizuotas pienas
 nl: UHT-melken
@@ -76797,6 +76811,10 @@ description:en: Pastes primarily used as a condiment.
 incompatible_with:en: en:Spice blends
 
 < en: Condiment pastes
+en: chilli pastes, chili pastes
+fr: pâtes de piment
+
+< en: Condiment pastes
 en: Nasi goreng pastes
 
 < en: Condiment pastes
@@ -80861,6 +80879,7 @@ fi: chilit
 fr: Piments, Piment
 hr: Čili papričice
 hu: Chili paprika
+id: Cabai
 it: Peperoncini, peperoncino
 ja: 唐辛子, トウガラシ, とうがらし
 lt: Čili pipirai
@@ -85117,6 +85136,7 @@ es: Salsas de soja, Shoyu
 fi: soijakastikkeet
 fr: Sauces au soja, Sauces soja, Sauces de soja, Sauce de soja, sauce au soja, sauce soja, Shoyu
 hr: Umaci od soje
+id: Kecap
 it: Salsa di soia
 ja: 醤油
 lt: Sojų padažai
@@ -91332,6 +91352,10 @@ storage_conditions:en: en:refrigerated
 
 < en: Prepared salads
 < en: Seaweeds and their products
+en: Prepared seaweed salads
+fr: Salades préparées d'algues
+
+< en: Prepared seaweed salads
 en: Prepared wakame salads
 fr: Salades préparées de wakame
 
@@ -97892,6 +97916,11 @@ wikidata:en: Q22675107
 en: Cooked pork roast slices
 fr: Rôtis de porc cuits en tranches, rôtis de porc cuits traités en salaison
 
+< en: Cooked pork charcuterie
+< en: Prepared pork meats
+en: Cooked pork loin slices
+fr: Longes de porc cuites en tranches
+
 < en: Prepared meats
 < en: Products with reduced salt
 en: Prepared meats with less salt
@@ -98743,13 +98772,15 @@ zh: 法国香肠
 < fr: Charcuteries à teneur réduite en sel
 fr: Knacks industrielles à teneur réduite en sel, Knackis à teneur réduite en sel
 
-< en: French sausages
-# Are catalan sausages also from France?
+< en: Cured sausages
 < en: Sausages from Spain
+en: Fuets, fuet
+xx: Fuet
 bg: Фует
 es: Fuet
 fr: Fouets catalans, fuet
 nl: Fuet
+wikidata:en: Q1134556
 
 < fr: Fouets catalans
 fr: Fouets au roquefort
@@ -104968,6 +104999,7 @@ es: Fideos instantáneos, Noodles instantáneos
 fi: pikanuudelit
 fr: Nouilles instantanées
 hr: Instant rezanci
+id: Mie instan
 it: Noodle istantanei
 ja: 即席麺
 nl: Instantnoedels
@@ -124525,6 +124557,7 @@ nl: Wafeltjes
 pl: Wafle, Wafelki
 pt: Bolachas
 ro: Napilitane, Napolitană, napolitane
+tr: Gofretler, Gofret
 agribalyse_food_code:en: 23853
 ciqual_food_code:en: 23853
 ciqual_food_name:en: Wafer biscuit, crunchy (thin or dried), plain or with sugar(s), prepacked
