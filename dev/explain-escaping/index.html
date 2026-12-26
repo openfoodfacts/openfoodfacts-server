@@ -1,0 +1,3074 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://openfoodfacts.github.io/openfoodfacts-server/dev/explain-escaping/">
+      
+      
+        <link rel="prev" href="../explain-dynamic-test-grouping/">
+      
+      
+        <link rel="next" href="../explain-frontend-build-scripts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="https://static.openfoodfacts.org/images/logos/off-logo-favicon-light.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Escaping text in HTML and JavaScript - Product Opener (Open Food Facts Server)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://analytics.openfoodfacts.org/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '16']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#escaping-text-in-html-and-javascript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Product Opener (Open Food Facts Server)" class="md-header__button md-logo" aria-label="Product Opener (Open Food Facts Server)" data-md-component="logo">
+      
+  <img src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Product Opener (Open Food Facts Server)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Escaping text in HTML and JavaScript
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openfoodfacts/openfoodfacts-server" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Product Opener (Open Food Facts Server)" class="md-nav__button md-logo" aria-label="Product Opener (Open Food Facts Server)" data-md-component="logo">
+      
+  <img src="https://static.openfoodfacts.org/images/logos/off-logo-horizontal-light.svg" alt="logo">
+
+    </a>
+    Product Opener (Open Food Facts Server)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openfoodfacts/openfoodfacts-server" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Opener (Open Food Facts web server) documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Api
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Api
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Open Food Facts API documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/intro-robotoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to the Robotoff Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorial-dev-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials for Common developer journeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorial-off-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial on using the Open Food Facts API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorial-uploading-photo-to-a-product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial on uploading images to the Open Food Facts API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/how-to-download-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to download product images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/explain-knowledge-panels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation on Knowledge panels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/explain-product-attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation on Product Attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ref-api-and-product-schema-change-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference: API and product schema change log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ref-barcode-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference: Barcode Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ref-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference: API CheatSheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ref-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference OpenAPI documentation for API v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ref-v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference OpenAPI documentation for API v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/aws-images-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Food Facts AWS images dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/leveraging-links-to-wikidata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to leverage links to Wikidata (and Wikipedia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/adding-missing-products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding missing products
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/comparing-sodas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparing sodas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/contributing-to-image-refresh-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using the Image Refresh API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/creating-a-local-cache-of-open-food-facts-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Food Facts Local Caching: A Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/finding-healthy-cereals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding healthy breakfast cereals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/folksonomy-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folksonomy Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/get-in-touch-with-openfoodfacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get in touch with OpenFoodFacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/get-ingredient-related-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get ingredient related analysis on new or existing products
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/get-the-green-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helping your users get the Green-Score for any product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/get-the-nutriscore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get the Nutri-Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/getting-personal-with-attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎯 Tutorial: Personalizing Product Matching with Open Food Facts Attributes API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/how-to-create-data-quality-controls-in-your-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to create data quality controls in your app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/license-be-on-the-legal-side/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License - be on the legal side
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/product-prices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product prices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/reporting-issues-with-nutripatrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting issues with NutriPatrol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/scanning-barcodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementing a World-Class Barcode Scan Experience for Your App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/scanning-cosmetics-pet-food-and-other-products/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open Beauty Facts, Open Pet Food Facts, Open Products Facts experimental and specific APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tutorials/working-with-facets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providing knowledge panels for a particular Open Food Facts facet (category, brand, etc...)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Product Opener developer documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-add-a-translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to add a translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-add-generic-recommendation-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Generic Recommendation Panel for a Category
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-debug-minion-import-and-export-tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to debug Minion import and export tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-develop-producer-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to develop on the producers platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-develop-using-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use Docker to Develop - a guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-develop-with-webcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use WebComponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-learn-perl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How can I learn the Perl programming language?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-quick-start-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to setup the Dev environment (quick start guide)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to deploy a release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-reprocess-products-for-tags-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to reprocess products after a tags rules change
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-run-several-worktrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to run several worktrees (or several agents) on one machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-update-agribalyse-ecoscore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to update Agribalyse (Ecoscore)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-automated-pr-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use automated pull request actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-direnv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use direnv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-gitpod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use Gitpod for Remote Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-pages-from-openfoodfacts-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use pages from openfoodfacts-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-repl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use Perl REPL (re.pl)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-use-vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use VSCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-write-and-run-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to write and run tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-dynamic-test-grouping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Test Grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escaping text in HTML and JavaScript
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escaping text in HTML and JavaScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-rule-escape-in-the-presentation-layer-per-output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The rule: escape in the presentation layer, per output format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-remove_tags_and_quote-at-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use remove_tags_and_quote() at input
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-encoder-for-the-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the encoder for the context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#never-interpolate-raw-values-into-a-javascript-string-literal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Never interpolate raw values into a JavaScript string literal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#highcharts-and-other-html-in-javascript-sinks-need-two-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highcharts and other HTML-in-JavaScript sinks need two layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-is-separate-from-escaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation is separate from escaping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#end-to-end-example-search-graph-and-map-titles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-to-end example: search graph and map titles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-escaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing escaping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-frontend-build-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain Frontend Build Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-javascript-usage-and-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain JavaScript Usage and Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-nutrition-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain nutrition data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-packaging-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation on packaging data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-personal-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain personal search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-pro-dev-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation on Docker Setup of pro platform for development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-tags-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain tags rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-taxonomy-build-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation on Taxonomy Build Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explain-user-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explain User Management and Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ref-docker-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference Docker / Makefile commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ref-perl-pod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perl reference documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ref-perl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference Perl code documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Events
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-rule-escape-in-the-presentation-layer-per-output-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The rule: escape in the presentation layer, per output format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#do-not-use-remove_tags_and_quote-at-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Do not use remove_tags_and_quote() at input
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-encoder-for-the-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the encoder for the context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#never-interpolate-raw-values-into-a-javascript-string-literal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Never interpolate raw values into a JavaScript string literal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#highcharts-and-other-html-in-javascript-sinks-need-two-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highcharts and other HTML-in-JavaScript sinks need two layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-is-separate-from-escaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation is separate from escaping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#end-to-end-example-search-graph-and-map-titles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-to-end example: search graph and map titles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-escaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing escaping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/openfoodfacts/openfoodfacts-server/edit/main/docs/dev/explain-escaping.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="escaping-text-in-html-and-javascript">Escaping text in HTML and JavaScript<a class="headerlink" href="#escaping-text-in-html-and-javascript" title="Permanent link">#</a></h1>
+<p>This guide is for contributors and agents who render dynamic or user-supplied text in
+Product Opener. It is based on the escaping fixes for search graph and map titles,
+Highcharts labels and tooltips, and the invalid graph axis error message (issue #5607,
+PR #14731).</p>
+<h2 id="the-rule-escape-in-the-presentation-layer-per-output-format">The rule: escape in the presentation layer, per output format<a class="headerlink" href="#the-rule-escape-in-the-presentation-layer-per-output-format" title="Permanent link">#</a></h2>
+<p>Escaping for XSS and other injection issues belongs in the <strong>presentation / output
+layer</strong>, not in input parsing, business logic or the data model. Keep request
+parameters, product fields and template data <strong>raw</strong>; escape each value only when it is
+serialized into an output, using the encoder for that exact output format and context
+(HTML text, HTML attribute, inline JavaScript, JSON, XML, URL). A value that is used in
+several places is escaped separately for each place and format.</p>
+<p>Do not use an HTML escaper for JSON or XML, or a JavaScript/JSON escaper as the only
+protection for HTML. The output format decides the encoding: HTML uses HTML entities,
+JSON uses a JSON serializer, XML uses the XML serializer, and inline JavaScript embedded
+in an HTML <code>&lt;script&gt;</code> needs both a JavaScript/JSON string encoding and protection for the
+surrounding HTML <code>&lt;script&gt;</code> element.</p>
+<p>Concrete corrections in this area:</p>
+<ul>
+<li><code>cgi/search.pl</code> no longer calls <code>remove_tags_and_quote()</code> on <code>graph_title</code> and
+  <code>map_title</code> when reading them. They are kept raw and escaped when they are written:<ul>
+<li>as an HTML form value in <code>templates/web/pages/search_form/search_form.tt.html</code>:
+  <code>[% graph_title | html %]</code> / <code>[% map_title | html %]</code>;</li>
+<li>in the share button <code>title="..."</code> attribute in <code>cgi/search.pl</code>: <code>escapeHTML(...)</code>;</li>
+<li>as Highcharts text in the inline script in <code>lib/ProductOpener/Display.pm</code>:
+  <code>_encode_for_highcharts_text(...)</code>.</li>
+</ul>
+</li>
+<li><code>lib/ProductOpener/Display.pm</code> no longer pre-escapes titles with
+  <code>escape_single_quote_and_newlines()</code>. That helper only escaped single quotes and
+  newlines for an old <code>'...'</code> JavaScript string interpolation pattern; it is not an HTML
+  or JavaScript escaper and must not be used in new code.</li>
+<li><code>remove_tags_and_quote()</code> must not be used at input to "sanitize" values. It is a lossy
+  legacy filter: it removes <code>&lt;...&gt;</code> sequences, escapes only <code>&lt;</code>, <code>&gt;</code>, <code>"</code> (not <code>&amp;</code> or
+  <code>'</code>) and trims whitespace. It produces a pre-escaped HTML string, not a raw value. That
+  causes double escaping when HTML output escapes again, and corrupts values used in
+  JSON, XML, URLs, JavaScript or form inputs. Do not copy it into new code. Existing call
+  sites are legacy; when touching such a flow, remove the input filtering and escape at
+  each output instead. See the dedicated section below.</li>
+<li>
+<p>Library functions that return text should return plain text and say so in their POD.
+  <code>validate_graph_axes()</code> returns a plain-text, translated error message; its caller must
+  escape it for the output. It is rendered in <code>search_and_graph_products()</code> as:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$html</span><span class="w"> </span><span class="o">.=</span><span class="w"> </span><span class="s">'&lt;div class="alert-box alert"&gt;'</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">encode_entities</span><span class="p">(</span><span class="nv">$axes_error</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="s">'&lt;/div&gt;'</span><span class="p">;</span>
+</code></pre></div>
+</li>
+</ul>
+<p>Escaping at input also causes double-escaping (<code>&amp;lt;</code> becomes <code>&amp;amp;lt;</code> on display) and
+loses the original value for other outputs such as URLs, form inputs and JSON.</p>
+<h2 id="do-not-use-remove_tags_and_quote-at-input">Do not use <code>remove_tags_and_quote()</code> at input<a class="headerlink" href="#do-not-use-remove_tags_and_quote-at-input" title="Permanent link">#</a></h2>
+<p><code>remove_tags_and_quote()</code> in <code>lib/ProductOpener/Text.pm</code> is a legacy filter, not an
+escaper. It:</p>
+<ul>
+<li>deletes anything that looks like <code>&lt;...&gt;</code>, losing user data;</li>
+<li>replaces <code>&lt;</code>, <code>&gt;</code> and <code>"</code> with HTML entities, but not <code>&amp;</code> or <code>'</code>;</li>
+<li>trims leading/trailing whitespace;</li>
+<li>returns a string that is pre-escaped for HTML.</li>
+</ul>
+<p>Using it when reading a request parameter or storing a field does not fit the rule that
+the presentation layer escapes per output format. It hides the raw value from later
+outputs and is wrong for JSON, XML, URLs, JavaScript and even HTML that escapes again.</p>
+<p>Bad — escaping/filtering at input and reusing the already-HTML-escaped string:</p>
+<div class="highlight"><pre><span></span><code><span class="k">my</span><span class="w"> </span><span class="nv">$map_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remove_tags_and_quote</span><span class="p">(</span><span class="n">decode</span><span class="w"> </span><span class="n">utf8</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">single_param</span><span class="p">(</span><span class="s">"map_title"</span><span class="p">)</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">));</span>
+<span class="nv">$template_data_ref</span><span class="o">-&gt;</span><span class="p">{</span><span class="n">map_title</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">$map_title</span><span class="p">;</span>
+<span class="c1"># Later: HTML interpolation still has to deal with "&amp;lt;" as literal text.</span>
+</code></pre></div>
+<p>Good — keep the raw value and escape at each output:</p>
+<div class="highlight"><pre><span></span><code><span class="k">my</span><span class="w"> </span><span class="nv">$graph_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decode</span><span class="w"> </span><span class="n">utf8</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">single_param</span><span class="p">(</span><span class="s">"graph_title"</span><span class="p">)</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">);</span>
+<span class="nv">$template_data_ref</span><span class="o">-&gt;</span><span class="p">{</span><span class="n">graph_title</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">$graph_title</span><span class="p">;</span>
+<span class="c1"># HTML attribute: value="[% graph_title | html %]"</span>
+<span class="c1"># HTML attribute in Perl: title="$title_html" with escapeHTML($title)</span>
+<span class="c1"># Highcharts text in inline JS: _encode_for_highcharts_text($graph_title)</span>
+<span class="c1"># URL query parameter: URI::Escape::XS::encodeURIComponent($graph_title)</span>
+</code></pre></div>
+<p>Existing code still contains many <code>remove_tags_and_quote()</code> calls, especially when
+parsing search and edit parameters. Treat those as legacy, not as the recommended
+pattern. Do not add new calls. When you change a flow that already uses it, remove the
+input filtering where this is safe for the surrounding behavior and escape at each output;
+cover the change with the tests described below.</p>
+<h2 id="choose-the-encoder-for-the-context">Choose the encoder for the context<a class="headerlink" href="#choose-the-encoder-for-the-context" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Output context</th>
+<th>What to use</th>
+<th>Example in the code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML text or a double-quoted HTML attribute in Perl</td>
+<td><code>encode_entities($value, '&lt;&gt;&amp;"')</code> from <code>HTML::Entities</code> (include <code>'</code> too for single-quoted attributes), or CGI's <code>escapeHTML($value)</code></td>
+<td><code>encode_entities($product_ref-&gt;{product_name}, '&lt;&gt;&amp;"')</code> in <code>Display.pm</code>; <code>escapeHTML($request_ref-&gt;{title})</code> in <code>cgi/search.pl</code></td>
+</tr>
+<tr>
+<td>HTML text or attribute in a Template Toolkit <code>.tt.html</code> template</td>
+<td><code>[% value \| html %]</code></td>
+<td><code>value="[% graph_title \| html %]"</code> in <code>search_form.tt.html</code></td>
+</tr>
+<tr>
+<td>A plain string literal inside an inline <code>&lt;script&gt;</code> in Perl</td>
+<td><code>_encode_for_inline_js($value)</code> in <code>ProductOpener::Display</code></td>
+<td><code>text: $graph_title_js</code> in the Highcharts scripts</td>
+</tr>
+<tr>
+<td>An already JSON-encoded structure inside an inline <code>&lt;script&gt;</code></td>
+<td><code>_escape_inline_js($encoded_json)</code> in <code>ProductOpener::Display</code></td>
+<td><code>_escape_inline_js($json_utf8-&gt;encode(\%data))</code> for scatter plot points</td>
+</tr>
+<tr>
+<td>A Highcharts text option inside an inline <code>&lt;script&gt;</code></td>
+<td><code>_encode_for_highcharts_text($value)</code> in <code>ProductOpener::Display</code></td>
+<td>chart title, subtitle, axis titles, categories, series names, legend title, tooltips</td>
+</tr>
+<tr>
+<td>A value inserted into an HTML tooltip (<code>useHTML: true</code>) before it is put in JSON</td>
+<td>HTML-escape the value first (<code>encode_entities($value, '&lt;&gt;&amp;"')</code>), then JSON/inline-JS encode the data</td>
+<td><code>product_name</code> in <code>display_scatter_plot()</code></td>
+</tr>
+<tr>
+<td>A query parameter in a URL</td>
+<td><code>URI::Escape::XS::encodeURIComponent($value)</code> for the parameter, then HTML-escape the complete URL when it is put in an HTML attribute</td>
+<td><code>graph_title</code> / <code>map_title</code> in <code>cgi/search.pl</code></td>
+</tr>
+<tr>
+<td>JSON / JSONP output</td>
+<td>Use the JSON encoder, never manual quote/backslash concatenation</td>
+<td><code>$json</code> / <code>$json_utf8</code> in <code>Display.pm</code></td>
+</tr>
+<tr>
+<td>XML / RSS output</td>
+<td>Use the XML serializer (<code>XML::Simple</code> with <code>$xs-&gt;escape_value(...)</code>; <code>xml_escape()</code> in <code>Text.pm</code> for simple XML text), not HTML escaping</td>
+<td><code>display_structured_response()</code> and <code>display_structured_response_opensearch_rss()</code> in <code>Display.pm</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Template::Toolkit</code> is <strong>not</strong> configured with auto-escaping here. Always write the
+<code>| html</code> filter explicitly when a value goes into HTML. In particular, user-controlled
+values placed into <code>&lt;input value="..."&gt;</code>, <code>title="..."</code> and other attributes must be
+escaped even when the same value is also used in a URL or in JavaScript.</p>
+<p>The <code>esq</code> / <code>edq</code> template helpers in <code>Display.pm</code> only escape single / double quotes for
+use inside existing JavaScript/JSON string literals. They are not HTML or general
+JavaScript escapers: they do not escape <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, backslashes or control
+characters. In knowledge-panel <code>.tt.json</code> templates, prefer <code>encode_json(value)</code> for a
+complete JSON value. The Template Toolkit <code>| js</code> filter also only JSON-encodes a value;
+it does <strong>not</strong> escape <code>&lt;</code> for embedding in an inline <code>&lt;script&gt;</code>.</p>
+<h2 id="never-interpolate-raw-values-into-a-javascript-string-literal">Never interpolate raw values into a JavaScript string literal<a class="headerlink" href="#never-interpolate-raw-values-into-a-javascript-string-literal" title="Permanent link">#</a></h2>
+<p>Bad — only handles single quotes and newlines, and still misses backslashes, control
+characters and <code>&lt;/script&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escape_single_quote_and_newlines</span><span class="p">(</span><span class="nv">$title</span><span class="p">);</span>
+<span class="k">my</span><span class="w"> </span><span class="nv">$js</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"text: '$title'"</span><span class="p">;</span>
+</code></pre></div>
+<p>Good — JSON-encode the complete JavaScript string literal, then make it safe for the
+HTML <code>&lt;script&gt;</code> element:</p>
+<div class="highlight"><pre><span></span><code><span class="k">my</span><span class="w"> </span><span class="nv">$graph_title_js</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_encode_for_highcharts_text</span><span class="p">(</span><span class="nv">$graph_ref</span><span class="o">-&gt;</span><span class="p">{</span><span class="n">graph_title</span><span class="p">});</span>
+<span class="k">my</span><span class="w"> </span><span class="nv">$js</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;&lt;</span><span class="dl">JS</span>
+<span class="s">    title: { text: $graph_title_js }</span>
+<span class="dl">JS</span>
+<span class="p">;</span>
+</code></pre></div>
+<p>The helpers in <code>lib/ProductOpener/Display.pm</code> are:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Escape already encoded JSON/JS that will be embedded in an inline &lt;script&gt; element:</span>
+<span class="c1"># "&lt;" is escaped so that "&lt;/script&gt;" cannot close the element early.</span>
+<span class="k">sub</span><span class="w"> </span><span class="nf">_escape_inline_js</span><span class="w"> </span><span class="p">($encoded) {</span>
+<span class="w">    </span><span class="nv">$encoded</span><span class="w"> </span><span class="o">=~</span><span class="w"> </span><span class="sr">s/&lt;/\\u003c/g</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nv">$encoded</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1"># Encode a value as a JavaScript string literal that is also safe in an inline &lt;script&gt;.</span>
+<span class="k">sub</span><span class="w"> </span><span class="nf">_encode_for_inline_js</span><span class="w"> </span><span class="p">($value) {</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">_escape_inline_js</span><span class="p">(</span><span class="nv">$json</span><span class="o">-&gt;</span><span class="n">encode</span><span class="p">(</span><span class="nv">$value</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>JSON encoding handles quotes, backslashes and control characters. Escaping <code>&lt;</code> as
+<code>\u003c</code> afterwards is still required because the HTML parser ends a <code>&lt;script&gt;</code> element at
+the literal bytes <code>&lt;/script&gt;</code> regardless of the JavaScript string quoting around it. The
+JavaScript engine decodes <code>\u003c</code> back to <code>&lt;</code> when it evaluates the string.</p>
+<h2 id="highcharts-and-other-html-in-javascript-sinks-need-two-layers">Highcharts and other HTML-in-JavaScript sinks need two layers<a class="headerlink" href="#highcharts-and-other-html-in-javascript-sinks-need-two-layers" title="Permanent link">#</a></h2>
+<p>Highcharts parses HTML markup in text options. Escaping for JavaScript alone is therefore
+not enough: with a title of <code>fat&lt;salt &amp; pepper</code>, a JavaScript-only escape produces the
+JavaScript string <code>"fat&lt;salt &amp; pepper"</code>, which Highcharts then interprets as HTML and
+renders as <code>fat</code>. <code>&amp;</code> must also be escaped so that a value such as <code>&amp;lt;b&amp;gt;</code> is not
+decoded into markup by Highcharts.</p>
+<p>For that reason Highcharts text goes through <code>_encode_for_highcharts_text()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Encode a plain-text label for a Highcharts text option embedded in an inline &lt;script&gt;.</span>
+<span class="c1"># Highcharts parses HTML markup in text options, so markup characters are entity-encoded</span>
+<span class="c1"># first; JSON encoding then makes the value safe for the inline &lt;script&gt; element.</span>
+<span class="k">sub</span><span class="w"> </span><span class="nf">_encode_for_highcharts_text</span><span class="w"> </span><span class="p">($value) {</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">_encode_for_inline_js</span><span class="p">(</span><span class="n">encode_entities</span><span class="p">(</span><span class="nv">$value</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">,</span><span class="w"> </span><span class="s">'&lt;&gt;&amp;"'</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Apply this helper to <strong>every dynamic text value</strong>, not just the user-supplied graph
+title. That includes:</p>
+<ul>
+<li>chart title and subtitle;</li>
+<li>axis titles, units and axis title + unit combinations;</li>
+<li><code>categories</code> labels (including interval labels generated on the server);</li>
+<li>series names and legend titles;</li>
+<li>tooltip titles, units and <code>headerFormat</code> fragments;</li>
+<li>translated labels such as <code>lang(...)</code> and <code>$Lang{...}{$lc}</code> values.</li>
+</ul>
+<p>The same two-layer issue applies to HTML tooltips: the scatter plot tooltip uses
+<code>useHTML: true</code> and inserts <code>this.point.product_name</code> into HTML, so <code>product_name</code> is
+HTML-escaped before the point data is JSON encoded. <code>img</code> is intentional HTML generated by
+<code>display_image()</code> and stays untouched:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$data</span><span class="p">{</span><span class="n">product_name</span><span class="p">}</span>
+<span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="nb">defined</span><span class="w"> </span><span class="nv">$product_ref</span><span class="o">-&gt;</span><span class="p">{</span><span class="n">product_name</span><span class="p">}</span>
+<span class="w">    </span><span class="p">?</span><span class="w"> </span><span class="n">encode_entities</span><span class="p">(</span><span class="nv">$product_ref</span><span class="o">-&gt;</span><span class="p">{</span><span class="n">product_name</span><span class="p">},</span><span class="w"> </span><span class="s">'&lt;&gt;&amp;"'</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="nb">undef</span><span class="p">;</span>
+<span class="c1"># ...</span>
+<span class="nv">$series</span><span class="p">{</span><span class="nv">$seriesid</span><span class="p">}</span><span class="w"> </span><span class="o">.=</span><span class="w"> </span><span class="n">_escape_inline_js</span><span class="p">(</span><span class="nv">$json_utf8</span><span class="o">-&gt;</span><span class="n">encode</span><span class="p">(</span><span class="o">\</span><span class="nv">%data</span><span class="p">))</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="s">','</span><span class="p">;</span>
+</code></pre></div>
+<h2 id="validation-is-separate-from-escaping">Validation is separate from escaping<a class="headerlink" href="#validation-is-separate-from-escaping" title="Permanent link">#</a></h2>
+<p>Escaping protects output contexts; it does not make an untrusted value valid input, and it
+does not protect against values being interpreted before they reach an output. Graph axis
+fields are therefore validated with an allow-list before any MongoDB query:</p>
+<ul>
+<li><code>is_valid_search_graph_field()</code> in <code>Display.pm</code> accepts only known field shapes and
+  rejects whitespace, angle brackets and quotes in folksonomy properties, and rejects
+  unexpected characters in direct fields / packaging fields.</li>
+<li><code>validate_graph_axes()</code> checks the required X axis and optional Y axis and returns a
+  plain-text message.</li>
+<li><code>search_and_graph_products()</code> performs the validation at the library boundary, so every
+  caller is protected, not only <code>cgi/search.pl</code>. On error it logs the raw input and
+  returns an escaped HTML alert instead of running a query or dying with a 500 error.</li>
+<li>Downstream helpers (<code>get_search_field_path_components()</code>, <code>get_search_field_title_and_details()</code>,
+  <code>display_histogram()</code>) also treat missing/invalid fields as empty (<code>// ''</code>, empty path)
+  so they do not warn or build bogus MongoDB paths when called directly.</li>
+</ul>
+<p>Keep validation error messages as plain text in the function's return value. Escape them at
+each output site, as described in the POD of <code>validate_graph_axes()</code>.</p>
+<h2 id="end-to-end-example-search-graph-and-map-titles">End-to-end example: search graph and map titles<a class="headerlink" href="#end-to-end-example-search-graph-and-map-titles" title="Permanent link">#</a></h2>
+<p>The search graph/map flow now demonstrates all of these rules together:</p>
+<ol>
+<li><code>cgi/search.pl</code> reads the raw title and keeps it raw for the query string and the
+   search form:
+   <div class="highlight"><pre><span></span><code><span class="k">my</span><span class="w"> </span><span class="nv">$graph_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">graph_title</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">decode</span><span class="w"> </span><span class="n">utf8</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">single_param</span><span class="p">(</span><span class="s">"graph_title"</span><span class="p">)</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">)};</span>
+<span class="k">my</span><span class="w"> </span><span class="nv">$map_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decode</span><span class="w"> </span><span class="n">utf8</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">single_param</span><span class="p">(</span><span class="s">"map_title"</span><span class="p">)</span><span class="w"> </span><span class="sr">//</span><span class="w"> </span><span class="s">''</span><span class="p">);</span>
+</code></pre></div></li>
+<li>The search form re-displays the raw value in an HTML attribute with <code>| html</code>.</li>
+<li>The share button escapes the composed title for its HTML <code>title</code> attribute with
+   <code>escapeHTML($request_ref-&gt;{title})</code>.</li>
+<li>The inline Highcharts scripts encode the title and all other dynamic chart text with
+   <code>_encode_for_highcharts_text(...)</code>; product point data is JSON encoded and passed
+   through <code>_escape_inline_js(...)</code>.</li>
+<li>The validation message returned by <code>validate_graph_axes()</code> is HTML-escaped with
+   <code>encode_entities()</code> before being placed in the alert box.</li>
+</ol>
+<p>Do not solve a new escaping bug by adding another <code>remove_tags_and_quote()</code> or
+<code>escape_single_quote_and_newlines()</code> call. Find the exact output context and escape there.</p>
+<h2 id="testing-escaping">Testing escaping<a class="headerlink" href="#testing-escaping" title="Permanent link">#</a></h2>
+<p>Escaping changes need both encoder-level unit tests and end-to-end tests of the rendered
+response.</p>
+<p>Existing tests to extend:</p>
+<ul>
+<li><code>tests/unit/display.t</code> tests the helpers directly:<ul>
+<li><code>_encode_for_inline_js('&lt;/script&gt;')</code> returns <code>"\u003c/script&gt;"</code>;</li>
+<li><code>_encode_for_inline_js('it\'s "quoted"')</code> returns <code>"it's \"quoted\""</code>;</li>
+<li><code>_encode_for_highcharts_text('fat&lt;salt')</code> returns <code>"fat&amp;lt;salt"</code>;</li>
+<li><code>_encode_for_highcharts_text('&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;')</code> returns
+  <code>"&amp;lt;/script&amp;gt;&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;"</code>;</li>
+<li><code>_encode_for_highcharts_text('A &amp; B "quoted" it\'s')</code> returns
+  <code>"A &amp;amp; B &amp;quot;quoted&amp;quot; it's"</code>.</li>
+</ul>
+</li>
+<li><code>tests/integration/web_html.t</code> tests actual requests, for example:<ul>
+<li>a graph title containing markup:
+  <code>graph_title=fat%3Csalt%20%26%20pepper</code> — must render literally as
+  <code>fat&lt;salt &amp; pepper</code>, not drop the part after <code>&lt;</code>;</li>
+<li>a script-closing graph title:
+  <code>graph_title=%3C%2Fscript%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E</code> — must stay inside the
+  JS string and must not close the <code>&lt;script&gt;</code> element;</li>
+<li>a map title trying to break out of an attribute:
+  <code>map_title=%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E</code>;</li>
+<li>a graph request with no axis: <code>axis_x</code> missing, expecting the friendly validation
+  alert rather than a 500 error.</li>
+</ul>
+</li>
+</ul>
+<p>Run the tests and regenerate expected results with the Makefile targets described in
+<code>AGENTS.md</code> / <code>docs/dev/how-to-write-and-run-tests.md</code>:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>test-unit<span class="w"> </span><span class="nv">test</span><span class="o">=</span>display.t
+make<span class="w"> </span>test-int<span class="w"> </span><span class="nv">test</span><span class="o">=</span>web_html.t
+make<span class="w"> </span>test-int<span class="w"> </span><span class="nv">test</span><span class="o">=</span><span class="s2">"web_html.t :: --update-expected-results"</span><span class="w">  </span><span class="c1"># after an intentional output change</span>
+</code></pre></div>
+<p>Always inspect the regenerated HTML/JS diff: it should show the literal text preserved,
+entities in the HTML context, and no unescaped <code>&lt;</code> inside inline scripts.</p>
+<h2 id="review-checklist">Review checklist<a class="headerlink" href="#review-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] The value is kept raw until the output (no escaping/filtering at input or in business logic).</li>
+<li>[ ] No new <code>remove_tags_and_quote()</code> call at input; legacy call sites are not copied.</li>
+<li>[ ] Every output format and context has its own escape: HTML text, HTML attribute,
+      inline script, Highcharts text, HTML tooltip, URL, JSON, XML.</li>
+<li>[ ] Template Toolkit output uses <code>| html</code> explicitly where the context is HTML.</li>
+<li>[ ] Inline JavaScript uses JSON encoding plus <code>&lt;</code> -&gt; <code>\u003c</code>, not string interpolation
+      into quotes.</li>
+<li>[ ] Highcharts text uses <code>_encode_for_highcharts_text()</code> for all dynamic text, including
+      translations, categories, series names and tooltip fragments.</li>
+<li>[ ] <code>useHTML: true</code> tooltip fields are HTML-escaped before being JSON encoded.</li>
+<li>[ ] Error messages returned as plain text are escaped at the display site.</li>
+<li>[ ] Validation uses an allow-list at the library boundary and is covered by tests.</li>
+<li>[ ] Tests include markup (<code>&lt;</code>, <code>&amp;</code>, <code>"</code>), <code>&lt;/script&gt;</code> and an attribute-breakout payload,
+      and the expected output was reviewed.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
