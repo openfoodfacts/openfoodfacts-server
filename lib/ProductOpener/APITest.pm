@@ -870,6 +870,42 @@ sub execute_request ($test_ref, $ua) {
 	return $response;
 }
 
+=head2 check_response_against_openapi ($test_ref, $response)
+
+If the test has a validate_openapi field, check that the response matches our OpenAPI specification.
+Tests without this field are not affected.
+
+=head3 Arguments
+
+=head4 $test_ref
+
+Reference to the test. Its validate_openapi field contains the options of
+L<ProductOpener::OpenAPIValidator/validate_openapi_response>. The method is the one of the test, unless specified:
+
+    validate_openapi => {path_template => '/api/v3/tag/{tagtype}/{tag_or_tagid}'},
+
+=head4 $response
+
+L<HTTP::Response> object, as received from the server.
+
+=cut
+
+sub check_response_against_openapi ($test_ref, $response) {
+
+	return if not defined $test_ref->{validate_openapi};
+
+	# Loaded only when needed, as most tests do not use it and it takes time to load
+	require ProductOpener::OpenAPIValidator;
+
+	my %options = (method => $test_ref->{method}, %{$test_ref->{validate_openapi}});
+	my @errors = ProductOpener::OpenAPIValidator::validate_openapi_response($response, \%options);
+
+	is(\@errors, [], "$test_ref->{test_case} - response matches the OpenAPI specification")
+		or diag("OpenAPI errors for $options{path_template}:\n" . join("\n", @errors));
+
+	return;
+}
+
 sub check_request_response ($test_ref, $response, $test_id, $test_dir, $expected_result_dir, $update_expected_results) {
 
 	my $test_case = $test_ref->{test_case};
@@ -899,6 +935,9 @@ sub check_request_response ($test_ref, $response, $test_id, $test_dir, $expected
 			}
 		}
 	}
+
+	# Needs to be done on the original response, before the content is normalized for the comparison below
+	check_response_against_openapi($test_ref, $response);
 
 	my $response_content = $response->decoded_content;
 

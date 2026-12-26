@@ -63,6 +63,20 @@ Then the next time you run the test, the results will be compared to the stored 
 
 You can also use `init_expected_results` to generate new expected results file and easily see what has changed using `git diff`. If the changes are expected, you can commit the new expected results.
 
+### Validating API responses against the OpenAPI specification
+
+Tests run with `execute_api_tests` can also check that the response matches [`docs/api/ref/api-v3.yaml`](../api/ref/api-v3.yaml). This is opt-in: add a `validate_openapi` field to the test, with the path as it is written in the specification.
+
+```perl
+{
+	test_case => 'api-v3-tag-additive-e250-additive-facts-panel',
+	method => 'GET',
+	path => '/api/v3/tag/additives/e250',
+	validate_openapi => {path_template => '/api/v3/tag/{tagtype}/{tag_or_tagid}'},
+},
+```
+
+The status code, the Content-Type and the body are validated before the response is normalized. Fields that are not in the specification are accepted, unless the specification forbids them. See `ProductOpener::OpenAPIValidator` for details.
 
 ## Running tests
 
