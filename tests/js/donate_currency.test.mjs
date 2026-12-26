@@ -228,9 +228,9 @@ function runDonateV2({hostname = 'world.openfoodfacts.org', campaignData, loaded
 }
 
 test('embedded COUNTRY_CURRENCIES map stays in sync with taxonomies/countries.txt', () => {
-    const mapMatch = donateScript.match(/const COUNTRY_CURRENCIES = (\{[^\n]+\});/);
+    const mapMatch = donateScript.match(/const COUNTRY_CURRENCIES = (\{[\s\S]*?\});/);
     assert.ok(mapMatch, 'COUNTRY_CURRENCIES must be defined in html/js/donate.js');
-    const embedded = JSON.parse(mapMatch[1]);
+    const embedded = vm.runInThisContext(`(${mapMatch[1]})`);
 
     const countriesTxt = readFileSync(new URL('../../taxonomies/countries.txt', import.meta.url), 'utf8');
     const expected = {};

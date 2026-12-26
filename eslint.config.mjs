@@ -223,6 +223,7 @@ export default defineConfig([
       "html/js/display-list-of-tags.js",
       "html/js/display-map.js",
       "html/js/display-tag.js",
+      "html/js/image-editor-move-mode.js",
       "html/js/image-editor-selection.js",
       "html/js/image-editor.js",
       "html/js/rewind-browser.js",

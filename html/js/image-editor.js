@@ -20,7 +20,7 @@
 
 /*global lang HTMLElement customElements CustomEvent URLSearchParams*/
 
-import { createDeferredSelectionClear, setImageMoveMode } from "./image-editor-move-mode.mjs";
+import { createDeferredSelectionClear, setImageMoveMode } from "./image-editor-move-mode.js";
 import {
   selectionAfterImageTransform,
   shouldAdjustSelectionForImageTransform,
