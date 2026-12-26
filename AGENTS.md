@@ -304,3 +304,6 @@ For language-specific values used to analyze product content (e.g. ingredients s
 - No nested `map`/`grep`/ternaries, `@{[ ]}` or `+{map ...}` tricks. A `foreach` loop with a comment is preferred, even if longer.
 - Every sub gets a short POD or comment: what it takes, what it returns, and why it exists if that is not obvious. A new subsystem gets a `docs/dev/explain-*.md` doc.
 - Names say what a sub returns (`_get_input_tag_set`, not `_tag_set`). Error messages name the file / field / path that caused them.
+
+### If you are adding new files (or modifying existing ones)
+- Update labeler.yml with any label specific file you are adding or modifying which is not listed there. Match it to the proper existing label or labels in that file
