@@ -1838,6 +1838,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#merging-main-and-updating-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merging main and updating test results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2538,6 +2549,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#merging-main-and-updating-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merging main and updating test results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2586,6 +2608,8 @@ For this to happen you must let maintainers commit to your PR (see <a href="http
 <p>If you make a change that affects the API or HTML rendering, the tests may fail because they compare old stored results with the newly generated one and find a difference.</p>
 <p>Enter <code>/update_tests_results</code> in a comment to have the tests refresh their expectations.</p>
 <p>Be careful to check the changes after that, to make sure they are correct and you didn't introduce a bug.</p>
+<h2 id="merging-main-and-updating-test-results">Merging main and updating test results<a class="headerlink" href="#merging-main-and-updating-test-results" title="Permanent link">#</a></h2>
+<p>If <code>main</code> has moved and the generated files in <code>.test_groups_cache</code> conflict, enter <code>/merge+update_test_results</code> in a comment. The action merges <code>main</code> into the pull request branch, resolves conflicts in <code>.test_groups_cache</code> by regenerating those files from the merged tree, and updates the test results.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <p>Normally, after the action finishes, it commits to your PR and it restarts the checks.</p>
 <p>If that does not happen, you can see the result of actions in the actions tab, <a href="https://github.com/openfoodfacts/openfoodfacts-server/actions/workflows/pr_actions.yml">selecting the pr_actions workflow</a></p>
