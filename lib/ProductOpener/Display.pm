@@ -9348,20 +9348,24 @@ CSS
 	# Nutrition values are stored in a language independent format (e.g. 1.1 and 1300.366),
 	# so they have to be formatted to use the decimal and thousand separators of the current language.
 	# Values that are not numbers (e.g. "?") are returned unchanged.
-
-	# The formatter rounds to 3 decimals, so values that are close to 0 need more decimals
-	# (very small values can also be stored using the e notation: 7.18e-05)
-	my $decf_small = get_decimal_formatter($lc, 6);
-
+	# Long decimal values (3+ decimal places or scientific notation) are rounded to 1 decimal
+	# when >= 1 (Issue #14035), or to 2 significant fractional digits when < 1.
 	my $format_value = sub ($value) {
 		# accept numbers in the e notation, e.g. 7.18e-05, and reject other values like "?"
 		if (defined($value) and ($value =~ /^[+-]?($number_regexp)(?:[eE][+-]?\d+)?$/)) {
-			my $formatted_value = $decf->format($value);
-			# do not display a value that is not 0 as a 0
-			if (($value != 0) and (($formatted_value =~ /^0\D?$/) or (($value . ' ') =~ /e/))) {
-				return $decf_small->format($value);
+			my $num_str = "$value";
+			my $abs_val = abs($value);
+			if (($abs_val > 0) and (($num_str =~ /\.\d{3,}/) or ($num_str =~ /e/i))) {
+				my $max_decimals = 1;
+				if ($abs_val < 1) {
+					if (sprintf('%e', $abs_val) =~ /e-0*(\d+)$/) {
+						$max_decimals = $1 + 1;
+						$max_decimals = 15 if $max_decimals > 15;
+					}
+				}
+				return get_decimal_formatter($lc, $max_decimals)->format($value);
 			}
-			return $formatted_value;
+			return $decf->format($value);
 		}
 		return $value;
 	};

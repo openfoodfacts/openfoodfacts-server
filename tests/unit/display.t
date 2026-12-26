@@ -420,6 +420,57 @@ my @display_tests = (
 				link => "/facets/categories/en:spreads"
 			}
 		]
+	],
+	[
+		"nutrition-facts-table-many-decimals",
+		{
+			nutrition_data => "on",
+			serving_size => "100g",
+			serving_quantity => 100,
+			nutrition_data_per => "100g",
+			product_type => "food",
+			code => "0000109165809",
+			id => "0000109165809",
+			categories => "",
+			categories_tags => [],
+			nutrition => {
+				aggregated_set => {
+					nutrients => {
+						carbohydrates => {
+							unit => "g",
+							value => 16.66666666667
+						},
+						energy => {
+							unit => "kJ",
+							value => 102.3456
+						},
+						"energy-kcal" => {
+							unit => "kcal",
+							value => 24.46309751434
+						},
+						fat => {
+							unit => "g",
+							value => 0.04333333333
+						},
+						proteins => {
+							unit => "g",
+							value => 1.333333
+						},
+						salt => {
+							unit => "g",
+							value => 0.133333333333333
+						},
+						calcium => {
+							unit => "g",
+							value => 0.0000123,
+							source => "packaging"
+						},
+					},
+					preparation => "as_sold",
+					per => "100g"
+				}
+			}
+		}
 	]
 );
 
@@ -553,6 +604,58 @@ compare_to_expected_results(
 );
 
 $lc = 'en';
+
+# verify nutrition value rounding across additional locales (ar, fr)
+{
+	my $rounding_product_ref = {
+		nutrition_data => "on",
+		nutrition_data_per => "100g",
+		product_type => "food",
+		code => "0000109165809",
+		id => "0000109165809",
+		nutrition => {
+			aggregated_set => {
+				nutrients => {
+					energy => {unit => "kJ", value => 1234.5678},
+					"energy-kcal" => {unit => "kcal", value => 295},
+					fat => {unit => "g", value => 0.04333333333},
+					"saturated-fat" => {unit => "g", value => 0.0012},
+					carbohydrates => {unit => "g", value => 16.66666666667},
+					sugars => {unit => "g", value => 0.293362222222222},
+					fiber => {unit => "g", value => 12.34},
+					proteins => {unit => "g", value => 0.104672555555556},
+					salt => {unit => "g", value => 0.0502},
+					calcium => {unit => "g", value => 0.0000123, source => "packaging"},
+				},
+				preparation => "as_sold",
+				per => "100g",
+			}
+		}
+	};
+
+	$lc = 'ar';
+	my $ar_table = data_to_display_nutrition_table($rounding_product_ref, undef, {styles => ''});
+	my %ar_rows = map {$_->{nid} => $_->{columns}[0]{value}} @{$ar_table->{nutrition_table}{rows}};
+	is($ar_rows{energy}, "1,234.6 kJ<br>(295 kcal)", "ar: energy rounds to 1 decimal");
+	is($ar_rows{fat}, "0.043 g", "ar: small value < 1 preserves 2 significant digits");
+	is($ar_rows{"saturated-fat"}, "0.0012 g", "ar: exact 2-sig-fig small value is kept");
+	is($ar_rows{carbohydrates}, "16.7 g", "ar: calculated value >= 1 rounds to 1 decimal");
+	is($ar_rows{sugars}, "0.29 g", "ar: tenths value < 1 rounds to 2 significant digits");
+	is($ar_rows{fiber}, "12.34 g", "ar: existing 2-decimal value is preserved");
+	is($ar_rows{proteins}, "0.1 g", "ar: trailing zero after rounding is stripped");
+	is($ar_rows{salt}, "0.05 g", "ar: 0.0502 rounds to 0.05");
+	is($ar_rows{calcium}, "0.000012 g", "ar: scientific notation formats to 2 sig figs");
+
+	$lc = 'fr';
+	my $fr_table = data_to_display_nutrition_table($rounding_product_ref, undef, {styles => ''});
+	my %fr_rows = map {$_->{nid} => $_->{columns}[0]{value}} @{$fr_table->{nutrition_table}{rows}};
+	is($fr_rows{carbohydrates}, "16,7 g", "fr: uses comma decimal with 1 decimal place");
+	is($fr_rows{fat}, "0,043 g", "fr: uses comma decimal with 2 significant digits");
+	is($fr_rows{fiber}, "12,34 g", "fr: preserves 2 decimals with comma separator");
+	is($fr_rows{calcium}, "0,000012 g", "fr: formats scientific notation with comma decimal");
+
+	$lc = 'en';
+}
 
 # test the generation of the comparison column of products with the new nutrition schema (version 1003)
 my @comparison_tests = (
