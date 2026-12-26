@@ -764,10 +764,13 @@ sub get_token_using_client_credentials () {
 
 	my $token_request = HTTP::Request->new(POST => $oidc_configuration->{token_endpoint});
 	$token_request->header('Content-Type' => 'application/x-www-form-urlencoded');
+	# kc-admin-api is needed for Admin API calls. It is an optional client scope
+	# so that regular login tokens don't get the Admin API audience.
 	$token_request->content('grant_type=client_credentials&client_id='
 			. uri_escape($oidc_options{client_id})
 			. '&client_secret='
-			. uri_escape($oidc_options{client_secret}));
+			. uri_escape($oidc_options{client_secret})
+			. '&scope=kc-admin-api');
 	my $token_response = LWP::UserAgent::Plugin->new->request($token_request);
 	unless ($token_response->is_success) {
 		$log->info('bad client credentials - no token returned from IdP', {content => $token_response->content})
