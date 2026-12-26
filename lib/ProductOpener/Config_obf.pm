@@ -396,7 +396,7 @@ HTML
 
 @taxonomy_fields = qw(
 	units
-	languages states countries
+	languages states countries currencies
 	allergens origins additives_classes ingredients
 	packaging_shapes packaging_materials packaging_recycling packaging
 	labels categories
