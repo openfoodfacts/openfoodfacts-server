@@ -422,7 +422,7 @@ function display_product_summary(target, product) {
 			if (document.getElementById(panel_element_id)) {
 				// onclick : open the panel content + reflow to make sur all column content is shown
 				card_html = '<a href="#' + panel_element_id
-					+ '" onclick="document.getElementById(\'' + panel_element_id + '_content\').classList.add(\'active\'); $(document).foundation(\'equalizer\', \'reflow\');"' + card_html + '</a>';
+					+ '" onclick="$(document.getElementById(\'' + panel_element_id + '\')).parents(\'.accordion-navigation\').addClass(\'active\').children(\'.content\').addClass(\'active\'); document.getElementById(\'' + panel_element_id + '_content\').classList.add(\'active\'); $(document).foundation(\'equalizer\', \'reflow\');"' + card_html + '</a>';
 			}
 			else {
 				card_html = '<div ' + card_html + '</div>';
