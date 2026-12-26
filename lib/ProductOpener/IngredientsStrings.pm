@@ -624,7 +624,7 @@ including localized strings like "minimum"
 	fr => "(?:(?:é|e)labor(?:é|e)|fabriqu(?:é|e)|pr(?:é|e)par(?:é|e)|produit)(?:e)?(?:s)? (?:avec|à partir)",
 	hr => "(?:proizvedeno od|sadrži)",
 	nl => "bereid met",
-	sv => "är|med",
+	sv => "(?:är|med)",
 );
 
 %min_regexp = (
@@ -1199,7 +1199,8 @@ sub init_percent_or_quantity_regexps($ingredients_lc) {
 			. $units_except_percent
 			. '|\%)(?!\w)';
 
-		$percent_or_quantity_regexps{$ingredients_lc} = '(?:' . "(?:$prepared_with )" . ' )?'   # optional produced with
+		$percent_or_quantity_regexps{$ingredients_lc}
+			= ($prepared_with ne '' ? '(?:\b(?:' . $prepared_with . ')\s+)?' : '')    # optional produced with
 			. '(?:>|' . $max_regexp . '|<|' . $min_regexp . '|\s|\.|:)*'    # optional maximum, minimum, and separators
 			. '(?:\d+(?:' . $decimal_sep . '\d+)?\s*-\s*?)?'    # number+hyphens, first part (10-) of "10-12%"
 			. '(' . $number    # number, possibly with a decimal separator
