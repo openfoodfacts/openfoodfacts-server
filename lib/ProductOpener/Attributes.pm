@@ -1630,11 +1630,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 	else {
 		# vegan / vegetarian
 
-		if (   has_tag($product_ref, "labels", "en:$analysis")
-			or has_tag($product_ref, "ingredients_analysis", "en:$analysis"))
+		if (   has_tag($product_ref, "labels", "en:non-$analysis")
+			or has_tag($product_ref, "ingredients_analysis", "en:non-$analysis"))
 		{
-			$match = 100;
-			$analysis_tag = $analysis;
+			$match = 0;
+			$analysis_tag = "non-$analysis";
 			$status = "known";
 		}
 		elsif (has_tag($product_ref, "labels", "en:maybe-$analysis")
@@ -1644,11 +1644,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 			$analysis_tag = "maybe-$analysis";
 			$status = "known";
 		}
-		elsif (has_tag($product_ref, "labels", "en:non-$analysis")
-			or has_tag($product_ref, "ingredients_analysis", "en:non-$analysis"))
+		elsif (has_tag($product_ref, "labels", "en:$analysis")
+			or has_tag($product_ref, "ingredients_analysis", "en:$analysis"))
 		{
-			$match = 0;
-			$analysis_tag = "non-$analysis";
+			$match = 100;
+			$analysis_tag = $analysis;
 			$status = "known";
 		}
 		else {

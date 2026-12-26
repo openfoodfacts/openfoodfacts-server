@@ -23,7 +23,7 @@
 import {
   createDeferredSelectionClear,
   setImageMoveMode,
-} from './image-editor-move-mode.mjs';
+} from './image-editor-move-mode.js';
 import {
   selectionAfterImageTransform,
   shouldAdjustSelectionForImageTransform,

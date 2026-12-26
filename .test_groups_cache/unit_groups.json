@@ -110,18 +110,19 @@
       "tests/unit/taxonomy_suggestions_index.t",
       "tests/unit/update_user_session_tokens.t"
     ],
-    "total_time": 690.0
+    "total_time": 720.0
   },
   {
     "tests": [
-      "tests/unit/allergens.t",
-      "tests/unit/attributes.t",
-      "tests/unit/cache_safe_cache_ops.t",
-      "tests/unit/data_quality_tags_panel.t",
-      "tests/unit/donate_thanks.t",
-      "tests/unit/ecobalyse_packaging_matching.t",
-      "tests/unit/environmental_score.t",
-      "tests/unit/forest_footprint_2026.t",
+      "tests/unit/additives_tags.t",
+      "tests/unit/api.t",
+      "tests/unit/auth_token_refresh_revoke.t",
+      "tests/unit/contribution_knowledge_panels.t",
+      "tests/unit/dataquality.t",
+      "tests/unit/download_file_to.t",
+      "tests/unit/ecobalyse_request.t",
+      "tests/unit/export_images_paths.t",
+      "tests/unit/google_drive.t",
       "tests/unit/import.t",
       "tests/unit/ingredient_compound_labels.t",
       "tests/unit/ingredients_analysis.t",
@@ -138,18 +139,19 @@
       "tests/unit/templates.t",
       "tests/unit/url.t"
     ],
-    "total_time": 690.0
+    "total_time": 720.0
   },
   {
     "tests": [
-      "tests/unit/allergens_tags.t",
-      "tests/unit/auth_oidc_cache.t",
-      "tests/unit/can_delete_product.t",
-      "tests/unit/dataquality.t",
-      "tests/unit/download_file_to.t",
-      "tests/unit/ecobalyse_request.t",
-      "tests/unit/export_images_paths.t",
-      "tests/unit/google_drive.t",
+      "tests/unit/agribalyse_codes.t",
+      "tests/unit/api_product_images_upload_selected_validation.t",
+      "tests/unit/booleans.t",
+      "tests/unit/convert_gs1_xml_to_json.t",
+      "tests/unit/dataqualitydimensions.t",
+      "tests/unit/download_image.t",
+      "tests/unit/ecobalyse_response_filter.t",
+      "tests/unit/export_owner_scope.t",
+      "tests/unit/health.t",
       "tests/unit/import_convert_carrefour_france.t",
       "tests/unit/ingredient_concentrates.t",
       "tests/unit/ingredients_clean.t",

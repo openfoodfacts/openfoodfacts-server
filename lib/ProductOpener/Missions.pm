@@ -155,6 +155,8 @@ sub compute_missions() {
 
 	foreach my $userid (@userids) {
 		my $user_ref = retrieve_user_preferences($userid);
+		# The file can belong to another user id (see is_user_preferences_owner): skip it
+		next if not defined $user_ref;
 
 		compute_missions_for_user($user_ref);
 
