@@ -1954,10 +1954,37 @@ compare_to_expected_results(
 # Test unit validation - valid unit
 {
 	my $input_sets_hash_ref = {};
-	assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g", "sodium",
-		undef, "2.5", "mg");
+	my $error_id;
+	my $result = assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g",
+		"sodium", undef, "2.5", "mg", \$error_id);
+	is($result, 1, "valid unit mg returns 1");
+	is($error_id, undef, "no error_id set for valid unit");
 	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium", "unit"),
 		"mg", "valid unit mg is accepted");
+}
+
+# Test unit validation - unrecognized unit
+{
+	my $input_sets_hash_ref = {};
+	my $error_id;
+	my $result = assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g",
+		"sodium", "<", "2.5", "invalid_unit", \$error_id);
+	is($result, 0, "unrecognized unit returns 0");
+	is($error_id, "unrecognized_unit", "error_id is set to unrecognized_unit");
+	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "sodium"),
+		undef, "nutrient with unrecognized unit is not stored (including modifier)");
+}
+
+# Test nutrient validation - unknown nutrient
+{
+	my $input_sets_hash_ref = {};
+	my $error_id;
+	my $result = assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, "packaging", "as_sold", "100g",
+		"nonexistent-nutrient", undef, "2.5", "g", \$error_id);
+	is($result, 0, "unknown nutrient returns 0");
+	is($error_id, "unknown_nutrient", "error_id is set to unknown_nutrient");
+	is(deep_get($input_sets_hash_ref, "packaging", "as_sold", "100g", "nutrients", "nonexistent-nutrient"),
+		undef, "unknown nutrient is not stored");
 }
 
 # Test value cleaning and conversion
