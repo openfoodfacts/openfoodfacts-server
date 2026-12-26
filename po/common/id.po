@@ -5447,7 +5447,7 @@ msgstr "Platform tersebut menghitung indikator seperti Nutri-Score, NOVA, dan Gr
 
 msgctxt "attribute_forest_footprint_name"
 msgid "Forest Footprint"
-msgstr "Jejak Hutan"
+msgstr ""
 
 msgctxt "attribute_forest_footprint_setting_name"
 msgid "Low risk of deforestation (Forest Footprint)"
@@ -5455,7 +5455,7 @@ msgstr "Risiko deforestasi rendah (Jejak Hutan)"
 
 msgctxt "attribute_forest_footprint_setting_note"
 msgid "The Forest Footprint corresponds to the risk of deforestation associated with its ingredients."
-msgstr "Jejak Hutan sesuai dengan risiko deforestasi yang terkait dengan bahan-bahannya."
+msgstr "Jejak Hutan sesuai dengan risiko deforestasi yang terkait dengan komposisinya."
 
 msgctxt "attribute_forest_footprint_a_title"
 msgid "Forest Footprint A"
@@ -5479,15 +5479,15 @@ msgstr "Tidak ada bahan yang terkait dengan risiko deforestasi."
 
 msgctxt "attribute_forest_footprint_b_description"
 msgid "Presence of one or more ingredients at risk of deforestation, but low risk given their quantity, origin and/or labels."
-msgstr "Terdapat satu atau lebih bahan berisiko deforestasi, tetapi risikonya rendah mengingat jumlah, asal, dan/atau labelnya."
+msgstr "Terdapat satu atau lebih komposisi berisiko deforestasi, tetapi risikonya rendah mengingat jumlah, asal, dan/atau labelnya."
 
 msgctxt "attribute_forest_footprint_c_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with moderate risk given their quantity, origin and/or labels."
-msgstr "Terdapat satu atau lebih bahan berisiko deforestasi, dengan risiko sedang mengingat jumlah, asal, dan/atau labelnya."
+msgstr "Terdapat satu atau lebih komposisi berisiko deforestasi, dengan risiko sedang mengingat jumlah, asal, dan/atau labelnya."
 
 msgctxt "attribute_forest_footprint_d_description"
 msgid "Presence of one or more ingredients at risk of deforestation, with high risk given their quantity, origin and/or labels."
-msgstr "Terdapat satu atau lebih bahan berisiko deforestasi, dengan risiko tinggi mengingat jumlah, asal, dan/atau labelnya."
+msgstr "Terdapat satu atau lebih komposisi berisiko deforestasi, dengan risiko tinggi mengingat jumlah, asal, dan/atau labelnya."
 
 msgctxt "attribute_forest_footprint_not_computed_title"
 msgid "Forest Footprint not computed"
@@ -5523,7 +5523,7 @@ msgstr "Jejak Hutan tidak tersedia"
 
 msgctxt "attribute_forest_footprint_unknown_description"
 msgid "The Forest Footprint cannot be computed because the ingredient list is missing."
-msgstr "Jejak Hutan tidak dapat dihitung karena daftar bahan tidak ada."
+msgstr "Jejak Hutan tidak dapat dihitung karena daftar komposisi tidak ada."
 
 msgctxt "attribute_forest_footprint_unknown_description_short"
 msgid "Missing ingredients list"
@@ -6237,6 +6237,11 @@ msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
 msgstr "{kilograms} kg CO₂e per unit"
 
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
+msgstr ""
+
 msgctxt "average_for_the_category"
 msgid "average for the category"
 msgstr "rata-rata untuk kategori tersebut"
@@ -6595,6 +6600,18 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr ""
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr ""
+
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
 msgstr ""
@@ -6716,6 +6733,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
 msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_title"
@@ -7783,6 +7805,10 @@ msgstr "Open org"
 msgctxt "secondhand"
 msgid "Secondhand"
 msgstr "Bekas"
+
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
+msgstr ""
 
 msgctxt "donated_products_title"
 msgid "Donations"

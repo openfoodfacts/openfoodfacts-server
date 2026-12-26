@@ -6131,7 +6131,7 @@ msgstr "kusaidia miundombinu, tovuti, programu ya simu na API na timu ndogo ya k
 
 msgctxt "donation_list_2026_second"
 msgid "remain independent of the food industry,"
-msgstr "kubaki huru kutoka kwa tasnia ya chakula,"
+msgstr ""
 
 msgctxt "donation_list_2026_third"
 msgid "support the community"
@@ -6218,6 +6218,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
 msgstr ""
 
 msgctxt "average_for_the_category"
@@ -6578,6 +6583,18 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr ""
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr ""
+
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
 msgstr ""
@@ -6699,6 +6716,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
 msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_title"
@@ -7767,6 +7789,10 @@ msgctxt "secondhand"
 msgid "Secondhand"
 msgstr ""
 
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
+msgstr ""
+
 msgctxt "donated_products_title"
 msgid "Donations"
 msgstr ""
@@ -7965,7 +7991,7 @@ msgstr "Tunakosa thamani ya saizi ya kuhudumia na/au kitengo cha kukokotoa Nutri
 
 msgctxt "bottom_content_split"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts.<br/><b>Thank you!</b>"
-msgstr "<<site_name>> imeundwa na shirika lisilo la faida, lisilo na tasnia. Imeundwa kwa wote, na wote, na inafadhiliwa na wote. Unaweza kusaidia kazi yetu kwa kuchangia Open Food Facts.<br/><b>Asante!</b>"
+msgstr "<<site_name>> limetengenezwa na chama kisicho cha faida, kilicho huru kutoka kwenye sekta hiyo. Limetengenezwa kwa ajili ya wote, na wote, na linafadhiliwa na wote. Unaweza kuunga mkono kazi yetu kwa kuchangia Open Food Facts.<br/><b>Asante!</b>"
 
 msgctxt "bottom_content_split_with_lilo"
 msgid "<<site_name>> is made by a non-profit association, independent from the industry. It is made for all, by all, and it is funded by all. You can support our work by donating to Open Food Facts and also by using the Lilo search engine.<br/><b>Thank you!</b>"

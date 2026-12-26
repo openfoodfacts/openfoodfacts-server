@@ -3440,11 +3440,11 @@ msgstr "מתודולוגיה"
 
 msgctxt "carbon_footprint_note_foodges_ademe"
 msgid "Carbon emissions computations rely on the CO<sub>2</sub> per kg values from the FoodGES program by <a href=\"https://www.ademe.fr\">ADEME</a>."
-msgstr "חישובי פליטות פחמן מסתמכות על ערכי ה־CO<sub>2</sub> לקילוגרם שנתרמו מהתכנית FoodGES מאת <a href=\"https://www.ademe.fr\">ADEME</a>."
+msgstr "חישובי פליטות פחמן מסתמכים על ערכי ה־CO<sub>2</sub> לקילוגרם מתוך תוכנית FoodGES של <a href=\\\"https://www.ademe.fr\\\">ADEME</a>."
 
 msgctxt "carbon_footprint_note_sustainable_annual_emissions"
 msgid "Sustainable annual emissions: 2 tons of CO<sub>2</sub> equivalent per person to achieve the goals set in COP21."
-msgstr "פליטות שנתיות בנות קיימא: 2 טונות של CO<sub>2</sub> או כל חומר תואם לאדם כדי להגיע ליעדים שנקבעו ב־COP21."
+msgstr "פליטות שנתיות ברות קיימא: 2 טונות של שווי ערך ל־CO<sub>2</sub> לאדם כדי להשיג את היעדים שנקבעו ב־COP21."
 
 msgctxt "carbon_footprint_note_uncertainty"
 msgid "Carbon footprint calculations have high uncertainty. Values should be looked at with caution and are more intended for relative comparison than as absolute values."
@@ -6237,6 +6237,11 @@ msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
 msgstr "{kilograms} ק״ג של CO₂e ליחידה"
 
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
+msgstr ""
+
 msgctxt "average_for_the_category"
 msgid "average for the category"
 msgstr "ממוצע לקטגוריה"
@@ -6595,6 +6600,18 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr ""
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr ""
+
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
 msgstr ""
@@ -6716,6 +6733,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
 msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_title"
@@ -7783,6 +7805,10 @@ msgstr "פתיחת ארגון"
 msgctxt "secondhand"
 msgid "Secondhand"
 msgstr "יד שנייה"
+
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
+msgstr ""
 
 msgctxt "donated_products_title"
 msgid "Donations"

@@ -5447,7 +5447,7 @@ msgstr "Den beregner indikatorer såsom Nutri-Score, NOVA og Green-Score og iden
 
 msgctxt "attribute_forest_footprint_name"
 msgid "Forest Footprint"
-msgstr "Skovfodaftryk"
+msgstr "Forest Footprint"
 
 msgctxt "attribute_forest_footprint_setting_name"
 msgid "Low risk of deforestation (Forest Footprint)"
@@ -6237,6 +6237,11 @@ msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
 msgstr "{kilograms} kg CO₂e pr. enhed"
 
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
+msgstr ""
+
 msgctxt "average_for_the_category"
 msgid "average for the category"
 msgstr "gennemsnit for kategorien"
@@ -6595,6 +6600,18 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr "Denne miljøomkostning blev beregnet før de seneste ændringer af produktet og er muligvis ikke opdateret."
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr "Opbevaringsforholdene for produktet er ukendt: Vi gik ud fra, at det opbevares ved stuetemperatur (ikke nedkølet eller frosset)."
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr "Det land, hvor produktet er fremstillet, er ukendt: Ecobalyse bruger standard transportafstande for en ukendt oprindelse."
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr "Stedet, hvor produktet blev fremstillet, er ukendt: vi antog, at dets forarbejdning (f.eks. kogning eller konservering) fandt sted i Frankrig."
+
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
 msgstr "ECS-fordeling"
@@ -6717,6 +6734,11 @@ msgstr "Andre ingredienser ({number})"
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
 msgstr "{ingredients_mass} g ingredienser før tilberedning, inklusive {water_loss} g vand, der fordamper under tilberedning (estimat), for {product_mass} g produkt."
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
+msgstr "Estimeret ud fra de ingredienser, der repræsenterer {percent}% af produktet: mængderne af de andre ingredienser, som endnu ikke er i Ecobalyse, er fordelt på disse ingredienser."
 
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
@@ -7783,6 +7805,10 @@ msgstr "Open Org"
 msgctxt "secondhand"
 msgid "Secondhand"
 msgstr "Brugt"
+
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
+msgstr ""
 
 msgctxt "donated_products_title"
 msgid "Donations"
