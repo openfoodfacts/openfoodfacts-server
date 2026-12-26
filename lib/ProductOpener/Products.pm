@@ -2990,10 +2990,13 @@ sub product_name_brand ($ref) {
 		my $brand = $ref->{brands};
 		$brand =~ s/,.*//;    # take the first brand
 							  # note: now that brands are taxonomized, the first brand may not be the most specific one
-		my $brandid = '-' . get_string_id_for_lang($lc, $brand) . '-';
-		my $full_name_id = '-' . get_string_id_for_lang($lc, $full_name) . '-';
-		if (($brandid ne '') and ($full_name_id !~ /$brandid/i)) {
-			$full_name .= ' – ' . $brand;
+		my $brandid = get_string_id_for_lang($lc, $brand);
+		if ($brandid ne '') {
+			$brandid = '-' . $brandid . '-';
+			my $full_name_id = '-' . get_string_id_for_lang($lc, $full_name) . '-';
+			if ($full_name_id !~ /$brandid/i) {
+				$full_name .= ' – ' . $brand;
+			}
 		}
 	}
 
