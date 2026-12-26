@@ -84,6 +84,9 @@ BEGIN {
 		&remove_all_user_sessions
 		&is_stale_user_session
 
+		&generate_session_cookie
+		&clear_session_cookie
+
 		&generate_token
 
 		&welcome_user_task
@@ -103,7 +106,7 @@ use ProductOpener::Lang qw/$lc  %Lang lang/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param request_param/;
 use ProductOpener::Orgs
-	qw/add_user_to_org create_org remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
+	qw/add_user_to_org create_org is_user_in_org_group remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
 use ProductOpener::Products qw/find_and_replace_user_id_in_products/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::Brevo qw/add_contact_to_list/;
@@ -817,7 +820,7 @@ sub notify_user_requested_org ($user_ref, $org_created, $request_ref) {
 		my $subject = $1;
 		my $body = $';
 		$body =~ s/^\n+//;
-		send_email_to_producers_admin($subject, $body);
+		send_email_to_producers_admin($subject, $body, $user_ref->{email});
 	}
 	else {
 		send_email_to_producers_admin("Error - broken template: emails/user_new_pro_account_admin_notification.tt.html",
@@ -1257,13 +1260,8 @@ sub generate_session_cookie ($user_id, $user_session) {
 	my $session_ref = {'user_id' => $user_id, 'user_session' => $user_session};
 
 	# generate session cookie
-	my $cookie_ref = {
-		'-name' => $cookie_name,
-		'-value' => $session_ref,
-		'-path' => '/',
-		'-domain' => $cookie_domain,
-		'-samesite' => 'Lax',
-	};
+	my $cookie_ref = session_cookie_options();
+	$cookie_ref->{'-value'} = $session_ref;
 
 	if ($length > 0) {
 		# Set a persistent cookie
@@ -1274,6 +1272,62 @@ sub generate_session_cookie ($user_id, $user_session) {
 		# Set a session cookie
 		$log->debug("setting session cookie") if $log->is_debug();
 	}
+
+	return cookie(%$cookie_ref);
+}
+
+=head2 session_cookie_options( )
+
+Return the attributes shared by every cookie set under the session cookie name: only the value and
+the expiry differ between setting and clearing the cookie. Browsers only overwrite an existing
+cookie when name, domain and path match, so keeping the security attributes in one place is what
+guarantees that the cookie we send to clear a session is accepted as an overwrite.
+
+=head3 Arguments
+
+None.
+
+=head3 Return values
+
+A hash reference of C<CGI::cookie()> attributes.
+
+=cut
+
+sub session_cookie_options() {
+
+	my $options_ref = {
+		'-name' => $cookie_name,
+		'-path' => '/',
+		'-domain' => $cookie_domain,
+		'-samesite' => 'Lax',
+		# The cookie value is the credential itself, so it must not be readable by scripts running
+		# under the cookie domain, and it must not be sent over plaintext HTTP.
+		'-httponly' => 1,
+	};
+	$options_ref->{'-secure'} = 1 if should_use_secure_cookies();
+
+	return $options_ref;
+}
+
+=head2 clear_session_cookie( )
+
+Return a cookie that removes the session cookie, with the same attributes as the cookie it replaces.
+
+=head3 Arguments
+
+None.
+
+=head3 Return values
+
+An expired session cookie.
+
+=cut
+
+sub clear_session_cookie() {
+
+	my $cookie_ref = session_cookie_options();
+	$cookie_ref->{'-value'} = {};
+	$cookie_ref->{'-expires'} = '-1d';
 
 	return cookie(%$cookie_ref);
 }
@@ -1596,14 +1650,43 @@ sub retrieve_user_by_email ($email) {
 }
 
 sub remove_user_by_org_admin ($orgid, $user_id) {
+
 	my $groups_ref = ['admins', 'members', 'pending'];
+
+	# $orgid can be an org id string or an org hashref (see process_user_requested_org()).
+	# Normalize to a comparable org id string.
+	my $target_org_id = ref $orgid eq 'HASH' ? $orgid->{org_id} : $orgid;
+	$target_org_id = get_string_id_for_lang('no_language', $target_org_id) if defined $target_org_id;
+
+	# Only accounts that are in the organization can be removed from it: an admin of an
+	# organization must not be able to strip the organization of an account that belongs to
+	# another one
+	my $is_in_org = builtin::false();
+	foreach my $group_id (@{$groups_ref}) {
+		$is_in_org = builtin::true() if is_user_in_org_group($orgid, $user_id, $group_id);
+	}
+	if (not $is_in_org) {
+		$log->warn('remove_user_by_org_admin - the user is not in the organization',
+			{org_id => $target_org_id, user_id => $user_id})
+			if $log->is_warn();
+		return;
+	}
+
 	remove_user_from_org($orgid, $user_id, $groups_ref);
 
-	# Reset the 'org' field of the user
+	# Only clear the primary org fields if they point at the organization being removed from:
+	# a user pending in A who is a member of B must keep org_id B.
 	my $user_ref = retrieve_user_preferences($user_id);
-	delete $user_ref->{org};
-	delete $user_ref->{org_id};
-	store_user_preferences($user_ref);
+	return if not defined $user_ref;
+	if (    defined $user_ref->{org_id}
+		and defined $target_org_id
+		and $user_ref->{org_id} eq $target_org_id)
+	{
+		delete $user_ref->{org};
+		delete $user_ref->{org_id};
+		store_user_preferences($user_ref);
+	}
+
 	return;
 }
 
@@ -1693,14 +1776,7 @@ sub init_user ($request_ref, $r = undef) {
 			remove_user_session(single_param('user_id'), single_param('user_session'));
 		}
 
-		my $session = {};
-		$request_ref->{cookie} = cookie(
-			-name => $cookie_name,
-			-expires => '-1d',
-			-value => $session,
-			-path => '/',
-			-domain => "$cookie_domain"
-		);
+		$request_ref->{cookie} = clear_session_cookie();
 	}
 
 	# User was authenticated via OIDC
@@ -1914,14 +1990,7 @@ sub init_user ($request_ref, $r = undef) {
 					$user_id = undef;
 					$user_ref = undef;
 					# Remove the cookie
-					my $session = {};
-					$request_ref->{cookie} = cookie(
-						-name => $cookie_name,
-						-expires => '-1d',
-						-value => $session,
-						-path => '/',
-						-domain => "$cookie_domain"
-					);
+					$request_ref->{cookie} = clear_session_cookie();
 				}
 				else {
 					$log->debug("user identified", {user_id => $user_id, stocked_user_id => $user_ref->{'userid'}})
@@ -1983,28 +2052,14 @@ sub init_user ($request_ref, $r = undef) {
 			}
 			else {
 				# Remove the cookie
-				my $session = {};
-				$request_ref->{cookie} = cookie(
-					-name => $cookie_name,
-					-expires => '-1d',
-					-value => $session,
-					-path => '/',
-					-domain => "$cookie_domain"
-				);
+				$request_ref->{cookie} = clear_session_cookie();
 
 				$user_id = undef;
 			}
 		}
 		else {
 			# Remove the cookie
-			my $session = {};
-			$request_ref->{cookie} = cookie(
-				-name => $cookie_name,
-				-expires => '-1d',
-				-value => $session,
-				-path => '/',
-				-domain => "$cookie_domain"
-			);
+			$request_ref->{cookie} = clear_session_cookie();
 
 			$user_id = undef;
 		}
