@@ -65,7 +65,7 @@ my @tests = (
 				"Chocolate 48% [azúcar, pasta de cacao, manteca de cacao, lactosa, materia grasa láctea anhidra, leche desnatada en polvo, emulgente: lecitinas (girasol), aroma], harina de trigo, azúcar, mantequilla concentrada 6,5%, jarabe de glucosa y fructosa, sal, gasificantes: carbonatos de amonio - carbonatos de sodio - difosfatos, acidulante: ácido cítrico. Puede contener trazas de huevo y frutos de cáscara."
 		},
 		["en:gluten", "en:milk"],
-		["en:eggs", "en:nuts"]
+		["en:nuts", "en:eggs"]
 	],
 
 	[{lc => "fi", ingredients_text => "kevytmaito 67%"}, ["en:milk",]],
@@ -100,18 +100,18 @@ my @tests = (
 	],
 	[
 		{lc => "it", ingredients_text => "Puo contenere tracce di frutta a guscio, sesamo, soia e uova"},
-		[], ["en:eggs", "en:nuts", "en:sesame-seeds", "en:soybeans"]
+		[], ["en:nuts", "en:eggs", "en:sesame-seeds", "en:soybeans"]
 	],
 
 	[{lc => "fr", traces => "Traces de lait"}, [], ["en:milk"]],
 	[
 		{lc => "fr", traces => "Peut contenir des traces de lait et d'autres fruits à coques"},
-		[], ["en:milk", "en:nuts"]
+		[], ["en:nuts", "en:milk"]
 	],
 	[{lc => "fr", traces => "Lait, Gluten"}, [], ["en:gluten", "en:milk"]],
 	[
 		{lc => "fr", ingredients_text => "Traces possibles : céleri", traces => "Lait, Gluten"},
-		[], ["en:celery", "en:gluten", "en:milk"]
+		[], ["en:gluten", "en:celery", "en:milk"]
 	],
 
 	# Issue 14345: Czech name "lepek" in ingredients text should emit canonical en:gluten in traces_tags, not en:lepek
@@ -148,7 +148,7 @@ my @tests = (
 			traces => "Lait, Gluten"
 		},
 		[],
-		["en:celery", "en:gluten", "en:milk", "en:mustard", "en:sesame-seeds"]
+		["en:gluten", "en:celery", "en:milk", "en:mustard", "en:sesame-seeds"]
 	],
 
 	[{lc => "fr", traces => "noisettes et produits à base de noisettes"}, [], ["en:nuts"]],
@@ -175,7 +175,7 @@ my @tests = (
 	],
 	[
 		{lc => "en", ingredients_text => "Contains soy, milk and hazelnut. May contain celery."},
-		["en:milk", "en:nuts", "en:soybeans"],
+		["en:nuts", "en:milk", "en:soybeans"],
 		["en:celery"]
 	],
 	[
@@ -183,7 +183,7 @@ my @tests = (
 			lc => "en",
 			ingredients_text => "Chocolate. Contains milk, hazelnuts and other nuts. May contain celery and mustard."
 		},
-		["en:milk", "en:nuts"],
+		["en:nuts",  "en:milk"],
 		["en:celery", "en:mustard"]
 	],
 
@@ -228,7 +228,7 @@ my @tests = (
 			lc => "ja",
 			ingredients_text => "ミートボール(一部に卵・グルテン・乳成分・大豆を含む)."
 		},
-		["en:eggs", "en:gluten", "en:milk", "en:soybeans",],    # allergens
+		["en:gluten", "en:eggs", "en:milk", "en:soybeans",],    # allergens
 		[],    # traces
 	],
 	# Japanese allergens are in parenthesis with other specific words
@@ -257,7 +257,7 @@ my @tests = (
 			allergens => "gluten, monkfish",
 			traces => "white lupin, strange ingredient, grey shrimp",
 		},
-		['en:eggs', 'en:fish', 'en:gluten', 'en:milk'],
+		['en:fish', 'en:gluten', 'en:eggs', 'en:milk'],
 		['en:crustaceans', "en:lupin", 'en:strange ingredient',],
 	],
 	[
@@ -267,7 +267,7 @@ my @tests = (
 			traces => "ржи, ячменя, овса, фисташек, сезама, диоксида серы, сульфитов, люпина",
 		},
 		[],
-		['en:gluten', 'en:lupin', 'en:nuts', 'en:sesame-seeds', 'en:sulphur-dioxide-and-sulphites'],
+		['en:gluten', 'en:nuts', 'en:lupin', 'en:sesame-seeds', 'en:sulphur-dioxide-and-sulphites'],
 	],
 
 );
