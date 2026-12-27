@@ -2387,9 +2387,17 @@ msgid "Select what you want to graph on the horizontal axis to obtain a histogra
 "get a cloud of products (scatter plot)."
 msgstr "가로축에 그래프로 표시할 항목을 선택하여 히스토그램을 가져오거나, 두 축을 선택하여 제품 구름을 결합하십시오(scatter plot)."
 
+msgctxt "search_graph_invalid_axis_y"
+msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+msgstr ""
+
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
 msgstr "이메일 및 소셜 네트워크에서 공유 할 수있는이 그래프에 대한 영구 링크"
+
+msgctxt "search_graph_missing_axis_x"
+msgid "Please select a field for the horizontal (X) axis to generate a graph."
+msgstr ""
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
