@@ -10243,16 +10243,23 @@ sub count_sweeteners_and_non_nutritive_sweeteners ($product_ref) {
 	return;
 }
 
+sub is_in_traces_context ($language, $before_text) {
+	my $traces_regexp = $may_contain_regexps{$language};
+	return 0 if not defined $traces_regexp or $traces_regexp eq '';
+
+	# A sentence boundary ends any preceding "may contain" clause while keeping
+	# multi-item lists, colons, decimal values, and nested phrases like
+	# "may contain cereals containing gluten and milk" in traces context.
+	my $current_sentence = $before_text;
+	$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?;\n])//s;
+
+	return ($current_sentence =~ /\b(?:$traces_regexp)\b/i) ? 1 : 0;
+}
+
 sub replace_allergen ($language, $product_ref, $allergen, $before) {
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
-	my $field = "allergens";
-
-	my $traces_regexp = $may_contain_regexps{$language};
-
-	if ((defined $traces_regexp) and ($before =~ /\b($traces_regexp)\b/i)) {
-		$field = "traces";
-	}
+	my $field = is_in_traces_context($language, $before) ? "traces" : "allergens";
 
 	# to build the product allergens list, just use the ingredients in the main language
 	if ($language eq $ingredients_lc) {
@@ -10270,13 +10277,7 @@ sub replace_allergen ($language, $product_ref, $allergen, $before) {
 sub replace_allergen_in_caps ($language, $product_ref, $allergen, $before) {
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
-	my $field = "allergens";
-
-	my $traces_regexp = $may_contain_regexps{$language};
-
-	if ((defined $traces_regexp) and ($before =~ /\b($traces_regexp)\b/i)) {
-		$field = "traces";
-	}
+	my $field = is_in_traces_context($language, $before) ? "traces" : "allergens";
 
 	my $tagid = canonicalize_taxonomy_tag($language, "allergens", $allergen);
 
@@ -10307,7 +10308,6 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 	my $before_allergen = "";
 	my $after_allergen = "";
 
-	my $may_contain_regexp = $may_contain_regexps{$language} || "";
 	my $contains_or_may_contain_regexp
 		= join('|', grep {defined} ($contains_regexps{$language}, $may_contain_regexps{$language}));
 
@@ -10330,7 +10330,13 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 		}
 	}
 
-	if (($may_contain_regexp ne "") and (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i)) {
+	# Keep a decimal point from ending traces context when the separator split a value like "0.5% milk".
+	my $traces_context
+		= ($start_separator eq '.' && $before =~ /\d$/ && $before_allergen eq '' && $allergen =~ /^\d/)
+		? $before
+		: $before . $start_separator . $before_allergen;
+
+	if (is_in_traces_context($language, $traces_context)) {
 		$field = "traces";
 		#print STDERR "traces (before_allergen: $before_allergen - before: $before)\n";
 	}

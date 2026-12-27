@@ -1081,4 +1081,35 @@ my $long_unstructured_input = join(" ", ("word") x 400);
 is(canonicalize_allergens_taxonomy_tag("en", $long_unstructured_input),
 	"en:$long_unstructured_input", "Long text without allergens is handled quickly without hang");
 
+# A "may contain" statement ends at sentence boundaries so a following "contains" statement
+# records allergens rather than traces (#15974), while keeping nested clauses, colons, and
+# decimal percentages inside the traces sentence.
+my @traces_boundary_tests = (
+	["en", "Water, salt. May contain nuts. Contains milk.", ["en:milk"], ["en:nuts"]],
+	["fr", "Eau, sel. Peut contenir des noix. Contient du lait.", ["en:milk"], ["en:nuts"]],
+	["de", "Wasser, Salz. Kann Nüsse enthalten. Enthält Milch.", ["en:milk"], ["en:nuts"]],
+	["es", "Agua, sal. Puede contener nuez. Contiene leche.", ["en:milk"], ["en:nuts"]],
+	["en", "Water, salt. May contain nuts; contains milk.", ["en:milk"], ["en:nuts"]],
+	["en", "Water, salt. May contain nuts.\nContains milk.", ["en:milk"], ["en:nuts"]],
+	["en", "Water, salt. May contain _nuts_. Contains _milk_.", ["en:milk"], ["en:nuts"]],
+	["en", "Water, salt. May contain NUTS. Contains MILK.", ["en:milk"], ["en:nuts"]],
+	["en", "Water, salt. May contain: peanuts, nuts. Contains milk.", ["en:milk"], ["en:nuts", "en:peanuts"]],
+	["en", "Water, salt. May contain _peanuts_ (0.5%) and _nuts_.", [], ["en:nuts", "en:peanuts"]],
+	["en", "Water, salt. May contain cereals containing gluten and milk.", [], ["en:gluten", "en:milk"]],
+);
+
+foreach my $case (@traces_boundary_tests) {
+	my ($lc, $text, $expected_allergens, $expected_traces) = @{$case};
+	my $product_ref = {lc => $lc, lang => $lc, "ingredients_text_$lc" => $text};
+
+	compute_languages($product_ref);
+	extract_ingredients_from_text($product_ref);
+	detect_allergens_from_text($product_ref);
+
+	my $label = $text;
+	$label =~ s/\n/\\n/g;
+	is([sort @{$product_ref->{allergens_tags}}], $expected_allergens, "traces boundary allergens ($lc): $label");
+	is([sort @{$product_ref->{traces_tags}}], $expected_traces, "traces boundary traces ($lc): $label");
+}
+
 done_testing();
