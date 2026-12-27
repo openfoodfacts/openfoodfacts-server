@@ -28,8 +28,8 @@
     <h2 id="modalTitle_[% image.type %]"></h2>
 
     <div class="product-image-modal-content">
-        <button type="button" class="product-image-modal-zoom" aria-labelledby="image_zoom_label_[% image.type %]" aria-pressed="false">
-            <img src="[% image.sizes.full.url %]" alt="[% image.alt %]" itemprop="contentUrl" loading="lazy">
+        <button type="button" class="product-image-modal-zoom" aria-labelledby="image_zoom_label_[% image.type %] image_full_[% image.type %]" aria-pressed="false">
+            <img id="image_full_[% image.type %]" src="[% image.sizes.full.url %]" alt="[% image.alt %]" itemprop="contentUrl" loading="lazy">
         </button>
     </div>
 

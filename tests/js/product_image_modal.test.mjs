@@ -127,6 +127,30 @@ test('thumbnail and Zoom button target the same modal', () => {
     assert.equal(triggers?.length, 2);
 });
 
+test('product image zoom button includes the image description in its accessible name', () => {
+    const button = template.match(
+        /<button\b[^>]*class="product-image-modal-zoom"[^>]*>[\s\S]*?<\/button>/
+    )?.[0];
+
+    assert.ok(button, 'product image zoom button exists');
+
+    assert.match(
+        button,
+        /aria-labelledby="image_zoom_label_\[% image\.type %\]\s+image_full_\[% image\.type %\]"/
+    );
+
+    assert.match(
+        template,
+        /id="image_zoom_label_\[% image\.type %\]"/
+    );
+
+    const image = button.match(/<img\b[^>]*>/)?.[0];
+
+    assert.ok(image, 'product image exists inside the zoom button');
+    assert.match(image, /id="image_full_\[% image\.type %\]"/);
+    assert.match(image, /alt="\[% image\.alt %\]"/);
+});
+
 test('opening the viewer resets zoom and scroll position', () => {
     const viewer = createViewer(true);
 
