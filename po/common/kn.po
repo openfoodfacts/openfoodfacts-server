@@ -6130,7 +6130,7 @@ msgstr "ಸಣ್ಣ ಶಾಶ್ವತ ತಂಡದೊಂದಿಗೆ ಮೂಲ
 
 msgctxt "donation_list_2026_second"
 msgid "remain independent of the food industry,"
-msgstr "ಆಹಾರ ಉದ್ಯಮದಿಂದ ಸ್ವತಂತ್ರವಾಗಿರಲು,"
+msgstr ""
 
 msgctxt "donation_list_2026_third"
 msgid "support the community"
@@ -6217,6 +6217,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
 msgstr ""
 
 msgctxt "average_for_the_category"
@@ -6577,6 +6582,18 @@ msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr ""
 
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr ""
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr ""
+
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
 msgstr ""
@@ -6698,6 +6715,11 @@ msgstr ""
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_coverage"
+msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
 msgstr ""
 
 msgctxt "environmental_cost_ecosystem_services_title"
@@ -7764,6 +7786,10 @@ msgstr ""
 
 msgctxt "secondhand"
 msgid "Secondhand"
+msgstr ""
+
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
 msgstr ""
 
 msgctxt "donated_products_title"
