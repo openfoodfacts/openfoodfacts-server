@@ -614,6 +614,10 @@
       "entry_dates_tags" : "--ignore--",
       "environmental_impact" : {
          "ecobalyse_input" : {
+            "assumptions" : [
+               "unknown-manufacturing-country",
+               "ambient-storage"
+            ],
             "distribution" : "ambient",
             "ingredients" : [
                {
@@ -1289,6 +1293,7 @@
             ],
             "expanded" : true,
             "title_element" : {
+               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/green-score-d.svg",
                "title" : "Environment"
             },
             "topics" : [
@@ -1822,6 +1827,11 @@
             ],
             "expanded" : true,
             "title_element" : {
+               "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-c-new-en.svg",
+               "icon_urls" : [
+                  "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-c-new-en.svg",
+                  "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-4.svg"
+               ],
                "title" : "Health"
             },
             "topics" : [
@@ -3443,6 +3453,8 @@
       "minerals_tags" : [],
       "misc_tags" : [
          "en:ecobalyse-api-skipped",
+         "en:ecobalyse-assumption-ambient-storage",
+         "en:ecobalyse-assumption-unknown-manufacturing-country",
          "en:ecobalyse-ingredients-matched-between-90-and-100",
          "en:ecobalyse-reference-quantity-from-product-quantity",
          "en:environmental-score-changed",

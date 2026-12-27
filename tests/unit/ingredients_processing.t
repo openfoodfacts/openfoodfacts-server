@@ -1856,6 +1856,7 @@ my @tests = (
 					{
 						id => "en:milk",
 						is_in_taxonomy => 1,
+						fat_percent => 1,
 						text => "mlijeko s 1.0% mliječne masti",
 					}
 				],

@@ -17,6 +17,7 @@ use ProductOpener::HTTP qw/request_param/;
 use ProductOpener::Tags qw/build_tags_taxonomy build_all_taxonomies/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Text qw(get_decimal_formatter get_percent_formatter);
+use ProductOpener::Texts qw(%texts);
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
@@ -698,6 +699,119 @@ is(
 		'donate_link to another domain is kept'
 	);
 	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
+}
+
+# cgi/search.pl imports :all from Display.pm and calls search_permalink() when the graph
+# axis is invalid, so it must stay in @EXPORT_OK
+is(
+	search_permalink({current_link => '/cgi/search.pl?action=process&graph=1'}),
+	'&rarr; <a href="/cgi/search.pl?action=display&graph=1&action=display">Change search criteria</a><br>',
+	'search_permalink is exported and adds a permalink to the search page'
+);
+
+# graph titles are embedded in inline JavaScript: they must be encoded so that quotes
+# cannot break the string literal, and "</script>" cannot close the script element
+is(ProductOpener::Display::_encode_for_inline_js(q{</script>}),
+	qq{"\\u003c/script>"}, 'inline JS encoding neutralizes </script>');
+is(
+	ProductOpener::Display::_encode_for_inline_js(q{it's "quoted"}),
+	qq{"it's \\"quoted\\""},
+	'inline JS encoding escapes double quotes'
+);
+
+# Highcharts parses HTML markup in text options: markup characters must be encoded as
+# HTML entities before being embedded in the inline script, otherwise "fat<salt" renders
+# as "fat" and "&lt;b&gt;" could become markup after Highcharts parses it.
+is(ProductOpener::Display::_encode_for_highcharts_text(q{fat<salt}),
+	qq{"fat&lt;salt"}, 'Highcharts text encoding displays "<" literally');
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{</script><script>alert(1)</script>}),
+	qq{"&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;"},
+	'Highcharts text encoding neutralizes script tags and does not leave "<" in the inline script'
+);
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{A & B "quoted" it's}),
+	qq{"A &amp; B &quot;quoted&quot; it's"},
+	'Highcharts text encoding escapes "&" and double quotes, JSON handles the rest'
+);
+
+# add_params_to_query: conditions on nutrients
+{
+	my $sugars = 'nutrition.aggregated_set.nutrients.sugars.value';
+	my $salt = 'nutrition.aggregated_set.nutrients.salt.value';
+
+	my @tests = (
+		# one condition
+		[{'sugars_100g' => '>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => '<=10g'}, {$sugars => {'$lte' => 10}}],
+		[{'sugars_100g' => '5'}, {$sugars => 5}],
+		[{'sugars_prepared_100g' => '<5'}, {$sugars => {'$lt' => 5}}],
+		# several conditions on the same nutrient: one operator per clause, as off-query applies only one
+		[{'sugars_100g' => '>=10,<20'}, {$sugars => {'$gte' => 10}, '$and' => [{$sugars => {'$lt' => 20}}]}],
+		[{'sugars_100g' => '5,>3'}, {$sugars => 5, '$and' => [{$sugars => {'$gt' => 3}}]}],
+		# operator in the parameter name
+		[{'sugars_100g>10g' => ''}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g>10' => undef}, {$sugars => {'$gt' => 10}}],
+		[{'salt_100g<2' => 1}, {$salt => {'$lt' => 2}}],
+		[{'sugars_100g>' => '10'}, {$sugars => {'$gte' => 10}}],
+		[
+			{'sugars_100g>10' => '', 'sugars_100g<20' => '', 'salt_100g<0.2' => ''},
+			{$salt => {'$lt' => 0.2}, $sugars => {'$lt' => 20}, '$and' => [{$sugars => {'$gt' => 10}}]}
+		],
+		# with several conditions on tags
+		[
+			{'labels_tags' => 'en:organic,en:fair-trade', 'sugars_100g' => '>10,<20'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{labels_tags => 'en:organic'}, {labels_tags => 'en:fair-trade'}, {$sugars => {'$lt' => 20}}]
+			}
+		],
+		[
+			{'sugars_100g' => '>10,<20', 'traces_tags' => 'en:milk,en:nuts'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{$sugars => {'$lt' => 20}}, {traces_tags => 'en:milk'}, {traces_tags => 'en:nuts'}]
+			}
+		],
+		# values that are not numbers
+		[{'sugars_100g' => '>abc'}, {}],
+		[{'sugars_100g' => '{"$gt":0}'}, {}],
+		[{'sugars_100g' => {'$gt' => 0}}, {}],
+		[{'sugars_100g' => 'nan,inf,>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => ''}, {}],
+	);
+
+	foreach my $test_ref (@tests) {
+		my ($params_ref, $expected_query_ref) = @$test_ref;
+		my $name = join('&', map {$_ . '=' . ($params_ref->{$_} // '')} sort keys %$params_ref);
+		my $query_ref = {};
+		add_params_to_query($params_ref, $query_ref);
+		is($query_ref, $expected_query_ref, "add_params_to_query: $name");
+	}
+}
+
+# links of the language selector
+{
+	$texts{'test-french-only'} = {fr => 'test-french-only.html'};
+	$texts{'test-english'} = {en => 'test-english.html'};
+	my $french_only_ref = {text => 'test-french-only', language_neutral_link => '/test-french-only'};
+	is(get_language_neutral_link($french_only_ref, 'de'), '/', 'text missing in the language and in English');
+	is(get_language_neutral_link($french_only_ref, 'fr'), '/test-french-only', 'text that exists in the language');
+	is(get_language_neutral_link({text => 'test-english', language_neutral_link => '/test-english'}, 'de'),
+		'/test-english', 'text shown in English when missing in the language');
+	delete @texts{'test-french-only', 'test-english'};
+
+	my $search_ref = {
+		language_neutral_link => '/search',
+		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&passwor%64=c&page=2'
+	};
+	is(
+		get_language_neutral_link($search_ref, 'fr'),
+		'/search?search_terms=&quot;&gt;&lt;b&gt;&amp;page=2',
+		'query parameters are escaped, without credentials'
+	);
+	like($search_ref->{query_parameters}, qr/user_session=b/, 'the request is not modified');
+	is(get_language_neutral_link({query_parameters => 'a=b'}, 'fr'), '/', 'page without a language neutral link');
 }
 
 done_testing();

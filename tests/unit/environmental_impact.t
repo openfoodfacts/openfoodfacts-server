@@ -63,7 +63,7 @@ my $product_hazelnut_spread_json = '{
             "vegetarian" : "yes",
             "percent_estimate" : 13,
             "ciqual_food_code" : "15004",
-            "ecobalyse_id" : "60184de2-cc9e-4618-924a-b8fecf080c8b",
+            "ecobalyse_id" : "79b53a3e-0cad-4a78-a779-a6e88e1549b7",
             "vegan" : "yes",
             "percent" : 13,
             "text" : "NOISETTES"

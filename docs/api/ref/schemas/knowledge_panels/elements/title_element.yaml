@@ -38,6 +38,11 @@ properties:
     description: 'The string value of the panel, for cases where the value is not numeric'
   icon_url:
     type: string
+  icon_urls:
+    type: array
+    items:
+      type: string
+    description: Several icons to show side by side, in order. When set, clients show these instead of icon_url.
   icon_color_from_evaluation:
     type: string
   icon_size:
