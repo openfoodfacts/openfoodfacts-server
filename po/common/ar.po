@@ -2388,9 +2388,17 @@ msgid "Select what you want to graph on the horizontal axis to obtain a histogra
 msgstr "حدد ما تريد رسمه على المحور الأفقي للحصول على رسم بياني ، أو حدد محورين له\n"
 "الحصول على سحابة من المنتجات (قطعة مبعثرة)."
 
+msgctxt "search_graph_invalid_axis_y"
+msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+msgstr ""
+
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
 msgstr "رابط دائم إلى هذا الرسم البياني ، يمكن مشاركته عن طريق البريد الإلكتروني وعلى الشبكات الاجتماعية"
+
+msgctxt "search_graph_missing_axis_x"
+msgid "Please select a field for the horizontal (X) axis to generate a graph."
+msgstr ""
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
