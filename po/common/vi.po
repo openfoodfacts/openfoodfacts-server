@@ -2389,9 +2389,17 @@ msgid "Select what you want to graph on the horizontal axis to obtain a histogra
 msgstr "Chọn những gì bạn muốn vẽ đồ thị trên trục ngang để có được một biểu đồ, hoặc chọn hai trục để\n"
 "có được một đám mây sản phẩm (âm mưu phân tán)."
 
+msgctxt "search_graph_invalid_axis_y"
+msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+msgstr ""
+
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
 msgstr "Liên kết vĩnh viễn đến biểu đồ này, có thể chia sẻ bằng e-mail và trên các mạng xã hội"
+
+msgctxt "search_graph_missing_axis_x"
+msgid "Please select a field for the horizontal (X) axis to generate a graph."
+msgstr ""
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
