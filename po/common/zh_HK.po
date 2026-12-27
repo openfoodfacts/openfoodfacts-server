@@ -2380,9 +2380,17 @@ msgid "Select what you want to graph on the horizontal axis to obtain a histogra
 "get a cloud of products (scatter plot)."
 msgstr "在縱軸選擇您想要的圖解以獲取柱狀圖，或者選擇二軸以取得產品雲(散佈圖)。"
 
+msgctxt "search_graph_invalid_axis_y"
+msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+msgstr ""
+
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
 msgstr "永久連結至此圖表，藉由電子郵件或社群來共享。"
+
+msgctxt "search_graph_missing_axis_x"
+msgid "Please select a field for the horizontal (X) axis to generate a graph."
+msgstr ""
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
