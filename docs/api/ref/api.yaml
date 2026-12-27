@@ -325,20 +325,23 @@ paths:
 
         To get a list of nutrients:
 
-        You can either query on nutrient per 100g (`_100g` suffix)
-        or per serving (`serving` suffix).
+        You can query on nutrients per 100g (`_100g` suffix). Depending on the product category,
+        the value is for the product as sold or as prepared.
 
-        You can also add `_prepared_`
-        to get the nutrients in the prepared product instead of as sold.
+        Searching on nutrients per serving is not supported.
 
         You can add a comparison operator and value to the parameter name
         to get products with nutrient above or below a value.
         If you use a parameter value it exactly match it.
 
-        * `energy-kj_100g<200` products where energy in kj for 100g is less than 200kj
-        * `sugars_serving>10` products where sugar per serving is greater than 10g
-        * `saturated-fat_100g=1` products where saturated fat per 100g is exactly 10g
-        * `salt_prepared_serving<0.1` products where salt per serving for prepared product is less than 0.1g
+        The operator can also be at the start of the parameter value. Use this form when the condition
+        is the only parameter of the request: `/api/v2/search?sugars_100g>10` is not filtered,
+        `/api/v2/search?sugars_100g=>10` is.
+
+        * `energy-kj_100g=<200` products where energy in kj for 100g is less than 200kj
+        * `sugars_100g>=10` products where sugars per 100g are at least 10g
+        * `saturated-fat_100g=1` products where saturated fat per 100g is exactly 1g
+        * `sugars_100g>10&sugars_100g<20` or `sugars_100g=>10,<20` products where sugars per 100g are between 10g and 20g
 
         ### Combining filters and pagination (examples)
 
