@@ -53,6 +53,15 @@ foreach my $test_ref (@tests) {
 	my $expected = $test_ref->[1];
 
 	is(convert_string_to_number($input), $expected + 0);
+	is(convert_string_to_number($input, 1), $expected + 0, "strict conversion preserves $input");
+}
+
+foreach my $input (undef, '', ' ', 'n/a', '?', 'unknown', 'abc', 'x', '12abc', '1.2.3', 'NaN', 'Inf', '1e999', []) {
+	is(convert_string_to_number($input, 1), undef, "strict conversion rejects invalid input");
+}
+
+foreach my $test_ref (["0", 0], ["0,0", 0], ["1e-3", 0.001], ["١٢,٥", 12.5], ["۱۲,۵", 12.5], ["১২,৫", 12.5]) {
+	is(convert_string_to_number($test_ref->[0], 1), $test_ref->[1], "strict conversion accepts $test_ref->[0]");
 }
 
 # Fractions

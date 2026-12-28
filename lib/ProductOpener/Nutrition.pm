@@ -1164,6 +1164,9 @@ Assign a value with a unit and an optional modifier (< or ~) to a nutrient in th
 
 If a modifier, value_string or unit is undef or empty, the corresponding field is set to undef.
 
+Returns invalid_type_must_be_number for an invalid numeric value, without changing
+the input set. Otherwise returns undef.
+
 =head3 Parameters
 
 =head4 $input_sets_hash_ref
@@ -1217,7 +1220,15 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 		return;
 	}
 
+	return "invalid_type_must_be_number" if ref($value_string);
 	normalize_nutrient_value_string_and_modifier(\$value_string, \$modifier);
+
+	# Validate before changing the input set: numeric coercion would turn unknown values into zero.
+	if ((defined $value_string) and ($value_string ne '')) {
+		$value_string = remove_tags_and_quote($value_string);
+		$value_string = convert_string_to_number($value_string, 1);
+		return "invalid_type_must_be_number" if not defined $value_string;
+	}
 
 	# We can have a modifier with value '-' to indicate that we have no value
 	# It will be recorded in the unspecified_nutrients array by the remove_empty_nutrient_values_and_set_unspecified_nutrients() function
@@ -1235,9 +1246,6 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 	my $value;
 
 	if (defined $value_string) {
-		# Clean the value string
-		$value_string = remove_tags_and_quote($value_string);
-		$value_string = convert_string_to_number($value_string);
 		$value_string = remove_insignificant_digits($value_string);
 
 		# empty unit?
@@ -2092,8 +2100,23 @@ sub assign_nutrition_values_from_request_object ($request_ref, $product_ref) {
 								);
 								next;
 							}
-							assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source, $preparation,
+							my $error
+								= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source, $preparation,
 								$per, $nid, $modifier, $value_string, $unit);
+							if (defined $error) {
+								add_error(
+									$response_ref,
+									{
+										message => {id => $error},
+										field => {
+											id => "nutrition.input_sets[$input_set_index].nutrients.$nid.value_string",
+											value => $value_string
+										},
+										impact => {id => "nutrient_ignored"},
+									},
+									200
+								);
+							}
 
 						}
 					}

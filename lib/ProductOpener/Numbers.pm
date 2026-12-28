@@ -35,6 +35,8 @@ use ProductOpener::PerlStandards;
 use Exporter qw< import >;
 
 use Log::Any qw($log);
+use Scalar::Util qw(looks_like_number);
+use POSIX qw(isfinite);
 
 BEGIN {
 	use vars qw(@ISA @EXPORT_OK %EXPORT_TAGS);
@@ -164,17 +166,21 @@ sub remove_insignificant_digits ($value) {
 	return $value;
 }
 
-=head2 convert_string_to_number ($value)
+=head2 convert_string_to_number ($value, $strict = 0)
 
 Try to convert a number represented as a string to the actual number,
 by guessing which characters (spaces, commas, dots) are used as
 digit grouping separators or used to indicate decimals.
 
+With $strict enabled, return undef for non-numeric or non-finite values instead
+of coercing them to a number. Existing callers retain permissive conversion.
+
 =cut
 
-sub convert_string_to_number ($value) {
+sub convert_string_to_number ($value, $strict = 0) {
 
 	return if (not defined $value);
+	return if ($strict and ref($value));
 
 	# Convert Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹)
 	# and other non-ASCII digit forms (e.g. Bengali ০-৯, Devanagari ०-९) to ASCII digits
@@ -196,7 +202,9 @@ sub convert_string_to_number ($value) {
 	}
 	# Remove remaining commas that can be used as separators
 	$value =~ s/,//g;
+	return if ($strict and not looks_like_number($value));
 	$value += 0;
+	return if ($strict and not isfinite($value));
 
 	return $value;
 }
