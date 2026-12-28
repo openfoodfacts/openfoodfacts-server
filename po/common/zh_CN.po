@@ -1467,7 +1467,7 @@ msgstr "<p>请登录以添加或者编辑产品</p>\n"
 
 msgctxt "login_username_email"
 msgid "Username or e-mail address:"
-msgstr "Username or e-mail address:"
+msgstr "用户名或电子邮箱地址："
 
 msgctxt "low"
 msgid "low"
@@ -1801,7 +1801,7 @@ msgstr "营养等级"
 # Do not translate
 msgctxt "nutriscore_p"
 msgid "Nutri-Score"
-msgstr ""
+msgstr "Nutri-Score"
 
 # Do not translate
 msgctxt "nutriscore_s"
@@ -2384,7 +2384,7 @@ msgstr "选择您想要在横轴上绘制的图形来获取直方图，或选择
 
 msgctxt "search_graph_invalid_axis_y"
 msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
-msgstr ""
+msgstr "请为垂直（Y）轴选择一个有效字段，或留空以生成直方图。"
 
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
@@ -2392,7 +2392,7 @@ msgstr "通过电子邮件和社交网络分享到此图表的永久链接"
 
 msgctxt "search_graph_missing_axis_x"
 msgid "Please select a field for the horizontal (X) axis to generate a graph."
-msgstr ""
+msgstr "请为水平（X）轴选择一个字段以生成图表。"
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
@@ -3134,7 +3134,7 @@ msgstr "%d产品%s"
 
 msgctxt "additives_anses_additive_of_interest"
 msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
-msgstr ""
+msgstr "法国食品安全机构（ANSES）将这种添加剂列入应受到监测的添加剂清单。该清单上的添加剂至少符合以下标准之一：部分人群的摄入量可能超过每日可接受摄入量；食品中没有法定最大限量；最近重新评估后每日可接受摄入量被降低；或该添加剂可能以纳米颗粒形式存在。列入该清单并不意味着该添加剂在通常摄入水平下不安全。"
 
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
@@ -4203,7 +4203,7 @@ msgstr "营养评分"
 # Do not translate
 msgctxt "nutriscore_grade"
 msgid "Nutri-Score"
-msgstr ""
+msgstr "Nutri-Score"
 
 # This is not the Nutri-Score grade with letters, but the Nutri-Score number score used to compute the grade. Translate score but not Nutri-Score.
 msgctxt "nutriscore_score_producer"
@@ -4213,7 +4213,7 @@ msgstr "Nutri-Score 分数"
 # Do not translate
 msgctxt "nutriscore_grade_producer"
 msgid "Nutri-Score"
-msgstr ""
+msgstr "Nutri-Score"
 
 # free as in not costing something
 msgctxt "donate_free_and_independent"
@@ -4747,7 +4747,7 @@ msgstr "营养质量"
 
 msgctxt "attribute_nutriscore_name"
 msgid "Nutri-Score"
-msgstr ""
+msgstr "Nutri-Score"
 
 msgctxt "attribute_nutriscore_setting_name"
 msgid "Good nutritional quality (Nutri-Score)"
@@ -4998,7 +4998,7 @@ msgstr "环境影响"
 
 msgctxt "attribute_environmental_score_name"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "attribute_environmental_score_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5011,7 +5011,7 @@ msgstr "Green-Score是一个从 A+ 到 F 的环境评分，可以方便地比较
 # Note: the Eco-Score is renamed to Green-Score, but we keep the ecoscore identifier as it is stored in clients
 msgctxt "attribute_ecoscore_name"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "attribute_ecoscore_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5262,19 +5262,19 @@ msgstr "缺少预制产品的营养成分表"
 
 msgctxt "ecoscore_p"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "ecoscore_s"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "environmental_score_p"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "environmental_score_s"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "misc_p"
 msgid "Miscellaneous"
@@ -5352,7 +5352,7 @@ msgstr "现阶段因缺失确定您偏好数据而无法定性的产品"
 
 msgctxt "forest_footprint"
 msgid "Forest Footprint"
-msgstr ""
+msgstr "森林足迹"
 
 msgctxt "ingredients_requiring_soy"
 msgid "Ingredients requiring soy"
@@ -5380,7 +5380,7 @@ msgstr "滥砍滥伐的危险"
 
 msgctxt "total_forest_footprint"
 msgid "Total Forest Footprint"
-msgstr ""
+msgstr "森林足迹总分"
 
 msgctxt "square_meters_per_kg_of_food"
 msgid "m² per kg of food"
@@ -5404,7 +5404,7 @@ msgstr "产品中所占百分比"
 
 msgctxt "forest_footprint_calculation_details"
 msgid "Details of the calculation of the Forest Footprint"
-msgstr ""
+msgstr "森林足迹计算详情"
 
 msgctxt "you_are_on_the_public_database"
 msgid "You are on the public database."
@@ -5449,7 +5449,7 @@ msgstr "它计算 Nutri-Score、NOVA 和 Green-Score 等指标，并自动识别
 
 msgctxt "attribute_forest_footprint_name"
 msgid "Forest Footprint"
-msgstr ""
+msgstr "森林足迹"
 
 msgctxt "attribute_forest_footprint_setting_name"
 msgid "Low risk of deforestation (Forest Footprint)"
@@ -5533,11 +5533,11 @@ msgstr "缺失原料配料表"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients"
 msgid "Other risky ingredients"
-msgstr ""
+msgstr "其他有风险的成分"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients_description"
 msgid "These ingredients are not yet assessed for deforestation risk:"
-msgstr ""
+msgstr "这些成分尚未评估毁林风险："
 
 msgctxt "classify_products_according_to_your_preferences"
 msgid "Classify products according to your preferences"
@@ -5767,7 +5767,7 @@ msgstr "如果您在多行使用相同的列为单个产品提供图像 URL，�
 
 msgctxt "forest_footprint_one_line_explanation"
 msgid "The Forest Footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation."
-msgstr ""
+msgstr "森林足迹的计算考虑了其生产需要大豆的成分，而大豆种植与毁林有关。"
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
@@ -6242,7 +6242,7 @@ msgstr "每单位产生 {kilograms} 千克二氧化碳当量"
 # variable names between { } must not be translated
 msgctxt "f_carbon_footprint_unit"
 msgid "{unit} CO₂e"
-msgstr ""
+msgstr "{unit} CO₂e"
 
 msgctxt "average_for_the_category"
 msgid "average for the category"
@@ -6336,7 +6336,7 @@ msgstr "此类产品不适用 Nutri-Score。"
 # variable names between { } must not be translated
 msgctxt "f_nutriscore_not_applicable_for_category"
 msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
-msgstr ""
+msgstr "目前无法为该产品类别计算 Nutri-Score：{category}。"
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
@@ -6592,31 +6592,31 @@ msgstr "了解有关 Green-Score 的更多信息"
 # Environmental Cost (Ecobalyse)
 msgctxt "environmental_cost_title"
 msgid "Environmental Cost"
-msgstr ""
+msgstr "环境成本"
 
 msgctxt "environmental_cost_description"
 msgid "Total environmental impact score from Ecobalyse"
-msgstr ""
+msgstr "来自 Ecobalyse 的环境影响总分"
 
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
-msgstr ""
+msgstr "此环境成本是在产品最近更改之前计算的，可能不是最新数据。"
 
 msgctxt "environmental_cost_assumption_ambient_storage"
 msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
-msgstr ""
+msgstr "产品的储存条件未知：我们假定其储存在室温下（非冷藏或冷冻）。"
 
 msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
 msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
-msgstr ""
+msgstr "产品的生产国未知：Ecobalyse 对未知产地使用默认运输距离。"
 
 msgctxt "environmental_cost_assumption_transformations_in_france"
 msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
-msgstr ""
+msgstr "产品的生产地未知：我们假定其加工（如烹饪或装罐）在法国进行。"
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
-msgstr ""
+msgstr "ECS 明细"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
@@ -6624,31 +6624,31 @@ msgstr "阶段"
 
 msgctxt "environmental_cost_points_for_100g"
 msgid "Points for 100 g"
-msgstr ""
+msgstr "每 100 克的分数"
 
 msgctxt "environmental_cost_points_for_100ml"
 msgid "Points for 100 ml"
-msgstr ""
+msgstr "每 100 毫升的分数"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_points_for_product"
 msgid "Points for the product ({quantity})"
-msgstr ""
+msgstr "该产品的分数（{quantity}）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_product"
 msgid "{points} points for the product ({quantity})"
-msgstr ""
+msgstr "该产品 {points} 分（{quantity}）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100g"
 msgid "{points} points for 100 g"
-msgstr ""
+msgstr "每 100 克 {points} 分"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100ml"
 msgid "{points} points for 100 ml"
-msgstr ""
+msgstr "每 100 毫升 {points} 分"
 
 msgctxt "environmental_cost_ingredients"
 msgid "Ingredients"
@@ -6660,7 +6660,7 @@ msgstr "包装"
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
-msgstr ""
+msgstr "运输"
 
 msgctxt "environmental_cost_processing"
 msgid "Processing"
@@ -6680,24 +6680,24 @@ msgstr "总计"
 
 msgctxt "environmental_cost_use"
 msgid "Use"
-msgstr ""
+msgstr "使用"
 
 msgctxt "environmental_cost_other_stages"
 msgid "Other stages"
-msgstr ""
+msgstr "其他阶段"
 
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
-msgstr ""
+msgstr "环境成本如何计算"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_calculation"
 msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
-msgstr ""
+msgstr "影响：{impacts} 分 - 正面影响：{positive_impact} 分 = 环境成本：{total} 分"
 
 msgctxt "environmental_cost_impacts_by_stage"
 msgid "Where the impacts come from"
-msgstr ""
+msgstr "影响来自哪里"
 
 msgctxt "environmental_cost_share"
 msgid "Share"
@@ -6705,79 +6705,79 @@ msgstr "推荐给好友"
 
 msgctxt "environmental_cost_total_impacts"
 msgid "Total impacts"
-msgstr ""
+msgstr "总影响"
 
 msgctxt "environmental_cost_impacts_by_ingredient"
 msgid "Impact of each ingredient"
-msgstr ""
+msgstr "每种成分的影响"
 
 msgctxt "environmental_cost_impacts_by_ingredient_note"
 msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
-msgstr ""
+msgstr "每种成分的生产、加工和运输。包装、分销和使用按整个产品计算。"
 
 msgctxt "environmental_cost_ingredient"
 msgid "Ingredient"
-msgstr ""
+msgstr "成分"
 
 msgctxt "environmental_cost_ecobalyse_ingredient"
 msgid "Ecobalyse ingredient"
-msgstr ""
+msgstr "Ecobalyse 成分"
 
 msgctxt "environmental_cost_quantity_g"
 msgid "Quantity (g)"
-msgstr ""
+msgstr "数量（克）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_other_ingredients"
 msgid "Other ingredients ({number})"
-msgstr ""
+msgstr "其他成分（{number}）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
-msgstr ""
+msgstr "烹饪前 {ingredients_mass} 克成分，其中包括烹饪过程中蒸发的水 {water_loss} 克（估算），可得到 {product_mass} 克产品。"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_coverage"
 msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
-msgstr ""
+msgstr "根据占产品 {percent}% 的成分进行估算：尚未纳入 Ecobalyse 的其他成分的数量会被分配到这些成分中。"
 
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
-msgstr ""
+msgstr "正面影响：生态系统服务"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_positive_impact_points"
 msgid "-{points} points"
-msgstr ""
+msgstr "-{points} 分"
 
 msgctxt "environmental_cost_ecosystem_services_description"
 msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
-msgstr ""
+msgstr "某些农业实践对环境有益：树篱、永久牧场、小地块、作物多样性。这些益处会从环境成本中扣除。"
 
 msgctxt "environmental_cost_ecosystem_service"
 msgid "Ecosystem service"
-msgstr ""
+msgstr "生态系统服务"
 
 msgctxt "environmental_cost_complement_permanent_pasture"
 msgid "Permanent pastures"
-msgstr ""
+msgstr "永久牧场"
 
 msgctxt "environmental_cost_complement_hedges"
 msgid "Hedges"
-msgstr ""
+msgstr "树篱"
 
 msgctxt "environmental_cost_complement_plot_size"
 msgid "Plot size"
-msgstr ""
+msgstr "地块面积"
 
 msgctxt "environmental_cost_complement_crop_diversity"
 msgid "Crop diversity"
-msgstr ""
+msgstr "作物多样性"
 
 msgctxt "environmental_cost_ecosystem_services_ingredients"
 msgid "Ingredients concerned:"
-msgstr ""
+msgstr "涉及的成分："
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -6823,7 +6823,7 @@ msgstr "你能添加配料表吗？"
 
 msgctxt "actions_add_nutrition_facts"
 msgid "Could you add the nutrition facts?"
-msgstr ""
+msgstr "您能添加营养成分表吗？"
 
 msgctxt "actions_to_compute_nutriscore"
 msgid "Could you add the information needed to compute the Nutri-Score?"
@@ -7079,7 +7079,7 @@ msgstr "产品已更新"
 
 msgctxt "api_result_user_found"
 msgid "User found"
-msgstr ""
+msgstr "已找到用户"
 
 msgctxt "api_message_invalid_api_action"
 msgid "Invalid API action"
@@ -7215,11 +7215,11 @@ msgstr "无效的用户 ID 和密码"
 
 msgctxt "api_message_invalid_token"
 msgid "Invalid access_token"
-msgstr ""
+msgstr "无效的 access_token"
 
 msgctxt "api_message_authentication_required"
 msgid "Authentication required"
-msgstr ""
+msgstr "需要身份验证"
 
 msgctxt "api_message_invalid_value_must_be_0_or_1"
 msgid "Invalid value: must be 0 or 1"
@@ -7578,11 +7578,11 @@ msgstr "类别、标签、成分、过敏原、营养信息、照片等。"
 
 msgctxt "incomplete_or_incorrect_data_subtitle_obf"
 msgid "Category, labels, ingredients, allergens, photos etc."
-msgstr ""
+msgstr "类别、标签、成分、过敏原、照片等。"
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opf"
 msgid "Category, labels, ingredients, product characteristics, photos etc."
-msgstr ""
+msgstr "类别、标签、成分、产品特性、照片等。"
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opff"
 msgid "Category, labels, ingredients, allergens, nutritional information, photos etc."
@@ -7598,15 +7598,15 @@ msgstr "Open Food Facts 是一个协作数据库，每一份贡献对所有人�
 
 msgctxt "incomplete_or_incorrect_data_content_correct_obf"
 msgid "Open Beauty Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Beauty Facts 是一个协作数据库，每一次贡献都对所有人有益。"
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opf"
 msgid "Open Products Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Products Facts 是一个协作数据库，每一次贡献都对所有人有益。"
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opff"
 msgid "Open Pet Food Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Pet Food Facts 是一个协作数据库，每一次贡献都对所有人有益。"
 
 msgctxt "report_to_nutripatrol_explain"
 msgid "If you want to report vandalism, inappropriate content or erroneous data you can't fix yourself, report it to our moderators team."
@@ -7746,7 +7746,7 @@ msgstr "上次导入日期"
 
 msgctxt "drop_a_file"
 msgid "Drop"
-msgstr ""
+msgstr "拖放"
 
 msgctxt "select_product_data_file"
 msgid "Select a file with product data"
@@ -7802,7 +7802,7 @@ msgstr "组织列表"
 
 msgctxt "open_org"
 msgid "Open org"
-msgstr ""
+msgstr "打开组织"
 
 msgctxt "secondhand"
 msgid "Secondhand"
@@ -7810,7 +7810,7 @@ msgstr "二手"
 
 msgctxt "actions_to_discover_secondhand_options"
 msgid "Add a category to discover secondhand options."
-msgstr ""
+msgstr "添加一个类别以发现二手选项。"
 
 msgctxt "donated_products_title"
 msgid "Donations"
@@ -7818,7 +7818,7 @@ msgstr "捐赠"
 
 msgctxt "donated_products_subtitle"
 msgid "Give this product, or search for a similar donated product"
-msgstr ""
+msgstr "捐赠此产品，或搜索类似的受赠产品"
 
 msgctxt "used_products_title"
 msgid "Used products"
@@ -7941,7 +7941,7 @@ msgstr "与食物联系"
 
 msgctxt "in_contact_with_the_product"
 msgid "In contact with the product"
-msgstr ""
+msgstr "与产品接触"
 
 msgctxt "contact_us_producers"
 msgid "Contact Us"
@@ -8062,19 +8062,19 @@ msgstr "搜索同一类别中不添加糖的产品："
 
 msgctxt "per_100g"
 msgid "for 100 g"
-msgstr ""
+msgstr "每 100 克"
 
 msgctxt "points"
 msgid "points"
-msgstr ""
+msgstr "分"
 
 msgctxt "per_100ml"
 msgid "for 100 ml"
-msgstr ""
+msgstr "每 100 毫升"
 
 msgctxt "per_1l"
 msgid "for 1 L"
-msgstr ""
+msgstr "每 1 升"
 
 msgctxt "per_1kg"
 msgid "for 1 kg"
@@ -8087,20 +8087,20 @@ msgstr "每份"
 # Product as sold
 msgctxt "preparation_as_sold"
 msgid "As sold"
-msgstr ""
+msgstr "按售出时"
 
 # Prepared product
 msgctxt "preparation_prepared"
 msgid "Prepared"
-msgstr ""
+msgstr "调制后"
 
 msgctxt "nutrition_data_exists_as_sold"
 msgid "Nutrition facts are specified for the product as sold:"
-msgstr ""
+msgstr "营养成分表针对所售产品标明："
 
 msgctxt "nutrition_data_exists_prepared"
 msgid "Nutrition facts are specified for the prepared product:"
-msgstr ""
+msgstr "营养成分表针对调制后的产品标明："
 
 msgctxt "product_js_add_a_nutrient"
 msgid "Add a nutrient"
@@ -8144,7 +8144,7 @@ msgstr "这些偏好基于 Open Food Facts 对成分表的理解，并且始终�
 
 msgctxt "external_sources_empreinte_souffrance_name"
 msgid "Suffering Footprint"
-msgstr ""
+msgstr "痛苦足迹"
 
 msgctxt "external_sources_empreinte_souffrance_description"
 msgid "Indicator of animal suffering computed by product"
@@ -8188,31 +8188,31 @@ msgstr "吸烟极易上瘾。切勿开始。吸烟有害健康——立即戒烟
 
 msgctxt "reuse_card_title"
 msgid "Reuse"
-msgstr ""
+msgstr "再利用"
 
 msgctxt "qfdmo_solutions_title"
 msgid "Circular economy solutions nearby"
-msgstr ""
+msgstr "附近的循环经济解决方案"
 
 msgctxt "qfdmo_solutions_subtitle"
 msgid "Find places to repair, donate, sell or recycle"
-msgstr ""
+msgstr "查找维修、捐赠、出售或回收的地点"
 
 msgctxt "qfdmo_solutions_description"
 msgid "If you're in France, you can find nearby solutions for this product to extend its life or dispose of it responsibly."
-msgstr ""
+msgstr "如果您在法国，可以找到附近针对此产品的解决方案，以延长其使用寿命或负责任地处置它。"
 
 msgctxt "qfdmo_solutions_intro"
 msgid "Available solutions include:"
-msgstr ""
+msgstr "可用的解决方案包括："
 
 msgctxt "qfdmo_solution_repair"
 msgid "Repair"
-msgstr ""
+msgstr "维修"
 
 msgctxt "qfdmo_solution_repair_description"
 msgid "Find repair shops and services to fix your product instead of throwing it away"
-msgstr ""
+msgstr "查找维修店和服务，修复您的产品而不是把它扔掉"
 
 msgctxt "qfdmo_solution_donate"
 msgid "Donate"
@@ -8220,15 +8220,15 @@ msgstr "捐赠"
 
 msgctxt "qfdmo_solution_donate_description"
 msgid "Give your product a second life by donating it to associations or people in need"
-msgstr ""
+msgstr "将您的产品捐赠给协会或需要帮助的人，赋予它第二次生命"
 
 msgctxt "qfdmo_solution_sell"
 msgid "Sell or exchange"
-msgstr ""
+msgstr "出售或交换"
 
 msgctxt "qfdmo_solution_sell_description"
 msgid "Sell or exchange your product on second-hand platforms"
-msgstr ""
+msgstr "在二手平台上出售或交换您的产品"
 
 msgctxt "qfdmo_solution_recycle"
 msgid "Recycle"
@@ -8236,19 +8236,19 @@ msgstr "回收"
 
 msgctxt "qfdmo_solution_recycle_description"
 msgid "Find collection points for proper recycling when the product reaches end of life"
-msgstr ""
+msgstr "查找产品使用寿命结束时的回收点，以便妥善回收"
 
 msgctxt "qfdmo_solutions_action"
 msgid "Use the Que Faire De Mes Objets (France) to find solutions near you:"
-msgstr ""
+msgstr "使用 Que Faire De Mes Objets（法国）查找您附近的解决方案："
 
 msgctxt "qfdmo_solutions_find_nearby"
 msgid "Find solutions nearby on QFDMO"
-msgstr ""
+msgstr "在 QFDMO 上查找附近的解决方案"
 
 msgctxt "qfdmo_category"
 msgid "Product category"
-msgstr ""
+msgstr "产品类别"
 
 msgctxt "public_price"
 msgid "Public price"
@@ -8300,99 +8300,99 @@ msgstr "影响尚未评估"
 
 msgctxt "detailed_data"
 msgid "Detailed data"
-msgstr ""
+msgstr "详细数据"
 
 msgctxt "test_ingredients_analyze_form_description"
 msgid "You can use this form to analyze an ingredient list."
-msgstr ""
+msgstr "您可以使用此表单分析成分列表。"
 
 msgctxt "test_ingredients_recipe_estimator_note"
 msgid "This form is a demonstrator and test tool. For production use, please install the Recipe Estimator software available as open source on <a href=\"https://github.com/openfoodfacts/recipe-estimator\">https://github.com/openfoodfacts/recipe-estimator</a>"
-msgstr ""
+msgstr "此表单是一个演示和测试工具。在实际生产中使用时，请安装开源的 Recipe Estimator 软件：<a href=\"https://github.com/openfoodfacts/recipe-estimator\">https://github.com/openfoodfacts/recipe-estimator</a>"
 
 msgctxt "test_ingredients_taxonomy_mapping_description"
 msgid "Ingredients are mapped to the Open Food Facts ingredients taxonomy, and their quantity is estimated using different algorithms."
-msgstr ""
+msgstr "成分会映射到 Open Food Facts 成分分类法，并使用不同算法估算其数量。"
 
 msgctxt "test_ingredients_text_language"
 msgid "Ingredients text language"
-msgstr ""
+msgstr "成分文本语言"
 
 msgctxt "test_ingredients_text"
 msgid "Ingredients text"
-msgstr ""
+msgstr "成分文本"
 
 msgctxt "test_ingredients_select_estimator"
 msgid "Select an ingredient percent estimator:"
-msgstr ""
+msgstr "选择一个成分百分比估算器："
 
 msgctxt "test_ingredients_product_opener_description"
 msgid "uses a combination of rules and heuristics, and a limited set of nutrition facts and ingredients constraints"
-msgstr ""
+msgstr "结合规则和启发式方法，以及有限的营养成分和成分约束"
 
 msgctxt "test_ingredients_recipe_estimator_glop_description"
 msgid "1st version (Glop) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第一版（Glop）——利用营养成分确定成分数量"
 
 msgctxt "test_ingredients_recipe_estimator_scipy_description"
 msgid "2nd version (Scipy) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第二版（Scipy）——利用营养成分确定成分数量"
 
 msgctxt "test_ingredients_recipe_estimator_cvxpy_description"
 msgid "3rd version (CVXPY) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第三版（CVXPY）——利用营养成分确定成分数量"
 
 msgctxt "test_ingredients_key_nutrition_facts"
 msgid "Nutritional facts"
-msgstr ""
+msgstr "营养成分"
 
 msgctxt "test_ingredients_parsing_estimates_and_analysis"
 msgid "Ingredients parsing and quantity estimation"
-msgstr ""
+msgstr "成分解析与数量估算"
 
 msgctxt "test_ingredients_percent_estimator"
 msgid "Ingredient percent estimator:"
-msgstr ""
+msgstr "成分百分比估算器："
 
 msgctxt "test_ingredients_ecobalyse_experimental"
 msgid "Experimental: use the Ecobalyse API to estimate the environmental impact of the ingredients."
-msgstr ""
+msgstr "实验性：使用 Ecobalyse API 估算成分的环境影响。"
 
 msgctxt "test_ingredients_ecobalyse_request"
 msgid "Ecobalyse request"
-msgstr ""
+msgstr "Ecobalyse 请求"
 
 msgctxt "test_ingredients_ecobalyse_response"
 msgid "Ecobalyse response"
-msgstr ""
+msgstr "Ecobalyse 响应"
 
 msgctxt "forest_footprint_2026_methodology"
 msgid "The Forest Footprint is a methodology developed by the association <a href=\"https://envol-vert.org/\">Envol Vert</a> to estimate the risk of deforestation related to our consumption."
-msgstr ""
+msgstr "森林足迹是 <a href=\"https://envol-vert.org/\">Envol Vert</a> 协会开发的一种方法，用于估算与我们的消费相关的毁林风险。"
 
 msgctxt "forest_footprint_2026_methodology_more_info"
 msgid "More information on the methodology"
-msgstr ""
+msgstr "更多关于该方法的信息"
 
 msgctxt "forest_footprint_2026_overall_grade"
 msgid "Forest Footprint grade"
-msgstr ""
+msgstr "森林足迹等级"
 
 msgctxt "forest_footprint_2026_total"
 msgid "Total Forest Footprint"
-msgstr ""
+msgstr "森林足迹总分"
 
 msgctxt "forest_footprint_2026_primary_ingredient_grade"
 msgid "Primary ingredient grade"
-msgstr ""
+msgstr "主要成分等级"
 
 msgctxt "forest_footprint_2026_primary_ingredient"
 msgid "Primary ingredient"
-msgstr ""
+msgstr "主要成分"
 
 msgctxt "forest_footprint_2026_origin_footprint"
 msgid "Forest Footprint for the origin"
-msgstr ""
+msgstr "产地的森林足迹"
 
 msgctxt "forest_footprint_2026_label"
 msgid "Label"
@@ -8404,35 +8404,35 @@ msgstr "未知"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_cocoa"
 msgid "Cocoa production, concentrated mainly in West Africa, contributes significantly to deforestation. For example, Côte d'Ivoire, the leading cocoa-producing country, has lost 90% of its forests since the 1960s."
-msgstr ""
+msgstr "可可生产主要集中在西非，对毁林有显著影响。例如，科特迪瓦作为最大的可可生产国，自20世纪60年代以来已失去了90%的森林。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_palm_oil"
 msgid "Palm oil production, concentrated mainly in Indonesia and Malaysia, contributes significantly to deforestation. Borneo has lost more than half of its forests since the 1970s."
-msgstr ""
+msgstr "棕榈油生产主要集中在印度尼西亚和马来西亚，对毁林有显著影响。婆罗洲自20世纪70年代以来已失去一半以上的森林。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_coffee"
 msgid "Coffee cultivation, concentrated mainly in Central and South America and Southeast Asia, is responsible for 130,000 hectares of deforestation each year since 2000."
-msgstr ""
+msgstr "咖啡种植主要集中在中南美洲和东南亚，自2000年以来每年造成13万公顷的毁林。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_chicken_and_eggs"
 msgid "Chicken and egg production, even when raised in France, contributes significantly to deforestation through their feed: soy. France imports two-thirds of its soy from Brazil, where its cultivation contributes to the destruction of the Amazon."
-msgstr ""
+msgstr "鸡肉和鸡蛋的生产，即使在法国养殖，也通过其饲料——大豆——对毁林产生重大影响。法国三分之二的大豆从巴西进口，而巴西的大豆种植加剧了亚马逊雨林的破坏。"
 
 msgctxt "forest_footprint_2026_labels_description"
 msgid "The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers."
-msgstr ""
+msgstr "某些标签的存在可以大大帮助降低毁林风险，这可通过环境标准的存在和/或对生产者更好的报酬来实现。"
 
 msgctxt "related_categories"
 msgid "Related categories"
-msgstr ""
+msgstr "相关类别"
 
 msgctxt "nova_unknown_why"
 msgid "Why the NOVA group of some products is unknown"
-msgstr ""
+msgstr "为什么有些产品的 NOVA 分组未知"
 
 msgctxt "product_history_revision"
 msgid "Revision"
-msgstr ""
+msgstr "版本"
 
 msgctxt "product_history_date"
 msgid "Date"
@@ -8444,7 +8444,7 @@ msgstr "贡献者"
 
 msgctxt "product_history_changes"
 msgid "Changes"
-msgstr ""
+msgstr "更改"
 
 msgctxt "product_history_comment"
 msgid "Comment"
@@ -8452,85 +8452,85 @@ msgstr ""
 
 msgctxt "product_history_most_recent_changes"
 msgid "Only the most recent changes are shown."
-msgstr ""
+msgstr "仅显示最近的更改。"
 
 msgctxt "product_history_see_full_history"
 msgid "See the full changes history"
-msgstr ""
+msgstr "查看完整更改历史"
 
 msgctxt "google_drive_import_title"
 msgid "Import photos from a Google Drive folder"
-msgstr ""
+msgstr "从 Google Drive 文件夹导入照片"
 
 msgctxt "google_drive_import_description"
 msgid "Share the Google Drive folder with \"Anyone with the link\", then copy its URL below. The photos of the folder and of its subfolders are processed in the order of their file names: a photo that does not have a barcode in its file name or in the image is added to the product of the previous photo."
-msgstr ""
+msgstr "将 Google Drive 文件夹共享为\"知道链接的任何人\"，然后在下方复制其 URL。该文件夹及其子文件夹的照片按文件名顺序处理：文件名或图像中没有条形码的照片会添加到上一张照片的产品中。"
 
 msgctxt "google_drive_folder_url"
 msgid "Google Drive folder URL"
-msgstr ""
+msgstr "Google Drive 文件夹 URL"
 
 msgctxt "google_drive_import_button"
 msgid "Import the photos"
-msgstr ""
+msgstr "导入照片"
 
 msgctxt "google_drive_invalid_folder_url"
 msgid "This is not the URL of a Google Drive folder."
-msgstr ""
+msgstr "这不是 Google Drive 文件夹的 URL。"
 
 msgctxt "google_drive_no_api_key"
 msgid "Importing photos from Google Drive is not available: no Google Drive API key is configured on this server."
-msgstr ""
+msgstr "无法从 Google Drive 导入照片：此服务器上未配置 Google Drive API 密钥。"
 
 msgctxt "google_drive_folder_not_found"
 msgid "The Google Drive folder could not be found. Check that it is shared with \"Anyone with the link\"."
-msgstr ""
+msgstr "找不到该 Google Drive 文件夹。请检查是否已与\"知道链接的任何人\"共享。"
 
 msgctxt "google_drive_folder_too_many_items"
 msgid "The Google Drive folder contains too many files."
-msgstr ""
+msgstr "该 Google Drive 文件夹包含的文件过多。"
 
 msgctxt "google_drive_api_error"
 msgid "Google Drive returned an error."
-msgstr ""
+msgstr "Google Drive 返回了错误。"
 
 msgctxt "google_drive_import_listing"
 msgid "Listing the photos of the folder..."
-msgstr ""
+msgstr "正在列出文件夹中的照片..."
 
 msgctxt "google_drive_import_photos_in_folder"
 msgid "Photos in the folder"
-msgstr ""
+msgstr "文件夹中的照片"
 
 msgctxt "google_drive_import_skipped_files"
 msgid "Files that are not photos (e.g. videos), not imported"
-msgstr ""
+msgstr "非照片文件（如视频），不导入"
 
 msgctxt "google_drive_import_max_images"
 msgid "The folder contains too many photos, only the first ones are imported"
-msgstr ""
+msgstr "该文件夹包含的照片过多，仅导入前几张"
 
 msgctxt "google_drive_import_photos_processed"
 msgid "Photos processed"
-msgstr ""
+msgstr "已处理的照片"
 
 msgctxt "job_not_found"
 msgid "The photo import job could not be found."
-msgstr ""
+msgstr "找不到该照片导入任务。"
 
 msgctxt "job_failed"
 msgid "The photo import job failed."
-msgstr ""
+msgstr "该照片导入任务失败。"
 
 msgctxt "post_required"
 msgid "This action requires a POST request."
-msgstr ""
+msgstr "此操作需要 POST 请求。"
 
 msgctxt "unknown_action"
 msgid "Unknown action."
-msgstr ""
+msgstr "未知操作。"
 
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
-msgstr ""
+msgstr "已有一个从 Google Drive 导入照片的任务正在进行。完成后您可以开始新的导入。"
 
