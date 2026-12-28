@@ -4157,7 +4157,8 @@ Text to analyze
 								'^Någon kärna (?:och|eller) del kan finnas kvar$',
 								'motsvarande \d{1,3}\s*% av torrvikten$',
 								'^Minst \d{1,3}\s*% kakao I chokladen$',
-								'^Förpackat i en skyddande atmosfär$',    # packaged in a protective atmosphere
+								'^Förpacka[dt](?: i (?:en )?skyddande atmosfär)?$'
+								,    # packaged (in a protective atmosphere)
 								'^Mjölkchokladen innehåller minst',
 								'^kan innehälla(?: spår av)?',    # may contain (traces of)
 								'^(?:fri|fritt|fria) från ',    # free from
@@ -4174,6 +4175,20 @@ Text to analyze
 								'^Fullkorn \d{1,3}\s*%$',
 								# TODO: Recognise as ingredient origin denominator
 								'^Odla(?:de?|t) i ',    # Grown/cultivated (ie., origin/from) in …
+								'^Ursprung\b',    # origin: "*Ursprung: Sverige"
+								'^F[öo](?:dd|tt)$'
+								,    # "Fött, uppfött och slaktat i Sverige" (born, raised and slaughtered in)
+								'^uppf[öo](?:dd|tt)\b',
+								'^Enstaka ben kan förekomma$',    # occasional bones may occur
+								'^inga jordnötter$',    # "Kan innehålla spår av nötter (inga jordnötter)"
+								'^Förvar(?:a|as|ing)\b',    # storage
+								'^Bäst före\b',    # best before
+								'^Se (?:botten|baksidan|förpackning|sidan|ovan|toppen|datum|stämpel|fet text)'
+								,    # "Bäst före: se botten"
+								'^Nettovikt\b',    # net weight
+								'^Energi\b',    # nutrition table
+								'^Närings(?:värde|innehåll|deklaration)\b',
+								'^Varav (?:mättat fett|mättade fettsyror|sockerarter)\b',
 							],
 
 						);

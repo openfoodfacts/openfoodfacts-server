@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   createDeferredSelectionClear,
   setImageMoveMode,
-} from '../../html/js/image-editor-move-mode.mjs';
+} from '../../html/js/image-editor-move-mode.js';
 
 test('move mode lets the canvas handle move the image without moving the selection', () => {
   const canvasHandle = { action: 'select' };

@@ -68,6 +68,7 @@ BEGIN {
 		&check_password_hash
 		&retrieve_user
 		&retrieve_user_preferences
+		&is_user_preferences_owner
 		&retrieve_user_preference_ids
 		&retrieve_user_preferences_by_email
 		&store_user
@@ -227,7 +228,9 @@ sub delete_user ($user_ref) {
 	if (get_oidc_implementation_level() < 2) {
 		# If Keycloak is not the source of truth then delete from PO first
 		my $args_ref = {
-			userid => get_string_id_for_lang("no_language", $user_ref->{userid}),
+			# Keep the user id as it is: remove_user_preferences() needs it to check who owns the preferences file,
+			# and the product edits are stored with this user id
+			userid => $user_ref->{userid},
 			email => $user_ref->{email},
 		};
 
@@ -551,8 +554,11 @@ edit / add / delete
 sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 
 	# Removing the tabs, spaces and white space characters
-	# Assigning 'userid' to 0 -- if userid is not defined
-	$user_ref->{userid} = remove_tags_and_quote(single_param('userid'));
+	# Assigning 'userid' to "" -- if userid is not defined
+	# When editing, keep the user id of the account that was loaded: the form must not change it
+	if ($type eq 'add') {
+		$user_ref->{userid} = remove_tags_and_quote(single_param('userid'));
+	}
 
 	my $spam_reason;
 	# Allow for sending the 'name' & 'email' as a form parameter instead of a HTTP header, as web based apps may not be able to change the header sent by the browser
@@ -718,7 +724,8 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 		elsif (user_preferences_exists($user_ref->{userid})) {
 			push @{$errors_ref}, $Lang{error_username_not_available}{$lc};
 		}
-		elsif ($user_ref->{userid} !~ /^[a-z0-9]+[a-z0-9\-]*[a-z0-9]+$/) {
+		# No consecutive hyphens: "a--b" would share the preferences file of "a-b"
+		elsif ($user_ref->{userid} !~ /^[a-z0-9]+(-[a-z0-9]+)*$/) {
 			push @{$errors_ref}, $Lang{error_invalid_username}{$lc};
 		}
 		elsif (length($user_ref->{userid}) > 40) {
@@ -1422,9 +1429,94 @@ sub update_user_session_tokens ($user_ref, $user_session, $refresh_token, $refre
 	return 1;
 }
 
-# This just fetches the local data about the user, e.g. sessions. It should not be used if you need access to data
-# that comes from Keycloak, like email, name, locale and country
-sub retrieve_user_preferences ($user_id) {
+=head2 is_user_preferences_owner ($user_id, $user_preferences_ref)
+
+Tells if a user id owns the preferences that were loaded from its preferences file.
+
+The name of a preferences file is a normalized form of the user id (see get_string_id_for_lang()),
+so several user ids can lead to the same file: "a--b", "a.b" and "a-b" all use "a-b.sto".
+The preferences contain sessions and roles (moderator, org...), so they must only be used by the
+user id they were created for, otherwise a user can sign in as another user that shares the same file.
+
+The file belongs to the user id that is stored in it. The case is ignored, because Keycloak stores user ids in lower case.
+When the file does not exist yet, or does not say who owns it, only the user id that is identical to the
+file name can use it, so that the user "a-b" can never be locked out of its own file by "a--b".
+get_string_id_for_lang() keeps the case of app user ids like "yuka.VFpGWk5hQVQr...", so such a user id can also use a file
+named exactly after it.
+
+=head3 Arguments
+
+=head4 String $user_id
+
+=head4 Hash ref $user_preferences_ref - the content of the preferences file, or undef if there is no file
+
+=head3 Return value
+
+1 if $user_id can use the preferences, 0 otherwise (including for an empty user id)
+
+=cut
+
+sub is_user_preferences_owner ($user_id, $user_preferences_ref) {
+	my $normalized_user_id = get_string_id_for_lang("no_language", $user_id);
+	# An empty user id would use the file ".sto"
+	if ($normalized_user_id eq "") {
+		return 0;
+	}
+
+	my $stored_user_id;
+	if (defined $user_preferences_ref) {
+		$stored_user_id = $user_preferences_ref->{userid};
+	}
+
+	my $is_owner;
+	if ((defined $stored_user_id) and ($stored_user_id ne "")) {
+		$is_owner = (lc($stored_user_id) eq lc($user_id));
+	}
+	else {
+		# get_string_id_for_lang() keeps the case of app user ids like "yuka.VFpGWk5hQVQr...", so compare with the user id as is too
+		$is_owner = (($normalized_user_id eq lc($user_id)) or ($normalized_user_id eq $user_id));
+	}
+
+	if (not $is_owner) {
+		$log->warn("the preferences file belongs to another user",
+			{user_id => $user_id, stored_user_id => $stored_user_id})
+			if $log->is_warn();
+		return 0;
+	}
+	return 1;
+}
+
+=head2 is_preferences_file_of_other_user ($user_id)
+
+Reads the preferences file of $user_id, and tells if another user id owns it.
+See is_user_preferences_owner() for the rules.
+
+=head3 Return value
+
+1 if $user_id must not read, write or remove the preferences file, 0 otherwise
+
+=cut
+
+sub is_preferences_file_of_other_user ($user_id) {
+	my $user_preferences_ref = _retrieve_user_preferences_file($user_id);
+	if (is_user_preferences_owner($user_id, $user_preferences_ref)) {
+		return 0;
+	}
+	return 1;
+}
+
+=head2 _retrieve_user_preferences_file ($user_id)
+
+Reads the preferences file whose name is the normalized form of $user_id, without checking who owns it.
+Only for the checks of is_preferences_file_of_other_user(): other code must use retrieve_user_preferences().
+
+=head3 Return value
+
+A hash ref with the content of the file, or undef if there is no file or it cannot be read
+
+=cut
+
+sub _retrieve_user_preferences_file ($user_id) {
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $user_id) . ".sto";
 	my $user_ref;
 	if (-e $user_file) {
@@ -1443,10 +1535,31 @@ sub retrieve_user_preferences ($user_id) {
 	return $user_ref;
 }
 
+# This just fetches the local data about the user, e.g. sessions. It should not be used if you need access to data
+# that comes from Keycloak, like email, name, locale and country
+# Returns undef if there is no file, or if the file belongs to another user id with the same normalized form
+# (see is_user_preferences_owner()), so that no caller can read or change the preferences of another user.
+sub retrieve_user_preferences ($user_id) {
+	my $user_ref = _retrieve_user_preferences_file($user_id);
+	if ((defined $user_ref) and (not is_user_preferences_owner($user_id, $user_ref))) {
+		return;
+	}
+	return $user_ref;
+}
+
 # This fetches the data from Keycloak and merges it into the local data
 # This might take some time so should only be used if you really need all the user information
 sub retrieve_user ($user_id) {
 	my $user_ref = retrieve_user_preferences($user_id);
+	# Refuse an empty user id (Keycloak would answer the search with any user),
+	# and a user id that cannot create its file because another user id with the same normalized form owns it
+	# (retrieve_user_preferences() has already refused to return that file)
+	if (not is_user_preferences_owner($user_id, $user_ref)) {
+		return;
+	}
+	if ((not defined $user_ref) and is_preferences_file_of_other_user($user_id)) {
+		return;
+	}
 	my $keycloak_user_ref;
 	if (get_oidc_implementation_level() > 1) {
 		# Fetch the user from Keycloak once it has become the source of truth
@@ -1494,6 +1607,13 @@ sub retrieve_user_preferences_by_email($email) {
 
 # store user information that is not reflected in Keycloak
 sub store_user_preferences ($user_ref) {
+	# Never write the preferences of a user id over those of another user id that has the same normalized form,
+	# or in the file ".sto" when the user id is empty
+	if (is_preferences_file_of_other_user($user_ref->{userid})) {
+		die(      "refusing to store the preferences of user id '"
+				. ($user_ref->{userid} // "")
+				. "': the user id is empty or the preferences file belongs to another user\n");
+	}
 	my $user_preferences = {%$user_ref};
 	if (get_oidc_implementation_level() > 2) {
 		# Make a shallow clone and delete the PII from the user data once Keycloak has become the master source
@@ -1579,8 +1699,10 @@ sub remove_user_preferences ($user_ref) {
 	my $userid = $user_ref->{userid};
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $userid) . ".sto";
 
-	# Remove the user file
-	unlink($user_file);
+	# Remove the user file, unless it belongs to another user id with the same normalized form
+	if (not is_preferences_file_of_other_user($userid)) {
+		unlink($user_file);
+	}
 
 	# Remove the e-mail
 	my $oidc_implementation_level = get_oidc_implementation_level();
@@ -1614,12 +1736,13 @@ sub retrieve_user_preference_ids() {
 	my @files = sort(readdir(DH));
 	closedir(DH);
 
-	foreach my $userid (@files) {
-		next if $userid eq "." or $userid eq "..";
-		next if $userid eq 'all';
-		next if $userid eq 'users_emails.sto';
-
-		$userid =~ s/\.sto$//;
+	foreach my $file (@files) {
+		next if $file eq 'users_emails.sto';
+		# Only preferences files: "<user id>.sto". This skips ".", "..", "all",
+		# and "users/.sto" (an empty user id, which may exist as a file or as a directory)
+		next if $file !~ /^(.+)\.sto$/;
+		my $userid = $1;
+		next if not -f "$BASE_DIRS{USERS}/$file";
 		push @userids, $userid;
 	}
 
