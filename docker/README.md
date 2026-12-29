@@ -4,7 +4,7 @@
 NOTE: this file is copied to ref-docker-commands.md at documentation build time
 -->
 
-See also [Docker best practice at Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-infrastructure/)
+See also [Docker best practice at Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-infrastructure/explanation/docker/#best-practice-for-docker-containers)
 
 The docker/ directory contains `docker compose` overrides for running Product Opener on [Docker](https://docker.com).
 The main docker compose file [`docker-compose.yml`](../docker-compose.yml) is located in the root of the repository.
