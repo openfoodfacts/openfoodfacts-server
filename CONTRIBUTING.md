@@ -5,7 +5,7 @@
 
 ## Contributing
 
-[![Contribute with Gitpod](https://img.shields.io/badge/Contribute%20with-Gitpod-908a85?logo=gitpod)](https://gitpod.io/#https://github.com/openfoodfacts/openfoodfacts-server)
+[![Develop with GitHub Codespaces](https://img.shields.io/badge/Develop%20with-GitHub%20Codespaces-2088ff?logo=github)](https://github.com/features/codespaces)
 
 When contributing to this repository, please first discuss the change you wish to make via an issue or the official [Slack channel](https://slack.openfoodfacts.org/).
 

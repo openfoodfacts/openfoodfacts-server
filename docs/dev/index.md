@@ -10,7 +10,7 @@ Some documentation to get you started:
 
 * [Quick start guide (Docker)](how-to-quick-start-guide.md)
 * [Developer guide (Docker)](how-to-develop-using-docker.md)
-* [Developer guide (Gitpod)](how-to-use-gitpod.md)
+* [Remote development with GitHub Codespaces](how-to-use-github-codespaces.md)
 * [Run several worktrees on one machine](how-to-run-several-worktrees.md)
 * [Escaping text in HTML and JavaScript](explain-escaping.md)
 * [Reprocess products after a tags rules change](how-to-reprocess-products-for-tags-rules.md)
