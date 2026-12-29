@@ -98,9 +98,9 @@
       </div>
       <div class="donate-grid">
         <div class="donate-intro">
-          <h1>Keep the food database free for everyone.</h1>
+          <h1>식품 데이터베이스를 모두를 위해 무료로 유지합니다.</h1>
           <span class="donate-need-tpl" hidden>2026년을 마무리하기 위해 아직 {amount}가 더 필요합니다!</span>
-          <p class="donate-lead">Open Food Facts is a non-profit. No ads, no industry money. 4.6 million products, 300+ apps and 100+ research papers rely on it, and volunteers keep it open. Your gift pays for servers and one engineer, nothing else.</p>
+          <p class="donate-lead">Open Food Facts is a non-profit. 광고도, 업계 자금도 없습니다. 460만 개의 제품, 300개 이상의 앱, 100편 이상의 연구 논문이 이 플랫폼을 기반으로 운영되고 있으며, 자원봉사자들의 도움으로 서비스가 유지되고 있습니다. 기부금은 서버 유지보수와 엔지니어 한 명의 인건비로만 사용되며, 이외의 용도로는 사용되지 않습니다.</p>
         </div>
         <div class="donate-meter" hidden>
           <div class="donate-meter-amount"><b>{raised}</b> <span>raised of {goal} for 2026</span></div>
@@ -108,15 +108,18 @@
           <div class="donate-meter-foot"><span><b>{count} supporters</b> so far</span><span>{percent}% &middot; until 31 January 2027</span></div>
         </div>
         <div class="donate-form">
-          <div class="donate-form-head"><span>Support Open Food Facts</span><span>Secure</span></div>
+          <div class="donate-form-head"><span>Open Food Facts 후원</span> <span>안전 보장</span></div>
           <div class="donate-form-body">
             <div class="donate-iv">
-              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">Monthly</button>
-              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">Yearly</button>
-              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">One-time</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 M" aria-pressed="true">월간 후원</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 Y" aria-pressed="false">연간 후원</button>
+              <button type="button" class="donate-iv-btn" data-interval="1 T" aria-pressed="false">일회성 후원</button>
             </div>
             <div class="donate-tiers" data-tier-set="recurring">
-              <button type=\"button\" class=\"donate-tier\" data-amount=\"3\" aria-pressed=\"false\">&euro;3<small>750 lookups a month</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"5\" aria-pressed=\"true\"><span class=\"donate-pop\">Most popular</span>&euro;5<small>1,250 lookups a month</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"10\" aria-pressed=\"false\">&euro;10<small>2,500 lookups a month</small></button>\n              <button type=\"button\" class=\"donate-tier\" data-amount=\"20\" aria-pressed=\"false\">&euro;20<small>a day of servers, every month</small></button>
+              <button type="button" class="donate-tier" data-amount="3" aria-pressed="false">&euro;3<small> 750건 조회</small></button>
+              <button type="button" class="donate-tier" data-amount="5" aria-pressed="true"><span class="donate-pop">가장 인기 있는 </span>&euro;5<small> 1,250건 조회</small></button>
+              <button type="button" class="donate-tier" data-amount="10" aria-pressed="false">&euro;10<small> 2,500건 조회</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small> 하루치 서버 비용</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
               <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
@@ -134,12 +137,12 @@
               <label for="donate-other-input" hidden>Other amount</label>
               <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Other amount" />
               <label for="donate-cur" hidden>통화</label>
-              <select id="donate-cur" class="donate-cur"><option value="eur">EUR</option></select>
+              <select id="donate-cur" class="donate-cur"><option value="eur">유로화</option></select>
             </div>
-            <p class="donate-other-min" hidden>Minimum {amount}</p>
-            <span class="donate-pay-tpl" data-interval="1 M" hidden>Pay {amount} a month with</span>
-            <span class="donate-pay-tpl" data-interval="1 Y" hidden>Pay {amount} a year with</span>
-            <span class="donate-pay-tpl" data-interval="1 T" hidden>Pay {amount} with</span>
+            <p class="donate-other-min" hidden>최소 {amount}</p>
+            <span class="donate-pay-tpl" data-interval="1 M" hidden>매달 {amount}만큼 지불하세요</span>
+            <span class="donate-pay-tpl" data-interval="1 Y" hidden>매년 {amount}만큼 지불하세요</span>
+            <span class="donate-pay-tpl" data-interval="1 T" hidden>{amount}만큼 지불하세요</span>
             <span class="donate-next-tpl" data-currency="eur" hidden>Continue with card, PayPal, iDEAL or Wero</span>
             <span class="donate-next-tpl" data-currency="usd" hidden>Continue with card or PayPal</span>
             <div class="donate-pay-label"></div>
@@ -157,34 +160,34 @@
         <div class="donate-photo">
           <img src="https://static.openfoodfacts.org/images/misc/group-photo-small.jpg" alt="Open Food Facts 팀 올림" />
           <div class="donate-photo-cap">
-            <b>The people behind it</b>
-            A small permanent team and volunteers from all over the world. Your gift goes to them, and to nobody else.
+            <b>뒤에 있는 사람들은</b>
+            소규모 상근 팀과 전 세계에서 온 자원봉사자들입니다. 기부금은 위 자원봉사자들에게 전달되며, 타인에게 전달되지 않습니다.
           </div>
           <div class="donate-trust">
-            <span>Association loi 1901 since 2012</span>
-            <span>Accounts published yearly</span>
-            <span>Tax deductible in France</span>
+            <span>2012년부터 (1901년 법에 따라) 설립된 협회</span>
+            <span>재무제표는 매년 공시됨</span>
+            <span>프랑스에서 세금 공제 가능</span>
           </div>
         </div>
         <div class="donate-section-buys">
-          <h3>What your gift pays for</h3>
+          <h3>내 후원금이 어디에 사용되나요?</h3>
           <div class="donate-buys">
-            <div class="donate-buy"><b>&euro;3 / month</b><span>750 product lookups served every month</span></div>
-            <div class="donate-buy"><b>&euro;5 / month</b><span>1,250 lookups, the most common gift</span></div>
-            <div class="donate-buy"><b>&euro;20</b><span>one day of servers for the whole database</span></div>
+            <div class="donate-buy"><b>&euro;3 / 월</b><span>매달 750건의 상품 조회 처리</span></div>
+            <div class="donate-buy">매달 5&euro;</b><span> 매달 1,250건의 상품 조회 처리. 가장 흔한 기부입니다.</span></div>
+            <div class="donate-buy"><b>20&euro;</b><span>전체 데이터베이스를 위한 하루치 서버 비용입니다</span></div>
           </div>
         </div>
         <div class="donate-section-budget">
-          <h3>Where the &euro;170,000 goes</h3>
-          <div class="donate-budget">Servers and infrastructure, one full-time engineer, software subscriptions. Accounts are published every year.</div>
+          <h3>17만 유로는 어디에 사용되나요?</h3>
+          <div class="donate-budget">서버 및 인프라, 전담 엔지니어 1명, 소프트웨어 구독에 사용됩니다. 회계 보고서는 매년 발행됩니다.</div>
         </div>
         <div class="donate-section-faq">
           <h3>질문</h3>
           <div class="donate-faq">
-            <p><b>Is it tax deductible?</b> In France, 66%: a &euro;5 monthly gift costs you &euro;1.70. The receipt arrives by email.</p>
-            <p><b>Can I stop a monthly gift?</b> Any time, from the link in every receipt.</p>
-            <p><b>Who gets the money?</b> The Open Food Facts association. Not the food industry, not a company.</p>
-            <p><b>I already donated.</b> Thank you. <button type="button" class="donate-link donate-hide-ask">Hide this ask for a year</button><span class="donate-hide-ask-note" hidden>Hidden for a year. Thank you.</span></p>
+            <p><b>세금 공제 대상인가요?</b> 프랑스에서는 66%의 세금 공제율이 적용되어, 매달 5&euro;를 기부할 경우 실제 부담액은 1.70&euro;입니다. 영수증은 이메일로 발송됩니다.</p>
+            <p><b>월간 기부를 중단할 수 있나요?</b> 언제든지 모든 영수증 하단에 있는 링크를 통해 취소할 수 있습니다.</p>
+            <p><b>누가 돈을 받나요?</b> Open Food Facts 협회가 돈을 받습니다. 식료품 산업도, 기업도 아닙니다.</p>
+            <p><b>이미 기부했어요.</b> 감사합니다. <button type="button" class="donate-link donate-hide-ask">해당 질문을 1년 동안 숨기기</button><span class="donate-hide-ask-note" hidden>1년 동안 숨김 처리됩니다. 감사합니다.</span></p>
           </div>
         </div>
       </div>
