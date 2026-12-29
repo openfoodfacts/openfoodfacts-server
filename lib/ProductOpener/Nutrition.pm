@@ -1249,7 +1249,25 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 	# Validate before changing the input set: numeric coercion would turn unknown values into zero.
 	if ((defined $value_string) and ($value_string ne '')) {
 		$value_string = remove_tags_and_quote($value_string);
-		$value_string = convert_string_to_number($value_string, 1);
+		my $number = convert_string_to_number($value_string, 1);
+		# A label may include the unit. Validate the entire prefix before any unit conversion.
+		if (not defined $number and $value_string =~ /\A(.+?)\s*([\p{L}%°][\p{L}%°\/ ]*)\z/) {
+			my ($prefix, $input_unit) = ($1, lc($2));
+			$number = convert_string_to_number($prefix, 1);
+			return "invalid_type_must_be_number" if not defined $number;
+
+			my $target_unit = lc($unit // default_unit_for_nid($nid));
+			$target_unit =~ s/^\s+|\s+$//g;
+			if ($input_unit ne $target_unit) {
+				my $standard_unit = get_standard_unit($target_unit);
+				return "invalid_type_must_be_number"
+					unless defined $standard_unit
+					and ($standard_unit eq 'g' or $standard_unit eq 'kj')
+					and (get_standard_unit($input_unit) // '') eq $standard_unit;
+				$number = g_to_unit(unit_to_g($number, $input_unit), $target_unit);
+			}
+		}
+		$value_string = $number;
 		return "invalid_type_must_be_number" if not defined $value_string;
 	}
 

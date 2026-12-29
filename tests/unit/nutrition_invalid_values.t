@@ -10,11 +10,11 @@ use ProductOpener::Nutrition qw/:all/;
 use Data::DeepAccess qw(deep_get);
 use Storable qw(dclone);
 
-my @invalid_values = ('n/a', '?', 'unknown', 'abc', 'x', '12abc', '1.2.3', '<abc', 'Infinity', [], {});
+my @invalid_values = ('n/a', '?', 'unknown', 'abc', 'x', '12abc', '12 ml', '5%', 'abc g', '1.2.3 g', '12 g extra', '1.2.3', '<abc', 'Infinity', [], {});
 
 foreach my $input (@invalid_values) {
 	my $sets_ref = {};
-	is(assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
+	is(scalar assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
 		undef, $input, 'g'), 'invalid_type_must_be_number', 'invalid value is reported');
 	is($sets_ref, {}, 'invalid value does not create a nutrient');
 
@@ -33,11 +33,30 @@ foreach my $test_ref (
 	my ($input, $value, $modifier) = @{$test_ref};
 	my $sets_ref = {};
 	assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat', '<', '2.5', 'g');
-	is(assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
+	is(scalar assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
 		undef, $input, 'g'), undef, 'valid or missing input is accepted');
-	my $nutrient_ref = $sets_ref->{packaging}{as_sold}{100g}{nutrients}{fat};
+	my $nutrient_ref = $sets_ref->{packaging}{as_sold}{'100g'}{nutrients}{fat};
 	is($nutrient_ref->{value}, $value, 'numeric or missing value is preserved');
 	is($nutrient_ref->{modifier}, $modifier, 'modifier is preserved');
+}
+
+foreach my $test_ref (
+	['fat', '12 g', 'g', 12, undef],
+	['fat', '<250,5 mg', 'g', 0.2505, '<'],
+	['fat', '1 g', 'mg', 1000, undef],
+	['fat', '0 mg', 'g', 0, undef],
+	['fruits-vegetables-nuts', '5%', '%', 5, undef]
+	)
+{
+	my ($nid, $input, $unit, $value, $modifier) = @{$test_ref};
+	my $sets_ref = {};
+	my $error = assign_nutrient_modifier_value_string_and_unit(
+		$sets_ref, 'packaging', 'as_sold', '100g', $nid, undef, $input, $unit);
+	is($error, undef, "$input is accepted for $nid");
+	my $nutrient_ref = $sets_ref->{packaging}{as_sold}{'100g'}{nutrients}{$nid};
+	is($nutrient_ref->{value}, $value, "$input is stored in $unit");
+	is($nutrient_ref->{unit}, $unit, "$input retains the requested unit");
+	is($nutrient_ref->{modifier}, $modifier, "$input preserves the modifier");
 }
 
 # Exercise the API v3 entry point and its structured validation response.
