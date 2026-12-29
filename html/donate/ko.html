@@ -103,9 +103,9 @@
           <p class="donate-lead">Open Food Facts is a non-profit. 광고도, 업계 자금도 없습니다. 460만 개의 제품, 300개 이상의 앱, 100편 이상의 연구 논문이 이 플랫폼을 기반으로 운영되고 있으며, 자원봉사자들의 도움으로 서비스가 유지되고 있습니다. 기부금은 서버 유지보수와 엔지니어 한 명의 인건비로만 사용되며, 이외의 용도로는 사용되지 않습니다.</p>
         </div>
         <div class="donate-meter" hidden>
-          <div class="donate-meter-amount"><b>{raised}</b> <span>raised of {goal} for 2026</span></div>
+          <div class="donate-meter-amount"><b>{raised}</b> <span>2026년 목표 {goal} 중</span></div>
           <div class="donate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="donate-bar-fill"></div></div>
-          <div class="donate-meter-foot"><span><b>{count} supporters</b> so far</span><span>{percent}% &middot; until 31 January 2027</span></div>
+          <div class="donate-meter-foot"><span>현재까지 <b>{count}명의 후원자</b></span><span>{percent}% &middot; 2027년 1월 31일까지</span></div>
         </div>
         <div class="donate-form">
           <div class="donate-form-head"><span>Open Food Facts 후원</span> <span>안전 보장</span></div>
@@ -122,10 +122,10 @@
               <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small> 하루치 서버 비용</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="yearly" hidden>
-              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>a day of servers</small></button>
-              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">Most popular</span>&euro;50<small>12,500 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000 lookups</small></button>
-              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000 lookups</small></button>
+              <button type="button" class="donate-tier" data-amount="20" aria-pressed="false">&euro;20<small>하루치 서버 비용</small></button>
+              <button type="button" class="donate-tier" data-amount="50" aria-pressed="false"><span class="donate-pop">가장 인기 있는 </span>&euro;50<small>12,500건 조회</small></button>
+              <button type="button" class="donate-tier" data-amount="100" aria-pressed="false">&euro;100<small>25,000건 조회</small></button>
+              <button type="button" class="donate-tier" data-amount="200" aria-pressed="false">&euro;200<small>50,000건 조회</small></button>
             </div>
             <div class="donate-tiers" data-tier-set="once" hidden>
               <button type="button" class="donate-tier" data-amount="5" aria-pressed="false">&euro;5<small>1,250 lookups</small></button>
@@ -134,8 +134,8 @@
               <button type="button" class="donate-tier" data-amount="50" aria-pressed="false">&euro;50<small>12,500 lookups</small></button>
             </div>
             <div class="donate-orow">
-              <label for="donate-other-input" hidden>Other amount</label>
-              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="Other amount" />
+              <label for="donate-other-input" hidden>금액 직접 입력</label>
+              <input type="text" inputmode="decimal" id="donate-other-input" class="donate-other-input" placeholder="금액 직접 입력" />
               <label for="donate-cur" hidden>통화</label>
               <select id="donate-cur" class="donate-cur"><option value="eur">유로화</option></select>
             </div>
@@ -143,8 +143,8 @@
             <span class="donate-pay-tpl" data-interval="1 M" hidden>매달 {amount}만큼 지불하세요</span>
             <span class="donate-pay-tpl" data-interval="1 Y" hidden>매년 {amount}만큼 지불하세요</span>
             <span class="donate-pay-tpl" data-interval="1 T" hidden>{amount}만큼 지불하세요</span>
-            <span class="donate-next-tpl" data-currency="eur" hidden>Continue with card, PayPal, iDEAL or Wero</span>
-            <span class="donate-next-tpl" data-currency="usd" hidden>Continue with card or PayPal</span>
+            <span class="donate-next-tpl" data-currency="eur" hidden>카드, PayPal, iDEAL 또는 Wero로 결제를 계속 진행</span>
+            <span class="donate-next-tpl" data-currency="usd" hidden>카드 또는 PayPal로 결제를 계속 진행</span>
             <div class="donate-pay-label"></div>
             <div class="donate-slot">
               <script type="module" src="https://donorbox.org/widgets.js" async></script>
@@ -153,8 +153,8 @@
                 <p>기부 양식이 로드 되어있습니다.<br><a href="https://donorbox.org/help-open-food-facts-stay-afloat">여기을 클릭하여</a> 액세스할 수도 있습니다.</p>
               </noscript>
             </div>
-            <p class="donate-next-note">Next: your name and email, then the payment page, which also offers Bancontact, Revolut Pay, Amazon Pay and SEPA.</p>
-            <p class="donate-fine"><span class="donate-fine-cancel">Cancel any time.</span> Receipt by email.</p>
+            <p class="donate-next-note">다음으로 이름과 이메일 정보를 입력하게 되며, 이어지는 결제 페이지에서는 Bancontact, Revolut Pay, Amazon Pay, SEPA를 이용한 결제도 가능합니다.</p>
+            <p class="donate-fine"><span class="donate-fine-cancel">언제든지 취소 가능합니다.</span> 영수증은 이메일로 발송됩니다.</p>
           </div>
         </div>
         <div class="donate-photo">
