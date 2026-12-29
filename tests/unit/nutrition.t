@@ -52,6 +52,16 @@ is(convert_sodium_to_salt(1), 2.5);
 	ok(!exists $product_ref->{nutrition}{aggregated_set}, "stale serving aggregate is removed");
 }
 
+foreach my $source (qw/usda database-usda database-other label-some-label/) {
+	my @sets = map {{preparation => "as_sold", per => "100g", source => $_}}
+		("some-other-source", "estimate", $source, "packaging", "manufacturer");
+	is(
+		[map {$_->{source}} sort_sets_by_priority(\@sets)],
+		["manufacturer", "packaging", $source, "estimate", "some-other-source"],
+		"$source ranks after packaging and before estimate"
+	);
+}
+
 # Test the generation of the aggregated set from input sets
 
 my @tests = (

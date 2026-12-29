@@ -4093,11 +4093,11 @@ sub get_source_for_site_and_org ($org_id = undef) {
 
 		if (defined $org_id) {
 			# e.g. org-database-usda
-			if ($org_id =~ /^org-database-(.+)$/) {
+			if ($org_id =~ /^(?:org-)?database-(.+)$/) {
 				$source = "database-" . $1;
 			}
 			# e.g. org-label-gmo-project (in practice labels should not send nutrition data)
-			if ($org_id =~ /^org-label-(.+)$/) {
+			if ($org_id =~ /^(?:org-)?label-(.+)$/) {
 				$source = "label-" . $1;
 			}
 			# At some point we used the pro platform to allow users to bulk enter data (e.g. for scan parties)
