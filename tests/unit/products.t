@@ -355,6 +355,51 @@ is(
 );
 
 is(
+	product_name_brand(
+		{
+			brands => '',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when brands is empty"
+);
+
+is(
+	product_name_brand(
+		{
+			brands => '   ',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when brands is whitespace only"
+);
+
+is(
+	product_name_brand(
+		{
+			brands => ', Foo',
+			product_name => 'Test Product',
+		}
+	),
+	'Test Product',
+	"don't add dash when first brand is empty"
+);
+
+is(
+	product_name_brand_quantity(
+		{
+			brands => '',
+			product_name => 'Light & Free SKYR A BOIRE',
+			quantity => '',
+		}
+	),
+	'Light & Free SKYR A BOIRE',
+	"don't add trailing dash when brands and quantity are empty"
+);
+
+is(
 	product_name_brand_quantity(
 		{
 			brands => '',
