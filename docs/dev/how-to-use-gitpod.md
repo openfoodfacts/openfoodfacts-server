@@ -2,8 +2,8 @@
 
 This page is kept as a compatibility link for older bookmarks and links.
 
-Gitpod Classic PAYG was sunset on October 15, 2025. Ona later announced that
-Ona Cloud will shut down on October 31, 2026 and that new signups have closed.
+Gitpod Classic PAYG was sunset on October 15, 2025. Ona Cloud shut down on
+October 31, 2026, and new signups had already closed before the shutdown.
 The old Gitpod workspace and SSH instructions on this page therefore cannot be
 used to create a development environment.
 
