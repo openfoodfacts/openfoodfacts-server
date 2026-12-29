@@ -125,27 +125,27 @@ msgstr ""
 
 msgctxt "brands_example_product"
 msgid "Tide, Persil"
-msgstr ""
+msgstr "타이드, 퍼실"
 
 msgctxt "categories_example_product"
 msgid "Liquid laundry detergent, Powder laundry detergent"
-msgstr ""
+msgstr "액체 세탁 세제, 분말 세탁 세제"
 
 msgctxt "emb_codes_example_product"
 msgid "EMB 67890"
-msgstr ""
+msgstr "EMB 67890"
 
 msgctxt "generic_name_example_product"
 msgid "Laundry detergent"
-msgstr ""
+msgstr "세탁 세제"
 
 msgctxt "product_name_example_product"
 msgid "Ultra Clean Lavender Scent"
-msgstr ""
+msgstr "아주 깨끗한 라벤더 향"
 
 msgctxt "ingredients_text_example_product"
 msgid "WARNING: Do not add ingredients if this is not relevant for the category. Detergents have on-pack or online lists, and some other categories as well"
-msgstr ""
+msgstr "경고: 해당 카테고리와 관련이 없는 성분은 추가하지 마세요. 세제를 비롯한 일부 제품의 경우 포장지 또는 온라인에서 성분 목록을 찾아볼 수 있습니다."
 
 # OPFF
 msgctxt "site_description_opff"
@@ -271,7 +271,7 @@ msgstr "귀하의 조직 가입 요청이 조직 관리자의 승인을 기다�
 
 msgctxt "add_user_requested_org_processing"
 msgid "Your organization request has been received and is being processed."
-msgstr ""
+msgstr "귀 기관의 요청이 접수되었으며 현재 처리 중입니다."
 
 msgctxt "admin_status_updated"
 msgid "Admin Status Updated"
@@ -976,7 +976,7 @@ msgstr "자주 묻는 질문"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr ""
+msgstr "/faq"
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -2389,7 +2389,7 @@ msgstr "가로축에 그래프로 표시할 항목을 선택하여 히스토그�
 
 msgctxt "search_graph_invalid_axis_y"
 msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
-msgstr ""
+msgstr "세로(Y) 축에 유효한 필드를 선택하거나, 히스토그램을 표시하려면 비워 두세요."
 
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
@@ -2397,7 +2397,7 @@ msgstr "이메일 및 소셜 네트워크에서 공유 할 수있는이 그래�
 
 msgctxt "search_graph_missing_axis_x"
 msgid "Please select a field for the horizontal (X) axis to generate a graph."
-msgstr ""
+msgstr "그래프를 생성하려면 가로축(X축)에 사용할 필드를 선택하세요."
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
@@ -3139,7 +3139,7 @@ msgstr "%s이(가) 포함된 제품 %d"
 
 msgctxt "additives_anses_additive_of_interest"
 msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
-msgstr ""
+msgstr "프랑스 식품안전청(ANSES)은 해당 식품 첨가제를 감시 대상 첨가제 목록에 포함했습니다. 이 목록에 있는 첨가제는 다음 기준 중 하나 이상을 충족합니다. 일부 사람들이 일일 허용 섭취량보다 많이 섭취할 가능성이 있거나, 식품에 대한 법적 최대 허용량이 없거나, 최근 재평가 후 일일 허용 섭취량이 낮아졌거나, 또는 나노 입자 형태로 존재할 수 있습니다. 이 목록에 있다고 해서 해당 첨가제가 일반적인 섭취 수준에서 안전하지 않다는 것을 의미하는 것은 아닙니다."
 
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
@@ -5410,7 +5410,7 @@ msgstr "제품의 %"
 
 msgctxt "forest_footprint_calculation_details"
 msgid "Details of the calculation of the Forest Footprint"
-msgstr ""
+msgstr "산림 발자국 계산 세부 정보"
 
 msgctxt "you_are_on_the_public_database"
 msgid "You are on the public database."
@@ -5598,7 +5598,7 @@ msgstr "비전, 사명, 가치 및 프로그램"
 # Do not translate
 msgctxt "footer_vision_link"
 msgid "/open-food-facts-vision-mission-values-and-programs"
-msgstr ""
+msgstr "/open-food-facts-vision-mission-values-and-programs"
 
 msgctxt "forgotten_password"
 msgid "Forgotten password?"
@@ -6248,7 +6248,7 @@ msgstr "{kilograms} 단위당 kg CO2e"
 # variable names between { } must not be translated
 msgctxt "f_carbon_footprint_unit"
 msgid "{unit} CO₂e"
-msgstr ""
+msgstr "{unit} CO₂e"
 
 msgctxt "average_for_the_category"
 msgid "average for the category"
@@ -6342,7 +6342,7 @@ msgstr "이 제품 카테고리에는 Nutri-Score가 적용되지 않습니다."
 # variable names between { } must not be translated
 msgctxt "f_nutriscore_not_applicable_for_category"
 msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
-msgstr ""
+msgstr "현재 이 제품 카테고리인 {category}에 대해서는 Nutri-Score를 계산할 수 없습니다."
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
@@ -6598,15 +6598,15 @@ msgstr "Green-Score에 대해 자세히 알아보기"
 # Environmental Cost (Ecobalyse)
 msgctxt "environmental_cost_title"
 msgid "Environmental Cost"
-msgstr ""
+msgstr "환경적 비용"
 
 msgctxt "environmental_cost_description"
 msgid "Total environmental impact score from Ecobalyse"
-msgstr ""
+msgstr "Ecobalyse에서 산출한 전체 환경 영향 점수"
 
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
-msgstr ""
+msgstr "본 환경 비용은 제품의 최근 변경 사항을 반영하기 전에 계산되었으므로 최신 정보가 아닐 수 있습니다."
 
 msgctxt "environmental_cost_assumption_ambient_storage"
 msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
@@ -6622,7 +6622,7 @@ msgstr ""
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
-msgstr ""
+msgstr "ECS 분석"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
@@ -6630,21 +6630,21 @@ msgstr "단계"
 
 msgctxt "environmental_cost_points_for_100g"
 msgid "Points for 100 g"
-msgstr ""
+msgstr "100g당 점수"
 
 msgctxt "environmental_cost_points_for_100ml"
 msgid "Points for 100 ml"
-msgstr ""
+msgstr "100ml당 점수"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_points_for_product"
 msgid "Points for the product ({quantity})"
-msgstr ""
+msgstr "제품에 대한 점수 ({quantity})"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_product"
 msgid "{points} points for the product ({quantity})"
-msgstr ""
+msgstr "제품 ({quantity})에 대한 {points} 점수"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100g"
@@ -6666,7 +6666,7 @@ msgstr "포장"
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
-msgstr ""
+msgstr "운송"
 
 msgctxt "environmental_cost_processing"
 msgid "Processing"
@@ -6686,15 +6686,15 @@ msgstr "총"
 
 msgctxt "environmental_cost_use"
 msgid "Use"
-msgstr ""
+msgstr "사용"
 
 msgctxt "environmental_cost_other_stages"
 msgid "Other stages"
-msgstr ""
+msgstr "다른 단계"
 
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
-msgstr ""
+msgstr "환경비용은 어떻게 계산되는가"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_calculation"
@@ -6723,20 +6723,20 @@ msgstr ""
 
 msgctxt "environmental_cost_ingredient"
 msgid "Ingredient"
-msgstr ""
+msgstr "성분"
 
 msgctxt "environmental_cost_ecobalyse_ingredient"
 msgid "Ecobalyse ingredient"
-msgstr ""
+msgstr "Ecobalyse 성분"
 
 msgctxt "environmental_cost_quantity_g"
 msgid "Quantity (g)"
-msgstr ""
+msgstr "수량 (g)"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_other_ingredients"
 msgid "Other ingredients ({number})"
-msgstr ""
+msgstr "기타 재료 ({number})"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
