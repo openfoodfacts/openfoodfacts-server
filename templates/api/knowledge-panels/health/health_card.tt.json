@@ -23,9 +23,9 @@
             [% END %]
         ],
         [% END %]
-        "title": "[% edq(lang('health')) %]",
+        "title": [% lang('health') | js %],
         [% IF panel.summary %]
-        "subtitle": `[% panel.summary %]`,
+        "subtitle": [% panel.summary | js %],
         [% END %]
     },    
     "elements": [
