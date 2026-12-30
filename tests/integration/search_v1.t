@@ -3,10 +3,11 @@
 use ProductOpener::PerlStandards;
 
 use Test2::V0;
-use ProductOpener::APITest qw/create_user edit_product execute_api_tests new_client wait_application_ready/;
+use ProductOpener::APITest qw/create_user edit_product execute_api_tests new_client wait_application_ready construct_test_url/;
 use ProductOpener::Test qw/remove_all_products remove_all_users/;
 use ProductOpener::TestDefaults qw/%default_product_form %default_user_form/;
 use ProductOpener::Cache qw/$memd/;
+use JSON::MaybeXS qw/decode_json/;
 # We need to flush memcached so that cached queries from other tests (e.g. web_html.t) don't interfere with this test
 $memd->flush_all;
 
@@ -105,6 +106,37 @@ foreach my $product_ref (@products) {
 }
 
 # Note: expected results are stored in json files, see execute_api_tests
+# Regression test: cached product URLs must use the current request hostname
+my $search_path =
+        '/api/v2/search?code=2000000000398,2000000000381,2000000000343&fields=code,url';
+
+sub check_search_urls_for_subdomain ($subdomain) {
+        my $response = $ua->get(construct_test_url($search_path, $subdomain));
+
+        is($response->code, 200, "Search request succeeds on $subdomain");
+
+        my $data = decode_json($response->decoded_content);
+
+        ok(scalar @{$data->{products}} > 0, "Products returned on $subdomain");
+
+        foreach my $product_ref (@{$data->{products}}) {
+                like(
+                        $product_ref->{url},
+                        qr{^https?://\Q$subdomain\E\.openfoodfacts\.localhost/},
+                        "Product URL uses current hostname $subdomain"
+                );
+        }
+}
+
+# First request: ssl-api, followed by world
+$memd->flush_all;
+check_search_urls_for_subdomain('ssl-api');
+check_search_urls_for_subdomain('world');
+
+# Reverse order: world, followed by ssl-api
+$memd->flush_all;
+check_search_urls_for_subdomain('world');
+check_search_urls_for_subdomain('ssl-api');
 my $tests_ref = [
 	{
 		test_case => 'search-no-filter',

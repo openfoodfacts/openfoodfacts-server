@@ -5317,7 +5317,7 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 		skip => $skip
 	];
 
-	my $key = generate_query_cache_key("search_products", $mongodb_query_ref, $request_ref);
+	my $key = generate_query_cache_key("search_products_host_independent", $mongodb_query_ref, $request_ref);
 
 	$log->debug("MongoDB query key - search_products", {key => $key}) if $log->is_debug();
 
@@ -5366,9 +5366,9 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 				# Note that the images urls depend on the target language, so the language must be included in the cache key
 				add_images_urls_to_product($product_ref, $lc, "front");
 
-				# Add a url field to the product, with the subdomain and path
+				# Add a url field to the product, with the path
 				my $url_path = product_url($product_ref);
-				$product_ref->{url} = $request_ref->{formatted_subdomain} . $url_path;
+				$product_ref->{url} = $url_path;
 				# Compute HTML to display the small front image, currently embedded in the HTML of web queries
 				if (not $api) {
 					$product_ref->{image_front_small_html}
@@ -5476,7 +5476,8 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 		my $customized_products_ref = [];
 
 		for my $product_ref (@{$request_ref->{structured_response}{products}}) {
-
+			# Add the current request's subdomain to the cached product URL path
+			$product_ref->{url} = $request_ref->{formatted_subdomain} . $product_ref->{url};
 			# remove some debug info
 			delete $product_ref->{additives};
 			delete $product_ref->{additives_prev};
