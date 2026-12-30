@@ -10247,11 +10247,18 @@ sub is_in_traces_context ($language, $before_text) {
 	my $traces_regexp = $may_contain_regexps{$language};
 	return 0 if not defined $traces_regexp or $traces_regexp eq '';
 
-	# A sentence boundary ends any preceding "may contain" clause while keeping
-	# multi-item lists, colons, decimal values, and nested phrases like
-	# "may contain cereals containing gluten and milk" in traces context.
+	# End a preceding "may contain" clause at sentence-ending punctuation
+	# (., !, ?, ignoring decimal points between digits). Semicolons and newlines
+	# only end the clause when a "contains" phrase follows, so wrapped or
+	# semicolon-separated trace lists stay in traces context.
 	my $current_sentence = $before_text;
-	$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?;\n])//s;
+	my $contains_regexp = $contains_regexps{$language};
+	if (defined $contains_regexp and $contains_regexp ne '') {
+		$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?]|[;\n](?=\s*(?:$contains_regexp)\b))//is;
+	}
+	else {
+		$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?])//s;
+	}
 
 	return ($current_sentence =~ /\b(?:$traces_regexp)\b/i) ? 1 : 0;
 }
