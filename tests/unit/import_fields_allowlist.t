@@ -57,7 +57,8 @@ subtest 'fields the mapping interface offers' => sub {
 		'energy-kj_100g_value_unit', 'carbohydrates_100g_value_unit',
 		'saturated-fat_100g_value_unit', 'sugars_serving_value_unit',
 		'proteins_prepared_100g_value_unit', 'fruits-vegetables-nuts_100g_value_unit',
-		'iron_serving_value_unit'
+		'iron_serving_value_unit', 'fat_100ml_value_unit',
+		'proteins_prepared_100ml_value_unit'
 		)
 	{
 		ok($allowed_fields_ref->{$field}, "selectable: $field")

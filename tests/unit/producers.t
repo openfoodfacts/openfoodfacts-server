@@ -26,7 +26,7 @@ init_fields_columns_names_for_lang("it");
 is($nutrient_table, "off_us", "initializing column names keeps the selected nutrient table");
 
 # Generate the files that match potential column names from producers to OFF fields
-foreach my $l (qw(en fr es)) {
+foreach my $l (qw(en fr es de)) {
 	init_fields_columns_names_for_lang($l)
 	# 2023/04/24: the files are growing too much (currently 100Mb), which is too much for GitHub
 	# commenting out this test
@@ -128,6 +128,16 @@ my @tests = (
 	["fr", "énergie (100g / 100ml)", {field => 'energy_100g_value_unit'}],
 
 	["fr", "Fibres (g) pour 100 g / 100 ml", {field => 'fiber_100g_value_unit', value_unit => 'value_in_g'}],
+
+	# per 100 ml
+	["en", "fat per 100ml", {field => 'fat_100ml_value_unit'}],
+	["en", "Fat (g) per 100 ml", {field => 'fat_100ml_value_unit', value_unit => 'value_in_g'}],
+	["en", "fat_100ml_unit", {field => 'fat_100ml_value_unit', value_unit => 'unit'}],
+	["en", "energy-kcal_100ml", {field => 'energy-kcal_100ml_value_unit', value_unit => 'value_in_kcal'}],
+	["en", "sugars prepared per 100 ml", {field => 'sugars_prepared_100ml_value_unit'}],
+	["fr", "Fibres (en g) pour 100 ml", {field => 'fiber_100ml_value_unit', value_unit => 'value_in_g'}],
+	["es", "Azúcares por 100 ml", {field => 'sugars_100ml_value_unit'}],
+	["de", "Fett für 100 ml", {field => 'fat_100ml_value_unit'}],
 
 	["es", "Energía", {field => 'energy_100g_value_unit'}],
 	["es", "Energía (kJ) ", {field => 'energy-kj_100g_value_unit', value_unit => 'value_in_kj'}],

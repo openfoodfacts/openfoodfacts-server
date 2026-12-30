@@ -167,7 +167,7 @@ foreach my $group_ref (@$select2_options_ref) {
 		next if ($field_id =~ /carbon-footprint/);
 
 		# For now, keep only the per 100g as sold fields
-		next if ($field_id =~ /_serving|_prepared/);
+		next if ($field_id =~ /_100ml|_serving|_prepared/);
 
 		# Comment / note / examples
 		my $comment = "";

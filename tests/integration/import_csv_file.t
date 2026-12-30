@@ -115,6 +115,10 @@ my @tests = (
 		csv_files => ["old_nutrition.csv"],
 	},
 	{
+		test_case => "nutrition_per_100ml",
+		csv_files => ["nutrition_per_100ml.csv"],
+	},
+	{
 		test_case => "new_nutrition",
 		csv_files => ["new_nutrition.csv"],
 	},
