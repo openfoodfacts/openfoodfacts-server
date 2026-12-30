@@ -125,27 +125,27 @@ msgstr "この商品ページはまだ完成していません。編集して写
 
 msgctxt "brands_example_product"
 msgid "Tide, Persil"
-msgstr ""
+msgstr "Tide、Persil"
 
 msgctxt "categories_example_product"
 msgid "Liquid laundry detergent, Powder laundry detergent"
-msgstr ""
+msgstr "液体洗濯洗剤、粉末洗濯洗剤"
 
 msgctxt "emb_codes_example_product"
 msgid "EMB 67890"
-msgstr ""
+msgstr "EMB 67890"
 
 msgctxt "generic_name_example_product"
 msgid "Laundry detergent"
-msgstr ""
+msgstr "洗濯洗剤"
 
 msgctxt "product_name_example_product"
 msgid "Ultra Clean Lavender Scent"
-msgstr ""
+msgstr "ウルトラクリーン ラベンダーの香り"
 
 msgctxt "ingredients_text_example_product"
 msgid "WARNING: Do not add ingredients if this is not relevant for the category. Detergents have on-pack or online lists, and some other categories as well"
-msgstr ""
+msgstr "警告：このカテゴリーに原材料の記載がなじまない場合は、追加しないでください。洗剤にはパッケージやオンラインで確認できる原材料リストがあり、その他の一部のカテゴリーにも同様のリストがあります"
 
 # OPFF
 msgctxt "site_description_opff"
@@ -271,7 +271,7 @@ msgstr "組織への参加リクエストは、組織管理者の承認待ちで
 
 msgctxt "add_user_requested_org_processing"
 msgid "Your organization request has been received and is being processed."
-msgstr ""
+msgstr "組織のリクエストを承りました。現在処理を進めています。"
 
 msgctxt "admin_status_updated"
 msgid "Admin Status Updated"
@@ -977,7 +977,7 @@ msgstr "よくある質問"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr ""
+msgstr "/faq"
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1092,7 +1092,7 @@ msgstr ""
 # Do not translate Open Prices
 msgctxt "footer_op"
 msgid "Open Prices"
-msgstr ""
+msgstr "Open Prices"
 
 msgctxt "footer_op_link"
 msgid "https://prices.openfoodfacts.org/"
@@ -1559,7 +1559,7 @@ msgstr "戻る"
 
 msgctxt "search_country"
 msgid "Search for a country…"
-msgstr ""
+msgstr "国を検索…"
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -2390,7 +2390,7 @@ msgstr "ヒストグラムを得るために、横軸にグラフ化したいも
 
 msgctxt "search_graph_invalid_axis_y"
 msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
-msgstr ""
+msgstr "縦軸（Y軸）には有効なフィールドを選択するか、ヒストグラムにする場合は空のままにしてください。"
 
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
@@ -2398,7 +2398,7 @@ msgstr "グラフへの固定リンク、メールやソーシャルネットワ
 
 msgctxt "search_graph_missing_axis_x"
 msgid "Please select a field for the horizontal (X) axis to generate a graph."
-msgstr ""
+msgstr "グラフを生成するには、横軸（X軸）のフィールドを選択してください。"
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
@@ -3140,7 +3140,7 @@ msgstr "%d 製品 %s"
 
 msgctxt "additives_anses_additive_of_interest"
 msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
-msgstr ""
+msgstr "フランスの食品衛生機関（ANSES）は、この添加物を監視対象の添加物の一つに挙げています。このリストに載る添加物は、次のいずれかに当てはまります：一部の人の摂取量が許容一日摂取量を超える可能性がある、食品中の法的な上限量が定められていない、最近の再評価で許容一日摂取量が引き下げられた、添加物がナノ粒子として存在する可能性がある。このリストに載っているからといって、通常の摂取量で安全でないというわけではありません。"
 
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
@@ -3204,7 +3204,7 @@ msgstr "Wikipedia"
 
 msgctxt "wikipedia_learn_more"
 msgid "Learn more on Wikipedia"
-msgstr ""
+msgstr "Wikipediaで詳しく見る"
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -5004,7 +5004,7 @@ msgstr "環境"
 
 msgctxt "attribute_environmental_score_name"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "attribute_environmental_score_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5017,7 +5017,7 @@ msgstr "Green-Scoreは、A+からFまでのGreen-Scoreであり、食品が環�
 # Note: the Eco-Score is renamed to Green-Score, but we keep the ecoscore identifier as it is stored in clients
 msgctxt "attribute_ecoscore_name"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "attribute_ecoscore_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5268,15 +5268,15 @@ msgstr "調理済み製品の栄養成分表示が不足している"
 
 msgctxt "ecoscore_p"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "ecoscore_s"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "environmental_score_p"
 msgid "Green-Score"
-msgstr ""
+msgstr "Green-Score"
 
 msgctxt "environmental_score_s"
 msgid "Green-Score"
@@ -5358,7 +5358,7 @@ msgstr "あなたの好みに合っているか判断するためのデータが
 
 msgctxt "forest_footprint"
 msgid "Forest Footprint"
-msgstr ""
+msgstr "森林フットプリント"
 
 msgctxt "ingredients_requiring_soy"
 msgid "Ingredients requiring soy"
@@ -5386,7 +5386,7 @@ msgstr "森林破壊リスク"
 
 msgctxt "total_forest_footprint"
 msgid "Total Forest Footprint"
-msgstr ""
+msgstr "森林フットプリントの合計"
 
 msgctxt "square_meters_per_kg_of_food"
 msgid "m² per kg of food"
@@ -5410,7 +5410,7 @@ msgstr "% を製品に含む"
 
 msgctxt "forest_footprint_calculation_details"
 msgid "Details of the calculation of the Forest Footprint"
-msgstr ""
+msgstr "森林フットプリントの算出方法の詳細"
 
 msgctxt "you_are_on_the_public_database"
 msgid "You are on the public database."
@@ -5455,7 +5455,7 @@ msgstr "Nutri-Score、NOVA、Green-Score などの指標を計算し、それら
 
 msgctxt "attribute_forest_footprint_name"
 msgid "Forest Footprint"
-msgstr ""
+msgstr "森林フットプリント"
 
 msgctxt "attribute_forest_footprint_setting_name"
 msgid "Low risk of deforestation (Forest Footprint)"
@@ -5539,11 +5539,11 @@ msgstr "原材料一覧がありません"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients"
 msgid "Other risky ingredients"
-msgstr ""
+msgstr "その他のリスクのある原材料"
 
 msgctxt "forest_footprint_2026_other_risky_ingredients_description"
 msgid "These ingredients are not yet assessed for deforestation risk:"
-msgstr ""
+msgstr "以下の原材料は、森林破壊リスクがまだ評価されていません："
 
 msgctxt "classify_products_according_to_your_preferences"
 msgid "Classify products according to your preferences"
@@ -5598,7 +5598,7 @@ msgstr "ビジョン、ミッション、バリュー、プログラム"
 # Do not translate
 msgctxt "footer_vision_link"
 msgid "/open-food-facts-vision-mission-values-and-programs"
-msgstr ""
+msgstr "/open-food-facts-vision-mission-values-and-programs"
 
 msgctxt "forgotten_password"
 msgid "Forgotten password?"
@@ -5773,7 +5773,7 @@ msgstr "一つの製品に対し、複数の行の同じ列を使用して画像
 
 msgctxt "forest_footprint_one_line_explanation"
 msgid "The Forest Footprint is calculated by taking into account the ingredients whose production requires soybeans, the cultivation of which is linked to deforestation."
-msgstr ""
+msgstr "森林フットプリントは、生産に大豆を必要とする原材料を考慮して算出されます。大豆の栽培は森林破壊と結びついています。"
 
 msgctxt "environmental_score_agribalyse_match_warning"
 msgid "The Green-Score can only be calculated if the product has a sufficiently precise category."
@@ -6248,7 +6248,7 @@ msgstr "{kilograms} kg CO₂e/単位"
 # variable names between { } must not be translated
 msgctxt "f_carbon_footprint_unit"
 msgid "{unit} CO₂e"
-msgstr ""
+msgstr "{unit} CO₂e"
 
 msgctxt "average_for_the_category"
 msgid "average for the category"
@@ -6342,7 +6342,7 @@ msgstr "この製品カテゴリにはNutri-Scoreは適用されません。"
 # variable names between { } must not be translated
 msgctxt "f_nutriscore_not_applicable_for_category"
 msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
-msgstr ""
+msgstr "この製品カテゴリー（{category}）では、現在Nutri-Scoreを算出できません。"
 
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
@@ -6598,31 +6598,31 @@ msgstr "Green-Scoreについて詳しく知る"
 # Environmental Cost (Ecobalyse)
 msgctxt "environmental_cost_title"
 msgid "Environmental Cost"
-msgstr ""
+msgstr "環境コスト"
 
 msgctxt "environmental_cost_description"
 msgid "Total environmental impact score from Ecobalyse"
-msgstr ""
+msgstr "Ecobalyseによる総合環境影響スコア"
 
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
-msgstr ""
+msgstr "この環境コストは製品の最新の変更前に算出されたため、最新の内容を反映していない可能性があります。"
 
 msgctxt "environmental_cost_assumption_ambient_storage"
 msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
-msgstr ""
+msgstr "製品の保存条件が不明なため、常温（冷蔵・冷凍なし）で保存されていると仮定しました。"
 
 msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
 msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
-msgstr ""
+msgstr "製品の製造国が不明なため、Ecobalyseは原産地不明の場合のデフォルトの輸送距離を使用します。"
 
 msgctxt "environmental_cost_assumption_transformations_in_france"
 msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
-msgstr ""
+msgstr "製品の製造場所が不明なため、加工（調理や缶詰加工など）はフランスで行われたと仮定しました。"
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
-msgstr ""
+msgstr "ECSの内訳"
 
 msgctxt "environmental_cost_stage"
 msgid "Stage"
@@ -6630,31 +6630,31 @@ msgstr "段階"
 
 msgctxt "environmental_cost_points_for_100g"
 msgid "Points for 100 g"
-msgstr ""
+msgstr "100 gあたりのポイント"
 
 msgctxt "environmental_cost_points_for_100ml"
 msgid "Points for 100 ml"
-msgstr ""
+msgstr "100 mlあたりのポイント"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_points_for_product"
 msgid "Points for the product ({quantity})"
-msgstr ""
+msgstr "製品（{quantity}）のポイント"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_product"
 msgid "{points} points for the product ({quantity})"
-msgstr ""
+msgstr "製品（{quantity}）で{points}ポイント"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100g"
 msgid "{points} points for 100 g"
-msgstr ""
+msgstr "100 gあたり{points}ポイント"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_for_100ml"
 msgid "{points} points for 100 ml"
-msgstr ""
+msgstr "100 mlあたり{points}ポイント"
 
 msgctxt "environmental_cost_ingredients"
 msgid "Ingredients"
@@ -6666,7 +6666,7 @@ msgstr "パッケージング"
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
-msgstr ""
+msgstr "輸送"
 
 msgctxt "environmental_cost_processing"
 msgid "Processing"
@@ -6686,24 +6686,24 @@ msgstr "合計"
 
 msgctxt "environmental_cost_use"
 msgid "Use"
-msgstr ""
+msgstr "使用"
 
 msgctxt "environmental_cost_other_stages"
 msgid "Other stages"
-msgstr ""
+msgstr "その他の段階"
 
 msgctxt "environmental_cost_calculation_title"
 msgid "How the environmental cost is calculated"
-msgstr ""
+msgstr "環境コストの算出方法"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_calculation"
 msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
-msgstr ""
+msgstr "影響：{impacts}ポイント − プラスの影響：{positive_impact}ポイント ＝ 環境コスト：{total}ポイント"
 
 msgctxt "environmental_cost_impacts_by_stage"
 msgid "Where the impacts come from"
-msgstr ""
+msgstr "影響の発生源"
 
 msgctxt "environmental_cost_share"
 msgid "Share"
@@ -6711,79 +6711,79 @@ msgstr "共有"
 
 msgctxt "environmental_cost_total_impacts"
 msgid "Total impacts"
-msgstr ""
+msgstr "影響の合計"
 
 msgctxt "environmental_cost_impacts_by_ingredient"
 msgid "Impact of each ingredient"
-msgstr ""
+msgstr "原材料ごとの影響"
 
 msgctxt "environmental_cost_impacts_by_ingredient_note"
 msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
-msgstr ""
+msgstr "各原材料の生産・加工・輸送を対象としています。パッケージ、流通、使用については製品全体で計上されます。"
 
 msgctxt "environmental_cost_ingredient"
 msgid "Ingredient"
-msgstr ""
+msgstr "原材料"
 
 msgctxt "environmental_cost_ecobalyse_ingredient"
 msgid "Ecobalyse ingredient"
-msgstr ""
+msgstr "Ecobalyseの原材料"
 
 msgctxt "environmental_cost_quantity_g"
 msgid "Quantity (g)"
-msgstr ""
+msgstr "数量（g）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_other_ingredients"
 msgid "Other ingredients ({number})"
-msgstr ""
+msgstr "その他の原材料（{number}）"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_mass"
 msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
-msgstr ""
+msgstr "調理前の原材料は{ingredients_mass} gで、このうち調理中に蒸発する水分が{water_loss} g（推定値）含まれており、製品{product_mass} g分に相当します。"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_ingredients_coverage"
 msgid "Estimated from the ingredients that represent {percent}% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients."
-msgstr ""
+msgstr "製品の{percent}%を占める原材料から推定しています。Ecobalyseにまだ登録されていないその他の原材料の数量は、これらの原材料に割り当てられます。"
 
 msgctxt "environmental_cost_ecosystem_services_title"
 msgid "Positive impact: ecosystem services"
-msgstr ""
+msgstr "プラスの影響：生態系サービス"
 
 # variable names between { } must not be translated
 msgctxt "f_environmental_cost_positive_impact_points"
 msgid "-{points} points"
-msgstr ""
+msgstr "-{points}ポイント"
 
 msgctxt "environmental_cost_ecosystem_services_description"
 msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
-msgstr ""
+msgstr "生け垣、永年草地、小さな区画、作物の多様性など、一部の農業慣行は環境に有益です。こうした恩恵は環境コストから差し引かれます。"
 
 msgctxt "environmental_cost_ecosystem_service"
 msgid "Ecosystem service"
-msgstr ""
+msgstr "生態系サービス"
 
 msgctxt "environmental_cost_complement_permanent_pasture"
 msgid "Permanent pastures"
-msgstr ""
+msgstr "永年草地"
 
 msgctxt "environmental_cost_complement_hedges"
 msgid "Hedges"
-msgstr ""
+msgstr "生け垣"
 
 msgctxt "environmental_cost_complement_plot_size"
 msgid "Plot size"
-msgstr ""
+msgstr "区画の大きさ"
 
 msgctxt "environmental_cost_complement_crop_diversity"
 msgid "Crop diversity"
-msgstr ""
+msgstr "作物の多様性"
 
 msgctxt "environmental_cost_ecosystem_services_ingredients"
 msgid "Ingredients concerned:"
-msgstr ""
+msgstr "対象の原材料："
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -6829,7 +6829,7 @@ msgstr "材料リストを追加してもらえますか？"
 
 msgctxt "actions_add_nutrition_facts"
 msgid "Could you add the nutrition facts?"
-msgstr ""
+msgstr "栄養成分情報を追加していただけますか？"
 
 msgctxt "actions_to_compute_nutriscore"
 msgid "Could you add the information needed to compute the Nutri-Score?"
@@ -7221,11 +7221,11 @@ msgstr "ユーザー名・パスワードが間違っています"
 
 msgctxt "api_message_invalid_token"
 msgid "Invalid access_token"
-msgstr ""
+msgstr "access_tokenが無効です"
 
 msgctxt "api_message_authentication_required"
 msgid "Authentication required"
-msgstr ""
+msgstr "認証が必要です"
 
 msgctxt "api_message_invalid_value_must_be_0_or_1"
 msgid "Invalid value: must be 0 or 1"
@@ -7584,11 +7584,11 @@ msgstr "カテゴリー、ラベル、原材料、アレルゲン、栄養情報
 
 msgctxt "incomplete_or_incorrect_data_subtitle_obf"
 msgid "Category, labels, ingredients, allergens, photos etc."
-msgstr ""
+msgstr "カテゴリー、ラベル、成分、アレルゲン、写真など"
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opf"
 msgid "Category, labels, ingredients, product characteristics, photos etc."
-msgstr ""
+msgstr "カテゴリー、ラベル、原材料、製品の特性、写真など"
 
 msgctxt "incomplete_or_incorrect_data_subtitle_opff"
 msgid "Category, labels, ingredients, allergens, nutritional information, photos etc."
@@ -7604,15 +7604,15 @@ msgstr "Open Food Facts は共同データベースであり、すべての貢�
 
 msgctxt "incomplete_or_incorrect_data_content_correct_obf"
 msgid "Open Beauty Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Beauty Factsは共同で作るデータベースであり、一人ひとりのコントリビューションがすべての人に役立ちます。"
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opf"
 msgid "Open Products Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Products Factsは共同で作るデータベースであり、一人ひとりのコントリビューションがすべての人に役立ちます。"
 
 msgctxt "incomplete_or_incorrect_data_content_correct_opff"
 msgid "Open Pet Food Facts is a collaborative database, and every contribution is useful for all."
-msgstr ""
+msgstr "Open Pet Food Factsは共同で作るデータベースであり、一人ひとりのコントリビューションがすべての人に役立ちます。"
 
 msgctxt "report_to_nutripatrol_explain"
 msgid "If you want to report vandalism, inappropriate content or erroneous data you can't fix yourself, report it to our moderators team."
@@ -7816,7 +7816,7 @@ msgstr "中古"
 
 msgctxt "actions_to_discover_secondhand_options"
 msgid "Add a category to discover secondhand options."
-msgstr ""
+msgstr "カテゴリーを追加して、中古品の選択肢を見つけましょう"
 
 msgctxt "donated_products_title"
 msgid "Donations"
@@ -7947,7 +7947,7 @@ msgstr "食品との接触"
 
 msgctxt "in_contact_with_the_product"
 msgid "In contact with the product"
-msgstr ""
+msgstr "製品と接する部分"
 
 msgctxt "contact_us_producers"
 msgid "Contact Us"
@@ -8072,7 +8072,7 @@ msgstr "100gあたり"
 
 msgctxt "points"
 msgid "points"
-msgstr ""
+msgstr "ポイント"
 
 msgctxt "per_100ml"
 msgid "for 100 ml"
@@ -8102,11 +8102,11 @@ msgstr "調製時の状態"
 
 msgctxt "nutrition_data_exists_as_sold"
 msgid "Nutrition facts are specified for the product as sold:"
-msgstr ""
+msgstr "栄養成分情報は販売時の製品について記載されています："
 
 msgctxt "nutrition_data_exists_prepared"
 msgid "Nutrition facts are specified for the prepared product:"
-msgstr ""
+msgstr "栄養成分情報は調理後の製品について記載されています："
 
 msgctxt "product_js_add_a_nutrient"
 msgid "Add a nutrient"
@@ -8150,7 +8150,7 @@ msgstr "これらの好みは、Open Food Facts の成分リストの理解に�
 
 msgctxt "external_sources_empreinte_souffrance_name"
 msgid "Suffering Footprint"
-msgstr ""
+msgstr "苦痛フットプリント"
 
 msgctxt "external_sources_empreinte_souffrance_description"
 msgid "Indicator of animal suffering computed by product"
@@ -8194,31 +8194,31 @@ msgstr "喫煙は非常に中毒性があります。始めないでください
 
 msgctxt "reuse_card_title"
 msgid "Reuse"
-msgstr ""
+msgstr "再利用"
 
 msgctxt "qfdmo_solutions_title"
 msgid "Circular economy solutions nearby"
-msgstr ""
+msgstr "近くで見つかる循環型経済の取り組み"
 
 msgctxt "qfdmo_solutions_subtitle"
 msgid "Find places to repair, donate, sell or recycle"
-msgstr ""
+msgstr "修理・寄付・販売・リサイクルができる場所を探す"
 
 msgctxt "qfdmo_solutions_description"
 msgid "If you're in France, you can find nearby solutions for this product to extend its life or dispose of it responsibly."
-msgstr ""
+msgstr "フランスにお住まいなら、この製品を長く使い続けたり、責任を持って処分したりできる取り組みを近くで探せます。"
 
 msgctxt "qfdmo_solutions_intro"
 msgid "Available solutions include:"
-msgstr ""
+msgstr "利用できる取り組みには、次のようなものがあります："
 
 msgctxt "qfdmo_solution_repair"
 msgid "Repair"
-msgstr ""
+msgstr "修理"
 
 msgctxt "qfdmo_solution_repair_description"
 msgid "Find repair shops and services to fix your product instead of throwing it away"
-msgstr ""
+msgstr "捨てる代わりに製品を修理してくれる修理店やサービスを探しましょう"
 
 msgctxt "qfdmo_solution_donate"
 msgid "Donate"
@@ -8230,11 +8230,11 @@ msgstr "必要としている団体や人々に寄付することで、あなた
 
 msgctxt "qfdmo_solution_sell"
 msgid "Sell or exchange"
-msgstr ""
+msgstr "販売・交換"
 
 msgctxt "qfdmo_solution_sell_description"
 msgid "Sell or exchange your product on second-hand platforms"
-msgstr ""
+msgstr "中古品取引プラットフォームで製品を販売・交換できます"
 
 msgctxt "qfdmo_solution_recycle"
 msgid "Recycle"
@@ -8242,15 +8242,15 @@ msgstr "リサイクル"
 
 msgctxt "qfdmo_solution_recycle_description"
 msgid "Find collection points for proper recycling when the product reaches end of life"
-msgstr ""
+msgstr "製品が寿命を迎えたら、適切にリサイクルできる回収拠点を探しましょう"
 
 msgctxt "qfdmo_solutions_action"
 msgid "Use the Que Faire De Mes Objets (France) to find solutions near you:"
-msgstr ""
+msgstr "Que Faire De Mes Objets（フランス）で、近くの取り組みを探せます："
 
 msgctxt "qfdmo_solutions_find_nearby"
 msgid "Find solutions nearby on QFDMO"
-msgstr ""
+msgstr "QFDMOで近くの取り組みを探す"
 
 msgctxt "qfdmo_category"
 msgid "Product category"
@@ -8310,95 +8310,95 @@ msgstr "詳細情報"
 
 msgctxt "test_ingredients_analyze_form_description"
 msgid "You can use this form to analyze an ingredient list."
-msgstr ""
+msgstr "このフォームで原材料リストを分析できます。"
 
 msgctxt "test_ingredients_recipe_estimator_note"
 msgid "This form is a demonstrator and test tool. For production use, please install the Recipe Estimator software available as open source on <a href=\"https://github.com/openfoodfacts/recipe-estimator\">https://github.com/openfoodfacts/recipe-estimator</a>"
-msgstr ""
+msgstr "このフォームはデモ用のテストツールです。本番環境で利用する場合は、オープンソースとして公開されているRecipe Estimatorソフトウェアを<a href=\"https://github.com/openfoodfacts/recipe-estimator\">https://github.com/openfoodfacts/recipe-estimator</a>からインストールしてください。"
 
 msgctxt "test_ingredients_taxonomy_mapping_description"
 msgid "Ingredients are mapped to the Open Food Facts ingredients taxonomy, and their quantity is estimated using different algorithms."
-msgstr ""
+msgstr "原材料はOpen Food Factsの原材料タクソノミーに対応付けられ、その量はさまざまなアルゴリズムで推定されます。"
 
 msgctxt "test_ingredients_text_language"
 msgid "Ingredients text language"
-msgstr ""
+msgstr "原材料テキストの言語"
 
 msgctxt "test_ingredients_text"
 msgid "Ingredients text"
-msgstr ""
+msgstr "原材料テキスト"
 
 msgctxt "test_ingredients_select_estimator"
 msgid "Select an ingredient percent estimator:"
-msgstr ""
+msgstr "原材料の割合推定方法を選択："
 
 msgctxt "test_ingredients_product_opener_description"
 msgid "uses a combination of rules and heuristics, and a limited set of nutrition facts and ingredients constraints"
-msgstr ""
+msgstr "ルールとヒューリスティックを組み合わせ、限られた栄養成分情報と原材料の制約を使用します"
 
 msgctxt "test_ingredients_recipe_estimator_glop_description"
 msgid "1st version (Glop) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第1版（Glop）— 栄養成分情報から原材料の量を求めます"
 
 msgctxt "test_ingredients_recipe_estimator_scipy_description"
 msgid "2nd version (Scipy) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第2版（Scipy）— 栄養成分情報から原材料の量を求めます"
 
 msgctxt "test_ingredients_recipe_estimator_cvxpy_description"
 msgid "3rd version (CVXPY) - uses nutrition facts to determine the quantity of ingredients"
-msgstr ""
+msgstr "第3版（CVXPY）— 栄養成分情報から原材料の量を求めます"
 
 msgctxt "test_ingredients_key_nutrition_facts"
 msgid "Nutritional facts"
-msgstr ""
+msgstr "栄養成分情報"
 
 msgctxt "test_ingredients_parsing_estimates_and_analysis"
 msgid "Ingredients parsing and quantity estimation"
-msgstr ""
+msgstr "原材料の解析と量の推定"
 
 msgctxt "test_ingredients_percent_estimator"
 msgid "Ingredient percent estimator:"
-msgstr ""
+msgstr "原材料の割合推定方法："
 
 msgctxt "test_ingredients_ecobalyse_experimental"
 msgid "Experimental: use the Ecobalyse API to estimate the environmental impact of the ingredients."
-msgstr ""
+msgstr "試験的機能：Ecobalyse APIを使って原材料の環境への影響を推定します。"
 
 msgctxt "test_ingredients_ecobalyse_request"
 msgid "Ecobalyse request"
-msgstr ""
+msgstr "Ecobalyseへのリクエスト"
 
 msgctxt "test_ingredients_ecobalyse_response"
 msgid "Ecobalyse response"
-msgstr ""
+msgstr "Ecobalyseからのレスポンス"
 
 msgctxt "forest_footprint_2026_methodology"
 msgid "The Forest Footprint is a methodology developed by the association <a href=\"https://envol-vert.org/\">Envol Vert</a> to estimate the risk of deforestation related to our consumption."
-msgstr ""
+msgstr "Forest Footprintは、私たちの消費に関連する森林破壊のリスクを推定するために、団体<a href=\"https://envol-vert.org/\">Envol Vert</a>が開発した手法です。"
 
 msgctxt "forest_footprint_2026_methodology_more_info"
 msgid "More information on the methodology"
-msgstr ""
+msgstr "手法について詳しく見る"
 
 msgctxt "forest_footprint_2026_overall_grade"
 msgid "Forest Footprint grade"
-msgstr ""
+msgstr "Forest Footprintのグレード"
 
 msgctxt "forest_footprint_2026_total"
 msgid "Total Forest Footprint"
-msgstr ""
+msgstr "森林フットプリントの合計"
 
 msgctxt "forest_footprint_2026_primary_ingredient_grade"
 msgid "Primary ingredient grade"
-msgstr ""
+msgstr "主要原材料のグレード"
 
 msgctxt "forest_footprint_2026_primary_ingredient"
 msgid "Primary ingredient"
-msgstr ""
+msgstr "主要原材料"
 
 msgctxt "forest_footprint_2026_origin_footprint"
 msgid "Forest Footprint for the origin"
-msgstr ""
+msgstr "原産地のForest Footprint"
 
 msgctxt "forest_footprint_2026_label"
 msgid "Label"
@@ -8410,35 +8410,35 @@ msgstr "不明"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_cocoa"
 msgid "Cocoa production, concentrated mainly in West Africa, contributes significantly to deforestation. For example, Côte d'Ivoire, the leading cocoa-producing country, has lost 90% of its forests since the 1960s."
-msgstr ""
+msgstr "主に西アフリカに集中するカカオ生産は、森林破壊に大きく影響しています。たとえば、最大のカカオ生産国であるコートジボワールは、1960年代以降に森林の90%を失いました。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_palm_oil"
 msgid "Palm oil production, concentrated mainly in Indonesia and Malaysia, contributes significantly to deforestation. Borneo has lost more than half of its forests since the 1970s."
-msgstr ""
+msgstr "主にインドネシアとマレーシアに集中するパーム油生産は、森林破壊に大きく影響しています。ボルネオ島は1970年代以降に森林の半分以上を失いました。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_coffee"
 msgid "Coffee cultivation, concentrated mainly in Central and South America and Southeast Asia, is responsible for 130,000 hectares of deforestation each year since 2000."
-msgstr ""
+msgstr "主に中南米と東南アジアに集中するコーヒー栽培は、2000年以降、毎年13万ヘクタールの森林破壊を引き起こしています。"
 
 msgctxt "forest_footprint_2026_primary_ingredient_description_chicken_and_eggs"
 msgid "Chicken and egg production, even when raised in France, contributes significantly to deforestation through their feed: soy. France imports two-thirds of its soy from Brazil, where its cultivation contributes to the destruction of the Amazon."
-msgstr ""
+msgstr "鶏肉や卵の生産は、フランス国内で飼育されたものでも、飼料の大豆を通じて森林破壊に大きく影響しています。フランスは大豆の3分の2をブラジルから輸入しており、ブラジルでの栽培はアマゾンの破壊につながっています。"
 
 msgctxt "forest_footprint_2026_labels_description"
 msgid "The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers."
-msgstr ""
+msgstr "一部の認証ラベルは、環境基準への適合や生産者への適正な報酬などを通じて、森林破壊のリスクを大きく下げる助けになります。"
 
 msgctxt "related_categories"
 msgid "Related categories"
-msgstr ""
+msgstr "関連カテゴリー"
 
 msgctxt "nova_unknown_why"
 msgid "Why the NOVA group of some products is unknown"
-msgstr ""
+msgstr "一部の製品でNOVAグループが不明な理由"
 
 msgctxt "product_history_revision"
 msgid "Revision"
-msgstr ""
+msgstr "リビジョン"
 
 msgctxt "product_history_date"
 msgid "Date"
@@ -8450,7 +8450,7 @@ msgstr "貢献者"
 
 msgctxt "product_history_changes"
 msgid "Changes"
-msgstr ""
+msgstr "変更点"
 
 msgctxt "product_history_comment"
 msgid "Comment"
@@ -8458,85 +8458,85 @@ msgstr "コメント"
 
 msgctxt "product_history_most_recent_changes"
 msgid "Only the most recent changes are shown."
-msgstr ""
+msgstr "最新の変更のみ表示しています。"
 
 msgctxt "product_history_see_full_history"
 msgid "See the full changes history"
-msgstr ""
+msgstr "変更履歴の全体を見る"
 
 msgctxt "google_drive_import_title"
 msgid "Import photos from a Google Drive folder"
-msgstr ""
+msgstr "Google Driveフォルダから写真をインポート"
 
 msgctxt "google_drive_import_description"
 msgid "Share the Google Drive folder with \"Anyone with the link\", then copy its URL below. The photos of the folder and of its subfolders are processed in the order of their file names: a photo that does not have a barcode in its file name or in the image is added to the product of the previous photo."
-msgstr ""
+msgstr "Google Driveフォルダを「リンクを知っている全員」と共有し、そのURLを下の欄に貼り付けてください。フォルダとサブフォルダ内の写真はファイル名の順に処理されます。ファイル名にも画像にもバーコードがない写真は、直前の写真の製品に追加されます。"
 
 msgctxt "google_drive_folder_url"
 msgid "Google Drive folder URL"
-msgstr ""
+msgstr "Google DriveフォルダのURL"
 
 msgctxt "google_drive_import_button"
 msgid "Import the photos"
-msgstr ""
+msgstr "写真をインポート"
 
 msgctxt "google_drive_invalid_folder_url"
 msgid "This is not the URL of a Google Drive folder."
-msgstr ""
+msgstr "Google DriveフォルダのURLではありません。"
 
 msgctxt "google_drive_no_api_key"
 msgid "Importing photos from Google Drive is not available: no Google Drive API key is configured on this server."
-msgstr ""
+msgstr "Google Driveからの写真インポートは利用できません。このサーバーにはGoogle Drive APIキーが設定されていません。"
 
 msgctxt "google_drive_folder_not_found"
 msgid "The Google Drive folder could not be found. Check that it is shared with \"Anyone with the link\"."
-msgstr ""
+msgstr "Google Driveフォルダが見つかりませんでした。「リンクを知っている全員」と共有されているか確認してください。"
 
 msgctxt "google_drive_folder_too_many_items"
 msgid "The Google Drive folder contains too many files."
-msgstr ""
+msgstr "Google Driveフォルダ内のファイルが多すぎます。"
 
 msgctxt "google_drive_api_error"
 msgid "Google Drive returned an error."
-msgstr ""
+msgstr "Google Driveでエラーが発生しました。"
 
 msgctxt "google_drive_import_listing"
 msgid "Listing the photos of the folder..."
-msgstr ""
+msgstr "フォルダ内の写真を一覧表示しています…"
 
 msgctxt "google_drive_import_photos_in_folder"
 msgid "Photos in the folder"
-msgstr ""
+msgstr "フォルダ内の写真"
 
 msgctxt "google_drive_import_skipped_files"
 msgid "Files that are not photos (e.g. videos), not imported"
-msgstr ""
+msgstr "写真以外のファイル（動画など）はインポートされません"
 
 msgctxt "google_drive_import_max_images"
 msgid "The folder contains too many photos, only the first ones are imported"
-msgstr ""
+msgstr "フォルダ内の写真が多すぎるため、最初の写真のみインポートされます"
 
 msgctxt "google_drive_import_photos_processed"
 msgid "Photos processed"
-msgstr ""
+msgstr "処理した写真"
 
 msgctxt "job_not_found"
 msgid "The photo import job could not be found."
-msgstr ""
+msgstr "写真のインポートジョブが見つかりませんでした。"
 
 msgctxt "job_failed"
 msgid "The photo import job failed."
-msgstr ""
+msgstr "写真のインポートジョブが失敗しました。"
 
 msgctxt "post_required"
 msgid "This action requires a POST request."
-msgstr ""
+msgstr "この操作にはPOSTリクエストが必要です。"
 
 msgctxt "unknown_action"
 msgid "Unknown action."
-msgstr ""
+msgstr "不明な操作です。"
 
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
-msgstr ""
+msgstr "Google Driveからの写真インポートはすでに実行中です。完了してから新しいインポートを開始できます。"
 
