@@ -242,7 +242,7 @@
 									<div class="columns">
 									<div class="header-search-input-wrapper">
 									<input type="text" placeholder="[% edq(lang('search_a_product_placeholder')) %]" name="search_terms" value="[% search_terms %]" style="background-color:white">
-									<button type="button" class="header-search-clear-btn" aria-label="[% edq(lang('clear_search')) %]" title="[% edq(lang('clear_search')) %]" hidden>[% display_icon('cancel') %]</button>
+									<button type="button" class="header-search-clear-btn" aria-label="[% edq(lang('clear_search')) %]" title="[% edq(lang('clear_search')) %]">[% display_icon('cancel') %]</button>
 									</div>
 									<input name="search_simple" value="1" type="hidden">
 									<input name="action" value="process" type="hidden">
@@ -283,10 +283,7 @@
 				<form action="/cgi/search.pl">
 					<div class="row collapse">
 						<div class="small-8 columns">
-							<div class="header-search-input-wrapper">
 							<input type="text" placeholder="[% edq(lang('search_a_product_placeholder')) %]" name="search_terms">
-							<button type="button" class="header-search-clear-btn" aria-label="[% edq(lang('clear_search')) %]" title="[% edq(lang('clear_search')) %]" hidden>[% display_icon('cancel') %]</button>
-							</div>
 							<input name="search_simple" value="1" type="hidden">
 							<input name="action" value="process" type="hidden">
 						</div>

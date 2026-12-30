@@ -62,6 +62,22 @@ function onLoad() {
             button.style.display = 'none';
         }
     });
+
+    const searchWrappers = document.querySelectorAll('.header-search-input-wrapper');
+
+    searchWrappers.forEach(function (wrapper) {
+        const input = wrapper.querySelector('input[name="search_terms"]');
+        const clearButton = wrapper.querySelector('.header-search-clear-btn');
+
+        if (!input || !clearButton) {
+            return;
+        }
+
+        clearButton.addEventListener('click', function () {
+            input.value = '';
+            input.focus();
+        });
+    });
 }
 
 let langData;
@@ -172,37 +188,3 @@ $(function () {
         window.location.href = document.location.protocol + '//world.' + document.querySelector('html').dataset.serverdomain;
     });
 });
-
-function initHeaderSearchClearButtons() {
-    const wrappers = document.querySelectorAll('.header-search-input-wrapper');
-
-    wrappers.forEach(function (wrapper) {
-        const input = wrapper.querySelector('input[name="search_terms"]');
-        const clearButton = wrapper.querySelector('.header-search-clear-btn');
-
-        if (!input || !clearButton) {
-            return;
-        }
-
-        function updateVisibility() {
-            clearButton.hidden = input.value.length === 0;
-        }
-
-        updateVisibility();
-
-        input.addEventListener('input', updateVisibility);
-        window.addEventListener('pageshow', updateVisibility);
-
-        clearButton.addEventListener('click', function () {
-            input.value = '';
-            updateVisibility();
-            input.focus();
-        });
-    });
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeaderSearchClearButtons);
-} else {
-    initHeaderSearchClearButtons();
-}

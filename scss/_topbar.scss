@@ -422,10 +422,6 @@
     cursor: pointer;
     z-index: 2;
 
-    &[hidden] {
-      display: none;
-    }
-
     svg {
       width: 1.1rem;
       height: 1.1rem;
@@ -446,6 +442,10 @@
       outline: 2px solid #333;
       outline-offset: 1px;
     }
+  }
+
+  input:placeholder-shown + .header-search-clear-btn {
+    display: none;
   }
 }
 
