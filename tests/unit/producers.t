@@ -11,7 +11,8 @@ $Data::Dumper::Terse = 1;
 #use Log::Any::Adapter 'TAP', filter => "none";
 use Log::Any::Adapter 'TAP';
 
-use ProductOpener::Producers qw/init_fields_columns_names_for_lang match_column_name_to_field normalize_column_name/;
+use ProductOpener::Producers
+	qw/init_columns_fields_match init_fields_columns_names_for_lang match_column_name_to_field normalize_column_name/;
 use ProductOpener::Store qw/get_string_id_for_lang/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Display qw/$nutrient_table/;
@@ -161,5 +162,10 @@ foreach my $test_ref (@tests) {
 		or diag Dumper {test => $test_ref, fieldid => $fieldid, result => $result_ref};
 
 }
+
+# Guess the unit of columns per 100 ml that have only numbers
+my $columns_fields_ref = init_columns_fields_match(["Fat per 100 ml", "Sodium per 100 ml"], [["3.5", "120.5"]]);
+is($columns_fields_ref->{"Fat per 100 ml"}{value_unit}, "value_in_g", "fat per 100 ml: guessed in g");
+is($columns_fields_ref->{"Sodium per 100 ml"}{value_unit}, "value_in_mg", "sodium per 100 ml: guessed in mg");
 
 done_testing();

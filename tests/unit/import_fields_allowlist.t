@@ -95,6 +95,21 @@ subtest 'fields the mapping interface offers' => sub {
 	return;
 };
 
+subtest 'nutrient fields in the dropdown' => sub {
+
+	my %ids = map {$_->{id} => 1} map {@{$_->{children}}} @{generate_import_export_columns_groups_for_select2(["en"])};
+
+	foreach my $field (
+		'fat_100g_value_unit', 'fat_100ml_value_unit',
+		'fat_serving_value_unit', 'proteins_prepared_100ml_value_unit'
+		)
+	{
+		ok($ids{$field}, "offered: $field");
+	}
+
+	return;
+};
+
 subtest 'fields that must never be accepted' => sub {
 
 	my $allowed_fields_ref = get_selectable_import_fields();
