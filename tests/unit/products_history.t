@@ -290,4 +290,60 @@ use ProductOpener::Tags qw/%writable_tags_fields @writable_tags_fields_list/;
 	is($rev2_diffs->{fields}{add}, ['categories'], 'categories addition detected in fallback without tags_sources');
 }
 
+# Test 7: tags_sources.categories.rules is excluded so rule-derived categories are not blamed on editor
+{
+	my $changes_ref = [
+		{
+			rev => 1,
+			t => 1000,
+			userid => 'user1',
+		},
+		{
+			rev => 2,
+			t => 2000,
+			userid => 'user2',
+		},
+	];
+
+	my $rev1_product = {
+		code => '1234567890',
+		rev => 1,
+		last_modified_t => 1000,
+		tags_sources => {
+			categories => {
+				user => { tags => ['en:snacks'] },
+			},
+		},
+	};
+	my $rev2_product = {
+		code => '1234567890',
+		rev => 2,
+		last_modified_t => 2000,
+		tags_sources => {
+			categories => {
+				user => { tags => ['en:snacks'] },
+				rules => { tags => ['en:sweet-snacks'] },
+			},
+		},
+	};
+
+	my $mock = mock 'ProductOpener::Products' => (
+		override => [
+			retrieve_product => sub ($product_id, $include_deleted = 0, $rev = undef) {
+				return $rev == 1 ? $rev1_product : $rev2_product;
+			},
+			compute_completeness_and_missing_tags => sub {return;},
+		],
+	);
+
+	my $blame_ref = {};
+	compute_product_history_and_completeness($rev2_product, $changes_ref, $blame_ref);
+
+	my $rev2_diffs = $changes_ref->[1]{diffs};
+	ok(
+		!defined $rev2_diffs->{fields}{add} && !defined $rev2_diffs->{fields}{change},
+		'categories added by rules source are not attributed to editor'
+	);
+}
+
 done_testing();

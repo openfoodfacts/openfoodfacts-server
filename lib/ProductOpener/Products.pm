@@ -2658,23 +2658,15 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 			# Tag fields from %writable_tags_fields:
 			# If a tag field was updated via its input tags (stored in tags_sources),
 			# the scalar field is not set after schema 1004 (except for brands).
-			# We compare tags_sources (excluding source "ingredients") to track what the user
-			# wrote without false positives from taxonomy parents or ingredients-derived allergens.
+			# We compare tags_sources (excluding "ingredients" and "rules") to track what the user
+			# wrote without false positives from taxonomy parents, ingredients-derived allergens, or tag rules.
 			foreach my $tag_field (@writable_tags_fields_list) {
 				# Brands keeps its scalar after schema 1004 upgrade, keep it for ?blame=1
 				next if defined $current{fields}{$tag_field} and $current{fields}{$tag_field} ne '';
 
 				my @user_tags;
 				if (exists $product_ref->{tags_sources}) {
-					if (defined $product_ref->{tags_sources} and defined $product_ref->{tags_sources}{$tag_field}) {
-						foreach my $source (sort keys %{$product_ref->{tags_sources}{$tag_field}}) {
-							next if $source eq 'ingredients';
-							my $source_tags = $product_ref->{tags_sources}{$tag_field}{$source}{tags};
-							if (defined $source_tags and ref($source_tags) eq 'ARRAY') {
-								push @user_tags, @$source_tags;
-							}
-						}
-					}
+					@user_tags = get_field_input_tags_from_all_sources($product_ref, $tag_field, ['ingredients', 'rules']);
 				}
 				else {
 					# Fallback for old schema revisions or test mocks without tags_sources
@@ -2691,9 +2683,7 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 
 				if (@user_tags) {
-					my %seen;
-					my @unique_tags = sort grep {!$seen{$_}++} @user_tags;
-					$current{fields}{$tag_field} = join(',', @unique_tags);
+					$current{fields}{$tag_field} = join(',', sort @user_tags);
 				}
 			}
 
