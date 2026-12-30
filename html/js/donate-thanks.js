@@ -39,15 +39,15 @@ initMatomoTracker();
 function intervalFrom(rawInterval) {
   const value = String(rawInterval || "").toLowerCase();
 
-  if ((/month|^1 m$/).test(value)) {
+  if (/month|^1 m$/.test(value)) {
     return "1 M";
   }
 
-  if ((/year|annual|^1 y$/).test(value)) {
+  if (/year|annual|^1 y$/.test(value)) {
     return "1 Y";
   }
 
-  if ((/one|once|^1 t$/).test(value)) {
+  if (/one|once|^1 t$/.test(value)) {
     return "1 T";
   }
 
@@ -56,9 +56,17 @@ function intervalFrom(rawInterval) {
 
 function setDonateCookie(name, value, days) {
   const expiry = new Date();
-  expiry.setTime(expiry.getTime() + (days * 24 * 60 * 60 * 1000));
+  expiry.setTime(expiry.getTime() + days * 24 * 60 * 60 * 1000);
   const domain = "domain=." + window.location.origin.split(".").slice(1).join(".");
-  document.cookie = name + "=" + value + ";expires=" + expiry.toUTCString() + ";" + domain + ";SameSite=None;Secure;path=/";
+  document.cookie =
+    name +
+    "=" +
+    value +
+    ";expires=" +
+    expiry.toUTCString() +
+    ";" +
+    domain +
+    ";SameSite=None;Secure;path=/";
 }
 
 function setupShareButtons(page, shareText, shareLink) {
@@ -67,7 +75,8 @@ function setupShareButtons(page, shareText, shareLink) {
   const shareUrls = {
     mastodon: "https://mastodon.social/share?text=" + encodeURIComponent(shareText),
     bluesky: "https://bsky.app/intent/compose?text=" + encodeURIComponent(shareText),
-    linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(shareLink)
+    linkedin:
+      "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(shareLink),
   };
 
   for (let i = 0; i < shareButtons.length; i++) {
@@ -108,7 +117,7 @@ function readSessionStorageFallbacks(initial) {
     amount: initial.amount,
     interval: initial.interval,
     currency: initial.currency,
-    source: initial.source
+    source: initial.source,
   };
 
   try {
@@ -125,7 +134,6 @@ function readSessionStorageFallbacks(initial) {
       result.source = window.sessionStorage.donation_source;
     }
   } catch {
-
     // SessionStorage may be restricted in some private browsing configurations
   }
 
@@ -144,11 +152,11 @@ function parseDonationParams() {
     amount: rawAmount,
     currency: rawCurrency,
     interval: rawInterval,
-    source: rawSource
+    source: rawSource,
   });
 
-  const isFrenchHost = (/^fr\./).test(window.location.hostname);
-  const isFrenchCountry = (/^(fr|france)$/i).test(params.get("country") || "");
+  const isFrenchHost = /^fr\./.test(window.location.hostname);
+  const isFrenchCountry = /^(fr|france)$/i.test(params.get("country") || "");
 
   return {
     amount: fallbacks.amount,
@@ -156,7 +164,7 @@ function parseDonationParams() {
     inFrance: isFrenchHost || isFrenchCountry,
     interval: fallbacks.interval,
     name,
-    source: fallbacks.source
+    source: fallbacks.source,
   };
 }
 
@@ -174,7 +182,7 @@ function renderDonationImpact(page, donation, leadTemplates) {
   const fractionDigits = amount % 1 ? 2 : 0;
   const amountFormatted = amount.toLocaleString("en", {
     maximumFractionDigits: 2,
-    minimumFractionDigits: fractionDigits
+    minimumFractionDigits: fractionDigits,
   });
   const amountText = currencySymbol + amountFormatted;
   const intervalDivisor = interval === "1 Y" ? 12 : 1;
@@ -182,10 +190,16 @@ function renderDonationImpact(page, donation, leadTemplates) {
   const roundedLookups = Math.round(lookups).toLocaleString("en");
 
   const templateWithAmount = leadTemplates[interval].replace("{amount}", amountText);
-  page.querySelector(".thanks-lead").textContent = templateWithAmount.replace("{lookups}", roundedLookups);
+  page.querySelector(".thanks-lead").textContent = templateWithAmount.replace(
+    "{lookups}",
+    roundedLookups
+  );
 
   const upgradeTpl = page.querySelector(".thanks-upgrade-tpl").textContent;
-  page.querySelector(".thanks-upgrade-text").textContent = upgradeTpl.replace("{amount}", amountText);
+  page.querySelector(".thanks-upgrade-text").textContent = upgradeTpl.replace(
+    "{amount}",
+    amountText
+  );
 
   if (interval === "1 T") {
     page.querySelector(".thanks-upgrade").hidden = false;
