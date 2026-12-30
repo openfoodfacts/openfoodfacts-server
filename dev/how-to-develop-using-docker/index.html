@@ -3044,7 +3044,7 @@ Most are useful!</p>
 <p>To automate the live reload on code changes, you can install the Python package <code>when-changed</code>:
 <div class="highlight"><pre><span></span><code>pip3 install when-changed
 when-changed -r docker/ docker-compose.yml .env -c "make restart"                                         # restart backend container on compose changes
-when-changed -r lib/ -r docker/ docker-compose.yml -c "docker compose backend restart" # restart Apache on code changes
+when-changed -r lib/ -r docker/ docker-compose.yml -c "docker compose restart backend" # restart Apache on code changes
 when-changed -r html/ Dockerfile Dockerfile.frontend package.json -c "make up" # rebuild containers on asset or Dockerfile changes
 </code></pre></div></p>
 <p>An alternative to <code>when-changed</code> is <code>inotifywait</code>.</p>
@@ -3085,7 +3085,7 @@ db.products.deleteOne<span class="o">({</span>_id:<span class="w"> </span><span 
 </code></pre></div>
 <p><strong>Important:</strong> Note that when you change environment variables, a restart of docker containers is not sufficient. You must destroy and re-create the container.
 The best way to do it, most of the time, is <code>docker compose down &amp;&amp; docker compose up -d</code>
-(you can also destroy individual container with <code>docker compose rm -sf &lt;service_name&gt; &amp;&amp; docker compose ud -d &lt;service_name&gt;</code>)</p>
+(you can also destroy individual container with <code>docker compose rm -sf &lt;service_name&gt; &amp;&amp; docker compose up -d &lt;service_name&gt;</code>)</p>
 <h2 id="managing-multiple-deployments">Managing multiple deployments<a class="headerlink" href="#managing-multiple-deployments" title="Permanent link">#</a></h2>
 <p>To juggle between multiple local deployments (e.g: to run different flavors of Open Food Facts on the same host),
 there are different possible strategies.</p>
