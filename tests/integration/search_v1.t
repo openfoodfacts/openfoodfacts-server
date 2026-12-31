@@ -106,37 +106,6 @@ foreach my $product_ref (@products) {
 }
 
 # Note: expected results are stored in json files, see execute_api_tests
-# Regression test: cached product URLs must use the current request hostname
-my $search_path =
-        '/api/v2/search?code=2000000000398,2000000000381,2000000000343&fields=code,url';
-
-sub check_search_urls_for_subdomain ($subdomain) {
-        my $response = $ua->get(construct_test_url($search_path, $subdomain));
-
-        is($response->code, 200, "Search request succeeds on $subdomain");
-
-        my $data = decode_json($response->decoded_content);
-
-        ok(scalar @{$data->{products}} > 0, "Products returned on $subdomain");
-
-        foreach my $product_ref (@{$data->{products}}) {
-                like(
-                        $product_ref->{url},
-                        qr{^https?://\Q$subdomain\E\.openfoodfacts\.localhost/},
-                        "Product URL uses current hostname $subdomain"
-                );
-        }
-}
-
-# First request: ssl-api, followed by world
-$memd->flush_all;
-check_search_urls_for_subdomain('ssl-api');
-check_search_urls_for_subdomain('world');
-
-# Reverse order: world, followed by ssl-api
-$memd->flush_all;
-check_search_urls_for_subdomain('world');
-check_search_urls_for_subdomain('ssl-api');
 my $tests_ref = [
 	{
 		test_case => 'search-no-filter',
@@ -241,5 +210,38 @@ my $tests_ref = [
 ];
 
 execute_api_tests(__FILE__, $tests_ref);
+
+# Regression test: cached product URLs must use the current request hostname
+my $search_path =
+	'/api/v2/search?code=2000000000398,2000000000381,2000000000343&fields=code,url';
+
+sub check_search_urls_for_subdomain ($subdomain) {
+	my $response = $ua->get(construct_test_url($search_path, $subdomain));
+
+	is($response->code, 200, "Search request succeeds on $subdomain");
+
+	my $data = decode_json($response->decoded_content);
+
+	is(scalar @{$data->{products}}, 3, "Exactly 3 products returned on $subdomain");
+
+	foreach my $product_ref (@{$data->{products}}) {
+		like(
+			$product_ref->{url},
+			qr{^https?://\Q$subdomain\E\.openfoodfacts\.localhost/product/},
+			"Product URL uses current hostname $subdomain"
+		);
+	}
+	return;
+}
+
+# First request: ssl-api, followed by world
+$memd->flush_all;
+check_search_urls_for_subdomain('ssl-api');
+check_search_urls_for_subdomain('world');
+
+# Reverse order: world, followed by ssl-api
+$memd->flush_all;
+check_search_urls_for_subdomain('world');
+check_search_urls_for_subdomain('ssl-api');
 
 done_testing();

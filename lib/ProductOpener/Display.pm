@@ -5319,7 +5319,7 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 
 	my $key = generate_query_cache_key("search_products_host_independent", $mongodb_query_ref, $request_ref);
 
-	$log->debug("MongoDB query key - search_products", {key => $key}) if $log->is_debug();
+	$log->debug("MongoDB query key - search_products_host_independent", {key => $key}) if $log->is_debug();
 
 	my $request_parameters_ref = get_products_collection_request_parameters($request_ref);
 
