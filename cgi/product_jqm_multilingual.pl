@@ -58,7 +58,7 @@ use ProductOpener::EnvironmentalScore qw/:all/;
 use ProductOpener::Packaging qw/:all/;
 use ProductOpener::ForestFootprint qw/:all/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
-use ProductOpener::API qw/get_initialized_response check_user_permission/;
+use ProductOpener::API qw/add_localized_messages_to_api_response get_initialized_response check_user_permission/;
 use ProductOpener::APIProductWrite
 	qw/process_change_product_type_request_if_we_have_one process_change_product_code_request_if_we_have_one skip_protected_field update_product_field_api_v2_and_cgi/;
 
@@ -406,7 +406,8 @@ else {
 			$add_tags = 1;
 		}
 
-		update_product_field_api_v2_and_cgi($product_ref, $lc, $field, single_param($field), $source, $add_tags);
+		update_product_field_api_v2_and_cgi($product_ref, $lc, $field, single_param($field), $source, $add_tags,
+			$response_ref);
 
 		if (defined $language_fields{$field}) {
 
@@ -415,7 +416,7 @@ else {
 				if (defined single_param($field_lc)) {
 
 					# Only moderators can update values for fields sent by the producer
-					if (skip_protected_field($product_ref, $field_lc, $User{moderator})) {
+					if (skip_protected_field($product_ref, $field_lc, $User{moderator}, $response_ref)) {
 						next;
 					}
 
@@ -451,6 +452,10 @@ else {
 	store_product($User_id, $product_ref, $comment);
 	$response{status} = 1;
 	$response{status_verbose} = 'fields saved';
+	if (@{$response_ref->{warnings}}) {
+		add_localized_messages_to_api_response($lc, $response_ref);
+		$response{warnings} = $response_ref->{warnings};
+	}
 }
 
 my $data = encode_json(\%response);

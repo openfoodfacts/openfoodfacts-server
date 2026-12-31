@@ -69,13 +69,14 @@ use ProductOpener::Lang qw/%lang_lc/;
 
 use Encode;
 
-=head2 skip_protected_field($product_ref, $field, $moderator = 0)
+=head2 skip_protected_field($product_ref, $field, $moderator = 0, $response_ref = undef)
 
 Return 1 if we should ignore a field value sent by a user because we already have a value sent by the producer.
+If C<$response_ref> is defined, adds a C<field_protected_by_producer> warning to it.
 
 =cut
 
-sub skip_protected_field ($product_ref, $field, $moderator = 0) {
+sub skip_protected_field ($product_ref, $field, $moderator = 0, $response_ref = undef) {
 
 	# If we are on the public platform, and the field data has been imported from the producer platform
 	# ignore the field changes for non tag fields, unless made by a moderator
@@ -92,6 +93,14 @@ sub skip_protected_field ($product_ref, $field, $moderator = 0) {
 				new_field_value => remove_tags_and_quote(decode utf8 => single_param($field))
 			}
 		) if $log->is_debug();
+		add_warning(
+			$response_ref,
+			{
+				message => {id => "field_protected_by_producer"},
+				field => {id => $field},
+				impact => {id => "field_ignored"},
+			}
+		) if defined $response_ref;
 		return 1;
 	}
 	return 0;
@@ -301,6 +310,25 @@ sub update_product_fields ($request_ref, $product_ref, $response_ref) {
 
 		# Call preprocess_product_field function for each field
 		$value = preprocess_product_field($field, $value);
+
+		# Reject field names containing non-word characters (e.g. trailing newline)
+		# before protected-field and regex checks
+		if ($field !~ /\A\w+\z/) {
+			add_warning(
+				$response_ref,
+				{
+					message => {id => "unrecognized_field"},
+					field => {id => $field, value => $value},
+					impact => {id => "warning"},
+				}
+			);
+			next;
+		}
+
+		# Check if field is protected (sent by producer)
+		if (skip_protected_field($product_ref, $field, $request_ref->{moderator} || $User{moderator}, $response_ref)) {
+			next;
+		}
 
 		# Packaging components
 		if ($field =~ /^(packagings)(_add)?$/) {
@@ -813,9 +841,18 @@ Source of the field value: "packaging" on the public platform, "manufacturer" on
 
 If set to 1, we will add the tags to existing values
 
+=head4 $response_ref (output)
+
+Reference to response structure to add warnings when protected fields are skipped.
+
 =cut
 
-sub update_product_field_api_v2_and_cgi($product_ref, $target_lc, $field, $value, $source, $add_tags = 0) {
+sub update_product_field_api_v2_and_cgi (
+	$product_ref, $target_lc, $field, $value, $source,
+	$add_tags = 0,
+	$response_ref = undef
+	)
+{
 
 	$log->debug("update_product_field_api_v2_and_cgi", {field => $field, value => $value, source => $source})
 		if $log->is_debug();
@@ -834,7 +871,7 @@ sub update_product_field_api_v2_and_cgi($product_ref, $target_lc, $field, $value
 	}
 
 	# Only moderators can update values for fields sent by the producer
-	if (skip_protected_field($product_ref, $field, $User{moderator})) {
+	if (skip_protected_field($product_ref, $field, $User{moderator}, $response_ref)) {
 		return;
 	}
 	# Writable tags fields (e.g. categories_tags) are processed in a specific way, in order to update the tags_sources structure and generate the field_tags structure

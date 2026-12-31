@@ -1,4 +1,36 @@
 {
    "status" : 1,
-   "status_verbose" : "fields saved"
+   "status_verbose" : "fields saved",
+   "warnings" : [
+      {
+         "field" : {
+            "id" : "product_name_en"
+         },
+         "impact" : {
+            "id" : "field_ignored",
+            "lc_name" : "Champ ignoré",
+            "name" : "Field ignored"
+         },
+         "message" : {
+            "id" : "field_protected_by_producer",
+            "lc_name" : "Field is protected by the producer",
+            "name" : "Field is protected by the producer"
+         }
+      },
+      {
+         "field" : {
+            "id" : "quantity"
+         },
+         "impact" : {
+            "id" : "field_ignored",
+            "lc_name" : "Champ ignoré",
+            "name" : "Field ignored"
+         },
+         "message" : {
+            "id" : "field_protected_by_producer",
+            "lc_name" : "Field is protected by the producer",
+            "name" : "Field is protected by the producer"
+         }
+      }
+   ]
 }
