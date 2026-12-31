@@ -1,6 +1,10 @@
 {
   "type": "card",
+  [% IF knowledge_panels_options.activate_knowledge_panels_ingredients_nutrition_first %]
+  "expanded": false,
+  [% ELSE %]
   "expanded": true,
+  [% END %]
   "topics": ["product"],
   "title_element": {
     "title": "[% edq(lang('product_information')) %]"

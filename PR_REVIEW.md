@@ -1,7 +1,7 @@
 The volume of PRs keeps increasing. Here are a few shortcuts and tips to help us manage the load.
 
 ### Tasks you can do to help
-* Approve running tests on PRs made from forks, after quickly checking the code is not dangerous (eg Hashed contents, weird URLs, new dependancies)
+* Approve running tests on PRs made from forks, after quickly checking the code is not dangerous (eg Hashed contents, weird URLs, new dependencies)
 * Solve merge conflicts
 * /update_tests_results and /lint when tests are failing due to non updated tests
 * Add any relevant missing labels

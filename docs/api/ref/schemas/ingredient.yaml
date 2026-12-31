@@ -10,6 +10,27 @@ properties:
       like estimate on their quantity.
     items:
       $ref: "./ingredient.yaml"
+  fat_percent:
+    type: number
+    description: |
+      Fat content of the ingredient in percent, as stated in the ingredients list,
+      e.g. 3.5 for "milk (3.5% fat)", "Vollmilch 3,5 % Fett" or "lait à 3,5 % de matières grasses".
+  fat_percent_min:
+    type: number
+    description: |
+      Minimum fat content of the ingredient in percent, for a range ("82.5-85% fat")
+      or a minimum ("min. 3.2% fat"). Set instead of fat_percent.
+  fat_percent_max:
+    type: number
+    description: |
+      Maximum fat content of the ingredient in percent, for a range ("82.5-85% fat").
+      Set instead of fat_percent.
+  fat_in_dry_matter_percent:
+    type: number
+    description: |
+      Fat content in dry matter of the ingredient (mostly cheeses) in percent,
+      e.g. 45 for "45% Fett i. Tr.", "45% de MG sur extrait sec" or "Gouda 48+".
+      Also exists with _min and _max suffixes, like fat_percent.
   percent:
     type: integer
     description: The percentage of the ingredient.
