@@ -3,7 +3,8 @@
 use ProductOpener::PerlStandards;
 
 use Test2::V0;
-use ProductOpener::APITest qw/create_user edit_product execute_api_tests new_client wait_application_ready construct_test_url/;
+use ProductOpener::APITest
+	qw/create_user edit_product execute_api_tests new_client wait_application_ready construct_test_url/;
 use ProductOpener::Test qw/remove_all_products remove_all_users/;
 use ProductOpener::TestDefaults qw/%default_product_form %default_user_form/;
 use ProductOpener::Cache qw/$memd/;
@@ -212,8 +213,7 @@ my $tests_ref = [
 execute_api_tests(__FILE__, $tests_ref);
 
 # Regression test: cached product URLs must use the current request hostname
-my $search_path =
-	'/api/v2/search?code=2000000000398,2000000000381,2000000000343&fields=code,url';
+my $search_path = '/api/v2/search?code=2000000000398,2000000000381,2000000000343&fields=code,url';
 
 sub check_search_urls_for_subdomain ($subdomain) {
 	my $response = $ua->get(construct_test_url($search_path, $subdomain));
