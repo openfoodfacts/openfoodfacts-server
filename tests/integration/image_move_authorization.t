@@ -61,8 +61,8 @@ my %product_form
 	= (%{dclone(\%default_product_form)}, (code => $code), product_name => "A product with an image to move",);
 edit_product($ua, \%product_form);
 
-# Upload an image on it, through the API v3 route which any logged in user may use
-my $upload_response = $ua->post(
+# Upload an image on it as the moderator so that $ua tests deleting someone else's image
+my $upload_response = $moderator_ua->post(
 	construct_test_url('/api/v3/product/' . $code . '/images'),
 	'Content-Type' => 'application/json',
 	Content => '{"image_data_base64":"' . get_base64_image_data_from_file("$sample_products_images_path/1.jpg") . '"}'
@@ -143,5 +143,25 @@ my $moderator_response = post_move(
 );
 is($moderator_response->code, 200, 'moderator - move image request is accepted');
 is(image_is_still_uploaded($code), 0, 'moderator - the image was removed from the product');
+
+# A non-moderator can still trash an image they uploaded themselves within 24 hours
+my $self_upload = $ua->post(
+	construct_test_url('/api/v3/product/' . $code . '/images'),
+	'Content-Type' => 'application/json',
+	Content => '{"image_data_base64":"' . get_base64_image_data_from_file("$sample_products_images_path/1.jpg") . '"}'
+);
+is($self_upload->code, 200, 'non-moderator - uploaded own image');
+my $self_imgid = '2';
+my $self_trash_response = post_move(
+	$ua,
+	{
+		code => $code,
+		imgids => $self_imgid,
+		move_to_override => 'trash',
+	}
+);
+is($self_trash_response->code, 200, 'non-moderator - can trash own recently uploaded image');
+my $after_self_trash = retrieve_product($code);
+ok((not defined $after_self_trash->{images}{uploaded}{$self_imgid}), 'non-moderator - own image was removed');
 
 done_testing();

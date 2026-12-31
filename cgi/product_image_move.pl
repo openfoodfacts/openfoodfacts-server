@@ -90,7 +90,7 @@ if ($r->method_number == Apache2::Const::M_OPTIONS) {
 # edit form ([% IF can_delete_image %] in product_edit_form_display.tt.html) and in the front-end
 # JavaScript. The API v3 route to the same sink (APIProductImagesUpload) uses the same
 # can_delete_image() check.
-if (not can_delete_image()) {
+if ((not can_delete_image()) and (($move_to ne 'trash') or (not defined $User_id) or ($User_id eq ''))) {
 	$log->warn("no permission to move or delete images", {ip => remote_addr(), code => $code})
 		if $log->is_warn();
 	my %response = (status => 'status not ok');
@@ -250,6 +250,13 @@ my $data;
 if ($error) {
 	$response{error} = $error;
 	$response{status} = 'status not ok';
+	if (not can_delete_image()) {
+		my $err_data = encode_json(\%response);
+		print header(-status => 403, -type => 'application/json', -charset => 'utf-8') . $err_data;
+		$r->rflush;
+		$r->status(200);
+		exit(0);
+	}
 }
 
 $product_ref = retrieve_product($product_id);

@@ -124,20 +124,27 @@ subtest "Template rendering of delete and manage images controls" => sub {
 		pers => [],
 	);
 
-	set_user({}, 'regular_user', undef, undef);
+	set_user({}, undef, undef, undef);
 
 	my $html = render($edit_form, {%edit_form_data, can_delete => 0, can_delete_image => 0});
+	unlike($html, qr{manage_images_accordion}, 'edit form: no manage images section for anonymous users');
+
+	set_user({}, 'regular_user', undef, undef);
+
+	$html = render($edit_form, {%edit_form_data, can_delete => 0, can_delete_image => 0});
 	unlike($html, qr{type=delete}, 'edit form: no delete link without can_delete');
-	unlike($html, qr{manage_images_accordion}, 'edit form: no manage images section without can_delete_image');
+	like($html, qr{manage_images_accordion}, 'edit form: logged-in user sees manage images section');
+	unlike($html, qr{id="move_images"}, 'edit form: no move images button without can_delete_image');
 
 	$html = render($edit_form, {%edit_form_data, can_delete => 1, can_delete_image => 0});
 	like($html, qr{type=delete}, 'edit form: delete link with can_delete');
 	like($html, qr{\[icon:delete\]}, 'edit form: display_icon() is mocked');
-	unlike($html, qr{manage_images_accordion}, 'edit form: manage images section depends on can_delete_image');
+	unlike($html, qr{id="move_images"}, 'edit form: move images button depends on can_delete_image');
 
 	# Org member on the producers platform: manage images without the moderator-only style
 	$html = render($edit_form, {%edit_form_data, can_delete => 1, can_delete_image => 1});
 	like($html, qr{manage_images_accordion}, 'edit form: manage images section with can_delete_image');
+	like($html, qr{id="move_images"}, 'edit form: move images button with can_delete_image');
 	like($html, qr{<a href="#manage_images_drop">}, 'edit form: manage images link is well-formed for non moderators');
 
 	# Moderator: manage images link has the moderator-only class
