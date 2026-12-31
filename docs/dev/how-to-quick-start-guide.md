@@ -1,8 +1,6 @@
 # How to setup the Dev environment (quick start guide)
 
 This guide will allow you to rapidly build a ready-to-use development environment for **Product Opener** running in Docker.
-As an alternative to setting up your environment locally, follow the [Gitpod how-to guide](how-to-use-gitpod.md)
-to instantly provision a ready-to-code development environment in the cloud.
 
 First setup time estimate is `10-30min` with the following **recommended** specs:
 * `8 GB` of RAM dedicated to Docker client

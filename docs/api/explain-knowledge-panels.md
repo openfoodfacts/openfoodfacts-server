@@ -53,5 +53,5 @@ These panels are only sent when the client asks for them with a query parameter 
 * Knowledge panels are generated based on product data and taxonomies, with support for localization and customization as per `lib/ProductOpener/KnowledgePanels.pm` (for products) and `lib/ProductOpener/KnowledgePanelsTags.pm` (for facets).
 
 ## How to test that your knowledge panel contribution does not break the app
-- You can use tools such as ngrok.io to open a tunnel from your local development machine to the Internet. If you are using GitPod to run your Product Opener instance, you don't even need this step, as gitpod allows you to make your dev instance url public.
+- You can use tools such as ngrok.io to open a tunnel from your local development machine to the Internet.
 - You can then activate the DEV mode of the official Open Food Facts mobile app, switch the Server to test, and set a custom URL (yours) for the server. More details are available
