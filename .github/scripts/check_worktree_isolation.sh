@@ -383,7 +383,8 @@ want(default, "default frontend aliases",
              "es-it.openfoodfacts.localhost", "ch-it.openfoodfacts.localhost",
              "ssl-api.openfoodfacts.localhost", "fr.pro.openfoodfacts.localhost",
              "world.pro.openfoodfacts.localhost", "auth.openfoodfacts.localhost",
-             "es.openfoodfacts.localhost", "be-fr.openfoodfacts.localhost"]))
+             "es.openfoodfacts.localhost", "be-fr.openfoodfacts.localhost",
+             "uk.openfoodfacts.localhost", "fr-en.openfoodfacts.localhost"]))
 
 # The isolated path must be suffixed, so that two worktrees cannot collide.
 want(agent, "isolated project name", agent.get("name"), "po_off_" + agent_id)
