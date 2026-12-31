@@ -1093,6 +1093,7 @@ my @traces_boundary_tests = (
 	["en", "Water, salt. May contain nuts.\nContains milk.", ["en:milk"], ["en:nuts"]],
 	["en", "Water, salt. May contain nuts\nContains milk.", ["en:milk"], ["en:nuts"]],
 	["en", "May contain traces of nuts,\nmilk and soy.", [], ["en:milk", "en:nuts", "en:soybeans"]],
+	["en", "Water, salt. May contain nuts, E322. Contains milk.", ["en:milk"], ["en:nuts"]],
 	["fr", "Peut contenir : lait ; noix ; soja", [], ["en:milk", "en:nuts", "en:soybeans"]],
 	["en", "Water, salt. May contain _nuts_. Contains _milk_.", ["en:milk"], ["en:nuts"]],
 	["en", "Water, salt. May contain NUTS. Contains MILK.", ["en:milk"], ["en:nuts"]],

@@ -6694,7 +6694,7 @@ sub normalize_allergens_enumeration ($type, $lc, $before, $allergens_list, $afte
 
 	$log->debug("splitting allergens after removing stopwords", {input => $allergens_list}) if $log->is_debug();
 
-	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |,(?:$and)|, |,|$and/i, $allergens_list);
+	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |,(?:$and)|, |,|\s*;\s*|$and/i, $allergens_list);
 
 	my $split_allergens_list = " " . join(", ", map {normalize_allergen($type, $lc, $_)} @allergens) . ".";
 	# added ending . to facilite matching and removing when parsing ingredients
@@ -9560,7 +9560,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 					. $allergens_in_parenthesis_regexp
 					. '((\s)('
 					. $stopwords
-					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|'
+					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|\s*;\s*|'
 					. $and . '|'
 					. $of . '|'
 					. $and_of
@@ -10254,10 +10254,10 @@ sub is_in_traces_context ($language, $before_text) {
 	my $current_sentence = $before_text;
 	my $contains_regexp = $contains_regexps{$language};
 	if (defined $contains_regexp and $contains_regexp ne '') {
-		$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?]|[;\n](?=\s*(?:$contains_regexp)\b))//is;
+		$current_sentence =~ s/.*(?:\.(?!\d)|[!?]|[;\n](?=\s*(?:$contains_regexp)\b))//is;
 	}
 	else {
-		$current_sentence =~ s/.*(?:(?<!\d)\.(?!\d)|[!?])//s;
+		$current_sentence =~ s/.*(?:\.(?!\d)|[!?])//s;
 	}
 
 	return ($current_sentence =~ /\b(?:$traces_regexp)\b/i) ? 1 : 0;
@@ -10529,7 +10529,7 @@ sub detect_allergens_from_text ($product_ref) {
 			# match at least 3 characters so that we don't match the separator
 			# Farine de blé 97% -> make numbers be separators
 			$text
-				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
+				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\n|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\n|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
 
 			# some allergens can be recognized in multiple ways.
 			# e.g. _CELERY_ -> <span class="allergen"><span class="allergen"><span class="allergen">CELERI</span></span></span>
