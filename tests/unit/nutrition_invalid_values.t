@@ -10,31 +10,58 @@ use ProductOpener::Nutrition qw/:all/;
 use Data::DeepAccess qw(deep_get);
 use Storable qw(dclone);
 
-my @invalid_values = ('n/a', '?', 'unknown', 'abc', 'x', '12abc', '12 ml', '5%', 'abc g', '1.2.3 g', '12 g extra', '1.2.3', '<abc', 'Infinity', [], {});
+my @invalid_values = (
+	'n/a', '?', 'unknown', 'abc', 'x', '12abc', '12 ml', '5%', 'abc g', '1.2.3 g', '12 g extra',
+	'1.2.3', '<abc', 'Infinity', 'banana', 'unknown traces',
+	'1<b>2', [], {}
+);
 
 foreach my $input (@invalid_values) {
 	my $sets_ref = {};
-	is(scalar assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
-		undef, $input, 'g'), 'invalid_type_must_be_number', 'invalid value is reported');
+	is(
+		scalar assign_nutrient_modifier_value_string_and_unit(
+			$sets_ref, 'packaging', 'as_sold', '100g', 'fat', undef, $input, 'g'
+		),
+		'invalid_type_must_be_number',
+		'invalid value is reported'
+	);
 	is($sets_ref, {}, 'invalid value does not create a nutrient');
 
 	assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat', '<', '2.5', 'g');
 	my $before_ref = dclone($sets_ref);
-	assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat', undef, $input, 'mg');
+	assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat', undef, $input,
+		'mg');
 	is($sets_ref, $before_ref, 'invalid update preserves the existing value, modifier and unit');
 }
 
 foreach my $test_ref (
-	['0', 0, undef], ['0.0', 0, undef], ['2,5', 2.5, undef], ['1,000.22', 1000.22, undef],
-	['1e-3', 0.001, undef], ['١٢,٥', 12.5, undef], ['<0.5', 0.5, '<'], ['traces', 0, '~'],
-	[undef, undef, undef], ['', undef, undef], ['   ', undef, undef], ['-', undef, '-'], ['NaN', undef, undef]
+	['0', 0, undef],
+	['0.0', 0, undef],
+	['2,5', 2.5, undef],
+	['1,000.22', 1000.22, undef],
+	['1e-3', 0.001, undef],
+	['١٢,٥', 12.5, undef],
+	['<0.5', 0.5, '<'],
+	['traces', 0, '~'],
+	[' TrAzAs ', 0, '~'],
+	[' NaN ', undef, undef],
+	[undef, undef, undef],
+	['', undef, undef],
+	['   ', undef, undef],
+	['-', undef, '-'],
+	['NaN', undef, undef]
 	)
 {
 	my ($input, $value, $modifier) = @{$test_ref};
 	my $sets_ref = {};
 	assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat', '<', '2.5', 'g');
-	is(scalar assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', 'fat',
-		undef, $input, 'g'), undef, 'valid or missing input is accepted');
+	is(
+		scalar assign_nutrient_modifier_value_string_and_unit(
+			$sets_ref, 'packaging', 'as_sold', '100g', 'fat', undef, $input, 'g'
+		),
+		undef,
+		'valid or missing input is accepted'
+	);
 	my $nutrient_ref = $sets_ref->{packaging}{as_sold}{'100g'}{nutrients}{fat};
 	is($nutrient_ref->{value}, $value, 'numeric or missing value is preserved');
 	is($nutrient_ref->{modifier}, $modifier, 'modifier is preserved');
@@ -50,8 +77,8 @@ foreach my $test_ref (
 {
 	my ($nid, $input, $unit, $value, $modifier) = @{$test_ref};
 	my $sets_ref = {};
-	my $error = assign_nutrient_modifier_value_string_and_unit(
-		$sets_ref, 'packaging', 'as_sold', '100g', $nid, undef, $input, $unit);
+	my $error = assign_nutrient_modifier_value_string_and_unit($sets_ref, 'packaging', 'as_sold', '100g', $nid, undef,
+		$input, $unit);
 	is($error, undef, "$input is accepted for $nid");
 	my $nutrient_ref = $sets_ref->{packaging}{as_sold}{'100g'}{nutrients}{$nid};
 	is($nutrient_ref->{value}, $value, "$input is stored in $unit");
@@ -88,7 +115,7 @@ foreach my $input (@invalid_values) {
 		[
 			{
 				message => {id => 'invalid_type_must_be_number'},
-				field => {id => 'nutrition.input_sets[0].nutrients.fat.value_string', value => $input},
+				field => {id => 'nutrition.inputs_sets[0].nutrients.fat.value_string', value => $input},
 				impact => {id => 'nutrient_ignored'}
 			}
 		],
@@ -110,8 +137,8 @@ foreach my $path ('web', 'legacy_api', 'csv', 'legacy_csv') {
 				$product_ref, 'off_europe', 'packaging');
 		}
 		elsif ($path eq 'legacy_api') {
-			assign_nutrition_values_from_old_request_parameters(
-				{body_json => {nutriment_fat => $input}}, $product_ref, 'off_europe', 'packaging');
+			assign_nutrition_values_from_old_request_parameters({body_json => {nutriment_fat => $input}},
+				$product_ref, 'off_europe', 'packaging');
 		}
 		elsif ($path eq 'csv') {
 			assign_nutrition_values_from_imported_csv_product(
@@ -119,9 +146,9 @@ foreach my $path ('web', 'legacy_api', 'csv', 'legacy_csv') {
 		}
 		else {
 			my ($modified, $differing, $nutrients_edited) = (0, 0, 0);
-			assign_nutrition_values_from_imported_csv_product_old_fields(
-				{}, {code => '12345678', fat_100g_value => $input}, $product_ref, {},
-				\$modified, {}, \$differing, {}, \$nutrients_edited, 0, 'packaging');
+			assign_nutrition_values_from_imported_csv_product_old_fields({},
+				{code => '12345678', fat_100g_value => $input},
+				$product_ref, {}, \$modified, {}, \$differing, {}, \$nutrients_edited, 0, 'packaging');
 		}
 		my $sets_ref = get_nutrition_input_sets_in_a_hash($product_ref);
 		my $expected = undef;

@@ -97,7 +97,6 @@ use ProductOpener::NutritionEstimation qw/estimate_nutrients_from_ingredients/;
 # FIXME: remove single_param and use request_param
 use ProductOpener::HTTP qw/single_param request_param/;
 
-use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::Numbers qw/convert_string_to_number remove_insignificant_digits/;
 use ProductOpener::Units qw/normalize_product_quantity_and_serving_size/;
 use ProductOpener::Ingredients
@@ -1138,7 +1137,7 @@ sub normalize_nutrient_value_string_and_modifier ($value_ref, $modifier_ref) {
 	return if not defined ${$value_ref};
 
 	# empty or null value
-	if ((${$value_ref} =~ /^\s*$/) or (lc(${$value_ref}) =~ /nan/)) {
+	if (${$value_ref} =~ /\A\s*(?:nan)?\s*\z/i) {
 		${$value_ref} = undef;
 	}
 	# < , >, etc. signs
@@ -1162,7 +1161,7 @@ sub normalize_nutrient_value_string_and_modifier ($value_ref, $modifier_ref) {
 		${$value_ref} =~ s/($approximately_regexp)( )?//i;
 		${$modifier_ref} = '~';
 	}
-	elsif (${$value_ref} =~ /\b(trace|traces|traza|trazas)\b/i) {
+	elsif (${$value_ref} =~ /\A\s*(?:trace|traces|traza|trazas)\s*\z/i) {
 		${$value_ref} = 0;
 		${$modifier_ref} = '~';
 	}
@@ -1248,7 +1247,6 @@ sub assign_nutrient_modifier_value_string_and_unit ($input_sets_hash_ref, $sourc
 
 	# Validate before changing the input set: numeric coercion would turn unknown values into zero.
 	if ((defined $value_string) and ($value_string ne '')) {
-		$value_string = remove_tags_and_quote($value_string);
 		my $number = convert_string_to_number($value_string, 1);
 		# A label may include the unit. Validate the entire prefix before any unit conversion.
 		if (not defined $number and $value_string =~ /\A(.+?)\s*([\p{L}%°][\p{L}%°\/ ]*)\z/) {
@@ -2142,15 +2140,15 @@ sub assign_nutrition_values_from_request_object ($request_ref, $product_ref) {
 								next;
 							}
 							my $error
-								= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source, $preparation,
-								$per, $nid, $modifier, $value_string, $unit);
+								= assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source,
+								$preparation, $per, $nid, $modifier, $value_string, $unit);
 							if (defined $error) {
 								add_error(
 									$response_ref,
 									{
 										message => {id => $error},
 										field => {
-											id => "nutrition.input_sets[$input_set_index].nutrients.$nid.value_string",
+											id => "nutrition.inputs_sets[$input_set_index].nutrients.$nid.value_string",
 											value => $value_string
 										},
 										impact => {id => "nutrient_ignored"},
