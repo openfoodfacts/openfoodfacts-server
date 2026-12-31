@@ -47,7 +47,7 @@ BEGIN {
 
 use vars @EXPORT_OK;
 
-use ProductOpener::KnowledgePanels qw(create_panel_from_json_template);
+use ProductOpener::KnowledgePanels qw(create_panel_from_json_template remove_backticks);
 use ProductOpener::Tags qw(display_taxonomy_tag get_tags_grouped_by_property canonicalize_tag canonicalize_tag_link);
 use ProductOpener::Display qw(get_product_history_revisions display_date);
 use ProductOpener::Products qw(product_url product_action_url);
@@ -164,14 +164,6 @@ sub create_data_quality_panel ($tags_type, $product_ref, $target_lc, $target_cc,
 	return;
 }
 
-# private sub to make text safe to include in a knowledge panel JSON template:
-# backticks are used in templates to delimit multiline strings, so we replace them
-sub _remove_backticks ($text) {
-	return '' if not defined $text;
-	$text =~ s/`/'/g;
-	return $text;
-}
-
 =head2 create_product_history_panel ( $product_ref, $target_lc, $target_cc, $options_ref, $request_ref )
 
 Creates a knowledge panel with a table of the changes history of the product (most recent first).
@@ -251,10 +243,10 @@ sub create_product_history_panel ($product_ref, $target_lc, $target_cc, $options
 			number => $revision_ref->{number},
 			date => display_date($revision_ref->{t}) // '',
 			revision_url => $product_url . "?rev=" . $revision_ref->{number},
-			contributor => _remove_backticks($contributor_text),
+			contributor => remove_backticks($contributor_text),
 			contributor_url => $contributor_url,
-			changes => _remove_backticks($revision_ref->{diffs}),
-			comment => _remove_backticks($revision_ref->{comment}),
+			changes => remove_backticks($revision_ref->{diffs}),
+			comment => remove_backticks($revision_ref->{comment}),
 			};
 	}
 
