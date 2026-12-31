@@ -277,6 +277,17 @@
       }
     }
   }
+  // Organization that the user is acting for, on the producers platform
+  #active_organization {
+    background-color: $cafecreme;
+    border-top: 1px solid $cappucino;
+    color: $chocolate;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    padding: 0.25rem 1rem;
+    text-align: center;
+  }
   &.sticky {
     #offNav {
       border-radius: 0 0 0 0;

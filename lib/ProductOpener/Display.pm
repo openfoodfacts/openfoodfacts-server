@@ -7842,6 +7842,7 @@ sub display_page ($request_ref) {
 	$template_data_ref->{analytics} = $analytics;
 	$template_data_ref->{bodyabout} = $request_ref->{bodyabout};
 	$template_data_ref->{site_name} = $site_name;
+	$template_data_ref->{active_org_name} = get_active_org_name();
 
 	my $en = 0;
 	my $langs = '';
