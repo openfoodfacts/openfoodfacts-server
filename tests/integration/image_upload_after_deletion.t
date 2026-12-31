@@ -10,7 +10,7 @@ use Test2::V0;
 use ProductOpener::APITest qw/:all/;
 use ProductOpener::Products qw/retrieve_product/;
 use ProductOpener::Test qw/remove_all_products remove_all_users/;
-use ProductOpener::TestDefaults qw/%default_product_form %default_user_form %admin_user_form %moderator_user_form/;
+use ProductOpener::TestDefaults qw/%default_product_form/;
 
 use File::Basename "dirname";
 use Storable qw(dclone);
@@ -23,27 +23,9 @@ remove_all_users();
 my $sample_products_images_path = dirname(__FILE__) . "/inputs/upload_images";
 my $photo_path = "$sample_products_images_path/1.jpg";
 
-# Create an admin, to be able to grant moderator status
-my $admin_ua = new_client();
-create_user($admin_ua, \%admin_user_form);
-
-# Create a normal user, who uploads the photos
-my $ua = new_client();
-my %create_user_args = (%default_user_form, (email => 'bob@example.com'));
-create_user($ua, \%create_user_args);
-
-# Create a moderator user, who is the only one allowed to delete or move images
-my $moderator_ua = new_client();
-create_user($moderator_ua, \%moderator_user_form);
-
-# Admin gives moderator status to the moderator user
-my %moderator_edit_form = (
-	%moderator_user_form,
-	user_group_moderator => "1",
-	type => "edit",
-);
-my $resp = edit_user($admin_ua, \%moderator_edit_form);
-ok(!html_displays_error($resp));
+# A normal user uploads the photos, and a moderator deletes or moves them
+my $users_ref = create_test_users(1, 1);
+my ($ua, $moderator_ua) = @{$users_ref}{qw/user moderator/};
 
 # Create a product (the upload and move endpoints would also create it, but this gives it a name)
 sub create_product ($code) {
