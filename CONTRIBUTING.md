@@ -5,8 +5,6 @@
 
 ## Contributing
 
-[![Develop with GitHub Codespaces](https://img.shields.io/badge/Develop%20with-GitHub%20Codespaces-2088ff?logo=github)](https://github.com/features/codespaces)
-
 When contributing to this repository, please first discuss the change you wish to make via an issue or the official [Slack channel](https://slack.openfoodfacts.org/).
 
 

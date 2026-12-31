@@ -30,12 +30,6 @@
     "redis-listener",
     "keycloak"
   ],
-  "forwardPorts": [80],
-  "portsAttributes": {
-    "80": {
-      "label": "Product Opener development server"
-    }
-  },
   "workspaceFolder": "/opt/product-opener",
   "customizations": {
     "vscode": {
