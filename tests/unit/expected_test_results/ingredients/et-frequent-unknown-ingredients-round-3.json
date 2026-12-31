@@ -1,0 +1,156 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "11013",
+         "ecobalyse_id" : "cc48ac13-6a7c-5032-8138-1fefeff09404",
+         "ecobalyse_name" : "Graines de moutarde Origine Inconnue",
+         "id" : "en:yellow-mustard-seed",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 58.3333333333333,
+         "percent_max" : 100,
+         "percent_min" : 16.6666666666667,
+         "text" : "valge sinepi seemned",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "id" : "en:haemoglobin",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 20.8333333333333,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "hemoglobin",
+         "vegan" : "no",
+         "vegetarian" : "no"
+      },
+      {
+         "ciqual_food_code" : "13008",
+         "ecobalyse_id" : "417a0eff-a10d-4231-839b-d953f644d69c",
+         "ecobalyse_name" : "Cerise, dénoyautée, crue Origine Inconnue",
+         "id" : "en:cherry",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 10.4166666666667,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "kirss",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "20385",
+         "ecobalyse_id" : "a96c560e-7959-4698-b533-23f922bb62b9",
+         "ecobalyse_name" : "Tomate sous serre chauffée par défaut",
+         "id" : "en:crushed-tomato",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 5.20833333333333,
+         "percent_max" : 25,
+         "percent_min" : 0,
+         "text" : "värskelt purustatud tomatid",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "id" : "en:pasteurized-skimmed-milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.60416666666666,
+         "percent_max" : 20,
+         "percent_min" : 0,
+         "text" : "pastöriseeritud rasvata piim",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "18100",
+         "ecobalyse_id" : "3d7f808b-77c5-4207-968d-feea6dfd9496",
+         "ecobalyse_name" : "Poudre de cacao par défaut -2025-",
+         "id" : "en:fat-reduced-cocoa-powder",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 2.60416666666666,
+         "percent_max" : 16.6666666666667,
+         "percent_min" : 0,
+         "text" : "vähese rasvasisaldusega kakaopulber",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:haemoglobin",
+         "en:pasteurized-skimmed-milk"
+      ],
+      "en:non-vegetarian" : [
+         "en:haemoglobin"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+   ],
+   "ingredients_lc" : "et",
+   "ingredients_n" : 6,
+   "ingredients_n_tags" : [
+      "6",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:yellow-mustard-seed",
+      "en:haemoglobin",
+      "en:cherry",
+      "en:crushed-tomato",
+      "en:pasteurized-skimmed-milk",
+      "en:fat-reduced-cocoa-powder"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:yellow-mustard-seed",
+      "en:mustard-seed",
+      "en:mustard",
+      "en:spice",
+      "en:condiment",
+      "en:haemoglobin",
+      "en:blood-proteins",
+      "en:animal-protein",
+      "en:protein",
+      "en:cherry",
+      "en:prunus-species-fruit",
+      "en:fruit",
+      "en:crushed-tomato",
+      "en:chopped-tomato",
+      "en:tomato",
+      "en:fruit-vegetable",
+      "en:vegetable",
+      "en:pasteurized-skimmed-milk",
+      "en:skimmed-milk",
+      "en:milk",
+      "en:dairy",
+      "en:fat-reduced-cocoa-powder",
+      "en:cocoa-powder",
+      "en:fat-reduced-cocoa",
+      "en:cocoa",
+      "en:plant"
+   ],
+   "ingredients_text" : "valge sinepi seemned, hemoglobin, kirss, värskelt purustatud tomatid, pastöriseeritud rasvata piim, vähese rasvasisaldusega kakaopulber. Võib sisaldada pähklid, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, pähklite jälgi, pähklite jääke, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, maapähkleid, maapähklit, maapähklite, gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, sinepit, sinepi, sellerit, seesamiseemneid, seesamiseemnete, seesamiseemnete jälgi, munatooteid, piimatooteid, piimavalku, soja osakesi.",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 6,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [
+      "en:haemoglobin"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:haemoglobin"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 6,
+   "lc" : "et",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

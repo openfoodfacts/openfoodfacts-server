@@ -16,6 +16,42 @@ my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init
 is(convert_salt_to_sodium(2.5), 1);
 is(convert_sodium_to_salt(1), 2.5);
 
+{
+	my $aggregated_set = generate_nutrient_aggregated_set_from_sets(
+		[
+			{
+				preparation => "as_sold",
+				per => "serving",
+				per_quantity => 3,
+				per_unit => "g",
+				source => "packaging",
+				nutrients => {
+					sugars => {value => 1, unit => "g"},
+				}
+			}
+		]
+	);
+	is($aggregated_set, undef, "small serving nutrition is not used as an aggregated set");
+}
+
+{
+	my $product_ref = {
+		nutrition => {
+			input_sets => [
+				{
+					per => "serving",
+					per_quantity => 3,
+					per_unit => "g",
+					nutrients => {sugars => {value => 1, unit => "g"}},
+				}
+			],
+			aggregated_set => {per => "serving", nutrients => {sugars => {value => 1, unit => "g"}}},
+		}
+	};
+	generate_nutrient_aggregated_set($product_ref);
+	ok(!exists $product_ref->{nutrition}{aggregated_set}, "stale serving aggregate is removed");
+}
+
 # Test the generation of the aggregated set from input sets
 
 my @tests = (
@@ -2253,6 +2289,59 @@ compare_to_expected_results(
 		$food_product_ref->{nutrition}{no_nutrition_data_on_packaging},
 		"no nutrition data checkbox: the flag is set for food products"
 	);
+}
+
+# Test that compute_energy_from_nutrients_for_nutrients_set skips computation
+# and clears stale value_computed when macronutrients are missing or empty (Issue #14062)
+{
+	my $nutrients_ref = {
+		carbohydrates => {value => ""},
+		fat => {value => 10},
+		proteins => {value => 5},
+	};
+	my $computed = compute_energy_from_nutrients_for_nutrients_set($nutrients_ref, "kcal");
+	ok(!defined $computed,
+		"compute_energy_from_nutrients_for_nutrients_set returns undef when a macronutrient is empty string");
+	ok(!exists $nutrients_ref->{"energy-kcal"},
+		"energy-kcal entry is not created when a macronutrient is empty string");
+
+	# Pre-seeded stale value_computed is removed when a macronutrient is empty string,
+	# while the user-entered energy value and unit are preserved.
+	$nutrients_ref->{"energy-kcal"} = {
+		value => 284,
+		unit => "kcal",
+		value_computed => 137.6,
+	};
+	$computed = compute_energy_from_nutrients_for_nutrients_set($nutrients_ref, "kcal");
+	ok(!defined $computed, "returns undef when a macronutrient is empty string and stale value_computed exists");
+	ok(!exists $nutrients_ref->{"energy-kcal"}{value_computed},
+		"stale value_computed is deleted when a macronutrient is empty string");
+	is($nutrients_ref->{"energy-kcal"}{value}, 284, "entered energy value is preserved");
+	is($nutrients_ref->{"energy-kcal"}{unit}, "kcal", "energy unit is preserved");
+
+	# Pre-seeded stale value_computed is also removed when macronutrient keys are absent
+	my $missing_macros_ref = {
+		"energy-kj" => {
+			value => 1183,
+			unit => "kJ",
+			value_computed => 580.7,
+		},
+	};
+	$computed = compute_energy_from_nutrients_for_nutrients_set($missing_macros_ref, "kJ");
+	ok(!defined $computed, "returns undef when macronutrients are missing");
+	ok(
+		!exists $missing_macros_ref->{"energy-kj"}{value_computed},
+		"stale value_computed is deleted when macronutrients are missing"
+	);
+	is($missing_macros_ref->{"energy-kj"}{value}, 1183, "entered kJ value is preserved when macros are missing");
+
+	# When all macronutrients have valid values (including 0), energy is computed
+	$nutrients_ref->{carbohydrates}{value} = 0;
+	$computed = compute_energy_from_nutrients_for_nutrients_set($nutrients_ref, "kcal");
+	ok(defined $computed && $computed > 0,
+		"compute_energy_from_nutrients_for_nutrients_set computes energy when a macronutrient is 0");
+	is($nutrients_ref->{"energy-kcal"}{value_computed},
+		$computed, "value_computed is stored when all macronutrients are valid");
 }
 
 done_testing();

@@ -32,6 +32,8 @@ if (($update_expected_results) and (!$ENV{ECOBALYSE_API_TOKEN})) {
 my $product_hazelnut_spread_json = '{
     "product_name_en": "My hazelnut spread",
     "product_name_fr": "Ma pâte aux noisettes",
+    "product_quantity": 100,
+    "product_quantity_unit": "g",
     "categories_tags": ["en:hazelnut-spreads", "en:plant-based-foods", "en:canned-foods"],
     "ingredients": [
         {
@@ -61,7 +63,7 @@ my $product_hazelnut_spread_json = '{
             "vegetarian" : "yes",
             "percent_estimate" : 13,
             "ciqual_food_code" : "15004",
-            "ecobalyse_id" : "60184de2-cc9e-4618-924a-b8fecf080c8b",
+            "ecobalyse_id" : "79b53a3e-0cad-4a78-a779-a6e88e1549b7",
             "vegan" : "yes",
             "percent" : 13,
             "text" : "NOISETTES"
@@ -98,7 +100,7 @@ my $mock_calls = 0;
 my $ecobalyse_mock;
 
 if (!$update_expected_results) {
-	if (open(my $mock_response, "<:encoding(UTF-8)", $mock_response_file)) {
+	if (open(my $mock_response, "<:raw", $mock_response_file)) {
 		local $/;    #Enable 'slurp' mode
 		my $response_data = <$mock_response>;
 		$ecobalyse_mock = mock 'ProductOpener::EnvironmentalImpact' => (

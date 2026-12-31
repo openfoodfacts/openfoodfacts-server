@@ -33,27 +33,27 @@
          "id" : "en:vegetable-fat",
          "ingredients" : [
             {
-               "ciqual_food_code" : "16129",
+               "ciqual_proxy_food_code" : "16150",
                "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
                "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
                "from_palm_oil" : "yes",
-               "id" : "en:palm-oil",
+               "id" : "en:palm-fat",
                "is_in_taxonomy" : 1,
                "percent_estimate" : 7.75,
                "percent_max" : 25,
                "percent_min" : 1.5,
-               "text" : "huile de palme",
+               "text" : "graisse de palme",
                "vegan" : "yes",
                "vegetarian" : "yes"
             },
             {
                "from_palm_oil" : "yes",
-               "id" : "en:palm-kernel-oil",
+               "id" : "en:palm-kernel-fat",
                "is_in_taxonomy" : 1,
                "percent_estimate" : 6.25,
                "percent_max" : 12.5,
                "percent_min" : 0,
-               "text" : "huile de palmiste",
+               "text" : "graisse de palmiste",
                "vegan" : "yes",
                "vegetarian" : "yes"
             }
@@ -99,8 +99,8 @@
       },
       {
          "ciqual_food_code" : "17440",
-         "ecobalyse_id" : "3cfab110-363e-442a-9170-1af337fe9ea3",
-         "ecobalyse_name" : "Huile de tournesol par défaut -2025-",
+         "ecobalyse_id" : "583d00ab-0340-444b-9581-71175f0a937b",
+         "ecobalyse_name" : "Huile de tournesol -raffinée- FR -2025-",
          "from_palm_oil" : "no",
          "id" : "en:sunflower-oil",
          "is_in_taxonomy" : 1,
@@ -139,8 +139,8 @@
          "en:skimmed-milk-powder"
       ],
       "en:palm-oil" : [
-         "en:palm-oil",
-         "en:palm-kernel-oil"
+         "en:palm-fat",
+         "en:palm-kernel-fat"
       ],
       "en:vegan-status-unknown" : [
          "fr:beurre de cacao1",
@@ -172,8 +172,8 @@
       "en:sunflower-oil",
       "en:e322",
       "en:vanilla-flavouring",
-      "en:palm-oil",
-      "en:palm-kernel-oil"
+      "en:palm-fat",
+      "en:palm-kernel-fat"
    ],
    "ingredients_percent_analysis" : 1,
    "ingredients_tags" : [
@@ -194,9 +194,9 @@
       "en:e322",
       "en:vanilla-flavouring",
       "en:flavouring",
-      "en:palm-oil",
+      "en:palm-fat",
       "en:palm-oil-and-fat",
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:palm-kernel-oil-and-fat"
    ],
    "ingredients_text" : "Sucre, LAIT* entier en poudre 25%, graisse végétale (palme, palmiste), beurre de cacao1, pâte de cacao1, LAIT* écrémé en poudre 3%, huile de tournesol, émulsifiant: lécithines, arômes de vanille. Traces éventuelles de fruits à coque et de céréales contenant du gluten. Cacao: 30% minimum dans le chocolat au lait. *Lait: origine UE et/ou non UE (Royaume-Uni)",
@@ -206,7 +206,7 @@
    "ingredients_with_unspecified_percent_sum" : 73,
    "ingredients_without_ciqual_codes" : [
       "en:e322",
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:vanilla-flavouring",
       "en:vegetable-fat",
       "fr:beurre de cacao1",
@@ -215,7 +215,7 @@
    "ingredients_without_ciqual_codes_n" : 6,
    "ingredients_without_ecobalyse_ids" : [
       "en:e322",
-      "en:palm-kernel-oil",
+      "en:palm-kernel-fat",
       "en:vanilla-flavouring",
       "en:vegetable-fat",
       "fr:beurre de cacao1",

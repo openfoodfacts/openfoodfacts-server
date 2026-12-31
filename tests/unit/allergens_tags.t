@@ -219,9 +219,8 @@ my @tests = (
 			lc => "ja",
 			ingredients_text => "香料 (ラッカセイ, 種実類,魚)"
 		},
-		# This seems incorrect: peanuts, nuts, fish should be allergens, not traces
-		["en:fish", "en:peanuts",],    # allergens
-		["en:fish", "en:nuts", "en:peanuts",],    # traces
+		["en:fish", "en:nuts", "en:peanuts",],    # allergens
+		[],    # traces
 	],
 	# Japanese allergens are in parenthesis with specific words
 	[
@@ -260,6 +259,15 @@ my @tests = (
 		},
 		['en:eggs', 'en:fish', 'en:gluten', 'en:milk'],
 		['en:crustaceans', "en:lupin", 'en:strange ingredient',],
+	],
+	[
+		{
+			lc => "ru",
+			ingredients_text => "сахар",
+			traces => "ржи, ячменя, овса, фисташек, сезама, диоксида серы, сульфитов, люпина",
+		},
+		[],
+		['en:gluten', 'en:lupin', 'en:nuts', 'en:sesame-seeds', 'en:sulphur-dioxide-and-sulphites'],
 	],
 
 );
