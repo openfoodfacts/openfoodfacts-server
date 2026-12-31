@@ -258,7 +258,15 @@ html[dir="rtl"] .image_box figure figcaption {
 }
 
 .allergen {
-	font-weight:bold;
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 0 0.2em;
+    border-radius: 0.25em;
+    font-weight: bold;
+}
+
+#panel_ingredients_content > div:first-child > div > .panel_text {
+    line-height: 1.6;
 }
 
 .tagify {
