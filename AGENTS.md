@@ -10,6 +10,7 @@ Start here, then read the canonical docs in `docs/dev/` rather than guessing:
 | [`how-to-write-and-run-tests.md`](docs/dev/how-to-write-and-run-tests.md) | Test targets, expected-results regeneration, yath options |
 | [`docker/README.md`](docker/README.md) | Container lifecycle targets (`up`, `down`, `status`, `log`, `prune`, data import) |
 | [`explain-frontend-build-scripts.md`](docs/dev/explain-frontend-build-scripts.md) | How `gulpfile.mjs` wires `scss/` + `html/js/` into `dist/` |
+| [`explain-escaping.md`](docs/dev/explain-escaping.md) | Escaping text for HTML, templates, inline JavaScript, Highcharts, JSON and XML outputs |
 | [`how-to-run-several-worktrees.md`](docs/dev/how-to-run-several-worktrees.md) | Running several git worktrees / agents on one machine without name, port or volume collisions |
 
 Note that no doc covers *every* target — `grep -E '^[a-z_]+:' Makefile` is the authoritative list. If this file and the docs ever disagree, `docs/dev/` and the `Makefile` are the source of truth.
@@ -304,3 +305,18 @@ For language-specific values used to analyze product content (e.g. ingredients s
 - No nested `map`/`grep`/ternaries, `@{[ ]}` or `+{map ...}` tricks. A `foreach` loop with a comment is preferred, even if longer.
 - Every sub gets a short POD or comment: what it takes, what it returns, and why it exists if that is not obvious. A new subsystem gets a `docs/dev/explain-*.md` doc.
 - Names say what a sub returns (`_get_input_tag_set`, not `_tag_set`). Error messages name the file / field / path that caused them.
+
+### Escape in the presentation layer, for the exact output context
+
+Keep values raw in request parameters, business logic, helpers and the product data model. Escape for XSS and other injection issues when writing to an output, using the encoder for that exact output format and context (HTML text, HTML attribute, inline JavaScript, Highcharts text, JSON, XML, URL). Do not pre-escape at input, and do not use one format's escaper for another.
+
+- **HTML in Perl:** `encode_entities($text, '<>&"')` (include `'` for single-quoted attributes) or CGI's `escapeHTML($text)`.
+- **Do not escape or strip tags at input:** do not call `remove_tags_and_quote()` on request parameters, product fields or helper results to make them "safe". It is a lossy legacy filter (it removes `<...>` and escapes only `<`, `>` and `"`, not `&` or `'`) that pre-escapes values for HTML, causing double escaping and corrupting values used in JSON, XML, URLs or form inputs. Existing call sites are legacy: do not copy the pattern, and when touching such a flow remove the input filtering and escape at each output instead.
+- **HTML in Template Toolkit:** `[% value | html %]`; templates do not auto-escape. User-supplied values in attributes (e.g. `<input value="...">`) must use it too.
+- **Inline `<script>`:** JSON-encode the complete JavaScript literal (`$json->encode($value // '')`), then escape `<` as `\u003c` so `</script>` cannot close the script element. In `ProductOpener::Display` use `_encode_for_inline_js($value)` for a value and `_escape_inline_js($encoded_json)` for already JSON-encoded data. Never concatenate raw values into JavaScript string literals.
+- **Highcharts text options:** Highcharts parses HTML in text options, so HTML-escape `& < > "` first and then inline-JS encode. Use `_encode_for_highcharts_text($value)` in `Display.pm` for every dynamic text option (title, subtitle, axis titles/units, categories, series/legend names, tooltip text), including translations. For `useHTML: true` tooltip data, HTML-escape the data value (e.g. `product_name`) before JSON encoding.
+- **JSON and XML outputs:** use the respective serializer (`$json` / `$json_utf8` for JSON, `XML::Simple` / `$xs->escape_value()` for XML), never an HTML escaper or manual string concatenation.
+- **Validation is not a substitute for escaping:** validate with an allow-list at the library boundary (e.g. `is_valid_search_graph_field()` / `validate_graph_axes()` in `Display.pm`). Functions returning user-facing messages return plain text and document that callers must escape it at each output; never return pre-escaped HTML unless the function is explicitly an HTML renderer.
+- **Legacy helpers:** `escape_single_quote_and_newlines()` is not a general JS/HTML escaper; do not use it in new code. `edq` / `esq` in templates only escape quote characters inside existing manually quoted JSON/JS strings, not HTML or arbitrary JavaScript.
+
+Full guidance, examples and test expectations: [`docs/dev/explain-escaping.md`](docs/dev/explain-escaping.md).
