@@ -2678,7 +2678,7 @@ you can load any module of <code>ProductOpener</code> from within it.</p>
 </code></pre></div>
 <p>If you want to access external services (like mongodb), do not forget to start them.</p>
 <p><strong><em>NOTE:</em></strong> If you get "exec: re.pl: not found", it means you may not have dev tools installed.
-Try going in your .env (or <a href="./how-to-use-direnv/">.envrc</a>) file and add the line:</p>
+Try going in your .env (or <a href="../how-to-use-direnv/">.envrc</a>) file and add the line:</p>
 <p><div class="highlight"><pre><span></span><code><span class="nv">CPANMOPTS</span><span class="o">=</span>--with-develop<span class="w"> </span>--with-feature<span class="o">=</span>off_server_dev_tools
 </code></pre></div>
 then just make build and retry, you will then be able to run re.pl</p>
