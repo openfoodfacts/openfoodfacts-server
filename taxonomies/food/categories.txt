@@ -92085,6 +92085,7 @@ en: Ground meats
 de: Hackfleisch
 fr: Viandes hachées
 hr: Mljeveno meso
+pl: Mięso mielone, Mięsa mielone
 plant_alternative:en: en:plant-based-grounds
 
 < en: Frozen meats
@@ -92093,13 +92094,14 @@ en: Frozen ground meats
 fr: Viandes hachées surgelées
 plant_alternative:en: en:frozen-plant-based-grounds
 
-< en: Beef
 #Should contain products with >99% beef only
+< en: Beef
 < en: Ground meats
 en: Ground beef meats
 de: Rinder-Hackfleisch, Rinderhackfleisch
 fr: Viandes hachées pur bœuf, Viandes hachées de bœuf, viandes hachées de boeuf
 hr: Mljeveno goveđe meso
+pl: Wołowina mielona, Mięso wołowe mielone
 
 < en: Frozen meats
 < en: Ground beef meats
@@ -92115,6 +92117,7 @@ en: Cooked meats, Cooked meat
 fr: Viandes cuites, Viande cuite
 hr: Kuhano meso
 lt: Keptos mėsos
+pl: Gotowane mięsa, Gotowane mięso
 ciqual_food_code:en: 6999
 ciqual_food_name:en: Meat, cooked (average)
 ciqual_food_name:fr: Viande cuite (aliment moyen)
@@ -92128,6 +92131,7 @@ fr: Viandes cuites fumées, Viande cuite fumée
 < en: Cooked meats
 en: Roasted meats
 fr: Viandes roties
+pl: Pieczone mięsa, Pieczone mięso, Mięsa pieczone, Mięso pieczone
 
 < en: Frozen meats
 < en: Roasted meats
@@ -92400,6 +92404,7 @@ hr: Insekti
 ja: 食用昆虫
 lt: Vabzdžiai
 nl: Insecten
+pl: Owady
 zh: 昆虫
 storage_conditions:en: en:ambient
 wikidata:en: Q38117921
@@ -92465,6 +92470,7 @@ hr: Žabe
 ja: カエルの肉
 lt: Varlės
 nl: Kikkers
+pl: Żaby, Mięso żabie
 zh: 青蛙, 青蛙肉
 
 < en: Frogs
@@ -92892,6 +92898,7 @@ en: Cooked beef meat
 fr: Viande de boeuf cuite
 hr: Kuhano goveđe meso
 lt: Kepta jautienos mėsa
+pl: Gotowana wołowina
 
 < en: Cooked beef meat
 en: Smoked cooked beef meat
@@ -92946,6 +92953,7 @@ en: Cooked white meat
 fr: Viande blanche cuite
 hr: Kuhano bijelo meso
 lt: Kepta balta mėsa
+pl: Gotowane białe mięso
 ciqual_food_code:en: 6584
 ciqual_food_name:en: Meat, white, cooked (average)
 ciqual_food_name:fr: Viande blanche, cuite (aliment moyen)
@@ -92955,6 +92963,7 @@ en: Cooked red meat
 fr: Viande rouge cuite
 hr: Kuhano crveno meso
 lt: Kepta raudona mėsa
+pl: Gotowane czerwone mięso
 ciqual_food_code:en: 6585
 ciqual_food_name:en: Red meat, cooked (average)
 ciqual_food_name:fr: Viande rouge, cuite (aliment moyen)
@@ -93624,6 +93633,7 @@ fr: Lapin surgelé
 < en: Meats
 en: Horse meat
 fr: Viande de cheval
+pl: Konina, Mięso końskie
 
 < en: Fresh meats
 < en: Horse meat
@@ -93693,6 +93703,7 @@ fr: Viande de chèvre
 hr: Kozje meso
 ja: 山羊肉, ヤギ肉
 lt: Ožkiena
+pl: Kozina, Mięso kozie
 wco_hs_heading:en: 02.04
 wikidata:en: Q449506
 
@@ -94430,6 +94441,7 @@ hr: Svježe meso
 it: Carne fresca
 lt: Šviežia mėsa
 nl: Verse vlezen
+pl: Mięsa świeże, Świeże mięsa, Świeże mięso, Mięso świeże
 pt: Carnes frescas
 ru: Свежее мясо
 tr: Taze et
@@ -95044,6 +95056,7 @@ es: Lomo de cerdo
 fr: Longe de porc
 hr: Lungić
 ja: 豚ロース
+pl: Schab wieprzowy
 agribalyse_food_code:en: 28003
 ciqual_food_code:en: 28104
 ciqual_food_name:en: Pork, rack, raw
@@ -97144,7 +97157,7 @@ fr: Filets de dinde surgelés
 < en: Meats and their products
 en: Prepared meats, processed meats, Cured meat and sausages
 ca: Carns preparades, processades
-cs: uzeniny
+cs: Uzeniny, Zpracované masné výrobky
 da: Tilberedt kød
 de: Zubereitetes Fleisch, verarbeitetes Fleisch
 es: Embutidos, Fiambre
@@ -97451,7 +97464,7 @@ hu: Sonkák
 it: Prosciutti, prosciutto
 ja: 豚もも肉
 nl: Hammen
-pl: Szynka
+pl: Szynka, Szynki
 pt: Presuntos
 ru: Ветчина
 sv: Skinkor, Skinka
@@ -99877,8 +99890,10 @@ wikidata:en: Q3474167
 
 < en: Prepared meats
 en: cut, cold cuts, cold meat
+cs: Krájené uzeniny, Nářezy
 de: Aufschnitt
 hr: Izrezati
+pl: Wędliny, Wędlina
 zh: 冷肉
 
 < en: Artisan products
@@ -101126,6 +101141,7 @@ en: Smoked back bacon
 < en: Pork and its products
 en: Pig carcass, Pork carcass
 fr: Carcasse de porc
+pl: Tusza wieprzowa
 
 < en: Pig carcass
 en: Pork bones
@@ -101619,6 +101635,7 @@ en: Game
 de: Wildfleisch, Wild
 fr: Gibiers, Gibier
 hr: Igra
+pl: Dziczyzna
 intake24_category_code:en: GAME
 wikidata:en: Q19862498
 
