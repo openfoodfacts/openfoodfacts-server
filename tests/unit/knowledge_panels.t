@@ -327,6 +327,25 @@ foreach my $test_ref (@tests) {
 		qr{<strong>Functions</strong>:</p>\n<ul>\n<li><strong>Colour</strong>: \S.*</li>\n</ul>},
 		"additive lists its function with its purpose"
 	);
+	is(
+		$product_ref->{knowledge_panels_en}{"additive_en:e330"}{elements}[3]{text_element},
+		{
+			html =>
+				'<a href="https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3594">JECFA evaluation</a>',
+			source_text => "JECFA (1973)",
+			source_url => "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3594",
+			source_language => "en",
+		},
+		"additive with a JECFA evaluation links to it"
+	);
+	is(
+		scalar(
+			grep {($_->{text_element}{source_text} // "") =~ /^JECFA/}
+				@{$product_ref->{knowledge_panels_en}{"additive_en:e450iv"}{elements} // []}
+		),
+		0,
+		"additive without a JECFA evaluation has no JECFA element"
+	);
 }
 
 # Additive functions come from the additive's own entry, else from its parent

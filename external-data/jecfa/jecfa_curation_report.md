@@ -1,0 +1,1254 @@
+# JECFA Additives Curation Report
+
+## Summary
+- Source URL: https://apps.who.int/food-additives-contaminants-jecfa-database/api/ChemicalData/GetBy/fun/-1
+- Snapshot date (UTC): 2026-11-29T11:19:57Z
+- Total additive taxonomy entries: 749
+- Total JECFA snapshot records: 777
+- `ambiguous_insufficient_tox_evidence`: 16
+- `ambiguous_multiple_jecfa`: 7
+- `ambiguous_name_mismatch`: 72
+- `ambiguous_specs_only_no_tox`: 16
+- `ambiguous_tag_enumber_mismatch`: 1
+- `ambiguous_uncorroborated_ins`: 20
+- `ambiguous_variant`: 143
+- `candidate_name_only`: 27
+- `exact_verified`: 315
+- `skipped_group_wildcard`: 2
+- `unmatched`: 130
+
+## Items Requiring Human Review (302)
+
+- **en:E100** [`ambiguous_variant`]
+  - Candidates: 1355 (CURCUMIN, INS=100i), 3750 (TURMERIC, INS=100ii)
+  - Note: No exact JECFA INS match for '100'; found 2 variant/parent candidate(s) under INS 100.
+- **en:E100(i)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 1355 (CURCUMIN, INS=100i), 3750 (TURMERIC, INS=100ii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E100(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 3750 (TURMERIC, INS=100ii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E101** [`ambiguous_variant`]
+  - Candidates: 4091 (RIBOFLAVIN, INS=101(i)), 4092 (RIBOFLAVIN from BACILLUS SUBTILIS, INS=101(iii)), 4093 (RIBOFLAVIN 5'-PHOSPHATE SODIUM, INS=101(ii))
+  - Note: No exact JECFA INS match for '101'; found 3 variant/parent candidate(s) under INS 101.
+- **en:E101(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 4093 (RIBOFLAVIN 5'-PHOSPHATE SODIUM, INS=101(ii))
+  - Note: Exact INS 101ii matched JECFA 'RIBOFLAVIN 5'-PHOSPHATE SODIUM', but English taxonomy names ['phosphate lactoflavina', 'riboflavin 5 phosphate'] did not match.
+- **en:E101(iv)** [`ambiguous_variant`]
+  - Candidates: 4091 (RIBOFLAVIN, INS=101(i)), 6535 (RIBOFLAVIN from ASHBYA GOSSYPII, INS=none)
+  - Note: No exact JECFA INS match for '101iv'; found 1 variant/parent candidate(s) under INS 101i.
+- **en:E103** [`ambiguous_name_mismatch`]
+  - Candidates: 2359 (ALKANET and ALKANNIN, INS=103)
+  - Note: Exact INS 103 matched JECFA 'ALKANET and ALKANNIN', but English taxonomy names ['alkannin'] did not match.
+- **en:E105** [`candidate_name_only`]
+  - Candidates: 1570 (FAST YELLOW AB, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E111** [`candidate_name_only`]
+  - Candidates: 2260 (ORANGE GGN, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E121** [`ambiguous_name_mismatch`]
+  - Candidates: 1457 (CITRUS RED No. 2, INS=121)
+  - Note: Exact INS 121 matched JECFA 'CITRUS RED No. 2', but English taxonomy names ['citrus red 2'] did not match.
+- **xx:E126** [`candidate_name_only`]
+  - Candidates: 3822 (PONCEAU 6R, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E130** [`candidate_name_only`]
+  - Candidates: 2558 (INDANTHRENE BLUE RS, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E140** [`ambiguous_variant`]
+  - Candidates: 369 (CHLOROPHYLLS, INS=140)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent 'en:E140' has distinct child entries and JECFA 'CHLOROPHYLLS' matches a specific child substance rather than the umbrella parent.
+- **en:E140(i)** [`ambiguous_variant`]
+  - Candidates: 369 (CHLOROPHYLLS, INS=140)
+  - Note: No exact JECFA INS match for '140i'; found 1 variant/parent candidate(s) under INS 140i.
+- **en:E140(ii)** [`ambiguous_variant`]
+  - Candidates: 369 (CHLOROPHYLLS, INS=140)
+  - Note: No exact JECFA INS match for '140ii'; found 1 variant/parent candidate(s) under INS 140i.
+- **en:E141** [`ambiguous_variant`]
+  - Candidates: 630 (CHLOROPHYLLS, COPPER COMPLEXES, INS=141(i)), 953 (CHLOROPHYLLINS, COPPER COMPLEXES, SODIUM and POTASSIUM salts, INS=141(ii))
+  - Note: No exact JECFA INS match for '141'; found 2 variant/parent candidate(s) under INS 141.
+- **en:E141(i)** [`ambiguous_variant`]
+  - Candidates: 630 (CHLOROPHYLLS, COPPER COMPLEXES, INS=141(i)), 953 (CHLOROPHYLLINS, COPPER COMPLEXES, SODIUM and POTASSIUM salts, INS=141(ii))
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E150** [`ambiguous_variant`]
+  - Candidates: 423 (CARAMEL COLOUR, Class I, INS=150a), 424 (CARAMEL COLOUR, Class II, INS=150b), 498 (CARAMEL COLOUR, Class III, INS=150c), 1668 (CARAMEL COLOUR, Class IV, INS=150d)
+  - Note: No exact JECFA INS match for '150'; found 4 variant/parent candidate(s) under INS 150.
+- **en:E150b** [`ambiguous_name_mismatch`]
+  - Candidates: 424 (CARAMEL COLOUR, Class II, INS=150b)
+  - Note: Exact INS 150b matched JECFA 'CARAMEL COLOUR, Class II', but English taxonomy names ['caramel e150b', 'caustic sulphite caramel'] did not match.
+- **en:E152** [`ambiguous_name_mismatch`]
+  - Candidates: 2071 (CARBON BLACK (HYDROCARBON sources), INS=152), 1105 (BLACK 7984, INS=none)
+  - Note: Exact INS 152 matched JECFA 'CARBON BLACK (HYDROCARBON sources)', but English taxonomy names ['black 7984', 'carbon black', 'food black 2'] did not match.
+- **en:E153** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2323 (VEGETABLE CARBON, INS=153)
+  - Note: Latest candidate evaluation year (1987) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E160** [`ambiguous_variant`]
+  - Candidates: 65 (beta-CAROTENE from BLAKESLEA TRISPORA, INS=160a(iii)), 375 (beta-apo-8'-CAROTENOIC ACID, METHYL and ETHYL ESTERS, INS=160f), 742 (CAROTENES (ALGAE), INS=160a(iv)), 941 (beta-apo-8'-CAROTENAL, INS=160e), 1320 (CAROTENES (vegetable), INS=160a(ii))
+  - Note: No exact JECFA INS match for '160'; found 19 variant/parent candidate(s) under INS 160.
+- **en:E160a** [`ambiguous_variant`]
+  - Candidates: 65 (beta-CAROTENE from BLAKESLEA TRISPORA, INS=160a(iii)), 742 (CAROTENES (ALGAE), INS=160a(iv)), 1320 (CAROTENES (vegetable), INS=160a(ii)), 1514 (beta-CAROTENE (synthetic), INS=160a(i))
+  - Note: No exact JECFA INS match for '160a'; found 4 variant/parent candidate(s) under INS 160a.
+- **en:E160a(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 1514 (beta-CAROTENE (synthetic), INS=160a(i)), 65 (beta-CAROTENE from BLAKESLEA TRISPORA, INS=160a(iii))
+  - Note: Exact INS 160ai matched JECFA 'beta-CAROTENE (synthetic)', but English taxonomy names ['b carotene', 'beta carotene', 'beta carotene color'] did not match.
+- **en:E160a(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 1320 (CAROTENES (vegetable), INS=160a(ii))
+  - Note: Exact INS 160aii matched JECFA 'CAROTENES (vegetable)', but English taxonomy names ['plant carotenes'] did not match.
+- **en:E160a(iv)** [`ambiguous_name_mismatch`]
+  - Candidates: 742 (CAROTENES (ALGAE), INS=160a(iv))
+  - Note: Exact INS 160aiv matched JECFA 'CAROTENES (ALGAE)', but English taxonomy names ['algal carotenes'] did not match.
+- **en:E160b** [`ambiguous_multiple_jecfa`]
+  - Candidates: 2706 (ANNATTO EXTRACTS, INS=160b), 3445 (ANNATTO EXTRACT (alkali-processed NORBIXIN), INS=160b), 3652 (ANNATTO EXTRACT (aqueous-processed BIXIN), INS=160b), 3654 (ANNATTO EXTRACT (oil-processed BIXIN), INS=160b), 3898 (ANNATTO EXTRACT (solvent-extracted NORBIXIN), INS=160b)
+  - Note: Multiple JECFA records (7) share INS 160b; manual disambiguation required.
+- **en:E160b(i)** [`ambiguous_variant`]
+  - Candidates: 2706 (ANNATTO EXTRACTS, INS=160b), 3445 (ANNATTO EXTRACT (alkali-processed NORBIXIN), INS=160b), 3652 (ANNATTO EXTRACT (aqueous-processed BIXIN), INS=160b), 3654 (ANNATTO EXTRACT (oil-processed BIXIN), INS=160b), 3898 (ANNATTO EXTRACT (solvent-extracted NORBIXIN), INS=160b)
+  - Note: No exact JECFA INS match for '160bi'; found 7 variant/parent candidate(s) under INS 160b.
+- **en:E160b(ii)** [`ambiguous_variant`]
+  - Candidates: 2706 (ANNATTO EXTRACTS, INS=160b), 3445 (ANNATTO EXTRACT (alkali-processed NORBIXIN), INS=160b), 3652 (ANNATTO EXTRACT (aqueous-processed BIXIN), INS=160b), 3654 (ANNATTO EXTRACT (oil-processed BIXIN), INS=160b), 3898 (ANNATTO EXTRACT (solvent-extracted NORBIXIN), INS=160b)
+  - Note: No exact JECFA INS match for '160bii'; found 7 variant/parent candidate(s) under INS 160b.
+- **en:E160b(iii)** [`ambiguous_variant`]
+  - Candidates: 2706 (ANNATTO EXTRACTS, INS=160b), 3445 (ANNATTO EXTRACT (alkali-processed NORBIXIN), INS=160b), 3652 (ANNATTO EXTRACT (aqueous-processed BIXIN), INS=160b), 3654 (ANNATTO EXTRACT (oil-processed BIXIN), INS=160b), 3898 (ANNATTO EXTRACT (solvent-extracted NORBIXIN), INS=160b)
+  - Note: No exact JECFA INS match for '160biii'; found 7 variant/parent candidate(s) under INS 160b.
+- **en:E160c** [`ambiguous_variant`]
+  - Candidates: 4486 (PAPRIKA OLEORESIN, INS=160c(i)), 5866 (PAPRIKA extract, INS=160c(ii))
+  - Note: No exact JECFA INS match for '160c'; found 2 variant/parent candidate(s) under INS 160c.
+- **en:E160c(i)** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 4486 (PAPRIKA OLEORESIN, INS=160c(i))
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E160c(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 5866 (PAPRIKA extract, INS=160c(ii))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E160d** [`ambiguous_variant`]
+  - Candidates: 2876 (LYCOPENE, INS=160d), 5572 (LYCOPENE (synthetic), INS=160d(i)), 5573 (LYCOPENE from BLAKESLEA TRISPORA, INS=160d(iii)), 5880 (LYCOPENE EXTRACT from TOMATO, INS=160d(ii))
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E160d(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 5572 (LYCOPENE (synthetic), INS=160d(i)), 2876 (LYCOPENE, INS=160d)
+  - Note: Exact INS 160di matched JECFA 'LYCOPENE (synthetic)', but English taxonomy names ['lycopene', 'synthetic'] did not match.
+- **en:E160d(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 5880 (LYCOPENE EXTRACT from TOMATO, INS=160d(ii)), 2876 (LYCOPENE, INS=160d)
+  - Note: Exact INS 160dii matched JECFA 'LYCOPENE EXTRACT from TOMATO', but English taxonomy names ['lycopene', 'tomato'] did not match.
+- **en:E160d(iii)** [`ambiguous_name_mismatch`]
+  - Candidates: 5573 (LYCOPENE from BLAKESLEA TRISPORA, INS=160d(iii)), 2876 (LYCOPENE, INS=160d)
+  - Note: Exact INS 160diii matched JECFA 'LYCOPENE from BLAKESLEA TRISPORA', but English taxonomy names ['blakeslea trispora', 'lycopene'] did not match.
+- **en:E160f** [`ambiguous_name_mismatch`]
+  - Candidates: 375 (beta-apo-8'-CAROTENOIC ACID, METHYL and ETHYL ESTERS, INS=160f)
+  - Note: Exact INS 160f matched JECFA 'beta-apo-8'-CAROTENOIC ACID, METHYL and ETHYL ESTERS', but English taxonomy names ['ethyl ester of beta apo 8 carotenic acid', 'ethyl ester of beta apo 8 carotenic acid c 30', 'food orange 7'] did not match.
+- **en:E161** [`ambiguous_variant`]
+  - Candidates: 1268 (CANTHAXANTHIN, INS=161g), 2179 (XANTHOPHYLLS, INS=161b), 2964 (TAGETES extract, INS=161b(ii)), 4904 (LUTEIN from TAGETES ERECTA, INS=161b(i)), 4907 (ZEAXANTHIN (synthetic), INS=161h(i))
+  - Note: No exact JECFA INS match for '161'; found 6 variant/parent candidate(s) under INS 161.
+- **en:E161b** [`ambiguous_variant`]
+  - Candidates: 2179 (XANTHOPHYLLS, INS=161b), 2964 (TAGETES extract, INS=161b(ii)), 4904 (LUTEIN from TAGETES ERECTA, INS=161b(i))
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E161b(ii)** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2964 (TAGETES extract, INS=161b(ii))
+  - Note: Latest candidate evaluation year (1987) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E161b(iii)** [`ambiguous_variant`]
+  - Candidates: 2179 (XANTHOPHYLLS, INS=161b), 6198 (LUTEIN ESTERS from TAGETES ERECTA, INS=none)
+  - Note: No exact JECFA INS match for '161biii'; found 1 variant/parent candidate(s) under INS 161b.
+- **en:E161h** [`ambiguous_variant`]
+  - Candidates: 4907 (ZEAXANTHIN (synthetic), INS=161h(i)), 4908 (ZEAXANTHIN-RICH extract from TAGETES ERECTA, INS=161h(ii))
+  - Note: No exact JECFA INS match for '161h'; found 2 variant/parent candidate(s) under INS 161h.
+- **en:E161h(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 4907 (ZEAXANTHIN (synthetic), INS=161h(i))
+  - Note: Exact INS 161hi matched JECFA 'ZEAXANTHIN (synthetic)', but English taxonomy names ['synthetic', 'zeaxanthin'] did not match.
+- **en:E161h(ii)** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 4908 (ZEAXANTHIN-RICH extract from TAGETES ERECTA, INS=161h(ii))
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E161i** [`candidate_name_only`]
+  - Candidates: 1418 (CITRANAXANTHIN, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E163** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163), 125 (BLACK CURRANT extract, INS=163iii), 1445 (GRAPE SKIN extract, INS=163(ii))
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E163(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 1445 (GRAPE SKIN extract, INS=163(ii))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E163(iii)** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 125 (BLACK CURRANT extract, INS=163iii)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E163(iv)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163iv'; found 1 variant/parent candidate(s) under INS 163i.
+- **en:E163(v)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163v'; found 1 variant/parent candidate(s) under INS 163v.
+- **en:E163(vi)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163vi'; found 1 variant/parent candidate(s) under INS 163v.
+- **en:E163(vii)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163vii'; found 1 variant/parent candidate(s) under INS 163v.
+- **en:E163(viii)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163viii'; found 1 variant/parent candidate(s) under INS 163v.
+- **en:E163(ix)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163ix'; found 1 variant/parent candidate(s) under INS 163i.
+- **en:E163(x)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163x'; found 1 variant/parent candidate(s) under INS 163x.
+- **en:E163(xi)** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163xi'; found 1 variant/parent candidate(s) under INS 163x.
+- **en:E163a** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163a'; found 1 variant/parent candidate(s) under INS 163a.
+- **en:E163b** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163b'; found 1 variant/parent candidate(s) under INS 163b.
+- **en:E163c** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163c'; found 1 variant/parent candidate(s) under INS 163c.
+- **en:E163d** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163d'; found 1 variant/parent candidate(s) under INS 163d.
+- **en:E163e** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163e'; found 1 variant/parent candidate(s) under INS 163e.
+- **en:E163f** [`ambiguous_variant`]
+  - Candidates: 1491 (ANTHOCYANINS, INS=163)
+  - Note: No exact JECFA INS match for '163f'; found 1 variant/parent candidate(s) under INS 163f.
+- **en:E170** [`ambiguous_variant`]
+  - Candidates: 457 (CALCIUM CARBONATE, INS=170(i)), 1528 (CALCIUM HYDROGEN CARBONATE, INS=170(ii))
+  - Note: No exact JECFA INS match for '170'; found 2 variant/parent candidate(s) under INS 170.
+- **en:E172** [`ambiguous_variant`]
+  - Candidates: 949 (IRON OXIDES, INS=172), 947 (IRON OXIDE RED, INS=172(ii)), 948 (IRON OXIDE YELLOW, INS=172(iii)), 4080 (IRON OXIDE BLACK, INS=172(i))
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E173** [`ambiguous_name_mismatch`]
+  - Candidates: 1756 (ALUMINIUM POWDER, INS=173)
+  - Note: Exact INS 173 matched JECFA 'ALUMINIUM POWDER', but English taxonomy names ['aluminium', 'aluminum', 'element 13'] did not match.
+- **en:E174** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 3411 (SILVER, INS=174)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E175** [`ambiguous_name_mismatch`]
+  - Candidates: 1287 (GOLD (metallic), INS=175)
+  - Note: Exact INS 175 matched JECFA 'GOLD (metallic)', but English taxonomy names ['element 79', 'gold', 'pigment metal 3'] did not match.
+- **en:E181** [`ambiguous_name_mismatch`]
+  - Candidates: 3751 (TANNIC ACID, INS=181)
+  - Note: Exact INS 181 matched JECFA 'TANNIC ACID', but English taxonomy names ['tannin'] did not match.
+- **en:E182** [`ambiguous_name_mismatch`]
+  - Candidates: 2926 (ORCHIL and ORCEIN, INS=182)
+  - Note: Exact INS 182 matched JECFA 'ORCHIL and ORCEIN', but English taxonomy names ['orcein'] did not match.
+- **en:E222** [`ambiguous_name_mismatch`]
+  - Candidates: 2269 (SODIUM HYDROGEN SULFITE, INS=222)
+  - Note: Exact INS 222 matched JECFA 'SODIUM HYDROGEN SULFITE', but English taxonomy names ['sodium bisulfite', 'sodium bisulphite'] did not match.
+- **en:E226** [`candidate_name_only`]
+  - Candidates: 1361 (CALCIUM SULFITE, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E231** [`ambiguous_name_mismatch`]
+  - Candidates: 5214 (2-PHENYLPHENOL, INS=231)
+  - Note: Exact INS 231 matched JECFA '2-PHENYLPHENOL', but English taxonomy names ['2 hydroxybiphenyl', 'orthophenyl phenol'] did not match.
+- **en:E232** [`ambiguous_name_mismatch`]
+  - Candidates: 5232 (SODIUM o-PHENYLPHENOL, INS=232)
+  - Note: Exact INS 232 matched JECFA 'SODIUM o-PHENYLPHENOL', but English taxonomy names ['sodium orthophenyl phenol'] did not match.
+- **en:E234** [`ambiguous_name_mismatch`]
+  - Candidates: 572 (NISIN A, INS=234)
+  - Note: Exact INS 234 matched JECFA 'NISIN A', but English taxonomy names ['nisin'] did not match.
+- **en:E246** [`candidate_name_only`]
+  - Candidates: 6606 (GLYCOLIPIDS, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E261** [`ambiguous_variant`]
+  - Candidates: 3218 (POTASSIUM ACETATE, INS=261(i))
+  - Note: No exact JECFA INS match for '261'; found 1 variant/parent candidate(s) under INS 261.
+- **en:E261(i)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 3218 (POTASSIUM ACETATE, INS=261(i))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E261(ii)** [`ambiguous_variant`]
+  - Candidates: 3218 (POTASSIUM ACETATE, INS=261(i))
+  - Note: No exact JECFA INS match for '261ii'; found 1 variant/parent candidate(s) under INS 261i.
+- **en:E262** [`ambiguous_variant`]
+  - Candidates: 1654 (SODIUM DIACETATE, INS=262(ii)), 2970 (SODIUM ACETATE, INS=262(i))
+  - Note: No exact JECFA INS match for '262'; found 2 variant/parent candidate(s) under INS 262.
+- **en:E284** [`candidate_name_only`]
+  - Candidates: 1110 (BORIC ACID, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E285** [`candidate_name_only`]
+  - Candidates: 3482 (BORAX, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E290** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 592 (CARBON DIOXIDE, INS=290)
+  - Note: Latest candidate evaluation year (1985) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E296** [`ambiguous_name_mismatch`]
+  - Candidates: 5163 (DL-MALIC ACID, INS=296)
+  - Note: Exact INS 296 matched JECFA 'DL-MALIC ACID', but English taxonomy names ['hydroxybutanedioic acid', 'l malic acid', 'malic acid'] did not match.
+- **en:E304** [`ambiguous_variant`]
+  - Candidates: 60 (ASCORBYL PALMITATE, INS=304)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent 'en:E304' has distinct child entries and JECFA 'ASCORBYL PALMITATE' matches a specific child substance rather than the umbrella parent.
+- **en:E304(i)** [`ambiguous_variant`]
+  - Candidates: 60 (ASCORBYL PALMITATE, INS=304)
+  - Note: No exact JECFA INS match for '304i'; found 1 variant/parent candidate(s) under INS 304i.
+- **en:E304(ii)** [`ambiguous_variant`]
+  - Candidates: 60 (ASCORBYL PALMITATE, INS=304), 61 (ASCORBYL STEARATE, INS=305)
+  - Note: No exact JECFA INS match for '304ii'; found 1 variant/parent candidate(s) under INS 304i.
+- **en:E306** [`ambiguous_name_mismatch`]
+  - Candidates: 3027 (Mixed TOCOPHEROLS concentrate, INS=306)
+  - Note: Exact INS 306 matched JECFA 'Mixed TOCOPHEROLS concentrate', but English taxonomy names ['mixed tocopherols', 'natural mixed tocopherols', 'natural tocopherols', 'tocopherol rich extract', 'tocopherols'] did not match.
+- **en:E307a** [`ambiguous_name_mismatch`]
+  - Candidates: 22 (d-alpha-TOCOPHEROL concentrate, INS=307a)
+  - Note: Exact INS 307a matched JECFA 'd-alpha-TOCOPHEROL concentrate', but English taxonomy names ['d alpha tocopherol'] did not match.
+- **en:E307b** [`ambiguous_name_mismatch`]
+  - Candidates: 4871 (TOCOPHEROL CONCENTRATE, mixed, INS=307b)
+  - Note: Exact INS 307b matched JECFA 'TOCOPHEROL CONCENTRATE, mixed', but English taxonomy names ['concentrated tocopherol'] did not match.
+- **en:E307** [`ambiguous_variant`]
+  - Candidates: 22 (d-alpha-TOCOPHEROL concentrate, INS=307a), 3025 (DL-alpha-TOCOPHEROL, INS=307c), 4871 (TOCOPHEROL CONCENTRATE, mixed, INS=307b)
+  - Note: No exact JECFA INS match for '307'; found 3 variant/parent candidate(s) under INS 307.
+- **en:E322** [`ambiguous_variant`]
+  - Candidates: 1478 (LECITHIN, partially hydrolyzed, INS=322), 1477 (LECITHIN, INS=322(i))
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent 'en:E322' has distinct child entries and JECFA 'LECITHIN, partially hydrolyzed' matches a specific child substance rather than the umbrella parent.
+- **en:E322(ii)** [`ambiguous_variant`]
+  - Candidates: 1477 (LECITHIN, INS=322(i)), 1478 (LECITHIN, partially hydrolyzed, INS=322)
+  - Note: No exact JECFA INS match for '322ii'; found 2 variant/parent candidate(s) under INS 322i.
+- **en:E322(iii)** [`ambiguous_variant`]
+  - Candidates: 1477 (LECITHIN, INS=322(i)), 1478 (LECITHIN, partially hydrolyzed, INS=322)
+  - Note: No exact JECFA INS match for '322iii'; found 2 variant/parent candidate(s) under INS 322i.
+- **en:E322a** [`ambiguous_variant`]
+  - Candidates: 1478 (LECITHIN, partially hydrolyzed, INS=322)
+  - Note: No exact JECFA INS match for '322a'; found 1 variant/parent candidate(s) under INS 322a.
+- **en:E325** [`ambiguous_name_mismatch`]
+  - Candidates: 1552 (SODIUM LACTATE (solution), INS=325)
+  - Note: Exact INS 325 matched JECFA 'SODIUM LACTATE (solution)', but English taxonomy names ['sodium lactate'] did not match.
+- **en:E326** [`ambiguous_name_mismatch`]
+  - Candidates: 2777 (POTASSIUM LACTATE (solution), INS=326)
+  - Note: Exact INS 326 matched JECFA 'POTASSIUM LACTATE (solution)', but English taxonomy names ['potassium lactate'] did not match.
+- **en:E329** [`ambiguous_name_mismatch`]
+  - Candidates: 3000 (MAGNESIUM L-LACTATE, INS=329)
+  - Note: Exact INS 329 matched JECFA 'MAGNESIUM L-LACTATE', but English taxonomy names ['magnesium lactate'] did not match.
+- **en:E331** [`ambiguous_variant`]
+  - Candidates: 349 (TRISODIUM CITRATE, INS=331iii), 2709 (SODIUM DIHYDROGEN CITRATE, INS=331(i))
+  - Note: No exact JECFA INS match for '331'; found 2 variant/parent candidate(s) under INS 331.
+- **en:E331(ii)** [`ambiguous_variant`]
+  - Candidates: 2709 (SODIUM DIHYDROGEN CITRATE, INS=331(i))
+  - Note: No exact JECFA INS match for '331ii'; found 1 variant/parent candidate(s) under INS 331i.
+- **en:E332** [`ambiguous_variant`]
+  - Candidates: 366 (TRIPOTASSIUM CITRATE, INS=332(ii)), 959 (POTASSIUM DIHYDROGEN CITRATE, INS=332(i))
+  - Note: No exact JECFA INS match for '332'; found 2 variant/parent candidate(s) under INS 332.
+- **en:E333(i)** [`ambiguous_variant`]
+  - Candidates: 2938 (CALCIUM CITRATE, INS=333)
+  - Note: No exact JECFA INS match for '333i'; found 1 variant/parent candidate(s) under INS 333i.
+- **en:E333(ii)** [`ambiguous_variant`]
+  - Candidates: 2938 (CALCIUM CITRATE, INS=333)
+  - Note: No exact JECFA INS match for '333ii'; found 1 variant/parent candidate(s) under INS 333i.
+- **en:E333(iii)** [`ambiguous_variant`]
+  - Candidates: 2938 (CALCIUM CITRATE, INS=333)
+  - Note: No exact JECFA INS match for '333iii'; found 1 variant/parent candidate(s) under INS 333i.
+- **en:E335** [`ambiguous_variant`]
+  - Candidates: 2062 (MONOSODIUM L(+)-TARTRATE, INS=335(i)), 2318 (SODIUM L(+)-TARTRATE, INS=335(ii))
+  - Note: No exact JECFA INS match for '335'; found 2 variant/parent candidate(s) under INS 335.
+- **en:E335(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 2062 (MONOSODIUM L(+)-TARTRATE, INS=335(i)), 2318 (SODIUM L(+)-TARTRATE, INS=335(ii))
+  - Note: Exact INS 335i matched JECFA 'MONOSODIUM L(+)-TARTRATE', but English taxonomy names ['monosodium tartrate'] did not match.
+- **en:E335(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 2318 (SODIUM L(+)-TARTRATE, INS=335(ii))
+  - Note: Exact INS 335ii matched JECFA 'SODIUM L(+)-TARTRATE', but English taxonomy names ['disodium tartrate'] did not match.
+- **en:E336** [`ambiguous_variant`]
+  - Candidates: 1695 (POTASSIUM L(+)-TARTRATE, INS=336(ii))
+  - Note: No exact JECFA INS match for '336'; found 1 variant/parent candidate(s) under INS 336.
+- **en:E336(i)** [`ambiguous_variant`]
+  - Candidates: 1695 (POTASSIUM L(+)-TARTRATE, INS=336(ii))
+  - Note: No exact JECFA INS match for '336i'; found 1 variant/parent candidate(s) under INS 336i.
+- **en:E336(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 1695 (POTASSIUM L(+)-TARTRATE, INS=336(ii))
+  - Note: Exact INS 336ii matched JECFA 'POTASSIUM L(+)-TARTRATE', but English taxonomy names ['dipotassic tartrate', 'dipotassium tartrate', 'potassium tartrate'] did not match.
+- **en:E337** [`ambiguous_name_mismatch`]
+  - Candidates: 2377 (POTASSIUM SODIUM L(+)-TARTRATE, INS=337)
+  - Note: Exact INS 337 matched JECFA 'POTASSIUM SODIUM L(+)-TARTRATE', but English taxonomy names ['potassium sodium tartrate'] did not match.
+- **en:E339** [`ambiguous_variant`]
+  - Candidates: 823 (DISODIUM HYDROGEN PHOSPHATE, INS=339ii), 2639 (SODIUM DIHYDROGEN PHOSPHATE, INS=339i), 2989 (TRISODIUM PHOSPHATE, INS=339iii)
+  - Note: No exact JECFA INS match for '339'; found 3 variant/parent candidate(s) under INS 339.
+- **en:E340** [`ambiguous_variant`]
+  - Candidates: 1532 (POTASSIUM DIHYDROGEN PHOSPHATE, INS=340(i)), 1802 (DIPOTASSIUM HYDROGEN PHOSPHATE, INS=340ii), 2985 (TRIPOTASSIUM PHOSPHATE, INS=340(iii))
+  - Note: No exact JECFA INS match for '340'; found 3 variant/parent candidate(s) under INS 340.
+- **en:E341** [`ambiguous_variant`]
+  - Candidates: 80 (CALCIUM HYDROGEN PHOSPHATE, INS=341(ii)), 607 (TRICALCIUM PHOSPHATE, INS=341(iii)), 3792 (CALCIUM DIHYDROGEN PHOSPHATE, INS=341(i))
+  - Note: No exact JECFA INS match for '341'; found 3 variant/parent candidate(s) under INS 341.
+- **en:E342** [`ambiguous_variant`]
+  - Candidates: 569 (DIAMMONIUM HYDROGEN PHOSPHATE, INS=342(ii)), 680 (AMMONIUM DIHYDROGEN PHOSPHATE, INS=342(i))
+  - Note: No exact JECFA INS match for '342'; found 2 variant/parent candidate(s) under INS 342.
+- **en:E343** [`ambiguous_variant`]
+  - Candidates: 333 (TRIMAGNESIUM PHOSPHATE, INS=343(iii)), 1541 (MAGNESIUM HYDROGEN PHOSPHATE, INS=343(ii))
+  - Note: No exact JECFA INS match for '343'; found 2 variant/parent candidate(s) under INS 343.
+- **en:E343(i)** [`ambiguous_variant`]
+  - Candidates: 333 (TRIMAGNESIUM PHOSPHATE, INS=343(iii)), 1541 (MAGNESIUM HYDROGEN PHOSPHATE, INS=343(ii)), 1530 (MONOMAGNESIUM PHOSPHATE, INS=none)
+  - Note: No exact JECFA INS match for '343i'; found 2 variant/parent candidate(s) under INS 343i.
+- **en:E345** [`candidate_name_only`]
+  - Candidates: 4272 (MAGNESIUM CITRATE, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E350** [`ambiguous_variant`]
+  - Candidates: 601 (SODIUM HYDROGEN DL-MALATE, INS=350(i)), 4441 (SODIUM DL-MALATE, INS=350(ii))
+  - Note: No exact JECFA INS match for '350'; found 2 variant/parent candidate(s) under INS 350.
+- **en:E350(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 601 (SODIUM HYDROGEN DL-MALATE, INS=350(i)), 4441 (SODIUM DL-MALATE, INS=350(ii))
+  - Note: Exact INS 350i matched JECFA 'SODIUM HYDROGEN DL-MALATE', but English taxonomy names ['sodium malate'] did not match.
+- **en:E350(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 4441 (SODIUM DL-MALATE, INS=350(ii))
+  - Note: Exact INS 350ii matched JECFA 'SODIUM DL-MALATE', but English taxonomy names ['sodium hydrogen malate'] did not match.
+- **en:E351** [`ambiguous_variant`]
+  - Candidates: 1877 (POTASSIUM DL-MALATE solution, INS=351ii), 2287 (POTASSIUM HYDROGEN DL-MALATE, INS=351i)
+  - Note: No exact JECFA INS match for '351'; found 2 variant/parent candidate(s) under INS 351.
+- **en:E351(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 2287 (POTASSIUM HYDROGEN DL-MALATE, INS=351i), 1877 (POTASSIUM DL-MALATE solution, INS=351ii)
+  - Note: Exact INS 351i matched JECFA 'POTASSIUM HYDROGEN DL-MALATE', but English taxonomy names ['potassium hydrogen malate'] did not match.
+- **en:E351(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 1877 (POTASSIUM DL-MALATE solution, INS=351ii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E352** [`ambiguous_variant`]
+  - Candidates: 90 (CALCIUM DL-MALATE, INS=352ii)
+  - Note: No exact JECFA INS match for '352'; found 1 variant/parent candidate(s) under INS 352.
+- **en:E352(i)** [`ambiguous_variant`]
+  - Candidates: 90 (CALCIUM DL-MALATE, INS=352ii)
+  - Note: No exact JECFA INS match for '352i'; found 1 variant/parent candidate(s) under INS 352i.
+- **en:E352(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 90 (CALCIUM DL-MALATE, INS=352ii)
+  - Note: Exact INS 352ii matched JECFA 'CALCIUM DL-MALATE', but English taxonomy names ['calcium hydrogen malate'] did not match.
+- **en:E354** [`ambiguous_multiple_jecfa`]
+  - Candidates: 1362 (CALCIUM DL-TARTRATE, INS=354), 1400 (CALCIUM L(+)-TARTRATE, INS=354)
+  - Note: Multiple JECFA records (2) share INS 354; manual disambiguation required.
+- **en:E366** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 3530 (POTASSIUM FUMARATE, INS=366)
+  - Note: Latest candidate evaluation year (1985) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E367** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2189 (CALCIUM FUMARATE, INS=367)
+  - Note: Latest candidate evaluation year (1985) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E384** [`ambiguous_name_mismatch`]
+  - Candidates: 2344 (ISOPROPYL CITRATE mixture, INS=384)
+  - Note: Exact INS 384 matched JECFA 'ISOPROPYL CITRATE mixture', but English taxonomy names ['isopropyl citrates'] did not match.
+- **xx:E386** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 386 (DISODIUM ETHYLENEDIAMINETETRAACETATE, INS=386)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **xx:E387** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 4154 (OXYSTEARIN, INS=387)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **xx:E389** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 2124 (DILAURYL THIODIPROPIONATE, INS=389)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **xx:E390** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 588 (DISTEARYL THIODIPROPIONATE, INS=390)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E411** [`ambiguous_name_mismatch`]
+  - Candidates: 3099 (OAT GUM, INS=411)
+  - Note: Exact INS 411 matched JECFA 'OAT GUM', but English taxonomy names ['e411 food additive'] did not match.
+- **en:E414a** [`ambiguous_variant`]
+  - Candidates: 865 (GUM ARABIC, INS=414)
+  - Note: No exact JECFA INS match for '414a'; found 1 variant/parent candidate(s) under INS 414a.
+- **en:E418(i)** [`ambiguous_variant`]
+  - Candidates: 2056 (GELLAN GUM, INS=418)
+  - Note: No exact JECFA INS match for '418i'; found 1 variant/parent candidate(s) under INS 418i.
+- **en:E418(ii)** [`ambiguous_variant`]
+  - Candidates: 2056 (GELLAN GUM, INS=418)
+  - Note: No exact JECFA INS match for '418ii'; found 1 variant/parent candidate(s) under INS 418i.
+- **en:E419** [`candidate_name_only`]
+  - Candidates: 1207 (GUM GHATTI, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E420** [`ambiguous_variant`]
+  - Candidates: 3018 (SORBITOL, INS=420(i)), 3856 (SORBITOL SYRUP, INS=420(ii))
+  - Note: No exact JECFA INS match for '420'; found 2 variant/parent candidate(s) under INS 420.
+- **en:E422** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 1565 (GLYCEROL, INS=422)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E425(i)** [`ambiguous_variant`]
+  - Candidates: 3547 (KONJAC FLOUR, INS=425)
+  - Note: No exact JECFA INS match for '425i'; found 1 variant/parent candidate(s) under INS 425i.
+- **en:E425(ii)** [`ambiguous_variant`]
+  - Candidates: 3547 (KONJAC FLOUR, INS=425)
+  - Note: No exact JECFA INS match for '425ii'; found 1 variant/parent candidate(s) under INS 425i.
+- **en:E440a** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440a'; found 1 variant/parent candidate(s) under INS 440a.
+- **en:E440a(ii)** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440aii'; found 1 variant/parent candidate(s) under INS 440a.
+- **en:E440a(iii)** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440aiii'; found 1 variant/parent candidate(s) under INS 440a.
+- **en:E440a(iv)** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440aiv'; found 1 variant/parent candidate(s) under INS 440a.
+- **en:E440b** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440b'; found 1 variant/parent candidate(s) under INS 440b.
+- **en:E440(i)** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440i'; found 1 variant/parent candidate(s) under INS 440i.
+- **en:E440(ii)** [`ambiguous_variant`]
+  - Candidates: 3043 (PECTINS, INS=440)
+  - Note: No exact JECFA INS match for '440ii'; found 1 variant/parent candidate(s) under INS 440i.
+- **en:E445** [`ambiguous_variant`]
+  - Candidates: 2855 (GLYCEROL ESTER of WOOD ROSIN, INS=445(iii)), 5878 (GLYCEROL ESTER of GUM ROSIN (GEGR), INS=445(i)), 5879 (GLYCEROL ESTER of TALL OIL ROSIN (GETOR), INS=445(ii))
+  - Note: No exact JECFA INS match for '445'; found 3 variant/parent candidate(s) under INS 445.
+- **en:E445(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 5878 (GLYCEROL ESTER of GUM ROSIN (GEGR), INS=445(i)), 2855 (GLYCEROL ESTER of WOOD ROSIN, INS=445(iii)), 5879 (GLYCEROL ESTER of TALL OIL ROSIN (GETOR), INS=445(ii))
+  - Note: Exact INS 445i matched JECFA 'GLYCEROL ESTER of GUM ROSIN (GEGR)', but English taxonomy names ['glycerol ester of gum rosin'] did not match.
+- **en:E445(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 5879 (GLYCEROL ESTER of TALL OIL ROSIN (GETOR), INS=445(ii))
+  - Note: Exact INS 445ii matched JECFA 'GLYCEROL ESTER of TALL OIL ROSIN (GETOR)', but English taxonomy names ['glycerol ester of tall oil rosin'] did not match.
+- **en:E445(iii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 2855 (GLYCEROL ESTER of WOOD ROSIN, INS=445(iii))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E541** [`ambiguous_variant`]
+  - Candidates: 2288 (SODIUM ALUMINIUM PHOSPHATE, basic, INS=541ii), 4655 (SODIUM ALUMINIUM PHOSPHATE, ACIDIC, INS=541i)
+  - Note: No exact JECFA INS match for '541'; found 2 variant/parent candidate(s) under INS 541.
+- **en:E541(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 4655 (SODIUM ALUMINIUM PHOSPHATE, ACIDIC, INS=541i), 2288 (SODIUM ALUMINIUM PHOSPHATE, basic, INS=541ii)
+  - Note: Exact INS 541i matched JECFA 'SODIUM ALUMINIUM PHOSPHATE, ACIDIC', but English taxonomy names ['acid sodium aluminium phosphate'] did not match.
+- **en:E541(ii)** [`ambiguous_name_mismatch`]
+  - Candidates: 2288 (SODIUM ALUMINIUM PHOSPHATE, basic, INS=541ii)
+  - Note: Exact INS 541ii matched JECFA 'SODIUM ALUMINIUM PHOSPHATE, basic', but English taxonomy names ['alkaline sodium aluminium phosphate'] did not match.
+- **en:E450** [`ambiguous_variant`]
+  - Candidates: 2171 (DICALCIUM PYROPHOSPHATE, INS=450vi), 3616 (TRISODIUM DIPHOSPHATE, INS=450(ii)), 3791 (CALCIUM DIHYDROGEN DIPHOSPHATE, INS=450vii), 4139 (DISODIUM PYROPHOSPHATE, INS=450i), 4480 (TETRAPOTASSIUM PYROPHOSPHATE, INS=450v)
+  - Note: No exact JECFA INS match for '450'; found 7 variant/parent candidate(s) under INS 450.
+- **en:E450(i)** [`ambiguous_variant`]
+  - Candidates: 4139 (DISODIUM PYROPHOSPHATE, INS=450i), 3616 (TRISODIUM DIPHOSPHATE, INS=450(ii)), 4482 (TETRASODIUM PYROPHOSPHATE, INS=450iii), 6180 (MAGNESIUM DIHYDROGEN DIPHOSPHATE, INS=450(ix))
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E450(iv)** [`ambiguous_variant`]
+  - Candidates: 4139 (DISODIUM PYROPHOSPHATE, INS=450i)
+  - Note: No exact JECFA INS match for '450iv'; found 1 variant/parent candidate(s) under INS 450i.
+- **en:E450(viii)** [`ambiguous_variant`]
+  - Candidates: 4480 (TETRAPOTASSIUM PYROPHOSPHATE, INS=450v)
+  - Note: No exact JECFA INS match for '450viii'; found 1 variant/parent candidate(s) under INS 450v.
+- **en:E451** [`ambiguous_variant`]
+  - Candidates: 2181 (PENTASODIUM TRIPHOSPHATE, INS=451i), 2834 (PENTAPOTASSIUM TRIPHOSPHATE, INS=451ii)
+  - Note: No exact JECFA INS match for '451'; found 2 variant/parent candidate(s) under INS 451.
+- **en:E451(i)** [`ambiguous_variant`]
+  - Candidates: 2181 (PENTASODIUM TRIPHOSPHATE, INS=451i), 2834 (PENTAPOTASSIUM TRIPHOSPHATE, INS=451ii)
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E451(iii)** [`ambiguous_variant`]
+  - Candidates: 2181 (PENTASODIUM TRIPHOSPHATE, INS=451i)
+  - Note: No exact JECFA INS match for '451iii'; found 1 variant/parent candidate(s) under INS 451i.
+- **en:E452** [`ambiguous_variant`]
+  - Candidates: 984 (SODIUM CALCIUM POLYPHOSPHATE, INS=452iii), 2162 (CALCIUM POLYPHOSPHATE, INS=452iv), 2400 (POTASSIUM POLYPHOSPHATES, INS=452ii), 2670 (AMMONIUM POLYPHOSPHATE, INS=452v), 4669 (SODIUM POLYPHOSPHATES, glassy, INS=452i)
+  - Note: No exact JECFA INS match for '452'; found 5 variant/parent candidate(s) under INS 452.
+- **en:E452(vi)** [`ambiguous_variant`]
+  - Candidates: 2670 (AMMONIUM POLYPHOSPHATE, INS=452v), 2181 (PENTASODIUM TRIPHOSPHATE, INS=451i)
+  - Note: No exact JECFA INS match for '452vi'; found 1 variant/parent candidate(s) under INS 452v.
+- **en:E459** [`ambiguous_name_mismatch`]
+  - Candidates: 2066 (beta-CYCLODEXTRIN, INS=459)
+  - Note: Exact INS 459 matched JECFA 'beta-CYCLODEXTRIN', but English taxonomy names ['beta cyclodextrine'] did not match.
+- **en:E460** [`ambiguous_variant`]
+  - Candidates: 281 (MICROCRYSTALLINE CELLULOSE, INS=460), 251 (POWDERED CELLULOSE, INS=460ii)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent 'en:E460' has distinct child entries and JECFA 'MICROCRYSTALLINE CELLULOSE' matches a specific child substance rather than the umbrella parent.
+- **en:E460(i)** [`ambiguous_variant`]
+  - Candidates: 251 (POWDERED CELLULOSE, INS=460ii), 281 (MICROCRYSTALLINE CELLULOSE, INS=460)
+  - Note: No exact JECFA INS match for '460i'; found 2 variant/parent candidate(s) under INS 460i.
+- **en:E464** [`ambiguous_name_mismatch`]
+  - Candidates: 2510 (HYDROXYPROPYLMETHYL CELLULOSE, INS=464)
+  - Note: Exact INS 464 matched JECFA 'HYDROXYPROPYLMETHYL CELLULOSE', but English taxonomy names ['hpmc', 'hydroxy propyl methyl cellulose', 'hydroxypropyl methyl cellulose', 'hydroxypropyl methylcellulose', 'hydroxypropylmethylcellulose', 'hypromellose'] did not match.
+- **en:E467** [`ambiguous_name_mismatch`]
+  - Candidates: 3203 (ETHYL HYDROXYETHYL CELLULOSE, INS=467)
+  - Note: Exact INS 467 matched JECFA 'ETHYL HYDROXYETHYL CELLULOSE', but English taxonomy names ['ethulose'] did not match.
+- **en:E469** [`ambiguous_name_mismatch`]
+  - Candidates: 3706 (SODIUM CARBOXYMETHYL CELLULOSE, enzymatically HYDROLYZED, INS=469)
+  - Note: Exact INS 469 matched JECFA 'SODIUM CARBOXYMETHYL CELLULOSE, enzymatically HYDROLYZED', but English taxonomy names ['enzymatically hydrolised cellulose gum', 'enzymatically hydrolysed carboxymethylcellulose'] did not match.
+- **en:E470** [`ambiguous_multiple_jecfa`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 1443 (Salts of OLEIC ACID (CALCIUM, POTASSIUM, SODIUM), INS=470(ii))
+  - Note: Multiple JECFA records (4) share INS 470; manual disambiguation required.
+- **en:E470(i)** [`ambiguous_multiple_jecfa`]
+  - Candidates: 3037 (Salts of MYRISTIC, PALMITIC and STEARIC ACIDS (AMMONIUM), INS=470i), 3487 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470i), 1443 (Salts of OLEIC ACID (CALCIUM, POTASSIUM, SODIUM), INS=470(ii)), 4275 (MAGNESIUM STEARATE, INS=470(iii))
+  - Note: Multiple JECFA records (2) share INS 470i; manual disambiguation required.
+- **en:E470(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 1443 (Salts of OLEIC ACID (CALCIUM, POTASSIUM, SODIUM), INS=470(ii))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E470(iii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 4275 (MAGNESIUM STEARATE, INS=470(iii))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E470a** [`ambiguous_variant`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: No exact JECFA INS match for '470a'; found 4 variant/parent candidate(s) under INS 470a.
+- **en:E470a(i)** [`ambiguous_variant`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: No exact JECFA INS match for '470ai'; found 4 variant/parent candidate(s) under INS 470a.
+- **en:E470a(ii)** [`ambiguous_variant`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: No exact JECFA INS match for '470aii'; found 4 variant/parent candidate(s) under INS 470a.
+- **en:E470a(iii)** [`ambiguous_variant`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: No exact JECFA INS match for '470aiii'; found 4 variant/parent candidate(s) under INS 470a.
+- **en:E470b** [`ambiguous_variant`]
+  - Candidates: 2215 (Salts of CAPRIC, CAPRYLIC and LAURIC ACIDS (CALCIUM, POTASSIUM, SODIUM), INS=470), 3235 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470), 3236 (SALTS of CAPRIC, CAPRYLIC, LAURIC and OLEIC ACIDS (AMMONIUM), INS=470), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: No exact JECFA INS match for '470b'; found 4 variant/parent candidate(s) under INS 470b.
+- **en:E472** [`ambiguous_variant`]
+  - Candidates: 434 (ACETIC and FATTY ACID ESTERS of GLYCEROL, INS=472a), 1126 (DIACETYLTARTARIC and FATTY ACID ESTERS of GLYCEROL, INS=472e, f), 1275 (CITRIC and FATTY ACID ESTERS of GLYCEROL, INS=472c), 2339 (SUCCINYLATED MONOGLYCERIDES, INS=472g), 2411 (LACTIC and FATTY ACID ESTERS of GLYCEROL, INS=472b)
+  - Note: No exact JECFA INS match for '472'; found 6 variant/parent candidate(s) under INS 472.
+- **en:E472a** [`ambiguous_name_mismatch`]
+  - Candidates: 434 (ACETIC and FATTY ACID ESTERS of GLYCEROL, INS=472a)
+  - Note: Exact INS 472a matched JECFA 'ACETIC and FATTY ACID ESTERS of GLYCEROL', but English taxonomy names ['acetic acid esters of mono and diglycerides of fatty acids'] did not match.
+- **en:E472b** [`ambiguous_name_mismatch`]
+  - Candidates: 2411 (LACTIC and FATTY ACID ESTERS of GLYCEROL, INS=472b)
+  - Note: Exact INS 472b matched JECFA 'LACTIC and FATTY ACID ESTERS of GLYCEROL', but English taxonomy names ['lactic acid esters of mono and diglycerides of fatty acids'] did not match.
+- **en:E472c** [`ambiguous_name_mismatch`]
+  - Candidates: 1275 (CITRIC and FATTY ACID ESTERS of GLYCEROL, INS=472c)
+  - Note: Exact INS 472c matched JECFA 'CITRIC and FATTY ACID ESTERS of GLYCEROL', but English taxonomy names ['citric acid esters of mono and diglycerides of fatty acids'] did not match.
+- **en:E472g** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2339 (SUCCINYLATED MONOGLYCERIDES, INS=472g)
+  - Note: Latest candidate evaluation year (1982) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E473a** [`ambiguous_name_mismatch`]
+  - Candidates: 5882 (SUCROSE OLIGOESTERS(SOE) TYPE I and TYPE II, INS=473a)
+  - Note: Exact INS 473a matched JECFA 'SUCROSE OLIGOESTERS(SOE) TYPE I and TYPE II', but English taxonomy names ['oligoesters of sucrose', 'oligoesters of sucrose type i', 'oligoesters of sucrose type ii'] did not match.
+- **en:E476** [`ambiguous_name_mismatch`]
+  - Candidates: 4009 (POLYGLYCEROL ESTERS of INTERESTERIFIED RICINOLEIC ACID, INS=476)
+  - Note: Exact INS 476 matched JECFA 'POLYGLYCEROL ESTERS of INTERESTERIFIED RICINOLEIC ACID', but English taxonomy names ['pgpr', 'polyglycerol polyricinoleate'] did not match.
+- **en:E477** [`ambiguous_name_mismatch`]
+  - Candidates: 683 (PROPYLENE GLYCOL ESTERS of FATTY ACIDS, INS=477)
+  - Note: Exact INS 477 matched JECFA 'PROPYLENE GLYCOL ESTERS of FATTY ACIDS', but English taxonomy names ['2 diol esters of fatty acids', 'propane 1'] did not match.
+- **en:E479b** [`ambiguous_variant`]
+  - Candidates: 2463 (THERMALLY OXIDIZED SOYA BEAN OIL INTERACTED with MONO- and DIGLYCERIDES of FATTY ACIDS, INS=479)
+  - Note: No exact JECFA INS match for '479b'; found 1 variant/parent candidate(s) under INS 479b.
+- **en:E481** [`ambiguous_variant`]
+  - Candidates: 3446 (SODIUM STEAROYL-2-LACTYLATE, INS=481i)
+  - Note: No exact JECFA INS match for '481'; found 1 variant/parent candidate(s) under INS 481.
+- **en:E481(i)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 3446 (SODIUM STEAROYL-2-LACTYLATE, INS=481i)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E481(ii)** [`ambiguous_variant`]
+  - Candidates: 3446 (SODIUM STEAROYL-2-LACTYLATE, INS=481i)
+  - Note: No exact JECFA INS match for '481ii'; found 1 variant/parent candidate(s) under INS 481i.
+- **en:E482** [`ambiguous_variant`]
+  - Candidates: 3053 (CALCIUM STEAROYL-2-LACTYLATE, INS=482i)
+  - Note: No exact JECFA INS match for '482'; found 1 variant/parent candidate(s) under INS 482.
+- **en:E482(ii)** [`ambiguous_variant`]
+  - Candidates: 3053 (CALCIUM STEAROYL-2-LACTYLATE, INS=482i)
+  - Note: No exact JECFA INS match for '482ii'; found 1 variant/parent candidate(s) under INS 482i.
+- **en:E483** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 5181 (STEARYL TARTRATE, INS=483)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E500** [`ambiguous_variant`]
+  - Candidates: 1892 (SODIUM HYDROGEN CARBONATE, INS=500ii), 3252 (SODIUM CARBONATE, INS=500i), 4004 (SODIUM SESQUICARBONATE, INS=500iii)
+  - Note: No exact JECFA INS match for '500'; found 3 variant/parent candidate(s) under INS 500.
+- **en:E501** [`ambiguous_variant`]
+  - Candidates: 2286 (POTASSIUM HYDROGEN CARBONATE, INS=501ii), 2711 (POTASSIUM CARBONATE, INS=501i)
+  - Note: No exact JECFA INS match for '501'; found 2 variant/parent candidate(s) under INS 501.
+- **en:E503** [`ambiguous_variant`]
+  - Candidates: 133 (AMMONIUM HYDROGEN CARBONATE, INS=503ii), 1215 (AMMONIUM CARBONATE, INS=503i)
+  - Note: No exact JECFA INS match for '503'; found 2 variant/parent candidate(s) under INS 503.
+- **en:E504** [`ambiguous_variant`]
+  - Candidates: 2882 (MAGNESIUM HYDROXIDE CARBONATE, INS=504ii), 4697 (MAGNESIUM CARBONATE, INS=504i)
+  - Note: No exact JECFA INS match for '504'; found 2 variant/parent candidate(s) under INS 504.
+- **en:E513** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 2101 (SULFURIC ACID, INS=513)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E514** [`ambiguous_variant`]
+  - Candidates: 3447 (SODIUM SULFATE, INS=514(i)), 5692 (SODIUM HYDROGEN SULFATE, INS=514(ii))
+  - Note: No exact JECFA INS match for '514'; found 2 variant/parent candidate(s) under INS 514.
+- **en:E514(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 3447 (SODIUM SULFATE, INS=514(i)), 5692 (SODIUM HYDROGEN SULFATE, INS=514(ii))
+  - Note: Exact INS 514i matched JECFA 'SODIUM SULFATE', but English taxonomy names ['sodium sulphate'] did not match.
+- **en:E515** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2482 (POTASSIUM SULFATE, INS=515)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Latest candidate evaluation year (1985) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E515(i)** [`ambiguous_variant`]
+  - Candidates: 2482 (POTASSIUM SULFATE, INS=515)
+  - Note: No exact JECFA INS match for '515i'; found 1 variant/parent candidate(s) under INS 515i.
+- **en:E515(ii)** [`ambiguous_variant`]
+  - Candidates: 2482 (POTASSIUM SULFATE, INS=515)
+  - Note: No exact JECFA INS match for '515ii'; found 1 variant/parent candidate(s) under INS 515i.
+- **en:E519** [`ambiguous_name_mismatch`]
+  - Candidates: 1353 (CUPRIC SULFATE, INS=519)
+  - Note: Exact INS 519 matched JECFA 'CUPRIC SULFATE', but English taxonomy names ['copper ii sulfate', 'copper sulphate'] did not match.
+- **en:E520** [`ambiguous_name_mismatch`]
+  - Candidates: 730 (ALUMINIUM SULFATE (anhydrous), INS=520)
+  - Note: Exact INS 520 matched JECFA 'ALUMINIUM SULFATE (anhydrous)', but English taxonomy names ['aluminium sulfate', 'aluminium sulphate'] did not match.
+- **en:E521** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 844 (ALUMINIUM SODIUM SULFATE, INS=521)
+  - Note: Latest candidate evaluation year (1978) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E522** [`candidate_name_only`]
+  - Candidates: 2374 (ALUMINIUM POTASSIUM SULFATE, INS=522 (Dodecahydrate))
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E553** [`ambiguous_variant`]
+  - Candidates: 2965 (TALC, INS=553iii), 4274 (MAGNESIUM SILICATE (synthetic), INS=553i)
+  - Note: No exact JECFA INS match for '553'; found 2 variant/parent candidate(s) under INS 553.
+- **en:E553(i)** [`ambiguous_name_mismatch`]
+  - Candidates: 4274 (MAGNESIUM SILICATE (synthetic), INS=553i), 2965 (TALC, INS=553iii)
+  - Note: Exact INS 553i matched JECFA 'MAGNESIUM SILICATE (synthetic)', but English taxonomy names ['magnesium silicate', 'synthetic'] did not match.
+- **en:E553(ii)** [`ambiguous_variant`]
+  - Candidates: 4274 (MAGNESIUM SILICATE (synthetic), INS=553i)
+  - Note: No exact JECFA INS match for '553ii'; found 1 variant/parent candidate(s) under INS 553i.
+- **en:E553(iii)** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2965 (TALC, INS=553iii)
+  - Note: Latest candidate evaluation year (1986) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E553b** [`candidate_name_only`]
+  - Candidates: 2965 (TALC, INS=553iii)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E555** [`ambiguous_name_mismatch`]
+  - Candidates: 3124 (POTASSIUM ALUMINOSILICATE, INS=555)
+  - Note: Exact INS 555 matched JECFA 'POTASSIUM ALUMINOSILICATE', but English taxonomy names ['potassium aluminium silicate'] did not match.
+- **en:E558** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 699 (BENTONITE, INS=558)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E570** [`candidate_name_only`]
+  - Candidates: 4496 (OCTANOIC ACID, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E572** [`candidate_name_only`]
+  - Candidates: 4275 (MAGNESIUM STEARATE, INS=470(iii)), 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: Matched by chemical name/synonym only (2 candidate(s)); never auto-applied.
+- **en:E573** [`candidate_name_only`]
+  - Candidates: 4795 (SALTS of MYRISTIC, PALMITIC and STEARIC ACIDS (ALUMINIUM, MAGNESIUM), INS=470)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E574** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 2851 (GLUCONIC ACID, INS=574)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E586** [`candidate_name_only`]
+  - Candidates: 657 (4-HEXYLRESORCINOL, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E623** [`ambiguous_name_mismatch`]
+  - Candidates: 3790 (CALCIUM DI-L-GLUTAMATE, INS=623)
+  - Note: Exact INS 623 matched JECFA 'CALCIUM DI-L-GLUTAMATE', but English taxonomy names ['calcium diglutamate'] did not match.
+- **en:E624** [`ambiguous_name_mismatch`]
+  - Candidates: 468 (MONOAMMONIUM L-GLUTAMATE, INS=624)
+  - Note: Exact INS 624 matched JECFA 'MONOAMMONIUM L-GLUTAMATE', but English taxonomy names ['monoammonium glutamate'] did not match.
+- **en:E625** [`ambiguous_name_mismatch`]
+  - Candidates: 2708 (MAGNESIUM DI-L-GLUTAMATE, INS=625)
+  - Note: Exact INS 625 matched JECFA 'MAGNESIUM DI-L-GLUTAMATE', but English taxonomy names ['magnesium diglutamate'] did not match.
+- **en:E369** [`ambiguous_tag_enumber_mismatch`]
+  - Note: Canonical tag 'E369' disagrees with e_number:en '639'; manual review required.
+- **en:E900** [`ambiguous_variant`]
+  - Candidates: 2755 (POLYDIMETHYLSILOXANE, INS=900a)
+  - Note: No exact JECFA INS match for '900'; found 1 variant/parent candidate(s) under INS 900.
+- **en:E905** [`ambiguous_variant`]
+  - Candidates: 282 (MICROCRYSTALLINE WAX, INS=905c), 2053 (MINERAL OIL (MEDIUM- and LOW-VISCOSITY, Class I), INS=905e), 2803 (MINERAL OIL, INS=905a), 3021 (PARAFFIN WAX, INS=905(c)), 3110 (PETROLEUM JELLY, INS=905b)
+  - Note: No exact JECFA INS match for '905'; found 8 variant/parent candidate(s) under INS 905.
+- **en:E905b** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 3110 (PETROLEUM JELLY, INS=905b)
+  - Note: Latest candidate evaluation year (1988) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E905c** [`ambiguous_multiple_jecfa`]
+  - Candidates: 282 (MICROCRYSTALLINE WAX, INS=905c), 3021 (PARAFFIN WAX, INS=905(c))
+  - Note: Multiple JECFA records (2) share INS 905c; manual disambiguation required.
+- **en:E905c(i)** [`ambiguous_variant`]
+  - Candidates: 282 (MICROCRYSTALLINE WAX, INS=905c), 3021 (PARAFFIN WAX, INS=905(c))
+  - Note: No exact JECFA INS match for '905ci'; found 2 variant/parent candidate(s) under INS 905c.
+- **en:E905c(ii)** [`ambiguous_variant`]
+  - Candidates: 282 (MICROCRYSTALLINE WAX, INS=905c), 3021 (PARAFFIN WAX, INS=905(c))
+  - Note: No exact JECFA INS match for '905cii'; found 2 variant/parent candidate(s) under INS 905c.
+- **en:E905e** [`ambiguous_name_mismatch`]
+  - Candidates: 2053 (MINERAL OIL (MEDIUM- and LOW-VISCOSITY, Class I), INS=905e)
+  - Note: Exact INS 905e matched JECFA 'MINERAL OIL (MEDIUM- and LOW-VISCOSITY, Class I)', but English taxonomy names ['mineral oil medium viscosity'] did not match.
+- **en:E918** [`candidate_name_only`]
+  - Candidates: 1041 (NITROGEN OXIDES, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E924** [`ambiguous_variant`]
+  - Candidates: 4265 (POTASSIUM BROMATE, INS=924a)
+  - Note: No exact JECFA INS match for '924'; found 1 variant/parent candidate(s) under INS 924.
+- **en:E927** [`ambiguous_variant`]
+  - Candidates: 538 (AZODICARBONAMIDE, INS=927a)
+  - Note: No exact JECFA INS match for '927'; found 1 variant/parent candidate(s) under INS 927.
+- **en:E927b** [`candidate_name_only`]
+  - Candidates: 2658 (UREA, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E929** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2012 (ACETONE PEROXIDES, INS=929)
+  - Note: Latest candidate evaluation year (1965) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E930** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 111 (CALCIUM PEROXIDE, INS=930)
+  - Note: Latest candidate evaluation year (1965) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E932** [`candidate_name_only`]
+  - Candidates: 1090 (NITROUS OXIDE, INS=942)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E938** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 1861 (ARGON, INS=938)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E939** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 1880 (HELIUM, INS=939)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E941** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 1040 (NITROGEN, INS=941)
+  - Note: Latest candidate evaluation year (1980) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E942** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 1090 (NITROUS OXIDE, INS=942)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E943a** [`ambiguous_variant`]
+  - Candidates: 159 (BUTANE, INS=943)
+  - Note: No exact JECFA INS match for '943a'; found 1 variant/parent candidate(s) under INS 943a.
+- **en:E943b** [`ambiguous_variant`]
+  - Candidates: 159 (BUTANE, INS=943)
+  - Note: No exact JECFA INS match for '943b'; found 1 variant/parent candidate(s) under INS 943b.
+- **en:E944** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 3112 (PROPANE, INS=944)
+  - Note: Latest candidate evaluation year (1979) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E948** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 2739 (OXYGEN, INS=948)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E952** [`ambiguous_variant`]
+  - Candidates: 837 (CALCIUM CYCLAMATE, INS=952(ii)), 995 (CYCLAMIC ACID, INS=952(i)), 1653 (SODIUM CYCLAMATE, INS=952(iv))
+  - Note: No exact JECFA INS match for '952'; found 3 variant/parent candidate(s) under INS 952.
+- **en:E952(i)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 995 (CYCLAMIC ACID, INS=952(i)), 837 (CALCIUM CYCLAMATE, INS=952(ii)), 1653 (SODIUM CYCLAMATE, INS=952(iv))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E952(iv)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 1653 (SODIUM CYCLAMATE, INS=952(iv))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E954** [`ambiguous_variant`]
+  - Candidates: 3164 (SACCHARIN, INS=954), 980 (POTASSIUM SACCHARIN, INS=954(iii)), 1724 (CALCIUM SACCHARIN, INS=954(ii)), 4003 (SODIUM SACCHARIN, INS=954(iv))
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:E954(i)** [`ambiguous_variant`]
+  - Candidates: 980 (POTASSIUM SACCHARIN, INS=954(iii)), 1724 (CALCIUM SACCHARIN, INS=954(ii)), 4003 (SODIUM SACCHARIN, INS=954(iv)), 3164 (SACCHARIN, INS=954)
+  - Note: No exact JECFA INS match for '954i'; found 4 variant/parent candidate(s) under INS 954i.
+- **en:E954(iv)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 4003 (SODIUM SACCHARIN, INS=954(iv))
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E960a** [`ambiguous_variant`]
+  - Candidates: 267 (STEVIOL GLYCOSIDES, INS=960)
+  - Note: No exact JECFA INS match for '960a'; found 1 variant/parent candidate(s) under INS 960a.
+- **en:E960b** [`ambiguous_variant`]
+  - Candidates: 267 (STEVIOL GLYCOSIDES, INS=960)
+  - Note: No exact JECFA INS match for '960b'; found 1 variant/parent candidate(s) under INS 960b.
+- **en:E960c** [`ambiguous_variant`]
+  - Candidates: 267 (STEVIOL GLYCOSIDES, INS=960)
+  - Note: No exact JECFA INS match for '960c'; found 1 variant/parent candidate(s) under INS 960c.
+- **en:E960d** [`ambiguous_variant`]
+  - Candidates: 267 (STEVIOL GLYCOSIDES, INS=960)
+  - Note: No exact JECFA INS match for '960d'; found 1 variant/parent candidate(s) under INS 960d.
+- **en:E964** [`candidate_name_only`]
+  - Candidates: 3167 (POLYGLYCITOL SYRUP, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E965** [`ambiguous_variant`]
+  - Candidates: 4276 (MALTITOL, INS=965(i)), 4277 (MALTITOL SYRUP, INS=965(ii))
+  - Note: No exact JECFA INS match for '965'; found 2 variant/parent candidate(s) under INS 965.
+- **en:E968** [`candidate_name_only`]
+  - Candidates: 961 (ERYTHRITOL, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E969** [`candidate_name_only`]
+  - Candidates: 6181 (ADVANTAME, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E999** [`ambiguous_variant`]
+  - Candidates: 2305 (QUILLAIA EXTRACTS, INS=999), 4831 (QUILLAIA EXTRACT (Type 1), INS=999i), 4832 (QUILLAIA EXTRACT (Type 2), INS=999ii)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Taxonomy parent has child sub-entries and JECFA has additional sub-INS records under this base.
+- **en:Exxx** [`ambiguous_name_mismatch`]
+  - Candidates: 2305 (QUILLAIA EXTRACTS, INS=999), 4831 (QUILLAIA EXTRACT (Type 1), INS=999i), 4832 (QUILLAIA EXTRACT (Type 2), INS=999ii)
+  - Note: Taxonomy has lettered variants sharing this numeric code; verify parent mapping.
+  - Note: Exact INS 999 matched JECFA 'QUILLAIA EXTRACTS', but English taxonomy names ['exxx', 'exxx food additive'] did not match.
+- **en:E1001(i)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001i'; found 1 variant/parent candidate(s) under INS 1001i.
+- **en:E1001(ii)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001ii'; found 1 variant/parent candidate(s) under INS 1001i.
+- **en:E1001(iii)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001iii'; found 1 variant/parent candidate(s) under INS 1001i.
+- **en:E1001(iv)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001iv'; found 1 variant/parent candidate(s) under INS 1001i.
+- **en:E1001(v)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001v'; found 1 variant/parent candidate(s) under INS 1001v.
+- **en:E1001(vi)** [`ambiguous_variant`]
+  - Candidates: 1951 (CHOLINE salts, INS=1001)
+  - Note: No exact JECFA INS match for '1001vi'; found 1 variant/parent candidate(s) under INS 1001v.
+- **en:E1100** [`ambiguous_multiple_jecfa`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: Multiple JECFA records (5) share INS 1100; manual disambiguation required.
+- **en:E1100(i)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100i'; found 5 variant/parent candidate(s) under INS 1100i.
+- **en:E1100(ii)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100ii'; found 5 variant/parent candidate(s) under INS 1100i.
+- **en:E1100(iii)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100iii'; found 5 variant/parent candidate(s) under INS 1100i.
+- **en:E1100(iv)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100iv'; found 5 variant/parent candidate(s) under INS 1100i.
+- **en:E1100(v)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100v'; found 5 variant/parent candidate(s) under INS 1100v.
+- **en:E1100(vi)** [`ambiguous_variant`]
+  - Candidates: 339 (alpha-AMYLASE from BACILLUS STEAROTHERMOPHILUS, INS=1100), 766 (AMYLOGLUCOSIDASE from ASPERGILLUS NIGER, VAR., INS=1100), 1050 (alpha-AMYLASE from BACILLUS SUBTILIS, INS=1100), 1957 (CARBOHYDRASE (alpha-AMYLASE) from BACILLUS LICHENIFORMIS, INS=1100), 2928 (alpha-AMYLASE from ASPERGILLUS ORYZAE, VAR., INS=1100)
+  - Note: No exact JECFA INS match for '1100vi'; found 5 variant/parent candidate(s) under INS 1100v.
+- **en:E1101** [`ambiguous_variant`]
+  - Candidates: 1481 (FICIN, INS=1101iv), 2685 (BROMELAIN, INS=1101iii), 3019 (PAPAIN, INS=1101ii), 3987 (PROTEASE from ASPERGILLUS ORYZAE, VAR., INS=1101i)
+  - Note: No exact JECFA INS match for '1101'; found 4 variant/parent candidate(s) under INS 1101.
+- **en:E1101(i)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 3987 (PROTEASE from ASPERGILLUS ORYZAE, VAR., INS=1101i), 1481 (FICIN, INS=1101iv), 2685 (BROMELAIN, INS=1101iii), 3019 (PAPAIN, INS=1101ii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E1101(ii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 3019 (PAPAIN, INS=1101ii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E1101(iii)** [`ambiguous_uncorroborated_ins`]
+  - Candidates: 2685 (BROMELAIN, INS=1101iii)
+  - Note: Taxonomy entry has no English chemical name or CAS to corroborate the INS-only match.
+- **en:E1101(iv)** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 1481 (FICIN, INS=1101iv)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E1101(v)** [`candidate_name_only`]
+  - Candidates: 3987 (PROTEASE from ASPERGILLUS ORYZAE, VAR., INS=1101i), 4313 (PROTEASE from STREPTOMYCES FRADIAE, INS=none)
+  - Note: Matched by chemical name/synonym only (2 candidate(s)); never auto-applied.
+- **en:E1102** [`ambiguous_multiple_jecfa`]
+  - Candidates: 665 (GLUCOSE OXIDASE from PENICILLIUM AMAGASAKIENSE, INS=1102), 1476 (GLUCOSE OXIDASE from ASPERGILLUS NIGER, VAR., INS=1102)
+  - Note: Multiple JECFA records (2) share INS 1102; manual disambiguation required.
+- **en:E1103** [`ambiguous_name_mismatch`]
+  - Candidates: 1726 (INVERTASE from SACCHAROMYCES CEREVISIAE, INS=1103)
+  - Note: Exact INS 1103 matched JECFA 'INVERTASE from SACCHAROMYCES CEREVISIAE', but English taxonomy names ['invertase'] did not match.
+- **en:E1104** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 1664 (LIPASE from ASPERGILLUS ORYZAE, VAR., INS=1104), 2228 (LIPASE, animal, INS=none)
+  - Note: Latest candidate evaluation year (1974) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E1207** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 6473 (ANIONIC METHACRYLATE COPOLYMER, INS=1207)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+- **en:E1209** [`ambiguous_name_mismatch`]
+  - Candidates: 6192 (POLYVINYL ALCOHOL (PVA) – POLYETHYLENE GLYCOL (PEG) GRAFT CO-POLYMER, INS=1209)
+  - Note: Exact INS 1209 matched JECFA 'POLYVINYL ALCOHOL (PVA) – POLYETHYLENE GLYCOL (PEG) GRAFT CO-POLYMER', but English taxonomy names ['polyvinyl alcohol polyethylene glycol graft co polymer'] did not match.
+- **en:E1400** [`ambiguous_name_mismatch`]
+  - Candidates: 2553 (DEXTRINS, WHITE and YELLOW, ROASTED STARCH, INS=1400)
+  - Note: Exact INS 1400 matched JECFA 'DEXTRINS, WHITE and YELLOW, ROASTED STARCH', but English taxonomy names ['dextrin', 'dextrine'] did not match.
+- **en:E1401** [`ambiguous_name_mismatch`]
+  - Candidates: 2036 (ACID TREATED STARCH, INS=1401)
+  - Note: Exact INS 1401 matched JECFA 'ACID TREATED STARCH', but English taxonomy names ['acid treated modified starch'] did not match.
+- **en:E1402** [`ambiguous_name_mismatch`]
+  - Candidates: 2358 (ALKALINE TREATED STARCH, INS=1402)
+  - Note: Exact INS 1402 matched JECFA 'ALKALINE TREATED STARCH', but English taxonomy names ['alkaline modified starch'] did not match.
+- **en:E1404** [`ambiguous_name_mismatch`]
+  - Candidates: 889 (OXIDIZED STARCH, INS=1404)
+  - Note: Exact INS 1404 matched JECFA 'OXIDIZED STARCH', but English taxonomy names ['oxidised starch'] did not match.
+- **en:E1405** [`ambiguous_name_mismatch`]
+  - Candidates: 2884 (ENZYME treated STARCHES, INS=1405)
+  - Note: Exact INS 1405 matched JECFA 'ENZYME treated STARCHES', but English taxonomy names ['enzyme treated starch'] did not match.
+- **en:E1420** [`ambiguous_name_mismatch`]
+  - Candidates: 4292 (STARCH ACETATE, INS=1420)
+  - Note: Exact INS 1420 matched JECFA 'STARCH ACETATE', but English taxonomy names ['acetylated starch'] did not match.
+- **en:E1442** [`ambiguous_insufficient_tox_evidence`]
+  - Candidates: 2343 (HYDROXYPROPYL DISTARCH PHOSPHATE, INS=1442)
+  - Note: Latest candidate evaluation year (1982) has tox monograph 'NOT PREPARED' without an explanatory toxicological/group rationale; manual review required.
+- **en:E1450** [`ambiguous_name_mismatch`]
+  - Candidates: 340 (STARCH SODIUM OCTENYLSUCCINATE, INS=1450)
+  - Note: Exact INS 1450 matched JECFA 'STARCH SODIUM OCTENYLSUCCINATE', but English taxonomy names ['starch sodium octenyl succinate'] did not match.
+- **en:E1451** [`ambiguous_name_mismatch`]
+  - Candidates: 178 (ACETYLATED OXIDIZED STARCH, INS=1451)
+  - Note: Exact INS 1451 matched JECFA 'ACETYLATED OXIDIZED STARCH', but English taxonomy names ['acetylated oxidised starch'] did not match.
+- **en:E1504** [`candidate_name_only`]
+  - Candidates: 3075 (ETHYL ACETATE, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E1510** [`candidate_name_only`]
+  - Candidates: 2404 (ETHANOL, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E1519** [`candidate_name_only`]
+  - Candidates: 4724 (BENZYL ALCOHOL, INS=none)
+  - Note: Matched by chemical name/synonym only (1 candidate(s)); never auto-applied.
+- **en:E1520** [`ambiguous_specs_only_no_tox`]
+  - Candidates: 2698 (PROPYLENE GLYCOL, INS=1520)
+  - Note: Matched JECFA record only has non-toxicological/specs-only evaluations; manual review required.
+
+## Exact Verified Matches (315)
+
+- **en:E101(i)** -> JECFA 4091 (`RIBOFLAVIN`, year `2021`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4091
+- **en:E101(iii)** -> JECFA 4092 (`RIBOFLAVIN from BACILLUS SUBTILIS`, year `2021`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4092
+- **en:E102** -> JECFA 3885 (`TARTRAZINE`, year `2016`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3885
+- **en:E104** -> JECFA 3466 (`QUINOLINE YELLOW`, year `2016`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3466
+- **en:E107** -> JECFA 3225 (`YELLOW 2G`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3225
+- **en:E110** -> JECFA 2703 (`SUNSET YELLOW FCF`, year `2011`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2703
+- **en:E120** -> JECFA 1079 (`CARMINES`, year `2000`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1079
+- **en:E122** -> JECFA 1704 (`AZORUBINE`, year `1983`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1704
+- **en:E123** -> JECFA 996 (`AMARANTH`, year `1984`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/996
+- **en:E124** -> JECFA 4941 (`PONCEAU 4R`, year `2011`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4941
+- **en:E125** -> JECFA 223 (`PONCEAU SX`, year `1980`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/223
+- **en:E127** -> JECFA 3740 (`ERYTHROSINE`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3740
+- **en:E128** -> JECFA 228 (`RED 2G`, year `1981` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/228
+- **en:E129** -> JECFA 2361 (`ALLURA RED AC`, year `2016`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2361
+- **en:E131** -> JECFA 2513 (`PATENT BLUE V`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2513
+- **en:E132** -> JECFA 2109 (`INDIGOTINE`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2109
+- **en:E133** -> JECFA 3309 (`BRILLIANT BLUE FCF`, year `2017`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3309
+- **en:E141(ii)** -> JECFA 953 (`CHLOROPHYLLINS, COPPER COMPLEXES, SODIUM and POTASSIUM salts`, year `1978`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/953
+- **en:E142** -> JECFA 611 (`GREEN S`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/611
+- **en:E143** -> JECFA 1356 (`FAST GREEN FCF`, year `2017`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1356
+- **en:E150a** -> JECFA 423 (`CARAMEL COLOUR, Class I`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/423
+- **en:E150c** -> JECFA 498 (`CARAMEL COLOUR, Class III`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/498
+- **en:E150d** -> JECFA 1668 (`CARAMEL COLOUR, Class IV`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1668
+- **en:E151** -> JECFA 399 (`BRILLIANT BLACK PN`, year `2019`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/399
+- **en:E154** -> JECFA 1274 (`BROWN FK`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1274
+- **en:E155** -> JECFA 3815 (`BROWN HT`, year `1984`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3815
+- **en:E160a(iii)** -> JECFA 65 (`beta-CAROTENE from BLAKESLEA TRISPORA`, year `2019` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/65
+- **en:E160e** -> JECFA 941 (`beta-apo-8'-CAROTENAL`, year `2019` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/941
+- **en:E161b(i)** -> JECFA 4904 (`LUTEIN from TAGETES ERECTA`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4904
+- **en:E161g** -> JECFA 1268 (`CANTHAXANTHIN`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1268
+- **en:E162** -> JECFA 877 (`BEET RED`, year `1987`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/877
+- **en:E164** -> JECFA 6197 (`GARDENIA YELLOW`, year `2014`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6197
+- **en:E165** -> JECFA 6604 (`GARDENIA (GENIPIN) BLUE`, year `2025`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6604
+- **en:E170(i)** -> JECFA 457 (`CALCIUM CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/457
+- **en:E170(ii)** -> JECFA 1528 (`CALCIUM HYDROGEN CARBONATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1528
+- **en:E171** -> JECFA 2723 (`TITANIUM DIOXIDE`, year `2023`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2723
+- **en:E172(i)** -> JECFA 4080 (`IRON OXIDE BLACK`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4080
+- **en:E172(ii)** -> JECFA 947 (`IRON OXIDE RED`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/947
+- **en:E172(iii)** -> JECFA 948 (`IRON OXIDE YELLOW`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/948
+- **en:E180** -> JECFA 2870 (`LITHOL RUBINE BK`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2870
+- **en:E200** -> JECFA 2443 (`SORBIC ACID`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2443
+- **en:E201** -> JECFA 4755 (`SODIUM SORBATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4755
+- **en:E202** -> JECFA 2724 (`POTASSIUM SORBATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2724
+- **en:E203** -> JECFA 2088 (`CALCIUM SORBATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2088
+- **en:E210** -> JECFA 4530 (`BENZOIC ACID`, year `2021`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4530
+- **en:E211** -> JECFA 1098 (`SODIUM BENZOATE`, year `2021`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1098
+- **en:E212** -> JECFA 2283 (`POTASSIUM BENZOATE`, year `2021`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2283
+- **en:E213** -> JECFA 452 (`CALCIUM BENZOATE`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/452
+- **en:E214** -> JECFA 2695 (`ETHYL p-HYDROXYBENZOATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2695
+- **en:E216** -> JECFA 3045 (`PROPYL p-HYDROXYBENZOATE`, year `2006`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3045
+- **en:E218** -> JECFA 342 (`METHYL p-HYDROXYBENZOATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/342
+- **en:E220** -> JECFA 985 (`SULFUR DIOXIDE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/985
+- **en:E221** -> JECFA 2993 (`SODIUM SULFITE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2993
+- **en:E223** -> JECFA 1824 (`SODIUM METABISULFITE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1824
+- **en:E224** -> JECFA 2272 (`POTASSIUM METABISULFITE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2272
+- **en:E225** -> JECFA 2483 (`POTASSIUM SULFITE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2483
+- **en:E227** -> JECFA 81 (`CALCIUM HYDROGEN SULFITE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/81
+- **en:E228** -> JECFA 2445 (`POTASSIUM HYDROGEN SULFITE`, year `1998` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2445
+- **en:E230** -> JECFA 957 (`DIPHENYL`, year `1964`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/957
+- **en:E235** -> JECFA 3255 (`NATAMYCIN`, year `2024`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3255
+- **en:E236** -> JECFA 1561 (`FORMIC ACID`, year `1997`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1561
+- **en:E239** -> JECFA 1720 (`HEXAMETHYLENETETRAMINE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1720
+- **en:E242** -> JECFA 1032 (`DIMETHYL DICARBONATE`, year `1990`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1032
+- **en:E243** -> JECFA 5865 (`ETHYL LAUROYL ARGINATE`, year `2008`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/5865
+- **en:E249** -> JECFA 2842 (`POTASSIUM NITRITE`, year `2002`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2842
+- **en:E250** -> JECFA 4792 (`SODIUM NITRITE`, year `2002`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4792
+- **en:E251** -> JECFA 1569 (`SODIUM NITRATE`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1569
+- **en:E252** -> JECFA 390 (`POTASSIUM NITRATE`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/390
+- **en:E260** -> JECFA 4785 (`ACETIC ACID`, year `2004`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4785
+- **en:E262(i)** -> JECFA 2970 (`SODIUM ACETATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2970
+- **en:E262(ii)** -> JECFA 1654 (`SODIUM DIACETATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1654
+- **en:E263** -> JECFA 2804 (`CALCIUM ACETATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2804
+- **en:E264** -> JECFA 438 (`AMMONIUM ACETATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/438
+- **en:E270** -> JECFA 3367 (`LACTIC ACID`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3367
+- **en:E280** -> JECFA 3438 (`PROPIONIC ACID`, year `1997`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3438
+- **en:E281** -> JECFA 3999 (`SODIUM PROPIONATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3999
+- **en:E282** -> JECFA 2163 (`CALCIUM PROPIONATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2163
+- **en:E283** -> JECFA 2401 (`POTASSIUM PROPIONATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2401
+- **en:E297** -> JECFA 1723 (`FUMARIC ACID`, year `1999`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1723
+- **en:E300** -> JECFA 59 (`ASCORBIC ACID`, year `1981`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/59
+- **en:E301** -> JECFA 2372 (`SODIUM ASCORBATE`, year `1981`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2372
+- **en:E302** -> JECFA 1348 (`CALCIUM ASCORBATE`, year `1981`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1348
+- **en:E303** -> JECFA 3233 (`POTASSIUM ASCORBATE`, year `1981` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3233
+- **en:E307c** -> JECFA 3025 (`DL-alpha-TOCOPHEROL`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3025
+- **en:E310** -> JECFA 1272 (`PROPYL GALLATE`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1272
+- **en:E311** -> JECFA 4118 (`OCTYL GALLATE`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4118
+- **en:E312** -> JECFA 1885 (`DODECYL GALLATE`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1885
+- **en:E314** -> JECFA 861 (`GUAIAC RESIN`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/861
+- **en:E315** -> JECFA 2602 (`ERYTHORBIC ACID`, year `1990`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2602
+- **en:E316** -> JECFA 2641 (`SODIUM ERYTHORBATE`, year `1990`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2641
+- **en:E319** -> JECFA 236 (`TERTIARY BUTYLHYDROQUINONE`, year `1997`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/236
+- **en:E320** -> JECFA 2140 (`BUTYLATED HYDROXYANISOLE`, year `1988`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2140
+- **en:E321** -> JECFA 2142 (`BUTYLATED HYDROXYTOLUENE`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2142
+- **en:E322(i)** -> JECFA 1477 (`LECITHIN`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1477
+- **en:E323** -> JECFA 2707 (`ANOXOMER`, year `1984`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2707
+- **en:E327** -> JECFA 88 (`CALCIUM LACTATE`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/88
+- **en:E328** -> JECFA 136 (`AMMONIUM LACTATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/136
+- **en:E330** -> JECFA 3594 (`CITRIC ACID`, year `1973` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3594
+- **en:E331(i)** -> JECFA 2709 (`SODIUM DIHYDROGEN CITRATE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2709
+- **en:E331(iii)** -> JECFA 349 (`TRISODIUM CITRATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/349
+- **en:E332(i)** -> JECFA 959 (`POTASSIUM DIHYDROGEN CITRATE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/959
+- **en:E332(ii)** -> JECFA 366 (`TRIPOTASSIUM CITRATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/366
+- **en:E333** -> JECFA 2938 (`CALCIUM CITRATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2938
+- **en:E334** -> JECFA 4746 (`L(+)-TARTARIC ACID`, year `2017`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4746
+- **en:E338** -> JECFA 2530 (`PHOSPHORIC ACID`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2530
+- **en:E339(i)** -> JECFA 2639 (`SODIUM DIHYDROGEN PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2639
+- **en:E339(ii)** -> JECFA 823 (`DISODIUM HYDROGEN PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/823
+- **en:E339(iii)** -> JECFA 2989 (`TRISODIUM PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2989
+- **en:E340(i)** -> JECFA 1532 (`POTASSIUM DIHYDROGEN PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1532
+- **en:E340(ii)** -> JECFA 1802 (`DIPOTASSIUM HYDROGEN PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1802
+- **en:E340(iii)** -> JECFA 2985 (`TRIPOTASSIUM PHOSPHATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2985
+- **en:E341(i)** -> JECFA 3792 (`CALCIUM DIHYDROGEN PHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3792
+- **en:E341(ii)** -> JECFA 80 (`CALCIUM HYDROGEN PHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/80
+- **en:E341(iii)** -> JECFA 607 (`TRICALCIUM PHOSPHATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/607
+- **en:E342(i)** -> JECFA 680 (`AMMONIUM DIHYDROGEN PHOSPHATE`, year `1983`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/680
+- **en:E342(ii)** -> JECFA 569 (`DIAMMONIUM HYDROGEN PHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/569
+- **en:E343(ii)** -> JECFA 1541 (`MAGNESIUM HYDROGEN PHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1541
+- **en:E343(iii)** -> JECFA 333 (`TRIMAGNESIUM PHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/333
+- **en:E353** -> JECFA 6462 (`METATARTARIC ACID`, year `2017` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6462
+- **en:E355** -> JECFA 194 (`ADIPIC ACID`, year `1999` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/194
+- **en:E356** -> JECFA 2972 (`SODIUM ADIPATE`, year `1977` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2972
+- **en:E357** -> JECFA 3636 (`POTASSIUM ADIPATE`, year `1977` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3636
+- **en:E359** -> JECFA 928 (`AMMONIUM ADIPATE`, year `1977`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/928
+- **en:E365** -> JECFA 2762 (`SODIUM FUMARATE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2762
+- **en:E380** -> JECFA 504 (`TRIAMMONIUM CITRATE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/504
+- **en:E381** -> JECFA 1775 (`FERRIC AMMONIUM CITRATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1775
+- **en:E385** -> JECFA 3011 (`CALCIUM DISODIUM ETHYLENEDIAMINETETRAACETATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3011
+- **en:E388** -> JECFA 262 (`THIODIPROPIONIC ACID`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/262
+- **en:E392** -> JECFA 6311 (`ROSEMARY EXTRACT`, year `2025`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6311
+- **en:E400** -> JECFA 1159 (`ALGINIC ACID`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1159
+- **en:E401** -> JECFA 1823 (`SODIUM ALGINATE`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1823
+- **en:E402** -> JECFA 3122 (`POTASSIUM ALGINATE`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3122
+- **en:E403** -> JECFA 879 (`AMMONIUM ALGINATE`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/879
+- **en:E404** -> JECFA 2806 (`CALCIUM ALGINATE`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2806
+- **en:E405** -> JECFA 585 (`PROPYLENE GLYCOL ALGINATE`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/585
+- **en:E406** -> JECFA 1163 (`AGAR`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1163
+- **en:E407** -> JECFA 377 (`CARRAGEENAN`, year `2014`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/377
+- **en:E407a** -> JECFA 4387 (`Processed EUCHEUMA SEAWEED`, year `2007`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4387
+- **en:E410** -> JECFA 940 (`CAROB BEAN GUM`, year `2025`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/940
+- **en:E412** -> JECFA 863 (`GUAR GUM`, year `1975`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/863
+- **en:E413** -> JECFA 2211 (`TRAGACANTH GUM`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2211
+- **en:E414** -> JECFA 865 (`GUM ARABIC`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/865
+- **en:E415** -> JECFA 802 (`XANTHAN GUM`, year `2016`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/802
+- **en:E416** -> JECFA 1 (`KARAYA GUM`, year `1988`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1
+- **en:E417** -> JECFA 4115 (`TARA GUM`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4115
+- **en:E418** -> JECFA 2056 (`GELLAN GUM`, year `2019` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2056
+- **en:E420(i)** -> JECFA 3018 (`SORBITOL`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3018
+- **en:E420(ii)** -> JECFA 3856 (`SORBITOL SYRUP`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3856
+- **en:E421** -> JECFA 5119 (`MANNITOL`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/5119
+- **en:E424** -> JECFA 1085 (`CURDLAN`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1085
+- **en:E425** -> JECFA 3547 (`KONJAC FLOUR`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3547
+- **en:E427** -> JECFA 5876 (`CASSIA GUM`, year `2010` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/5876
+- **en:E430** -> JECFA 3587 (`POLYOXYETHYLENE (8) STEARATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3587
+- **en:E431** -> JECFA 2416 (`POLYOXYETHYLENE (40) STEARATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2416
+- **en:E432** -> JECFA 2878 (`POLYOXYETHYLENE (20) SORBITAN MONOLAURATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2878
+- **en:E433** -> JECFA 2507 (`POLYOXYETHYLENE (20) SORBITAN MONOOLEATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2507
+- **en:E434** -> JECFA 3584 (`POLYOXYETHYLENE (20) SORBITAN MONOPALMITATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3584
+- **en:E435** -> JECFA 3585 (`POLYOXYETHYLENE (20) SORBITAN MONOSTEARATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3585
+- **en:E436** -> JECFA 3586 (`POLYOXYETHYLENE (20) SORBITAN TRISTEARATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3586
+- **en:E440** -> JECFA 3043 (`PECTINS`, year `2016`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3043
+- **en:E442** -> JECFA 2973 (`AMMONIUM salts of PHOSPHATIDIC ACID`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2973
+- **en:E443** -> JECFA 2686 (`BROMINATED VEGETABLE OILS`, year `1970`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2686
+- **en:E444** -> JECFA 508 (`SUCROSE ACETATE ISOBUTYRATE`, year `1996`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/508
+- **en:E542** -> JECFA 1044 (`BONE PHOSPHATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1044
+- **en:E450(ii)** -> JECFA 3616 (`TRISODIUM DIPHOSPHATE`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3616
+- **en:E450(iii)** -> JECFA 4482 (`TETRASODIUM PYROPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4482
+- **en:E450(v)** -> JECFA 4480 (`TETRAPOTASSIUM PYROPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4480
+- **en:E450(vi)** -> JECFA 2171 (`DICALCIUM PYROPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2171
+- **en:E450(vii)** -> JECFA 3791 (`CALCIUM DIHYDROGEN DIPHOSPHATE`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3791
+- **en:E450(ix)** -> JECFA 6180 (`MAGNESIUM DIHYDROGEN DIPHOSPHATE`, year `2012`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6180
+- **en:E451(ii)** -> JECFA 2834 (`PENTAPOTASSIUM TRIPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2834
+- **en:E452(i)** -> JECFA 4669 (`SODIUM POLYPHOSPHATES, glassy`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4669
+- **en:E452(ii)** -> JECFA 2400 (`POTASSIUM POLYPHOSPHATES`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2400
+- **en:E452(iii)** -> JECFA 984 (`SODIUM CALCIUM POLYPHOSPHATE`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/984
+- **en:E452(iv)** -> JECFA 2162 (`CALCIUM POLYPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2162
+- **en:E452(v)** -> JECFA 2670 (`AMMONIUM POLYPHOSPHATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2670
+- **en:E460(ii)** -> JECFA 251 (`POWDERED CELLULOSE`, year `1976`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/251
+- **en:E461** -> JECFA 700 (`METHYL CELLULOSE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/700
+- **en:E462** -> JECFA 3196 (`ETHYL CELLULOSE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3196
+- **en:E463** -> JECFA 609 (`HYDROXYPROPYL CELLULOSE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/609
+- **en:E465** -> JECFA 2161 (`METHYL ETHYL CELLULOSE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2161
+- **en:E466** -> JECFA 3773 (`SODIUM CARBOXYMETHYL CELLULOSE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3773
+- **en:E468** -> JECFA 2977 (`Cross-linked SODIUM CARBOXYMETHYL CELLULOSE`, year `2002`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2977
+- **en:E471** -> JECFA 917 (`MONO- and DIGLYCERIDES`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/917
+- **en:E472e** -> JECFA 1126 (`DIACETYLTARTARIC and FATTY ACID ESTERS of GLYCEROL`, year `2003`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1126
+- **en:E472f** -> JECFA 3714 (`TARTARIC, ACETIC and FATTY ACID ESTERS of GLYCEROL, mixed`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3714
+- **en:E473** -> JECFA 2736 (`SUCROSE ESTERS of FATTY ACIDS`, year `2020`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2736
+- **en:E474** -> JECFA 2341 (`SUCROGLYCERIDES`, year `1997`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2341
+- **en:E475** -> JECFA 3561 (`POLYGLYCEROL ESTERS of FATTY ACIDS`, year `2024`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3561
+- **en:E482(i)** -> JECFA 3053 (`CALCIUM STEAROYL-2-LACTYLATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3053
+- **en:E484** -> JECFA 2448 (`STEARYL CITRATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2448
+- **en:E491** -> JECFA 2271 (`SORBITAN MONOSTEARATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2271
+- **en:E492** -> JECFA 3983 (`SORBITAN TRISTEARATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3983
+- **en:E493** -> JECFA 246 (`SORBITAN MONOLAURATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/246
+- **en:E494** -> JECFA 3008 (`SORBITAN MONOOLEATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3008
+- **en:E495** -> JECFA 3009 (`SORBITAN MONOPALMITATE`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3009
+- **en:E500(i)** -> JECFA 3252 (`SODIUM CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3252
+- **en:E500(ii)** -> JECFA 1892 (`SODIUM HYDROGEN CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1892
+- **en:E500(iii)** -> JECFA 4004 (`SODIUM SESQUICARBONATE`, year `1981`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4004
+- **en:E501(i)** -> JECFA 2711 (`POTASSIUM CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2711
+- **en:E501(ii)** -> JECFA 2286 (`POTASSIUM HYDROGEN CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2286
+- **en:E503(i)** -> JECFA 1215 (`AMMONIUM CARBONATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1215
+- **en:E503(ii)** -> JECFA 133 (`AMMONIUM HYDROGEN CARBONATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/133
+- **en:E504(i)** -> JECFA 4697 (`MAGNESIUM CARBONATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4697
+- **en:E504(ii)** -> JECFA 2882 (`MAGNESIUM HYDROXIDE CARBONATE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2882
+- **en:E507** -> JECFA 2799 (`HYDROCHLORIC ACID`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2799
+- **en:E508** -> JECFA 1874 (`POTASSIUM CHLORIDE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1874
+- **en:E509** -> JECFA 458 (`CALCIUM CHLORIDE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/458
+- **en:E510** -> JECFA 3028 (`AMMONIUM CHLORIDE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3028
+- **en:E511** -> JECFA 3331 (`MAGNESIUM CHLORIDE`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3331
+- **en:E512** -> JECFA 4291 (`STANNOUS CHLORIDE`, year `2000`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4291
+- **en:E514(ii)** -> JECFA 5692 (`SODIUM HYDROGEN SULFATE`, year `2009`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/5692
+- **en:E516** -> JECFA 1360 (`CALCIUM SULFATE`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1360
+- **en:E518** -> JECFA 3645 (`MAGNESIUM SULFATE`, year `2007`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3645
+- **en:E523** -> JECFA 299 (`ALUMINIUM AMMONIUM SULFATE`, year `1988`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/299
+- **en:E524** -> JECFA 3939 (`SODIUM HYDROXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3939
+- **en:E525** -> JECFA 2446 (`POTASSIUM HYDROXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2446
+- **en:E526** -> JECFA 82 (`CALCIUM HYDROXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/82
+- **en:E527** -> JECFA 437 (`AMMONIA solution`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/437
+- **en:E528** -> JECFA 2881 (`MAGNESIUM HYDROXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2881
+- **en:E529** -> JECFA 94 (`CALCIUM OXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/94
+- **en:E530** -> JECFA 2376 (`MAGNESIUM OXIDE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2376
+- **en:E535** -> JECFA 2761 (`SODIUM FERROCYANIDE`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2761
+- **en:E536** -> JECFA 3529 (`POTASSIUM FERROCYANIDE`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3529
+- **en:E538** -> JECFA 2828 (`CALCIUM FERROCYANIDE`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2828
+- **en:E539** -> JECFA 1812 (`SODIUM THIOSULFATE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1812
+- **en:E551** -> JECFA 2462 (`SILICON DIOXIDE, AMORPHOUS`, year `1985` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2462
+- **en:E552** -> JECFA 1559 (`CALCIUM SILICATE`, year `1985` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1559
+- **en:E554** -> JECFA 2371 (`SODIUM ALUMINIUM SILICATE`, year `1985` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2371
+- **en:E556** -> JECFA 1347 (`CALCIUM ALUMINIUM SILICATE`, year `1985` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1347
+- **en:E559** -> JECFA 843 (`ALUMINIUM SILICATE`, year `1985` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/843
+- **en:E575** -> JECFA 1370 (`GLUCONO delta-LACTONE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1370
+- **en:E576** -> JECFA 2763 (`SODIUM GLUCONATE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2763
+- **en:E577** -> JECFA 4660 (`POTASSIUM GLUCONATE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4660
+- **en:E578** -> JECFA 2190 (`CALCIUM GLUCONATE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2190
+- **en:E579** -> JECFA 1395 (`FERROUS GLUCONATE`, year `1987`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1395
+- **en:E580** -> JECFA 2769 (`MAGNESIUM GLUCONATE`, year `1998`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2769
+- **en:E585** -> JECFA 1497 (`FERROUS LACTATE`, year `1989`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1497
+- **en:E620** -> JECFA 668 (`L-GLUTAMIC ACID`, year `2004`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/668
+- **en:E621** -> JECFA 2257 (`MONOSODIUM L-GLUTAMATE`, year `1987`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2257
+- **en:E622** -> JECFA 4073 (`MONOPOTASSIUM L-GLUTAMATE`, year `1987`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4073
+- **en:E626** -> JECFA 862 (`5'-GUANYLIC ACID`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/862
+- **en:E627** -> JECFA 822 (`DISODIUM 5'-GUANYLATE`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/822
+- **en:E628** -> JECFA 1801 (`DIPOTASSIUM 5'-GUANYLATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1801
+- **en:E629** -> JECFA 1527 (`CALCIUM 5'-GUANYLATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1527
+- **en:E630** -> JECFA 566 (`5'-INOSINIC ACID`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/566
+- **en:E631** -> JECFA 2512 (`DISODIUM 5'-INOSINATE`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2512
+- **en:E632** -> JECFA 1803 (`DIPOTASSIUM 5'-INOSINATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1803
+- **en:E633** -> JECFA 83 (`CALCIUM 5'-INOSINATE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/83
+- **en:E634** -> JECFA 2165 (`CALCIUM 5'-RIBONUCLEOTIDES`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2165
+- **en:E635** -> JECFA 4140 (`DISODIUM 5'-RIBONUCLEOTIDES`, year `1974`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4140
+- **en:E636** -> JECFA 2915 (`MALTOL`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2915
+- **en:E637** -> JECFA 4705 (`ETHYL MALTOL`, year `2005`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4705
+- **en:E900a** -> JECFA 2755 (`POLYDIMETHYLSILOXANE`, year `2011`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2755
+- **en:E901** -> JECFA 168 (`BEESWAX`, year `2005`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/168
+- **en:E902** -> JECFA 1401 (`CANDELILLA WAX`, year `2005`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1401
+- **en:E903** -> JECFA 939 (`CARNAUBA WAX`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/939
+- **en:E904** -> JECFA 1749 (`SHELLAC, BLEACHED`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1749
+- **en:E905a** -> JECFA 2803 (`MINERAL OIL`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2803
+- **en:E905d** -> JECFA 4641 (`MINERAL OIL (high viscosity)`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4641
+- **en:E905f** -> JECFA 3896 (`MINERAL OIL (medium- and low-viscosity, Class II)`, year `2009` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3896
+- **en:E905g** -> JECFA 3997 (`MINERAL OIL (medium- and low-viscosity, Class III)`, year `2009` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3997
+- **en:E907** -> JECFA 722 (`HYDROGENATED POLY-1-DECENE`, year `2001`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/722
+- **en:E916** -> JECFA 887 (`CALCIUM IODATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/887
+- **en:E917** -> JECFA 2776 (`POTASSIUM IODATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2776
+- **en:E922** -> JECFA 3683 (`POTASSIUM PERSULFATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3683
+- **en:E923** -> JECFA 2150 (`AMMONIUM PERSULFATE`, year `1965`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2150
+- **en:E924a** -> JECFA 4265 (`POTASSIUM BROMATE`, year `1995`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4265
+- **en:E925** -> JECFA 552 (`CHLORINE`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/552
+- **en:E926** -> JECFA 1422 (`CHLORINE DIOXIDE`, year `1963`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1422
+- **en:E927a** -> JECFA 538 (`AZODICARBONAMIDE`, year `1965` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/538
+- **en:E928** -> JECFA 171 (`BENZOYL PEROXIDE`, year `2004`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/171
+- **en:E940** -> JECFA 647 (`DICHLORODIFLUOROMETHANE`, year `1975`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/647
+- **en:E950** -> JECFA 926 (`ACESULFAME POTASSIUM`, year `1990`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/926
+- **en:E951** -> JECFA 62 (`ASPARTAME`, year `2023`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/62
+- **en:E952(ii)** -> JECFA 837 (`CALCIUM CYCLAMATE`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/837
+- **en:E953** -> JECFA 1289 (`ISOMALT`, year `1985`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1289
+- **en:E954(ii)** -> JECFA 1724 (`CALCIUM SACCHARIN`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1724
+- **en:E954(iii)** -> JECFA 980 (`POTASSIUM SACCHARIN`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/980
+- **en:E955** -> JECFA 2340 (`SUCRALOSE`, year `1990`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2340
+- **en:E956** -> JECFA 1160 (`ALITAME`, year `2002`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1160
+- **en:E957** -> JECFA 4169 (`THAUMATIN`, year `2025`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4169
+- **en:E959** -> JECFA 6609 (`Neohesperidin Dihydrochalcone`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6609
+- **en:E960** -> JECFA 267 (`STEVIOL GLYCOSIDES`, year `2026`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/267
+- **en:E961** -> JECFA 5107 (`NEOTAME`, year `2003`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/5107
+- **en:E962** -> JECFA 1849 (`ASPARTAME-ACESULFAME salt`, year `2000`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1849
+- **en:E965(i)** -> JECFA 4276 (`MALTITOL`, year `1993`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4276
+- **en:E965(ii)** -> JECFA 4277 (`MALTITOL SYRUP`, year `1997`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4277
+- **en:E966** -> JECFA 3084 (`LACTITOL`, year `1983`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3084
+- **en:E967** -> JECFA 2620 (`XYLITOL`, year `1983`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2620
+- **en:E999(i)** -> JECFA 4831 (`QUILLAIA EXTRACT (Type 1)`, year `2005`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4831
+- **en:E999(ii)** -> JECFA 4832 (`QUILLAIA EXTRACT (Type 2)`, year `2005` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4832
+- **en:E1000** -> JECFA 1950 (`CHOLIC ACID`, year `1973`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1950
+- **en:E1001** -> JECFA 1951 (`CHOLINE salts`, year `1971`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1951
+- **en:E1105** -> JECFA 3398 (`LYSOZYME HYDROCHLORIDE`, year `1992`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3398
+- **en:E1200** -> JECFA 2754 (`POLYDEXTROSES`, year `1987`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2754
+- **en:E1201** -> JECFA 4938 (`POLYVINYLPYRROLIDONE`, year `1986`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4938
+- **en:E1202** -> JECFA 919 (`Insoluble POLYVINYLPYRROLIDONE`, year `1983`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/919
+- **en:E1203** -> JECFA 4829 (`POLYVINYL ALCOHOL`, year `2003` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4829
+- **en:E1204** -> JECFA 4523 (`PULLULAN`, year `2011`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/4523
+- **en:E1205** -> JECFA 6474 (`BASIC METHACRYLATE COPOLYMER`, year `2018`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6474
+- **en:E1206** -> JECFA 6472 (`NEUTRAL METHACRYLATE COPOLYMER`, year `2018` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/6472
+- **en:E1403** -> JECFA 273 (`BLEACHED STARCH`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/273
+- **en:E1410** -> JECFA 2816 (`MONOSTARCH PHOSPHATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2816
+- **en:E1411** -> JECFA 2822 (`DISTARCH GLYCEROL`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2822
+- **en:E1412** -> JECFA 3281 (`DISTARCH PHOSPHATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3281
+- **en:E1413** -> JECFA 1068 (`PHOSPHATED DISTARCH PHOSPHATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1068
+- **en:E1414** -> JECFA 1765 (`ACETYLATED DISTARCH PHOSPHATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1765
+- **en:E1422** -> JECFA 78 (`ACETYLATED DISTARCH ADIPATE`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/78
+- **en:E1423** -> JECFA 79 (`ACETYLATED DISTARCH GLYCEROL`, year `1982`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/79
+- **en:E1440** -> JECFA 3694 (`HYDROXYPROPYL STARCH`, year `1982` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3694
+- **en:E1503** -> JECFA 96 (`CASTOR oil`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/96
+- **en:E1505** -> JECFA 3286 (`TRIETHYL CITRATE`, year `1999` (latest meeting was specs-only)): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3286
+- **en:E1518** -> JECFA 3893 (`TRIACETIN`, year `2002`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3893
+- **en:E1521** -> JECFA 212 (`POLYETHYLENE GLYCOLS`, year `1979`): https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/212
