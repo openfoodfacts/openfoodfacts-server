@@ -1,0 +1,80 @@
+
+{
+  "schema_version": "0.2",
+  "status": "pilot",
+  "issue": 14957,
+  "nutrient": "iron",
+  "unit": "mg/day",
+  "description": "Dietary iron reference intakes by age, sex and physiological stage, separate from food labeling daily values.",
+  "recommendations": [
+    {
+      "country": "US",
+      "authority": "Food and Nutrition Board",
+      "reference_year": 2001,
+      "reference_type": "RDA",
+      "source": "https://ods.od.nih.gov/factsheets/iron-HealthProfessional/",
+      "age_unit": "years",
+      "values": [
+        {"age_min": 1, "age_max": 3, "male": 7, "female": 7},
+        {"age_min": 4, "age_max": 8, "male": 10, "female": 10},
+        {"age_min": 9, "age_max": 13, "male": 8, "female": 8},
+        {"age_min": 14, "age_max": 18, "male": 11, "female": 15, "pregnancy": 27, "lactation": 10},
+        {"age_min": 19, "age_max": 50, "male": 8, "female": 18, "pregnancy": 27, "lactation": 9},
+        {"age_min": 51, "age_max": null, "male": 8, "female": 8}
+      ]
+    },
+    {
+      "country": "IN",
+      "authority": "ICMR-NIN",
+      "reference_year": 2020,
+      "reference_type": "RDA",
+      "source": "https://www.fssai.gov.in/upload/advisories/2021/08/6109077a384adDirection_RDA_02_08_2021.pdf",
+      "age_unit": "years",
+      "values": [
+        {"age_min": 1, "age_max": 3, "male": 8, "female": 8},
+        {"age_min": 4, "age_max": 6, "male": 11, "female": 11},
+        {"age_min": 7, "age_max": 9, "male": 15, "female": 15},
+        {"age_min": 10, "age_max": 12, "male": 16, "female": 28},
+        {"age_min": 13, "age_max": 15, "male": 22, "female": 30},
+        {"age_min": 16, "age_max": 18, "male": 26, "female": 32},
+        {"group": "adult_men", "male": 19},
+        {"group": "women_of_reproductive_age", "female": 29},
+        {"group": "pregnant_women", "pregnancy": 27},
+        {"group": "lactating_women", "lactation": 23}
+      ]
+    },
+    {
+      "region": "EU",
+      "authority": "EFSA",
+      "reference_year": 2015,
+      "reference_type": "PRI",
+      "source": "https://doi.org/10.2903/j.efsa.2015.4254",
+      "age_unit": "years",
+      "values": [
+        {"age_min": 1, "age_max": 6, "male": 7, "female": 7},
+        {"age_min": 7, "age_max": 11, "male": 11, "female": 11},
+        {"age_min": 12, "age_max": 17, "male": 11, "female": 13},
+        {
+          "age_min": 18,
+          "age_max": null,
+          "male": 11,
+          "female_premenopausal": 16,
+          "female_postmenopausal": 11,
+          "pregnancy": 16,
+          "lactation": 16
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Reference values apply to healthy populations.",
+    "RDA means Recommended Dietary Allowance.",
+    "PRI means Population Reference Intake.",
+    "Regional guidelines differ in methodology and assumed iron bioavailability.",
+    "Menopausal status must not be inferred solely from age.",
+    "Missing values must not be interpreted as zero.",
+    "Infant recommendations are outside the current pilot scope.",
+    "These values are not individual medical or supplementation advice.",
+    "Existing food labeling daily values must remain unchanged."
+  ]
+}
