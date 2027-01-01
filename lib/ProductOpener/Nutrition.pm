@@ -342,15 +342,18 @@ my %per_priority = (
 	_default => 5,
 );
 
+sub get_source_priority ($source) {
+	return $source_priority{usda} if $source =~ /^(?:database|label)-/;
+	return $source_priority{$source} // $source_priority{_default};
+}
+
 sub sort_sets_by_priority ($input_sets_ref) {
 
 	@$input_sets_ref =
 
 		sort {
-		my $source_a
-			= defined $source_priority{$a->{source}} ? $source_priority{$a->{source}} : $source_priority{_default};
-		my $source_b
-			= defined $source_priority{$b->{source}} ? $source_priority{$b->{source}} : $source_priority{_default};
+		my $source_a = get_source_priority($a->{source});
+		my $source_b = get_source_priority($b->{source});
 
 		my $per_a = defined $per_priority{$a->{per}} ? $per_priority{$a->{per}} : $per_priority{_default};
 		my $per_b = defined $per_priority{$b->{per}} ? $per_priority{$b->{per}} : $per_priority{_default};

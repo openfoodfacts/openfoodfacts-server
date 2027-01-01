@@ -13,7 +13,9 @@ use Log::Any::Adapter 'TAP';
 use CGI qw/Delete param/;
 
 use ProductOpener::Products qw/:all/;
+use ProductOpener::Config qw/%server_options/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::Users qw/$Org_id/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
@@ -525,5 +527,39 @@ is(
 );
 is(product_titleid({code => '7290098414916', product_name => 'a' x 199, brands => 'bb'}),
 	'a' x 199, 'trailing hyphen after truncation is stripped from titleid');
+
+# Test the default source for the organization, with and without the org- prefix
+{
+	my $prev_producers_platform = $server_options{producers_platform};
+	my $prev_org_id = $Org_id;
+	$Org_id = undef;
+
+	$server_options{producers_platform} = 1;
+	foreach my $test_ref (
+		[undef, "manufacturer"],
+		["some-company", "manufacturer"],
+		["org-some-company", "manufacturer"],
+		["some-database-company", "manufacturer"],
+		["database-usda", "database-usda"],
+		["org-database-usda", "database-usda"],
+		["label-some-label", "label-some-label"],
+		["org-label-some-label", "label-some-label"],
+		["user-some-user", "packaging"],
+		)
+	{
+		my ($org_id, $expected_source) = @$test_ref;
+		is(get_source_for_site_and_org($org_id),
+			$expected_source, "source on the producers platform for org " . ($org_id // "undef"));
+	}
+
+	$Org_id = "database-usda";
+	is(get_source_for_site_and_org(), "database-usda", "source for the current organization");
+
+	$server_options{producers_platform} = 0;
+	is(get_source_for_site_and_org("database-usda"), "packaging", "source on the public platform");
+
+	$server_options{producers_platform} = $prev_producers_platform;
+	$Org_id = $prev_org_id;
+}
 
 done_testing();
