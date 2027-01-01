@@ -6197,6 +6197,14 @@ sub _encode_for_inline_js ($value) {
 	return _escape_inline_js($json->encode($value // ''));
 }
 
+# Return HTML text for a tooltip. Undo only the product form's quote substitution
+# so other entity-like text in the name stays literal.
+sub _encode_tooltip_product_name ($name) {
+	return undef if !defined $name;
+	$name =~ s/&quot;/"/g;
+	return encode_entities($name, '<>&"');
+}
+
 # Encode a plain-text label (graph title, axis title, category, series name) for a
 # Highcharts text option that is embedded in an inline <script> element.
 # Highcharts parses HTML markup in text options, so markup characters must be encoded as
@@ -6357,10 +6365,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		# product_name is inserted into the HTML tooltip (useHTML: true), so markup
 		# characters must be escaped. img is intentional HTML and must stay untouched.
-		$data{product_name}
-			= defined $product_ref->{product_name}
-			? encode_entities($product_ref->{product_name}, '<>&"')
-			: undef;
+		$data{product_name} = _encode_tooltip_product_name($product_ref->{product_name});
 		$data{url} = $request_ref->{formatted_subdomain} . product_url($product_ref->{code});
 		$data{img} = display_image($product_ref, "front", $request_ref->{lc}, $thumb_size);
 
