@@ -1773,9 +1773,9 @@ sub compute_environmental_score_packaging_adjustment ($product_ref) {
 				# For aluminium, we need to differentiate heavy and light aluminium based on the shape
 				if ($packaging_ref->{material} eq "en:aluminium") {
 
-					my $weight = "thin";
+					my $weight = "light";
 
-					if (defined $packaging_ref->{shape}) {
+					if (defined $packaging_ref->{shape} && $packaging_ref->{shape} ne "en:unknown") {
 						$weight = get_inherited_property("packaging_shapes", $packaging_ref->{shape}, "weight:en");
 						$log->debug("aluminium", {weight => $weight, shape => $packaging_ref->{shape}})
 							if $log->is_debug();
