@@ -309,7 +309,7 @@ jobs:
           cd ${{ matrix.env }} && \
           make prune
 
-    - uses: basos9/grafana-annotation-action@0b97c65550aa3d1ac30082aae76095e153e951b4 # v1.1.0
+    - uses: basos9/grafana-annotation-action@916856df43f4445dea4db1c32e0eb62f964645a0 # v1.2
       if: ${{ always() }}
       with:
         apiHost: https://grafana.openfoodfacts.org
