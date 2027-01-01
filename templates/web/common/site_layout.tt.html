@@ -264,6 +264,9 @@
 					[% END %]
 				</nav>
 			</div>
+			[%- IF active_org_name.defined # only on the producers platform, see get_active_org_name() %]
+			<div id="active_organization">[% lang('active_organization') %][% sep %]: <strong dir="auto">[% active_org_name | html %]</strong></div>
+			[%- END %]
 		</div>
 
 	[% offcanvasposition = 'left' %]

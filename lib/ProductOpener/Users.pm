@@ -58,6 +58,7 @@ BEGIN {
 		&process_user_form
 		&check_edit_owner
 		&set_owner_id
+		&get_active_org_name
 
 		&init_user
 
@@ -2263,6 +2264,49 @@ sub set_owner_id ($request_ref) {
 	}
 
 	return;
+}
+
+=head2 get_active_org_name ()
+
+Returns the name of the organization that the current request is acting for on the producers platform,
+so that it can be displayed on every page.
+
+It is based on $Owner_id, which is the value used to select the products to display and edit,
+so it also reflects the organization that a pro moderator has switched to.
+($Org{name} can't be used, as set_owner_id() does not load the profile of that organization.)
+
+=head3 Return values
+
+The name of the organization, or its owner id (e.g. "org-database-usda") if it has no name or no matching profile.
+
+undef if there is no active organization: on the public platform, for users that are not logged in
+or that do not have an organization, and for pro moderators viewing a user or all products.
+
+The value is not escaped.
+
+=cut
+
+sub get_active_org_name () {
+
+	if ((not defined $Owner_id) or ($Owner_id !~ /^org-(.+)$/)) {
+		return;
+	}
+
+	my $org_id = $1;
+	my $org_ref = retrieve_org($org_id);
+
+	# retrieve_org() normalizes the id (e.g. "ACME" -> "acme"), but products are selected with the exact $Owner_id:
+	# do not display the name of an organization if its products are not the ones that are selected
+	if (    (defined $org_ref)
+		and (defined $org_ref->{org_id})
+		and ($org_ref->{org_id} eq $org_id)
+		and (defined $org_ref->{name})
+		and ($org_ref->{name} ne ""))
+	{
+		return $org_ref->{name};
+	}
+
+	return $Owner_id;
 }
 
 sub check_session ($user_id, $user_session) {
