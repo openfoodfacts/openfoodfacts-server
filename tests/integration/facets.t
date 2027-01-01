@@ -412,6 +412,7 @@ my $tests_ref = [
 		method => 'GET',
 		path => '/api/v3/tag/categories/en:canned-carrots?activate_knowledge_panel_related_categories=1',
 		expected_status_code => 200,
+		validate_openapi => {path_template => '/api/v3/tag/{tagtype}/{tag_or_tagid}'},
 	},
 	# packager code knowledge panel: name, address and link to the location
 	{
@@ -573,6 +574,7 @@ my $tests_ref = [
 		method => 'GET',
 		path => '/api/v3/tag/additives/e250',
 		expected_status_code => 200,
+		validate_openapi => {path_template => '/api/v3/tag/{tagtype}/{tag_or_tagid}'},
 	},
 	{
 		test_case => 'api-v3-tag-additive-e330-additive-facts-panel',
@@ -585,6 +587,7 @@ my $tests_ref = [
 		method => 'GET',
 		path => '/api/v3/tag/additives/e100?lc=fr',
 		expected_status_code => 200,
+		validate_openapi => {path_template => '/api/v3/tag/{tagtype}/{tag_or_tagid}'},
 	},
 	{
 		test_case => 'api-v3-tag-additive-e120-additive-facts-panel',
