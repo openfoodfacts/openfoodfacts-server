@@ -4,12 +4,18 @@
 NOTE: this file is copied to ref-docker-commands.md at documentation build time
 -->
 
-See also [Docker best practice at Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-infrastructure/docker/)
+See also [Docker best practice at Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-infrastructure/explanation/docker/#best-practice-for-docker-containers)
 
 The docker/ directory contains `docker compose` overrides for running Product Opener on [Docker](https://docker.com).
 The main docker compose file [`docker-compose.yml`](../docker-compose.yml) is located in the root of the repository.
 
 The step-by-step guide to setup the Product Opener using Docker is available on [dev environment quick start guide](../docs/dev/how-to-quick-start-guide.md).
+
+## Reproducible Builds
+
+Product Opener uses [`cpm`](https://github.com/skaji/cpm) to install Perl dependencies and [`Carton`](https://metacpan.org/pod/Carton) (`cpanfile.snapshot`) as a lockfile for reproducible builds. `cpm` auto-loads `cpanfile.snapshot` when present (no ARGV, via `Carton::Snapshot` / `--snapshot`), using it as the primary resolver with a `MetaCPAN` fallback; `Carton::Snapshot` is kept only to *write* the snapshot because `cpm` cannot create snapshots; the script writes it from cpm's installed metadata without running the slow `carton install`.
+
+For details on generating and updating the lockfile, see [how to generate cpanfile.snapshot](../docs/dev/how-to-generate-cpanfile-snapshot.md). To regenerate it, run `make generate_cpanfile_snapshot`.
 
 ## Makefile targets
 

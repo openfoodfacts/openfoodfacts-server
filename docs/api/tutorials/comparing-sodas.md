@@ -30,7 +30,7 @@ In this case:
 
 The current version number of the Open Food Facts API is v3.6.
 
-[https://us.openfoodfacts.org/api/v3](https://us.openfoodfacts.org/api/v3)
+`https://us.openfoodfacts.org/api/v3`
 
 ---
 
@@ -38,7 +38,7 @@ The current version number of the Open Food Facts API is v3.6.
 
 After the version number, the word "product", followed by its barcode must be added:
 
-[https://us.openfoodfacts.org/api/v3/product/](https://us.openfoodfacts.org/api/v3/product/)
+`https://us.openfoodfacts.org/api/v3/product/`
 
 The app will provide Anna with information about additives, sugars and nutriscore of different types of colas, to help her make her purchase decision.
 

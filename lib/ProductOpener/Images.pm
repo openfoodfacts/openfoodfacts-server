@@ -1021,7 +1021,10 @@ sub process_image_upload_using_filehandle ($product_ref, $filehandle, $user_id, 
 
 	my $file_size = -s $filehandle;
 
-	if (($file_size > 0) and (defined $images_ref->{$file_size})) {
+	if (    ($file_size > 0)
+		and (defined $images_ref->{$file_size})
+		and (deep_exists($product_ref, "images", "uploaded", $images_ref->{$file_size})))
+	{
 		$log->debug(
 			"we have already received an image with the same size",
 			{file_size => $file_size, imgid => $images_ref->{$file_size}}

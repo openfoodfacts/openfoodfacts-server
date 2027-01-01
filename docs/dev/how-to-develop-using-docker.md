@@ -142,7 +142,7 @@ To automate the live reload on code changes, you can install the Python package 
 ```
 pip3 install when-changed
 when-changed -r docker/ docker-compose.yml .env -c "make restart"                                         # restart backend container on compose changes
-when-changed -r lib/ -r docker/ docker-compose.yml -c "docker compose backend restart" # restart Apache on code changes
+when-changed -r lib/ -r docker/ docker-compose.yml -c "docker compose restart backend" # restart Apache on code changes
 when-changed -r html/ Dockerfile Dockerfile.frontend package.json -c "make up" # rebuild containers on asset or Dockerfile changes
 ```
 
@@ -198,7 +198,7 @@ stateDiagram-v2
 
 **Important:** Note that when you change environment variables, a restart of docker containers is not sufficient. You must destroy and re-create the container.
 The best way to do it, most of the time, is `docker compose down && docker compose up -d`
-(you can also destroy individual container with `docker compose rm -sf <service_name> && docker compose ud -d <service_name>`)
+(you can also destroy individual container with `docker compose rm -sf <service_name> && docker compose up -d <service_name>`)
 
 ## Managing multiple deployments
 
