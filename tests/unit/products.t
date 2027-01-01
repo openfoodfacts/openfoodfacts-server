@@ -399,6 +399,30 @@ is(
 	"don't add trailing dash when brands and quantity are empty"
 );
 
+is(
+	product_name_brand_quantity(
+		{
+			brands => '',
+			product_name => 'Coca-Cola 330 ml',
+			quantity => '330 ml',
+		}
+	),
+	'Coca-Cola 330 ml',
+	"don't append a quantity already present in the product name"
+);
+
+is(
+	product_name_brand_quantity(
+		{
+			brands => '',
+			product_name => 'Test Product',
+			quantity => '   ',
+		}
+	),
+	'Test Product',
+	"don't append a quantity that has no searchable characters"
+);
+
 is(product_id_from_path("$BASE_DIRS{PRODUCTS}/123/456/789/product"), "123456789");
 
 # Test is_valid_code()
