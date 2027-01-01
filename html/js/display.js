@@ -62,6 +62,22 @@ function onLoad() {
             button.style.display = 'none';
         }
     });
+
+    const searchWrappers = document.querySelectorAll('.header-search-input-wrapper');
+
+    searchWrappers.forEach(function (wrapper) {
+        const input = wrapper.querySelector('input[name="search_terms"]');
+        const clearButton = wrapper.querySelector('.header-search-clear-btn');
+
+        if (!input || !clearButton) {
+            return;
+        }
+
+        clearButton.addEventListener('click', function () {
+            input.value = '';
+            input.focus();
+        });
+    });
 }
 
 let langData;
