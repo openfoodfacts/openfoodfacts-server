@@ -1465,6 +1465,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../how-to-automate-perl-dependency-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automated Dependency Updates (Future Enhancement)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to-debug-minion-import-and-export-tasks/" class="md-nav__link">
         
   
@@ -1557,6 +1585,34 @@
     
   
     How to use WebComponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-generate-cpanfile-snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Generate cpanfile.snapshot
   
 
     
@@ -2309,6 +2365,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reproducible-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible Builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#makefile-targets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2371,6 +2438,34 @@
     
   
     Reference Perl code documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducible-perl-builds-implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducible Perl Builds - Implementation Summary
   
 
     
@@ -2500,6 +2595,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reproducible-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible Builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#makefile-targets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2544,6 +2650,9 @@ NOTE: this file is copied to ref-docker-commands.md at documentation build time
 <p>The docker/ directory contains <code>docker compose</code> overrides for running Product Opener on <a href="https://docker.com">Docker</a>.
 The main docker compose file <a href="../docker-compose.yml"><code>docker-compose.yml</code></a> is located in the root of the repository.</p>
 <p>The step-by-step guide to setup the Product Opener using Docker is available on <a href="/how-to-quick-start-guide.md">dev environment quick start guide</a>.</p>
+<h2 id="reproducible-builds">Reproducible Builds<a class="headerlink" href="#reproducible-builds" title="Permanent link">#</a></h2>
+<p>Product Opener uses <a href="https://github.com/skaji/cpm"><code>cpm</code></a> to install Perl dependencies and <a href="https://metacpan.org/pod/Carton"><code>Carton</code></a> (<code>cpanfile.snapshot</code>) as a lockfile for reproducible builds. <code>cpm</code> auto-loads <code>cpanfile.snapshot</code> when present (no ARGV, via <code>Carton::Snapshot</code> / <code>--snapshot</code>), using it as the primary resolver with a <code>MetaCPAN</code> fallback; <code>Carton::Snapshot</code> is kept only to <em>write</em> the snapshot because <code>cpm</code> cannot create snapshots; the script writes it from cpm's installed metadata without running the slow <code>carton install</code>.</p>
+<p>For details on generating and updating the lockfile, see <a href="/how-to-generate-cpanfile-snapshot.md">how to generate cpanfile.snapshot</a>. To regenerate it, run <code>make generate_cpanfile_snapshot</code>.</p>
 <h2 id="makefile-targets">Makefile targets<a class="headerlink" href="#makefile-targets" title="Permanent link">#</a></h2>
 <p>Makefile targets are handy for beginners to start the project and for some usual tasks.</p>
 <p>It's better though, as you progress, if you understand how things work and be able to use targeted docker compose commands.</p>
