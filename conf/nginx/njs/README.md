@@ -99,8 +99,9 @@ nginx needs the njs module (version 0.8 or later). The configuration is the same
 `include snippets/productopener-server.include;` (whose generic `/images/` location would match first).
 
 - Docker (`Dockerfile.frontend`, based on `nginx:stable`, which ships the `nginx-module-njs` package,
-  njs 1.0.2 with nginx 1.30.6 in October 2026). `load_module modules/ngx_http_js_module.so;` is added
-  to `/etc/nginx/nginx.conf` when building the image. `docker-compose.yml` mounts
+  njs 1.0.2 with nginx 1.30.6 in October 2026). `load_module modules/ngx_http_js_module.so;` is loaded
+  by `conf/nginx-docker/nginx.conf`, which `docker-compose.yml` mounts as `/etc/nginx/nginx.conf`
+  (it is also added to `/etc/nginx/nginx.conf` when building the image). `docker-compose.yml` mounts
   `conf.d/environmental_cost_label.conf`, `snippets/environmental-cost-label.include`
   and this directory in `/etc/nginx/njs`. `conf/nginx-docker/nginx.conf` includes the snippet.
   **The frontend image must be rebuilt**: an older image without the module fails to start with
