@@ -2,7 +2,7 @@ name: 🌐 Translations check
 
 on:
   pull_request:
-    paths: ["**.po", "**.pot", ".github/workflows/translation-check.yml"]
+    paths: ["**.po", "**.pot", "html/donate/**", ".github/scripts/validate_translations.py", ".github/workflows/translation-check.yml"]
     
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -28,19 +28,25 @@ jobs:
           scripts/check-translations.sh
 
       - name: Set up Python
+        if: ${{ !cancelled() }}
         uses: actions/setup-python@v7
         with:
           python-version: '3.x'
       
       - name: Run translation validation
         id: validation
+        if: ${{ !cancelled() }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          python .github/scripts/validate_translations.py > validation_report.md
+          git fetch --depth=1 origin "$BASE_REF"
+          TRANSLATIONS_BASE_REF=FETCH_HEAD python .github/scripts/validate_translations.py > validation_report.md
           echo "REPORT_FILE=validation_report.md" >> $GITHUB_OUTPUT
       
       - name: Find existing comment
         uses: peter-evans/find-comment@v4
         id: find-comment
+        if: ${{ !cancelled() }}
         with:
           issue-number: ${{ github.event.pull_request.number }}
           comment-author: 'github-actions[bot]'
@@ -48,6 +54,7 @@ jobs:
       
       - name: Create or update comment
         uses: peter-evans/create-or-update-comment@v5
+        if: ${{ !cancelled() }}
         continue-on-error: true
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}

@@ -1,0 +1,14 @@
+{
+   "api_call" : {
+      "body" : null,
+      "content-type" : null,
+      "method" : "GET",
+      "parameters" : {
+         "action" : "process",
+         "fields" : "code",
+         "json" : "1",
+         "sugars_100g" : ">8,<10"
+      },
+      "path" : "/cgi/search.pl"
+   }
+}

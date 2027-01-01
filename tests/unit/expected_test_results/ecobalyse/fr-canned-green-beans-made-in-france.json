@@ -1,0 +1,312 @@
+{
+   "categories" : "légumes en conserve",
+   "categories_hierarchy" : [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:canned-foods",
+      "en:vegetables-based-foods",
+      "en:canned-plant-based-foods",
+      "en:processed-vegetables",
+      "en:canned-vegetables"
+   ],
+   "categories_lc" : "fr",
+   "categories_tags" : [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:canned-foods",
+      "en:vegetables-based-foods",
+      "en:canned-plant-based-foods",
+      "en:processed-vegetables",
+      "en:canned-vegetables"
+   ],
+   "environmental_impact" : {
+      "ecobalyse_input" : {
+         "assembly_country" : {
+            "countries" : [
+               "en:france"
+            ],
+            "ecobalyse_country" : "FR",
+            "source" : "labels"
+         },
+         "distribution" : "ambient",
+         "ingredients" : [
+            {
+               "ecobalyse_name" : "Haricots verts FR",
+               "id" : "57554a46-e732-58e0-913a-236a55091e1a",
+               "mass" : 266.666666666667,
+               "name" : "haricots verts",
+               "origin_country" : "FR"
+            },
+            {
+               "ecobalyse_name" : "Eau du robinet UE -2025-",
+               "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6",
+               "mass" : 66.6666666666667,
+               "name" : "eau"
+            },
+            {
+               "ecobalyse_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+               "id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+               "mass" : 66.6666666666666,
+               "name" : "sel"
+            }
+         ],
+         "ingredients_coverage_percent" : 100,
+         "ingredients_total_mass" : 400,
+         "packaging" : [
+            {
+               "category" : "en:canned-foods",
+               "id" : "46d3c67f-19c4-46a2-9bcc-81dbcfb4ec33",
+               "name" : "Chestnut cream or canned, 370g | Packaging System, Proxy Pack, Glass {FR} U",
+               "name_fr" : "Pot en verre pour crème de marrons - 370g - Proxy"
+            }
+         ],
+         "reference_quantity" : 400,
+         "reference_quantity_source" : "product_quantity",
+         "reference_quantity_unit" : "g",
+         "transformations" : [
+            {
+               "country" : "FR",
+               "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283",
+               "name" : "Canning",
+               "name_fr" : "Mise en conserve"
+            }
+         ]
+      },
+      "ecobalyse_request" : {
+         "data" : {
+            "assembly" : {
+               "country" : "FR"
+            },
+            "components" : [
+               {
+                  "elements" : [
+                     {
+                        "amount" : 0.266667,
+                        "material" : {
+                           "country" : "FR",
+                           "id" : "57554a46-e732-58e0-913a-236a55091e1a"
+                        },
+                        "transforms" : [
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
+                        ]
+                     }
+                  ],
+                  "name" : "haricots verts",
+                  "quantity" : 1
+               },
+               {
+                  "elements" : [
+                     {
+                        "amount" : 0.066667,
+                        "material" : {
+                           "id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
+                        },
+                        "transforms" : [
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
+                        ]
+                     }
+                  ],
+                  "name" : "eau",
+                  "quantity" : 1
+               },
+               {
+                  "elements" : [
+                     {
+                        "amount" : 0.066667,
+                        "material" : {
+                           "id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3"
+                        },
+                        "transforms" : [
+                           {
+                              "country" : "FR",
+                              "id" : "b797d2cc-1ecb-4fa0-b049-48b44a88e283"
+                           }
+                        ]
+                     }
+                  ],
+                  "name" : "sel",
+                  "quantity" : 1
+               }
+            ],
+            "consumptions" : [],
+            "distribution" : "29118025-efa0-47bb-94e2-f5ccba31a903",
+            "packagings" : [
+               {
+                  "amount" : 1,
+                  "processId" : "46d3c67f-19c4-46a2-9bcc-81dbcfb4ec33"
+               }
+            ],
+            "transportOptions" : {
+               "cooling" : false
+            }
+         },
+         "url" : "https://ecobalyse.beta.gouv.fr/api/food2/simulator"
+      },
+      "ecobalyse_response" : {
+         "complements" : {
+            "hedges" : -0.482667,
+            "plotSize" : -1.30667
+         },
+         "composition" : [
+            {
+               "complements" : {
+                  "hedges" : -0.482667,
+                  "plotSize" : -1.30667
+               },
+               "mass" : 0.266667,
+               "name" : "haricots verts",
+               "score" : {
+                  "complements" : -1.78934,
+                  "ecs" : 24.4587
+               }
+            },
+            {
+               "complements" : {},
+               "mass" : 0.066667,
+               "name" : "eau",
+               "score" : {
+                  "complements" : 0,
+                  "ecs" : 6.02991
+               }
+            },
+            {
+               "complements" : {},
+               "mass" : 0.066667,
+               "name" : "sel",
+               "score" : {
+                  "complements" : 0,
+                  "ecs" : 8.12044
+               }
+            }
+         ],
+         "productMass" : 0.400001,
+         "score" : {
+            "complements" : -1.78934,
+            "ecs" : 63.361
+         },
+         "stages" : {
+            "assembly" : 0,
+            "distribution" : 0.783903,
+            "endOfLife" : 0,
+            "materials" : 19.9828,
+            "packaging" : 17.24,
+            "transform" : 7.81602,
+            "transports" : 19.3275,
+            "usage" : 0
+         }
+      },
+      "ecs_per" : "100g",
+      "ecs_per_100g_or_100ml" : 15.84025,
+      "ecs_per_product" : 63.361
+   },
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_food_code" : "20061",
+         "ecobalyse_id" : "57554a46-e732-58e0-913a-236a55091e1a",
+         "ecobalyse_name" : "Haricots verts FR",
+         "id" : "en:green-bean",
+         "is_in_taxonomy" : 1,
+         "origins" : "en:france",
+         "percent_estimate" : 66.6666666666667,
+         "percent_max" : 100,
+         "percent_min" : 33.3333333333333,
+         "text" : "haricots verts",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "18066",
+         "ecobalyse_id" : "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6",
+         "ecobalyse_name" : "Eau du robinet UE -2025-",
+         "id" : "en:water",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 50,
+         "percent_min" : 0,
+         "text" : "eau",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "11058",
+         "ecobalyse_proxy_id" : "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+         "ecobalyse_proxy_name" : "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+         "id" : "en:salt",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 16.6666666666667,
+         "percent_max" : 33.3333333333333,
+         "percent_min" : 0,
+         "text" : "sel",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {},
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 3,
+   "ingredients_n_tags" : [
+      "3",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:green-bean",
+      "en:water",
+      "en:salt"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:green-bean",
+      "en:legume",
+      "en:pod-and-seed-vegetable",
+      "en:vegetable",
+      "en:water",
+      "en:salt"
+   ],
+   "ingredients_text" : "haricots verts origine France, eau, sel",
+   "ingredients_with_specified_percent_n" : 0,
+   "ingredients_with_specified_percent_sum" : 0,
+   "ingredients_with_unspecified_percent_n" : 3,
+   "ingredients_with_unspecified_percent_sum" : 100,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 3,
+   "labels" : "Fabriqué en France",
+   "labels_hierarchy" : [
+      "en:made-in-france"
+   ],
+   "labels_lc" : "fr",
+   "labels_tags" : [
+      "en:made-in-france"
+   ],
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:estimated-ingredients-with-product-opener",
+      "en:ecobalyse-reference-quantity-from-product-quantity",
+      "en:ecobalyse-ingredients-matched-between-90-and-100",
+      "en:ecobalyse-api-called",
+      "en:ecobalyse-api-success"
+   ],
+   "product_quantity" : 400,
+   "product_quantity_unit" : "g",
+   "quantity" : "400 g",
+   "testid" : "fr-canned-green-beans-made-in-france",
+   "unknown_ingredients_n" : 0
+}
