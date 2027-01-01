@@ -13,10 +13,11 @@ Features:
 
 import argparse
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional
 
 # ANSI Colors
 RESET = "\033[0m"
@@ -29,6 +30,10 @@ BLUE = "\033[1;34m"
 MAGENTA = "\033[1;35m"
 CYAN = "\033[1;36m"
 WHITE = "\033[1;37m"
+
+# yath emits one synthetic testcase per testsuite for teardown time. It is not a
+# real test, so it must not be counted in the summary.
+SYNTHETIC_TEARDOWN_NAME = "Tear down."
 
 
 class TestCaseResult:
@@ -71,6 +76,8 @@ def parse_junit_xml(xml_file: Path) -> List[TestCaseResult]:
 
     for testcase in root.findall(".//testcase"):
         name = testcase.get("name", "Unknown test")
+        if name == SYNTHETIC_TEARDOWN_NAME:
+            continue
         classname = testcase.get("classname", "")
         time_str = testcase.get("time", "0.0")
         try:
@@ -119,7 +126,15 @@ def build_summary(junit_dir: Path, test_type: str, group: Optional[str]) -> Test
     if not junit_dir.exists():
         return summary
 
-    for xml_file in sorted(junit_dir.glob("*.xml")):
+    if group:
+        # CI writes one JUnit file per shard. Restrict to that file so stale
+        # results from another run in the same directory cannot leak in.
+        xml_file = junit_dir / f"junit_group_{group}.xml"
+        xml_files = [xml_file] if xml_file.exists() else []
+    else:
+        xml_files = sorted(junit_dir.glob("*.xml"))
+
+    for xml_file in xml_files:
         cases = parse_junit_xml(xml_file)
         for c in cases:
             summary.cases.append(c)
@@ -189,7 +204,6 @@ def write_github_summary(summary: TestSummary):
 
     total_failures = summary.failed + summary.errors
     badge_status = "PASSED" if total_failures == 0 and summary.total > 0 else ("FAILED" if total_failures > 0 else "EMPTY")
-    badge_color = "success" if badge_status == "PASSED" else "critical"
 
     lines = [
         f"### 📊 {summary.title} Results",
@@ -236,11 +250,33 @@ def write_github_summary(summary: TestSummary):
         print(f"{YELLOW}⚠️  Warning: Unable to write to GITHUB_STEP_SUMMARY: {e}{RESET}")
 
 
+def build_test_file_map(test_type: str) -> Dict[str, str]:
+    """Map yath JUnit class names back to test file paths.
+
+    Test2::Harness::Renderer::JUnit replaces runs of characters outside
+    [-:_A-Za-z0-9] with an underscore when building a testsuite name, so
+    reversing the conversion requires matching against the real test files.
+    """
+    repo_root = Path(__file__).resolve().parent.parent
+    tests_root = repo_root / "tests" / test_type.lower()
+    if not tests_root.is_dir():
+        return {}
+
+    test_files = {}
+    for path in sorted(tests_root.rglob("*.t")):
+        relative_path = path.relative_to(repo_root).as_posix()
+        classname = re.sub(r"[^-:_A-Za-z0-9]+", "_", relative_path)
+        test_files[classname] = relative_path
+    return test_files
+
+
 def emit_github_annotations(summary: TestSummary):
-    """Emit ::error and ::warning workflow commands for failed tests."""
+    """Emit ::error workflow commands for failed tests."""
+    test_file_map = build_test_file_map(summary.test_type)
     for c in summary.cases:
         if c.status in ("failed", "error"):
-            file_param = f"file={c.classname}," if c.classname else ""
+            test_file = test_file_map.get(c.classname)
+            file_param = f"file={test_file}," if test_file else ""
             msg = (c.message or f"Test '{c.name}' failed").replace("\n", " ")
             print(f"::error {file_param}title=Test Failed: {c.name}::{msg}")
 
