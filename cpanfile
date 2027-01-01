@@ -133,7 +133,7 @@ requires 'Unicode::GCString';
 requires 'Net::CIDR'; # libnet-cidr-perl
 
 # OpenTelemetry
-requires 'Punk::OpenTelemetry', '== 0.08';
+requires 'Punk::OpenTelemetry', '== 0.11';
 
 on 'test' => sub {
   requires 'Test2::V0';
