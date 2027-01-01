@@ -17,6 +17,7 @@ use ProductOpener::HTTP qw/request_param/;
 use ProductOpener::Tags qw/build_tags_taxonomy build_all_taxonomies/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Text qw(get_decimal_formatter get_percent_formatter);
+use ProductOpener::Texts qw(%texts);
 
 my ($test_id, $test_dir, $expected_result_dir, $update_expected_results) = (init_expected_results(__FILE__));
 
@@ -419,6 +420,57 @@ my @display_tests = (
 				link => "/facets/categories/en:spreads"
 			}
 		]
+	],
+	[
+		"nutrition-facts-table-many-decimals",
+		{
+			nutrition_data => "on",
+			serving_size => "100g",
+			serving_quantity => 100,
+			nutrition_data_per => "100g",
+			product_type => "food",
+			code => "0000109165809",
+			id => "0000109165809",
+			categories => "",
+			categories_tags => [],
+			nutrition => {
+				aggregated_set => {
+					nutrients => {
+						carbohydrates => {
+							unit => "g",
+							value => 16.66666666667
+						},
+						energy => {
+							unit => "kJ",
+							value => 102.3456
+						},
+						"energy-kcal" => {
+							unit => "kcal",
+							value => 24.46309751434
+						},
+						fat => {
+							unit => "g",
+							value => 0.04333333333
+						},
+						proteins => {
+							unit => "g",
+							value => 1.333333
+						},
+						salt => {
+							unit => "g",
+							value => 0.133333333333333
+						},
+						calcium => {
+							unit => "g",
+							value => 0.0000123,
+							source => "packaging"
+						},
+					},
+					preparation => "as_sold",
+					per => "100g"
+				}
+			}
+		}
 	]
 );
 
@@ -552,6 +604,58 @@ compare_to_expected_results(
 );
 
 $lc = 'en';
+
+# verify nutrition value rounding across additional locales (ar, fr)
+{
+	my $rounding_product_ref = {
+		nutrition_data => "on",
+		nutrition_data_per => "100g",
+		product_type => "food",
+		code => "0000109165809",
+		id => "0000109165809",
+		nutrition => {
+			aggregated_set => {
+				nutrients => {
+					energy => {unit => "kJ", value => 1234.5678},
+					"energy-kcal" => {unit => "kcal", value => 295},
+					fat => {unit => "g", value => 0.04333333333},
+					"saturated-fat" => {unit => "g", value => 0.0012},
+					carbohydrates => {unit => "g", value => 16.66666666667},
+					sugars => {unit => "g", value => 0.293362222222222},
+					fiber => {unit => "g", value => 12.34},
+					proteins => {unit => "g", value => 0.104672555555556},
+					salt => {unit => "g", value => 0.0502},
+					calcium => {unit => "g", value => 0.0000123, source => "packaging"},
+				},
+				preparation => "as_sold",
+				per => "100g",
+			}
+		}
+	};
+
+	$lc = 'ar';
+	my $ar_table = data_to_display_nutrition_table($rounding_product_ref, undef, {styles => ''});
+	my %ar_rows = map {$_->{nid} => $_->{columns}[0]{value}} @{$ar_table->{nutrition_table}{rows}};
+	is($ar_rows{energy}, "1,234.6 kJ<br>(295 kcal)", "ar: energy rounds to 1 decimal");
+	is($ar_rows{fat}, "0.043 g", "ar: small value < 1 preserves 2 significant digits");
+	is($ar_rows{"saturated-fat"}, "0.0012 g", "ar: exact 2-sig-fig small value is kept");
+	is($ar_rows{carbohydrates}, "16.7 g", "ar: calculated value >= 1 rounds to 1 decimal");
+	is($ar_rows{sugars}, "0.29 g", "ar: tenths value < 1 rounds to 2 significant digits");
+	is($ar_rows{fiber}, "12.34 g", "ar: existing 2-decimal value is preserved");
+	is($ar_rows{proteins}, "0.1 g", "ar: trailing zero after rounding is stripped");
+	is($ar_rows{salt}, "0.05 g", "ar: 0.0502 rounds to 0.05");
+	is($ar_rows{calcium}, "0.000012 g", "ar: scientific notation formats to 2 sig figs");
+
+	$lc = 'fr';
+	my $fr_table = data_to_display_nutrition_table($rounding_product_ref, undef, {styles => ''});
+	my %fr_rows = map {$_->{nid} => $_->{columns}[0]{value}} @{$fr_table->{nutrition_table}{rows}};
+	is($fr_rows{carbohydrates}, "16,7 g", "fr: uses comma decimal with 1 decimal place");
+	is($fr_rows{fat}, "0,043 g", "fr: uses comma decimal with 2 significant digits");
+	is($fr_rows{fiber}, "12,34 g", "fr: preserves 2 decimals with comma separator");
+	is($fr_rows{calcium}, "0,000012 g", "fr: formats scientific notation with comma decimal");
+
+	$lc = 'en';
+}
 
 # test the generation of the comparison column of products with the new nutrition schema (version 1003)
 my @comparison_tests = (
@@ -698,6 +802,119 @@ is(
 		'donate_link to another domain is kept'
 	);
 	($ProductOpener::Config::server_domain, $lc) = ($saved_domain, $saved_lc);
+}
+
+# cgi/search.pl imports :all from Display.pm and calls search_permalink() when the graph
+# axis is invalid, so it must stay in @EXPORT_OK
+is(
+	search_permalink({current_link => '/cgi/search.pl?action=process&graph=1'}),
+	'&rarr; <a href="/cgi/search.pl?action=display&graph=1&action=display">Change search criteria</a><br>',
+	'search_permalink is exported and adds a permalink to the search page'
+);
+
+# graph titles are embedded in inline JavaScript: they must be encoded so that quotes
+# cannot break the string literal, and "</script>" cannot close the script element
+is(ProductOpener::Display::_encode_for_inline_js(q{</script>}),
+	qq{"\\u003c/script>"}, 'inline JS encoding neutralizes </script>');
+is(
+	ProductOpener::Display::_encode_for_inline_js(q{it's "quoted"}),
+	qq{"it's \\"quoted\\""},
+	'inline JS encoding escapes double quotes'
+);
+
+# Highcharts parses HTML markup in text options: markup characters must be encoded as
+# HTML entities before being embedded in the inline script, otherwise "fat<salt" renders
+# as "fat" and "&lt;b&gt;" could become markup after Highcharts parses it.
+is(ProductOpener::Display::_encode_for_highcharts_text(q{fat<salt}),
+	qq{"fat&lt;salt"}, 'Highcharts text encoding displays "<" literally');
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{</script><script>alert(1)</script>}),
+	qq{"&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;"},
+	'Highcharts text encoding neutralizes script tags and does not leave "<" in the inline script'
+);
+is(
+	ProductOpener::Display::_encode_for_highcharts_text(q{A & B "quoted" it's}),
+	qq{"A &amp; B &quot;quoted&quot; it's"},
+	'Highcharts text encoding escapes "&" and double quotes, JSON handles the rest'
+);
+
+# add_params_to_query: conditions on nutrients
+{
+	my $sugars = 'nutrition.aggregated_set.nutrients.sugars.value';
+	my $salt = 'nutrition.aggregated_set.nutrients.salt.value';
+
+	my @tests = (
+		# one condition
+		[{'sugars_100g' => '>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => '<=10g'}, {$sugars => {'$lte' => 10}}],
+		[{'sugars_100g' => '5'}, {$sugars => 5}],
+		[{'sugars_prepared_100g' => '<5'}, {$sugars => {'$lt' => 5}}],
+		# several conditions on the same nutrient: one operator per clause, as off-query applies only one
+		[{'sugars_100g' => '>=10,<20'}, {$sugars => {'$gte' => 10}, '$and' => [{$sugars => {'$lt' => 20}}]}],
+		[{'sugars_100g' => '5,>3'}, {$sugars => 5, '$and' => [{$sugars => {'$gt' => 3}}]}],
+		# operator in the parameter name
+		[{'sugars_100g>10g' => ''}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g>10' => undef}, {$sugars => {'$gt' => 10}}],
+		[{'salt_100g<2' => 1}, {$salt => {'$lt' => 2}}],
+		[{'sugars_100g>' => '10'}, {$sugars => {'$gte' => 10}}],
+		[
+			{'sugars_100g>10' => '', 'sugars_100g<20' => '', 'salt_100g<0.2' => ''},
+			{$salt => {'$lt' => 0.2}, $sugars => {'$lt' => 20}, '$and' => [{$sugars => {'$gt' => 10}}]}
+		],
+		# with several conditions on tags
+		[
+			{'labels_tags' => 'en:organic,en:fair-trade', 'sugars_100g' => '>10,<20'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{labels_tags => 'en:organic'}, {labels_tags => 'en:fair-trade'}, {$sugars => {'$lt' => 20}}]
+			}
+		],
+		[
+			{'sugars_100g' => '>10,<20', 'traces_tags' => 'en:milk,en:nuts'},
+			{
+				$sugars => {'$gt' => 10},
+				'$and' => [{$sugars => {'$lt' => 20}}, {traces_tags => 'en:milk'}, {traces_tags => 'en:nuts'}]
+			}
+		],
+		# values that are not numbers
+		[{'sugars_100g' => '>abc'}, {}],
+		[{'sugars_100g' => '{"$gt":0}'}, {}],
+		[{'sugars_100g' => {'$gt' => 0}}, {}],
+		[{'sugars_100g' => 'nan,inf,>10'}, {$sugars => {'$gt' => 10}}],
+		[{'sugars_100g' => ''}, {}],
+	);
+
+	foreach my $test_ref (@tests) {
+		my ($params_ref, $expected_query_ref) = @$test_ref;
+		my $name = join('&', map {$_ . '=' . ($params_ref->{$_} // '')} sort keys %$params_ref);
+		my $query_ref = {};
+		add_params_to_query($params_ref, $query_ref);
+		is($query_ref, $expected_query_ref, "add_params_to_query: $name");
+	}
+}
+
+# links of the language selector
+{
+	$texts{'test-french-only'} = {fr => 'test-french-only.html'};
+	$texts{'test-english'} = {en => 'test-english.html'};
+	my $french_only_ref = {text => 'test-french-only', language_neutral_link => '/test-french-only'};
+	is(get_language_neutral_link($french_only_ref, 'de'), '/', 'text missing in the language and in English');
+	is(get_language_neutral_link($french_only_ref, 'fr'), '/test-french-only', 'text that exists in the language');
+	is(get_language_neutral_link({text => 'test-english', language_neutral_link => '/test-english'}, 'de'),
+		'/test-english', 'text shown in English when missing in the language');
+	delete @texts{'test-french-only', 'test-english'};
+
+	my $search_ref = {
+		language_neutral_link => '/search',
+		query_parameters => 'user_id=a&search_terms="><b>&user_session=b&passwor%64=c&page=2'
+	};
+	is(
+		get_language_neutral_link($search_ref, 'fr'),
+		'/search?search_terms=&quot;&gt;&lt;b&gt;&amp;page=2',
+		'query parameters are escaped, without credentials'
+	);
+	like($search_ref->{query_parameters}, qr/user_session=b/, 'the request is not modified');
+	is(get_language_neutral_link({query_parameters => 'a=b'}, 'fr'), '/', 'page without a language neutral link');
 }
 
 done_testing();

@@ -2390,9 +2390,17 @@ msgid "Select what you want to graph on the horizontal axis to obtain a histogra
 msgstr "Select what you want to graph on the horizontal axis to obtain a histogram, or select two axis to\n"
 "get a cloud of products (scatter plot)."
 
+msgctxt "search_graph_invalid_axis_y"
+msgid "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+msgstr "Please select a valid field for the vertical (Y) axis, or leave it empty for a histogram."
+
 msgctxt "search_graph_link"
 msgid "Permanent link to this graph, shareable by e-mail and on social networks"
 msgstr "Permanent link to this graph, shareable by e-mail and on social networks"
+
+msgctxt "search_graph_missing_axis_x"
+msgid "Please select a field for the horizontal (X) axis to generate a graph."
+msgstr "Please select a field for the horizontal (X) axis to generate a graph."
 
 msgctxt "search_graph_note"
 msgid "The graph will show only products for which displayed values are known."
@@ -6239,6 +6247,11 @@ msgctxt "f_carbon_footprint_per_unit"
 msgid "{kilograms} kg CO₂e per unit"
 msgstr "{kilograms} kg CO₂e per unit"
 
+# variable names between { } must not be translated
+msgctxt "f_carbon_footprint_unit"
+msgid "{unit} CO₂e"
+msgstr "{unit} CO₂e"
+
 msgctxt "average_for_the_category"
 msgid "average for the category"
 msgstr "average for the category"
@@ -6596,6 +6609,18 @@ msgstr "Total environmental impact score from Ecobalyse"
 msgctxt "environmental_cost_stale"
 msgid "This environmental cost was computed before the latest changes to the product and may not be up to date."
 msgstr "This environmental cost was computed before the latest changes to the product and may not be up to date."
+
+msgctxt "environmental_cost_assumption_ambient_storage"
+msgid "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+msgstr "The storage conditions of the product are unknown: we assumed that it is stored at room temperature (not refrigerated or frozen)."
+
+msgctxt "environmental_cost_assumption_unknown_manufacturing_country"
+msgid "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+msgstr "The country where the product was made is unknown: Ecobalyse uses default transport distances for an unknown origin."
+
+msgctxt "environmental_cost_assumption_transformations_in_france"
+msgid "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+msgstr "The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
 
 msgctxt "ecs_breakdown"
 msgid "ECS Breakdown"
@@ -7790,6 +7815,10 @@ msgstr "Open org"
 msgctxt "secondhand"
 msgid "Secondhand"
 msgstr "Secondhand"
+
+msgctxt "actions_to_discover_secondhand_options"
+msgid "Add a category to discover secondhand options."
+msgstr "Add a category to discover secondhand options."
 
 msgctxt "donated_products_title"
 msgid "Donations"

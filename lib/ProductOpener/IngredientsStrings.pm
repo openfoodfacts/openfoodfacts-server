@@ -58,7 +58,9 @@ BEGIN {
 		%may_contain_regexps
 		%may_contain_suffix_regexps
 		%contains_regexps
+		%contains_suffix_regexps
 		%contains_or_may_contain_regexps
+		%contains_or_may_contain_suffix_regexps
 
 		%abbreviations
 		%of
@@ -162,6 +164,8 @@ $symbols_regexp = join('|', @symbols);
 
 	en =>
 		"made in a facility that processes foods containing|made in a facility that handles|Produced in a factory handling|it may contain traces of|may contain traces of|may also contain|also may contain|possible traces|may be present|may contain|traces",
+	ar =>
+		'قد [يت]حتو[يى] على [آأا]ثار ضئيلة من|قد [يت]حتو[يى] على كميات ضئيلة من|يمكن [أا]ن [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار من|يمكن [أا]ن [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار|قد [يت]حتو[يى] هذا المنتو?ج على [آأا]ثار|يمكن [أا]ن [يت]حتو[يى] على [آأا]ثار من|يمكن [أا]ن [يت]حتو[يى] على [آأا]ثار|قد [يت]حتو[يى] على [آأا]ثار من|قد [يت]حتو[يى] على [آأا]ثار|إمكانية وجود [آأا]ثار|يمكن [أا]ن [يت]حتو[يى] على|قد [يت]حتو[يى] على',
 	bg =>
 		"продуктът може да съдържа следи от|може да съдържа следи от|mоже да съдържа следи от|може да има следи от|може да има следи|може да съдържа",
 	bs => "može da sadrži",
@@ -180,6 +184,8 @@ $symbols_regexp = join('|', @symbols);
 	hr =>
 		"mogući ostaci|mogući sadržaj|mogući tragovi|može sadržavati|može sadržavati alergene u tragovima|može sadržavati tragove|može sadržavati u tragovima|može sadržati|može sadržati tragove|proizvod može sadržavati|proizvod može sadržavati tragove",
 	hu => "nyomokban|tartalmazhat",
+	id =>
+		"diproduksi menggunakan peralatan yang juga memproses|mungkin mengandung alergen|dapat mengandung alergen|mungkin mengandung|dapat mengandung|bisa mengandung",
 	is => "getur innihaldið leifar|gæti innihaldið snefil|getur innihaldið",
 	it =>
 		"Pu[òo] contenere tracce di|pu[òo] contenere|che utilizza anche|possibili tracce|eventuali tracce|possibile traccia|eventuale traccia|tracce|traccia",
@@ -214,6 +220,9 @@ $symbols_regexp = join('|', @symbols);
 %contains_regexps = (
 
 	en => "contains",
+	# only at the start of a statement, not in "قد يحتوي على" (may contain) or "حبوب تحتوي على" (cereals containing)
+	ar =>
+		'(?<![^,،.;:؛()\/ -])(?<![^,،.;:؛()\/ -] )(?:هذا المنتو?ج [يت]حتو[يى] على|[يت]حتو[يى] هذا المنتو?ج على|[يت]حتو[يى] المنتو?ج على|[يت]حتو[يى] على)',
 	bg => "съдържа",
 	ca => "conté",
 	cs => "obsahují",
@@ -223,6 +232,9 @@ $symbols_regexp = join('|', @symbols);
 	et => "sisaldab",
 	fr => "contiennent|contient",
 	hr => "sadrže",
+	# not after "mungkin" / "dapat" / "bisa" (may contain) or "tidak" (does not contain)
+	id =>
+		"mengandung(?<!\\b[Mm]ungkin [Mm]engandung)(?<!\\b[Dd]apat [Mm]engandung)(?<!\\b[Bb]isa [Mm]engandung)(?<!\\b[Tt]idak [Mm]engandung)(?: bahan)?(?: alergen)?",
 	it => "contengono",
 	lt => "yra",
 	nb => "inneholder",
@@ -235,6 +247,15 @@ $symbols_regexp = join('|', @symbols);
 %contains_or_may_contain_regexps = (
 	allergens => \%contains_regexps,
 	traces => \%may_contain_regexps,
+);
+
+# Languages where the "contains" statement comes after the allergens
+# e.g. Turkish: "Buğday unu (gluten içerir)"
+%contains_suffix_regexps = (tr => "[iİ]çer[iİ]r",);
+
+%contains_or_may_contain_suffix_regexps = (
+	allergens => \%contains_suffix_regexps,
+	traces => \%may_contain_suffix_regexps,
 );
 
 # Abbreviations that contain dots.
@@ -457,6 +478,7 @@ $symbols_regexp = join('|', @symbols);
 
 %and = (
 	en => " and ",
+	ar => " و ",
 	bg => " и ",
 	br => " ha | hag ",
 	ca => " i ",
@@ -624,6 +646,7 @@ including localized strings like "minimum"
 	ru => "не менее|минимум",
 	pt => "min|min\.|mín|mín\.|mínimo|minimo|no mínimo",
 	ro => "min|min\.|minim|minimum",
+	sl => "min|min\.|minimum|najmanj",
 	sr => "min|min\.|minimum|najmanje",
 	sv => "minimum|minst",
 );
@@ -865,11 +888,10 @@ before the text is split, as ". " is an ingredients separator.
 		fat_content => "vsebnost(?:jo)? (?:mlečne )?maščob[ea]?",
 		with => "z|s",
 		reduced => "zmanjšan\\p{L}*",
-		min => "najmanj",
 		dry_matter => "v suhi snovi",
 	},
 	sr => {
-		fat => "mlečne masti|masti",
+		fat => "mlečne masti|masti|m\\.m\\.?",
 		fat_content => "udeo (?:mlečne )?masti",
 		with => "sa|s",
 		dry_matter => "u suvoj materiji",

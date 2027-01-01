@@ -106,6 +106,10 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -1020,7 +1024,8 @@
          ],
          "expanded" : false,
          "title_element" : {
-            "subtitle" : "Green-Score D - Equal to driving 1.9 km in a petrol car - Medium risk of deforestation",
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/green-score-d.svg",
+            "subtitle" : "Green-Score D\nEqual to driving 1.9 km in a petrol car\nContains palm oil\nMedium risk of deforestation",
             "title" : "Environment"
          },
          "topics" : [
@@ -1510,7 +1515,12 @@
          ],
          "expanded" : false,
          "title_element" : {
-            "subtitle" : "Nutri-Score D - Ultra-processed foods",
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+            "icon_urls" : [
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-d-new-en.svg",
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nova-group-4.svg"
+            ],
+            "subtitle" : "Nutri-Score D\nUltra-processed foods\n1 additive\nPalm oil\nMaybe vegan",
             "title" : "Health"
          },
          "topics" : [
@@ -2459,7 +2469,7 @@
                               "text" : "Fat"
                            },
                            {
-                              "text" : "~ 17.895 g"
+                              "text" : "~ 17.9 g"
                            }
                         ]
                      },
@@ -2471,7 +2481,7 @@
                               "text" : "Saturated fat"
                            },
                            {
-                              "text" : "~ 5.96 g"
+                              "text" : "~ 6 g"
                            }
                         ]
                      },
@@ -2483,7 +2493,7 @@
                               "text" : "Carbohydrates"
                            },
                            {
-                              "text" : "~ 61.858 g"
+                              "text" : "~ 61.9 g"
                            }
                         ]
                      },
@@ -2519,7 +2529,7 @@
                               "text" : "Proteins"
                            },
                            {
-                              "text" : "~ 6.486 g"
+                              "text" : "~ 6.5 g"
                            }
                         ]
                      },
@@ -2627,10 +2637,10 @@
                               "text" : "Fat"
                            },
                            {
-                              "text" : "~ 17.895 g"
+                              "text" : "~ 17.9 g"
                            },
                            {
-                              "text" : "~ 17.895 g"
+                              "text" : "~ 17.9 g"
                            }
                         ]
                      },
@@ -2642,10 +2652,10 @@
                               "text" : "Saturated fat"
                            },
                            {
-                              "text" : "~ 5.96 g"
+                              "text" : "~ 6 g"
                            },
                            {
-                              "text" : "~ 5.96 g"
+                              "text" : "~ 6 g"
                            }
                         ]
                      },
@@ -2657,10 +2667,10 @@
                               "text" : "Carbohydrates"
                            },
                            {
-                              "text" : "~ 61.858 g"
+                              "text" : "~ 61.9 g"
                            },
                            {
-                              "text" : "~ 61.858 g"
+                              "text" : "~ 61.9 g"
                            }
                         ]
                      },
@@ -2702,10 +2712,10 @@
                               "text" : "Proteins"
                            },
                            {
-                              "text" : "~ 6.486 g"
+                              "text" : "~ 6.5 g"
                            },
                            {
-                              "text" : "~ 6.486 g"
+                              "text" : "~ 6.5 g"
                            }
                         ]
                      },
@@ -2865,7 +2875,7 @@
       },
       "product_card" : {
          "elements" : [],
-         "expanded" : true,
+         "expanded" : false,
          "title_element" : {
             "title" : "Product information"
          },
@@ -2994,6 +3004,8 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-changed",

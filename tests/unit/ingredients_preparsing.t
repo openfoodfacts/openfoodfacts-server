@@ -1429,6 +1429,51 @@ my @tests = (
 		id => 'tr-traces-suffix-only',
 		lc => 'tr',
 		ingredients_text => 'Şeker, kakao yağı. Süt ve fındık içerebilir.'
+	},
+	{
+		id => 'fr-oil-and-fat-lists',
+		lc => 'fr',
+		ingredients_text =>
+			'huiles et graisses végétales (palme, colza), graisses végétales (palme, coprah), matière grasse végétale (tournesol), graisses végétales (soja), matière grasse végétale (colza), huile végétale (palme)'
+	},
+	# Arabic: "may contain" and "contains" statements, and "cereals containing gluten" kept as an ingredient
+	{
+		id => 'ar-traces-may-contain',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. قد يحتوي على آثار من الحليب و البندق.'
+	},
+	{
+		id => 'ar-allergens-contains',
+		lc => 'ar',
+		ingredients_text => 'دقيق القمح، سكر. يحتوي على: الحليب. قد يحتوي على الفول السوداني.'
+	},
+	{
+		id => 'ar-cereals-containing-gluten',
+		lc => 'ar',
+		ingredients_text => 'سكر، حبوب تحتوي على الغلوتين، ملح.'
+	},
+	# the word right before the "may contain" phrase is dropped (known limitation)
+	{
+		id => 'ar-traces-after-arabic-comma-list',
+		lc => 'ar',
+		ingredients_text => 'قمح، غلوتين، صويا، حليب قد يحتوي على: بيض.'
+	},
+	{
+		id => 'ar-allergens-contains-after-colon',
+		lc => 'ar',
+		ingredients_text => 'سكر، ملح. مسببات الحساسية: يحتوي على السمسم.'
+	},
+	{
+		id => 'ar-vitamins-and',
+		lc => 'ar',
+		ingredients_text => 'سكر، فيتامين A و D3'
+	},
+	# Turkish allergens: "içerir" after the allergens, in a parenthesis or at the start of a sentence
+	{
+		id => 'tr-contains-suffix',
+		lc => 'tr',
+		ingredients_text =>
+			'Buğday unu (Gluten İçerir), şeker. Süt ürünü ve soya proteini içerir. Bu ürün 8 porsiyon içerir.'
 	}
 );
 
@@ -1454,6 +1499,22 @@ foreach my $test (
 	['fr', 'vitamines A, C  et  E 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	['en', 'vitamins A, C and E 105 mg', 'vitamins, vitamin A, vitamin C, vitamin E 105 mg'],
 	['pl', 'witaminy A, C i E 105 mg', 'witaminy, witamina A, witamina C, witamina E 105 mg'],
+	['el', 'βιταμίνες A, B6 και D', 'βιταμίνες, vitamin A, vitamin B6, vitamin D'],
+	['gl', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['id', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['lt', 'vitaminai A, B6 ir D', 'vitaminai, vitamin A, vitamin B6, vitamin D'],
+	['lv', 'vitamīni A, B6 un D', 'vitamīni, vitamin A, vitamin B6, vitamin D'],
+	['ms', 'vitamin A, B6 dan D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['nn', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['no', 'vitaminer A, B6 og D', 'vitaminer, vitamin A, vitamin B6, vitamin D'],
+	['oc', 'vitamina A, B6 e D', 'vitamina, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'vitamin A, B6 ve D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
+	['tr', 'Vitaminler (E, A, D)', 'vitamin, vitamin E, vitamin A, vitamin D'],
+	['sq', 'vitamina A, B6 dhe D', 'vitaminat, vitamin A, vitamin B6, vitamin D'],
+	['tl', 'bitamina A, B6 at D', 'bitamina, vitamin A, vitamin B6, vitamin D'],
+	['uk', 'вітаміни A, B6 i D', 'вітаміни, vitamin A, vitamin B6, vitamin D'],
+	['uz', 'vitaminlar A, B6 va D', 'vitaminlar, vitamin A, vitamin B6, vitamin D'],
+	['vi', 'vitamin A, B6 và D', 'vitamin, vitamin A, vitamin B6, vitamin D'],
 	['fr', 'vitamines (A, C et E) 105 mg', 'vitamines, vitamine A, vitamine C, vitamine E 105 mg'],
 	[
 		'fr',

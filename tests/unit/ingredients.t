@@ -2253,6 +2253,67 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'fat-content-sl',
+		{
+			lc => "sl",
+			ingredients_text =>
+				"mleko (3,5% m.m.), smetana 30% mlečne maščobe, jogurt z najmanj 3,2% mlečne maščobe, sir 45% maščobe v suhi snovi, lešniki najmanj 13%",
+		}
+	],
+	[
+		'fat-content-sr',
+		{
+			lc => "sr",
+			ingredients_text =>
+				"mleko (2,8% m.m.), pavlaka 20% mlečne masti, sir 45% masti u suvoj materiji, mleko sa 3,2% mlečne masti",
+		}
+	],
+	[
+		'fat-content-lt',
+		{
+			lc => "lt",
+			ingredients_text => "pienas (2,5% riebumo), grietinė 30% riebalų, sūris 45% riebalų sausosiose medžiagose"
+		}
+	],
+	[
+		'fat-content-lv',
+		{
+			lc => "lv",
+			ingredients_text =>
+				"piens (2% tauku), krējums 30% tauku, siers 45% tauku sausnā, piens ar tauku saturu 3,2%"
+		}
+	],
+	[
+		'fat-content-et',
+		{
+			lc => "et",
+			ingredients_text =>
+				"piim (2,5% rasva), koor 35% rasva, juust 45% rasva kuivaines, piim rasvasisaldusega 3,5%"
+		}
+	],
+	[
+		'fat-content-sk',
+		{
+			lc => "sk",
+			ingredients_text =>
+				"mlieko (3,5% tuku), smotana 33% tuku, syr (tuk v sušine 45%), mlieko s obsahom tuku 1,5%"
+		}
+	],
+	[
+		'fat-content-bg',
+		{
+			lc => "bg",
+			ingredients_text => "прясно мляко 3% масленост, сметана (30% мазнини), сирене 45% мазнини в сухото вещество"
+		}
+	],
+	[
+		'fat-content-nb',
+		{
+			lc => "nb",
+			ingredients_text => "melk (3,5% fett), fløte 38% fett, ost 45% fett i tørrstoff, melk med fettinnhold 1,5%"
+		}
+	],
+	[
 		'nb-frequent-unknown-ingredients',
 		{
 			lc => "nb",
@@ -2274,6 +2335,14 @@ puffed orange and caramelized unknown_fruit4.",
 			# https://se.openfoodfacts.org/product/7318690501237/penne-rigate-ica-basic
 			lc => "sv",
 			ingredients_text => "Mjöl av _vete_* och _durumvete_**, vatten. *Odlat i: Lettland. **Odlat i: EU/icke EU.",
+		}
+	],
+	[
+		'sv-label-statements-are-not-ingredients',
+		{
+			lc => "sv",
+			ingredients_text =>
+				"Laxfilé 97%, salt, socker*. Enstaka ben kan förekomma. Kan innehålla spår av nötter (inga jordnötter). *Ursprung: Sverige. Fött, uppfött och slaktat i Sverige. Förpackad i en skyddande atmosfär. Förvaras svalt och torrt. Bäst före: se botten. Nettovikt: 250 g. Näringsvärde per 100 g. Energi 195 kJ, varav mättat fett 1,5 g, Energidryck.",
 		}
 	],
 	[
@@ -2460,11 +2529,43 @@ puffed orange and caramelized unknown_fruit4.",
 		}
 	],
 	[
+		'id-frequent-unknown-ingredients',
+		{
+			lc => "id",
+			ingredients_text =>
+				"garam, perisa sintetik, tepung terigu, maltodekstrin, perisa alami, kacang tanah, rempah rempah, rempah, ekstrak ragi, lemak nabati, sirup glukosa, susu skim bubuk, ekstrak malt, kakao massa, padatan susu, dekstrosa, gula pasir, oat, pasta tomat, susu bubuk, susu bubuk full cream, pati jagung, pati tapioka, sayuran kering, kecap manis, bawang goreng, kakao bubuk, mustard bubuk, pati gandum, telur bubuk, krimer, rumput laut kering, tomat, cabe bubuk, cuka, ikan sarden, kafein, sereal, sirup jagung tinggi fruktosa, bawang bombay bubuk, cabe, gula halus, dekstrosa monohidrat, kentang, bawang bombay, kalium sorbat, asesulfam k, sukralosa, dinatrium 5 ribonukleotida, dinatrium 5' ribonukleotida, askorbil palmitat, mononatrium l glutamat, asam askorbat, trinatrium sitrat, kalsium laktat, dinatrium 5' guanilat, dinatrium 5 guanilat, dinatrium 5' inosinat, dinatrium 5 inosinat, tokoferol, gom xanthan, kalium klorida, asam fosfat, amonium bikarbonat, magnesium karbonat, natrium sitrat, natrium askorbat, zat besi, penguat rasa (E621), pengawet (E200), pengembang (E500), penstabil (E407), pengemulsi (E181), pemanis buatan (E420), antioksidan (E306), sekuestran (E385), pengental (E415), pati termodifikasi (E1422), pewarna alami (E100), antikempal (E551), anti kempal (E551).",
+		}
+	],
+	[
+		'ar-frequent-unknown-ingredients',
+		{
+			lc => "ar",
+			ingredients_text =>
+				"دقيق القمح, ليسيثين الصويا, شراب الجلوكوز, أولين النخيل, زبدة كاكاو, عجينة كاكاو, كتلة الكاكاو, فانلين, البصل, نكهة طبيعية, مالتوديكسترين, مالتودكسترين, البندق, البيض, الفانيليا, بودرة الكاكاو, بودرة كاكاو, زيت نخيل, مسحوق البصل, مسحوق الثوم, مسحوق الخبيز, نشاء البطاطس, نشاء الذرة المعدل, القمح, بودرة حليب منزوع الدسم, حبوب تحتوي على الغلوتين, دهن النخيل, زيت دوار الشمس, شوكولاتة بالحليب, مسحوق مصل الحليب, نكهة صناعية, سيترات الصوديوم, حامض الستريك, حمض الستريك, إي ٤٠٧, إي٤٧٥, الانثوسيانين, تارترازين, إي 500, إي ٣٢٢, حمض اللاكتيك, حمض الماليك, صمغ الزانثان, غليسيرول, فيتامينات, فيتامين ب12, فيتامين أ, مستحلب (E181), مواد حافظة (E200), لون (E100), ألوان (E100), مواد رافعة (E500), عوامل رفع (E500), منظم حموضة (E331), منظم الحموضة (E331), مادة منظمة للحموضة (E331), منظمات الحموضة (E331), محسنات النكهة (E621), محسن نكهة (E621), مادة مرطبة (E422), مرطب (E422), مادة مثبتة (E407), مانع للتكتل (E551), مانع تكتل (E551), نشاء معدل (E1422), مادة حمضية (E330), مواد حمضية (E330).",
+		}
+	],
+	[
 		'tr-oil-lists',
 		{
 			lc => "tr",
 			ingredients_text =>
 				"Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), bitkisel yağlar (palm çekirdek, hindistan cevizi), bitkisel yağ (palm, palm çekirdeği), bitkisel sıvı yağ (fındık, mısır, soya, kolza, susam), palm ve ayçiçek bitkisel yağı, tuz",
+		}
+	],
+	[
+		'et-frequent-unknown-ingredients-round-3',
+		{
+			lc => "et",
+			ingredients_text =>
+				"valge sinepi seemned, hemoglobin, kirss, värskelt purustatud tomatid, pastöriseeritud rasvata piim, vähese rasvasisaldusega kakaopulber. Võib sisaldada pähklid, pähkleid, pähklite, teisi pähkleid, muid pähkleid, erinevaid pähkleid, pähklite jälgi, pähklite jääke, mandleid, mandlit, metsapähkleid, metspähkleid, sarapuupähkleid, sarapuupähklit, kašupähkleid, maapähkleid, maapähklit, maapähklite, gluteeni, gluteeni sisaldavaid teravilju, teisi gluteeni sisaldavaid teravilju, kaera, rukki, sinepit, sinepi, sellerit, seesamiseemneid, seesamiseemnete, seesamiseemnete jälgi, munatooteid, piimatooteid, piimavalku, soja osakesi.",
+		}
+	],
+	[
+		'tr-frequent-unknown-ingredients',
+		{
+			lc => "tr",
+			ingredients_text =>
+				"aroma vericiler, aroma verici, ayçiçek lesitini, peyniraltı suyu tozu, tam yağlı süt tozu, tam yağlı süttozu, invert şeker şurubu, süt proteini, doğal aroma verici, doğal aroma vericiler, pirinç unu, peynir mayası, dekstroz, hindiba kökü lifi, çilek, elma suyu konsantresi, bitkisel lif, maya ekstraktı, yoğurt kültürü, çözünebilir kahve, patates nişastası, nohut unu, baharatlar, baharat, pancar şekeri, inülin, yağsız süttozu, tam buğday unu, keten tohumu, içme suyu, domates salçası, hurma suyu konsantresi, buğday nişastası, hurma suyu, doğal mineralli su, mısır irmiği, dana yağı, çay ekstraktı, bezelye proteini, sodyum siklamat, palm olein yağı, palm çekirdeği, portakal suyu konsantresi, piliç eti, vişne, sakız mayası, durum buğdayı irmiği, sofra tuzu, kahve beyazlatıcısı, iyotlu tuz, siyah çay ekstraktı, glukoz fruktoz şurubu, domates püresi, fındık püresi, tapyoka nişastası, pirinç patlağı, modifiye patates nişastası, siyah havuç suyu konsantresi, laktaz enzimi, sığır jelatini, buğday kepeği, modifiye mısır nişastası, kefir kültürü, ahududu, mısır unu, süt kreması, maltodekstrin, yağı azaltılmış kakao tozu, baharat karışımı, peynir kültürü, sodyum hidrojen karbonat, sodyum sitrat, amonyum hidrojen karbonat, amonyum bikarbonat, sukraloz, sodyum polifosfat, yağ asitlerinin mono ve digliseritleri, yağ asitlerinin mono ve digliseridleri, sodyum asit pirofosfat, disodyum difosfat, asesülfam k, poligliserol polirisinoleat, poligliserol polirisinolat, gliserol, trisodyum sitrat, gam arabik, akasya gamı, silikon dioksit, selüloz gam, keçiboynuzu gamı, keçi boynuzu gamı, dipotasyum fosfat, yağ asitlerinin mono ve digliseritlerinin mono ve diasetil tartarik asit esterleri, kalsiyum disodyum edta, sodyum laktat, yağ asitlerinin poligliserol esterleri, kalsiyum propiyonat, ağaç reçinesinin gliserol esterleri, pancar kökü kırmızısı, sakkarin, disodyum guanilat, steviol glikozitler, trikalsiyum fosfat, tokoferolce zengin ekstrakt, amonyum fosfatitler, amonyum sülfit karamel, betakaroten, beta karoten, bitkisel yağ asitlerinin mono ve digliseritleri, lesitinler, disodyum 5' ribonükleotitler, sodyum diasetat, ksilitol, karnauba mumu, potasyum karbonat, maltitol, alfa tokoferol, vitaminler, b6 vitamini, inositol, modifiye nişasta (E1422), modifiye nişastalar (E1422), asit (E330), asitler (E330), asitlik düzenleyici (E331), asitlik düzenleyiciler (E331), asitliği düzenleyici (E331), topaklanmayı önleyici (E551), topaklanmayı önleyiciler (E551), köpüklenmeyi önleyici (E900), köpüklenmeyi önleyiciler (E900), antioksidan (E306), antioksidanlar (E306), hacim arttırıcı (E1200), hacim arttırıcılar (E1200), taşıyıcı (E1520), taşıyıcılar (E1520), renklendirici (E100), renklendiriciler (E100), emülgatör (E181), emülgatörler (E181), emülsifiye edici tuz (E452), emülsifiye edici tuzlar (E452), sertleştirici (E509), sertleştiriciler (E509), aroma arttırıcı (E621), aroma arttırıcılar (E621), un işlem maddesi (E300), un işlem maddeleri (E300), köpük oluşturucu (E999), köpük oluşturucular (E999), jelleştirici (E440), jelleştiriciler (E440), parlatıcı (E903), parlatıcılar (E903), nem verici (E422), nem vericiler (E422), ambalajlama gazı (E941), ambalajlama gazları (E941), koruyucu (E200), koruyucular (E200), itici gaz (E942), itici gazlar (E942), kabartıcı (E500), kabartıcılar (E500), metal bağlayıcı (E385), metal bağlayıcılar (E385), stabilizör (E407), stabilizörler (E407), stabilizatör (E407), tatlandırıcı (E420), tatlandırıcılar (E420), kıvam arttırıcı (E415), kıvam arttırıcılar (E415), kıvam artırıcı (E415).",
 		}
 	],
 );
@@ -2757,6 +2858,7 @@ foreach my $case (
 	['pl', 'syrop z buraków cukrowych', 'en:sugar-beet-syrup'],
 	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
 	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
+	['ar', 'فيتامينات', 'en:vitamins'],
 	)
 {
 	my ($lc, $text, $id) = @$case;

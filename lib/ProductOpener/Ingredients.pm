@@ -2572,7 +2572,19 @@ sub parse_ingredients_text_service ($product_ref, $updated_product_fields_ref, $
 	my $traces = $Lang{traces}{$ingredients_lc};
 	my $allergens = $Lang{allergens}{$ingredients_lc};
 	if (defined $traces and defined $allergens) {
+		# Languages with a "contains" suffix: the allergens cannot always be found in the original text
+		# by detect_allergens_from_text, so save them before they are removed
+		if (defined $contains_suffix_regexps{$ingredients_lc}) {
+			while ($text =~ /\b$allergens\s?:\s?([^,\.]+)/ig) {
+				my $tagid = canonicalize_taxonomy_tag($ingredients_lc, "allergens", $1);
+				if (($tagid ne "en:none") and (exists_taxonomy_tag("allergens", $tagid))) {
+					$product_ref->{"allergens_from_ingredients"} .= $tagid . ", ";
+				}
+			}
+		}
 		$text =~ s/\b($traces|$allergens)\s?:\s?([^,\.]+)//ig;
+		# remove the parenthesis if nothing else was in it: salt (milk, soy contains)
+		$text =~ s/\s*\([\s,.]*\)//g if (defined $contains_suffix_regexps{$ingredients_lc});
 	}
 	else {
 		$log->warn("No translation for traces or allergens", {ingredients_lc => $ingredients_lc}) if $log->is_warn();
@@ -3984,6 +3996,11 @@ Text to analyze
 
 							],
 
+							'id' => [
+								'^mengandung (bahan )?alergen$',    # contains allergens
+								'^lihat daftar bahan yang dicetak tebal',    # see the ingredients in bold
+							],
+
 							'it' => [
 								'^in proporzion[ei] variabil[ei]$',
 								# Statements that producers print inside the ingredients list.
@@ -4140,7 +4157,8 @@ Text to analyze
 								'^Någon kärna (?:och|eller) del kan finnas kvar$',
 								'motsvarande \d{1,3}\s*% av torrvikten$',
 								'^Minst \d{1,3}\s*% kakao I chokladen$',
-								'^Förpackat i en skyddande atmosfär$',    # packaged in a protective atmosphere
+								'^Förpacka[dt](?: i (?:en )?skyddande atmosfär)?$'
+								,    # packaged (in a protective atmosphere)
 								'^Mjölkchokladen innehåller minst',
 								'^kan innehälla(?: spår av)?',    # may contain (traces of)
 								'^(?:fri|fritt|fria) från ',    # free from
@@ -4157,6 +4175,20 @@ Text to analyze
 								'^Fullkorn \d{1,3}\s*%$',
 								# TODO: Recognise as ingredient origin denominator
 								'^Odla(?:de?|t) i ',    # Grown/cultivated (ie., origin/from) in …
+								'^Ursprung\b',    # origin: "*Ursprung: Sverige"
+								'^F[öo](?:dd|tt)$'
+								,    # "Fött, uppfött och slaktat i Sverige" (born, raised and slaughtered in)
+								'^uppf[öo](?:dd|tt)\b',
+								'^Enstaka ben kan förekomma$',    # occasional bones may occur
+								'^inga jordnötter$',    # "Kan innehålla spår av nötter (inga jordnötter)"
+								'^Förvar(?:a|as|ing)\b',    # storage
+								'^Bäst före\b',    # best before
+								'^Se (?:botten|baksidan|förpackning|sidan|ovan|toppen|datum|stämpel|fet text)'
+								,    # "Bäst före: se botten"
+								'^Nettovikt\b',    # net weight
+								'^Energi\b',    # nutrition table
+								'^Närings(?:värde|innehåll|deklaration)\b',
+								'^Varav (?:mättat fett|mättade fettsyror|sockerarter)\b',
 							],
 
 						);
@@ -6551,29 +6583,45 @@ sub normalize_vitamin ($lc, $a) {
 }
 
 my %vitamins_word = (
+	ar => "فيتامينات",
 	bg => "витамини",
 	ca => "vitamines",
 	cs => "vitamíny",
 	da => "vitaminer",
 	de => "vitamine",
+	el => "βιταμίνες",
 	es => "vitaminas",
 	et => "vitamiinid",
 	fi => "vitamiinit",
 	fr => "vitamines",
+	gl => "vitamina",
 	hr => "vitamini",
 	hu => "vitaminok",
+	id => "vitamin",
 	is => "vítamín",
 	it => "vitamine",
+	lt => "vitaminai",
+	lv => "vitamīni",
+	ms => "vitamin",
 	nb => "vitaminer",
 	nl => "vitaminen",
+	nn => "vitaminer",
+	no => "vitaminer",
+	oc => "vitamina",
 	pl => "witaminy",
 	pt => "vitaminas",
 	ro => "vitamine",
 	ru => "витамины",
 	sk => "vitamíny",
 	sl => "vitamini",
+	sq => "vitaminat",
 	sr => "vitamini",
 	sv => "vitaminer",
+	tl => "bitamina",
+	tr => "vitamin",
+	uk => "вітаміни",
+	uz => "vitaminlar",
+	vi => "vitamin",
 );
 
 sub normalize_vitamins_enumeration ($lc, $vitamins_list) {
@@ -6646,7 +6694,7 @@ sub normalize_allergens_enumeration ($type, $lc, $before, $allergens_list, $afte
 
 	$log->debug("splitting allergens after removing stopwords", {input => $allergens_list}) if $log->is_debug();
 
-	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |, |,|$and/i, $allergens_list);
+	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |,(?:$and)|, |,|$and/i, $allergens_list);
 
 	my $split_allergens_list = " " . join(", ", map {normalize_allergen($type, $lc, $_)} @allergens) . ".";
 	# added ending . to facilite matching and removing when parsing ingredients
@@ -7977,6 +8025,19 @@ to the specified types in ingredients_categories_and_types.
 my @sl_oil_and_fat_plants
 	= ("kokosov oreh", "oljna ogrščica", "oljna palma", "palma", "palmina koščica", "palmine koščice", "sončnica",);
 
+my @fr_oil_and_fat_types = (
+	"arachide", "avocat", "carthame", "chanvre",
+	"coco", "colza", "coprah", "coton",
+	"graines de colza", "illipe", "karité", "lin",
+	"mangue", "noisette", "noix", "noyaux de mangue",
+	"olive", "olive extra", "olive vierge", "olive extra vierge",
+	"olive vierge extra", "palme", "palmiste", "pépins de raisin",
+	"sal", "sésame", "soja", "tournesol",
+	"tournesol oléique",
+);
+my $fr_oil_and_fat_modifiers
+	= '(?: (?:végétale|bio|biologique|(?:partiellement |totalement |non(?:-| |))hydrogénée?)s?)*';
+
 my %ingredients_categories_and_types = (
 
 	en => [
@@ -8117,28 +8178,33 @@ my %ingredients_categories_and_types = (
 	],
 
 	fr => [
-		# huiles
+		# huiles, and mixed categories such as "huiles et graisses"
 		{
 			categories => [
-				# allow multiple types of oils in the category (e.g. "huiles et graisses"), with modifiers (e.g. "végétale")
-				'(?:(?: et )?(?:huile|graisse|stéarine|matière\s? grasse)s?)+(?: (?:végétale|bio|biologique|(?:partiellement |totalement |non(?:-| |))hydrogénée?)s?)*',
+				'(?:(?:graisse|stéarine|matière\s? grasse)s? et )?huiles?(?: et (?:graisse|stéarine|matière\s? grasse)s?)?'
+					. $fr_oil_and_fat_modifiers,
 			],
-			types => [
-				"arachide", "avocat", "carthame", "chanvre",
-				"coco", "colza", "coprah", "coton",
-				"graines de colza", "illipe", "karité", "lin",
-				"mangue", "noisette", "noix", "noyaux de mangue",
-				"olive", "olive extra", "olive vierge", "olive extra vierge",
-				"olive vierge extra", "palme", "palmiste", "pépins de raisin",
-				"sal", "sésame", "soja", "tournesol",
-				"tournesol oléique",
-			],
+			types => [@fr_oil_and_fat_types],
 			alternate_names => [
 				"huile de <type>",
 				"huile d'<type>",
 				"matière grasse de <type>",
 				"graisse de <type>",
 				"stéarine de <type>"
+			],
+		},
+		# graisses: fat names first, the oil only for a type with no fat name
+		{
+			categories => ['(?:graisse|stéarine|matière\s? grasse)s?' . $fr_oil_and_fat_modifiers,],
+			types => [@fr_oil_and_fat_types],
+			alternate_names => [
+				"graisse de <type>",
+				"graisse d'<type>",
+				"matière grasse de <type>",
+				"matière grasse d'<type>",
+				"stéarine de <type>",
+				"huile de <type>",
+				"huile d'<type>"
 			],
 		},
 		# (natural) extract
@@ -9479,13 +9545,13 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			my $allergens_in_parenthesis_regexp
 				= '(?:\s?\(_?(?:'
 				. $allergens_regexp
-				. ')_?\b(?:(?:,\s?|\s?\/\s?|'
+				. ')_?\b(?:(?:,\s?|\x{060C}\s?|\s?\/\s?|'
 				. $and
 				. ')_?(?:'
 				. $allergens_regexp
 				. ')_?\b)*\))?';
 			my $allergens_enumeration_regexp
-				= compiled_regexp('([^,-\.;\(\)\/]*)\b('
+				= compiled_regexp('([^,-\.;\(\)\/\x{060C}]*)\b('
 					. $contains_or_may_contain_regexp
 					. ')\b((:|\(|\[| |'
 					. $of
@@ -9494,7 +9560,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 					. $allergens_in_parenthesis_regexp
 					. '((\s)('
 					. $stopwords
-					. ')\b)*( |\/| \/ | - |,|, |'
+					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|'
 					. $and . '|'
 					. $of . '|'
 					. $and_of
@@ -9511,24 +9577,34 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 		}
 	}
 
-	# Traces statements where the "may contain" words come after the allergens
+	# Allergens and traces statements where the "contains" or "may contain" words come after the allergens
 	# e.g. Hungarian: Nyomokban földimogyorót, dióféléket és glutént tartalmazhat.
-	if ((defined $may_contain_suffix_regexps{$ingredients_lc}) and (defined $allergens_regexps{$ingredients_lc})) {
+	# e.g. Turkish: Buğday unu (gluten içerir)
+	foreach my $allergens_type ("allergens", "traces") {
+
+		my $suffix_regexp = $contains_or_may_contain_suffix_regexps{$allergens_type}{$ingredients_lc};
+		next if ((not defined $suffix_regexp) or (not defined $allergens_regexps{$ingredients_lc}));
 
 		my $allergens_regexp = $allergens_regexps{$ingredients_lc};
-		my $suffix_regexp = $may_contain_suffix_regexps{$ingredients_lc};
-		my $prefix_regexp = $may_contain_regexps{$ingredients_lc} || "";
+		my $prefix_regexp = $contains_or_may_contain_regexps{$allergens_type}{$ingredients_lc} || "";
 
-		# optional "may contain" words before the list, then the allergens, then the "may contain" suffix
-		my $separators = '(?: |\/| \/ | - |,|, |' . $and . '|' . $of . '|' . $and_of . ')+';
+		# optional "contains" or "may contain" words before the list, then the allergens, then the suffix
+		# not a space alone for a "contains" statement: normalize_allergens_enumeration does not split on it
+		my $space = ($allergens_type eq "allergens") ? '' : ' |';
+		my $separators = '(?:' . $space . '\/| \/ | - |,|, |' . $and . '|' . $of . '|' . $and_of . ')+';
 		my $list_regexp = '((?:(?:' . $allergens_regexp . ')' . $separators . ')*(?:' . $allergens_regexp . '))';
 		# the statement must start the text or a sentence (not after a comma), otherwise the list would
 		# grow back over the ingredients that come before it: sugar, milk, peanuts may contain
-		my $prefix_part_regexp = '(^\s*|[.;:]\s+)(?:(?:' . $prefix_regexp . ')\s+)?';
+		# a "contains" statement may also qualify an ingredient in parenthesis: wheat flour (contains gluten)
+		my $start_regexp = ($allergens_type eq "allergens") ? '(^\s*|[.;:]\s+|\(\s*)' : '(^\s*|[.;:]\s+)';
+		my $prefix_part_regexp = $start_regexp . (($prefix_regexp ne "") ? '(?:(?:' . $prefix_regexp . ')\s+)?' : '');
 		my $suffix_part_regexp = '\s+(?:' . $suffix_regexp . ')\b';
-		my $suffix_traces_regexp = compiled_regexp($prefix_part_regexp . $list_regexp . $suffix_part_regexp);
+		# "süt ürünü içerir: ..." introduces a list
+		$suffix_part_regexp .= '(?!\s*:)' if ($allergens_type eq "allergens");
+		my $suffix_allergens_regexp = compiled_regexp($prefix_part_regexp . $list_regexp . $suffix_part_regexp);
 
-		$text =~ s/$suffix_traces_regexp/$1 . normalize_allergens_enumeration("traces",$ingredients_lc,"",$2,"")/eg;
+		$text
+			=~ s/$suffix_allergens_regexp/$1 . normalize_allergens_enumeration($allergens_type,$ingredients_lc,"",$2,"")/eg;
 		# we may have added an extra dot in order to make sure we have at least one
 		$text =~ s/\.\./\./g;
 	}
@@ -10440,7 +10516,7 @@ sub detect_allergens_from_text ($product_ref) {
 			# match at least 3 characters so that we don't match the separator
 			# Farine de blé 97% -> make numbers be separators
 			$text
-				=~ s/(^| - |_|\(|\[|\)|\]|,|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
+				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
 
 			# some allergens can be recognized in multiple ways.
 			# e.g. _CELERY_ -> <span class="allergen"><span class="allergen"><span class="allergen">CELERI</span></span></span>
