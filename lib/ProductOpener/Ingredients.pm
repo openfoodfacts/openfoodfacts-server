@@ -9148,6 +9148,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			if (defined $translations_to{vitamins}{$vitamin}{$ingredients_lc}) {
 				push @vitaminssuffixes, $translations_to{vitamins}{$vitamin}{$ingredients_lc};
 			}
+			push @vitaminssuffixes, get_taxonomy_tag_synonyms($ingredients_lc, 'vitamins', $vitamin);
 		}
 	}
 
@@ -9493,7 +9494,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# "vitamine D3 d'origine végétale" is not "vitamines D3, D"
 	# (’ has already been changed to ' above, so we only check for ')
 
-	my $vitamins_regexp
+my $vitamins_regexp
 		= compiled_regexp('('
 			. $vitaminsprefixregexp
 			. ')(:|\(|\[|\s)+((('
@@ -9501,7 +9502,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			. ')(\s|\/| \/ | - |,|, |'
 			. $vitamins_and . ')+)+('
 			. $vitaminssuffixregexp
-			. '))((\s?((\)|\]))|\b))(?!\')');
+			. '))((\s?((\)|\]))|\b))(?![-\'])');
 	$text =~ s/$vitamins_regexp/normalize_vitamins_enumeration($ingredients_lc,$3)/eg;
 
 	# Allergens and traces

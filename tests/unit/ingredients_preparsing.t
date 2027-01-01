@@ -1263,6 +1263,11 @@ my @tests = (
 		lc => 'fr',
 		ingredients_text => 'Huiles végétales biologiques non hydrogénées (colza*)',
 	},
+	{
+		id => '235',
+		lc => 'fi',
+		ingredients_text => 'Vitamiinit A, B12-vitamiini',
+	},
 	# Misspellings
 	{
 		id => 'misspelling-correction',
