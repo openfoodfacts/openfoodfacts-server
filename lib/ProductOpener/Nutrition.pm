@@ -1161,7 +1161,7 @@ sub normalize_nutrient_value_string_and_modifier ($value_ref, $modifier_ref) {
 		${$value_ref} =~ s/($approximately_regexp)( )?//i;
 		${$modifier_ref} = '~';
 	}
-	elsif (${$value_ref} =~ /\A\s*(?:trace|traces|traza|trazas)\s*\z/i) {
+	elsif (${$value_ref} =~ /\A\s*(?:trace|trace\s+amount|traces|traza|trazas)\s*\z/i) {
 		${$value_ref} = 0;
 		${$modifier_ref} = '~';
 	}

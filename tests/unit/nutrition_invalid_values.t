@@ -43,6 +43,7 @@ foreach my $test_ref (
 	['١٢,٥', 12.5, undef],
 	['<0.5', 0.5, '<'],
 	['traces', 0, '~'],
+	[' Trace amount ', 0, '~'],
 	[' TrAzAs ', 0, '~'],
 	[' NaN ', undef, undef],
 	[undef, undef, undef],
