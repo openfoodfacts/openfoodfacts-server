@@ -57,7 +57,8 @@ subtest 'fields the mapping interface offers' => sub {
 		'energy-kj_100g_value_unit', 'carbohydrates_100g_value_unit',
 		'saturated-fat_100g_value_unit', 'sugars_serving_value_unit',
 		'proteins_prepared_100g_value_unit', 'fruits-vegetables-nuts_100g_value_unit',
-		'iron_serving_value_unit'
+		'iron_serving_value_unit', 'fat_100ml_value_unit',
+		'proteins_prepared_100ml_value_unit'
 		)
 	{
 		ok($allowed_fields_ref->{$field}, "selectable: $field")
@@ -89,6 +90,21 @@ subtest 'fields the mapping interface offers' => sub {
 	foreach my $field ('image_other_url', 'image_other_type') {
 		ok($allowed_fields_ref->{$field}, "selectable: $field");
 		ok(is_import_field_allowed($field, undef), "allowed: $field");
+	}
+
+	return;
+};
+
+subtest 'nutrient fields in the dropdown' => sub {
+
+	my %ids = map {$_->{id} => 1} map {@{$_->{children}}} @{generate_import_export_columns_groups_for_select2(["en"])};
+
+	foreach my $field (
+		'fat_100g_value_unit', 'fat_100ml_value_unit',
+		'fat_serving_value_unit', 'proteins_prepared_100ml_value_unit'
+		)
+	{
+		ok($ids{$field}, "offered: $field");
 	}
 
 	return;

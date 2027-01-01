@@ -780,12 +780,24 @@ my %prepared_synonyms = (
 	}
 );
 
+# Translated string for each per that a nutrient column can have
+my %per_labels = (
+	"100g" => "nutrition_data_per_100g",
+	"100ml" => "per_100ml",
+	"serving" => "nutrition_data_per_serving",
+);
+
 my %per_synonyms = (
 	# per 100g includes an empty "" synonym
 	# may need to be changed for the US, CA etc.
 	"100g" => {
 		en => ["", "for 100g", "per 100g", "100g"],
 		fr => ["", "pour 100g", "100g"],
+	},
+	"100ml" => {
+		en => ["for 100ml", "per 100ml", "100ml"],
+		es => ["por 100ml", "100ml"],
+		fr => ["pour 100ml", "100ml"],
 	},
 	"serving" => {
 		en => ["per serving", "serving"],
@@ -931,7 +943,7 @@ sub init_packaging_columns_names_for_lang ($l) {
 }
 
 # Nutrient column names are made of a nutrient synonym followed by a suffix:
-# prepared or not, per 100g or per serving, value or unit, unit of measure
+# prepared or not, per 100g, per 100ml or per serving, value or unit, unit of measure
 # e.g. "proteines preparees pour 100g en g"
 # Storing all the combinations for all nutrients would result in millions of column names
 # for some languages (more than 200 MB for French), so we store the nutrient synonyms
@@ -1001,19 +1013,19 @@ sub init_nutrients_columns_names_for_lang ($l) {
 
 		foreach my $prepared_synonym (@prepared_synonyms) {
 
-			# Nutrients per 100g and per serving
+			# Nutrients per 100g, per 100ml and per serving
 
-			foreach my $per ("100g", "serving") {
+			foreach my $per (sort keys %per_labels) {
 
+				my $nutrition_data_per = $Lang{$per_labels{$per}}{$l};
 				# per 100 g / 100 ml -> per 100g
-				my $nutrition_data_per = $Lang{"nutrition_data_per_" . $per}{$l};
 				my $nutrition_data_per_normalized = $nutrition_data_per // "";
 				# remove the 100ml from "per 100g / 100ml";
 				$nutrition_data_per_normalized =~ s/100 g/100g/i;
 				$nutrition_data_per_normalized =~ s/100 ml/100ml/i;
-				$nutrition_data_per_normalized =~ s/100ml//i;
+				$nutrition_data_per_normalized =~ s/100ml//i if $per eq "100g";
 
-				# Synonyms of per 100g and per serving
+				# Synonyms of per 100g, per 100ml and per serving
 				# Use the English synonyms if we don't have language specific strings
 				foreach my $per_synonym (@{$per_synonyms{$per}{$l} // $per_synonyms{$per}{en}},
 					$nutrition_data_per, $nutrition_data_per_normalized)
@@ -1049,7 +1061,7 @@ sub init_nutrients_columns_names_for_lang ($l) {
 					{prepared => $prepared, per => "100g", unit => $unit}
 				);
 
-				foreach my $per ("100g", "serving") {
+				foreach my $per (sort keys %per_labels) {
 					foreach my $per_synonym (@{$per_synonyms{$per}{$l} // $per_synonyms{$per}{en}}) {
 						my %suffix = (prepared => $prepared, per => $per, unit => $unit);
 						$add_suffix->("with_unit", [$prepared_synonym, $unit, $per_synonym], \%suffix);
@@ -1563,7 +1575,7 @@ sub init_columns_fields_match ($input_headers_ref, $rows_ref) {
 					if (
 						(
 							$columns_fields_ref->{$column}{field}
-							=~ /^(fat|saturated-fat|carbohydrates|sugars|proteins|salt|fiber|fruits-vegetables-nuts|fruits-vegetables-legumes)_100g_value_unit$/
+							=~ /^(fat|saturated-fat|carbohydrates|sugars|proteins|salt|fiber|fruits-vegetables-nuts|fruits-vegetables-legumes)_100(?:g|ml)_value_unit$/
 						)
 						and ($columns_fields_ref->{$column}{max} <= 100)
 						)
@@ -1572,7 +1584,7 @@ sub init_columns_fields_match ($input_headers_ref, $rows_ref) {
 					}
 
 					# Sodium usually in mg
-					elsif ( ($columns_fields_ref->{$column}{field} =~ /^(sodium)_100g_value_unit$/)
+					elsif ( ($columns_fields_ref->{$column}{field} =~ /^(sodium)_100(?:g|ml)_value_unit$/)
 						and ($columns_fields_ref->{$column}{max} > 50))
 					{
 						$columns_fields_ref->{$column}{value_unit} = "value_in_mg";
@@ -1682,7 +1694,7 @@ sub get_selectable_import_fields () {
 				my $nid = $nutrient;
 				$nid =~ s/^(-|!)+//g;
 				$nid =~ s/-$//g;
-				foreach my $per ("100g", "serving") {
+				foreach my $per (sort keys %per_labels) {
 					$fields{$nid . "_" . $per . "_value_unit"} = 1;
 					$fields{$nid . "_prepared_" . $per . "_value_unit"} = 1;
 				}
@@ -1693,7 +1705,7 @@ sub get_selectable_import_fields () {
 			foreach my $nutrient_tagid (get_all_taxonomy_entries("nutrients")) {
 				(my $nid = $nutrient_tagid) =~ s/^zz://g;
 				next if $nid =~ /\#/;
-				foreach my $per ("100g", "serving") {
+				foreach my $per (sort keys %per_labels) {
 					$fields{$nid . "_" . $per . "_value_unit"} = 1;
 					$fields{$nid . "_prepared_" . $per . "_value_unit"} = 1;
 				}
@@ -1916,27 +1928,16 @@ JSON
 
 				my $name = display_taxonomy_tag($lc, "nutrients", "zz:$nid");
 
-				push @{$select2_group_ref->{children}},
-					{id => $nid . "_100g_value_unit", text => ucfirst($name) . " " . lang("nutrition_data_per_100g")};
-				push @{$select2_group_ref->{children}},
-					{
-					id => $nid . "_serving_value_unit",
-					text => ucfirst($name) . " " . lang("nutrition_data_per_serving")
-					};
-				push @{$select2_group_ref->{children}},
-					{
-					id => $nid . "_prepared_100g_value_unit",
-					text => ucfirst($name) . " - "
-						. lang("preparation_prepared") . " "
-						. lang("nutrition_data_per_100g")
-					};
-				push @{$select2_group_ref->{children}},
-					{
-					id => $nid . "_prepared_serving_value_unit",
-					text => ucfirst($name) . " - "
-						. lang("preparation_prepared") . " "
-						. lang("nutrition_data_per_serving")
-					};
+				foreach my $prepared ("", "_prepared") {
+					my $prepared_label = $prepared ? "- " . lang("preparation_prepared") . " " : "";
+					foreach my $per (sort keys %per_labels) {
+						push @{$select2_group_ref->{children}},
+							{
+							id => $nid . $prepared . "_" . $per . "_value_unit",
+							text => ucfirst($name) . " " . $prepared_label . lang($per_labels{$per})
+							};
+					}
+				}
 			}
 		}
 		# Packaging

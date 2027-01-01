@@ -2347,4 +2347,38 @@ compare_to_expected_results(
 		$computed, "value_computed is stored when all macronutrients are valid");
 }
 
+# Values per 100 ml of imported CSV products, and generic energy values with a unit for several pers
+{
+	my $product_ref = {product_type => "food"};
+	my $imported_product_ref = {
+		code => "5000000000103",
+		fat_100ml_value_unit => "3.5 g",
+		energy_100ml_value_unit => "180 kJ",
+		energy_serving_value_unit => "594 kJ",
+		energy_prepared_100ml_value_unit => "190 kJ",
+	};
+	my ($modified, $differing) = (0, 0);
+	assign_nutrition_values_from_imported_csv_product_old_fields({}, $imported_product_ref, $product_ref, {},
+		\$modified, [], \$differing, {}, [], 0, "manufacturer");
+
+	my %values;
+	foreach my $set_ref (@{$product_ref->{nutrition}{input_sets}}) {
+		foreach my $nid (keys %{$set_ref->{nutrients}}) {
+			my $nutrient_ref = $set_ref->{nutrients}{$nid};
+			$values{"$set_ref->{preparation} $set_ref->{per} $nid"}
+				= "$nutrient_ref->{value_string} $nutrient_ref->{unit}";
+		}
+	}
+	is(
+		\%values,
+		{
+			"as_sold 100ml fat" => "3.5 g",
+			"as_sold 100ml energy-kj" => "180 kJ",
+			"as_sold serving energy-kj" => "594 kJ",
+			"prepared 100ml energy-kj" => "190 kJ",
+		},
+		"imported CSV values per 100 ml, per serving and prepared are all kept"
+	);
+}
+
 done_testing();

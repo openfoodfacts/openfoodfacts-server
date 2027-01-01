@@ -11,7 +11,8 @@ $Data::Dumper::Terse = 1;
 #use Log::Any::Adapter 'TAP', filter => "none";
 use Log::Any::Adapter 'TAP';
 
-use ProductOpener::Producers qw/init_fields_columns_names_for_lang match_column_name_to_field normalize_column_name/;
+use ProductOpener::Producers
+	qw/init_columns_fields_match init_fields_columns_names_for_lang match_column_name_to_field normalize_column_name/;
 use ProductOpener::Store qw/get_string_id_for_lang/;
 use ProductOpener::Test qw/compare_to_expected_results init_expected_results/;
 use ProductOpener::Display qw/$nutrient_table/;
@@ -26,7 +27,7 @@ init_fields_columns_names_for_lang("it");
 is($nutrient_table, "off_us", "initializing column names keeps the selected nutrient table");
 
 # Generate the files that match potential column names from producers to OFF fields
-foreach my $l (qw(en fr es)) {
+foreach my $l (qw(en fr es de)) {
 	init_fields_columns_names_for_lang($l)
 	# 2023/04/24: the files are growing too much (currently 100Mb), which is too much for GitHub
 	# commenting out this test
@@ -129,6 +130,16 @@ my @tests = (
 
 	["fr", "Fibres (g) pour 100 g / 100 ml", {field => 'fiber_100g_value_unit', value_unit => 'value_in_g'}],
 
+	# per 100 ml
+	["en", "fat per 100ml", {field => 'fat_100ml_value_unit'}],
+	["en", "Fat (g) per 100 ml", {field => 'fat_100ml_value_unit', value_unit => 'value_in_g'}],
+	["en", "fat_100ml_unit", {field => 'fat_100ml_value_unit', value_unit => 'unit'}],
+	["en", "energy-kcal_100ml", {field => 'energy-kcal_100ml_value_unit', value_unit => 'value_in_kcal'}],
+	["en", "sugars prepared per 100 ml", {field => 'sugars_prepared_100ml_value_unit'}],
+	["fr", "Fibres (en g) pour 100 ml", {field => 'fiber_100ml_value_unit', value_unit => 'value_in_g'}],
+	["es", "Azúcares por 100 ml", {field => 'sugars_100ml_value_unit'}],
+	["de", "Fett für 100 ml", {field => 'fat_100ml_value_unit'}],
+
 	["es", "Energía", {field => 'energy_100g_value_unit'}],
 	["es", "Energía (kJ) ", {field => 'energy-kj_100g_value_unit', value_unit => 'value_in_kj'}],
 	["es", "Energía / 100 g", {field => 'energy_100g_value_unit'}],
@@ -151,5 +162,10 @@ foreach my $test_ref (@tests) {
 		or diag Dumper {test => $test_ref, fieldid => $fieldid, result => $result_ref};
 
 }
+
+# Guess the unit of columns per 100 ml that have only numbers
+my $columns_fields_ref = init_columns_fields_match(["Fat per 100 ml", "Sodium per 100 ml"], [["3.5", "120.5"]]);
+is($columns_fields_ref->{"Fat per 100 ml"}{value_unit}, "value_in_g", "fat per 100 ml: guessed in g");
+is($columns_fields_ref->{"Sodium per 100 ml"}{value_unit}, "value_in_mg", "sodium per 100 ml: guessed in mg");
 
 done_testing();

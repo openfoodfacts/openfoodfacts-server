@@ -1736,11 +1736,11 @@ sub assign_nutrition_values_from_imported_csv_product_old_fields (
 		# for prepared product
 		my $nidp = $nid . "_prepared";
 
-		# We may have nid_value, nid_100g_value or nid_serving_value.
+		# We may have nid_value, nid_100g_value, nid_100ml_value or nid_serving_value.
 
 		foreach my $type ("", "_prepared") {
 
-			foreach my $per ("", "_100g", "_serving") {
+			foreach my $per ("", "_100g", "_100ml", "_serving") {
 
 				my $value;
 				my $unit;
@@ -1848,8 +1848,9 @@ sub assign_nutrition_values_from_imported_csv_product_old_fields (
 					$stats_ref->{"products_with_nutrition" . $type}{$code} = 1;
 
 					# if the nid is "energy" and we have a unit, set "energy-kj" or "energy-kcal"
+					my $value_nid = $nid;
 					if (($nid eq "energy") and (defined $unit) and ((lc($unit) eq "kj") or (lc($unit) eq "kcal"))) {
-						$nid = "energy-" . lc($unit);
+						$value_nid = "energy-" . lc($unit);
 					}
 
 					my $preparation = ($type eq "") ? "as_sold" : "prepared";
@@ -1876,7 +1877,7 @@ sub assign_nutrition_values_from_imported_csv_product_old_fields (
 					}
 
 					assign_nutrient_modifier_value_string_and_unit($input_sets_hash_ref, $source, $preparation,
-						$new_per, $nid, $modifier, $value, $unit);
+						$new_per, $value_nid, $modifier, $value, $unit);
 
 				}
 			}
