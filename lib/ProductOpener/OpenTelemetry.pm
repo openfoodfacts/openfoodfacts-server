@@ -48,6 +48,9 @@ BEGIN {
 		&get_otel
 		&install_lwp_instrumentation
 		&parent_context
+		&current_span
+		&start_span
+		&finish_span
 
 	);    # symbols to export on request
 	%EXPORT_TAGS = (all => [@EXPORT_OK]);
@@ -61,6 +64,11 @@ use ProductOpener::Constants qw(OTEL_SPAN_PNOTES_KEY);
 
 my $instance = undef;
 
+# The active span for the current background job or event. In mod_perl the
+# span is stored in the request pnotes instead, but CLI scripts also use
+# current_span() to attach logs and nested spans to the work they are doing.
+our $current_span = undef;
+
 sub get_otel {
 	if ($instance) {
 		return $instance;
@@ -70,11 +78,9 @@ sub get_otel {
 	return $instance;
 }
 
-# The current request's span as the parent context shape start() takes
-# ({ trace_id, span_id, sampled }), or undef when there is none: outside a
-# web request, or when the SDK is disabled. eval keeps a missing or broken
-# Apache request object from breaking outbound HTTP requests.
-sub parent_context {
+# Return the current request span (from mod_perl pnotes), or the current
+# background span, or undef when there is none.
+sub current_span {
 	my $span;
 	my $ok = eval {
 		require Apache2::RequestUtil;
@@ -85,8 +91,46 @@ sub parent_context {
 		}
 		defined $span;
 	};
-	return unless $ok;
+	return $span if $ok and defined $span;
+	return $current_span;
+}
+
+# The current span as the parent context shape start() takes
+# ({ trace_id, span_id, sampled }), or undef when there is none: outside a
+# web request, or when the SDK is disabled. eval keeps a missing or broken
+# Apache request object from breaking outbound HTTP requests.
+sub parent_context {
+	my $span = current_span();
+	return unless defined $span;
 	return eval {$span->child_of};
+}
+
+# Start an internal span parented to the current span (if any).
+sub start_span ($name, $attributes_ref = undef, $kind = 1) {
+	my $otel = get_otel();
+	my $tracer = $otel->{tracer} or return;
+	my $span = $tracer->start($name, kind => $kind, parent => parent_context());
+	return if not defined $span;
+	if (defined $attributes_ref) {
+		foreach my $key (sort keys %{$attributes_ref}) {
+			my $value = $attributes_ref->{$key};
+			next if not defined $value;
+			$span->attr($key => $value);
+		}
+	}
+	return $span;
+}
+
+# Enqueue a span returned by start_span(), recording an error status if needed.
+sub finish_span ($span, $error = undef) {
+	return if not defined $span;
+	if (defined $error and $error ne '') {
+		$span->status(2, "$error");
+		$span->event('exception', {'exception.message' => "$error"});
+	}
+	my $otel = get_otel();
+	$otel->{tracer}->enqueue($span) if defined $otel->{tracer};
+	return;
 }
 
 my $lwp_instrumented = 0;
@@ -192,15 +236,7 @@ sub new($class) {
 		ratio => $ratio,
 	);
 
-	$self->{exporter} = Punk::OpenTelemetry::Exporter->new(
-		(defined $cfg->{endpoint} ? (endpoint => $cfg->{endpoint}) : ()),
-		(defined $cfg->{endpoints} ? (endpoints => $cfg->{endpoints}) : ()),
-		(defined $cfg->{protocol} ? (protocol => $cfg->{protocol}) : ()),
-		(defined $cfg->{headers} ? (headers => $cfg->{headers}) : ()),
-		(defined $cfg->{compression} ? (compression => $cfg->{compression}) : ()),
-		(defined $cfg->{timeout} ? (timeout => $cfg->{timeout} / 1000) : ()),
-		(defined $cfg->{ua} ? (ua => $cfg->{ua}) : ()),
-	);
+	$self->{exporter} = _create_exporter($cfg, $cfg->{protocol});
 
 	$self->{meter} = Punk::OpenTelemetry::Meter->new(
 		resource => $resource,
@@ -213,7 +249,32 @@ sub new($class) {
 		scope_name => 'OpenFoodFacts::OpenTelemetry',
 	) if _want($cfg, 'logs');
 
+	# Punk 0.11 only encodes logs over OTLP/HTTP protobuf, while the default
+	# Product Opener configuration uses http/json (which works for traces).
+	# Keep a dedicated exporter for logs when the configured protocols differ.
+	if ($self->{logs}) {
+		my $logs_protocol = (ref($cfg->{protocols}) eq 'HASH' ? $cfg->{protocols}{logs} : undef) // 'http/protobuf';
+		if (($cfg->{protocol} // 'http/protobuf') eq $logs_protocol) {
+			$self->{logs_exporter} = $self->{exporter};
+		}
+		else {
+			$self->{logs_exporter} = _create_exporter($cfg, $logs_protocol);
+		}
+	}
+
 	return $self;
+}
+
+sub _create_exporter ($cfg, $protocol) {
+	return Punk::OpenTelemetry::Exporter->new(
+		(defined $cfg->{endpoint} ? (endpoint => $cfg->{endpoint}) : ()),
+		(defined $cfg->{endpoints} ? (endpoints => $cfg->{endpoints}) : ()),
+		(defined $protocol ? (protocol => $protocol) : ()),
+		(defined $cfg->{headers} ? (headers => $cfg->{headers}) : ()),
+		(defined $cfg->{compression} ? (compression => $cfg->{compression}) : ()),
+		(defined $cfg->{timeout} ? (timeout => $cfg->{timeout} / 1000) : ()),
+		(defined $cfg->{ua} ? (ua => $cfg->{ua}) : ()),
+	);
 }
 
 sub flush {
@@ -242,7 +303,7 @@ sub flush {
 		if (my $l = $st->{logs}) {my $p = $l->drain; my $f = _send($st, logs => $p); push @futures, $f if $f}
 		1;
 	}
-		or do {$st->{exporter}{stats}{failures}++};
+		or do {($st->{logs_exporter} // $st->{exporter})->{stats}{failures}++};
 
 	# AWAIT THE EXPORTS. The request has only been started by the time the
 	# ua's future exists; nothing pumps the export to its reply. That is the
@@ -266,14 +327,22 @@ sub flush {
 # OTEL_EXPORTER_OTLP_TIMEOUT are configured to.
 sub tick {
 	my ($st) = @_;
-	my $t = $st->{tracer} or return;
 
 	# Batch flushing exists to amortize the transport cost across many spans,
 	# which requires a background loop to ever emit them; without one, a batch
 	# that misses its tick stays queued until a worker happens to get a second
 	# request more than schedule_delay later. End-of-request export is the
 	# whole transport here.
-	return if $t->queued < 1;
+	my $has_spans = 0;
+	if (defined $st->{tracer}) {
+		$has_spans = ($st->{tracer}->queued >= 1) ? 1 : 0;
+	}
+	my $has_logs = 0;
+	if (defined $st->{logs}) {
+		my %stats = $st->{logs}->stats;
+		$has_logs = (($stats{queued} // 0) >= 1) ? 1 : 0;
+	}
+	return if (not $has_spans) and (not $has_logs);
 	$st->flush();
 	return;
 }
@@ -282,6 +351,9 @@ sub _send {
 	my ($st, $signal, $payload, $attempt) = @_;
 	$attempt //= 0;
 	my $exp = $st->{exporter};
+	if (($signal eq 'logs') and defined $st->{logs_exporter}) {
+		$exp = $st->{logs_exporter};
+	}
 	my $stats = $exp->{stats};
 
 	Punk::OpenTelemetry::Instrument::suppress_begin();

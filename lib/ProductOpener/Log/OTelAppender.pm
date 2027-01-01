@@ -50,7 +50,6 @@ package ProductOpener::Log::OTelAppender;
 use ProductOpener::PerlStandards;
 
 use Log::Log4perl::MDC;
-use ProductOpener::Constants qw(OTEL_SPAN_PNOTES_KEY);
 use ProductOpener::OpenTelemetry qw/get_otel/;
 
 # Guard against re-entering this appender while OpenTelemetry itself is being
@@ -65,24 +64,14 @@ sub new {
 
 =head2 current_span()
 
-Return the span of the current Apache request, or undef when not in a request
-or when the OpenTelemetry SDK is disabled.
+Return the span of the current Apache request or background job, or undef when
+there is none or when the OpenTelemetry SDK is disabled.
 
 =cut
 
 sub current_span {
 	my ($self) = @_;
-	my $span;
-	eval {
-		require Apache2::RequestUtil;
-		my $r = Apache2::RequestUtil->request();
-		if (defined $r and $r->can('pnotes')) {
-			# the getter form; $r->pnotes->{KEY} reads undef in mod_perl
-			$span = $r->pnotes(OTEL_SPAN_PNOTES_KEY);
-		}
-		1;
-	};
-	return $span;
+	return ProductOpener::OpenTelemetry::current_span();
 }
 
 =head2 log(%params)

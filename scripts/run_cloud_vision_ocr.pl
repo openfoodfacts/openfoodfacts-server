@@ -30,6 +30,7 @@ use ProductOpener::Config qw/:all/;
 use ProductOpener::Paths qw/%BASE_DIRS/;
 use ProductOpener::Images qw/@CLOUD_VISION_FEATURES_FULL send_image_to_cloud_vision/;
 use ProductOpener::Redis qw/push_ocr_ready_to_redis/;
+use ProductOpener::OpenTelemetry qw/get_otel start_span finish_span/;
 
 use AnyEvent::Inotify::Simple;
 use Log::Any qw($log);
@@ -91,10 +92,22 @@ sub send_file_to_ocr ($file) {
 }
 
 sub robust_send_file_to_ocr ($file) {
-	eval {send_file_to_ocr($file);};
-	if ($@) {
-		$log->error("send_file_to_ocr failed for $file: $@") if $log->is_error();
+	my %attributes = (file => $file);
+	if ($file =~ /^[^\.]*\.(\d+)\.(\d+)/) {
+		$attributes{code} = $1;
+		$attributes{imgid} = $2;
 	}
+	my $span = start_span('incron cloud_vision_ocr', \%attributes, 1);
+	local $ProductOpener::OpenTelemetry::current_span = $span;
+
+	my $ok = eval {send_file_to_ocr($file); 1};
+	my $error = $@;
+	if (not $ok) {
+		$log->error("send_file_to_ocr failed for $file: $error") if $log->is_error();
+	}
+
+	finish_span($span, $ok ? undef : $error);
+	get_otel()->tick();
 	return;
 }
 
@@ -119,10 +132,14 @@ sub main() {
 	# first argument is the directory to watch
 	my $images_dir = $ARGV[0];
 
+	$ENV{OTEL_SERVICE_NAME} = $ENV{OTEL_SERVICE_NAME_INCRON}
+		if defined $ENV{OTEL_SERVICE_NAME_INCRON};
+
 	# signal handler for TERM, KILL, QUIT
 	foreach my $sig (qw/TERM KILL QUIT/) {
 		EV::signal $sig, sub {
 			print "Exiting after receiving $sig";
+			eval {get_otel()->flush();};
 			exit(0);
 		};
 	}

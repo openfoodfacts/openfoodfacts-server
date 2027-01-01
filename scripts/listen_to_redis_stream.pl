@@ -25,6 +25,7 @@
 use ProductOpener::PerlStandards;
 
 use ProductOpener::Redis qw/subscribe_to_redis_streams/;
+use ProductOpener::OpenTelemetry qw/get_otel/;
 
 use Log::Any qw($log);
 use Log::Any::Adapter ('Stderr', log_level => 'debug');
@@ -34,11 +35,15 @@ use IO::Handle;
 STDERR->autoflush(1);
 
 sub main() {
+	$ENV{OTEL_SERVICE_NAME} = $ENV{OTEL_SERVICE_NAME_REDIS_LISTENER}
+		if defined $ENV{OTEL_SERVICE_NAME_REDIS_LISTENER};
+
 	$log->info("Starting listen_to_redis_stream.pl") if $log->is_info();
 
 	# The following will block until there is an error
 	subscribe_to_redis_streams();
 
+	get_otel()->flush();
 	return;
 }
 

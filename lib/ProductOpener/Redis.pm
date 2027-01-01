@@ -66,6 +66,7 @@ use ProductOpener::Auth qw/get_oidc_implementation_level/;
 use ProductOpener::Cache qw/$memd/;
 use ProductOpener::Tags qw/cc_to_country/;
 use ProductOpener::Health qw/:all/;
+use ProductOpener::OpenTelemetry qw/get_otel start_span finish_span/;
 
 use AnyEvent;
 use AnyEvent::RipeRedis;
@@ -256,7 +257,26 @@ sub _read_user_streams($search_from = undef, $search_to = undef, @streams) {
 					# $log->info("[" . localtime() . "] Received data from Redis stream", {reply => $reply_ref})
 					# 	if $log->is_info();
 					# Process any received messages
-					my $last_processed_message_id = process_xread_stream_reply($reply_ref, $search_to);
+					my $span = start_span(
+						'redis xread',
+						{
+							'messaging.system' => 'redis',
+							'messaging.operation.name' => 'xread',
+							'messaging.destination.name' => join(',', @streams),
+						},
+						1
+					);
+					local $ProductOpener::OpenTelemetry::current_span = $span;
+
+					my $last_processed_message_id;
+					my $ok = eval {$last_processed_message_id = process_xread_stream_reply($reply_ref, $search_to); 1};
+					my $error = $@;
+
+					finish_span($span, $ok ? undef : $error);
+					get_otel()->tick();
+
+					die $error if not $ok;
+
 					if ($last_processed_message_id) {
 						$search_from = $last_processed_message_id;
 						if ($use_persistent_id) {

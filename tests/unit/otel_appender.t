@@ -7,7 +7,7 @@ use Test2::V0;
 use Log::Any::Adapter 'TAP';
 use Log::Log4perl::MDC;
 use ProductOpener::Log::OTelAppender;
-use ProductOpener::OpenTelemetry qw/get_otel/;
+use ProductOpener::OpenTelemetry qw/get_otel start_span finish_span/;
 
 $ENV{OTEL_SERVICE_NAME} //= 'test';
 $ENV{OTEL_SDK_DISABLED} = 'false';
@@ -37,6 +37,22 @@ is($record_ref->{severity_text}, 'error', 'the Log4perl level is exported in low
 is($record_ref->{severity_number}, 17, 'ERROR maps to OTLP severity 17');
 is($record_ref->{attributes}{'log4perl.category'}, 'ProductOpener::Test', 'the Log4perl category is an attribute');
 is($record_ref->{attributes}{product_code}, '123', 'Log4perl MDC context becomes attributes');
+
+# Background processes set the current span themselves, without mod_perl.
+{
+	my $span = start_span('background test', {test => 'span'}, 1);
+	ok($span, 'a background span can be started');
+	local $ProductOpener::OpenTelemetry::current_span = $span;
+	is($appender->current_span(), $span, 'the appender uses the background span');
+
+	$appender->log(message => 'background message', log4p_category => 'background', log4p_level => 'INFO');
+	my $background_payload = $logs->drain;
+	my $background_ref = $background_payload->{resource_logs}[0]{scope_logs}[0]{log_records}[0];
+	is($background_ref->{trace_id}, $span->trace_id, 'background log carries the trace id');
+	is($background_ref->{span_id}, $span->span_id, 'background log carries the span id');
+
+	finish_span($span);
+}
 
 foreach my $test_ref (['TRACE', 1], ['DEBUG', 5], ['INFO', 9], ['WARN', 13], ['ERROR', 17], ['FATAL', 21]) {
 	my ($level, $severity) = @{$test_ref};
