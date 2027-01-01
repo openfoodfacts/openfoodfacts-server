@@ -6694,7 +6694,7 @@ sub normalize_allergens_enumeration ($type, $lc, $before, $allergens_list, $afte
 
 	$log->debug("splitting allergens after removing stopwords", {input => $allergens_list}) if $log->is_debug();
 
-	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |,(?:$and)|, |,|$and/i, $allergens_list);
+	my @allergens = grep {/\S/} split(/\(|\)|\/| \/ | - |,(?:$and)|, |,|\s*;\s*|$and/i, $allergens_list);
 
 	my $split_allergens_list = " " . join(", ", map {normalize_allergen($type, $lc, $_)} @allergens) . ".";
 	# added ending . to facilite matching and removing when parsing ingredients
@@ -9560,7 +9560,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 					. $allergens_in_parenthesis_regexp
 					. '((\s)('
 					. $stopwords
-					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|'
+					. ')\b)*( |\/| \/ | - |,|, |\x{060C}\s?|\s*;\s*|'
 					. $and . '|'
 					. $of . '|'
 					. $and_of
@@ -10243,16 +10243,30 @@ sub count_sweeteners_and_non_nutritive_sweeteners ($product_ref) {
 	return;
 }
 
+sub is_in_traces_context ($language, $before_text) {
+	my $traces_regexp = $may_contain_regexps{$language};
+	return 0 if not defined $traces_regexp or $traces_regexp eq '';
+
+	# End a preceding "may contain" clause at sentence-ending punctuation
+	# (., !, ?, ignoring decimal points between digits). Semicolons and newlines
+	# only end the clause when a "contains" phrase follows, so wrapped or
+	# semicolon-separated trace lists stay in traces context.
+	my $current_sentence = $before_text;
+	my $contains_regexp = $contains_regexps{$language};
+	if (defined $contains_regexp and $contains_regexp ne '') {
+		$current_sentence =~ s/.*(?:\.(?!\d)|[!?]|[;\n](?=\s*(?:$contains_regexp)\b))//is;
+	}
+	else {
+		$current_sentence =~ s/.*(?:\.(?!\d)|[!?])//s;
+	}
+
+	return ($current_sentence =~ /\b(?:$traces_regexp)\b/i) ? 1 : 0;
+}
+
 sub replace_allergen ($language, $product_ref, $allergen, $before) {
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
-	my $field = "allergens";
-
-	my $traces_regexp = $may_contain_regexps{$language};
-
-	if ((defined $traces_regexp) and ($before =~ /\b($traces_regexp)\b/i)) {
-		$field = "traces";
-	}
+	my $field = is_in_traces_context($language, $before) ? "traces" : "allergens";
 
 	# to build the product allergens list, just use the ingredients in the main language
 	if ($language eq $ingredients_lc) {
@@ -10270,13 +10284,7 @@ sub replace_allergen ($language, $product_ref, $allergen, $before) {
 sub replace_allergen_in_caps ($language, $product_ref, $allergen, $before) {
 
 	my $ingredients_lc = get_or_select_ingredients_lc($product_ref);
-	my $field = "allergens";
-
-	my $traces_regexp = $may_contain_regexps{$language};
-
-	if ((defined $traces_regexp) and ($before =~ /\b($traces_regexp)\b/i)) {
-		$field = "traces";
-	}
+	my $field = is_in_traces_context($language, $before) ? "traces" : "allergens";
 
 	my $tagid = canonicalize_taxonomy_tag($language, "allergens", $allergen);
 
@@ -10307,7 +10315,6 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 	my $before_allergen = "";
 	my $after_allergen = "";
 
-	my $may_contain_regexp = $may_contain_regexps{$language} || "";
 	my $contains_or_may_contain_regexp
 		= join('|', grep {defined} ($contains_regexps{$language}, $may_contain_regexps{$language}));
 
@@ -10330,7 +10337,13 @@ sub replace_allergen_between_separators ($language, $product_ref, $start_separat
 		}
 	}
 
-	if (($may_contain_regexp ne "") and (($before . $before_allergen) =~ /\b($may_contain_regexp)\b/i)) {
+	# Keep a decimal point from ending traces context when the separator split a value like "0.5% milk".
+	my $traces_context
+		= ($start_separator eq '.' && $before =~ /\d$/ && $before_allergen eq '' && $allergen =~ /^\d/)
+		? $before
+		: $before . $start_separator . $before_allergen;
+
+	if (is_in_traces_context($language, $traces_context)) {
 		$field = "traces";
 		#print STDERR "traces (before_allergen: $before_allergen - before: $before)\n";
 	}
@@ -10516,7 +10529,7 @@ sub detect_allergens_from_text ($product_ref) {
 			# match at least 3 characters so that we don't match the separator
 			# Farine de blé 97% -> make numbers be separators
 			$text
-				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
+				=~ s/(^| - |_|\(|\[|\)|\]|,|\x{060C}|$the|$and|$of|;|\n|\.|(?=\s+(?:$traces_regexp)\b)|$)((\s*)\w.+?)(?=(\s*)(^| - |_|\(|\[|\)|\]|,|\x{060C}|$and|;|\n|\.|\b($traces_regexp)\b|$))/replace_allergen_between_separators($language,$product_ref,$1, $2, "",$`)/iesg;
 
 			# some allergens can be recognized in multiple ways.
 			# e.g. _CELERY_ -> <span class="allergen"><span class="allergen"><span class="allergen">CELERI</span></span></span>
