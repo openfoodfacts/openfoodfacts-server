@@ -920,6 +920,21 @@ en:chicken-breast	ecobalyse_scenario:en	import
 en:chicken-breast	ecobalyse_name:fr	Blanc de poulet cru (alim. ani. 100%BR) par défaut
 en:chicken-breast	ecobalyse_alias:en	chicken-breast-br-max
 en:chicken-breast	ecobalyse_default_origin:en	
+en:chicken-breast	ecobalyse_origins_en_europe_and_maghreb_id:en	e57ae0e0-6277-427f-9090-087c97008966
+en:chicken-breast	ecobalyse_origins_en_europe_and_maghreb_scenario:en	import
+en:chicken-breast	ecobalyse_origins_en_europe_and_maghreb_name:fr	Blanc de poulet cru UE (2025)
+en:chicken-breast	ecobalyse_origins_en_europe_and_maghreb_alias:en	chicken-breast-eu-2025
+en:chicken-breast	ecobalyse_origins_en_europe_and_maghreb_default_origin:en	REM
+en:chicken-breast	ecobalyse_labels_en_organic_origins_en_france_id:en	b19b0dc0-3478-46a0-b8a1-3225ea939ff1
+en:chicken-breast	ecobalyse_labels_en_organic_origins_en_france_scenario:en	organic
+en:chicken-breast	ecobalyse_labels_en_organic_origins_en_france_name:fr	Blanc de poulet cru Bio
+en:chicken-breast	ecobalyse_labels_en_organic_origins_en_france_alias:en	chicken-breast-organic
+en:chicken-breast	ecobalyse_labels_en_organic_origins_en_france_default_origin:en	FR
+en:chicken-breast	ecobalyse_origins_en_france_id:en	a360871c-fc35-4cb3-af2c-5eeb8bd6f984
+en:chicken-breast	ecobalyse_origins_en_france_scenario:en	reference
+en:chicken-breast	ecobalyse_origins_en_france_name:fr	Blanc de poulet cru FR
+en:chicken-breast	ecobalyse_origins_en_france_alias:en	chicken-breast
+en:chicken-breast	ecobalyse_origins_en_france_default_origin:en	FR
 en:chicory-root	ecobalyse_crop_group:en	AUTRES CULTURES INDUSTRIELLES
 en:chicory-root	ecobalyse_transport_cooling:en	always
 en:chicory-root	ecobalyse_category:en	fruits_and_vegetables
@@ -2557,6 +2572,23 @@ en:mimolette	ecobalyse_origins_en_france_scenario:en	reference
 en:mimolette	ecobalyse_origins_en_france_name:fr	Mimolette FR
 en:mimolette	ecobalyse_origins_en_france_alias:en	mimolette-cheese-fr
 en:mimolette	ecobalyse_origins_en_france_default_origin:en	FR
+en:minced-beef	ecobalyse_transport_cooling:en	always
+en:minced-beef	ecobalyse_category:en	red_meats
+en:minced-beef	ecobalyse_id:en	ce073919-1aff-4892-a1f5-b25ee94bccd8
+en:minced-beef	ecobalyse_scenario:en	import
+en:minced-beef	ecobalyse_name:fr	Boeuf haché cru par défaut (2025)
+en:minced-beef	ecobalyse_alias:en	ground-beef-feedlot-2025
+en:minced-beef	ecobalyse_default_origin:en	
+en:minced-beef	ecobalyse_labels_en_organic_origins_en_france_id:en	4e3009f3-1b33-41d7-b6f3-dc7230331da0
+en:minced-beef	ecobalyse_labels_en_organic_origins_en_france_scenario:en	organic
+en:minced-beef	ecobalyse_labels_en_organic_origins_en_france_name:fr	Boeuf haché cru Bio (2025)
+en:minced-beef	ecobalyse_labels_en_organic_origins_en_france_alias:en	ground-beef-organic-2025
+en:minced-beef	ecobalyse_labels_en_organic_origins_en_france_default_origin:en	FR
+en:minced-beef	ecobalyse_origins_en_france_id:en	41d65ed4-230f-4a47-a67c-9a8015f50420
+en:minced-beef	ecobalyse_origins_en_france_scenario:en	reference
+en:minced-beef	ecobalyse_origins_en_france_name:fr	Boeuf haché cru FR (2025)
+en:minced-beef	ecobalyse_origins_en_france_alias:en	ground-beef-2025
+en:minced-beef	ecobalyse_origins_en_france_default_origin:en	FR
 en:mint	ecobalyse_crop_group:en	AUTRES CULTURES INDUSTRIELLES
 en:mint	ecobalyse_transport_cooling:en	none
 en:mint	ecobalyse_category:en	other_food_items
@@ -4648,6 +4680,21 @@ en:chicken	ecobalyse_proxy_scenario:en	import
 en:chicken	ecobalyse_proxy_name:fr	Blanc de poulet cru (alim. ani. 100%BR) par défaut
 en:chicken	ecobalyse_proxy_alias:en	chicken-breast-br-max
 en:chicken	ecobalyse_proxy_default_origin:en	
+en:chicken	ecobalyse_proxy_origins_en_europe_and_maghreb_id:en	e57ae0e0-6277-427f-9090-087c97008966
+en:chicken	ecobalyse_proxy_origins_en_europe_and_maghreb_scenario:en	import
+en:chicken	ecobalyse_proxy_origins_en_europe_and_maghreb_name:fr	Blanc de poulet cru UE (2025)
+en:chicken	ecobalyse_proxy_origins_en_europe_and_maghreb_alias:en	chicken-breast-eu-2025
+en:chicken	ecobalyse_proxy_origins_en_europe_and_maghreb_default_origin:en	REM
+en:chicken	ecobalyse_proxy_labels_en_organic_origins_en_france_id:en	b19b0dc0-3478-46a0-b8a1-3225ea939ff1
+en:chicken	ecobalyse_proxy_labels_en_organic_origins_en_france_scenario:en	organic
+en:chicken	ecobalyse_proxy_labels_en_organic_origins_en_france_name:fr	Blanc de poulet cru Bio
+en:chicken	ecobalyse_proxy_labels_en_organic_origins_en_france_alias:en	chicken-breast-organic
+en:chicken	ecobalyse_proxy_labels_en_organic_origins_en_france_default_origin:en	FR
+en:chicken	ecobalyse_proxy_origins_en_france_id:en	a360871c-fc35-4cb3-af2c-5eeb8bd6f984
+en:chicken	ecobalyse_proxy_origins_en_france_scenario:en	reference
+en:chicken	ecobalyse_proxy_origins_en_france_name:fr	Blanc de poulet cru FR
+en:chicken	ecobalyse_proxy_origins_en_france_alias:en	chicken-breast
+en:chicken	ecobalyse_proxy_origins_en_france_default_origin:en	FR
 en:poultry	ecobalyse_proxy_transport_cooling:en	always
 en:poultry	ecobalyse_proxy_category:en	poultry
 en:poultry	ecobalyse_proxy_id:en	8fb5024c-ceec-4201-b069-ea253c537ad6
@@ -4655,6 +4702,21 @@ en:poultry	ecobalyse_proxy_scenario:en	import
 en:poultry	ecobalyse_proxy_name:fr	Blanc de poulet cru (alim. ani. 100%BR) par défaut
 en:poultry	ecobalyse_proxy_alias:en	chicken-breast-br-max
 en:poultry	ecobalyse_proxy_default_origin:en	
+en:poultry	ecobalyse_proxy_origins_en_europe_and_maghreb_id:en	e57ae0e0-6277-427f-9090-087c97008966
+en:poultry	ecobalyse_proxy_origins_en_europe_and_maghreb_scenario:en	import
+en:poultry	ecobalyse_proxy_origins_en_europe_and_maghreb_name:fr	Blanc de poulet cru UE (2025)
+en:poultry	ecobalyse_proxy_origins_en_europe_and_maghreb_alias:en	chicken-breast-eu-2025
+en:poultry	ecobalyse_proxy_origins_en_europe_and_maghreb_default_origin:en	REM
+en:poultry	ecobalyse_proxy_labels_en_organic_origins_en_france_id:en	b19b0dc0-3478-46a0-b8a1-3225ea939ff1
+en:poultry	ecobalyse_proxy_labels_en_organic_origins_en_france_scenario:en	organic
+en:poultry	ecobalyse_proxy_labels_en_organic_origins_en_france_name:fr	Blanc de poulet cru Bio
+en:poultry	ecobalyse_proxy_labels_en_organic_origins_en_france_alias:en	chicken-breast-organic
+en:poultry	ecobalyse_proxy_labels_en_organic_origins_en_france_default_origin:en	FR
+en:poultry	ecobalyse_proxy_origins_en_france_id:en	a360871c-fc35-4cb3-af2c-5eeb8bd6f984
+en:poultry	ecobalyse_proxy_origins_en_france_scenario:en	reference
+en:poultry	ecobalyse_proxy_origins_en_france_name:fr	Blanc de poulet cru FR
+en:poultry	ecobalyse_proxy_origins_en_france_alias:en	chicken-breast
+en:poultry	ecobalyse_proxy_origins_en_france_default_origin:en	FR
 en:rabbit	ecobalyse_proxy_transport_cooling:en	always
 en:rabbit	ecobalyse_proxy_category:en	poultry
 en:rabbit	ecobalyse_proxy_id:en	8fb5024c-ceec-4201-b069-ea253c537ad6
@@ -4662,6 +4724,21 @@ en:rabbit	ecobalyse_proxy_scenario:en	import
 en:rabbit	ecobalyse_proxy_name:fr	Blanc de poulet cru (alim. ani. 100%BR) par défaut
 en:rabbit	ecobalyse_proxy_alias:en	chicken-breast-br-max
 en:rabbit	ecobalyse_proxy_default_origin:en	
+en:rabbit	ecobalyse_proxy_origins_en_europe_and_maghreb_id:en	e57ae0e0-6277-427f-9090-087c97008966
+en:rabbit	ecobalyse_proxy_origins_en_europe_and_maghreb_scenario:en	import
+en:rabbit	ecobalyse_proxy_origins_en_europe_and_maghreb_name:fr	Blanc de poulet cru UE (2025)
+en:rabbit	ecobalyse_proxy_origins_en_europe_and_maghreb_alias:en	chicken-breast-eu-2025
+en:rabbit	ecobalyse_proxy_origins_en_europe_and_maghreb_default_origin:en	REM
+en:rabbit	ecobalyse_proxy_labels_en_organic_origins_en_france_id:en	b19b0dc0-3478-46a0-b8a1-3225ea939ff1
+en:rabbit	ecobalyse_proxy_labels_en_organic_origins_en_france_scenario:en	organic
+en:rabbit	ecobalyse_proxy_labels_en_organic_origins_en_france_name:fr	Blanc de poulet cru Bio
+en:rabbit	ecobalyse_proxy_labels_en_organic_origins_en_france_alias:en	chicken-breast-organic
+en:rabbit	ecobalyse_proxy_labels_en_organic_origins_en_france_default_origin:en	FR
+en:rabbit	ecobalyse_proxy_origins_en_france_id:en	a360871c-fc35-4cb3-af2c-5eeb8bd6f984
+en:rabbit	ecobalyse_proxy_origins_en_france_scenario:en	reference
+en:rabbit	ecobalyse_proxy_origins_en_france_name:fr	Blanc de poulet cru FR
+en:rabbit	ecobalyse_proxy_origins_en_france_alias:en	chicken-breast
+en:rabbit	ecobalyse_proxy_origins_en_france_default_origin:en	FR
 en:chickpea	ecobalyse_proxy_crop_group:en	LEGUMINEUSES A GRAIN
 en:chickpea	ecobalyse_proxy_transport_cooling:en	always
 en:chickpea	ecobalyse_proxy_category:en	fruits_and_vegetables
