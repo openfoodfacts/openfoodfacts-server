@@ -2859,6 +2859,17 @@ foreach my $case (
 	['pt', 'proteína isolada de soja', 'en:soy-protein-isolate'],
 	['hu', 'tejsav baktérium kultúra', 'en:lactic-ferments'],
 	['ar', 'فيتامينات', 'en:vitamins'],
+	# 8414532027541: not the chicken meat with a processing
+	['es', 'carne de pollo separada mecánicamente', 'en:mechanically-separated-meat-of-chicken'],
+	['es', 'carne de pollo', 'en:chicken-meat'],
+	['es', 'carne separada mecánicamente de cerdo', 'en:mechanically-separated-meat-of-pork'],
+	['en', 'mechanically separated chicken meat', 'en:mechanically-separated-meat-of-chicken'],
+	['en', 'mechanically separated chicken', 'en:mechanically-separated-meat-of-chicken'],
+	['en', 'chicken meat', 'en:chicken-meat'],
+	['en', 'mechanically separated turkey meat', 'en:mechanically-separated-meat-of-turkey'],
+	['en', 'mechanically separated turkey', 'en:mechanically-separated-meat-of-turkey'],
+	['en', 'mechanically separated pork meat', 'en:mechanically-separated-meat-of-pork'],
+	['en', 'mechanically separated pork', 'en:mechanically-separated-meat-of-pork'],
 	)
 {
 	my ($lc, $text, $id) = @$case;
