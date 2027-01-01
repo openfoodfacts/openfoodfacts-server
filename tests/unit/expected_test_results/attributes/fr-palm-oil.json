@@ -240,7 +240,7 @@
                "name" : "Sans huile de palme",
                "panel_id" : "ingredients_analysis_en:palm-oil",
                "status" : "known",
-               "title" : "Huile de palme"
+               "title" : "Contient de l'huile de palme"
             }
          ],
          "id" : "ingredients_analysis",
@@ -414,6 +414,10 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -838,6 +842,8 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-not-computed",

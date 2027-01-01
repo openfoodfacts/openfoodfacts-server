@@ -38,6 +38,15 @@
             }
         },
         [% END %]
+        [% FOREACH assumption IN panel.assumptions %]
+        {
+            "element_type": "text",
+            "text_element": {
+                "type": "warning",
+                "html": "[% edq(lang(assumption)) %]"
+            }
+        },
+        [% END %]
         [% IF panel.has_complements %]
         {
             "element_type": "text",
@@ -169,6 +178,14 @@
             "text_element": {
                 "type": "notes",
                 "html": "[% edq(lang('environmental_cost_impacts_by_ingredient_note')) %]"
+            }
+        },
+        [% END %]
+        [% IF panel.ingredients_coverage_percent.defined AND panel.ingredients_coverage_percent < 100 AND panel.ingredients_scaling_factor.defined %]
+        {
+            "element_type": "text",
+            "text_element": {
+                "html": "[% edq(f_lang('f_environmental_cost_ingredients_coverage', { 'percent' => panel.ingredients_coverage_percent })) %]"
             }
         },
         [% END %]

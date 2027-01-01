@@ -194,6 +194,18 @@ my $tests_ref = [
 		path => '/cgi/search.pl?action=process&json=1&sugars_100g=>15',
 		expected_status_code => 200,
 	},
+	{
+		test_case => 'search-nutrient-sugar-between-8g-and-10g',
+		method => 'GET',
+		path => '/cgi/search.pl?action=process&json=1&fields=code&sugars_100g=>8,<10',
+		expected_status_code => 200,
+	},
+	{
+		test_case => 'search-nutrient-operator-in-parameter-name',
+		method => 'GET',
+		path => '/cgi/search.pl?action=process&json=1&fields=code&sugars_100g%3E15g',
+		expected_status_code => 200,
+	},
 ];
 
 execute_api_tests(__FILE__, $tests_ref);

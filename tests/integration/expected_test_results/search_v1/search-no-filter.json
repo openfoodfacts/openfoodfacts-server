@@ -416,6 +416,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -771,6 +775,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-skipped",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-90-and-100",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-not-computed",
@@ -1619,6 +1625,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -1785,6 +1795,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-not-called",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-20-and-29",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-not-computed",
@@ -2365,6 +2377,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -2642,6 +2658,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-skipped",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-90-and-100",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-not-computed",
@@ -3451,6 +3469,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -3695,6 +3717,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-skipped",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-90-and-100",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-not-computed",
@@ -4657,6 +4681,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -4836,6 +4864,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-skipped",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-90-and-100",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-changed",
@@ -5836,6 +5866,10 @@
          "entry_dates_tags" : "--ignore--",
          "environmental_impact" : {
             "ecobalyse_input" : {
+               "assumptions" : [
+                  "unknown-manufacturing-country",
+                  "ambient-storage"
+               ],
                "distribution" : "ambient",
                "ingredients" : [
                   {
@@ -6061,6 +6095,8 @@
          "minerals_tags" : [],
          "misc_tags" : [
             "en:ecobalyse-api-skipped",
+            "en:ecobalyse-assumption-ambient-storage",
+            "en:ecobalyse-assumption-unknown-manufacturing-country",
             "en:ecobalyse-ingredients-matched-between-90-and-100",
             "en:ecobalyse-reference-quantity-from-product-quantity",
             "en:environmental-score-changed",

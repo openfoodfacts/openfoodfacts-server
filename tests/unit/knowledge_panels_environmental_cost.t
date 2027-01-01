@@ -61,6 +61,8 @@ sub product_with_ecs (%args) {
 				ingredients =>
 					[map {{name => $_->[0], ecobalyse_name => "Ecobalyse $_->[0]", mass => $_->[1]}} @ingredients],
 				ingredients_total_mass => $args{ingredients_total_mass} // $reference_quantity,
+				(defined $args{coverage} ? (ingredients_coverage_percent => $args{coverage}) : ()),
+				(defined $args{scaling_factor} ? (ingredients_scaling_factor => $args{scaling_factor}) : ()),
 			},
 			ecobalyse_response => {
 				score => {ecs => $ecs, complements => $complements},
@@ -124,6 +126,17 @@ is(
 	get_texts(get_panel($stale_product_ref, {moderator => 1}), "warning"),
 	["This environmental cost was computed before the latest changes to the product and may not be up to date."],
 	"warning for stale results"
+);
+
+# Warning for each assumption made because some product data is missing
+my $assumption_product_ref = product_with_ecs();
+$assumption_product_ref->{environmental_impact}{ecobalyse_input}{assumptions} = ["transformations-in-france"];
+is(
+	get_texts(get_panel($assumption_product_ref, {moderator => 1}), "warning"),
+	[
+		"The place where the product was made is unknown: we assumed that its processing (e.g. cooking or canning) was done in France."
+	],
+	"warning for the transformations assumed to be done in France"
 );
 
 # Known product quantity: values for the whole product and for 100 g
@@ -272,6 +285,26 @@ is(
 	get_texts(get_panel(product_with_ecs(complements => 0, ingredients_total_mass => 550), {moderator => 1}))->[-1],
 	"550 g of ingredients before cooking, including 50 g of water that evaporates during cooking (estimate), for 500 g of product.",
 	"water evaporated during cooking"
+);
+
+# Ingredients that are not all in Ecobalyse: share of the ingredients used to estimate the environmental cost
+is(
+	get_texts(
+		get_panel(product_with_ecs(complements => 0, coverage => 87, scaling_factor => 1.1494), {moderator => 1})
+	)->[-1],
+	"Estimated from the ingredients that represent 87% of the product: the quantities of the other ingredients, which are not yet in Ecobalyse, are distributed to these ingredients.",
+	"ingredients coverage below 100%"
+);
+is(
+	get_texts(get_panel(product_with_ecs(complements => 0, coverage => 100), {moderator => 1})),
+	["Total environmental impact score from Ecobalyse"],
+	"no coverage text for 100%"
+);
+# Results computed before the masses of the matched ingredients were scaled: no scaling factor
+is(
+	get_texts(get_panel(product_with_ecs(complements => 0, coverage => 87), {moderator => 1})),
+	["Total environmental impact score from Ecobalyse"],
+	"no coverage text for unscaled results"
 );
 
 $panel_ref = get_panel(product_with_ecs(), {moderator => 1});

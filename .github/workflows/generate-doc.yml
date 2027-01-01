@@ -8,9 +8,22 @@ on:
     - ".github/workflows/generate-doc.yml"
     - "mkdocs.yml"
     - ".spectral.yaml"
+    - "cgi/**"
+    - "lib/**"
+    - "scripts/**"
   push:
     # on merge to main, build and publish
     branches: [ "main" ]
+    paths:
+    - "docs/**"
+    - "overrides/**"
+    - ".github/workflows/generate-doc.yml"
+    - "mkdocs.yml"
+    - ".spectral.yaml"
+    - "docker/README.md"
+    - "cgi/**"
+    - "lib/**"
+    - "scripts/**"
 
 permissions:
   contents: read

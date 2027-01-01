@@ -88,6 +88,10 @@
    ],
    "environmental_impact" : {
       "ecobalyse_input" : {
+         "assumptions" : [
+            "unknown-manufacturing-country",
+            "ambient-storage"
+         ],
          "distribution" : "ambient",
          "ingredients" : [
             {
@@ -556,6 +560,7 @@
          ],
          "expanded" : true,
          "title_element" : {
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/green-score-unknown.svg",
             "title" : "Environment"
          },
          "topics" : [
@@ -681,6 +686,10 @@
          ],
          "expanded" : true,
          "title_element" : {
+            "icon_url" : "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg",
+            "icon_urls" : [
+               "http://static.openfoodfacts.localhost/images/attributes/dist/nutriscore-unknown-new-en.svg"
+            ],
             "title" : "Health"
          },
          "topics" : [
@@ -1183,7 +1192,7 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 1,891.667 kJ<br>(449 kcal)"
+                              "text" : "~ 1,891.7 kJ<br>(449 kcal)"
                            }
                         ]
                      },
@@ -1195,7 +1204,7 @@
                               "text" : "Fat"
                            },
                            {
-                              "text" : "~ 14.083 g"
+                              "text" : "~ 14.1 g"
                            }
                         ]
                      },
@@ -1207,7 +1216,7 @@
                               "text" : "Saturated fat"
                            },
                            {
-                              "text" : "~ 10.045 g"
+                              "text" : "~ 10 g"
                            }
                         ]
                      },
@@ -1219,7 +1228,7 @@
                               "text" : "Carbohydrates"
                            },
                            {
-                              "text" : "~ 78.018 g"
+                              "text" : "~ 78 g"
                            }
                         ]
                      },
@@ -1231,7 +1240,7 @@
                               "text" : "Sugars"
                            },
                            {
-                              "text" : "~ 66.852 g"
+                              "text" : "~ 66.9 g"
                            }
                         ]
                      },
@@ -1255,7 +1264,7 @@
                               "text" : "Fiber"
                            },
                            {
-                              "text" : "~ 1.133 g"
+                              "text" : "~ 1.1 g"
                            }
                         ]
                      },
@@ -1267,7 +1276,7 @@
                               "text" : "Proteins"
                            },
                            {
-                              "text" : "~ 1.708 g"
+                              "text" : "~ 1.7 g"
                            }
                         ]
                      },
@@ -1356,13 +1365,13 @@
                               "text" : "Energy"
                            },
                            {
-                              "text" : "~ 1,891.667 kJ<br>(449 kcal)"
+                              "text" : "~ 1,891.7 kJ<br>(449 kcal)"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 1,891.667 kJ<br>(449 kcal)"
+                              "text" : "~ 1,891.7 kJ<br>(449 kcal)"
                            }
                         ]
                      },
@@ -1374,13 +1383,13 @@
                               "text" : "Fat"
                            },
                            {
-                              "text" : "~ 14.083 g"
+                              "text" : "~ 14.1 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 14.083 g"
+                              "text" : "~ 14.1 g"
                            }
                         ]
                      },
@@ -1392,13 +1401,13 @@
                               "text" : "Saturated fat"
                            },
                            {
-                              "text" : "~ 10.045 g"
+                              "text" : "~ 10 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 10.045 g"
+                              "text" : "~ 10 g"
                            }
                         ]
                      },
@@ -1410,13 +1419,13 @@
                               "text" : "Carbohydrates"
                            },
                            {
-                              "text" : "~ 78.018 g"
+                              "text" : "~ 78 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 78.018 g"
+                              "text" : "~ 78 g"
                            }
                         ]
                      },
@@ -1428,13 +1437,13 @@
                               "text" : "Sugars"
                            },
                            {
-                              "text" : "~ 66.852 g"
+                              "text" : "~ 66.9 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 66.852 g"
+                              "text" : "~ 66.9 g"
                            }
                         ]
                      },
@@ -1452,7 +1461,7 @@
                               "text" : "20 g"
                            },
                            {
-                              "text" : "~ 66.667 g"
+                              "text" : "~ 66.7 g"
                            }
                         ]
                      },
@@ -1464,13 +1473,13 @@
                               "text" : "Fiber"
                            },
                            {
-                              "text" : "~ 1.133 g"
+                              "text" : "~ 1.1 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 1.133 g"
+                              "text" : "~ 1.1 g"
                            }
                         ]
                      },
@@ -1482,13 +1491,13 @@
                               "text" : "Proteins"
                            },
                            {
-                              "text" : "~ 1.708 g"
+                              "text" : "~ 1.7 g"
                            },
                            {
                               "text" : "?"
                            },
                            {
-                              "text" : "~ 1.708 g"
+                              "text" : "~ 1.7 g"
                            }
                         ]
                      },
@@ -1723,6 +1732,8 @@
    "minerals_tags" : [],
    "misc_tags" : [
       "en:ecobalyse-api-not-called",
+      "en:ecobalyse-assumption-ambient-storage",
+      "en:ecobalyse-assumption-unknown-manufacturing-country",
       "en:ecobalyse-ingredients-matched-between-90-and-100",
       "en:ecobalyse-reference-quantity-from-default",
       "en:environmental-score-not-computed",
