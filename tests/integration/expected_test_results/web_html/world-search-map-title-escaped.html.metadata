@@ -1,0 +1,14 @@
+{
+   "api_call" : {
+      "body" : null,
+      "content-type" : null,
+      "method" : "GET",
+      "parameters" : {
+         "action" : "process",
+         "generate_map" : "1",
+         "map_title" : "\"><img src=x onerror=alert(1)>",
+         "search_terms" : "apple"
+      },
+      "path" : "/cgi/search.pl"
+   }
+}

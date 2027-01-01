@@ -10,11 +10,14 @@ ARG CACHE_BUST=""
 ######################
 # Base modperl image stage
 ######################
-FROM debian:trixie-slim AS modperl
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS modperl
 
 ARG CACHE_BUST
 
 # Install cpm to install cpanfile dependencies
+# carton provides Carton::Snapshot, which cpm uses to read cpanfile.snapshot
+# (--snapshot / --resolver snapshot) and scripts/generate_cpanfile_snapshot.sh
+# uses to write it (cpm cannot create snapshots itself)
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=lib-apt-cache,target=/var/lib/apt set -x && \
     apt-get update && \
@@ -22,6 +25,7 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         apache2 \
         apt-utils \
         cpanminus \
+        carton \
         # being able to build things
         g++ \
         gcc \
@@ -165,6 +169,9 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         libapache2-mod-perl2-dev \
         # OpenSSL dev needed by OIDC::Lite
         libssl-dev \
+        # system libffi for Alien::FFI (GS1::SyntaxEngine::FFI -> FFI::Platypus), so it
+        # does not download libffi from the GitHub API, which rate-limits CI runners
+        libffi-dev \
         # libheif 1.19+ in trixie uses plugins for codec support
         # needed by Imager::File::HEIF configure test
         libheif-plugin-x265 \
@@ -231,9 +238,19 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Apache::Bootstrap" && \
     # Install the JUnit renderer separately so tests can keep using --renderer=JUnit
     # without adding an unresolved dependency back into cpanfile.
+    # shortcut: pin Test2::Harness because 1.000183 needs Test2::Plugin::UUID 0.003000,
+    # and the 0.003000 tarball also ships an old 0.002012 copy that cpm picks up.
+    # Drop the pin once Test2-Plugin-UUID 0.003001 is on CPAN (Test-More/Test2-Plugin-UUID#4).
+    cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness@1.000182" && \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness::Renderer::JUnit"
 
 # Add ProductOpener runtime dependencies from cpan
+# cpm consumes cpanfile.snapshot when present (auto-detected, no ARGV):
+# the snapshot is consulted first and any gap falls back to MetaCPAN.
+# Snapshot-only "--resolver snapshot --no-default-resolvers" is not used
+# because carton omits distributions satisfied by the system at snapshot
+# generation time, so it can never resolve a full cpanfile graph.
+# See docs/dev/how-to-generate-cpanfile-snapshot.md
 COPY ./cpanfile* /tmp/
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=lib-apt-cache,target=/var/lib/apt \
@@ -241,7 +258,7 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=cpm-cache,target=/root/.perl-cpm \
     set -x && \
     # Install package dependencies in $PO_LIB_DIR
-    export PERL_MM_OPT="INSTALL_BASE=/tmp/local/" && \ 
+    export PERL_MM_OPT="INSTALL_BASE=/tmp/local/" && \
     export PERL_MB_OPT="--install_base /tmp/local/" && \
     export PERL5LIB="/tmp/local/lib/perl5/" && \
     cpm install $CPANMOPTS --show-build-log-on-failure -w $(nproc) -g
@@ -308,14 +325,17 @@ RUN \
     done && \
     # logs dir
     mkdir -p /var/log/apache2/ && \
-    chown www-data:www-data -R /var/log
+    chown www-data:www-data -R /var/log && \
+    # cache dir in the HOME of www-data (/var/www), used by GLib and fontconfig (e.g. ssconvert for Excel imports)
+    mkdir -p /var/www/.cache && \
+    chown www-data:www-data /var/www/.cache
 
 EXPOSE 80
 COPY ./docker/docker-entrypoint.sh /
 WORKDIR /opt/product-opener/
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost/api/v3/health || exit 1
+    CMD curl -f 'http://localhost/cgi/display.pl?/api/v3/health' || exit 1
 
 USER www-data
 ENTRYPOINT [ "/docker-entrypoint.sh" ]

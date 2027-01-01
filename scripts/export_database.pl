@@ -418,7 +418,8 @@ XML
 
 				if (defined $tags_fields{$field}) {
 					if (defined $product_ref->{$field . '_tags'}) {
-						$csv .= join(',', @{$product_ref->{$field . '_tags'}}) . "\t";
+						$csv .= sanitize_field_content(join(',', @{$product_ref->{$field . '_tags'}}),
+							$BAD, "$code barcode -> field ${field}_tags:") . "\t";
 					}
 					else {
 						$csv .= "\t";
@@ -426,9 +427,10 @@ XML
 				}
 				if (defined $taxonomy_fields{$field}) {
 					if (defined $product_ref->{$field . '_tags'}) {
-						$csv .= join(',',
-							map {cached_display_taxonomy_tag($lc, $field, $_)} @{$product_ref->{$field . '_tags'}})
-							. "\t";
+						$csv .= sanitize_field_content(
+							join(',',
+								map {cached_display_taxonomy_tag($lc, $field, $_)} @{$product_ref->{$field . '_tags'}})
+						) . "\t";
 					}
 					else {
 						$csv .= "\t";
@@ -468,8 +470,8 @@ XML
 				$main_cid_lc = cached_display_taxonomy_tag($lc, 'categories', $main_cid);
 			}
 
-			$csv .= $main_cid . "\t";
-			$csv .= $main_cid_lc . "\t";
+			$csv .= sanitize_field_content($main_cid) . "\t";
+			$csv .= sanitize_field_content($main_cid_lc) . "\t";
 
 			$product_ref->{main_category} = $main_cid;
 
