@@ -354,6 +354,15 @@
 
 
 <!-- Donation banner TOP start -->
+ <noscript>
+  <style>
+    #donation-banner-top,
+    #donation-banner-footer {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
 <section id="donation-banner-top" style="position: relative;">
   <donation-banner donate-url="//fr.openfoodfacts.org/faire-un-don-a-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
@@ -752,18 +761,18 @@ $(function() {
 					enabled: false
 				},
 				title: {
-					text: 'Liste des Nutri-Score'
+					text: "Liste des Nutri-Score"
 				},
 				subtitle: {
-					text: 'Source des données : //fr.openfoodfacts.localhost'
+					text: "Source des données : //fr.openfoodfacts.localhost"
 				},
 				xAxis: {
 					title: {
 						enabled: true,
-						text: 'Nutri-Score'
+						text: "Nutri-Score"
 					},
 					categories: [
-						'A','B','C','D','E','Non applicable','Inconnu'
+						"A","B","C","D","E","Non applicable","Inconnu"
 					]
 				},
 				colors: [
@@ -773,7 +782,7 @@ $(function() {
 
 					min:0,
 					title: {
-						text: 'Nombre de produits'
+						text: "Nombre de produits"
 					}
 				},
 

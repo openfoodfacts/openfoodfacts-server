@@ -356,6 +356,15 @@
 
 
 <!-- Donation banner TOP start -->
+ <noscript>
+  <style>
+    #donation-banner-top,
+    #donation-banner-footer {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
 <section id="donation-banner-top" style="position: relative;">
   <donation-banner donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
@@ -800,7 +809,7 @@
                         <div class="small-8 columns">
                             <select class="select2_field" name="nutriment_0" id="nutriment_0">
                                 
-                                    <option value="" label="" selected="selected"></option>
+                                    <option value="" label="Select a field" selected="selected">Select a field</option>
                                 
                                     <option value="acidity" label="Acidity">Acidity</option>
                                 
@@ -1138,7 +1147,7 @@
                         <div class="small-8 columns">
                             <select class="select2_field" name="nutriment_1" id="nutriment_1">
                                 
-                                    <option value="" label="" selected="selected"></option>
+                                    <option value="" label="Select a field" selected="selected">Select a field</option>
                                 
                                     <option value="acidity" label="Acidity">Acidity</option>
                                 
@@ -1519,7 +1528,7 @@
                             </select>
                         </div>
                     </div>
-                    <input type="submit" name="search" class="button" value="Search" />
+                    <input type="submit" name="search" class="button" value="Search" formnovalidate="formnovalidate" />
                 </div>
             </li>
             
@@ -1541,10 +1550,10 @@ get a cloud of products (scatter plot).</p>
                     <div class="row">
                         
                             <div class="small-12 medium-6 columns">
-                                <label for= "axis_x">Horizontal axis</label>
-                                <select class="select2_field" name="axis_x" id="axis_x">
+                                <label for= "axis_x">Horizontal axis *</label>
+                                <select class="select2_field" name="axis_x" id="axis_x" required="required">
                                     
-                                        <option value="" label="" selected="selected"></option>
+                                        <option value="" label="Select a field" selected="selected">Select a field</option>
                                     
                                         <option value="acidity" label="Acidity">Acidity</option>
                                     
@@ -1866,7 +1875,7 @@ get a cloud of products (scatter plot).</p>
                                 <label for= "axis_y">Vertical axis</label>
                                 <select class="select2_field" name="axis_y" id="axis_y">
                                     
-                                        <option value="" label="" selected="selected"></option>
+                                        <option value="" label="Select a field" selected="selected">Select a field</option>
                                     
                                         <option value="acidity" label="Acidity">Acidity</option>
                                     
@@ -2235,7 +2244,7 @@ get a cloud of products (scatter plot).</p>
                     <label for="map_title">Map title</label>
                     <input type="text" name="map_title" id="map_title" value="" />
 
-                    <input type="submit" name="generate_map" value="Generate the map" class="button" />
+                    <input type="submit" name="generate_map" value="Generate the map" class="button" formnovalidate="formnovalidate" />
 
                 </div>
             </li>
@@ -2253,7 +2262,7 @@ get a cloud of products (scatter plot).</p>
                     <input type="radio" name="format" value="csv" id="format_csv" />
                         <label for="format_csv">CSV format - Character set: Unicode (UTF-8) - Separator: tabulation (tab)</label><br>
 
-                    <input type="submit" name="download" value="Download" class="button" />
+                    <input type="submit" name="download" value="Download" class="button" formnovalidate="formnovalidate" />
 
                 </div>
             </li>

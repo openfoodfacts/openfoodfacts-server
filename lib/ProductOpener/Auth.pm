@@ -372,6 +372,9 @@ sub password_signin ($username, $password, $request_ref, $persistent = 1) {
 	}
 
 	my $user_ref = retrieve_user_using_token($id_token, $request_ref);
+	unless (defined $user_ref) {
+		return;
+	}
 	my $user_id = $user_ref->{userid};
 
 	$log->debug('user_id found', {user_id => $user_id}) if $log->is_debug();

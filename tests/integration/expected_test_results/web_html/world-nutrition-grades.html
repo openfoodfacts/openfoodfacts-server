@@ -354,6 +354,15 @@
 
 
 <!-- Donation banner TOP start -->
+ <noscript>
+  <style>
+    #donation-banner-top,
+    #donation-banner-footer {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
 <section id="donation-banner-top" style="position: relative;">
   <donation-banner donate-url="//world.openfoodfacts.org/donate-to-open-food-facts" news-url="/data/tagline/web/main.json" current-year="2027" goal-year="2026"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">
@@ -748,18 +757,18 @@ $(function() {
 					enabled: false
 				},
 				title: {
-					text: 'List of Nutrition grades'
+					text: "List of Nutrition grades"
 				},
 				subtitle: {
-					text: 'Data source: //world.openfoodfacts.localhost'
+					text: "Data source: //world.openfoodfacts.localhost"
 				},
 				xAxis: {
 					title: {
 						enabled: true,
-						text: 'Nutrition grades'
+						text: "Nutrition grades"
 					},
 					categories: [
-						'A','B','C','D','E','Not applicable','Unknown'
+						"A","B","C","D","E","Not applicable","Unknown"
 					]
 				},
 				colors: [
@@ -769,7 +778,7 @@ $(function() {
 
 					min:0,
 					title: {
-						text: 'Number of products'
+						text: "Number of products"
 					}
 				},
 

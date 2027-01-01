@@ -1,0 +1,4903 @@
+# carton snapshot format: version 1.0
+DISTRIBUTIONS
+  Algorithm-CheckDigits-v1.3.6
+    pathname: M/MA/MAMAWE/Algorithm-CheckDigits-v1.3.6.tar.gz
+    provides:
+      Algorithm::CheckDigits v1.3.6
+      Algorithm::CheckDigits::M07_001 v1.3.6
+      Algorithm::CheckDigits::M09_001 v1.3.6
+      Algorithm::CheckDigits::M10_001 v1.3.6
+      Algorithm::CheckDigits::M10_002 v1.3.6
+      Algorithm::CheckDigits::M10_003 v1.3.6
+      Algorithm::CheckDigits::M10_004 v1.3.6
+      Algorithm::CheckDigits::M10_005 v1.3.6
+      Algorithm::CheckDigits::M10_006 v1.3.6
+      Algorithm::CheckDigits::M10_008 v1.3.6
+      Algorithm::CheckDigits::M10_009 v1.3.6
+      Algorithm::CheckDigits::M10_010 v1.3.6
+      Algorithm::CheckDigits::M10_011 v1.3.6
+      Algorithm::CheckDigits::M11_001 v1.3.6
+      Algorithm::CheckDigits::M11_002 v1.3.6
+      Algorithm::CheckDigits::M11_003 v1.3.6
+      Algorithm::CheckDigits::M11_004 v1.3.6
+      Algorithm::CheckDigits::M11_006 v1.3.6
+      Algorithm::CheckDigits::M11_007 v1.3.6
+      Algorithm::CheckDigits::M11_008 v1.3.6
+      Algorithm::CheckDigits::M11_009 v1.3.6
+      Algorithm::CheckDigits::M11_010 v1.3.6
+      Algorithm::CheckDigits::M11_011 v1.3.6
+      Algorithm::CheckDigits::M11_012 v1.3.6
+      Algorithm::CheckDigits::M11_013 v1.3.6
+      Algorithm::CheckDigits::M11_015 v1.3.6
+      Algorithm::CheckDigits::M11_016 v1.3.6
+      Algorithm::CheckDigits::M11_017 v1.3.6
+      Algorithm::CheckDigits::M16_001 v1.3.6
+      Algorithm::CheckDigits::M23_001 v1.3.6
+      Algorithm::CheckDigits::M23_002 v1.3.6
+      Algorithm::CheckDigits::M43_001 v1.3.6
+      Algorithm::CheckDigits::M89_001 v1.3.6
+      Algorithm::CheckDigits::M97_001 v1.3.6
+      Algorithm::CheckDigits::M97_002 v1.3.6
+      Algorithm::CheckDigits::MBase_001 v1.3.6
+      Algorithm::CheckDigits::MBase_002 v1.3.6
+      Algorithm::CheckDigits::MBase_003 v1.3.6
+      Algorithm::CheckDigits::MXX_001 v1.3.6
+      Algorithm::CheckDigits::MXX_002 v1.3.6
+      Algorithm::CheckDigits::MXX_003 v1.3.6
+      Algorithm::CheckDigits::MXX_004 v1.3.6
+      Algorithm::CheckDigits::MXX_005 v1.3.6
+      Algorithm::CheckDigits::MXX_006 v1.3.6
+    requirements:
+      Module::Build 0.38
+      Pod::Usage 1.3
+      Probe::Perl 0
+      Test::More 0
+      perl v5.10.1
+      version 0
+  Alien-Build-2.90
+    pathname: P/PL/PLICEASE/Alien-Build-2.90.tar.gz
+    provides:
+      Alien::Base 2.90
+      Alien::Base::PkgConfig 2.90
+      Alien::Base::Wrapper 2.90
+      Alien::Build 2.90
+      Alien::Build::CommandSequence 2.90
+      Alien::Build::Helper 2.90
+      Alien::Build::Interpolate 2.90
+      Alien::Build::Interpolate::Default 2.90
+      Alien::Build::Interpolate::Helper 2.90
+      Alien::Build::Log 2.90
+      Alien::Build::Log::Abbreviate 2.90
+      Alien::Build::Log::Default 2.90
+      Alien::Build::MM 2.90
+      Alien::Build::Meta 2.90
+      Alien::Build::Plugin 2.90
+      Alien::Build::Plugin::Build::Autoconf 2.90
+      Alien::Build::Plugin::Build::CMake 2.90
+      Alien::Build::Plugin::Build::Copy 2.90
+      Alien::Build::Plugin::Build::MSYS 2.90
+      Alien::Build::Plugin::Build::Make 2.90
+      Alien::Build::Plugin::Build::SearchDep 2.90
+      Alien::Build::Plugin::Core::CleanInstall 2.90
+      Alien::Build::Plugin::Core::Download 2.90
+      Alien::Build::Plugin::Core::FFI 2.90
+      Alien::Build::Plugin::Core::Gather 2.90
+      Alien::Build::Plugin::Core::Legacy 2.90
+      Alien::Build::Plugin::Core::Override 2.90
+      Alien::Build::Plugin::Core::Setup 2.90
+      Alien::Build::Plugin::Core::Tail 2.90
+      Alien::Build::Plugin::Decode::DirListing 2.90
+      Alien::Build::Plugin::Decode::DirListingFtpcopy 2.90
+      Alien::Build::Plugin::Decode::HTML 2.90
+      Alien::Build::Plugin::Decode::Mojo 2.90
+      Alien::Build::Plugin::Digest::Negotiate 2.90
+      Alien::Build::Plugin::Digest::SHA 2.90
+      Alien::Build::Plugin::Digest::SHAPP 2.90
+      Alien::Build::Plugin::Download::Negotiate 2.90
+      Alien::Build::Plugin::Extract::ArchiveTar 2.90
+      Alien::Build::Plugin::Extract::ArchiveZip 2.90
+      Alien::Build::Plugin::Extract::CommandLine 2.90
+      Alien::Build::Plugin::Extract::Directory 2.90
+      Alien::Build::Plugin::Extract::File 2.90
+      Alien::Build::Plugin::Extract::Negotiate 2.90
+      Alien::Build::Plugin::Fetch::CurlCommand 2.90
+      Alien::Build::Plugin::Fetch::HTTPTiny 2.90
+      Alien::Build::Plugin::Fetch::LWP 2.90
+      Alien::Build::Plugin::Fetch::Local 2.90
+      Alien::Build::Plugin::Fetch::LocalDir 2.90
+      Alien::Build::Plugin::Fetch::NetFTP 2.90
+      Alien::Build::Plugin::Fetch::Wget 2.90
+      Alien::Build::Plugin::Gather::IsolateDynamic 2.90
+      Alien::Build::Plugin::PkgConfig::CommandLine 2.90
+      Alien::Build::Plugin::PkgConfig::LibPkgConf 2.90
+      Alien::Build::Plugin::PkgConfig::MakeStatic 2.90
+      Alien::Build::Plugin::PkgConfig::Negotiate 2.90
+      Alien::Build::Plugin::PkgConfig::PP 2.90
+      Alien::Build::Plugin::Prefer::BadVersion 2.90
+      Alien::Build::Plugin::Prefer::GoodVersion 2.90
+      Alien::Build::Plugin::Prefer::SortVersions 2.90
+      Alien::Build::Plugin::Probe::CBuilder 2.90
+      Alien::Build::Plugin::Probe::CommandLine 2.90
+      Alien::Build::Plugin::Probe::Vcpkg 2.90
+      Alien::Build::Plugin::Test::Mock 2.90
+      Alien::Build::PluginMeta 2.90
+      Alien::Build::Temp 2.90
+      Alien::Build::TempDir 2.90
+      Alien::Build::Util 2.90
+      Alien::Build::Version::Basic 2.90
+      Alien::Build::rc 2.90
+      Alien::Role 2.90
+      Alien::Util 2.90
+      Test::Alien 2.90
+      Test::Alien::Build 2.90
+      Test::Alien::CanCompile 2.90
+      Test::Alien::CanPlatypus 2.90
+      Test::Alien::Diag 2.90
+      Test::Alien::Run 2.90
+      Test::Alien::Synthetic 2.90
+      alienfile 2.90
+    requirements:
+      Capture::Tiny 0.17
+      Digest::SHA 0
+      ExtUtils::CBuilder 0
+      ExtUtils::MakeMaker 6.64
+      ExtUtils::ParseXS 3.30
+      FFI::CheckLib 0.11
+      File::Which 1.10
+      File::chdir 0
+      JSON::PP 0
+      List::Util 1.33
+      Path::Tiny 0.130
+      Test2::API 1.302096
+      Text::ParseWords 3.26
+      parent 0
+      perl 5.008004
+  Alien-libgs1encoders-0.03
+    pathname: H/HA/HANGY/Alien-libgs1encoders-0.03.tar.gz
+    provides:
+      Alien::libgs1encoders 0.03
+    requirements:
+      Alien::Base 2.80
+      Alien::Build 2.80
+      Alien::Build::MM 0.32
+      Alien::Build::Plugin::Download::GitHub 0.10
+      Alien::Build::Plugin::Download::Negotiate 1.30
+      Archive::Tar 0
+      Config 0
+      ExtUtils::MakeMaker 6.52
+      FFI::CheckLib 0.31
+      HTML::LinkExtor 0
+      HTTP::Tiny 0.044
+      IO::Socket::SSL 1.56
+      IO::Zlib 0
+      Mozilla::CA 0
+      Net::SSLeay 1.49
+      URI 0
+      URI::Escape 0
+      perl 5.008001
+  AnyEvent-Inotify-Simple-0.04
+    pathname: R/RO/ROBN/AnyEvent-Inotify-Simple-0.04.tar.gz
+    provides:
+      AnyEvent::Inotify::EventReceiver 0.04
+      AnyEvent::Inotify::EventReceiver::Callback 0.04
+      AnyEvent::Inotify::EventReceiver::Debug 0.04
+      AnyEvent::Inotify::EventReceiver::Null 0.04
+      AnyEvent::Inotify::Simple 0.04
+    requirements:
+      AnyEvent 0
+      Carp 0
+      Data::Dumper 0
+      ExtUtils::MakeMaker 0
+      File::Next 0
+      Linux::Inotify2 0
+      Moose 0
+      Moose::Role 0
+      MooseX::FileAttribute 0
+      MooseX::Types 0
+      MooseX::Types::Moose 0
+      namespace::autoclean 0
+      namespace::clean 0
+  AnyEvent-RipeRedis-0.48
+    pathname: I/IP/IPH/AnyEvent-RipeRedis-0.48.tar.gz
+    provides:
+      AnyEvent::RipeRedis 0.48
+      AnyEvent::RipeRedis::Error 0.48
+    requirements:
+      AnyEvent 6.01
+      Carp 0
+      Digest::SHA 0
+      ExtUtils::MakeMaker 6.64
+      File::Temp 0.19
+      POSIX 0
+      Scalar::Util 0
+      Test::Fatal 0.013
+      Test::More 0.98
+      Test::TCP 2.12
+      Time::HiRes 0
+      perl 5.008000
+      version 0.77
+  Apache-Bootstrap-0.07
+    pathname: P/PH/PHRED/Apache-Bootstrap-0.07.tar.gz
+    provides:
+      Apache::Bootstrap 0.07
+    requirements:
+      ExtUtils::MakeMaker 0
+  Apache-LogFormat-Compiler-0.36
+    pathname: K/KA/KAZEBURO/Apache-LogFormat-Compiler-0.36.tar.gz
+    provides:
+      Apache::LogFormat::Compiler 0.36
+    requirements:
+      Module::Build::Tiny 0.035
+      POSIX 0
+      POSIX::strftime::Compiler 0.30
+      Time::Local 0
+      perl 5.008001
+  Apache2-Connection-XForwardedFor-0.02
+    pathname: P/PH/PHRED/Apache2-Connection-XForwardedFor-0.02.tar.gz
+    provides:
+      Apache2::Connection::XForwardedFor 0.02
+    requirements:
+      ExtUtils::MakeMaker 0
+      mod_perl2 2.000014
+  App-CPAN-SBOM-1.04
+    pathname: G/GD/GDT/App-CPAN-SBOM-1.04.tar.gz
+    provides:
+      App::CPAN::SBOM 1.04
+    requirements:
+      CPAN::Audit 0
+      Cpanel::JSON::XS 0
+      ExtUtils::MakeMaker 0
+      HTTP::Tiny 0
+      MIME::Base64 0
+      MetaCPAN::Client 0
+      SBOM::CycloneDX 0
+      URI::PackageURL 2.25
+      perl 5.016
+  App-Yath-Script-2.000017
+    pathname: E/EX/EXODIST/App-Yath-Script-2.000017.tar.gz
+    provides:
+      App::Yath::Script 2.000017
+      App::Yath::Script::V0 2.000017
+    requirements:
+      Carp 0
+      Cwd 3.75
+      ExtUtils::MakeMaker 0
+      File::Spec 0
+      Getopt::Yath 2.000008
+      Importer 0.025
+      perl 5.014000
+  AppConfig-1.71
+    pathname: N/NE/NEILB/AppConfig-1.71.tar.gz
+    provides:
+      AppConfig 1.71
+      AppConfig::Args 1.71
+      AppConfig::CGI 1.71
+      AppConfig::File 1.71
+      AppConfig::Getopt 1.71
+      AppConfig::State 1.71
+      AppConfig::Sys 1.71
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0
+      perl 5.008008
+  Archive-Zip-1.70
+    pathname: P/PH/PHRED/Archive-Zip-1.70.tar.gz
+    provides:
+      Archive::Zip 1.70
+      Archive::Zip::Archive 1.70
+      Archive::Zip::BufferedFileHandle 1.70
+      Archive::Zip::DirectoryMember 1.70
+      Archive::Zip::FileMember 1.70
+      Archive::Zip::Member 1.70
+      Archive::Zip::MemberRead 1.70
+      Archive::Zip::MockFileHandle 1.70
+      Archive::Zip::NewFileMember 1.70
+      Archive::Zip::StringMember 1.70
+      Archive::Zip::Tree 1.70
+      Archive::Zip::ZipFileMember 1.70
+    requirements:
+      Compress::Raw::Zlib 2.017
+      Encode 0
+      ExtUtils::MakeMaker 0
+      File::Basename 0
+      File::Copy 0
+      File::Find 0
+      File::Path 0
+      File::Spec 0.80
+      File::Temp 0
+      IO::File 0
+      IO::Handle 0
+      IO::Seekable 0
+      Time::Local 0
+      perl 5.010
+  Array-Diff-0.09
+    pathname: N/NE/NEILB/Array-Diff-0.09.tar.gz
+    provides:
+      Array::Diff 0.09
+    requirements:
+      Algorithm::Diff 1.19
+      Class::Accessor::Fast 0
+      ExtUtils::MakeMaker 0
+      base 0
+      perl 5.008
+      strict 0
+      warnings 0
+  B-Keywords-1.30
+    pathname: R/RU/RURBAN/B-Keywords-1.30.tar.gz
+    provides:
+      B::Keywords 1.30
+    requirements:
+      B 0
+      ExtUtils::MakeMaker 0
+  BSON-XS-v0.8.4
+    pathname: M/MO/MONGODB/BSON-XS-v0.8.4.tar.gz
+    provides:
+      BSON::XS v0.8.4
+    requirements:
+      BSON 1.012000
+      Config::AutoConf 0.22
+      ExtUtils::MakeMaker 0
+      Path::Tiny 0.052
+      XSLoader 0
+      boolean 0
+      perl 5.010001
+      strict 0
+      version 0
+      warnings 0
+  CGI-4.70
+    pathname: L/LE/LEEJO/CGI-4.70.tar.gz
+    provides:
+      CGI 4.70
+      CGI::Carp 4.70
+      CGI::Cookie 4.59
+      CGI::File::Temp 4.70
+      CGI::HTML::Functions undef
+      CGI::MultipartBuffer 4.70
+      CGI::Pretty 4.70
+      CGI::Push 4.70
+      CGI::Util 4.70
+      Fh 4.70
+    requirements:
+      Carp 0
+      Config 0
+      Encode 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      File::Spec 0.82
+      File::Temp 0.17
+      HTML::Entities 3.69
+      URI 1.76
+      if 0
+      overload 0
+      parent 0.225
+      perl 5.008001
+      strict 0
+      utf8 0
+      warnings 0
+  CHI-0.63
+    pathname: A/AS/ASB/CHI-0.63.tar.gz
+    provides:
+      CHI 0.63
+      CHI::CacheObject 0.63
+      CHI::Driver 0.63
+      CHI::Driver::Base::CacheContainer 0.63
+      CHI::Driver::CacheCache 0.63
+      CHI::Driver::FastMmap 0.63
+      CHI::Driver::File 0.63
+      CHI::Driver::Memory 0.63
+      CHI::Driver::Metacache 0.63
+      CHI::Driver::Null 0.63
+      CHI::Driver::RawMemory 0.63
+      CHI::Driver::Role::HasSubcaches 0.63
+      CHI::Driver::Role::IsSizeAware 0.63
+      CHI::Driver::Role::IsSubcache 0.63
+      CHI::Stats 0.63
+    requirements:
+      Carp::Assert 0.20
+      Class::Load 0
+      Data::UUID 0
+      Digest::JHash 0
+      Digest::MD5 0
+      ExtUtils::MakeMaker 0
+      File::Spec 0.80
+      Hash::MoreUtils 0
+      JSON::MaybeXS 1.003003
+      List::Util 1.45
+      Log::Any 0.08
+      Moo 1.003
+      MooX::Types::MooseLike 0.23
+      MooX::Types::MooseLike::Base 0
+      MooX::Types::MooseLike::Numeric 0
+      Storable 0
+      String::RewritePrefix 0
+      Task::Weaken 0
+      Time::Duration 1.06
+      Time::Duration::Parse 0.03
+      Time::HiRes 1.30
+      Try::Tiny 0.05
+  CPAN-Audit-20261212.001
+    pathname: B/BR/BRIANDFOY/CPAN-Audit-20261212.001.tar.gz
+    provides:
+      CPAN::Audit 20261212.001
+      CPAN::Audit::Discover 1.001
+      CPAN::Audit::Discover::Cpanfile 1.001
+      CPAN::Audit::Discover::CpanfileSnapshot 1.001
+      CPAN::Audit::Filter 1.001
+      CPAN::Audit::FreshnessCheck 1.002
+      CPAN::Audit::Installed 1.002
+      CPAN::Audit::Query 1.003
+      CPAN::Audit::Version 1.002
+    requirements:
+      CPAN::DistnameInfo 0
+      CPANSA::DB 20260308.006
+      ExtUtils::MakeMaker 6.64
+      File::Spec::Functions 0
+      IO::Interactive 0
+      JSON 0
+      Module::CPANfile 0
+      Module::CoreList 5.20181020
+      Module::Extract::VERSION 1.123
+      PerlIO::gzip 0
+      perl 5.020
+  CPANSA-DB-20261214.001
+    pathname: B/BR/BRIANDFOY/CPANSA-DB-20261214.001.tar.gz
+    provides:
+      CPAN::Audit::DB 20261214.001
+      CPANSA::DB 20261214.001
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 6.64
+      File::Spec::Functions 0
+      perl 5.020
+  Carp-Assert-0.22
+    pathname: Y/YV/YVES/Carp-Assert-0.22.tar.gz
+    provides:
+      Carp::Assert 0.22
+    requirements:
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      perl 5.006
+      strict 0
+      vars 0
+      warnings 0
+  Carp-Clan-6.08
+    pathname: E/ET/ETHER/Carp-Clan-6.08.tar.gz
+    provides:
+      Carp::Clan 6.08
+    requirements:
+      ExtUtils::MakeMaker 0
+      overload 0
+      perl 5.006
+      strict 0
+  Class-Accessor-0.51
+    pathname: K/KA/KASEI/Class-Accessor-0.51.tar.gz
+    provides:
+      Class::Accessor 0.51
+      Class::Accessor::Fast 0.51
+      Class::Accessor::Faster 0.51
+    requirements:
+      ExtUtils::MakeMaker 0
+      base 1.01
+  Class-ErrorHandler-0.04
+    pathname: T/TO/TOKUHIROM/Class-ErrorHandler-0.04.tar.gz
+    provides:
+      Class::ErrorHandler 0.04
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008_001
+  Class-Load-0.25
+    pathname: E/ET/ETHER/Class-Load-0.25.tar.gz
+    provides:
+      Class::Load 0.25
+      Class::Load::PP 0.25
+    requirements:
+      Carp 0
+      Data::OptList 0.110
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Module::Implementation 0.04
+      Module::Runtime 0.012
+      Package::Stash 0.14
+      Scalar::Util 0
+      Try::Tiny 0
+      base 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Class-Load-XS-0.10
+    pathname: E/ET/ETHER/Class-Load-XS-0.10.tar.gz
+    provides:
+      Class::Load::XS 0.10
+    requirements:
+      Class::Load 0.20
+      ExtUtils::MakeMaker 0
+      XSLoader 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Clone-Choose-0.010
+    pathname: H/HE/HERMES/Clone-Choose-0.010.tar.gz
+    provides:
+      Clone::Choose 0.010
+    requirements:
+      ExtUtils::MakeMaker 0
+      Storable 0
+      perl 5.008001
+  Config-Tiny-2.30
+    pathname: R/RS/RSAVAGE/Config-Tiny-2.30.tgz
+    provides:
+      Config::Tiny 2.30
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::Spec 3.30
+      File::Temp 0.22
+      Test::More 0.47
+      perl 5.008001
+      strict 0
+      utf8 0
+  Const-Fast-0.014
+    pathname: L/LE/LEONT/Const-Fast-0.014.tar.gz
+    provides:
+      Const::Fast 0.014
+    requirements:
+      Carp 0
+      Module::Build::Tiny 0.021
+      Scalar::Util 0
+      Storable 0
+      Sub::Exporter::Progressive 0.001007
+      perl 5.008
+      strict 0
+      warnings 0
+  Cookie-Baker-0.14
+    pathname: K/KA/KAZEBURO/Cookie-Baker-0.14.tar.gz
+    provides:
+      Cookie::Baker 0.14
+    requirements:
+      Exporter 0
+      Module::Build::Tiny 0.035
+      URI::Escape 0
+      perl 5.008001
+  Crypt-JWT-0.035
+    pathname: M/MI/MIK/Crypt-JWT-0.035.tar.gz
+    provides:
+      Crypt::JWT 0.035
+      Crypt::KeyWrap 0.035
+    requirements:
+      Compress::Raw::Zlib 0
+      CryptX 0.067
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      JSON 0
+      Scalar::Util 0
+      Test::More 0.88
+      perl 5.006
+  Crypt-ScryptKDF-0.011
+    pathname: M/MI/MIK/Crypt-ScryptKDF-0.011.tar.gz
+    provides:
+      Crypt::ScryptKDF 0.011
+    requirements:
+      Exporter 5.59
+      ExtUtils::CBuilder 0
+      MIME::Base64 0
+      Module::Build 0
+      Test::More 0
+      perl 5.006
+  CryptX-0.093
+    pathname: M/MI/MIK/CryptX-0.093.tar.gz
+    provides:
+      Crypt::ASN1 0.093
+      Crypt::AuthEnc 0.093
+      Crypt::AuthEnc::CCM 0.093
+      Crypt::AuthEnc::ChaCha20Poly1305 0.093
+      Crypt::AuthEnc::EAX 0.093
+      Crypt::AuthEnc::GCM 0.093
+      Crypt::AuthEnc::GCMSIV 0.093
+      Crypt::AuthEnc::OCB 0.093
+      Crypt::AuthEnc::SIV 0.093
+      Crypt::AuthEnc::XChaCha20Poly1305 0.093
+      Crypt::Checksum 0.093
+      Crypt::Checksum::Adler32 0.093
+      Crypt::Checksum::CRC32 0.093
+      Crypt::Cipher 0.093
+      Crypt::Cipher::AES 0.093
+      Crypt::Cipher::ARIA 0.093
+      Crypt::Cipher::Anubis 0.093
+      Crypt::Cipher::Blowfish 0.093
+      Crypt::Cipher::CAST5 0.093
+      Crypt::Cipher::Camellia 0.093
+      Crypt::Cipher::DES 0.093
+      Crypt::Cipher::DES_EDE 0.093
+      Crypt::Cipher::IDEA 0.093
+      Crypt::Cipher::KASUMI 0.093
+      Crypt::Cipher::Khazad 0.093
+      Crypt::Cipher::MULTI2 0.093
+      Crypt::Cipher::Noekeon 0.093
+      Crypt::Cipher::RC2 0.093
+      Crypt::Cipher::RC5 0.093
+      Crypt::Cipher::RC6 0.093
+      Crypt::Cipher::SAFERP 0.093
+      Crypt::Cipher::SAFER_K128 0.093
+      Crypt::Cipher::SAFER_K64 0.093
+      Crypt::Cipher::SAFER_SK128 0.093
+      Crypt::Cipher::SAFER_SK64 0.093
+      Crypt::Cipher::SEED 0.093
+      Crypt::Cipher::SM4 0.093
+      Crypt::Cipher::Serpent 0.093
+      Crypt::Cipher::Skipjack 0.093
+      Crypt::Cipher::Twofish 0.093
+      Crypt::Cipher::XTEA 0.093
+      Crypt::Digest 0.093
+      Crypt::Digest::BLAKE2b_160 0.093
+      Crypt::Digest::BLAKE2b_256 0.093
+      Crypt::Digest::BLAKE2b_384 0.093
+      Crypt::Digest::BLAKE2b_512 0.093
+      Crypt::Digest::BLAKE2s_128 0.093
+      Crypt::Digest::BLAKE2s_160 0.093
+      Crypt::Digest::BLAKE2s_224 0.093
+      Crypt::Digest::BLAKE2s_256 0.093
+      Crypt::Digest::BLAKE3 0.093
+      Crypt::Digest::CHAES 0.093
+      Crypt::Digest::KangarooTwelve 0.093
+      Crypt::Digest::Keccak224 0.093
+      Crypt::Digest::Keccak256 0.093
+      Crypt::Digest::Keccak384 0.093
+      Crypt::Digest::Keccak512 0.093
+      Crypt::Digest::MD2 0.093
+      Crypt::Digest::MD4 0.093
+      Crypt::Digest::MD5 0.093
+      Crypt::Digest::RIPEMD128 0.093
+      Crypt::Digest::RIPEMD160 0.093
+      Crypt::Digest::RIPEMD256 0.093
+      Crypt::Digest::RIPEMD320 0.093
+      Crypt::Digest::SHA1 0.093
+      Crypt::Digest::SHA224 0.093
+      Crypt::Digest::SHA256 0.093
+      Crypt::Digest::SHA384 0.093
+      Crypt::Digest::SHA3_224 0.093
+      Crypt::Digest::SHA3_256 0.093
+      Crypt::Digest::SHA3_384 0.093
+      Crypt::Digest::SHA3_512 0.093
+      Crypt::Digest::SHA512 0.093
+      Crypt::Digest::SHA512_224 0.093
+      Crypt::Digest::SHA512_256 0.093
+      Crypt::Digest::SHAKE 0.093
+      Crypt::Digest::SM3 0.093
+      Crypt::Digest::Tiger192 0.093
+      Crypt::Digest::TurboSHAKE 0.093
+      Crypt::Digest::Whirlpool 0.093
+      Crypt::KeyDerivation 0.093
+      Crypt::Mac 0.093
+      Crypt::Mac::BLAKE2b 0.093
+      Crypt::Mac::BLAKE2s 0.093
+      Crypt::Mac::F9 0.093
+      Crypt::Mac::HMAC 0.093
+      Crypt::Mac::KMAC 0.093
+      Crypt::Mac::OMAC 0.093
+      Crypt::Mac::PMAC 0.093
+      Crypt::Mac::Pelican 0.093
+      Crypt::Mac::Poly1305 0.093
+      Crypt::Mac::XCBC 0.093
+      Crypt::Misc 0.093
+      Crypt::Mode 0.093
+      Crypt::Mode::CBC 0.093
+      Crypt::Mode::CFB 0.093
+      Crypt::Mode::CTR 0.093
+      Crypt::Mode::ECB 0.093
+      Crypt::Mode::OFB 0.093
+      Crypt::Mode::XTS 0.093
+      Crypt::PK 0.093
+      Crypt::PK::DH 0.093
+      Crypt::PK::DSA 0.093
+      Crypt::PK::ECC 0.093
+      Crypt::PK::Ed25519 0.093
+      Crypt::PK::Ed448 0.093
+      Crypt::PK::RSA 0.093
+      Crypt::PK::X25519 0.093
+      Crypt::PK::X448 0.093
+      Crypt::PRNG 0.093
+      Crypt::PRNG::ChaCha20 0.093
+      Crypt::PRNG::Fortuna 0.093
+      Crypt::PRNG::RC4 0.093
+      Crypt::PRNG::Sober128 0.093
+      Crypt::PRNG::Yarrow 0.093
+      Crypt::Stream::ChaCha 0.093
+      Crypt::Stream::RC4 0.093
+      Crypt::Stream::Rabbit 0.093
+      Crypt::Stream::Salsa20 0.093
+      Crypt::Stream::Sober128 0.093
+      Crypt::Stream::Sosemanuk 0.093
+      Crypt::Stream::XChaCha 0.093
+      Crypt::Stream::XSalsa20 0.093
+      CryptX 0.093
+      Math::BigInt::LTM 0.093
+    requirements:
+      ExtUtils::MakeMaker 0
+      Math::BigInt 0
+      Time::HiRes 0
+      perl 5.006
+  DBD-SQLite-1.79
+    pathname: I/IS/ISHIGAKI/DBD-SQLite-1.79.tar.gz
+    provides:
+      DBD::SQLite 1.79
+      DBD::SQLite::Constants undef
+      DBD::SQLite::GetInfo undef
+      DBD::SQLite::VirtualTable 1.79
+      DBD::SQLite::VirtualTable::Cursor 1.79
+      DBD::SQLite::VirtualTable::FileContent undef
+      DBD::SQLite::VirtualTable::FileContent::Cursor undef
+      DBD::SQLite::VirtualTable::PerlData undef
+      DBD::SQLite::VirtualTable::PerlData::Cursor undef
+    requirements:
+      DBI 1.57
+      ExtUtils::MakeMaker 0
+      File::Spec 0.82
+      Test::More 0.88
+      Tie::Hash 0
+      perl 5.006
+  Data-Compare-1.29
+    pathname: D/DC/DCANTRELL/Data-Compare-1.29.tar.gz
+    provides:
+      Data::Compare 1.29
+      Data::Compare::Plugins::Scalar::Properties 1.25
+    requirements:
+      Clone 0.43
+      ExtUtils::MakeMaker 6.48
+      File::Find::Rule 0.1
+      Scalar::Util 0
+      Test::More 0.88
+      perl 5.006
+  Data-DeepAccess-0.002
+    pathname: D/DB/DBOOK/Data-DeepAccess-0.002.tar.gz
+    provides:
+      Data::DeepAccess 0.002
+    requirements:
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Scalar::Util 0
+      Sentinel 0
+      perl 5.008008
+  Data-Difference-0.113002
+    pathname: R/RJ/RJBS/Data-Difference-0.113002.tar.gz
+    provides:
+      Data::Difference 0.113002
+    requirements:
+      Exporter 0
+      ExtUtils::MakeMaker 6.78
+      Scalar::Util 0
+      base 0
+      perl 5.012
+      strict 0
+      warnings 0
+  Data-Dump-1.28
+    pathname: G/GA/GARU/Data-Dump-1.28.tar.gz
+    provides:
+      Data::Dump 1.28
+      Data::Dump::FilterContext undef
+      Data::Dump::Filtered undef
+      Data::Dump::Trace 0.02
+      Data::Dump::Trace::Call 0.02
+      Data::Dump::Trace::Wrapper 0.02
+    requirements:
+      ExtUtils::MakeMaker 0
+      Symbol 0
+      Test 0
+      perl 5.006
+  Data-Dumper-AutoEncode-1.00
+    pathname: B/BA/BAYASHI/Data-Dumper-AutoEncode-1.00.tar.gz
+    provides:
+      Data::Dumper::AutoEncode 1.00
+    requirements:
+      B 0
+      Carp 0
+      Data::Dumper 0
+      Encode 0
+      IO::Interactive::Tiny 0
+      Module::Build 0.42
+      Module::Build::Pluggable 0
+      Module::Build::Pluggable::CPANfile 0.05
+      Scalar::Util 0
+      parent 0
+      perl 5.008005
+      strict 0
+      warnings 0
+  Data-UUID-1.227
+    pathname: G/GT/GTERMARS/Data-UUID-1.227.tar.gz
+    provides:
+      Data::UUID 1.227
+    requirements:
+      Digest::MD5 0
+      ExtUtils::MakeMaker 0
+  Data-Validate-Domain-0.15
+    pathname: D/DR/DROLSKY/Data-Validate-Domain-0.15.tar.gz
+    provides:
+      Data::Validate::Domain 0.15
+    requirements:
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Net::Domain::TLD 1.74
+      strict 0
+      warnings 0
+  DateTime-Format-Lite-v0.1.3
+    pathname: J/JD/JDEGUEST/DateTime-Format-Lite-v0.1.3.tar.gz
+    provides:
+      DateTime::Format::Lite 0.001003
+      DateTime::Format::Lite::Exception 0.001000
+      DateTime::Format::Lite::PP 0.001000
+    requirements:
+      DateTime::Lite v0.6.5
+      DateTime::Locale::FromCLDR v0.8.2
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Locale::Unicode v0.4.0
+      POSIX 0
+      Scalar::Util 0
+      Wanted v0.1.0
+      perl 5.010001
+      strict 0
+      vars 0
+      warnings 0
+      warnings::register 0
+  DateTime-Lite-v0.9.0
+    pathname: J/JD/JDEGUEST/DateTime-Lite-v0.9.0.tar.gz
+    provides:
+      DateTime::Lite 0.009000
+      DateTime::Lite::Duration 0.001002
+      DateTime::Lite::Exception 0.001000
+      DateTime::Lite::Infinite 0.001000
+      DateTime::Lite::Infinite::Future 0.001000
+      DateTime::Lite::Infinite::Past 0.001000
+      DateTime::Lite::PP 0.001002
+      DateTime::Lite::TimeZone 0.005009
+      DateTime::Lite::_FakeLocale 0.001000
+      DateTime::Lite::_Thawed 0.009000
+    requirements:
+      Config 0
+      Cwd 0
+      DateTime::Locale::FromCLDR v0.8.7
+      ExtUtils::MakeMaker 0
+      Locale::Unicode v0.4.3
+      POSIX 0
+      Scalar::Util 0
+      Wanted v0.1.0
+      overload 0
+      overloading 0
+      perl 5.010001
+      strict 0
+      vars 0
+      version 0
+      warnings 0
+      warnings::register 0
+  DateTime-Locale-FromCLDR-v0.8.7
+    pathname: J/JD/JDEGUEST/DateTime-Locale-FromCLDR-v0.8.7.tar.gz
+    provides:
+      DateTime::Locale::FromCLDR 0.008007
+      DateTime::Locale::FromCLDR::Exception 0.008007
+    requirements:
+      ExtUtils::MakeMaker 0
+      Locale::Unicode v0.4.0
+      Locale::Unicode::Data v1.8.4
+      Scalar::Util 0
+      Wanted v0.1.0
+      overload 1.06
+      perl 5.010001
+      strict 0
+      vars 0
+      warnings 0
+      warnings::register 0
+  Devel-Cover-1.52
+    pathname: P/PJ/PJCJ/Devel-Cover-1.52.tar.gz
+    provides:
+      Devel::Cover 1.52
+      Devel::Cover::Annotation::Git 1.52
+      Devel::Cover::Annotation::Random 1.52
+      Devel::Cover::Base::Editor 1.52
+      Devel::Cover::Base::Editor::Template::Provider 1.52
+      Devel::Cover::Branch 1.52
+      Devel::Cover::Collection 1.52
+      Devel::Cover::Collection::Template::Provider 1.52
+      Devel::Cover::Condition 1.52
+      Devel::Cover::Condition_and_2 1.52
+      Devel::Cover::Condition_and_3 1.52
+      Devel::Cover::Condition_or_2 1.52
+      Devel::Cover::Condition_or_3 1.52
+      Devel::Cover::Condition_xor_4 1.52
+      Devel::Cover::Criterion 1.52
+      Devel::Cover::DB 1.52
+      Devel::Cover::DB::Criterion 1.52
+      Devel::Cover::DB::Digests 1.52
+      Devel::Cover::DB::File 1.52
+      Devel::Cover::DB::IO 1.52
+      Devel::Cover::DB::IO::Base 1.52
+      Devel::Cover::DB::IO::JSON 1.52
+      Devel::Cover::DB::IO::Sereal 1.52
+      Devel::Cover::DB::IO::Storable 1.52
+      Devel::Cover::DB::Run 1.52
+      Devel::Cover::DB::Structure 1.52
+      Devel::Cover::Html_Common 1.52
+      Devel::Cover::Op 1.52
+      Devel::Cover::Pod 1.52
+      Devel::Cover::Report::Compilation 1.52
+      Devel::Cover::Report::Html 1.52
+      Devel::Cover::Report::Html_basic 1.52
+      Devel::Cover::Report::Html_basic::Template::Provider 1.52
+      Devel::Cover::Report::Html_minimal 1.52
+      Devel::Cover::Report::Html_subtle 1.52
+      Devel::Cover::Report::Html_subtle::Template::Provider 1.52
+      Devel::Cover::Report::Json 1.52
+      Devel::Cover::Report::Nvim 1.52
+      Devel::Cover::Report::Sort 1.52
+      Devel::Cover::Report::Text 1.52
+      Devel::Cover::Report::Text2 1.52
+      Devel::Cover::Report::Vim 1.52
+      Devel::Cover::Statement 1.52
+      Devel::Cover::Subroutine 1.52
+      Devel::Cover::Test 1.52
+      Devel::Cover::Time 1.52
+      Devel::Cover::Truth_Table 1.52
+      Devel::Cover::Truth_Table::Row 1.52
+      Devel::Cover::Util 1.52
+      Devel::Cover::Web 1.52
+    requirements:
+      Digest::MD5 0
+      ExtUtils::MakeMaker 0
+      HTML::Entities 3.69
+      Storable 0
+      Test::More 0
+      perl 5.020
+  Devel-Cover-Report-Codecov-0.25
+    pathname: P/PI/PINE/Devel-Cover-Report-Codecov-0.25.tar.gz
+    provides:
+      Devel::Cover::Report::Codecov 0.25
+      Devel::Cover::Report::Codecov::Service::AppVeyor undef
+      Devel::Cover::Report::Codecov::Service::Bitrise undef
+      Devel::Cover::Report::Codecov::Service::Circle undef
+      Devel::Cover::Report::Codecov::Service::Codeship undef
+      Devel::Cover::Report::Codecov::Service::Drone undef
+      Devel::Cover::Report::Codecov::Service::Git undef
+      Devel::Cover::Report::Codecov::Service::GitLab undef
+      Devel::Cover::Report::Codecov::Service::Mercurial undef
+      Devel::Cover::Report::Codecov::Service::Semaphore undef
+      Devel::Cover::Report::Codecov::Service::Shippable undef
+      Devel::Cover::Report::Codecov::Service::Travis undef
+      Devel::Cover::Report::Codecov::Service::Wercker undef
+    requirements:
+      Capture::Tiny 0.30
+      Devel::Cover 0
+      Furl 3.07
+      IO::Socket::SSL 2.016
+      JSON::XS 3.01
+      Module::Build::Tiny 0.035
+      Module::Find 0.13
+      Sub::Retry 0.06
+      URI 1.60
+      perl 5.008001
+  Devel-Cover-Report-Codecovbash-v0.43.0
+    pathname: T/TI/TINITA/Devel-Cover-Report-Codecovbash-v0.43.0.tar.gz
+    provides:
+      Devel::Cover::Report::Codecovbash v0.43.0
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::Spec 0
+      JSON::MaybeXS 0
+      namespace::autoclean 0
+      perl 5.008000
+      strict 0
+      warnings 0
+  Devel-DebugHooks-0.07
+    pathname: K/KE/KES/Devel-DebugHooks-0.07.tar.gz
+    provides:
+      DB::Error undef
+      Devel::DebugHooks 0.07
+      Devel::DebugHooks::Commands undef
+      Devel::DebugHooks::KillPrint undef
+      Devel::DebugHooks::Server undef
+      Devel::DebugHooks::Terminal undef
+      Devel::DebugHooks::TraceAccess undef
+      Devel::DebugHooks::TraceCall undef
+      Devel::DebugHooks::Verbose undef
+      Logger undef
+    requirements:
+      B::Deparse 0
+      Data::Dump 0
+      Module::Build 0.42
+      Package::Stash 0
+      PadWalker 0
+      Scope::Cleanup 0
+      Sub::Metadata 0
+      perl v5.12.0
+  Devel-GlobalDestruction-0.14
+    pathname: H/HA/HAARG/Devel-GlobalDestruction-0.14.tar.gz
+    provides:
+      Devel::GlobalDestruction 0.14
+    requirements:
+      ExtUtils::MakeMaker 0
+      Sub::Exporter::Progressive 0.001011
+      perl 5.006
+  Devel-OverloadInfo-0.008
+    pathname: I/IL/ILMARI/Devel-OverloadInfo-0.008.tar.gz
+    provides:
+      Devel::OverloadInfo 0.008
+    requirements:
+      B 0
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      MRO::Compat 0
+      Package::Stash 0.14
+      Scalar::Util 0
+      Sub::Util 1.40
+      Text::ParseWords 0
+      overload 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Devel-StackTrace-AsHTML-0.15
+    pathname: M/MI/MIYAGAWA/Devel-StackTrace-AsHTML-0.15.tar.gz
+    provides:
+      Devel::StackTrace::AsHTML 0.15
+    requirements:
+      Devel::StackTrace 0
+      ExtUtils::MakeMaker 0
+  Digest-JHash-0.10
+    pathname: S/SH/SHLOMIF/Digest-JHash-0.10.tar.gz
+    provides:
+      Digest::JHash 0.10
+    requirements:
+      DynaLoader 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      perl 5.008
+      strict 0
+      vars 0
+      warnings 0
+  Digest-SHA1-2.13
+    pathname: G/GA/GAAS/Digest-SHA1-2.13.tar.gz
+    provides:
+      Digest::SHA1 2.13
+    requirements:
+      Digest::base 1.00
+      ExtUtils::MakeMaker 0
+      perl 5.004
+  Dist-CheckConflicts-0.11
+    pathname: D/DO/DOY/Dist-CheckConflicts-0.11.tar.gz
+    provides:
+      Dist::CheckConflicts 0.11
+    requirements:
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 6.30
+      Module::Runtime 0.009
+      base 0
+      strict 0
+      warnings 0
+  Excel-Writer-XLSX-1.16
+    pathname: J/JM/JMCNAMARA/Excel-Writer-XLSX-1.16.tar.gz
+    provides:
+      Excel::Writer::XLSX 1.16
+      Excel::Writer::XLSX::Chart 1.16
+      Excel::Writer::XLSX::Chart::Area 1.16
+      Excel::Writer::XLSX::Chart::Bar 1.16
+      Excel::Writer::XLSX::Chart::Column 1.16
+      Excel::Writer::XLSX::Chart::Doughnut 1.16
+      Excel::Writer::XLSX::Chart::Line 1.16
+      Excel::Writer::XLSX::Chart::Pie 1.16
+      Excel::Writer::XLSX::Chart::Radar 1.16
+      Excel::Writer::XLSX::Chart::Scatter 1.16
+      Excel::Writer::XLSX::Chart::Stock 1.16
+      Excel::Writer::XLSX::Chartsheet 1.16
+      Excel::Writer::XLSX::Drawing 1.16
+      Excel::Writer::XLSX::Examples 1.16
+      Excel::Writer::XLSX::Format 1.16
+      Excel::Writer::XLSX::Package::App 1.16
+      Excel::Writer::XLSX::Package::Comments 1.16
+      Excel::Writer::XLSX::Package::ContentTypes 1.16
+      Excel::Writer::XLSX::Package::Core 1.16
+      Excel::Writer::XLSX::Package::Custom 1.16
+      Excel::Writer::XLSX::Package::Metadata 1.16
+      Excel::Writer::XLSX::Package::Packager 1.16
+      Excel::Writer::XLSX::Package::Relationships 1.16
+      Excel::Writer::XLSX::Package::RichValue 1.16
+      Excel::Writer::XLSX::Package::RichValueRel 1.16
+      Excel::Writer::XLSX::Package::RichValueStructure 1.16
+      Excel::Writer::XLSX::Package::RichValueTypes 1.16
+      Excel::Writer::XLSX::Package::SharedStrings 1.16
+      Excel::Writer::XLSX::Package::Styles 1.16
+      Excel::Writer::XLSX::Package::Table 1.16
+      Excel::Writer::XLSX::Package::Theme 1.16
+      Excel::Writer::XLSX::Package::VML 1.16
+      Excel::Writer::XLSX::Package::XMLwriter 1.16
+      Excel::Writer::XLSX::Shape 1.16
+      Excel::Writer::XLSX::Utility 1.16
+      Excel::Writer::XLSX::Workbook 1.16
+      Excel::Writer::XLSX::Worksheet 1.16
+    requirements:
+      Archive::Zip 1.3
+      ExtUtils::MakeMaker 0
+      File::Temp 0.19
+      IO::File 1.14
+  Exporter-Declare-0.114
+    pathname: E/EX/EXODIST/Exporter-Declare-0.114.tar.gz
+    provides:
+      Exporter::Declare 0.114
+      Exporter::Declare::Export undef
+      Exporter::Declare::Export::Alias undef
+      Exporter::Declare::Export::Generator undef
+      Exporter::Declare::Export::Sub undef
+      Exporter::Declare::Export::Variable undef
+      Exporter::Declare::Meta undef
+      Exporter::Declare::Specs undef
+    requirements:
+      Carp 0
+      Fennec::Lite 0.004
+      Meta::Builder 0.003
+      Scalar::Util 0
+      Test::Exception 0.29
+      Test::Simple 0.88
+      aliased 0
+      perl v5.8.0
+  FFI-CheckLib-0.31
+    pathname: P/PL/PLICEASE/FFI-CheckLib-0.31.tar.gz
+    provides:
+      FFI::CheckLib 0.31
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::Which 0
+      List::Util 1.33
+      perl 5.006
+  FFI-Platypus-2.17
+    pathname: P/PL/PLICEASE/FFI-Platypus-2.17.tar.gz
+    provides:
+      FFI::Build 2.17
+      FFI::Build::File::Base 2.17
+      FFI::Build::File::C 2.17
+      FFI::Build::File::CXX 2.17
+      FFI::Build::File::Library 2.17
+      FFI::Build::File::Object 2.17
+      FFI::Build::MM 2.17
+      FFI::Build::MM::FBX 2.17
+      FFI::Build::Platform 2.17
+      FFI::Build::Plugin 2.17
+      FFI::Build::Plugin::Foo1 undef
+      FFI::Build::Plugin::Foo2 undef
+      FFI::Build::PluginData 2.17
+      FFI::Platypus 2.17
+      FFI::Platypus::API 2.17
+      FFI::Platypus::Buffer 2.17
+      FFI::Platypus::Bundle 2.17
+      FFI::Platypus::Closure 2.17
+      FFI::Platypus::ClosureData 2.17
+      FFI::Platypus::Constant 2.17
+      FFI::Platypus::DL 2.17
+      FFI::Platypus::Function 2.17
+      FFI::Platypus::Function::Function 2.17
+      FFI::Platypus::Function::Wrapper 2.17
+      FFI::Platypus::Internal 2.17
+      FFI::Platypus::Lang 2.17
+      FFI::Platypus::Lang::ASM 2.17
+      FFI::Platypus::Lang::C 2.17
+      FFI::Platypus::Lang::Win32 2.17
+      FFI::Platypus::Legacy 2.17
+      FFI::Platypus::Memory 2.17
+      FFI::Platypus::Record 2.17
+      FFI::Platypus::Record::Meta 2.17
+      FFI::Platypus::Record::TieArray 2.17
+      FFI::Platypus::ShareConfig 2.17
+      FFI::Platypus::Type 2.17
+      FFI::Platypus::Type::PointerSizeBuffer 2.17
+      FFI::Platypus::Type::StringArray 2.17
+      FFI::Platypus::Type::StringPointer 2.17
+      FFI::Platypus::Type::WideString 2.17
+      FFI::Platypus::TypeParser 2.17
+      FFI::Platypus::TypeParser::Version0 2.17
+      FFI::Platypus::TypeParser::Version1 2.17
+      FFI::Platypus::TypeParser::Version2 2.17
+      FFI::Platypus::_Interp 2.17
+      FFI::Probe 2.17
+      FFI::Probe::Runner 2.17
+      FFI::Probe::Runner::Builder 2.17
+      FFI::Probe::Runner::Result 2.17
+      FFI::Temp 2.17
+    requirements:
+      Capture::Tiny 0
+      ExtUtils::CBuilder 0
+      ExtUtils::MakeMaker 7.12
+      ExtUtils::ParseXS 3.30
+      FFI::CheckLib 0.05
+      File::Spec::Functions 0
+      IPC::Cmd 0
+      JSON::PP 0
+      List::Util 1.45
+      autodie 0
+      constant 1.32
+      parent 0
+      perl 5.008004
+  File-Next-1.18
+    pathname: P/PE/PETDANCE/File-Next-1.18.tar.gz
+    provides:
+      File::Next 1.18
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::Copy 0
+      File::Spec 0
+      File::Temp 0.22
+      Test::More 0.88
+  File-Tail-1.3
+    pathname: M/MG/MGRABNAR/File-Tail-1.3.tar.gz
+    provides:
+      File::Tail 1.3
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::stat 0
+      FileHandle 0
+      IO::Seekable 0
+      Time::HiRes 1.12
+  File-chdir-0.1011
+    pathname: D/DA/DAGOLDEN/File-chdir-0.1011.tar.gz
+    provides:
+      File::chdir 0.1011
+      File::chdir::ARRAY 0.1011
+      File::chdir::SCALAR 0.1011
+    requirements:
+      Carp 0
+      Cwd 3.16
+      Exporter 0
+      ExtUtils::MakeMaker 6.17
+      File::Spec::Functions 3.27
+      perl 5.006
+      strict 0
+      vars 0
+  File-chmod-Recursive-v1.0.3
+    pathname: M/MI/MITHUN/File-chmod-Recursive-v1.0.3.tar.gz
+    provides:
+      File::chmod::Recursive v1.0.3
+    requirements:
+      Cwd 0
+      File::Find 0
+      File::chmod 0.42
+      Module::Build 0.38
+      Test::More 0
+      version 0
+  Filesys-Notify-Simple-0.14
+    pathname: M/MI/MIYAGAWA/Filesys-Notify-Simple-0.14.tar.gz
+    provides:
+      Filesys::Notify::Simple 0.14
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  Furl-3.17
+    pathname: T/TO/TOKUHIROM/Furl-3.17.tar.gz
+    provides:
+      Furl 3.17
+      Furl::ConnectionCache undef
+      Furl::HTTP 3.17
+      Furl::Headers undef
+      Furl::Request undef
+      Furl::Response undef
+      Furl::ZlibStream undef
+    requirements:
+      Class::Accessor::Lite 0
+      Encode 0
+      HTTP::Parser::XS 0.11
+      MIME::Base64 0
+      Module::Build::Tiny 0.035
+      Mozilla::CA 0
+      Scalar::Util 0
+      Socket 0
+      Time::HiRes 0
+      perl 5.024
+  GS1-SyntaxEngine-FFI-0.3
+    pathname: H/HA/HANGY/GS1-SyntaxEngine-FFI-0.3.tar.gz
+    provides:
+      GS1::SyntaxEngine::FFI 0.3
+      GS1::SyntaxEngine::FFI::EncoderParameterException 0.3
+      GS1::SyntaxEngine::FFI::GS1Encoder 0.3
+      GS1::SyntaxEngine::FFI::InitException 0.3
+    requirements:
+      Alien::libgs1encoders 0
+      ExtUtils::MakeMaker 0
+      FFI::Build::MM 0.83
+      FFI::Platypus 0
+      Moo 0
+      Throwable 0
+      namespace::clean 0
+      strictures 0
+  Getopt-Yath-2.000011
+    pathname: E/EX/EXODIST/Getopt-Yath-2.000011.tar.gz
+    provides:
+      Getopt::Yath 2.000011
+      Getopt::Yath::HashBase 2.000011
+      Getopt::Yath::Instance 2.000011
+      Getopt::Yath::Option 2.000011
+      Getopt::Yath::Option::Auto 2.000011
+      Getopt::Yath::Option::AutoList 2.000011
+      Getopt::Yath::Option::AutoMap 2.000011
+      Getopt::Yath::Option::AutoPathList 2.000011
+      Getopt::Yath::Option::Bool 2.000011
+      Getopt::Yath::Option::BoolMap 2.000011
+      Getopt::Yath::Option::Count 2.000011
+      Getopt::Yath::Option::List 2.000011
+      Getopt::Yath::Option::Map 2.000011
+      Getopt::Yath::Option::PathList 2.000011
+      Getopt::Yath::Option::Scalar 2.000011
+      Getopt::Yath::Settings 2.000011
+      Getopt::Yath::Settings::Group 2.000011
+      Getopt::Yath::State 2.000011
+      Getopt::Yath::Term 2.000011
+      Getopt::Yath::Tutorial 2.000011
+      Getopt::Yath::Util 2.000011
+    requirements:
+      Carp 0
+      Cpanel::JSON::XS 0
+      ExtUtils::MakeMaker 0
+      Importer 0.024
+      Term::Table 0.028
+      parent 0
+      perl 5.012000
+  Graph-0.9735
+    pathname: E/ET/ETJ/Graph-0.9735.tar.gz
+    provides:
+      Graph 0.9735
+      Graph::AdjacencyMap undef
+      Graph::AdjacencyMap::Light undef
+      Graph::AdjacencyMatrix undef
+      Graph::Attribute undef
+      Graph::BitMatrix undef
+      Graph::Directed undef
+      Graph::MSTHeapElem undef
+      Graph::Matrix undef
+      Graph::SPTHeapElem undef
+      Graph::TransitiveClosure undef
+      Graph::TransitiveClosure::Matrix undef
+      Graph::Traversal undef
+      Graph::Traversal::BFS undef
+      Graph::Traversal::DFS undef
+      Graph::Undirected undef
+      Graph::UnionFind undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      Heap 0.80
+      List::Util 1.45
+      Safe 0
+      Scalar::Util 0
+      Set::Object 1.40
+      Storable 2.05
+      perl 5.006
+  GraphViz2-2.67
+    pathname: E/ET/ETJ/GraphViz2-2.67.tar.gz
+    provides:
+      GraphViz2 2.67
+      GraphViz2::Parse::Regexp 2.48
+      GraphViz2::Parse::STT 2.47
+      GraphViz2::Parse::Yacc 2.47
+      GraphViz2::Parse::Yapp 2.47
+    requirements:
+      Data::Section::Simple 0.02
+      ExtUtils::MakeMaker 0
+      File::Which 1.21
+      Graph 0.9716
+      IPC::Run3 0.048
+      Moo 2.001001
+      Types::Standard 1.000005
+      perl 5.008008
+  HTTP-Daemon-6.17
+    pathname: O/OA/OALDERS/HTTP-Daemon-6.17.tar.gz
+    provides:
+      HTTP::Daemon 6.17
+    requirements:
+      Carp 0
+      HTTP::Date 6
+      HTTP::Request 6
+      HTTP::Response 6
+      HTTP::Status 6
+      IO::Socket::IP 0.32
+      LWP::MediaTypes 6
+      Module::Build::Tiny 0.034
+      Socket 0
+      perl 5.006
+      strict 0
+      warnings 0
+  HTTP-Entity-Parser-0.26
+    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz
+    provides:
+      HTTP::Entity::Parser 0.26
+      HTTP::Entity::Parser::JSON undef
+      HTTP::Entity::Parser::MultiPart undef
+      HTTP::Entity::Parser::OctetStream undef
+      HTTP::Entity::Parser::UrlEncoded undef
+    requirements:
+      Encode 0
+      File::Temp 0
+      HTTP::MultiPartParser 0
+      Hash::MultiValue 0
+      JSON::MaybeXS 1.003007
+      Module::Build::Tiny 0.035
+      Module::Load 0
+      Stream::Buffered 0
+      WWW::Form::UrlEncoded 0.23
+      perl 5.008001
+  HTTP-Headers-Fast-0.22
+    pathname: T/TO/TOKUHIROM/HTTP-Headers-Fast-0.22.tar.gz
+    provides:
+      HTTP::Headers::Fast 0.22
+    requirements:
+      HTTP::Date 0
+      Module::Build::Tiny 0.035
+      perl 5.008001
+  HTTP-MultiPartParser-0.02
+    pathname: C/CH/CHANSEN/HTTP-MultiPartParser-0.02.tar.gz
+    provides:
+      HTTP::MultiPartParser 0.02
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 6.59
+      Scalar::Util 0
+      Test::Deep 0
+      Test::More 0.88
+      perl 5.008001
+  HTTP-Parser-XS-0.18
+    pathname: K/KA/KAZUHO/HTTP-Parser-XS-0.18.tar.gz
+    provides:
+      HTTP::Parser::XS 0.18
+      HTTP::Parser::XS::PP undef
+    requirements:
+      ExtUtils::MakeMaker 6.36
+      Test::More 0.96
+  Hash-Merge-0.302
+    pathname: H/HE/HERMES/Hash-Merge-0.302.tar.gz
+    provides:
+      Hash::Merge 0.302
+    requirements:
+      Clone::Choose 0.008
+      ExtUtils::MakeMaker 6.64
+      Scalar::Util 0
+      perl 5.008001
+  Hash-MoreUtils-0.06
+    pathname: R/RE/REHSACK/Hash-MoreUtils-0.06.tar.gz
+    provides:
+      Hash::MoreUtils 0.06
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  Hash-MultiValue-0.16
+    pathname: A/AR/ARISTOTLE/Hash-MultiValue-0.16.tar.gz
+    provides:
+      Hash::MultiValue 0.16
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  Heap-0.80
+    pathname: J/JM/JMM/Heap-0.80.tar.gz
+    provides:
+      Heap 0.80
+      Heap::Binary 0.80
+      Heap::Binomial 0.80
+      Heap::Elem 0.80
+      Heap::Elem::Num 0.80
+      Heap::Elem::NumRev 0.80
+      Heap::Elem::Ref 0.80
+      Heap::Elem::RefRev 0.80
+      Heap::Elem::Str 0.80
+      Heap::Elem::StrRev 0.80
+      Heap::Fibonacci 0.80
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::Simple 0.45
+  IO-Capture-0.05
+    pathname: R/RE/REYNOLDS/IO-Capture-0.05.tar.gz
+    provides:
+      IO::Capture 0.05
+      IO::Capture::Stderr undef
+      IO::Capture::Stdout undef
+      IO::Capture::Tie_STDx undef
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      Test::More 0
+  IO-Capture-Extended-0.14
+    pathname: J/JK/JKEENAN/IO-Capture-Extended-0.14.tar.gz
+    provides:
+      IO::Capture::Extended 0.14
+      IO::Capture::Extended::Overview undef
+      IO::Capture::Stderr::Extended undef
+      IO::Capture::Stdout::Extended undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      IO::Capture 0.05
+      perl 5.006000
+  IO-Interactive-1.027
+    pathname: B/BR/BRIANDFOY/IO-Interactive-1.027.tar.gz
+    provides:
+      IO::Interactive 1.027
+    requirements:
+      ExtUtils::MakeMaker 6.64
+      File::Spec::Functions 0
+      perl 5.008
+  IO-Interactive-Tiny-0.2
+    pathname: D/DM/DMUEY/IO-Interactive-Tiny-0.2.tar.gz
+    provides:
+      IO::Interactive::Tiny 0.2
+    requirements:
+      Test::More 0
+  IO-String-1.08
+    pathname: G/GA/GAAS/IO-String-1.08.tar.gz
+    provides:
+      IO::String 1.08
+    requirements:
+      ExtUtils::MakeMaker 0
+  Image-OCR-Tesseract-1.26
+    pathname: L/LE/LEOCHARRE/Image-OCR-Tesseract-1.26.tar.gz
+    provides:
+      Image::OCR::Tesseract 1.26
+    requirements:
+      Carp 1
+      Cwd 3
+      Exporter 5
+      ExtUtils::MakeMaker 0
+      File::Copy 2.09
+      File::Find::Rule 0.30
+      File::Path 2.07
+      File::Spec 3.29
+      File::Which 0.05
+      LEOCHARRE::CLI 1.19
+      String::ShellQuote 0
+      Test::Simple 0
+  Imager-1.041
+    pathname: T/TO/TONYC/Imager-1.041.tar.gz
+    provides:
+      Imager 1.041
+      Imager::Color 1.015
+      Imager::Color::Float 1.008
+      Imager::Color::Table 1.004
+      Imager::CountColor 0.04
+      Imager::Expr 1.009
+      Imager::Expr::Assem 1.004
+      Imager::Expr::Infix 1.009
+      Imager::Expr::Postfix 1.009
+      Imager::ExtUtils 1.004
+      Imager::FORMATS 1.041
+      Imager::File::CUR 1.000
+      Imager::File::ICO 0.10
+      Imager::File::SGI 0.08
+      Imager::Fill 1.013
+      Imager::Filter::DynTest 0.05
+      Imager::Filter::Flines 0.06
+      Imager::Filter::Mandelbrot 0.06
+      Imager::Font 1.040
+      Imager::Font::BBox 1.007
+      Imager::Font::FreeType2 1.021
+      Imager::Font::Image 1.000
+      Imager::Font::Test 1.003
+      Imager::Font::Truetype 1.013
+      Imager::Font::Type1 1.014
+      Imager::Font::Wrap 1.005
+      Imager::Fountain 1.009
+      Imager::IO 1.041
+      Imager::Matrix2d 1.013
+      Imager::Preprocess 1.004
+      Imager::Probe 1.012
+      Imager::Regops 1.000
+      Imager::Test 1.008
+      Imager::Test::OverUtf8 1.008
+      Imager::Transform 1.008
+      Imager::TrimColorList 1.001
+    requirements:
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      Scalar::Util 1.00
+      Test::More 0.99
+      XSLoader 0
+  Imager-File-AVIF-0.002
+    pathname: T/TO/TONYC/Imager-File-AVIF-0.002.tar.gz
+    provides:
+      Imager::File::AVIF 0.002
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 0.94
+      XSLoader 0
+  Imager-File-HEIF-0.007
+    pathname: T/TO/TONYC/Imager-File-HEIF-0.007.tar.gz
+    provides:
+      Imager::File::HEIF 0.007
+      Imager::File::HEIF::Encoder 1
+      Imager::File::HEIF::Encoder::Parameter 1.000
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 1.033
+      XSLoader 0
+  Imager-File-JPEG-1.007
+    pathname: T/TO/TONYC/Imager-File-JPEG-1.007.tar.gz
+    provides:
+      Imager::File::JPEG 1.007
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 1.034
+      XSLoader 0
+  Imager-File-PNG-1.006
+    pathname: T/TO/TONYC/Imager-File-PNG-1.006.tar.gz
+    provides:
+      Imager::File::PNG 1.006
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 1.041
+      XSLoader 0
+  Imager-File-WEBP-0.006
+    pathname: T/TO/TONYC/Imager-File-WEBP-0.006.tar.gz
+    provides:
+      Imager::File::WEBP 0.006
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 1.033
+      XSLoader 0
+  Imager-zxing-1.002
+    pathname: T/TO/TONYC/Imager-zxing-1.002.tar.gz
+    provides:
+      Imager::zxing 1.002
+      Imager::zxing::Encoder 1.002
+    requirements:
+      ExtUtils::MakeMaker 0
+      Imager 1.015
+  Importer-0.026
+    pathname: E/EX/EXODIST/Importer-0.026.tar.gz
+    provides:
+      Importer 0.026
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  JSON-4.12
+    pathname: I/IS/ISHIGAKI/JSON-4.12.tar.gz
+    provides:
+      JSON 4.12
+      JSON::Backend::PP 4.12
+    requirements:
+      ExtUtils::MakeMaker 0
+      Scalar::Util 1.08
+      Test::More 0.88
+  JSON-Create-0.36
+    pathname: B/BK/BKB/JSON-Create-0.36.tar.gz
+    provides:
+      JSON::Create 0.36
+      JSON::Create::Bool 0.36
+      JSON::Create::PP 0.36
+    requirements:
+      B 0
+      Carp 0
+      ExtUtils::MakeMaker 0
+      JSON::Parse 0.60
+      POSIX 0
+      Scalar::Util 0
+      Unicode::UTF8 0.62
+      perl 5.006001
+  JSON-Parse-0.62
+    pathname: B/BK/BKB/JSON-Parse-0.62.tar.gz
+    provides:
+      JSON::Parse 0.62
+      JSON::Tokenize 0.62
+      JSON::Whitespace 0.62
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      perl 5.008009
+  JSON-Validator-5.19
+    pathname: J/JH/JHTHORSEN/JSON-Validator-5.19.tar.gz
+    provides:
+      JSON::Validator 5.19
+      JSON::Validator::Error undef
+      JSON::Validator::Formats undef
+      JSON::Validator::Joi undef
+      JSON::Validator::Schema undef
+      JSON::Validator::Schema::Draft201909 undef
+      JSON::Validator::Schema::Draft4 undef
+      JSON::Validator::Schema::Draft6 undef
+      JSON::Validator::Schema::Draft7 undef
+      JSON::Validator::Schema::OpenAPIv2 undef
+      JSON::Validator::Schema::OpenAPIv3 undef
+      JSON::Validator::Store undef
+      JSON::Validator::URI undef
+      JSON::Validator::Util undef
+    requirements:
+      Data::Validate::Domain 0.11
+      Data::Validate::IP 0.27
+      ExtUtils::MakeMaker 0
+      List::Util 1.45
+      Mojolicious 9.34
+      Net::IDN::Encode 2.500
+      YAML::XS 0.67
+      perl 5.016
+  JSON-WebToken-0.10
+    pathname: X/XA/XAICRON/JSON-WebToken-0.10.tar.gz
+    provides:
+      JSON::WebToken 0.10
+      JSON::WebToken::Constants undef
+      JSON::WebToken::Crypt undef
+      JSON::WebToken::Crypt::HMAC undef
+      JSON::WebToken::Crypt::RSA undef
+      JSON::WebToken::Exception undef
+    requirements:
+      Carp 0
+      Digest::SHA 0
+      Exporter 0
+      JSON 0
+      MIME::Base64 0
+      Module::Build 0.38
+      Module::Runtime 0
+      parent 0
+      perl 5.008001
+  JSON-XS-4.06
+    pathname: M/ML/MLEHMANN/JSON-XS-4.06.tar.gz
+    provides:
+      JSON::XS 4.06
+    requirements:
+      Canary::Stability 0
+      ExtUtils::MakeMaker 6.52
+      Types::Serialiser 0
+      common::sense 0
+  LEOCHARRE-CLI-1.19
+    pathname: L/LE/LEOCHARRE/LEOCHARRE-CLI-1.19.tar.gz
+    provides:
+      LEOCHARRE::CLI 1.19
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      File::Which 0
+      File::chmod 0
+      Getopt::Std 0
+      LEOCHARRE::DEBUG 0
+      Linux::usermod 0
+      YAML 0
+  LEOCHARRE-DEBUG-1.14
+    pathname: L/LE/LEOCHARRE/LEOCHARRE-DEBUG-1.14.tar.gz
+    provides:
+      LEOCHARRE::DEBUG 1.14
+    requirements:
+      Data::Dumper 2
+      ExtUtils::MakeMaker 0
+      Term::ANSIColor 1.10
+      Test::Simple 0
+  LWP-UserAgent-Plugin-0.004
+    pathname: P/PE/PERLANCAR/LWP-UserAgent-Plugin-0.004.tar.gz
+    provides:
+      LWP::UserAgent::Plugin 0.004
+    requirements:
+      ExtUtils::MakeMaker 0
+      JSON::PP 0
+      LWP::UserAgent 0
+      Log::ger 0.037
+      parent 0
+      perl 5.010001
+      strict 0
+      warnings 0
+  LWP-UserAgent-Plugin-Retry-0.005
+    pathname: P/PE/PERLANCAR/LWP-UserAgent-Plugin-Retry-0.005.tar.gz
+    provides:
+      LWP::UserAgent::Plugin::Retry 0.005
+    requirements:
+      ExtUtils::MakeMaker 0
+      Log::ger 0.038
+      Module::Load::Util 0.011
+      Time::HiRes 0
+      perl 5.010001
+      strict 0
+      warnings 0
+  Lingua-EN-Inflect-1.905
+    pathname: D/DC/DCONWAY/Lingua-EN-Inflect-1.905.tar.gz
+    provides:
+      Lingua::EN::Inflect 1.905
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0
+  Linux-Inotify2-2.3
+    pathname: M/ML/MLEHMANN/Linux-Inotify2-2.3.tar.gz
+    provides:
+      Linux::Inotify2 2.3
+      Linux::Inotify2::Event 2.3
+      Linux::Inotify2::Watch 2.3
+    requirements:
+      ExtUtils::MakeMaker 0
+      common::sense 0
+  Locale-Maketext-Lexicon-Getcontext-0.05
+    pathname: S/SA/SAPER/Locale-Maketext-Lexicon-Getcontext-0.05.tar.gz
+    provides:
+      Locale::Maketext::Lexicon::Getcontext 0.05
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      Locale::Maketext::Lexicon 0
+      Locale::Maketext::Lexicon::Gettext 0
+  Locale-Unicode-Data-v1.9.0
+    pathname: J/JD/JDEGUEST/Locale-Unicode-Data-v1.9.0.tar.gz
+    provides:
+      Locale::Unicode::Data 1.009000
+      Locale::Unicode::Data::Boolean 1.009000
+      Locale::Unicode::Data::Exception 1.009000
+    requirements:
+      DBD::SQLite 1.27
+      DBI 1.611
+      Encode 2.24
+      ExtUtils::MakeMaker 0
+      File::Spec 3.2501
+      JSON 2.00
+      Locale::Unicode v0.4.3
+      Scalar::Util 0
+      Wanted v0.1.0
+      perl 5.010001
+      strict 0
+      vars 0
+      version 0
+      warnings 0
+      warnings::register 0
+  Locale-Unicode-v0.4.4
+    pathname: J/JD/JDEGUEST/Locale-Unicode-v0.4.4.tar.gz
+    provides:
+      Locale::Unicode 0.004004
+      Locale::Unicode::Boolean 0.004004
+      Locale::Unicode::Exception 0.004004
+    requirements:
+      ExtUtils::MakeMaker 0
+      Scalar::Util 0
+      Wanted v0.1.0
+      overload 1.06
+      overloading 0
+      perl 5.010001
+      strict 0
+      vars 0
+      warnings 0
+      warnings::register 0
+  Log-Any-1.720
+    pathname: P/PR/PREACTION/Log-Any-1.720.tar.gz
+    provides:
+      Log::Any 1.720
+      Log::Any::Adapter 1.720
+      Log::Any::Adapter::Base 1.720
+      Log::Any::Adapter::Capture 1.720
+      Log::Any::Adapter::File 1.720
+      Log::Any::Adapter::Multiplex 1.720
+      Log::Any::Adapter::Null 1.720
+      Log::Any::Adapter::Stderr 1.720
+      Log::Any::Adapter::Stdout 1.720
+      Log::Any::Adapter::Syslog 1.720
+      Log::Any::Adapter::Test 1.720
+      Log::Any::Adapter::Util 1.720
+      Log::Any::Manager 1.720
+      Log::Any::Proxy 1.720
+      Log::Any::Proxy::Null 1.720
+      Log::Any::Proxy::Test 1.720
+      Log::Any::Proxy::WithStackTrace 1.720
+      Log::Any::Test 1.720
+    requirements:
+      ExtUtils::MakeMaker 0
+  Log-Any-Adapter-Log4perl-0.09
+    pathname: P/PR/PREACTION/Log-Any-Adapter-Log4perl-0.09.tar.gz
+    provides:
+      Log::Any::Adapter::Log4perl 0.09
+    requirements:
+      ExtUtils::MakeMaker 6.17
+      Log::Any::Adapter::Base 0
+      Log::Any::Adapter::Util 1.03
+      Log::Log4perl 1.32
+      base 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Log-Any-Adapter-TAP-0.003003
+    pathname: N/NE/NERDVANA/Log-Any-Adapter-TAP-0.003003.tar.gz
+    provides:
+      Log::Any::Adapter::TAP 0.003003
+    requirements:
+      Carp 0
+      Data::Dumper 0
+      ExtUtils::MakeMaker 0
+      Log::Any 0
+      Log::Any::Adapter::Base 0
+      Log::Any::Proxy 0
+      Scalar::Util 0
+      Try::Tiny 0
+      parent 0
+      perl 5.006000
+      strict 0
+      warnings 0
+  Log-ger-0.042
+    pathname: P/PE/PERLANCAR/Log-ger-0.042.tar.gz
+    provides:
+      Log::ger 0.042
+      Log::ger::Filter 0.042
+      Log::ger::Filter::Code 0.042
+      Log::ger::Format 0.042
+      Log::ger::Format::Default 0.042
+      Log::ger::Format::MultilevelLog 0.042
+      Log::ger::Format::None 0.042
+      Log::ger::Heavy 0.042
+      Log::ger::Layout 0.042
+      Log::ger::Output 0.042
+      Log::ger::Output::Array 0.042
+      Log::ger::Output::Null 0.042
+      Log::ger::Output::String 0.042
+      Log::ger::Plugin 0.042
+      Log::ger::Plugin::MultilevelLog 0.042
+      Log::ger::Util 0.042
+    requirements:
+      Data::Dumper 0
+      ExtUtils::MakeMaker 0
+      parent 0
+      strict 0
+      warnings 0
+  Long-Jump-0.000005
+    pathname: E/EX/EXODIST/Long-Jump-0.000005.tar.gz
+    provides:
+      Long::Jump 0.000005
+    requirements:
+      ExtUtils::MakeMaker 0
+      Importer 0.025
+      perl 5.008001
+  MCE-1.904
+    pathname: M/MA/MARIOROY/MCE-1.904.tar.gz
+    provides:
+      MCE 1.904
+      MCE::Candy 1.904
+      MCE::Channel 1.904
+      MCE::Channel::Mutex 1.904
+      MCE::Channel::MutexFast 1.904
+      MCE::Channel::Simple 1.904
+      MCE::Channel::SimpleFast 1.904
+      MCE::Channel::Threads 1.904
+      MCE::Channel::ThreadsFast 1.904
+      MCE::Child 1.904
+      MCE::Core 1.904
+      MCE::Core::Input::Generator 1.904
+      MCE::Core::Input::Handle 1.904
+      MCE::Core::Input::Iterator 1.904
+      MCE::Core::Input::Request 1.904
+      MCE::Core::Input::Sequence 1.904
+      MCE::Core::Manager 1.904
+      MCE::Core::Validation 1.904
+      MCE::Core::Worker 1.904
+      MCE::Flow 1.904
+      MCE::Grep 1.904
+      MCE::Loop 1.904
+      MCE::Map 1.904
+      MCE::Mutex 1.904
+      MCE::Mutex::Channel 1.904
+      MCE::Mutex::Channel2 1.904
+      MCE::Mutex::Flock 1.904
+      MCE::Queue 1.904
+      MCE::Relay 1.904
+      MCE::Signal 1.904
+      MCE::Step 1.904
+      MCE::Stream 1.904
+      MCE::Subs 1.904
+      MCE::Util 1.904
+    requirements:
+      Carp 0
+      Errno 0
+      ExtUtils::MakeMaker 0
+      Fcntl 0
+      File::Path 0
+      Getopt::Long 0
+      IO::Handle 0
+      Scalar::Util 0
+      Socket 0
+      Storable 2.04
+      Time::HiRes 0
+      base 0
+      bytes 0
+      constant 0
+      open 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  MIME-Base32-1.303
+    pathname: R/RE/REHSACK/MIME-Base32-1.303.tar.gz
+    provides:
+      MIME::Base32 1.303
+    requirements:
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+      utf8 0
+  MIME-Charset-1.013.1
+    pathname: N/NE/NEZUMI/MIME-Charset-1.013.1.tar.gz
+    provides:
+      MIME::Charset v1.13.1
+    requirements:
+      CPAN 0
+      Encode 1.98
+      ExtUtils::MakeMaker 6.42
+      Test::More 0
+      perl 5.005
+  Meta-Builder-0.004
+    pathname: E/EX/EXODIST/Meta-Builder-0.004.tar.gz
+    provides:
+      Meta::Builder 0.004
+      Meta::Builder::Base undef
+      Meta::Builder::Util undef
+    requirements:
+      Carp 0
+      Fennec::Lite 0
+      Test::Exception 0
+      Test::More 0
+      perl 5.006
+  MetaCPAN-Client-2.045000
+    pathname: M/MI/MICKEY/MetaCPAN-Client-2.045000.tar.gz
+    provides:
+      MetaCPAN::Client 2.045000
+      MetaCPAN::Client::Author 2.045000
+      MetaCPAN::Client::Cover 2.045000
+      MetaCPAN::Client::Cve 2.045000
+      MetaCPAN::Client::Distribution 2.045000
+      MetaCPAN::Client::DownloadURL 2.045000
+      MetaCPAN::Client::Favorite 2.045000
+      MetaCPAN::Client::File 2.045000
+      MetaCPAN::Client::Mirror 2.045000
+      MetaCPAN::Client::Module 2.045000
+      MetaCPAN::Client::Package 2.045000
+      MetaCPAN::Client::Permission 2.045000
+      MetaCPAN::Client::Pod 2.045000
+      MetaCPAN::Client::Release 2.045000
+      MetaCPAN::Client::Request 2.045000
+      MetaCPAN::Client::ResultSet 2.045000
+      MetaCPAN::Client::Role::Entity 2.045000
+      MetaCPAN::Client::Role::HasUA 2.045000
+      MetaCPAN::Client::Scroll 2.045000
+      MetaCPAN::Client::Types 2.045000
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      HTTP::Tiny 0.056
+      IO::Socket::SSL 1.42
+      JSON::MaybeXS 0
+      JSON::PP 0
+      Moo 0
+      Moo::Role 0
+      Net::SSLeay 1.49
+      Ref::Util 0
+      Type::Tiny 0
+      URI::Escape 0
+      perl 5.010
+      strict 0
+      warnings 0
+  Minion-13.02
+    pathname: S/SR/SRI/Minion-13.02.tar.gz
+    provides:
+      Minion 13.02
+      Minion::Backend undef
+      Minion::Backend::Pg undef
+      Minion::Command::minion undef
+      Minion::Command::minion::job undef
+      Minion::Command::minion::schedule undef
+      Minion::Command::minion::worker undef
+      Minion::Iterator undef
+      Minion::Job undef
+      Minion::Util undef
+      Minion::Worker undef
+      Mojolicious::Plugin::Minion undef
+      Mojolicious::Plugin::Minion::Admin undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      Mojolicious 9.0
+      YAML::XS 0.67
+      perl 5.020
+  Mock-Quick-1.111
+    pathname: E/EX/EXODIST/Mock-Quick-1.111.tar.gz
+    provides:
+      Mock::Quick 1.111
+      Mock::Quick::Class undef
+      Mock::Quick::Method undef
+      Mock::Quick::Object undef
+      Mock::Quick::Object::Control undef
+      Mock::Quick::Util undef
+      Object::Quick undef
+    requirements:
+      Carp 0
+      Exporter::Declare 0.103
+      Fennec::Lite 0.004
+      Scalar::Util 0
+      Test::Exception 0.29
+      Test::Simple 0.88
+  Module-Extract-VERSION-1.123
+    pathname: B/BR/BRIANDFOY/Module-Extract-VERSION-1.123.tar.gz
+    provides:
+      Module::Extract::VERSION 1.123
+    requirements:
+      ExtUtils::MakeMaker 6.64
+      File::Spec::Functions 0
+      Tie::Hash::NamedCapture 0
+      perl 5.010
+      version 0.77
+  Module-Load-Util-0.012
+    pathname: P/PE/PERLANCAR/Module-Load-Util-0.012.tar.gz
+    provides:
+      Module::Load::Util 0.012
+    requirements:
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      Regexp::Pattern::Perl::Module 0.005
+      strict 0
+  Module-Runtime-Conflicts-0.003
+    pathname: E/ET/ETHER/Module-Runtime-Conflicts-0.003.tar.gz
+    provides:
+      Module::Runtime::Conflicts 0.003
+    requirements:
+      Dist::CheckConflicts 0
+      ExtUtils::MakeMaker 0
+      Module::Runtime 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Mojo-Pg-5.01
+    pathname: S/SR/SRI/Mojo-Pg-5.01.tar.gz
+    provides:
+      Mojo::Pg 5.01
+      Mojo::Pg::Database undef
+      Mojo::Pg::Migrations undef
+      Mojo::Pg::PubSub undef
+      Mojo::Pg::Results undef
+      Mojo::Pg::Transaction undef
+    requirements:
+      DBD::Pg 3.007004
+      ExtUtils::MakeMaker 0
+      Mojo::SQL 0.01
+      Mojolicious 8.50
+      SQL::Abstract::Pg 1.01
+      perl 5.020
+  Mojo-SQL-0.02
+    pathname: S/SR/SRI/Mojo-SQL-0.02.tar.gz
+    provides:
+      Mojo::SQL 0.02
+      Mojo::SQL::Statement undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      Mojolicious 9.41
+      perl 5.020
+  Mojolicious-9.55
+    pathname: S/SR/SRI/Mojolicious-9.55.tar.gz
+    provides:
+      Mojo undef
+      Mojo::Asset undef
+      Mojo::Asset::File undef
+      Mojo::Asset::Memory undef
+      Mojo::Base undef
+      Mojo::BaseUtil undef
+      Mojo::ByteStream undef
+      Mojo::Cache undef
+      Mojo::Collection undef
+      Mojo::Content undef
+      Mojo::Content::MultiPart undef
+      Mojo::Content::Single undef
+      Mojo::Cookie undef
+      Mojo::Cookie::Request undef
+      Mojo::Cookie::Response undef
+      Mojo::DOM undef
+      Mojo::DOM::CSS undef
+      Mojo::DOM::HTML undef
+      Mojo::Date undef
+      Mojo::DynamicMethods undef
+      Mojo::EventEmitter undef
+      Mojo::Exception undef
+      Mojo::File undef
+      Mojo::Headers undef
+      Mojo::HelloWorld undef
+      Mojo::Home undef
+      Mojo::IOLoop undef
+      Mojo::IOLoop::Client undef
+      Mojo::IOLoop::Server undef
+      Mojo::IOLoop::Stream undef
+      Mojo::IOLoop::Subprocess undef
+      Mojo::IOLoop::TLS undef
+      Mojo::JSON undef
+      Mojo::JSON::Pointer undef
+      Mojo::Loader undef
+      Mojo::Log undef
+      Mojo::Message undef
+      Mojo::Message::Request undef
+      Mojo::Message::Response undef
+      Mojo::Parameters undef
+      Mojo::Path undef
+      Mojo::Promise undef
+      Mojo::Reactor undef
+      Mojo::Reactor::EV undef
+      Mojo::Reactor::Poll undef
+      Mojo::SSE undef
+      Mojo::Server undef
+      Mojo::Server::CGI undef
+      Mojo::Server::Daemon undef
+      Mojo::Server::Hypnotoad undef
+      Mojo::Server::Morbo undef
+      Mojo::Server::Morbo::Backend undef
+      Mojo::Server::Morbo::Backend::Poll undef
+      Mojo::Server::PSGI undef
+      Mojo::Server::Prefork undef
+      Mojo::Template undef
+      Mojo::Transaction undef
+      Mojo::Transaction::HTTP undef
+      Mojo::Transaction::WebSocket undef
+      Mojo::URL undef
+      Mojo::Upload undef
+      Mojo::UserAgent undef
+      Mojo::UserAgent::CookieJar undef
+      Mojo::UserAgent::Proxy undef
+      Mojo::UserAgent::Server undef
+      Mojo::UserAgent::Transactor undef
+      Mojo::Util undef
+      Mojo::WebSocket undef
+      Mojolicious 9.55
+      Mojolicious::Command undef
+      Mojolicious::Command::Author::cpanify undef
+      Mojolicious::Command::Author::generate undef
+      Mojolicious::Command::Author::generate::app undef
+      Mojolicious::Command::Author::generate::dockerfile undef
+      Mojolicious::Command::Author::generate::lite_app undef
+      Mojolicious::Command::Author::generate::makefile undef
+      Mojolicious::Command::Author::generate::plugin undef
+      Mojolicious::Command::Author::inflate undef
+      Mojolicious::Command::cgi undef
+      Mojolicious::Command::daemon undef
+      Mojolicious::Command::eval undef
+      Mojolicious::Command::get undef
+      Mojolicious::Command::prefork undef
+      Mojolicious::Command::psgi undef
+      Mojolicious::Command::routes undef
+      Mojolicious::Command::version undef
+      Mojolicious::Commands undef
+      Mojolicious::Controller undef
+      Mojolicious::Lite undef
+      Mojolicious::Plugin undef
+      Mojolicious::Plugin::Config undef
+      Mojolicious::Plugin::DefaultHelpers undef
+      Mojolicious::Plugin::EPLRenderer undef
+      Mojolicious::Plugin::EPRenderer undef
+      Mojolicious::Plugin::HeaderCondition undef
+      Mojolicious::Plugin::JSONConfig undef
+      Mojolicious::Plugin::Mount undef
+      Mojolicious::Plugin::NotYAMLConfig undef
+      Mojolicious::Plugin::TagHelpers undef
+      Mojolicious::Plugins undef
+      Mojolicious::Renderer undef
+      Mojolicious::Routes undef
+      Mojolicious::Routes::Match undef
+      Mojolicious::Routes::Pattern undef
+      Mojolicious::Routes::Route undef
+      Mojolicious::Sessions undef
+      Mojolicious::Static undef
+      Mojolicious::Types undef
+      Mojolicious::Validator undef
+      Mojolicious::Validator::Validation undef
+      Test::Mojo undef
+      ojo undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      IO::Socket::IP 0.37
+      Sub::Util 1.41
+      perl 5.016
+  MongoDB-v2.2.2
+    pathname: M/MO/MONGODB/MongoDB-v2.2.2.tar.gz
+    provides:
+      MongoDB v2.2.2
+      MongoDB::AuthError v2.2.2
+      MongoDB::BSON::Binary v2.2.2
+      MongoDB::BSON::Regexp v2.2.2
+      MongoDB::BulkWrite v2.2.2
+      MongoDB::BulkWriteResult v2.2.2
+      MongoDB::BulkWriteView v2.2.2
+      MongoDB::ChangeStream v2.2.2
+      MongoDB::ClientSession v2.2.2
+      MongoDB::Code v2.2.2
+      MongoDB::Collection v2.2.2
+      MongoDB::CommandResult v2.2.2
+      MongoDB::ConfigurationError v2.2.2
+      MongoDB::ConnectionError v2.2.2
+      MongoDB::Cursor v2.2.2
+      MongoDB::CursorNotFoundError v2.2.2
+      MongoDB::DBRef v2.2.2
+      MongoDB::Database v2.2.2
+      MongoDB::DatabaseError v2.2.2
+      MongoDB::DecodingError v2.2.2
+      MongoDB::DeleteResult v2.2.2
+      MongoDB::DocumentError v2.2.2
+      MongoDB::DuplicateKeyError v2.2.2
+      MongoDB::Error v2.2.2
+      MongoDB::ExecutionTimeout v2.2.2
+      MongoDB::GridFSBucket v2.2.2
+      MongoDB::GridFSBucket::DownloadStream v2.2.2
+      MongoDB::GridFSBucket::UploadStream v2.2.2
+      MongoDB::GridFSError v2.2.2
+      MongoDB::HandshakeError v2.2.2
+      MongoDB::IndexView v2.2.2
+      MongoDB::InsertManyResult v2.2.2
+      MongoDB::InsertOneResult v2.2.2
+      MongoDB::InternalError v2.2.2
+      MongoDB::InvalidOperationError v2.2.2
+      MongoDB::MongoClient v2.2.2
+      MongoDB::NetworkError v2.2.2
+      MongoDB::NetworkTimeout v2.2.2
+      MongoDB::NotMasterError v2.2.2
+      MongoDB::OID v2.2.2
+      MongoDB::ProtocolError v2.2.2
+      MongoDB::QueryResult v2.2.2
+      MongoDB::QueryResult::Filtered v2.2.2
+      MongoDB::ReadConcern v2.2.2
+      MongoDB::ReadPreference v2.2.2
+      MongoDB::SelectionError v2.2.2
+      MongoDB::TimeoutError v2.2.2
+      MongoDB::Timestamp v2.2.2
+      MongoDB::UnacknowledgedResult v2.2.2
+      MongoDB::UpdateResult v2.2.2
+      MongoDB::UsageError v2.2.2
+      MongoDB::WriteConcern v2.2.2
+      MongoDB::WriteConcernError v2.2.2
+      MongoDB::WriteError v2.2.2
+    requirements:
+      Authen::SASL::SASLprep 0
+      Authen::SCRAM::Client 0.011
+      BSON 1.012000
+      BSON::Bytes 0
+      BSON::Code 0
+      BSON::DBRef 0
+      BSON::OID 0
+      BSON::Raw 0
+      BSON::Regex 0
+      BSON::Time 0
+      BSON::Timestamp 0
+      BSON::Types 0
+      BSON::XS 0.008000
+      Carp 0
+      Class::XSAccessor 0
+      Compress::Zlib 0
+      Digest::MD5 0
+      Encode 0
+      Exporter 5.57
+      ExtUtils::MakeMaker 6.17
+      IO::Socket 0
+      List::Util 0
+      MIME::Base64 0
+      Math::BigInt 0
+      Moo 2
+      Moo::Role 0
+      Net::DNS 0
+      Safe::Isa 1.000007
+      Scalar::Util 0
+      Socket 0
+      Sub::Defer 0
+      Sub::Quote 0
+      Text::ParseWords 0
+      Tie::IxHash 0
+      Time::HiRes 0
+      Type::Library 0
+      Type::Tiny::XS 0
+      Type::Utils 0
+      Types::Standard 0
+      UUID::URandom 0
+      boolean 0.25
+      bytes 0
+      constant 0
+      if 0
+      namespace::clean 0
+      overload 0
+      perl 5.010001
+      re 0
+      strict 0
+      version 0
+      warnings 0
+  MooX-Types-MooseLike-Numeric-1.03
+    pathname: M/MA/MATEU/MooX-Types-MooseLike-Numeric-1.03.tar.gz
+    provides:
+      MooX::Types::MooseLike::Numeric 1.03
+    requirements:
+      ExtUtils::MakeMaker 0
+      Moo 1.004002
+      MooX::Types::MooseLike 0.23
+      Test::Fatal 0.003
+      Test::More 0.96
+  Moose-2.4001
+    pathname: E/ET/ETHER/Moose-2.4001.tar.gz
+    provides:
+      Class::MOP 2.4001
+      Class::MOP::Attribute 2.4001
+      Class::MOP::Class 2.4001
+      Class::MOP::Class::Immutable::Trait 2.4001
+      Class::MOP::Deprecated 2.4001
+      Class::MOP::Instance 2.4001
+      Class::MOP::Method 2.4001
+      Class::MOP::Method::Accessor 2.4001
+      Class::MOP::Method::Constructor 2.4001
+      Class::MOP::Method::Generated 2.4001
+      Class::MOP::Method::Inlined 2.4001
+      Class::MOP::Method::Meta 2.4001
+      Class::MOP::Method::Wrapped 2.4001
+      Class::MOP::MiniTrait 2.4001
+      Class::MOP::Mixin 2.4001
+      Class::MOP::Mixin::AttributeCore 2.4001
+      Class::MOP::Mixin::HasAttributes 2.4001
+      Class::MOP::Mixin::HasMethods 2.4001
+      Class::MOP::Mixin::HasOverloads 2.4001
+      Class::MOP::Module 2.4001
+      Class::MOP::Object 2.4001
+      Class::MOP::Overload 2.4001
+      Class::MOP::Package 2.4001
+      Moose 2.4001
+      Moose::Cookbook 2.4001
+      Moose::Cookbook::Basics::BankAccount_MethodModifiersAndSubclassing 2.4001
+      Moose::Cookbook::Basics::BinaryTree_AttributeFeatures 2.4001
+      Moose::Cookbook::Basics::BinaryTree_BuilderAndLazyBuild 2.4001
+      Moose::Cookbook::Basics::Company_Subtypes 2.4001
+      Moose::Cookbook::Basics::DateTime_ExtendingNonMooseParent 2.4001
+      Moose::Cookbook::Basics::Document_AugmentAndInner 2.4001
+      Moose::Cookbook::Basics::Genome_OverloadingSubtypesAndCoercion 2.4001
+      Moose::Cookbook::Basics::HTTP_SubtypesAndCoercion 2.4001
+      Moose::Cookbook::Basics::Immutable 2.4001
+      Moose::Cookbook::Basics::Person_BUILDARGSAndBUILD 2.4001
+      Moose::Cookbook::Basics::Point_AttributesAndSubclassing 2.4001
+      Moose::Cookbook::Extending::Debugging_BaseClassRole 2.4001
+      Moose::Cookbook::Extending::ExtensionOverview 2.4001
+      Moose::Cookbook::Extending::Mooseish_MooseSugar 2.4001
+      Moose::Cookbook::Legacy::Debugging_BaseClassReplacement 2.4001
+      Moose::Cookbook::Legacy::Labeled_AttributeMetaclass 2.4001
+      Moose::Cookbook::Legacy::Table_ClassMetaclass 2.4001
+      Moose::Cookbook::Meta::GlobRef_InstanceMetaclass 2.4001
+      Moose::Cookbook::Meta::Labeled_AttributeTrait 2.4001
+      Moose::Cookbook::Meta::PrivateOrPublic_MethodMetaclass 2.4001
+      Moose::Cookbook::Meta::Table_MetaclassTrait 2.4001
+      Moose::Cookbook::Meta::WhyMeta 2.4001
+      Moose::Cookbook::Roles::ApplicationToInstance 2.4001
+      Moose::Cookbook::Roles::Comparable_CodeReuse 2.4001
+      Moose::Cookbook::Roles::Restartable_AdvancedComposition 2.4001
+      Moose::Cookbook::Snack::Keywords 2.4001
+      Moose::Cookbook::Snack::Types 2.4001
+      Moose::Cookbook::Style 2.4001
+      Moose::Deprecated 2.4001
+      Moose::Exception 2.4001
+      Moose::Exception::AccessorMustReadWrite 2.4001
+      Moose::Exception::AddParameterizableTypeTakesParameterizableType 2.4001
+      Moose::Exception::AddRoleTakesAMooseMetaRoleInstance 2.4001
+      Moose::Exception::AddRoleToARoleTakesAMooseMetaRole 2.4001
+      Moose::Exception::ApplyTakesABlessedInstance 2.4001
+      Moose::Exception::AttachToClassNeedsAClassMOPClassInstanceOrASubclass 2.4001
+      Moose::Exception::AttributeConflictInRoles 2.4001
+      Moose::Exception::AttributeConflictInSummation 2.4001
+      Moose::Exception::AttributeExtensionIsNotSupportedInRoles 2.4001
+      Moose::Exception::AttributeIsRequired 2.4001
+      Moose::Exception::AttributeMustBeAnClassMOPMixinAttributeCoreOrSubclass 2.4001
+      Moose::Exception::AttributeNamesDoNotMatch 2.4001
+      Moose::Exception::AttributeValueIsNotAnObject 2.4001
+      Moose::Exception::AttributeValueIsNotDefined 2.4001
+      Moose::Exception::AutoDeRefNeedsArrayRefOrHashRef 2.4001
+      Moose::Exception::BadOptionFormat 2.4001
+      Moose::Exception::BothBuilderAndDefaultAreNotAllowed 2.4001
+      Moose::Exception::BuilderDoesNotExist 2.4001
+      Moose::Exception::BuilderMethodNotSupportedForAttribute 2.4001
+      Moose::Exception::BuilderMethodNotSupportedForInlineAttribute 2.4001
+      Moose::Exception::BuilderMustBeAMethodName 2.4001
+      Moose::Exception::CallingMethodOnAnImmutableInstance 2.4001
+      Moose::Exception::CallingReadOnlyMethodOnAnImmutableInstance 2.4001
+      Moose::Exception::CanExtendOnlyClasses 2.4001
+      Moose::Exception::CanOnlyConsumeRole 2.4001
+      Moose::Exception::CanOnlyWrapBlessedCode 2.4001
+      Moose::Exception::CanReblessOnlyIntoASubclass 2.4001
+      Moose::Exception::CanReblessOnlyIntoASuperclass 2.4001
+      Moose::Exception::CannotAddAdditionalTypeCoercionsToUnion 2.4001
+      Moose::Exception::CannotAddAsAnAttributeToARole 2.4001
+      Moose::Exception::CannotApplyBaseClassRolesToRole 2.4001
+      Moose::Exception::CannotAssignValueToReadOnlyAccessor 2.4001
+      Moose::Exception::CannotAugmentIfLocalMethodPresent 2.4001
+      Moose::Exception::CannotAugmentNoSuperMethod 2.4001
+      Moose::Exception::CannotAutoDerefWithoutIsa 2.4001
+      Moose::Exception::CannotAutoDereferenceTypeConstraint 2.4001
+      Moose::Exception::CannotCalculateNativeType 2.4001
+      Moose::Exception::CannotCallAnAbstractBaseMethod 2.4001
+      Moose::Exception::CannotCallAnAbstractMethod 2.4001
+      Moose::Exception::CannotCoerceAWeakRef 2.4001
+      Moose::Exception::CannotCoerceAttributeWhichHasNoCoercion 2.4001
+      Moose::Exception::CannotCreateHigherOrderTypeWithoutATypeParameter 2.4001
+      Moose::Exception::CannotCreateMethodAliasLocalMethodIsPresent 2.4001
+      Moose::Exception::CannotCreateMethodAliasLocalMethodIsPresentInClass 2.4001
+      Moose::Exception::CannotDelegateLocalMethodIsPresent 2.4001
+      Moose::Exception::CannotDelegateWithoutIsa 2.4001
+      Moose::Exception::CannotFindDelegateMetaclass 2.4001
+      Moose::Exception::CannotFindType 2.4001
+      Moose::Exception::CannotFindTypeGivenToMatchOnType 2.4001
+      Moose::Exception::CannotFixMetaclassCompatibility 2.4001
+      Moose::Exception::CannotGenerateInlineConstraint 2.4001
+      Moose::Exception::CannotInitializeMooseMetaRoleComposite 2.4001
+      Moose::Exception::CannotInlineTypeConstraintCheck 2.4001
+      Moose::Exception::CannotLocatePackageInINC 2.4001
+      Moose::Exception::CannotMakeMetaclassCompatible 2.4001
+      Moose::Exception::CannotOverrideALocalMethod 2.4001
+      Moose::Exception::CannotOverrideBodyOfMetaMethods 2.4001
+      Moose::Exception::CannotOverrideLocalMethodIsPresent 2.4001
+      Moose::Exception::CannotOverrideNoSuperMethod 2.4001
+      Moose::Exception::CannotRegisterUnnamedTypeConstraint 2.4001
+      Moose::Exception::CannotUseLazyBuildAndDefaultSimultaneously 2.4001
+      Moose::Exception::CircularReferenceInAlso 2.4001
+      Moose::Exception::ClassDoesNotHaveInitMeta 2.4001
+      Moose::Exception::ClassDoesTheExcludedRole 2.4001
+      Moose::Exception::ClassNamesDoNotMatch 2.4001
+      Moose::Exception::CloneObjectExpectsAnInstanceOfMetaclass 2.4001
+      Moose::Exception::CodeBlockMustBeACodeRef 2.4001
+      Moose::Exception::CoercingWithoutCoercions 2.4001
+      Moose::Exception::CoercionAlreadyExists 2.4001
+      Moose::Exception::CoercionNeedsTypeConstraint 2.4001
+      Moose::Exception::ConflictDetectedInCheckRoleExclusions 2.4001
+      Moose::Exception::ConflictDetectedInCheckRoleExclusionsInToClass 2.4001
+      Moose::Exception::ConstructClassInstanceTakesPackageName 2.4001
+      Moose::Exception::CouldNotCreateMethod 2.4001
+      Moose::Exception::CouldNotCreateWriter 2.4001
+      Moose::Exception::CouldNotEvalConstructor 2.4001
+      Moose::Exception::CouldNotEvalDestructor 2.4001
+      Moose::Exception::CouldNotFindTypeConstraintToCoerceFrom 2.4001
+      Moose::Exception::CouldNotGenerateInlineAttributeMethod 2.4001
+      Moose::Exception::CouldNotLocateTypeConstraintForUnion 2.4001
+      Moose::Exception::CouldNotParseType 2.4001
+      Moose::Exception::CreateMOPClassTakesArrayRefOfAttributes 2.4001
+      Moose::Exception::CreateMOPClassTakesArrayRefOfSuperclasses 2.4001
+      Moose::Exception::CreateMOPClassTakesHashRefOfMethods 2.4001
+      Moose::Exception::CreateTakesArrayRefOfRoles 2.4001
+      Moose::Exception::CreateTakesHashRefOfAttributes 2.4001
+      Moose::Exception::CreateTakesHashRefOfMethods 2.4001
+      Moose::Exception::DefaultToMatchOnTypeMustBeCodeRef 2.4001
+      Moose::Exception::DelegationToAClassWhichIsNotLoaded 2.4001
+      Moose::Exception::DelegationToARoleWhichIsNotLoaded 2.4001
+      Moose::Exception::DelegationToATypeWhichIsNotAClass 2.4001
+      Moose::Exception::DoesRequiresRoleName 2.4001
+      Moose::Exception::EnumCalledWithAnArrayRefAndAdditionalArgs 2.4001
+      Moose::Exception::EnumValuesMustBeString 2.4001
+      Moose::Exception::ExtendsMissingArgs 2.4001
+      Moose::Exception::HandlesMustBeAHashRef 2.4001
+      Moose::Exception::IllegalInheritedOptions 2.4001
+      Moose::Exception::IllegalMethodTypeToAddMethodModifier 2.4001
+      Moose::Exception::IncompatibleMetaclassOfSuperclass 2.4001
+      Moose::Exception::InitMetaRequiresClass 2.4001
+      Moose::Exception::InitializeTakesUnBlessedPackageName 2.4001
+      Moose::Exception::InstanceBlessedIntoWrongClass 2.4001
+      Moose::Exception::InstanceMustBeABlessedReference 2.4001
+      Moose::Exception::InvalidArgPassedToMooseUtilMetaRole 2.4001
+      Moose::Exception::InvalidArgumentToMethod 2.4001
+      Moose::Exception::InvalidArgumentsToTraitAliases 2.4001
+      Moose::Exception::InvalidBaseTypeGivenToCreateParameterizedTypeConstraint 2.4001
+      Moose::Exception::InvalidHandleValue 2.4001
+      Moose::Exception::InvalidHasProvidedInARole 2.4001
+      Moose::Exception::InvalidNameForType 2.4001
+      Moose::Exception::InvalidOverloadOperator 2.4001
+      Moose::Exception::InvalidRoleApplication 2.4001
+      Moose::Exception::InvalidTypeConstraint 2.4001
+      Moose::Exception::InvalidTypeGivenToCreateParameterizedTypeConstraint 2.4001
+      Moose::Exception::InvalidValueForIs 2.4001
+      Moose::Exception::IsaDoesNotDoTheRole 2.4001
+      Moose::Exception::IsaLacksDoesMethod 2.4001
+      Moose::Exception::LazyAttributeNeedsADefault 2.4001
+      Moose::Exception::Legacy 2.4001
+      Moose::Exception::MOPAttributeNewNeedsAttributeName 2.4001
+      Moose::Exception::MatchActionMustBeACodeRef 2.4001
+      Moose::Exception::MessageParameterMustBeCodeRef 2.4001
+      Moose::Exception::MetaclassIsAClassNotASubclassOfGivenMetaclass 2.4001
+      Moose::Exception::MetaclassIsARoleNotASubclassOfGivenMetaclass 2.4001
+      Moose::Exception::MetaclassIsNotASubclassOfGivenMetaclass 2.4001
+      Moose::Exception::MetaclassMustBeASubclassOfMooseMetaClass 2.4001
+      Moose::Exception::MetaclassMustBeASubclassOfMooseMetaRole 2.4001
+      Moose::Exception::MetaclassMustBeDerivedFromClassMOPClass 2.4001
+      Moose::Exception::MetaclassNotLoaded 2.4001
+      Moose::Exception::MetaclassTypeIncompatible 2.4001
+      Moose::Exception::MethodExpectedAMetaclassObject 2.4001
+      Moose::Exception::MethodExpectsFewerArgs 2.4001
+      Moose::Exception::MethodExpectsMoreArgs 2.4001
+      Moose::Exception::MethodModifierNeedsMethodName 2.4001
+      Moose::Exception::MethodNameConflictInRoles 2.4001
+      Moose::Exception::MethodNameNotFoundInInheritanceHierarchy 2.4001
+      Moose::Exception::MethodNameNotGiven 2.4001
+      Moose::Exception::MustDefineAMethodName 2.4001
+      Moose::Exception::MustDefineAnAttributeName 2.4001
+      Moose::Exception::MustDefineAnOverloadOperator 2.4001
+      Moose::Exception::MustHaveAtLeastOneValueToEnumerate 2.4001
+      Moose::Exception::MustPassAHashOfOptions 2.4001
+      Moose::Exception::MustPassAMooseMetaRoleInstanceOrSubclass 2.4001
+      Moose::Exception::MustPassAPackageNameOrAnExistingClassMOPPackageInstance 2.4001
+      Moose::Exception::MustPassEvenNumberOfArguments 2.4001
+      Moose::Exception::MustPassEvenNumberOfAttributeOptions 2.4001
+      Moose::Exception::MustProvideANameForTheAttribute 2.4001
+      Moose::Exception::MustSpecifyAtleastOneMethod 2.4001
+      Moose::Exception::MustSpecifyAtleastOneRole 2.4001
+      Moose::Exception::MustSpecifyAtleastOneRoleToApplicant 2.4001
+      Moose::Exception::MustSupplyAClassMOPAttributeInstance 2.4001
+      Moose::Exception::MustSupplyADelegateToMethod 2.4001
+      Moose::Exception::MustSupplyAMetaclass 2.4001
+      Moose::Exception::MustSupplyAMooseMetaAttributeInstance 2.4001
+      Moose::Exception::MustSupplyAnAccessorTypeToConstructWith 2.4001
+      Moose::Exception::MustSupplyAnAttributeToConstructWith 2.4001
+      Moose::Exception::MustSupplyArrayRefAsCurriedArguments 2.4001
+      Moose::Exception::MustSupplyPackageNameAndName 2.4001
+      Moose::Exception::NeedsTypeConstraintUnionForTypeCoercionUnion 2.4001
+      Moose::Exception::NeitherAttributeNorAttributeNameIsGiven 2.4001
+      Moose::Exception::NeitherClassNorClassNameIsGiven 2.4001
+      Moose::Exception::NeitherRoleNorRoleNameIsGiven 2.4001
+      Moose::Exception::NeitherTypeNorTypeNameIsGiven 2.4001
+      Moose::Exception::NoAttributeFoundInSuperClass 2.4001
+      Moose::Exception::NoBodyToInitializeInAnAbstractBaseClass 2.4001
+      Moose::Exception::NoCasesMatched 2.4001
+      Moose::Exception::NoConstraintCheckForTypeConstraint 2.4001
+      Moose::Exception::NoDestructorClassSpecified 2.4001
+      Moose::Exception::NoImmutableTraitSpecifiedForClass 2.4001
+      Moose::Exception::NoParentGivenToSubtype 2.4001
+      Moose::Exception::OnlyInstancesCanBeCloned 2.4001
+      Moose::Exception::OperatorIsRequired 2.4001
+      Moose::Exception::OverloadConflictInSummation 2.4001
+      Moose::Exception::OverloadRequiresAMetaClass 2.4001
+      Moose::Exception::OverloadRequiresAMetaMethod 2.4001
+      Moose::Exception::OverloadRequiresAMetaOverload 2.4001
+      Moose::Exception::OverloadRequiresAMethodNameOrCoderef 2.4001
+      Moose::Exception::OverloadRequiresAnOperator 2.4001
+      Moose::Exception::OverloadRequiresNamesForCoderef 2.4001
+      Moose::Exception::OverrideConflictInComposition 2.4001
+      Moose::Exception::OverrideConflictInSummation 2.4001
+      Moose::Exception::PackageDoesNotUseMooseExporter 2.4001
+      Moose::Exception::PackageNameAndNameParamsNotGivenToWrap 2.4001
+      Moose::Exception::PackagesAndModulesAreNotCachable 2.4001
+      Moose::Exception::ParameterIsNotSubtypeOfParent 2.4001
+      Moose::Exception::ReferencesAreNotAllowedAsDefault 2.4001
+      Moose::Exception::RequiredAttributeLacksInitialization 2.4001
+      Moose::Exception::RequiredAttributeNeedsADefault 2.4001
+      Moose::Exception::RequiredMethodsImportedByClass 2.4001
+      Moose::Exception::RequiredMethodsNotImplementedByClass 2.4001
+      Moose::Exception::Role::Attribute 2.4001
+      Moose::Exception::Role::AttributeName 2.4001
+      Moose::Exception::Role::Class 2.4001
+      Moose::Exception::Role::EitherAttributeOrAttributeName 2.4001
+      Moose::Exception::Role::Instance 2.4001
+      Moose::Exception::Role::InstanceClass 2.4001
+      Moose::Exception::Role::InvalidAttributeOptions 2.4001
+      Moose::Exception::Role::Method 2.4001
+      Moose::Exception::Role::ParamsHash 2.4001
+      Moose::Exception::Role::Role 2.4001
+      Moose::Exception::Role::RoleForCreate 2.4001
+      Moose::Exception::Role::RoleForCreateMOPClass 2.4001
+      Moose::Exception::Role::TypeConstraint 2.4001
+      Moose::Exception::RoleDoesTheExcludedRole 2.4001
+      Moose::Exception::RoleExclusionConflict 2.4001
+      Moose::Exception::RoleNameRequired 2.4001
+      Moose::Exception::RoleNameRequiredForMooseMetaRole 2.4001
+      Moose::Exception::RolesDoNotSupportAugment 2.4001
+      Moose::Exception::RolesDoNotSupportExtends 2.4001
+      Moose::Exception::RolesDoNotSupportInner 2.4001
+      Moose::Exception::RolesDoNotSupportRegexReferencesForMethodModifiers 2.4001
+      Moose::Exception::RolesInCreateTakesAnArrayRef 2.4001
+      Moose::Exception::RolesListMustBeInstancesOfMooseMetaRole 2.4001
+      Moose::Exception::SingleParamsToNewMustBeHashRef 2.4001
+      Moose::Exception::TriggerMustBeACodeRef 2.4001
+      Moose::Exception::TypeConstraintCannotBeUsedForAParameterizableType 2.4001
+      Moose::Exception::TypeConstraintIsAlreadyCreated 2.4001
+      Moose::Exception::TypeParameterMustBeMooseMetaType 2.4001
+      Moose::Exception::UnableToCanonicalizeHandles 2.4001
+      Moose::Exception::UnableToCanonicalizeNonRolePackage 2.4001
+      Moose::Exception::UnableToRecognizeDelegateMetaclass 2.4001
+      Moose::Exception::UndefinedHashKeysPassedToMethod 2.4001
+      Moose::Exception::UnionCalledWithAnArrayRefAndAdditionalArgs 2.4001
+      Moose::Exception::UnionTakesAtleastTwoTypeNames 2.4001
+      Moose::Exception::ValidationFailedForInlineTypeConstraint 2.4001
+      Moose::Exception::ValidationFailedForTypeConstraint 2.4001
+      Moose::Exception::WrapTakesACodeRefToBless 2.4001
+      Moose::Exception::WrongTypeConstraintGiven 2.4001
+      Moose::Exporter 2.4001
+      Moose::Intro 2.4001
+      Moose::Manual 2.4001
+      Moose::Manual::Attributes 2.4001
+      Moose::Manual::BestPractices 2.4001
+      Moose::Manual::Classes 2.4001
+      Moose::Manual::Concepts 2.4001
+      Moose::Manual::Construction 2.4001
+      Moose::Manual::Contributing 2.4001
+      Moose::Manual::Delegation 2.4001
+      Moose::Manual::Delta 2.4001
+      Moose::Manual::Exceptions 2.4001
+      Moose::Manual::Exceptions::Manifest 2.4001
+      Moose::Manual::FAQ 2.4001
+      Moose::Manual::MOP 2.4001
+      Moose::Manual::MethodModifiers 2.4001
+      Moose::Manual::MooseX 2.4001
+      Moose::Manual::Resources 2.4001
+      Moose::Manual::Roles 2.4001
+      Moose::Manual::Support 2.4001
+      Moose::Manual::Types 2.4001
+      Moose::Manual::Unsweetened 2.4001
+      Moose::Meta::Attribute 2.4001
+      Moose::Meta::Attribute::Native 2.4001
+      Moose::Meta::Attribute::Native::Trait 2.4001
+      Moose::Meta::Attribute::Native::Trait::Array 2.4001
+      Moose::Meta::Attribute::Native::Trait::Bool 2.4001
+      Moose::Meta::Attribute::Native::Trait::Code 2.4001
+      Moose::Meta::Attribute::Native::Trait::Counter 2.4001
+      Moose::Meta::Attribute::Native::Trait::Hash 2.4001
+      Moose::Meta::Attribute::Native::Trait::Number 2.4001
+      Moose::Meta::Attribute::Native::Trait::String 2.4001
+      Moose::Meta::Class 2.4001
+      Moose::Meta::Class::Immutable::Trait 2.4001
+      Moose::Meta::Instance 2.4001
+      Moose::Meta::Method 2.4001
+      Moose::Meta::Method::Accessor 2.4001
+      Moose::Meta::Method::Accessor::Native 2.4001
+      Moose::Meta::Method::Accessor::Native::Array 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::Writer 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::accessor 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::clear 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::count 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::delete 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::elements 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::first 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::first_index 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::get 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::grep 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::insert 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::is_empty 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::join 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::map 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::natatime 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::pop 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::push 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::reduce 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::set 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::shallow_clone 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::shift 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::shuffle 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::sort 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::sort_in_place 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::splice 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::uniq 2.4001
+      Moose::Meta::Method::Accessor::Native::Array::unshift 2.4001
+      Moose::Meta::Method::Accessor::Native::Bool::not 2.4001
+      Moose::Meta::Method::Accessor::Native::Bool::set 2.4001
+      Moose::Meta::Method::Accessor::Native::Bool::toggle 2.4001
+      Moose::Meta::Method::Accessor::Native::Bool::unset 2.4001
+      Moose::Meta::Method::Accessor::Native::Code::execute 2.4001
+      Moose::Meta::Method::Accessor::Native::Code::execute_method 2.4001
+      Moose::Meta::Method::Accessor::Native::Collection 2.4001
+      Moose::Meta::Method::Accessor::Native::Counter::Writer 2.4001
+      Moose::Meta::Method::Accessor::Native::Counter::dec 2.4001
+      Moose::Meta::Method::Accessor::Native::Counter::inc 2.4001
+      Moose::Meta::Method::Accessor::Native::Counter::reset 2.4001
+      Moose::Meta::Method::Accessor::Native::Counter::set 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::Writer 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::accessor 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::clear 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::count 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::defined 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::delete 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::elements 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::exists 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::get 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::is_empty 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::keys 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::kv 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::set 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::shallow_clone 2.4001
+      Moose::Meta::Method::Accessor::Native::Hash::values 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::abs 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::add 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::div 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::mod 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::mul 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::set 2.4001
+      Moose::Meta::Method::Accessor::Native::Number::sub 2.4001
+      Moose::Meta::Method::Accessor::Native::Reader 2.4001
+      Moose::Meta::Method::Accessor::Native::String::append 2.4001
+      Moose::Meta::Method::Accessor::Native::String::chomp 2.4001
+      Moose::Meta::Method::Accessor::Native::String::chop 2.4001
+      Moose::Meta::Method::Accessor::Native::String::clear 2.4001
+      Moose::Meta::Method::Accessor::Native::String::inc 2.4001
+      Moose::Meta::Method::Accessor::Native::String::length 2.4001
+      Moose::Meta::Method::Accessor::Native::String::match 2.4001
+      Moose::Meta::Method::Accessor::Native::String::prepend 2.4001
+      Moose::Meta::Method::Accessor::Native::String::replace 2.4001
+      Moose::Meta::Method::Accessor::Native::String::substr 2.4001
+      Moose::Meta::Method::Accessor::Native::Writer 2.4001
+      Moose::Meta::Method::Augmented 2.4001
+      Moose::Meta::Method::Constructor 2.4001
+      Moose::Meta::Method::Delegation 2.4001
+      Moose::Meta::Method::Destructor 2.4001
+      Moose::Meta::Method::Meta 2.4001
+      Moose::Meta::Method::Overridden 2.4001
+      Moose::Meta::Mixin::AttributeCore 2.4001
+      Moose::Meta::Object::Trait 2.4001
+      Moose::Meta::Role 2.4001
+      Moose::Meta::Role::Application 2.4001
+      Moose::Meta::Role::Application::RoleSummation 2.4001
+      Moose::Meta::Role::Application::ToClass 2.4001
+      Moose::Meta::Role::Application::ToInstance 2.4001
+      Moose::Meta::Role::Application::ToRole 2.4001
+      Moose::Meta::Role::Attribute 2.4001
+      Moose::Meta::Role::Composite 2.4001
+      Moose::Meta::Role::Method 2.4001
+      Moose::Meta::Role::Method::Conflicting 2.4001
+      Moose::Meta::Role::Method::Required 2.4001
+      Moose::Meta::TypeCoercion 2.4001
+      Moose::Meta::TypeCoercion::Union 2.4001
+      Moose::Meta::TypeConstraint 2.4001
+      Moose::Meta::TypeConstraint::Class 2.4001
+      Moose::Meta::TypeConstraint::DuckType 2.4001
+      Moose::Meta::TypeConstraint::Enum 2.4001
+      Moose::Meta::TypeConstraint::Parameterizable 2.4001
+      Moose::Meta::TypeConstraint::Parameterized 2.4001
+      Moose::Meta::TypeConstraint::Registry 2.4001
+      Moose::Meta::TypeConstraint::Role 2.4001
+      Moose::Meta::TypeConstraint::Union 2.4001
+      Moose::Object 2.4001
+      Moose::Role 2.4001
+      Moose::Spec::Role 2.4001
+      Moose::Unsweetened 2.4001
+      Moose::Util 2.4001
+      Moose::Util::MetaRole 2.4001
+      Moose::Util::TypeConstraints 2.4001
+      Moose::Util::TypeConstraints::Builtins 2.4001
+      Test::Moose 2.4001
+      metaclass 2.4001
+      oose 2.4001
+    requirements:
+      Carp 1.22
+      Class::Load 0.09
+      Class::Load::XS 0.01
+      Data::OptList 0.107
+      Devel::GlobalDestruction 0
+      Devel::OverloadInfo 0.005
+      Devel::StackTrace 2.03
+      Dist::CheckConflicts 0.02
+      Eval::Closure 0.04
+      ExtUtils::MakeMaker 0
+      List::Util 1.56
+      MRO::Compat 0.05
+      Module::Runtime 0.014
+      Module::Runtime::Conflicts 0.002
+      Package::DeprecationManager 0.11
+      Package::Stash 0.32
+      Package::Stash::XS 0.24
+      Params::Util 1.00
+      Scalar::Util 1.19
+      Sub::Exporter 0.980
+      Sub::Util 1.40
+      Try::Tiny 0.17
+      parent 0.223
+      strict 1.03
+      warnings 1.03
+  MooseX-FileAttribute-0.03
+    pathname: E/ET/ETHER/MooseX-FileAttribute-0.03.tar.gz
+    provides:
+      MooseX::FileAttribute 0.03
+    requirements:
+      Module::Build::Tiny 0.034
+      Moose::Exporter 0
+      MooseX::Types 0.11
+      MooseX::Types::Moose 0
+      MooseX::Types::Path::Class 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  MooseX-Types-0.51
+    pathname: E/ET/ETHER/MooseX-Types-0.51.tar.gz
+    provides:
+      MooseX::Types 0.51
+      MooseX::Types::Base 0.51
+      MooseX::Types::CheckedUtilExports 0.51
+      MooseX::Types::Combine 0.51
+      MooseX::Types::Moose 0.51
+      MooseX::Types::TypeDecorator 0.51
+      MooseX::Types::UndefinedType 0.51
+      MooseX::Types::Util 0.51
+      MooseX::Types::Wrapper 0.51
+    requirements:
+      Carp 0
+      Carp::Clan 6.00
+      Exporter 0
+      Module::Build::Tiny 0.034
+      Module::Runtime 0
+      Moose 1.06
+      Moose::Exporter 0
+      Moose::Meta::TypeConstraint::Union 0
+      Moose::Util::TypeConstraints 0
+      Scalar::Util 1.19
+      Sub::Exporter 0
+      Sub::Exporter::ForMethods 0.100052
+      Sub::Install 0
+      Sub::Util 0
+      base 0
+      namespace::autoclean 0.16
+      overload 0
+      parent 0
+      perl 5.008
+      strict 0
+      warnings 0
+  MooseX-Types-Path-Class-0.09
+    pathname: E/ET/ETHER/MooseX-Types-Path-Class-0.09.tar.gz
+    provides:
+      MooseX::Types::Path::Class 0.09
+    requirements:
+      Module::Build::Tiny 0.034
+      MooseX::Types 0
+      MooseX::Types::Moose 0
+      Path::Class 0.16
+      if 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Mozilla-CA-20261204
+    pathname: L/LW/LWP/Mozilla-CA-20261204.tar.gz
+    provides:
+      Mozilla::CA 20261204
+    requirements:
+      ExtUtils::MakeMaker 0
+  Net-CIDR-0.27
+    pathname: M/MR/MRSAM/Net-CIDR-0.27.tar.gz
+    provides:
+      Net::CIDR 0.27
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+  OAuth-Lite2-0.11
+    pathname: R/RI/RITOU/OAuth-Lite2-0.11.tar.gz
+    provides:
+      OAuth::Lite2 0.11
+      OAuth::Lite2::Agent undef
+      OAuth::Lite2::Agent::Dump undef
+      OAuth::Lite2::Agent::PSGIMock undef
+      OAuth::Lite2::Agent::Strict undef
+      OAuth::Lite2::Client::ClientCredentials undef
+      OAuth::Lite2::Client::Error undef
+      OAuth::Lite2::Client::Error::InsecureRequest undef
+      OAuth::Lite2::Client::Error::InsecureResponse undef
+      OAuth::Lite2::Client::Error::InvalidResponse undef
+      OAuth::Lite2::Client::ExternalService undef
+      OAuth::Lite2::Client::ServerState undef
+      OAuth::Lite2::Client::StateResponseParser undef
+      OAuth::Lite2::Client::Token undef
+      OAuth::Lite2::Client::TokenResponseParser undef
+      OAuth::Lite2::Client::UsernameAndPassword undef
+      OAuth::Lite2::Client::WebServer undef
+      OAuth::Lite2::Formatter undef
+      OAuth::Lite2::Formatter::FormURLEncoded undef
+      OAuth::Lite2::Formatter::JSON undef
+      OAuth::Lite2::Formatter::Text undef
+      OAuth::Lite2::Formatter::XML undef
+      OAuth::Lite2::Formatters undef
+      OAuth::Lite2::Model::AccessToken undef
+      OAuth::Lite2::Model::AuthInfo undef
+      OAuth::Lite2::Model::ServerState undef
+      OAuth::Lite2::ParamMethod undef
+      OAuth::Lite2::ParamMethod::AuthHeader undef
+      OAuth::Lite2::ParamMethod::FormEncodedBody undef
+      OAuth::Lite2::ParamMethod::URIQueryParameter undef
+      OAuth::Lite2::ParamMethods undef
+      OAuth::Lite2::Server::Context undef
+      OAuth::Lite2::Server::DataHandler undef
+      OAuth::Lite2::Server::Endpoint::Token undef
+      OAuth::Lite2::Server::Error undef
+      OAuth::Lite2::Server::Error::AccessDenied undef
+      OAuth::Lite2::Server::Error::ExpiredToken undef
+      OAuth::Lite2::Server::Error::ExpiredTokenLegacy undef
+      OAuth::Lite2::Server::Error::InsufficientScope undef
+      OAuth::Lite2::Server::Error::InvalidClient undef
+      OAuth::Lite2::Server::Error::InvalidGrant undef
+      OAuth::Lite2::Server::Error::InvalidRequest undef
+      OAuth::Lite2::Server::Error::InvalidScope undef
+      OAuth::Lite2::Server::Error::InvalidServerState undef
+      OAuth::Lite2::Server::Error::InvalidToken undef
+      OAuth::Lite2::Server::Error::RedirectURIMismatch undef
+      OAuth::Lite2::Server::Error::ServerError undef
+      OAuth::Lite2::Server::Error::TemporarilyUnavailable undef
+      OAuth::Lite2::Server::Error::UnauthorizedClient undef
+      OAuth::Lite2::Server::Error::UnsupportedGrantType undef
+      OAuth::Lite2::Server::Error::UnsupportedResourceType undef
+      OAuth::Lite2::Server::Error::UnsupportedResponseType undef
+      OAuth::Lite2::Server::GrantHandler undef
+      OAuth::Lite2::Server::GrantHandler::AuthorizationCode undef
+      OAuth::Lite2::Server::GrantHandler::ClientCredentials undef
+      OAuth::Lite2::Server::GrantHandler::ExternalService undef
+      OAuth::Lite2::Server::GrantHandler::GroupingRefreshToken undef
+      OAuth::Lite2::Server::GrantHandler::Password undef
+      OAuth::Lite2::Server::GrantHandler::RefreshToken undef
+      OAuth::Lite2::Server::GrantHandler::ServerState undef
+      OAuth::Lite2::Server::GrantHandlers undef
+      OAuth::Lite2::Signer undef
+      OAuth::Lite2::Signer::Algorithm undef
+      OAuth::Lite2::Signer::Algorithm::HMAC_SHA1 undef
+      OAuth::Lite2::Signer::Algorithm::HMAC_SHA256 undef
+      OAuth::Lite2::Signer::Algorithms undef
+      OAuth::Lite2::Util undef
+      Plack::Middleware::Auth::OAuth2::ProtectedResource undef
+    requirements:
+      Class::Accessor::Fast 0.34
+      Class::ErrorHandler 0.01
+      Data::Dump 1.17
+      Digest::SHA 5.48
+      ExtUtils::MakeMaker 6.36
+      Hash::MultiValue 0.08
+      IO::String 1.08
+      JSON::XS 0
+      LWP::UserAgent 0
+      Module::Build::Tiny 0.035
+      Params::Validate 0.95
+      Plack 0.09942
+      Scalar::Util 1.23
+      String::Random 0.22
+      Test::More 0
+      Try::Tiny 0.06
+      URI 1.54
+      XML::LibXML 1.7
+  OIDC-Lite-0.10
+    pathname: R/RI/RITOU/OIDC-Lite-0.10.tar.gz
+    provides:
+      OIDC::Lite 0.10
+      OIDC::Lite::Client::Token undef
+      OIDC::Lite::Client::TokenResponseParser undef
+      OIDC::Lite::Client::WebServer undef
+      OIDC::Lite::Model::AuthInfo undef
+      OIDC::Lite::Model::IDToken undef
+      OIDC::Lite::Server::AuthorizationHandler undef
+      OIDC::Lite::Server::DataHandler undef
+      OIDC::Lite::Server::Endpoint::Token undef
+      OIDC::Lite::Server::GrantHandler::AuthorizationCode undef
+      OIDC::Lite::Server::GrantHandlers undef
+      OIDC::Lite::Server::Scope undef
+      OIDC::Lite::Util::JWT undef
+      Plack::Middleware::Auth::OIDC::ProtectedResource undef
+    requirements:
+      Class::Accessor::Fast 0.34
+      Crypt::OpenSSL::RSA 0
+      Data::Dump 1.17
+      ExtUtils::MakeMaker 6.62
+      JSON::WebToken 0.10
+      JSON::XS 0
+      MIME::Base64 3.11
+      Module::Build 0.38
+      OAuth::Lite2 0.10
+      Params::Validate 0.95
+      Test::Mock::LWP::Conditional 0
+      Test::MockObject 0
+      Test::More 0
+      perl 5.008001
+  POSIX-strftime-Compiler-0.46
+    pathname: K/KA/KAZEBURO/POSIX-strftime-Compiler-0.46.tar.gz
+    provides:
+      POSIX::strftime::Compiler 0.46
+    requirements:
+      Carp 0
+      Exporter 0
+      Module::Build::Tiny 0.035
+      POSIX 0
+      Time::Local 0
+      perl 5.008001
+  PPI-1.297
+    pathname: M/MI/MITHALDU/PPI-1.297.tar.gz
+    provides:
+      PPI 1.297
+      PPI::Cache 1.297
+      PPI::Document 1.297
+      PPI::Document::File 1.297
+      PPI::Document::Fragment 1.297
+      PPI::Document::Normalized 1.297
+      PPI::Dumper 1.297
+      PPI::Element 1.297
+      PPI::Exception 1.297
+      PPI::Exception::ParserRejection 1.297
+      PPI::Find 1.297
+      PPI::Lexer 1.297
+      PPI::Node 1.297
+      PPI::Normal 1.297
+      PPI::Normal::Standard 1.297
+      PPI::Singletons 1.297
+      PPI::Statement 1.297
+      PPI::Statement::Break 1.297
+      PPI::Statement::Compound 1.297
+      PPI::Statement::Data 1.297
+      PPI::Statement::End 1.297
+      PPI::Statement::Expression 1.297
+      PPI::Statement::Given 1.297
+      PPI::Statement::Include 1.297
+      PPI::Statement::Include::Perl6 1.297
+      PPI::Statement::Null 1.297
+      PPI::Statement::Package 1.297
+      PPI::Statement::Scheduled 1.297
+      PPI::Statement::Sub 1.297
+      PPI::Statement::Unknown 1.297
+      PPI::Statement::UnmatchedBrace 1.297
+      PPI::Statement::Variable 1.297
+      PPI::Statement::When 1.297
+      PPI::Structure 1.297
+      PPI::Structure::Block 1.297
+      PPI::Structure::Condition 1.297
+      PPI::Structure::Constructor 1.297
+      PPI::Structure::For 1.297
+      PPI::Structure::Given 1.297
+      PPI::Structure::List 1.297
+      PPI::Structure::Signature 1.297
+      PPI::Structure::Subscript 1.297
+      PPI::Structure::Unknown 1.297
+      PPI::Structure::When 1.297
+      PPI::Token 1.297
+      PPI::Token::ArrayIndex 1.297
+      PPI::Token::Attribute 1.297
+      PPI::Token::BOM 1.297
+      PPI::Token::Cast 1.297
+      PPI::Token::Comment 1.297
+      PPI::Token::DashedWord 1.297
+      PPI::Token::Data 1.297
+      PPI::Token::End 1.297
+      PPI::Token::HereDoc 1.297
+      PPI::Token::Label 1.297
+      PPI::Token::Magic 1.297
+      PPI::Token::Number 1.297
+      PPI::Token::Number::Binary 1.297
+      PPI::Token::Number::Exp 1.297
+      PPI::Token::Number::Float 1.297
+      PPI::Token::Number::Hex 1.297
+      PPI::Token::Number::Octal 1.297
+      PPI::Token::Number::Version 1.297
+      PPI::Token::Operator 1.297
+      PPI::Token::Pod 1.297
+      PPI::Token::Prototype 1.297
+      PPI::Token::Quote 1.297
+      PPI::Token::Quote::Double 1.297
+      PPI::Token::Quote::Interpolate 1.297
+      PPI::Token::Quote::Literal 1.297
+      PPI::Token::Quote::Single 1.297
+      PPI::Token::QuoteLike 1.297
+      PPI::Token::QuoteLike::Backtick 1.297
+      PPI::Token::QuoteLike::Command 1.297
+      PPI::Token::QuoteLike::Readline 1.297
+      PPI::Token::QuoteLike::Regexp 1.297
+      PPI::Token::QuoteLike::Words 1.297
+      PPI::Token::Regexp 1.297
+      PPI::Token::Regexp::Match 1.297
+      PPI::Token::Regexp::Substitute 1.297
+      PPI::Token::Regexp::Transliterate 1.297
+      PPI::Token::Separator 1.297
+      PPI::Token::Structure 1.297
+      PPI::Token::Symbol 1.297
+      PPI::Token::Unknown 1.297
+      PPI::Token::Whitespace 1.297
+      PPI::Token::Word 1.297
+      PPI::Tokenizer 1.297
+      PPI::Transform 1.297
+      PPI::Transform::UpdateCopyright 1.297
+      PPI::Util 1.297
+      PPI::XSAccessor 1.297
+    requirements:
+      Carp 0
+      Clone 0.30
+      Digest::MD5 2.35
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      File::Path 0
+      File::Spec 0.84
+      List::Util 1.33
+      Params::SomeUtil 1.08
+      Safe::Isa 0
+      Scalar::Util 0
+      Storable 2.17
+      Task::Weaken 0
+      YAML::PP 0
+      constant 0
+      if 0
+      overload 0
+      perl 5.006
+      strict 0
+      version 0.77
+  PPIx-QuoteLike-0.024
+    pathname: W/WY/WYANT/PPIx-QuoteLike-0.024.tar.gz
+    provides:
+      PPIx::QuoteLike 0.024
+      PPIx::QuoteLike::Constant 0.024
+      PPIx::QuoteLike::Dumper 0.024
+      PPIx::QuoteLike::Token 0.024
+      PPIx::QuoteLike::Token::Control 0.024
+      PPIx::QuoteLike::Token::Delimiter 0.024
+      PPIx::QuoteLike::Token::Interpolation 0.024
+      PPIx::QuoteLike::Token::String 0.024
+      PPIx::QuoteLike::Token::Structure 0.024
+      PPIx::QuoteLike::Token::Unknown 0.024
+      PPIx::QuoteLike::Token::Whitespace 0.024
+      PPIx::QuoteLike::Utils 0.024
+    requirements:
+      Carp 0
+      Encode 0
+      Exporter 0
+      List::Util 0
+      PPI::Document 1.238
+      PPI::Dumper 1.238
+      Readonly 0
+      Scalar::Util 0
+      Test::More 0.88
+      base 0
+      charnames 0
+      constant 0
+      lib 0
+      perl 5.006
+      re 0
+      strict 0
+      warnings 0
+  PPIx-Regexp-0.092
+    pathname: W/WY/WYANT/PPIx-Regexp-0.092.tar.gz
+    provides:
+      PPIx::Regexp 0.092
+      PPIx::Regexp::Constant 0.085_04
+      PPIx::Regexp::Constant::Inf 0.092
+      PPIx::Regexp::Dumper 0.092
+      PPIx::Regexp::Element 0.092
+      PPIx::Regexp::Lexer 0.092
+      PPIx::Regexp::Node 0.092
+      PPIx::Regexp::Node::Range 0.092
+      PPIx::Regexp::Node::Unknown 0.092
+      PPIx::Regexp::Structure 0.092
+      PPIx::Regexp::Structure::Assertion 0.092
+      PPIx::Regexp::Structure::Atomic_Script_Run 0.092
+      PPIx::Regexp::Structure::BranchReset 0.092
+      PPIx::Regexp::Structure::Capture 0.092
+      PPIx::Regexp::Structure::CharClass 0.092
+      PPIx::Regexp::Structure::Code 0.092
+      PPIx::Regexp::Structure::Main 0.092
+      PPIx::Regexp::Structure::Modifier 0.092
+      PPIx::Regexp::Structure::NamedCapture 0.092
+      PPIx::Regexp::Structure::Quantifier 0.092
+      PPIx::Regexp::Structure::RegexSet 0.092
+      PPIx::Regexp::Structure::Regexp 0.092
+      PPIx::Regexp::Structure::Replacement 0.092
+      PPIx::Regexp::Structure::Script_Run 0.092
+      PPIx::Regexp::Structure::Subexpression 0.092
+      PPIx::Regexp::Structure::Switch 0.092
+      PPIx::Regexp::Structure::Unknown 0.092
+      PPIx::Regexp::Support 0.092
+      PPIx::Regexp::Token 0.092
+      PPIx::Regexp::Token::Assertion 0.092
+      PPIx::Regexp::Token::Backreference 0.092
+      PPIx::Regexp::Token::Backtrack 0.092
+      PPIx::Regexp::Token::CharClass 0.092
+      PPIx::Regexp::Token::CharClass::POSIX 0.092
+      PPIx::Regexp::Token::CharClass::POSIX::Unknown 0.092
+      PPIx::Regexp::Token::CharClass::Simple 0.092
+      PPIx::Regexp::Token::Code 0.092
+      PPIx::Regexp::Token::Comment 0.092
+      PPIx::Regexp::Token::Condition 0.092
+      PPIx::Regexp::Token::Control 0.092
+      PPIx::Regexp::Token::Delimiter 0.092
+      PPIx::Regexp::Token::Greediness 0.092
+      PPIx::Regexp::Token::GroupType 0.092
+      PPIx::Regexp::Token::GroupType::Assertion 0.092
+      PPIx::Regexp::Token::GroupType::Atomic_Script_Run 0.092
+      PPIx::Regexp::Token::GroupType::BranchReset 0.092
+      PPIx::Regexp::Token::GroupType::Code 0.092
+      PPIx::Regexp::Token::GroupType::Modifier 0.092
+      PPIx::Regexp::Token::GroupType::NamedCapture 0.092
+      PPIx::Regexp::Token::GroupType::Script_Run 0.092
+      PPIx::Regexp::Token::GroupType::Subexpression 0.092
+      PPIx::Regexp::Token::GroupType::Switch 0.092
+      PPIx::Regexp::Token::Interpolation 0.092
+      PPIx::Regexp::Token::Literal 0.092
+      PPIx::Regexp::Token::Modifier 0.092
+      PPIx::Regexp::Token::NoOp 0.092
+      PPIx::Regexp::Token::Operator 0.092
+      PPIx::Regexp::Token::Quantifier 0.092
+      PPIx::Regexp::Token::Recursion 0.092
+      PPIx::Regexp::Token::Reference 0.092
+      PPIx::Regexp::Token::Structure 0.092
+      PPIx::Regexp::Token::Unknown 0.092
+      PPIx::Regexp::Token::Unmatched 0.092
+      PPIx::Regexp::Token::Whitespace 0.092
+      PPIx::Regexp::Tokenizer 0.092
+      PPIx::Regexp::Util 0.092
+    requirements:
+      Carp 0
+      Encode 0
+      Exporter 0
+      List::Util 0
+      PPI::Document 1.238
+      PPI::Dumper 1.238
+      Scalar::Util 0
+      Task::Weaken 0
+      Test::More 0.88
+      base 0
+      charnames 0
+      constant 0
+      lib 0
+      overload 0
+      perl 5.006
+      strict 0
+      warnings 0
+  PPIx-Utils-0.004
+    pathname: D/DB/DBOOK/PPIx-Utils-0.004.tar.gz
+    provides:
+      PPIx::Utils 0.004
+      PPIx::Utils::Classification 0.004
+      PPIx::Utils::Language 0.004
+      PPIx::Utils::Traversal 0.004
+    requirements:
+      B::Keywords 1.09
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      PPI 1.250
+      Scalar::Util 0
+      perl 5.006
+  Package-DeprecationManager-0.18
+    pathname: D/DR/DROLSKY/Package-DeprecationManager-0.18.tar.gz
+    provides:
+      Package::DeprecationManager 0.18
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      List::Util 1.33
+      Package::Stash 0
+      Params::Util 0
+      Sub::Install 0
+      Sub::Util 0
+      strict 0
+      warnings 0
+  Package-Stash-XS-0.32
+    pathname: E/ET/ETHER/Package-Stash-XS-0.32.tar.gz
+    provides:
+      Package::Stash::XS 0.32
+    requirements:
+      ExtUtils::MakeMaker 0
+      XSLoader 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  PadWalker-2.5
+    pathname: R/RO/ROBIN/PadWalker-2.5.tar.gz
+    provides:
+      PadWalker 2.5
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  Params-SomeUtil-1.12
+    pathname: P/PL/PLICEASE/Params-SomeUtil-1.12.tar.gz
+    provides:
+      Params::SomeUtil 1.12
+    requirements:
+      ExtUtils::CBuilder 0.27
+      ExtUtils::MakeMaker 6.52
+      File::Spec 0.80
+      Scalar::Util 1.18
+      Test::More 0.87
+      perl 5.005030
+  Path-Class-0.37
+    pathname: K/KW/KWILLIAMS/Path-Class-0.37.tar.gz
+    provides:
+      Path::Class 0.37
+      Path::Class::Dir 0.37
+      Path::Class::Entity 0.37
+      Path::Class::File 0.37
+    requirements:
+      Carp 0
+      Cwd 0
+      Exporter 0
+      ExtUtils::MakeMaker 6.30
+      File::Copy 0
+      File::Path 0
+      File::Spec 3.26
+      File::Temp 0
+      File::stat 0
+      IO::Dir 0
+      IO::File 0
+      Module::Build 0.3601
+      Perl::OSType 0
+      Scalar::Util 0
+      overload 0
+      parent 0
+      strict 0
+  Perl-Critic-1.156
+    pathname: P/PE/PETDANCE/Perl-Critic-1.156.tar.gz
+    provides:
+      Perl::Critic 1.156
+      Perl::Critic::Annotation 1.156
+      Perl::Critic::Command 1.156
+      Perl::Critic::Config 1.156
+      Perl::Critic::Document 1.156
+      Perl::Critic::Exception 1.156
+      Perl::Critic::Exception::AggregateConfiguration 1.156
+      Perl::Critic::Exception::Configuration 1.156
+      Perl::Critic::Exception::Configuration::Generic 1.156
+      Perl::Critic::Exception::Configuration::NonExistentPolicy 1.156
+      Perl::Critic::Exception::Configuration::Option 1.156
+      Perl::Critic::Exception::Configuration::Option::Global 1.156
+      Perl::Critic::Exception::Configuration::Option::Global::ExtraParameter 1.156
+      Perl::Critic::Exception::Configuration::Option::Global::ParameterValue 1.156
+      Perl::Critic::Exception::Configuration::Option::Policy 1.156
+      Perl::Critic::Exception::Configuration::Option::Policy::ExtraParameter 1.156
+      Perl::Critic::Exception::Configuration::Option::Policy::ParameterValue 1.156
+      Perl::Critic::Exception::Fatal 1.156
+      Perl::Critic::Exception::Fatal::Generic 1.156
+      Perl::Critic::Exception::Fatal::Internal 1.156
+      Perl::Critic::Exception::Fatal::PolicyDefinition 1.156
+      Perl::Critic::Exception::IO 1.156
+      Perl::Critic::Exception::Parse 1.156
+      Perl::Critic::OptionsProcessor 1.156
+      Perl::Critic::Policy 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitBooleanGrep 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitComplexMappings 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitLvalueSubstr 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitReverseSortBlock 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitShiftRef 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitSleepViaSelect 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitStringyEval 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitStringySplit 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitUniversalCan 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitUniversalIsa 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitUselessTopic 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitVoidGrep 1.156
+      Perl::Critic::Policy::BuiltinFunctions::ProhibitVoidMap 1.156
+      Perl::Critic::Policy::BuiltinFunctions::RequireBlockGrep 1.156
+      Perl::Critic::Policy::BuiltinFunctions::RequireBlockMap 1.156
+      Perl::Critic::Policy::BuiltinFunctions::RequireGlobFunction 1.156
+      Perl::Critic::Policy::BuiltinFunctions::RequireSimpleSortBlock 1.156
+      Perl::Critic::Policy::ClassHierarchies::ProhibitAutoloading 1.156
+      Perl::Critic::Policy::ClassHierarchies::ProhibitExplicitISA 1.156
+      Perl::Critic::Policy::ClassHierarchies::ProhibitOneArgBless 1.156
+      Perl::Critic::Policy::CodeLayout::ProhibitHardTabs 1.156
+      Perl::Critic::Policy::CodeLayout::ProhibitParensWithBuiltins 1.156
+      Perl::Critic::Policy::CodeLayout::ProhibitQuotedWordLists 1.156
+      Perl::Critic::Policy::CodeLayout::ProhibitTrailingWhitespace 1.156
+      Perl::Critic::Policy::CodeLayout::RequireConsistentNewlines 1.156
+      Perl::Critic::Policy::CodeLayout::RequireTidyCode 1.156
+      Perl::Critic::Policy::CodeLayout::RequireTrailingCommas 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitCStyleForLoops 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitCascadingIfElse 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitDeepNests 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitLabelsWithSpecialBlockNames 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitMutatingListFunctions 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitNegativeExpressionsInUnlessAndUntilConditions 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitPostfixControls 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitUnlessBlocks 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitUnreachableCode 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitUntilBlocks 1.156
+      Perl::Critic::Policy::ControlStructures::ProhibitYadaOperator 1.156
+      Perl::Critic::Policy::Documentation::PodSpelling 1.156
+      Perl::Critic::Policy::Documentation::RequirePackageMatchesPodName 1.156
+      Perl::Critic::Policy::Documentation::RequirePodAtEnd 1.156
+      Perl::Critic::Policy::Documentation::RequirePodSections 1.156
+      Perl::Critic::Policy::ErrorHandling::RequireCarping 1.156
+      Perl::Critic::Policy::ErrorHandling::RequireCheckingReturnValueOfEval 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitBacktickOperators 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitBarewordDirHandles 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitBarewordFileHandles 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitExplicitStdin 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitInteractiveTest 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitJoinedReadline 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitOneArgSelect 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitReadlineInForLoop 1.156
+      Perl::Critic::Policy::InputOutput::ProhibitTwoArgOpen 1.156
+      Perl::Critic::Policy::InputOutput::RequireBracedFileHandleWithPrint 1.156
+      Perl::Critic::Policy::InputOutput::RequireBriefOpen 1.156
+      Perl::Critic::Policy::InputOutput::RequireCheckedClose 1.156
+      Perl::Critic::Policy::InputOutput::RequireCheckedOpen 1.156
+      Perl::Critic::Policy::InputOutput::RequireCheckedSyscalls 1.156
+      Perl::Critic::Policy::InputOutput::RequireEncodingWithUTF8Layer 1.156
+      Perl::Critic::Policy::Miscellanea::ProhibitFormats 1.156
+      Perl::Critic::Policy::Miscellanea::ProhibitTies 1.156
+      Perl::Critic::Policy::Miscellanea::ProhibitUnrestrictedNoCritic 1.156
+      Perl::Critic::Policy::Miscellanea::ProhibitUselessNoCritic 1.156
+      Perl::Critic::Policy::Modules::ProhibitAutomaticExportation 1.156
+      Perl::Critic::Policy::Modules::ProhibitConditionalUseStatements 1.156
+      Perl::Critic::Policy::Modules::ProhibitEvilModules 1.156
+      Perl::Critic::Policy::Modules::ProhibitExcessMainComplexity 1.156
+      Perl::Critic::Policy::Modules::ProhibitMultiplePackages 1.156
+      Perl::Critic::Policy::Modules::RequireBarewordIncludes 1.156
+      Perl::Critic::Policy::Modules::RequireEndWithOne 1.156
+      Perl::Critic::Policy::Modules::RequireExplicitPackage 1.156
+      Perl::Critic::Policy::Modules::RequireFilenameMatchesPackage 1.156
+      Perl::Critic::Policy::Modules::RequireNoMatchVarsWithUseEnglish 1.156
+      Perl::Critic::Policy::Modules::RequireVersionVar 1.156
+      Perl::Critic::Policy::NamingConventions::Capitalization 1.156
+      Perl::Critic::Policy::NamingConventions::ProhibitAmbiguousNames 1.156
+      Perl::Critic::Policy::Objects::ProhibitIndirectSyntax 1.156
+      Perl::Critic::Policy::References::ProhibitDoubleSigils 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitCaptureWithoutTest 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitComplexRegexes 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitEnumeratedClasses 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitEscapedMetacharacters 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitFixedStringMatches 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitSingleCharAlternation 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitUnusedCapture 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitUnusualDelimiters 1.156
+      Perl::Critic::Policy::RegularExpressions::ProhibitUselessTopic 1.156
+      Perl::Critic::Policy::RegularExpressions::RequireBracesForMultiline 1.156
+      Perl::Critic::Policy::RegularExpressions::RequireDotMatchAnything 1.156
+      Perl::Critic::Policy::RegularExpressions::RequireExtendedFormatting 1.156
+      Perl::Critic::Policy::RegularExpressions::RequireLineBoundaryMatching 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitAmpersandSigils 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitBuiltinHomonyms 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitExcessComplexity 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitExplicitReturnUndef 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitManyArgs 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitNestedSubs 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitReturnSort 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitSubroutinePrototypes 1.156
+      Perl::Critic::Policy::Subroutines::ProhibitUnusedPrivateSubroutines 1.156
+      Perl::Critic::Policy::Subroutines::ProtectPrivateSubs 1.156
+      Perl::Critic::Policy::Subroutines::RequireArgUnpacking 1.156
+      Perl::Critic::Policy::Subroutines::RequireFinalReturn 1.156
+      Perl::Critic::Policy::TestingAndDebugging::ProhibitNoStrict 1.156
+      Perl::Critic::Policy::TestingAndDebugging::ProhibitNoWarnings 1.156
+      Perl::Critic::Policy::TestingAndDebugging::ProhibitProlongedStrictureOverride 1.156
+      Perl::Critic::Policy::TestingAndDebugging::RequireTestLabels 1.156
+      Perl::Critic::Policy::TestingAndDebugging::RequireUseStrict 1.156
+      Perl::Critic::Policy::TestingAndDebugging::RequireUseWarnings 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitCommaSeparatedStatements 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitComplexVersion 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitConstantPragma 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitEmptyQuotes 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitEscapedCharacters 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitImplicitNewlines 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitInterpolationOfLiterals 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitLeadingZeros 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitLongChainsOfMethodCalls 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitMagicNumbers 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitMismatchedOperators 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitMixedBooleanOperators 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitNoisyQuotes 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitQuotesAsQuotelikeOperatorDelimiters 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitSpecialLiteralHeredocTerminator 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::ProhibitVersionStrings 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::RequireConstantVersion 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::RequireInterpolationOfMetachars 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::RequireNumberSeparators 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::RequireQuotedHeredocTerminator 1.156
+      Perl::Critic::Policy::ValuesAndExpressions::RequireUpperCaseHeredocTerminator 1.156
+      Perl::Critic::Policy::Variables::ProhibitAugmentedAssignmentInDeclaration 1.156
+      Perl::Critic::Policy::Variables::ProhibitConditionalDeclarations 1.156
+      Perl::Critic::Policy::Variables::ProhibitEvilVariables 1.156
+      Perl::Critic::Policy::Variables::ProhibitLocalVars 1.156
+      Perl::Critic::Policy::Variables::ProhibitMatchVars 1.156
+      Perl::Critic::Policy::Variables::ProhibitPackageVars 1.156
+      Perl::Critic::Policy::Variables::ProhibitPerl4PackageNames 1.156
+      Perl::Critic::Policy::Variables::ProhibitPunctuationVars 1.156
+      Perl::Critic::Policy::Variables::ProhibitReusedNames 1.156
+      Perl::Critic::Policy::Variables::ProhibitUnusedVariables 1.156
+      Perl::Critic::Policy::Variables::ProtectPrivateVars 1.156
+      Perl::Critic::Policy::Variables::RequireInitializationForLocalVars 1.156
+      Perl::Critic::Policy::Variables::RequireLexicalLoopIterators 1.156
+      Perl::Critic::Policy::Variables::RequireLocalizedPunctuationVars 1.156
+      Perl::Critic::Policy::Variables::RequireNegativeIndices 1.156
+      Perl::Critic::PolicyConfig 1.156
+      Perl::Critic::PolicyFactory 1.156
+      Perl::Critic::PolicyListing 1.156
+      Perl::Critic::PolicyParameter 1.156
+      Perl::Critic::PolicyParameter::Behavior 1.156
+      Perl::Critic::PolicyParameter::Behavior::Boolean 1.156
+      Perl::Critic::PolicyParameter::Behavior::Enumeration 1.156
+      Perl::Critic::PolicyParameter::Behavior::Integer 1.156
+      Perl::Critic::PolicyParameter::Behavior::String 1.156
+      Perl::Critic::PolicyParameter::Behavior::StringList 1.156
+      Perl::Critic::ProfilePrototype 1.156
+      Perl::Critic::Statistics 1.156
+      Perl::Critic::TestUtils 1.156
+      Perl::Critic::Theme 1.156
+      Perl::Critic::ThemeListing 1.156
+      Perl::Critic::UserProfile 1.156
+      Perl::Critic::Utils 1.156
+      Perl::Critic::Utils::Constants 1.156
+      Perl::Critic::Utils::McCabe 1.156
+      Perl::Critic::Utils::POD 1.156
+      Perl::Critic::Utils::PPI 1.156
+      Perl::Critic::Utils::Perl 1.156
+      Perl::Critic::Violation 1.156
+      Test::Perl::Critic::Policy 1.156
+    requirements:
+      B::Keywords 1.23
+      Carp 0
+      Config::Tiny 2
+      English 0
+      Exception::Class 1.23
+      Exporter 5.63
+      File::Basename 0
+      File::Find 0
+      File::Path 0
+      File::Spec 0
+      File::Spec::Unix 0
+      File::Temp 0
+      File::Which 0
+      Getopt::Long 0
+      List::SomeUtils 0.55
+      List::Util 0
+      Module::Build 0.4204
+      Module::Pluggable 3.1
+      PPI 1.277
+      PPI::Document 1.277
+      PPI::Document::File 1.277
+      PPI::Node 1.277
+      PPI::Token::Quote::Single 1.277
+      PPI::Token::Whitespace 1.277
+      PPIx::QuoteLike 0
+      PPIx::Regexp 0.027
+      PPIx::Regexp::Util 0.068
+      PPIx::Utils::Traversal 0.003
+      Perl::Tidy 0
+      Pod::PlainText 0
+      Pod::Select 0
+      Pod::Spell 1
+      Pod::Usage 0
+      Readonly 2
+      Scalar::Util 0
+      String::Format 1.18
+      Term::ANSIColor 2.02
+      Test::Builder 0.92
+      Text::ParseWords 3
+      base 0
+      charnames 0
+      lib 0
+      overload 0
+      parent 0
+      perl 5.010001
+      strict 0
+      version 0.77
+      warnings 0
+  Perl-Tidy-20260826
+    pathname: S/SH/SHANCOCK/Perl-Tidy-20260826.tar.gz
+    provides:
+      Perl::Tidy 20260826
+      Perl::Tidy::Debugger 20260826
+      Perl::Tidy::Diagnostics 20260826
+      Perl::Tidy::FileWriter 20260826
+      Perl::Tidy::Formatter 20260826
+      Perl::Tidy::HtmlWriter 20260826
+      Perl::Tidy::IOScalar 20260826
+      Perl::Tidy::IOScalarArray 20260826
+      Perl::Tidy::IndentationItem 20260826
+      Perl::Tidy::Logger 20260826
+      Perl::Tidy::Tokenizer 20260826
+      Perl::Tidy::VerticalAligner 20260826
+      Perl::Tidy::VerticalAligner::Alignment 20260826
+      Perl::Tidy::VerticalAligner::Line 20260826
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  PerlIO-gzip-0.20
+    pathname: N/NW/NWCLARK/PerlIO-gzip-0.20.tar.gz
+    provides:
+      PerlIO::gzip 0.20
+    requirements:
+      ExtUtils::MakeMaker 0
+  Plack-1.0057
+    pathname: M/MI/MIYAGAWA/Plack-1.0057.tar.gz
+    provides:
+      HTTP::Message::PSGI undef
+      HTTP::Server::PSGI undef
+      Plack 1.0057
+      Plack::App::CGIBin undef
+      Plack::App::Cascade undef
+      Plack::App::Directory undef
+      Plack::App::File undef
+      Plack::App::PSGIBin undef
+      Plack::App::URLMap undef
+      Plack::App::WrapCGI undef
+      Plack::Builder undef
+      Plack::Component undef
+      Plack::HTTPParser undef
+      Plack::HTTPParser::PP undef
+      Plack::Handler undef
+      Plack::Handler::Apache1 undef
+      Plack::Handler::Apache2 undef
+      Plack::Handler::Apache2::Registry undef
+      Plack::Handler::CGI undef
+      Plack::Handler::CGI::Writer undef
+      Plack::Handler::FCGI undef
+      Plack::Handler::HTTP::Server::PSGI undef
+      Plack::Handler::Standalone undef
+      Plack::LWPish undef
+      Plack::Loader undef
+      Plack::Loader::Delayed undef
+      Plack::Loader::Restarter undef
+      Plack::Loader::Shotgun undef
+      Plack::MIME undef
+      Plack::Middleware undef
+      Plack::Middleware::AccessLog undef
+      Plack::Middleware::AccessLog::Timed undef
+      Plack::Middleware::Auth::Basic undef
+      Plack::Middleware::BufferedStreaming undef
+      Plack::Middleware::Chunked undef
+      Plack::Middleware::Conditional undef
+      Plack::Middleware::ConditionalGET undef
+      Plack::Middleware::ContentLength undef
+      Plack::Middleware::ContentMD5 undef
+      Plack::Middleware::ErrorDocument undef
+      Plack::Middleware::HTTPExceptions undef
+      Plack::Middleware::Head undef
+      Plack::Middleware::IIS6ScriptNameFix undef
+      Plack::Middleware::IIS7KeepAliveFix undef
+      Plack::Middleware::JSONP undef
+      Plack::Middleware::LighttpdScriptNameFix undef
+      Plack::Middleware::Lint undef
+      Plack::Middleware::Log4perl undef
+      Plack::Middleware::LogDispatch undef
+      Plack::Middleware::NullLogger undef
+      Plack::Middleware::RearrangeHeaders undef
+      Plack::Middleware::Recursive undef
+      Plack::Middleware::Refresh undef
+      Plack::Middleware::Runtime undef
+      Plack::Middleware::SimpleContentFilter undef
+      Plack::Middleware::SimpleLogger undef
+      Plack::Middleware::StackTrace undef
+      Plack::Middleware::Static undef
+      Plack::Middleware::XFramework undef
+      Plack::Middleware::XSendfile undef
+      Plack::Recursive::ForwardRequest undef
+      Plack::Request 1.0057
+      Plack::Request::Upload undef
+      Plack::Response 1.0057
+      Plack::Runner undef
+      Plack::TempBuffer undef
+      Plack::Test undef
+      Plack::Test::MockHTTP undef
+      Plack::Test::Server undef
+      Plack::Test::Suite undef
+      Plack::Util undef
+      Plack::Util::Accessor undef
+      Plack::Util::IOWithPath undef
+      Plack::Util::Prototype undef
+    requirements:
+      Apache::LogFormat::Compiler 0.33
+      Cookie::Baker 0.07
+      Devel::StackTrace 1.23
+      Devel::StackTrace::AsHTML 0.11
+      ExtUtils::MakeMaker 0
+      File::ShareDir 1.00
+      File::ShareDir::Install 0.06
+      Filesys::Notify::Simple 0
+      HTTP::Entity::Parser 0.25
+      HTTP::Headers::Fast 0.18
+      HTTP::Message 5.814
+      HTTP::Tiny 0.034
+      Hash::MultiValue 0.05
+      Pod::Usage 1.36
+      Stream::Buffered 0.02
+      Test::TCP 2.15
+      Try::Tiny 0
+      URI 1.59
+      WWW::Form::UrlEncoded 0.23
+      parent 0
+      perl 5.012000
+  Pod-Parser-1.67
+    pathname: M/MA/MAREKR/Pod-Parser-1.67.tar.gz
+    provides:
+      Pod::Cache 1.67
+      Pod::Cache::Item 1.67
+      Pod::Find 1.67
+      Pod::Hyperlink 1.67
+      Pod::InputObjects 1.67
+      Pod::InputSource 1.67
+      Pod::InteriorSequence 1.67
+      Pod::List 1.67
+      Pod::Paragraph 1.67
+      Pod::ParseTree 1.67
+      Pod::ParseUtils 1.67
+      Pod::Parser 1.67
+      Pod::PlainText 2.07
+      Pod::Select 1.67
+    requirements:
+      Cwd 0
+      ExtUtils::MakeMaker 0
+      File::Basename 0
+      Test::More 0.6
+  Pod-Spell-1.27
+    pathname: H/HA/HAARG/Pod-Spell-1.27.tar.gz
+    provides:
+      Pod::Spell 1.27
+      Pod::Wordlist 1.27
+    requirements:
+      Carp 0
+      Class::Tiny 0
+      ExtUtils::MakeMaker 0
+      File::ShareDir 0
+      File::ShareDir::Install 0.06
+      Lingua::EN::Inflect 0
+      POSIX 0
+      Pod::Escapes 0
+      Pod::Simple 3.27
+      Text::Wrap 0
+      constant 0
+      locale 0
+      parent 0
+      perl 5.008001
+  Readonly-2.06
+    pathname: S/SA/SANKO/Readonly-2.06.tar.gz
+    provides:
+      Readonly 2.06
+      Readonly::Array undef
+      Readonly::Hash undef
+      Readonly::Scalar undef
+    requirements:
+      Module::Build::Tiny 0.035
+      perl 5.005
+  Ref-Util-0.204
+    pathname: A/AR/ARC/Ref-Util-0.204.tar.gz
+    provides:
+      Ref::Util 0.204
+      Ref::Util::PP 0.204
+    requirements:
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      Ref::Util::XS 0
+      Text::ParseWords 0
+      perl 5.006
+  Ref-Util-XS-0.117
+    pathname: X/XS/XSAWYERX/Ref-Util-XS-0.117.tar.gz
+    provides:
+      Ref::Util::XS 0.117
+    requirements:
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      XSLoader 0
+      perl 5.006
+  Regexp-Pattern-Perl-0.007
+    pathname: P/PE/PERLANCAR/Regexp-Pattern-Perl-0.007.tar.gz
+    provides:
+      Regexp::Pattern::Perl 0.007
+      Regexp::Pattern::Perl::Dist 0.007
+      Regexp::Pattern::Perl::Module 0.007
+      Regexp::Pattern::Perl::Release 0.007
+    requirements:
+      ExtUtils::MakeMaker 0
+      strict 0
+  SBOM-CycloneDX-1.09
+    pathname: G/GD/GDT/SBOM-CycloneDX-1.09.tar.gz
+    provides:
+      SBOM::CycloneDX 1.09
+      SBOM::CycloneDX::Advisory undef
+      SBOM::CycloneDX::Annotation undef
+      SBOM::CycloneDX::Annotation::Annotator undef
+      SBOM::CycloneDX::Attachment undef
+      SBOM::CycloneDX::Base undef
+      SBOM::CycloneDX::BomRef undef
+      SBOM::CycloneDX::Citation undef
+      SBOM::CycloneDX::Component undef
+      SBOM::CycloneDX::Component::Commit undef
+      SBOM::CycloneDX::Component::ConfidenceInterval undef
+      SBOM::CycloneDX::Component::Diff undef
+      SBOM::CycloneDX::Component::Graphic undef
+      SBOM::CycloneDX::Component::GraphicsCollection undef
+      SBOM::CycloneDX::Component::ModelCard undef
+      SBOM::CycloneDX::Component::Patch undef
+      SBOM::CycloneDX::Component::Pedigree undef
+      SBOM::CycloneDX::Component::PerformanceMetric undef
+      SBOM::CycloneDX::Component::QuantitativeAnalysis undef
+      SBOM::CycloneDX::Component::SWID undef
+      SBOM::CycloneDX::Composition undef
+      SBOM::CycloneDX::CryptoProperties undef
+      SBOM::CycloneDX::CryptoProperties::AlgorithmProperties undef
+      SBOM::CycloneDX::CryptoProperties::CertificateExtension undef
+      SBOM::CycloneDX::CryptoProperties::CertificateProperties undef
+      SBOM::CycloneDX::CryptoProperties::CipherSuite undef
+      SBOM::CycloneDX::CryptoProperties::Ikev2TransformType undef
+      SBOM::CycloneDX::CryptoProperties::ProtocolProperties undef
+      SBOM::CycloneDX::CryptoProperties::RelatedCryptoMaterialProperties undef
+      SBOM::CycloneDX::CryptoProperties::RelatedCryptographicAsset undef
+      SBOM::CycloneDX::CryptoProperties::SecuredBy undef
+      SBOM::CycloneDX::DataGovernance undef
+      SBOM::CycloneDX::DataGovernanceResponsibleParty undef
+      SBOM::CycloneDX::Declarations undef
+      SBOM::CycloneDX::Declarations::Affirmation undef
+      SBOM::CycloneDX::Declarations::Assessor undef
+      SBOM::CycloneDX::Declarations::Attestation undef
+      SBOM::CycloneDX::Declarations::Claim undef
+      SBOM::CycloneDX::Declarations::Confidence undef
+      SBOM::CycloneDX::Declarations::Conformance undef
+      SBOM::CycloneDX::Declarations::Contents undef
+      SBOM::CycloneDX::Declarations::Data undef
+      SBOM::CycloneDX::Declarations::Evidence undef
+      SBOM::CycloneDX::Declarations::Map undef
+      SBOM::CycloneDX::Declarations::Signatory undef
+      SBOM::CycloneDX::Declarations::Targets undef
+      SBOM::CycloneDX::Definitions undef
+      SBOM::CycloneDX::Dependency undef
+      SBOM::CycloneDX::Enum undef
+      SBOM::CycloneDX::Enum::AggregateType undef
+      SBOM::CycloneDX::Enum::CommonExtensionName undef
+      SBOM::CycloneDX::Enum::ComponentType undef
+      SBOM::CycloneDX::Enum::CryptoAssetType undef
+      SBOM::CycloneDX::Enum::CryptoCertificationLevel undef
+      SBOM::CycloneDX::Enum::CryptoFunction undef
+      SBOM::CycloneDX::Enum::CryptoImplementationPlatform undef
+      SBOM::CycloneDX::Enum::CryptoMode undef
+      SBOM::CycloneDX::Enum::CryptoPadding undef
+      SBOM::CycloneDX::Enum::CryptoPrimitive undef
+      SBOM::CycloneDX::Enum::ExternalReferenceType undef
+      SBOM::CycloneDX::Enum::HashAlgorithm undef
+      SBOM::CycloneDX::Enum::ImpactAnalysisJustification undef
+      SBOM::CycloneDX::Enum::ImpactAnalysisState undef
+      SBOM::CycloneDX::Enum::LicenseType undef
+      SBOM::CycloneDX::Enum::LifecyclePhase undef
+      SBOM::CycloneDX::Enum::PatentAssertionType undef
+      SBOM::CycloneDX::Enum::PatentLegalStatus undef
+      SBOM::CycloneDX::Enum::ProtocolType undef
+      SBOM::CycloneDX::Enum::RelatedCryptoMaterialState undef
+      SBOM::CycloneDX::Enum::RelatedCryptoMaterialType undef
+      SBOM::CycloneDX::Enum::TlpClassification undef
+      SBOM::CycloneDX::ExternalReference undef
+      SBOM::CycloneDX::Formulation undef
+      SBOM::CycloneDX::Hash undef
+      SBOM::CycloneDX::IdentifiableAction undef
+      SBOM::CycloneDX::Issue undef
+      SBOM::CycloneDX::License undef
+      SBOM::CycloneDX::License::ExpressionDetail undef
+      SBOM::CycloneDX::License::Licensee undef
+      SBOM::CycloneDX::License::Licensing undef
+      SBOM::CycloneDX::License::Licensor undef
+      SBOM::CycloneDX::License::Purchaser undef
+      SBOM::CycloneDX::List undef
+      SBOM::CycloneDX::Lite undef
+      SBOM::CycloneDX::Metadata undef
+      SBOM::CycloneDX::Metadata::DistributionConstraint undef
+      SBOM::CycloneDX::Metadata::Lifecycle undef
+      SBOM::CycloneDX::Note undef
+      SBOM::CycloneDX::OrganizationalContact undef
+      SBOM::CycloneDX::OrganizationalEntity undef
+      SBOM::CycloneDX::Patent undef
+      SBOM::CycloneDX::Patent::PriorityApplication undef
+      SBOM::CycloneDX::PatentAssertion undef
+      SBOM::CycloneDX::PatentFamily undef
+      SBOM::CycloneDX::PostalAddress undef
+      SBOM::CycloneDX::Property undef
+      SBOM::CycloneDX::ReleaseNotes undef
+      SBOM::CycloneDX::Schema undef
+      SBOM::CycloneDX::Service undef
+      SBOM::CycloneDX::Source undef
+      SBOM::CycloneDX::Standard undef
+      SBOM::CycloneDX::Standard::Level undef
+      SBOM::CycloneDX::Standard::Requirement undef
+      SBOM::CycloneDX::Timestamp undef
+      SBOM::CycloneDX::Tool undef
+      SBOM::CycloneDX::Tools undef
+      SBOM::CycloneDX::Util undef
+      SBOM::CycloneDX::Version undef
+      SBOM::CycloneDX::Vulnerability undef
+      SBOM::CycloneDX::Vulnerability::Affect undef
+      SBOM::CycloneDX::Vulnerability::Analysis undef
+      SBOM::CycloneDX::Vulnerability::Credits undef
+      SBOM::CycloneDX::Vulnerability::ProofOfConcept undef
+      SBOM::CycloneDX::Vulnerability::Rating undef
+      SBOM::CycloneDX::Vulnerability::Reference undef
+    requirements:
+      Cpanel::JSON::XS 0
+      ExtUtils::MakeMaker 0
+      JSON::Validator 0
+      List::Util 0
+      Moo 0
+      Type::Tiny 0
+      URI::PackageURL 2.22
+      UUID::Tiny 0
+      namespace::autoclean 0
+      perl 5.016
+  SQL-Abstract-2.000004
+    pathname: G/GE/GETTY/SQL-Abstract-2.000004.tar.gz
+    provides:
+      SQL::Abstract 2.000004
+      SQL::Abstract::Formatter 2.000004
+      SQL::Abstract::Parts 2.000004
+      SQL::Abstract::Plugin::BangOverrides 2.000004
+      SQL::Abstract::Plugin::ExtraClauses 2.000004
+      SQL::Abstract::Reference 2.000004
+      SQL::Abstract::Role::Plugin 2.000004
+      SQL::Abstract::Test 2.000004
+      SQL::Abstract::Tree 2.000004
+    requirements:
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      Hash::Merge 0.12
+      List::Util 0
+      MRO::Compat 0.12
+      Moo 2.000001
+      Scalar::Util 0
+      Sub::Quote 2.000001
+      Test::Builder::Module 0.84
+      Test::Deep 0.101
+      Text::Balanced 2.00
+      perl 5.006
+  SQL-Abstract-Pg-1.01
+    pathname: S/SR/SRI/SQL-Abstract-Pg-1.01.tar.gz
+    provides:
+      SQL::Abstract::Pg 1.01
+    requirements:
+      ExtUtils::MakeMaker 0
+      SQL::Abstract 2.0
+      perl 5.016
+  Scope-Cleanup-0.003
+    pathname: Z/ZE/ZEFRAM/Scope-Cleanup-0.003.tar.gz
+    provides:
+      Scope::Cleanup 0.003
+    requirements:
+      Devel::CallChecker 0.003
+      Exporter 0
+      ExtUtils::CBuilder 0.15
+      Module::Build 0
+      Test::More 0
+      XSLoader 0
+      parent 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  Scope-Guard-0.21
+    pathname: C/CH/CHOCOLATE/Scope-Guard-0.21.tar.gz
+    provides:
+      Scope::Guard 0.21
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0
+      perl 5.006001
+  Sentinel-0.07
+    pathname: P/PE/PEVANS/Sentinel-0.07.tar.gz
+    provides:
+      Sentinel 0.07
+    requirements:
+      ExtUtils::CBuilder 0
+      Module::Build 0.4004
+      perl 5.014
+  Set-Object-1.43
+    pathname: R/RU/RURBAN/Set-Object-1.43.tar.gz
+    provides:
+      Set::Object 1.43
+      Set::Object::TieArray 1.43
+      Set::Object::TieHash 1.43
+      Set::Object::Weak undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      Scalar::Util 0
+      Test::More 0
+  Spreadsheet-CSV-0.20
+    pathname: D/DD/DDICK/Spreadsheet-CSV-0.20.tar.gz
+    provides:
+      Spreadsheet::CSV 0.20
+    requirements:
+      Archive::Zip 0
+      CGI 0
+      Carp 0
+      Compress::Zlib 0
+      English 0
+      ExtUtils::MakeMaker 0
+      Fcntl 0
+      File::Temp 0
+      IO::File 0
+      Spreadsheet::ParseExcel 0
+      Test::More 0
+      Text::CSV_XS 1
+      XML::Parser 0
+      charnames 0
+      perl 5.010
+      strict 0
+      warnings 0
+  Stream-Buffered-0.03
+    pathname: D/DO/DOY/Stream-Buffered-0.03.tar.gz
+    provides:
+      Stream::Buffered 0.03
+      Stream::Buffered::Auto undef
+      Stream::Buffered::File undef
+      Stream::Buffered::PerlIO undef
+    requirements:
+      ExtUtils::MakeMaker 6.30
+      IO::File 1.14
+  String-Format-1.18
+    pathname: S/SR/SREZIC/String-Format-1.18.tar.gz
+    provides:
+      String::Format 1.18
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0
+  String-Random-0.32
+    pathname: S/SH/SHLOMIF/String-Random-0.32.tar.gz
+    provides:
+      String::Random 0.32
+    requirements:
+      Carp 0
+      Exporter 0
+      Module::Build 0.28
+      parent 0
+      perl 5.006_001
+      strict 0
+      warnings 0
+  String-RewritePrefix-0.009
+    pathname: R/RJ/RJBS/String-RewritePrefix-0.009.tar.gz
+    provides:
+      String::RewritePrefix 0.009
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 6.78
+      Sub::Exporter 0.972
+      perl 5.012
+      strict 0
+      warnings 0
+  Sub-Exporter-ForMethods-0.100055
+    pathname: R/RJ/RJBS/Sub-Exporter-ForMethods-0.100055.tar.gz
+    provides:
+      Sub::Exporter::ForMethods 0.100055
+    requirements:
+      ExtUtils::MakeMaker 6.78
+      Scalar::Util 0
+      Sub::Exporter 0.978
+      Sub::Util 0
+      perl 5.012
+      strict 0
+      warnings 0
+  Sub-Metadata-0.002
+    pathname: Z/ZE/ZEFRAM/Sub-Metadata-0.002.tar.gz
+    provides:
+      Sub::Metadata 0.002
+    requirements:
+      Exporter 0
+      ExtUtils::CBuilder 0.15
+      Module::Build 0
+      Test::More 0
+      XSLoader 0
+      parent 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Sub-Retry-0.08
+    pathname: T/TO/TOKUHIROM/Sub-Retry-0.08.tar.gz
+    provides:
+      Sub::Retry 0.08
+    requirements:
+      ExtUtils::MakeMaker 6.59
+      Module::Build::Tiny 0.035
+      Test::More 0.96
+      parent 0
+      perl 5.024
+  Task-Weaken-1.06
+    pathname: E/ET/ETHER/Task-Weaken-1.06.tar.gz
+    provides:
+      Task::Weaken 1.06
+    requirements:
+      Config 0
+      ExtUtils::MakeMaker 0
+      File::Spec 0
+      Scalar::Util 1.14
+      perl 5.006
+      strict 0
+  Template-Toolkit-3.107
+    pathname: A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz
+    provides:
+      Template 3.107
+      Template::App::ttree 3.107
+      Template::Base 3.107
+      Template::Config 3.107
+      Template::Constants 3.107
+      Template::Context 3.107
+      Template::Directive 3.107
+      Template::Document 3.107
+      Template::Exception 3.107
+      Template::Filters 3.107
+      Template::Grammar 3.107
+      Template::Iterator 3.107
+      Template::Monad::Assert 3.107
+      Template::Monad::Scalar 3.107
+      Template::Namespace::Constants 3.107
+      Template::Parser 3.107
+      Template::Perl 3.107
+      Template::Plugin 3.107
+      Template::Plugin::Assert 3.107
+      Template::Plugin::Datafile 3.107
+      Template::Plugin::Date 3.107
+      Template::Plugin::Date::Calc 3.107
+      Template::Plugin::Date::Manip 3.107
+      Template::Plugin::Directory 3.107
+      Template::Plugin::Dumper 3.107
+      Template::Plugin::File 3.107
+      Template::Plugin::Filter 3.107
+      Template::Plugin::Format 3.107
+      Template::Plugin::HTML 3.107
+      Template::Plugin::Image 3.107
+      Template::Plugin::Iterator 3.107
+      Template::Plugin::List 3.107
+      Template::Plugin::Math 3.107
+      Template::Plugin::Pod 3.107
+      Template::Plugin::Procedural 3.107
+      Template::Plugin::Scalar 3.107
+      Template::Plugin::String 3.107
+      Template::Plugin::Table 3.107
+      Template::Plugin::URL 3.107
+      Template::Plugin::View 3.107
+      Template::Plugin::Wrap 3.107
+      Template::Plugins 3.107
+      Template::Provider 3.107
+      Template::Service 3.107
+      Template::Stash 3.107
+      Template::Stash::Context 3.107
+      Template::Stash::XS undef
+      Template::Test 3.107
+      Template::TieString 3.107
+      Template::Toolkit 3.107
+      Template::VMethods 3.107
+      Template::View 3.107
+    requirements:
+      AppConfig 1.56
+      ExtUtils::MakeMaker 6.48
+      File::Spec 0.8
+      File::Temp 0.12
+      Scalar::Util 0
+      perl 5.010
+  Term-Table-0.028
+    pathname: E/EX/EXODIST/Term-Table-0.028.tar.gz
+    provides:
+      Term::Table 0.028
+      Term::Table::Cell 0.028
+      Term::Table::CellStack 0.028
+      Term::Table::HashBase 0.028
+      Term::Table::LineBreak 0.028
+      Term::Table::Spacer 0.028
+      Term::Table::Util 0.028
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      List::Util 0
+      Scalar::Util 0
+      perl 5.008001
+  Test-Fake-HTTPD-0.09
+    pathname: M/MA/MASAKI/Test-Fake-HTTPD-0.09.tar.gz
+    provides:
+      Test::Fake::HTTPD 0.09
+    requirements:
+      Carp 0
+      Exporter 0
+      HTTP::Daemon 0
+      HTTP::Message::PSGI 0
+      Module::Build::Tiny 0.035
+      Scalar::Util 1.14
+      Test::SharedFork 0.29
+      Test::TCP 0
+      Time::HiRes 0
+      URI 0
+      perl 5.008001
+  Test-File-Contents-0.242
+    pathname: A/AR/ARISTOTLE/Test-File-Contents-0.242.tar.gz
+    provides:
+      Test::File::Contents 0.242
+    requirements:
+      Digest::MD5 0
+      File::Spec 0
+      Test::Builder 0.70
+      Text::Diff 0.35
+      perl 5.008003
+  Test-Files-0.26
+    pathname: J/JS/JSF/Test-Files-0.26.tar.gz
+    provides:
+      Test::Files 0.26
+      Test::Files::Constants 0.26
+    requirements:
+      Class::XSAccessor 0
+      Const::Fast 0
+      Cwd 0
+      Data::Compare 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Fcntl 0
+      File::chdir 0
+      PadWalker 0
+      Path::Tiny 0.144
+      Test::Builder 0
+      Text::Diff 0
+      perl 5.014
+  Test-Perl-Critic-1.04
+    pathname: P/PE/PETDANCE/Test-Perl-Critic-1.04.tar.gz
+    provides:
+      Test::Perl::Critic 1.04
+    requirements:
+      Carp 0
+      English 0
+      MCE 1.827
+      Module::Build 0.4
+      Perl::Critic 1.105
+      Perl::Critic::Utils 1.105
+      Perl::Critic::Violation 1.105
+      Test::Builder 0.88
+      Test::More 0
+      strict 0
+      warnings 0
+  Test-Pod-1.52
+    pathname: E/ET/ETHER/Test-Pod-1.52.tar.gz
+    provides:
+      Test::Pod 1.52
+    requirements:
+      ExtUtils::MakeMaker 0
+      File::Find 0
+      Pod::Simple 3.05
+      Test::Builder::Tester 1.02
+      Test::More 0.62
+      perl 5.008
+  Test-TCP-2.24
+    pathname: T/TO/TOKUHIROM/Test-TCP-2.24.tar.gz
+    provides:
+      Net::EmptyPort 2.24
+      Test::TCP 2.24
+      Test::TCP::CheckPort 2.24
+    requirements:
+      ExtUtils::MakeMaker 6.64
+      IO::Socket::INET 0
+      IO::Socket::IP 0
+      Test::More 0
+      Test::SharedFork 0.29
+      Time::HiRes 0
+      perl 5.024
+  Test2-Harness-1.000182
+    pathname: E/EX/EXODIST/Test2-Harness-1.000182.tar.gz
+    provides:
+      App::Yath 1.000182
+      App::Yath::Command 1.000182
+      App::Yath::Command::abort 1.000182
+      App::Yath::Command::auditor 1.000182
+      App::Yath::Command::collector 1.000182
+      App::Yath::Command::do 1.000182
+      App::Yath::Command::failed 1.000182
+      App::Yath::Command::help 1.000182
+      App::Yath::Command::init 1.000182
+      App::Yath::Command::kill 1.000182
+      App::Yath::Command::projects 1.000182
+      App::Yath::Command::ps 1.000182
+      App::Yath::Command::reload 1.000182
+      App::Yath::Command::replay 1.000182
+      App::Yath::Command::resources 1.000182
+      App::Yath::Command::run 1.000182
+      App::Yath::Command::runner 1.000182
+      App::Yath::Command::spawn 1.000182
+      App::Yath::Command::speedtag 1.000182
+      App::Yath::Command::start 1.000182
+      App::Yath::Command::status 1.000182
+      App::Yath::Command::stop 1.000182
+      App::Yath::Command::test 1.000182
+      App::Yath::Command::times 1.000182
+      App::Yath::Command::watch 1.000182
+      App::Yath::Command::which 1.000182
+      App::Yath::Converting 1.000182
+      App::Yath::Option 1.000182
+      App::Yath::Options 1.000182
+      App::Yath::Options::Collector 1.000182
+      App::Yath::Options::Debug 1.000182
+      App::Yath::Options::Display 1.000182
+      App::Yath::Options::Finder 1.000182
+      App::Yath::Options::Logging 1.000182
+      App::Yath::Options::Persist 1.000182
+      App::Yath::Options::PreCommand 1.000182
+      App::Yath::Options::Run 1.000182
+      App::Yath::Options::Runner 1.000182
+      App::Yath::Options::Workspace 1.000182
+      App::Yath::Plugin 1.000182
+      App::Yath::Plugin::Cover 1.000182
+      App::Yath::Plugin::Git 1.000182
+      App::Yath::Plugin::Notify 1.000182
+      App::Yath::Plugin::SelfTest undef
+      App::Yath::Plugin::SysInfo 1.000182
+      App::Yath::Plugin::YathUI 1.000182
+      App::Yath::Script::V1 1.000182
+      App::Yath::Tester 1.000182
+      App::Yath::Util 1.000182
+      Test2::Formatter::QVF 1.000182
+      Test2::Formatter::Stream 1.000182
+      Test2::Formatter::Test2 1.000182
+      Test2::Formatter::Test2::Composer 1.000182
+      Test2::Harness 1.000182
+      Test2::Harness::Auditor 1.000182
+      Test2::Harness::Auditor::TimeTracker 1.000182
+      Test2::Harness::Auditor::Watcher 1.000182
+      Test2::Harness::Collector 1.000182
+      Test2::Harness::Collector::JobDir 1.000182
+      Test2::Harness::Collector::TapParser 1.000182
+      Test2::Harness::Event 1.000182
+      Test2::Harness::Finder 1.000182
+      Test2::Harness::IPC 1.000182
+      Test2::Harness::IPC::Process 1.000182
+      Test2::Harness::Log 1.000182
+      Test2::Harness::Log::CoverageAggregator 1.000182
+      Test2::Harness::Log::CoverageAggregator::ByRun 1.000182
+      Test2::Harness::Log::CoverageAggregator::ByTest 1.000182
+      Test2::Harness::Plugin 1.000182
+      Test2::Harness::Renderer 1.000182
+      Test2::Harness::Renderer::Formatter 1.000182
+      Test2::Harness::Run 1.000182
+      Test2::Harness::Runner 1.000182
+      Test2::Harness::Runner::Constants 1.000182
+      Test2::Harness::Runner::DepTracer 1.000182
+      Test2::Harness::Runner::Job 1.000182
+      Test2::Harness::Runner::Preload 1.000182
+      Test2::Harness::Runner::Preload::Stage 1.000182
+      Test2::Harness::Runner::Preloader 1.000182
+      Test2::Harness::Runner::Preloader::Stage 1.000182
+      Test2::Harness::Runner::Reloader 1.000182
+      Test2::Harness::Runner::Resource 1.000182
+      Test2::Harness::Runner::Resource::JobCount 1.000182
+      Test2::Harness::Runner::Resource::SharedJobSlots 1.000182
+      Test2::Harness::Runner::Resource::SharedJobSlots::Config 1.000182
+      Test2::Harness::Runner::Resource::SharedJobSlots::State 1.000182
+      Test2::Harness::Runner::Run 1.000182
+      Test2::Harness::Runner::Spawn 1.000182
+      Test2::Harness::Runner::Spawn::Run 1.000182
+      Test2::Harness::Runner::State 1.000182
+      Test2::Harness::Settings 1.000182
+      Test2::Harness::Settings::Prefix 1.000182
+      Test2::Harness::Stall::Capture 1.000182
+      Test2::Harness::Stall::Detector 1.000182
+      Test2::Harness::Stall::Report 1.000182
+      Test2::Harness::Stall::Trace 1.000182
+      Test2::Harness::TestFile 1.000182
+      Test2::Harness::Util 1.000182
+      Test2::Harness::Util::File 1.000182
+      Test2::Harness::Util::File::JSON 1.000182
+      Test2::Harness::Util::File::JSONL 1.000182
+      Test2::Harness::Util::File::Stream 1.000182
+      Test2::Harness::Util::File::Value 1.000182
+      Test2::Harness::Util::HashBase 1.000182
+      Test2::Harness::Util::IPC 1.000182
+      Test2::Harness::Util::JSON 1.000182
+      Test2::Harness::Util::Queue 1.000182
+      Test2::Harness::Util::Term 1.000182
+      Test2::Harness::Util::UUID 1.000182
+      Test2::Tools::HarnessTester 1.000182
+    requirements:
+      App::Yath::Script 2.000017
+      Carp 0
+      Config 0
+      Cwd 0
+      Data::Dumper 0
+      Data::UUID 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Fcntl 0
+      File::Find 0
+      File::Path 2.11
+      File::Spec 0
+      File::Temp 0
+      Filter::Util::Call 0
+      IO::Compress::Bzip2 0
+      IO::Compress::Gzip 0
+      IO::Handle 1.27
+      IO::Uncompress::Bunzip2 0
+      IO::Uncompress::Gunzip 0
+      IPC::Cmd 0
+      Importer 0.025
+      JSON::PP 0
+      List::Util 1.44
+      Long::Jump 0.000001
+      MIME::Base64 0
+      POSIX 0
+      Scalar::Util 0
+      Scope::Guard 0
+      Symbol 0
+      Sys::Hostname 0
+      Term::Table 0.015
+      Test2 1.302170
+      Test2::API 1.302170
+      Test2::Bundle::Extended 0.000127
+      Test2::Event 1.302170
+      Test2::Event::V2 1.302170
+      Test2::Formatter 1.302170
+      Test2::Plugin::MemUsage 0.002003
+      Test2::Plugin::UUID 0.002001
+      Test2::Tools::AsyncSubtest 0.000127
+      Test2::Tools::Subtest 0.000127
+      Test2::Util 1.302170
+      Test2::Util::Term 0.000127
+      Test2::V0 0.000127
+      Test::Builder 1.302170
+      Test::Builder::Formatter 1.302170
+      Test::More 1.302170
+      Text::ParseWords 0
+      Time::HiRes 0
+      YAML::Tiny 0
+      base 0
+      constant 0
+      goto::file 0.005
+      parent 0
+      perl 5.010000
+  Test2-Harness-Renderer-JUnit-1.000005
+    pathname: T/TO/TODDR/Test2-Harness-Renderer-JUnit-1.000005.tar.gz
+    provides:
+      Test2::Harness::Renderer::JUnit 1.000005
+    requirements:
+      Carp 0
+      Cwd 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      File::Spec 0
+      Storable 0
+      Test2::Harness::Renderer 1.000000
+      Test2::Harness::Util::HashBase 1.000000
+      XML::Generator 0
+      perl 5.010001
+  Test2-Plugin-MemUsage-0.002006
+    pathname: E/EX/EXODIST/Test2-Plugin-MemUsage-0.002006.tar.gz
+    provides:
+      Test2::Plugin::MemUsage 0.002006
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test2::API 1.302165
+      Test2::Event::V2 1.302165
+      perl 5.008009
+  Test2-Plugin-UUID-0.003001
+    pathname: E/EX/EXODIST/Test2-Plugin-UUID-0.003001.tar.gz
+    provides:
+      Test2::Plugin::UUID 0.003001
+      Test2::Util::UUID 0.003001
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test2::API 1.302165
+      perl 5.010000
+  Text-CSV-2.06
+    pathname: I/IS/ISHIGAKI/Text-CSV-2.06.tar.gz
+    provides:
+      Text::CSV 2.06
+      Text::CSV::ErrorDiag 2.06
+      Text::CSV_PP 2.06
+    requirements:
+      ExtUtils::MakeMaker 0
+      IO::Handle 0
+      Test::Harness 0
+      Test::More 0.92
+      perl 5.006001
+  Text-CSV_XS-1.65
+    pathname: H/HM/HMBRAND/Text-CSV_XS-1.65.tgz
+    provides:
+      Text::CSV_XS 1.65
+    requirements:
+      Config 0
+      ExtUtils::MakeMaker 0
+      IO::Handle 0
+      Test::More 0
+      XSLoader 0
+  Text-Fuzzy-0.29
+    pathname: B/BK/BKB/Text-Fuzzy-0.29.tar.gz
+    provides:
+      Text::Fuzzy 0.29
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  Text-Levenshtein-0.15
+    pathname: N/NE/NEILB/Text-Levenshtein-0.15.tar.gz
+    provides:
+      Text::Levenshtein 0.15
+    requirements:
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      List::Util 0
+      Unicode::Collate 1.04
+      perl 5.006
+      strict 0
+      warnings 0
+  Time-Duration-1.21
+    pathname: N/NE/NEILB/Time-Duration-1.21.tar.gz
+    provides:
+      Time::Duration 1.21
+    requirements:
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      constant 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Time-Duration-Parse-0.16
+    pathname: N/NE/NEILB/Time-Duration-Parse-0.16.tar.gz
+    provides:
+      Time::Duration::Parse 0.16
+    requirements:
+      Carp 0
+      Exporter 5.57
+      ExtUtils::MakeMaker 0
+      perl 5.006
+      strict 0
+      warnings 0
+  Type-Tiny-XS-0.025
+    pathname: T/TO/TOBYINK/Type-Tiny-XS-0.025.tar.gz
+    provides:
+      Type::Tiny::XS 0.025
+      Type::Tiny::XS::Util 0.025
+    requirements:
+      ExtUtils::MakeMaker 6.58
+      ExtUtils::ParseXS 3.16
+      perl 5.008005
+  Types-Serialiser-1.01
+    pathname: M/ML/MLEHMANN/Types-Serialiser-1.01.tar.gz
+    provides:
+      JSON::PP::Boolean 1.01
+      Types::Serialiser 1.01
+      Types::Serialiser::BooleanBase 1.01
+      Types::Serialiser::Error 1.01
+    requirements:
+      ExtUtils::MakeMaker 0
+      common::sense 0
+  URI-PackageURL-2.26
+    pathname: G/GD/GDT/URI-PackageURL-2.26.tar.gz
+    provides:
+      URI::PackageURL 2.26
+      URI::PackageURL::App 2.26
+      URI::PackageURL::Type 2.26
+      URI::PackageURL::Util 2.26
+      URI::VersionRange 2.26
+      URI::VersionRange::App 2.26
+      URI::VersionRange::Constraint 2.26
+      URI::VersionRange::Util 2.26
+      URI::VersionRange::Version 2.26
+    requirements:
+      ExtUtils::MakeMaker 0
+      JSON::PP 0
+      List::Util 0
+      perl 5.010
+  URL-Encode-0.03
+    pathname: C/CH/CHANSEN/URL-Encode-0.03.tar.gz
+    provides:
+      URL::Encode 0.03
+      URL::Encode::PP 0.03
+    requirements:
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 6.59
+      Test::More 0.88
+      XSLoader 0
+      perl 5.008001
+  UUID-0.40
+    pathname: J/JR/JRM/UUID-0.40.tar.gz
+    provides:
+      UUID 0.40
+    requirements:
+      Carp 0
+      Config 0
+      Devel::CheckLib 1.14
+      DynaLoader 0
+      Exporter 0
+      ExtUtils::MakeMaker 7.06
+      File::Spec 0
+      File::Temp 0.10
+      Time::HiRes 0
+      blib 0
+      perl 5.008001
+      strict 0
+      vars 0
+      warnings 0
+  UUID-Tiny-1.04
+    pathname: C/CA/CAUGUSTIN/UUID-Tiny-1.04.tar.gz
+    provides:
+      UUID::Tiny 1.04
+    requirements:
+      Carp 0
+      Digest::MD5 0
+      ExtUtils::MakeMaker 0
+      IO::File 0
+      MIME::Base64 0
+      POSIX 0
+      Test::More 0
+      Time::HiRes 0
+  UUID-URandom-0.001
+    pathname: D/DA/DAGOLDEN/UUID-URandom-0.001.tar.gz
+    provides:
+      UUID::URandom 0.001
+    requirements:
+      Crypt::URandom 0.36
+      Exporter 5.57
+      ExtUtils::MakeMaker 6.17
+      perl 5.008
+      strict 0
+      warnings 0
+  Unicode-LineBreak-2019.001
+    pathname: N/NE/NEZUMI/Unicode-LineBreak-2019.001.tar.gz
+    provides:
+      Text::LineFold 2018.012
+      Unicode::GCString 2013.10
+      Unicode::LineBreak 2019.001
+    requirements:
+      Encode 1.98
+      ExtUtils::MakeMaker 6.26
+      MIME::Charset v1.6.2
+      Test::More 0.45
+      perl 5.008
+  Unicode-UTF8-0.75
+    pathname: C/CH/CHANSEN/Unicode-UTF8-0.75.tar.gz
+    provides:
+      Unicode::UTF8 0.75
+    requirements:
+      Carp 0
+      Devel::PPPort 0
+      Exporter 0
+      ExtUtils::CBuilder 0
+      ExtUtils::MakeMaker 0
+      XSLoader 0
+      perl 5.008001
+  WWW-Form-UrlEncoded-0.26
+    pathname: K/KA/KAZEBURO/WWW-Form-UrlEncoded-0.26.tar.gz
+    provides:
+      WWW::Form::UrlEncoded 0.26
+      WWW::Form::UrlEncoded::PP undef
+    requirements:
+      Exporter 0
+      Module::Build 0.4005
+      perl 5.008001
+  Wanted-v0.1.2
+    pathname: J/JD/JDEGUEST/Wanted-v0.1.2.tar.gz
+    provides:
+      Wanted 0.001002
+    requirements:
+      DynaLoader 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      parent 0
+      perl 5.006000
+      strict 0
+      vars 0
+      warnings 0
+  XML-Generator-1.13
+    pathname: T/TI/TIMLEGGE/XML-Generator-1.13.tar.gz
+    provides:
+      XML::Generator 1.13
+      XML::Generator::DOM 1.13
+      XML::Generator::DOM::util 1.13
+      XML::Generator::cdata 1.13
+      XML::Generator::comment 1.13
+      XML::Generator::final 1.13
+      XML::Generator::overload 1.13
+      XML::Generator::pi 1.13
+      XML::Generator::pretty 1.13
+      XML::Generator::util 1.13
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      perl 5.010
+  XML-RPC-2.1
+    pathname: C/CA/CAVAC/XML-RPC-2.1.tar.gz
+    provides:
+      XML::RPC 2.1
+    requirements:
+      ExtUtils::MakeMaker 0
+      LWP::Protocol::https 0
+      LWP::UserAgent 0
+      MIME::Base64 0
+      Test::More 0.17
+      XML::TreePP 0
+  XML-Rules-1.16
+    pathname: J/JE/JENDA/XML-Rules-1.16.tar.gz
+    provides:
+      XML::Rules 1.16
+    requirements:
+      Test::More 0
+      XML::Parser 2.00
+      XML::Parser::Expat 2.00
+      perl 5.008
+  XML-XML2JSON-0.06
+    pathname: K/KE/KEN/XML-XML2JSON-0.06.tar.gz
+    provides:
+      XML::XML2JSON 0.06
+    requirements:
+      ExtUtils::MakeMaker 0
+      JSON::Syck 0
+      Test::More 0
+      XML::LibXML 1.59
+  YAML-1.321
+    pathname: T/TI/TINITA/YAML-1.321.tar.gz
+    provides:
+      YAML 1.321
+      YAML::Any 1.321
+      YAML::Dumper undef
+      YAML::Dumper::Base undef
+      YAML::Error undef
+      YAML::Loader undef
+      YAML::Loader::Base undef
+      YAML::Marshall undef
+      YAML::Mo undef
+      YAML::Node undef
+      YAML::Tag undef
+      YAML::Type::blessed undef
+      YAML::Type::code undef
+      YAML::Type::glob undef
+      YAML::Type::ref undef
+      YAML::Type::regexp undef
+      YAML::Type::undef undef
+      YAML::Types undef
+      YAML::Warning undef
+      yaml_mapping undef
+      yaml_scalar undef
+      yaml_sequence undef
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008001
+  YAML-LibYAML-v0.910.0
+    pathname: T/TI/TINITA/YAML-LibYAML-v0.910.0.tar.gz
+    provides:
+      YAML::LibYAML v0.910.0
+      YAML::XS v0.910.0
+      YAML::XS::LibYAML v0.910.0
+    requirements:
+      B::Deparse 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Scalar::Util 0
+      base 0
+      constant 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  YAML-PP-v0.43.0
+    pathname: T/TI/TINITA/YAML-PP-v0.43.0.tar.gz
+    provides:
+      YAML::PP v0.43.0
+      YAML::PP::Common v0.43.0
+      YAML::PP::Constructor v0.43.0
+      YAML::PP::Dumper v0.43.0
+      YAML::PP::Emitter v0.43.0
+      YAML::PP::Exception v0.43.0
+      YAML::PP::Grammar v0.43.0
+      YAML::PP::Highlight v0.43.0
+      YAML::PP::Lexer v0.43.0
+      YAML::PP::Loader v0.43.0
+      YAML::PP::Parser v0.43.0
+      YAML::PP::Perl v0.43.0
+      YAML::PP::Preserve::Array v0.43.0
+      YAML::PP::Preserve::Hash v0.43.0
+      YAML::PP::Preserve::Scalar v0.43.0
+      YAML::PP::Reader v0.43.0
+      YAML::PP::Reader::File v0.43.0
+      YAML::PP::Render v0.43.0
+      YAML::PP::Representer v0.43.0
+      YAML::PP::Schema v0.43.0
+      YAML::PP::Schema::Binary v0.43.0
+      YAML::PP::Schema::Catchall v0.43.0
+      YAML::PP::Schema::Core v0.43.0
+      YAML::PP::Schema::Failsafe v0.43.0
+      YAML::PP::Schema::Include v0.43.0
+      YAML::PP::Schema::JSON v0.43.0
+      YAML::PP::Schema::Merge v0.43.0
+      YAML::PP::Schema::Perl v0.43.0
+      YAML::PP::Schema::Tie::IxHash v0.43.0
+      YAML::PP::Schema::YAML1_1 v0.43.0
+      YAML::PP::Type::MergeKey v0.43.0
+      YAML::PP::Writer v0.43.0
+      YAML::PP::Writer::File v0.43.0
+    requirements:
+      B 0
+      B::Deparse 0
+      Carp 0
+      Data::Dumper 0
+      Encode 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      File::Basename 0
+      File::Spec 0
+      Getopt::Long 0
+      MIME::Base64 0
+      Module::Load 0
+      Scalar::Util 1.07
+      Tie::Array 0
+      Tie::Hash 0
+      base 0
+      constant 0
+      overload 0
+      perl 5.008000
+      strict 0
+      warnings 0
+  YAML-Syck-1.47
+    pathname: T/TO/TODDR/YAML-Syck-1.47.tar.gz
+    provides:
+      JSON::Syck 1.47
+      YAML::Dumper::Syck undef
+      YAML::Loader::Syck undef
+      YAML::Syck 1.47
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0
+      perl 5.006
+  YAML-Tiny-1.78
+    pathname: E/ET/ETHER/YAML-Tiny-1.78.tar.gz
+    provides:
+      YAML::Tiny 1.78
+    requirements:
+      B 0
+      Carp 0
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      Fcntl 0
+      Scalar::Util 0
+      perl 5.008001
+      strict 0
+      warnings 0
+  aliased-0.34
+    pathname: E/ET/ETHER/aliased-0.34.tar.gz
+    provides:
+      aliased 0.34
+    requirements:
+      Carp 0
+      Exporter 0
+      Module::Build::Tiny 0.039
+      perl 5.006
+      strict 0
+      warnings 0
+  goto-file-0.005
+    pathname: E/EX/EXODIST/goto-file-0.005.tar.gz
+    provides:
+      goto::file 0.005
+    requirements:
+      ExtUtils::MakeMaker 0
+      Filter::Util::Call 0
+      perl 5.008001
