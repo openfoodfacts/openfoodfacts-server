@@ -213,6 +213,31 @@ foreach my $test_ref (@serving_sizes) {
 	is($product_ref->{serving_quantity_unit}, $test_ref->[2]) or diag Dumper $test_ref;
 }
 
+# Clearing or replacing serving_size with a unitless string must clear stale serving_quantity_unit
+{
+	my $product_ref = {
+		serving_size => "30 g",
+		serving_quantity => 30,
+		serving_quantity_unit => "g",
+	};
+	$product_ref->{serving_size} = "";
+	normalize_product_quantity_and_serving_size($product_ref);
+	is($product_ref->{serving_quantity}, undef);
+	is($product_ref->{serving_quantity_unit}, undef);
+	ok(!exists $product_ref->{serving_quantity_unit});
+
+	$product_ref = {
+		serving_size => "30 g",
+		serving_quantity => 30,
+		serving_quantity_unit => "g",
+	};
+	$product_ref->{serving_size} = "1 cookie";
+	normalize_product_quantity_and_serving_size($product_ref);
+	is($product_ref->{serving_quantity}, undef);
+	is($product_ref->{serving_quantity_unit}, undef);
+	ok(!exists $product_ref->{serving_quantity_unit});
+}
+
 is(get_standard_unit("kg"), "g");
 is(get_standard_unit("g"), "g");
 is(get_standard_unit("l"), "ml");
