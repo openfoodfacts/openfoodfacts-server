@@ -1680,7 +1680,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 	}
 
 	if ($target_lc ne "data") {
-		$attribute_ref->{title} = display_taxonomy_tag($target_lc, "ingredients_analysis", "en:$analysis_tag");
+		# the ingredients_analysis taxonomy name is only "Palm oil"
+		$attribute_ref->{title}
+			= ($analysis_tag eq "palm-oil")
+			? lang_in_other_lc($target_lc, "contains_palm_oil")
+			: display_taxonomy_tag($target_lc, "ingredients_analysis", "en:$analysis_tag");
 	}
 
 	return $attribute_ref;
