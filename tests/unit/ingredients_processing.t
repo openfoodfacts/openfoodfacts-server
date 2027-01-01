@@ -2185,13 +2185,13 @@ my @tests = (
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => 'kartoffel'
 			},
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:unfrozen,en:roasted',
+				'processing' => 'en:unfrozen,en:baked',
 				'text' => 'kartofler'
 			},
 			{
@@ -2563,13 +2563,13 @@ my @tests = (
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => 'potatis'
 			},
 			{
 				'id' => 'en:potato',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:unfrozen,en:roasted',
+				'processing' => 'en:unfrozen,en:baked',
 				'text' => 'potatis'
 			},
 			{
@@ -2668,6 +2668,41 @@ my @tests = (
 		]
 	],
 
+	# French baked (en:baked), as found in ingredients lists
+	[
+		{
+			lc => "fr",
+			ingredients_text =>
+				"aubergines cuites au four, poivron cuit au four, champignons de Paris cuits au four, filet de dinde cuit au four",
+		},
+		[
+			{
+				'id' => 'en:aubergine',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'aubergines'
+			},
+			{
+				'id' => 'en:bell-pepper',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'poivron'
+			},
+			{
+				'id' => 'en:champignon',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'champignons de Paris'
+			},
+			{
+				'id' => 'en:turkey-breast',
+				'is_in_taxonomy' => 1,
+				'processing' => 'en:baked',
+				'text' => 'filet de dinde'
+			}
+		],
+	],
+
 	# Greek
 
 	[
@@ -2679,7 +2714,7 @@ my @tests = (
 			{
 				'id' => 'en:onion',
 				'is_in_taxonomy' => 1,
-				'processing' => 'en:roasted',
+				'processing' => 'en:baked',
 				'text' => "\x{3ba}\x{3c1}\x{3b5}\x{3bc}\x{3bc}\x{3cd}\x{3b4}\x{3b9}"
 			},
 			{
