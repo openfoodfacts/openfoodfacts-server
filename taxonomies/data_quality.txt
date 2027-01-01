@@ -12747,6 +12747,11 @@ description:zh: 这些很可能是基于品牌的Open Beauty Facts产品。可�
 fix_action:en: add_categories
 # show_to:en: moderators
 
+< en: Categories warnings
+en: Detected category from brand - Products
+description:en: Those are likely to be products for Open Products Facts, based on the brand. There might be some false positives. All non-food products should be moved to Open Products Facts by inputting OPF in the Categories field.
+fix_action:en: add_categories
+
 ### Nutrition and Nutri-Score
 
 < en: Data quality warnings
