@@ -10,6 +10,7 @@ use utf8;
 use Test2::V0;
 use Log::Any::Adapter 'TAP', filter => "info";
 
+use ProductOpener::Data qw/get_products_collection/;
 use ProductOpener::Products qw/:all/;
 use ProductOpener::Tags qw/:all/;
 use ProductOpener::PackagerCodes qw/:all/;
@@ -47,6 +48,11 @@ my $import_args_ref = {
 	user_id => "test",
 	csv_file => dirname(__FILE__) . "/inputs/export/products.csv",
 	no_source => 1,
+	# The CSV is the file our own exporter produces (include_images_paths): it carries the
+	# local paths of the image files to import. Those paths live outside the images roots,
+	# so allow local paths for this import, restricted to the directory that holds them.
+	allow_local_image_paths => 1,
+	images_download_dir => dirname(__FILE__) . "/inputs/sample-products-images",
 };
 
 my $stats_ref = import_csv_file($import_args_ref);
@@ -195,5 +201,35 @@ ProductOpener::Test::compare_csv_file_to_expected_results(
 	$exported_csv_file, "${expected_result_dir}/export_nutrition_aggregated_set",
 	$update_expected_results, "csv-export-nutrition-aggregated-set"
 );
+
+# Tags that contain line breaks or tabs must not break the rows of the database export
+
+my $code_with_line_breaks = "3564703999971";
+my $update_result = get_products_collection()->update_one(
+	{code => $code_with_line_breaks},
+	{
+		'$set' => {
+			labels_tags => ["en:organic", "fr:first\nsecond\tthird"],
+			categories_tags => ["en:fats", "fr:fourth\r\nfifth"],
+		}
+	}
+);
+is($update_result->matched_count, 1, "product with line breaks in tags exists");
+
+$script_out = `perl scripts/export_database.pl`;
+
+open(my $database_csv, "<:encoding(UTF-8)", $csv_filename) or die("Could not read $csv_filename: $!\n");
+chomp(my @lines = <$database_csv>);
+close($database_csv);
+
+my @columns = split(/\t/, shift @lines, -1);
+my @broken_lines = grep {scalar(split(/\t/, $_, -1)) != scalar(@columns)} @lines;
+is(\@broken_lines, [], "all rows have as many fields as the header");
+
+my %row;
+@row{@columns} = map {split(/\t/, $_, -1)} grep {/^$code_with_line_breaks\t/} @lines;
+is($row{labels_tags}, "en:organic,fr:first second third", "line breaks and tabs in labels_tags");
+is($row{categories_tags}, "en:fats,fr:fourth fifth", "line breaks in categories_tags");
+is($row{main_category}, "fr:fourth fifth", "line breaks in main_category");
 
 done_testing();

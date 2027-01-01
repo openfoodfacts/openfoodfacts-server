@@ -39,7 +39,7 @@
             "vegetarian" : "yes"
          },
          {
-            "ciqual_food_code" : "13050",
+            "ciqual_food_code" : "13396",
             "ecobalyse_id" : "f489c1d2-d770-4614-9878-f6445a8a937f",
             "ecobalyse_name" : "Pomme, pulpe, crue Origine Inconnue",
             "id" : "en:apple",
@@ -65,28 +65,28 @@
                   "points" : 3,
                   "points_max" : 10,
                   "unit" : "kJ",
-                  "value" : 1326.75
+                  "value" : 1329.25
                },
                {
                   "id" : "sugars",
                   "points" : 15,
                   "points_max" : 15,
                   "unit" : "g",
-                  "value" : 77.38
+                  "value" : 77.62
                },
                {
                   "id" : "saturated_fat",
                   "points" : 0,
                   "points_max" : 10,
                   "unit" : "g",
-                  "value" : 0.01
+                  "value" : 0
                },
                {
                   "id" : "salt",
                   "points" : 0,
                   "points_max" : 20,
                   "unit" : "g",
-                  "value" : 0
+                  "value" : 0.01
                }
             ],
             "positive" : [
@@ -95,7 +95,7 @@
                   "points" : 0,
                   "points_max" : 5,
                   "unit" : "g",
-                  "value" : 0.33
+                  "value" : 0.6
                },
                {
                   "id" : "fruits_vegetables_legumes",

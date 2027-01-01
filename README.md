@@ -77,7 +77,7 @@ Visit the [website](https://world.openfoodfacts.org) for more info.
 - [P1 candidates](https://github.com/openfoodfacts/openfoodfacts-server/issues?q=is%3Aopen%20label%3A%22%F0%9F%8E%AF%20P1%20candidate%22%20)
 <br><br>
 ## How do I get started?
-- Join us on Slack at <https://openfoodfacts.slack.com/> in the channels: `#api`, `#productopener`, `#dev`.
+- Join us on Slack at <https://slack.openfoodfacts.org/> in the channels: `#api`, `#productopener`, `#dev`.
 - Open Food Facts API documentation:
   - [Introduction to the API](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/) and links to the full reference ([source](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/docs/api))
 - Developer documentation:
@@ -86,9 +86,9 @@ Visit the [website](https://world.openfoodfacts.org) for more info.
     - [Server documentation](https://openfoodfacts.github.io/documentation/docs/Product-Opener/)
     - [Developer guide (docker)](./docs/dev/how-to-develop-using-docker.md)
     - [Developer guide (gitpod)](./docs/dev/how-to-use-gitpod.md)
-    - [Configuration](./docs/dev/how-to-quick-start-guide.md#3-optional-review-product-openers-environment)
+    - [Configuration](./docs/dev/how-to-quick-start-guide.md#review-product-openers-environment)
     - [How to run tests](./docs/dev/how-to-write-and-run-tests.md)
-    - [Perl modules documentation (POD)](https://openfoodfacts.github.io/dev/ref-perl/)
+    - [Perl modules documentation (POD)](https://openfoodfacts.github.io/openfoodfacts-server/dev/ref-perl-pod/)
 
 
 **Note:** Documentation follows the [Diátaxis Framework](https://diataxis.fr/).
@@ -113,7 +113,7 @@ You can help translate the Open Food Facts web version and the app at:
 <br><br>
 ## Helping with HTML and CSS
 
-- We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/templates) Product Opener, we use Gulp and NPM, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
+- We have [templatized](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/templates) Product Opener, we use Gulp and npm, but you'll need to run the Product Opener docker to be able to see the result (see the How do I get started? section).
 - The content pages live in https://github.com/openfoodfacts/openfoodfacts-web
 
 ## Increasing the number of products on Open X Facts by working on data imports from public databases or producers
@@ -124,7 +124,7 @@ The content pages live in https://github.com/openfoodfacts/data-imports
 **For most contributors using Docker (recommended):**  
 You don't need to run any npm commands manually! When you run `make up`, a container called `dynamicfront` automatically handles building and watching your frontend assets (CSS, JS, and icons).
 
-For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/explain-frontend-build-scripts.md).
+For more details on how the frontend build system works, see the [Frontend Build Scripts documentation](./docs/dev/explain-frontend-build-scripts.md).
 
 <br><br>
 ## Who do I talk to?

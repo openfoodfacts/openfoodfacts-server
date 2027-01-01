@@ -2,6 +2,10 @@
 stopwords:en: or, of
 stopwords:fr: ou, de, d'
 
+# minor_packaging_part:en: yes - small parts that come with a main container (caps, lids, seals, labels, ties...)
+# and that say little about the main packaging of the product. Inherited by child shapes.
+# Used to select the Ecobalyse packaging entry of a product (EnvironmentalImpact.pm).
+
 # Containers
 
 en: Unknown
@@ -488,6 +492,7 @@ nl: clip, klemmetje
 pt: Atilho, atilhos, presilha, presilhas, fita, fitas, cordão, cordões, atadura, ataduras, fecho, fechos, fexo, feixo, fexos, feixos, fio, fios
 description:fr: Ce qui sert à relier deux ou plusieurs pièces d'un ouvrage ou à le fixer.
 description:nl: Een klein werktuig waarin iets door samendrukken bijeengehouden of vastgezet kan worden
+minor_packaging_part:en: yes
 wikidata:en: Q2002016
 
 < en: fastener
@@ -551,6 +556,7 @@ it: nodo, fiocco
 nl: Knoop, strik
 description:fr: Ce qui sert à lier, à attacher des objets ou des parties ensemble.
 description:nl: Een vastgetrokken lus in garen, draad, koord of touw
+minor_packaging_part:en: yes
 weight:en: light
 
 # fr:Poche / Pochette / Pochon in data from Les Mousquetaires
@@ -654,6 +660,7 @@ fr: Poignée, poignées
 it: maniglia, maniglie
 nl: Handvat, handvaten
 pt: Alça, alças, pega, pegas, manípulo, manípulos
+minor_packaging_part:en: yes
 
 # <en:Bag
 # fr:Sachet à frites cartonné
@@ -734,16 +741,19 @@ en: Tethered cap, attached cap, tethered caps, attached caps
 bg: Прикрепена капачка
 de: Tethered Cap, anhängender Verschluss, fest verbundener Deckel
 fr: Bouchon solidaire, bouchons solidaires, bouchon attaché, bouchons attachés
+minor_packaging_part:en: yes
 
 # fr:Bouchon (non solidaire) / Capsule / Couvercle : in data from Les Mousquetaires
 en: Lid or cap, cap or lid
 fr: Bouchon ou couvercle, Couvercle ou bouchon, Bouchon (non solidaire) / Capsule / Couvercle
 it: Coperchio o tappo, tappo o coperchio
 sv: lock\, kapsyl eller kork
+minor_packaging_part:en: yes
 
 # covering on top of wine bottle caps
 en: overcap, over cap, over capsule
 fr: coiffe, coiffes
+minor_packaging_part:en: yes
 
 < en: Lid or cap
 en: Lid, cover, lids, covers
@@ -1043,6 +1053,7 @@ hu: evőeszközök, evőeszköz
 nl: Bestek
 pt: Talheres, talher
 # suggest:packaging_materials:en: en:plastic, en:wood
+minor_packaging_part:en: yes
 
 < en: Eating utensils
 en: Cutlery
@@ -1293,6 +1304,7 @@ pt: Tampo, tampos
 # image:xx:opercule.svg
 # weight:en:light
 # suggest:packaging_materials:en: en:metal, en:paper, en:cardboard, en:plastic, en:others, en:mix
+minor_packaging_part:en: yes
 
 en: bulk, without packaging, no packaging
 bg: насипно, наливно, без амбалаж
@@ -1363,9 +1375,10 @@ hu: címke, címkék
 nl: Label, labels
 pl: Etykieta, etykiety
 pt: Etiqueta, etiquetas, rótulo, rótulos
-weight:en: light
 # suggest:packaging_materials:en: en:paper, en:cardboard, en:other
 # image:xx:etiquette.svg (label with a string)
+minor_packaging_part:en: yes
+weight:en: light
 
 en: Applicator
 fr: Applicateur
@@ -1398,6 +1411,7 @@ fr: Bandelette, bandelettes, bandes, bande, languette, languettes
 # image:xx:bandelette-metal.svg
 # image:xx:bandelette-plastique.svg
 # image:xx:bandelette-autres.svg
+minor_packaging_part:en: yes
 
 en: Ampoule, ampul, ampule
 bg: Крушка
@@ -1462,19 +1476,21 @@ nl: Spuitbus, spuitbussen
 
 en: neck seal
 fr: Collerette
-wikidata:en: Q61686575
 # image:xx:coiffe-collerette.svg
 # suggest:packaging_materials:en: en:metal, en:plastic
+minor_packaging_part:en: yes
+wikidata:en: Q61686575
 
 # fr:Fermeture rigide / Fermoir / Muselet in data from Les Mousquetaires
 en: Wire cage
 de: Drahtkorb, Agraffe
 fr: Muselet, Fermeture rigide / Fermoir / Muselet
-#goes_with:en:glass bottle
-wikidata:en: Q1061121
 # related_categories:en: en:Champagnes
 # image:xx:muselet-et-plaque.svg
 # suggest:packaging_materials:en: en:metal
+minor_packaging_part:en: yes
+#goes_with:en:glass bottle
+wikidata:en: Q1061121
 
 en: hanger
 bg: закачалка
@@ -1493,6 +1509,7 @@ fr: Cale, Coin, Cornière, calage, cales, chips, croisillons, flocons, frites, c
 # suggest:packaging_materials:en: en:plastic, en:cardboard, en:metal, en:other
 # image:xx:cale-coin-corniere-1.svg (cardboard)
 # image:xx:cale-coin-corniere-2.svg (other)
+minor_packaging_part:en: yes
 
 # close to bottle, but also ampoule is translated to vial by citeo
 < en: Bottle or vial
@@ -1517,6 +1534,7 @@ de: Klemmring, Spannring
 fr: Collier
 # image:xx:collier-plastique.svg
 # suggest:packaging_materials:en: en:plastic
+minor_packaging_part:en: yes
 
 en: wrapper, wrapping
 de: Hülle, Umhüllung
@@ -1551,6 +1569,7 @@ fr: ficelle, ficelles, ruban, rubans
 # image:xx:ficelle-ruban-bande-1.svg (ruban)
 # image:xx:ficelle-ruban-bande-2.svg (ruban)
 # suggest:packaging_materials:en: en:cardboard, en:paper, en:metal, en:others
+minor_packaging_part:en: yes
 
 en: individual dose, Individual capsule
 ar: جرعة فردية، كبسولة فردية

@@ -62,10 +62,13 @@ BEGIN {
 		&init_user
 
 		&is_admin_user
+		&can_delete_product
+		&can_delete_image
 		&create_password_hash
 		&check_password_hash
 		&retrieve_user
 		&retrieve_user_preferences
+		&is_user_preferences_owner
 		&retrieve_user_preference_ids
 		&retrieve_user_preferences_by_email
 		&store_user
@@ -81,6 +84,9 @@ BEGIN {
 		&remove_user_session
 		&remove_all_user_sessions
 		&is_stale_user_session
+
+		&generate_session_cookie
+		&clear_session_cookie
 
 		&generate_token
 
@@ -101,7 +107,7 @@ use ProductOpener::Lang qw/$lc  %Lang lang/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param request_param/;
 use ProductOpener::Orgs
-	qw/add_user_to_org create_org remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
+	qw/add_user_to_org create_org is_user_in_org_group remove_user_from_org retrieve_or_create_org retrieve_org update_last_logged_in_member /;
 use ProductOpener::Products qw/find_and_replace_user_id_in_products/;
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::Brevo qw/add_contact_to_list/;
@@ -222,7 +228,9 @@ sub delete_user ($user_ref) {
 	if (get_oidc_implementation_level() < 2) {
 		# If Keycloak is not the source of truth then delete from PO first
 		my $args_ref = {
-			userid => get_string_id_for_lang("no_language", $user_ref->{userid}),
+			# Keep the user id as it is: remove_user_preferences() needs it to check who owns the preferences file,
+			# and the product edits are stored with this user id
+			userid => $user_ref->{userid},
 			email => $user_ref->{email},
 		};
 
@@ -403,6 +411,68 @@ sub is_admin_user ($user_id) {
 	return ((%admins) and (defined $user_id) and (exists $admins{$user_id}));
 }
 
+=head2 can_delete_product ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id)
+
+Checks if the current user (%User) has permission to delete a product page,
+or to delete or move images of a product (see can_delete_image()).
+
+Admins and moderators can always delete.
+
+On the producers platform (private products), pro moderators can delete,
+and so can members of an organization (the owner is "org-<org_id>"), for products
+of their organization. Users without an organization cannot delete.
+
+=head3 Parameters
+
+=head4 Product object $product_ref (optional)
+
+If passed, members of an organization can only delete it if it is owned by their organization.
+
+=head4 String user ID $user_id (optional, defaults to $User_id)
+
+=head4 String owner ID $owner_id (optional, defaults to $Owner_id)
+
+=head3 Return values
+
+1 if the user can delete the product, 0 otherwise.
+
+=cut
+
+sub can_delete_product ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id) {
+
+	# Admins and moderators can always delete
+	if ((is_admin_user($user_id)) or ($User{moderator})) {
+		return 1;
+	}
+
+	# On the producers platform: pro moderators and members of an organization can delete
+	if ($server_options{private_products}) {
+		if ($User{pro_moderator}) {
+			return 1;
+		}
+		if ((defined $owner_id) and ($owner_id =~ /^org-/)) {
+			if ((defined $product_ref) and (defined $product_ref->{owner}) and ($product_ref->{owner} ne $owner_id)) {
+				return 0;
+			}
+			return 1;
+		}
+	}
+
+	return 0;
+}
+
+=head2 can_delete_image ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id)
+
+Checks if the current user (%User) has permission to delete or move uploaded images of a product.
+
+The rules are the same as for deleting the product itself, see can_delete_product().
+
+=cut
+
+sub can_delete_image ($product_ref = undef, $user_id = $User_id, $owner_id = $Owner_id) {
+	return can_delete_product($product_ref, $user_id, $owner_id);
+}
+
 =head2 check_user_org($user_ref, $new_org)
 
 This method checks a new org entry for a user.
@@ -484,8 +554,11 @@ edit / add / delete
 sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 
 	# Removing the tabs, spaces and white space characters
-	# Assigning 'userid' to 0 -- if userid is not defined
-	$user_ref->{userid} = remove_tags_and_quote(single_param('userid'));
+	# Assigning 'userid' to "" -- if userid is not defined
+	# When editing, keep the user id of the account that was loaded: the form must not change it
+	if ($type eq 'add') {
+		$user_ref->{userid} = remove_tags_and_quote(single_param('userid'));
+	}
 
 	my $spam_reason;
 	# Allow for sending the 'name' & 'email' as a form parameter instead of a HTTP header, as web based apps may not be able to change the header sent by the browser
@@ -651,7 +724,8 @@ sub check_user_form ($request_ref, $type, $user_ref, $errors_ref) {
 		elsif (user_preferences_exists($user_ref->{userid})) {
 			push @{$errors_ref}, $Lang{error_username_not_available}{$lc};
 		}
-		elsif ($user_ref->{userid} !~ /^[a-z0-9]+[a-z0-9\-]*[a-z0-9]+$/) {
+		# No consecutive hyphens: "a--b" would share the preferences file of "a-b"
+		elsif ($user_ref->{userid} !~ /^[a-z0-9]+(-[a-z0-9]+)*$/) {
 			push @{$errors_ref}, $Lang{error_invalid_username}{$lc};
 		}
 		elsif (length($user_ref->{userid}) > 40) {
@@ -753,7 +827,7 @@ sub notify_user_requested_org ($user_ref, $org_created, $request_ref) {
 		my $subject = $1;
 		my $body = $';
 		$body =~ s/^\n+//;
-		send_email_to_producers_admin($subject, $body);
+		send_email_to_producers_admin($subject, $body, $user_ref->{email});
 	}
 	else {
 		send_email_to_producers_admin("Error - broken template: emails/user_new_pro_account_admin_notification.tt.html",
@@ -1193,13 +1267,8 @@ sub generate_session_cookie ($user_id, $user_session) {
 	my $session_ref = {'user_id' => $user_id, 'user_session' => $user_session};
 
 	# generate session cookie
-	my $cookie_ref = {
-		'-name' => $cookie_name,
-		'-value' => $session_ref,
-		'-path' => '/',
-		'-domain' => $cookie_domain,
-		'-samesite' => 'Lax',
-	};
+	my $cookie_ref = session_cookie_options();
+	$cookie_ref->{'-value'} = $session_ref;
 
 	if ($length > 0) {
 		# Set a persistent cookie
@@ -1210,6 +1279,62 @@ sub generate_session_cookie ($user_id, $user_session) {
 		# Set a session cookie
 		$log->debug("setting session cookie") if $log->is_debug();
 	}
+
+	return cookie(%$cookie_ref);
+}
+
+=head2 session_cookie_options( )
+
+Return the attributes shared by every cookie set under the session cookie name: only the value and
+the expiry differ between setting and clearing the cookie. Browsers only overwrite an existing
+cookie when name, domain and path match, so keeping the security attributes in one place is what
+guarantees that the cookie we send to clear a session is accepted as an overwrite.
+
+=head3 Arguments
+
+None.
+
+=head3 Return values
+
+A hash reference of C<CGI::cookie()> attributes.
+
+=cut
+
+sub session_cookie_options() {
+
+	my $options_ref = {
+		'-name' => $cookie_name,
+		'-path' => '/',
+		'-domain' => $cookie_domain,
+		'-samesite' => 'Lax',
+		# The cookie value is the credential itself, so it must not be readable by scripts running
+		# under the cookie domain, and it must not be sent over plaintext HTTP.
+		'-httponly' => 1,
+	};
+	$options_ref->{'-secure'} = 1 if should_use_secure_cookies();
+
+	return $options_ref;
+}
+
+=head2 clear_session_cookie( )
+
+Return a cookie that removes the session cookie, with the same attributes as the cookie it replaces.
+
+=head3 Arguments
+
+None.
+
+=head3 Return values
+
+An expired session cookie.
+
+=cut
+
+sub clear_session_cookie() {
+
+	my $cookie_ref = session_cookie_options();
+	$cookie_ref->{'-value'} = {};
+	$cookie_ref->{'-expires'} = '-1d';
 
 	return cookie(%$cookie_ref);
 }
@@ -1304,9 +1429,94 @@ sub update_user_session_tokens ($user_ref, $user_session, $refresh_token, $refre
 	return 1;
 }
 
-# This just fetches the local data about the user, e.g. sessions. It should not be used if you need access to data
-# that comes from Keycloak, like email, name, locale and country
-sub retrieve_user_preferences ($user_id) {
+=head2 is_user_preferences_owner ($user_id, $user_preferences_ref)
+
+Tells if a user id owns the preferences that were loaded from its preferences file.
+
+The name of a preferences file is a normalized form of the user id (see get_string_id_for_lang()),
+so several user ids can lead to the same file: "a--b", "a.b" and "a-b" all use "a-b.sto".
+The preferences contain sessions and roles (moderator, org...), so they must only be used by the
+user id they were created for, otherwise a user can sign in as another user that shares the same file.
+
+The file belongs to the user id that is stored in it. The case is ignored, because Keycloak stores user ids in lower case.
+When the file does not exist yet, or does not say who owns it, only the user id that is identical to the
+file name can use it, so that the user "a-b" can never be locked out of its own file by "a--b".
+get_string_id_for_lang() keeps the case of app user ids like "yuka.VFpGWk5hQVQr...", so such a user id can also use a file
+named exactly after it.
+
+=head3 Arguments
+
+=head4 String $user_id
+
+=head4 Hash ref $user_preferences_ref - the content of the preferences file, or undef if there is no file
+
+=head3 Return value
+
+1 if $user_id can use the preferences, 0 otherwise (including for an empty user id)
+
+=cut
+
+sub is_user_preferences_owner ($user_id, $user_preferences_ref) {
+	my $normalized_user_id = get_string_id_for_lang("no_language", $user_id);
+	# An empty user id would use the file ".sto"
+	if ($normalized_user_id eq "") {
+		return 0;
+	}
+
+	my $stored_user_id;
+	if (defined $user_preferences_ref) {
+		$stored_user_id = $user_preferences_ref->{userid};
+	}
+
+	my $is_owner;
+	if ((defined $stored_user_id) and ($stored_user_id ne "")) {
+		$is_owner = (lc($stored_user_id) eq lc($user_id));
+	}
+	else {
+		# get_string_id_for_lang() keeps the case of app user ids like "yuka.VFpGWk5hQVQr...", so compare with the user id as is too
+		$is_owner = (($normalized_user_id eq lc($user_id)) or ($normalized_user_id eq $user_id));
+	}
+
+	if (not $is_owner) {
+		$log->warn("the preferences file belongs to another user",
+			{user_id => $user_id, stored_user_id => $stored_user_id})
+			if $log->is_warn();
+		return 0;
+	}
+	return 1;
+}
+
+=head2 is_preferences_file_of_other_user ($user_id)
+
+Reads the preferences file of $user_id, and tells if another user id owns it.
+See is_user_preferences_owner() for the rules.
+
+=head3 Return value
+
+1 if $user_id must not read, write or remove the preferences file, 0 otherwise
+
+=cut
+
+sub is_preferences_file_of_other_user ($user_id) {
+	my $user_preferences_ref = _retrieve_user_preferences_file($user_id);
+	if (is_user_preferences_owner($user_id, $user_preferences_ref)) {
+		return 0;
+	}
+	return 1;
+}
+
+=head2 _retrieve_user_preferences_file ($user_id)
+
+Reads the preferences file whose name is the normalized form of $user_id, without checking who owns it.
+Only for the checks of is_preferences_file_of_other_user(): other code must use retrieve_user_preferences().
+
+=head3 Return value
+
+A hash ref with the content of the file, or undef if there is no file or it cannot be read
+
+=cut
+
+sub _retrieve_user_preferences_file ($user_id) {
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $user_id) . ".sto";
 	my $user_ref;
 	if (-e $user_file) {
@@ -1325,10 +1535,31 @@ sub retrieve_user_preferences ($user_id) {
 	return $user_ref;
 }
 
+# This just fetches the local data about the user, e.g. sessions. It should not be used if you need access to data
+# that comes from Keycloak, like email, name, locale and country
+# Returns undef if there is no file, or if the file belongs to another user id with the same normalized form
+# (see is_user_preferences_owner()), so that no caller can read or change the preferences of another user.
+sub retrieve_user_preferences ($user_id) {
+	my $user_ref = _retrieve_user_preferences_file($user_id);
+	if ((defined $user_ref) and (not is_user_preferences_owner($user_id, $user_ref))) {
+		return;
+	}
+	return $user_ref;
+}
+
 # This fetches the data from Keycloak and merges it into the local data
 # This might take some time so should only be used if you really need all the user information
 sub retrieve_user ($user_id) {
 	my $user_ref = retrieve_user_preferences($user_id);
+	# Refuse an empty user id (Keycloak would answer the search with any user),
+	# and a user id that cannot create its file because another user id with the same normalized form owns it
+	# (retrieve_user_preferences() has already refused to return that file)
+	if (not is_user_preferences_owner($user_id, $user_ref)) {
+		return;
+	}
+	if ((not defined $user_ref) and is_preferences_file_of_other_user($user_id)) {
+		return;
+	}
 	my $keycloak_user_ref;
 	if (get_oidc_implementation_level() > 1) {
 		# Fetch the user from Keycloak once it has become the source of truth
@@ -1376,6 +1607,13 @@ sub retrieve_user_preferences_by_email($email) {
 
 # store user information that is not reflected in Keycloak
 sub store_user_preferences ($user_ref) {
+	# Never write the preferences of a user id over those of another user id that has the same normalized form,
+	# or in the file ".sto" when the user id is empty
+	if (is_preferences_file_of_other_user($user_ref->{userid})) {
+		die(      "refusing to store the preferences of user id '"
+				. ($user_ref->{userid} // "")
+				. "': the user id is empty or the preferences file belongs to another user\n");
+	}
 	my $user_preferences = {%$user_ref};
 	if (get_oidc_implementation_level() > 2) {
 		# Make a shallow clone and delete the PII from the user data once Keycloak has become the master source
@@ -1461,8 +1699,10 @@ sub remove_user_preferences ($user_ref) {
 	my $userid = $user_ref->{userid};
 	my $user_file = "$BASE_DIRS{USERS}/" . get_string_id_for_lang("no_language", $userid) . ".sto";
 
-	# Remove the user file
-	unlink($user_file);
+	# Remove the user file, unless it belongs to another user id with the same normalized form
+	if (not is_preferences_file_of_other_user($userid)) {
+		unlink($user_file);
+	}
 
 	# Remove the e-mail
 	my $oidc_implementation_level = get_oidc_implementation_level();
@@ -1496,12 +1736,13 @@ sub retrieve_user_preference_ids() {
 	my @files = sort(readdir(DH));
 	closedir(DH);
 
-	foreach my $userid (@files) {
-		next if $userid eq "." or $userid eq "..";
-		next if $userid eq 'all';
-		next if $userid eq 'users_emails.sto';
-
-		$userid =~ s/\.sto$//;
+	foreach my $file (@files) {
+		next if $file eq 'users_emails.sto';
+		# Only preferences files: "<user id>.sto". This skips ".", "..", "all",
+		# and "users/.sto" (an empty user id, which may exist as a file or as a directory)
+		next if $file !~ /^(.+)\.sto$/;
+		my $userid = $1;
+		next if not -f "$BASE_DIRS{USERS}/$file";
 		push @userids, $userid;
 	}
 
@@ -1532,14 +1773,43 @@ sub retrieve_user_by_email ($email) {
 }
 
 sub remove_user_by_org_admin ($orgid, $user_id) {
+
 	my $groups_ref = ['admins', 'members', 'pending'];
+
+	# $orgid can be an org id string or an org hashref (see process_user_requested_org()).
+	# Normalize to a comparable org id string.
+	my $target_org_id = ref $orgid eq 'HASH' ? $orgid->{org_id} : $orgid;
+	$target_org_id = get_string_id_for_lang('no_language', $target_org_id) if defined $target_org_id;
+
+	# Only accounts that are in the organization can be removed from it: an admin of an
+	# organization must not be able to strip the organization of an account that belongs to
+	# another one
+	my $is_in_org = builtin::false();
+	foreach my $group_id (@{$groups_ref}) {
+		$is_in_org = builtin::true() if is_user_in_org_group($orgid, $user_id, $group_id);
+	}
+	if (not $is_in_org) {
+		$log->warn('remove_user_by_org_admin - the user is not in the organization',
+			{org_id => $target_org_id, user_id => $user_id})
+			if $log->is_warn();
+		return;
+	}
+
 	remove_user_from_org($orgid, $user_id, $groups_ref);
 
-	# Reset the 'org' field of the user
+	# Only clear the primary org fields if they point at the organization being removed from:
+	# a user pending in A who is a member of B must keep org_id B.
 	my $user_ref = retrieve_user_preferences($user_id);
-	delete $user_ref->{org};
-	delete $user_ref->{org_id};
-	store_user_preferences($user_ref);
+	return if not defined $user_ref;
+	if (    defined $user_ref->{org_id}
+		and defined $target_org_id
+		and $user_ref->{org_id} eq $target_org_id)
+	{
+		delete $user_ref->{org};
+		delete $user_ref->{org_id};
+		store_user_preferences($user_ref);
+	}
+
 	return;
 }
 
@@ -1573,6 +1843,25 @@ sub add_users_to_org_by_admin ($org_id, $email_list) {
 	$log->debug("The list of email ids ", {emails_list => $email_ref}) if $log->is_debug();
 
 	return $email_ref;
+}
+
+=head2 _is_explicit_session_login_request($request_ref)
+
+True when the current CGI script is an explicit login endpoint that should open a lasting
+Product Opener / Keycloak session (auth.pl, login.pl, or session.pl).
+
+Other scripts that accept user_id+password (legacy mobile / API password auth) must only
+authenticate the current request.
+
+=cut
+
+sub _is_explicit_session_login_request ($request_ref) {
+	my $script_name = $request_ref->{script_name} // '';
+	return (
+			   ($script_name eq '/cgi/auth.pl')
+			or ($script_name eq '/cgi/login.pl')
+			or ($script_name eq '/cgi/session.pl')
+	) ? 1 : 0;
 }
 
 sub init_user ($request_ref, $r = undef) {
@@ -1610,14 +1899,7 @@ sub init_user ($request_ref, $r = undef) {
 			remove_user_session(single_param('user_id'), single_param('user_session'));
 		}
 
-		my $session = {};
-		$request_ref->{cookie} = cookie(
-			-name => $cookie_name,
-			-expires => '-1d',
-			-value => $session,
-			-path => '/',
-			-domain => "$cookie_domain"
-		);
+		$request_ref->{cookie} = clear_session_cookie();
 	}
 
 	# User was authenticated via OIDC
@@ -1738,10 +2020,18 @@ sub init_user ($request_ref, $r = undef) {
 				}
 			}
 			else {
+				# Explicit login endpoints (auth.pl / login.pl / session.pl) may create a lasting
+				# session with offline_access. Per-request API auth with user_id+password must not
+				# (#15091).
+				my $persist_session = _is_explicit_session_login_request($request_ref)
+					&& (not defined request_param($request_ref, 'no_log'));
+
 				my (
 					$keycloak_user_ref, $refresh_token, $refresh_expires_at,
 					$access_token, $access_expires_at, $id_token
-				) = password_signin($user_id, encode_utf8(request_param($request_ref, 'password')), $request_ref);
+					)
+					= password_signin($user_id, encode_utf8(request_param($request_ref, 'password')),
+					$request_ref, $persist_session);
 				$user_ref = $keycloak_user_ref;
 
 				# We don't have the right password
@@ -1751,15 +2041,31 @@ sub init_user ($request_ref, $r = undef) {
 					# Trigger an error
 					return "error_bad_login_password";
 				}
-				# We have the right login/password
-				elsif (
-					not defined request_param($request_ref, 'no_log')) # no need to store sessions for internal requests
-				{
-					$user_id = $user_ref->{userid};
+
+				$user_id = $user_ref->{userid};
+
+				if ($persist_session) {
 					$log->info("creating OIDC session") if $log->is_info();
 					open_user_session($user_ref, $refresh_token, $refresh_expires_at,
 						$access_token, $access_expires_at, $id_token, $request_ref);
 					update_external_login_time($user_ref);
+				}
+				else {
+					# Authenticate this request only: no Product Opener session cookie, and revoke
+					# the Keycloak session created by the password grant so Device Activity is clean.
+					# Revocation is best-effort (same as sign-out): retry once on failure, then continue
+					# the request so a transient IdP outage does not reject a valid password.
+					$log->info("password authenticated without persisting session") if $log->is_info();
+					if ($refresh_token) {
+						my $revoked = revoke_token($refresh_token, 'refresh_token');
+						if (not $revoked) {
+							$revoked = revoke_token($refresh_token, 'refresh_token');
+						}
+						if (not $revoked) {
+							$log->warn('failed to revoke Keycloak session after password API auth; continuing request')
+								if $log->is_warn();
+						}
+					}
 				}
 			}
 		}
@@ -1807,14 +2113,7 @@ sub init_user ($request_ref, $r = undef) {
 					$user_id = undef;
 					$user_ref = undef;
 					# Remove the cookie
-					my $session = {};
-					$request_ref->{cookie} = cookie(
-						-name => $cookie_name,
-						-expires => '-1d',
-						-value => $session,
-						-path => '/',
-						-domain => "$cookie_domain"
-					);
+					$request_ref->{cookie} = clear_session_cookie();
 				}
 				else {
 					$log->debug("user identified", {user_id => $user_id, stocked_user_id => $user_ref->{'userid'}})
@@ -1876,28 +2175,14 @@ sub init_user ($request_ref, $r = undef) {
 			}
 			else {
 				# Remove the cookie
-				my $session = {};
-				$request_ref->{cookie} = cookie(
-					-name => $cookie_name,
-					-expires => '-1d',
-					-value => $session,
-					-path => '/',
-					-domain => "$cookie_domain"
-				);
+				$request_ref->{cookie} = clear_session_cookie();
 
 				$user_id = undef;
 			}
 		}
 		else {
 			# Remove the cookie
-			my $session = {};
-			$request_ref->{cookie} = cookie(
-				-name => $cookie_name,
-				-expires => '-1d',
-				-value => $session,
-				-path => '/',
-				-domain => "$cookie_domain"
-			);
+			$request_ref->{cookie} = clear_session_cookie();
 
 			$user_id = undef;
 		}

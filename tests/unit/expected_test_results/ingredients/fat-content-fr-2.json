@@ -1,0 +1,128 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 3.5,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent" : 90,
+         "percent_estimate" : 90,
+         "percent_max" : 90,
+         "percent_min" : 90,
+         "text" : "lait",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 35,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 6.25,
+         "percent_max" : 10,
+         "percent_min" : 2.5,
+         "text" : "lait",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19402",
+         "ecobalyse_proxy_id" : "2cced940-3abf-439d-b2f1-e6241ffb31fd",
+         "ecobalyse_proxy_name" : "Crème fraiche FR -2025-",
+         "fat_percent" : 35,
+         "id" : "en:cream",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 1.875,
+         "percent_max" : 7.5,
+         "percent_min" : 0,
+         "text" : "crème",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_food_code" : "19023",
+         "ecobalyse_proxy_id" : "b757094f-7cb1-58ea-9d3d-b6d7e0e0d471",
+         "ecobalyse_proxy_name" : "Lait de vache FR",
+         "fat_percent" : 3.6,
+         "id" : "en:whole-milk",
+         "is_in_taxonomy" : 1,
+         "origins" : "en:france",
+         "percent_estimate" : 0.9375,
+         "percent_max" : 3.75,
+         "percent_min" : 0,
+         "text" : "lait entier",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "ciqual_proxy_food_code" : "31016",
+         "ecobalyse_id" : "5fc8032f-ca1c-4497-844b-f9213075eab3",
+         "ecobalyse_name" : "Sucre de betterave par défaut -2025-",
+         "id" : "en:sugar",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 0.9375,
+         "percent_max" : 2.5,
+         "percent_min" : 0,
+         "text" : "sucre",
+         "vegan" : "maybe",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:non-vegan" : [
+         "en:milk",
+         "en:milk",
+         "en:cream",
+         "en:whole-milk"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "fr",
+   "ingredients_n" : 5,
+   "ingredients_n_tags" : [
+      "5",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:milk",
+      "en:milk",
+      "en:cream",
+      "en:whole-milk",
+      "en:sugar"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:milk",
+      "en:dairy",
+      "en:cream",
+      "en:whole-milk",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar"
+   ],
+   "ingredients_text" : "lait 90% à 3,5% de MG, lait et crème (35% MG), lait entier (3,6% M.G., origine France), sucre",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 90,
+   "ingredients_with_unspecified_percent_n" : 4,
+   "ingredients_with_unspecified_percent_sum" : 10,
+   "ingredients_without_ciqual_codes" : [],
+   "ingredients_without_ciqual_codes_n" : 0,
+   "ingredients_without_ecobalyse_ids" : [],
+   "ingredients_without_ecobalyse_ids_n" : 0,
+   "known_ingredients_n" : 5,
+   "lc" : "fr",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

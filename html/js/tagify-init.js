@@ -40,10 +40,32 @@ function initializeTagifyInput(el, maximumRecentEntriesPerTag, changeCallback) {
         }
     });
 
+    // Tagify hides the original input and uses a contenteditable element instead.
+    // Clicking its label or the empty border can otherwise focus the wrapper,
+    // leaving keyboard events directed away from the text entry area.
+    function focusTextInput() {
+        input.DOM.input.focus();
+    }
+
+    for (const label of el.labels || []) {
+        label.addEventListener("click", function (event) {
+            // Prevent the label's default action from refocusing the hidden input.
+            event.preventDefault();
+            focusTextInput();
+        });
+    }
+    input.DOM.scope.addEventListener("click", function (event) {
+        // Keep Tagify's own interactions with existing tags and their controls.
+        if (event.target === input.DOM.scope) {
+            focusTextInput();
+        }
+    });
+
     let abortController;
     let debounceTimer;
     const timeoutWait = 300;
     let value = "";
+    let isFocused = false;
 
     // Tags added or edited by the user during this session.
     // They are only added to the tags history when the form is submitted, see addTagsToRecentTags()
@@ -87,6 +109,12 @@ function initializeTagifyInput(el, maximumRecentEntriesPerTag, changeCallback) {
                 }).
                     then((RES) => RES.json()).
                     then(function (json) {
+                        // A taxonomy response can arrive after the field was blurred.
+                        // In that case, updateSuggestions(true) would reopen the dropdown.
+                        if (!isFocused) {
+                            return;
+                        }
+
                         const lc = (/^\w\w:/).exec(value);
                         let whitelist = Object.values(json.matched_synonyms);
                         if (lc) {
@@ -170,11 +198,13 @@ function initializeTagifyInput(el, maximumRecentEntriesPerTag, changeCallback) {
     });
 
     input.on("focus", function () {
+        isFocused = true;
         value = "";
         updateSuggestions(false);
     });
 
     input.on("blur", function () {
+        isFocused = false;
         value = "";
         updateSuggestions(false);
     });

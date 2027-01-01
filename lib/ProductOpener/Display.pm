@@ -71,6 +71,7 @@ BEGIN {
 		&display_product
 		&display_product_api
 		&display_product_history
+		&get_language_neutral_link
 		&get_product_history_revisions
 
 		&get_search_field_path_components
@@ -79,6 +80,7 @@ BEGIN {
 		&search_and_export_products
 		&search_and_graph_products
 		&search_and_map_products
+		&search_permalink
 		&display_recent_changes
 		&display_taxonomy_api
 		&map_of_products
@@ -96,8 +98,13 @@ BEGIN {
 		&count_products
 		&add_params_to_query
 		&add_params_and_filters_to_query
+		&generate_query_cache_key
+
+		&is_valid_search_graph_field
+		&validate_graph_axes
 
 		&process_template
+		&donate_link
 
 		@search_series
 
@@ -124,6 +131,7 @@ BEGIN {
 
 use vars @EXPORT_OK;
 
+use Scalar::Util qw(looks_like_number);
 use ProductOpener::HTTP
 	qw(set_http_response_header write_http_response_headers get_http_request_header extension_and_query_parameters_to_redirect_url redirect_to_url single_param request_param create_user_agent);
 use ProductOpener::Store qw(get_string_id_for_lang retrieve retrieve_object);
@@ -136,15 +144,15 @@ use ProductOpener::Texts qw(%texts);
 use ProductOpener::Lang qw(:all);
 use ProductOpener::Images qw(display_image data_to_display_image add_images_urls_to_product);
 use ProductOpener::Food qw(:all);
+use ProductOpener::Nutrition qw(get_unit_label_for_nutrient);
 use ProductOpener::Ingredients qw(flatten_sub_ingredients);
 use ProductOpener::Products qw(:all);
 use ProductOpener::Missions qw(:all);
 use ProductOpener::MissionsConfig qw(:all);
-use ProductOpener::URL qw(format_subdomain get_owner_pretty_path);
+use ProductOpener::URL qw(format_subdomain get_owner_pretty_path get_producers_platform_url);
 use ProductOpener::Data qw(:all);
 use ProductOpener::Numbers qw/$number_regexp/;
-use ProductOpener::Text
-	qw(escape_char escape_single_quote_and_newlines get_decimal_formatter get_percent_formatter remove_tags_and_quote);
+use ProductOpener::Text qw(escape_char get_decimal_formatter get_percent_formatter remove_tags_and_quote);
 use ProductOpener::Nutriscore qw(%points_thresholds compute_nutriscore_grade);
 use ProductOpener::EnvironmentalScore qw(localize_environmental_score);
 use ProductOpener::Attributes qw(compute_attributes list_attributes);
@@ -307,6 +315,80 @@ $tt = Template->new(
 				return $json_utf8->encode($text);
 			},
 		},
+		# Global template functions (not filters): e.g. [% encode_json(pointers) %]
+		# Filters stringify refs (ARRAY(0x...)), while a function preserves them,
+		# so structures must go through a function. Uses $json (utf8(0))
+		# to return character strings for TT with ENCODING => 'UTF-8'.
+		# Only pure / static subs live here: no per-request state ($request_ref,
+		# $target_lc, time()). Per-process stash values override these globals.
+		VARIABLES => {
+			encode_json => sub ($var) {
+				return $json->encode($var);
+			},
+			# Note: use late-binding wrappers (not \&foo refs) so that mocks
+			# and redefinitions (e.g. in unit tests) are honored at call time.
+			feature_enabled => sub {
+				return feature_enabled(@_);
+			},
+			# escaping quotes for use in javascript or json
+			# using short names to favour readability
+			esq => sub {escape_char(@_, "\'")},    # esq as escape_single_quote_and_newlines
+			edq => sub {escape_char(@_, '"')},    # edq as escape_double_quote
+			display_icon => sub {
+				return display_icon(@_);
+			},
+			display_date_without_time => sub {
+				return display_date_without_time(@_);
+			},
+			display_date_ymd => sub {
+				return display_date_ymd(@_);
+			},
+			display_date_tag => sub {
+				return display_date_tag(@_);
+			},
+			product_url => sub {
+				return product_url(@_);
+			},
+			product_action_url => sub {
+				return product_action_url(@_);
+			},
+			product_name_brand_quantity => sub {
+				return product_name_brand_quantity(@_);
+			},
+			# These closures read the global $lc at call time, same as before.
+			canonicalize_taxonomy_tag_link => sub ($tagtype, $tag) {
+				return canonicalize_taxonomy_tag_link($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tag => sub ($tagtype, $tag) {
+				return display_taxonomy_tag($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tag_name => sub ($tagtype, $tag) {
+				return display_taxonomy_tag_name($lc, $tagtype, $tag);
+			},
+			display_taxonomy_tags_list => sub ($tagtype, $tags_ref) {
+				if (defined $tags_ref) {
+					return join(", ", map {display_taxonomy_tag($lc, $tagtype, $_)} @$tags_ref);
+				}
+				else {
+					return "";
+				}
+			},
+			round => sub ($var) {
+				# Check if $var is defined and is numeric
+				if (defined $var && $var =~ /^-?\d+(\.\d+)?$/) {
+					return sprintf("%.0f", $var);
+				}
+				else {
+					return;
+				}
+			},
+			sprintf => sub ($var1, $var2) {
+				return sprintf($var1, $var2);
+			},
+			uri_escape => sub ($var) {
+				return uri_escape($var);
+			},
+		},
 	}
 );
 
@@ -333,6 +415,20 @@ $images_subdomain = format_subdomain('images');
 
 =head1 FUNCTIONS
 
+=head2 donate_link ( $request_ref )
+
+Returns the donate page URL on the host of the request. On Android, a link to another host of the same domain
+is opened in the app, which cannot show the donate page.
+
+=cut
+
+sub donate_link ($request_ref) {
+	my $link = lang("donate_link");
+	my $formatted_subdomain = $request_ref->{formatted_subdomain};
+	$link =~ s{^https?://[^/]+\.\Q$server_domain\E(?=/)}{$formatted_subdomain} if $formatted_subdomain;
+	return $link;
+}
+
 =head2 process_template ( $template_filename , $template_data_ref , $result_content_ref, $request_ref = {} )
 
 Add some functions and variables needed by many templates and process the template with template toolkit.
@@ -345,9 +441,6 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	my $target_lc = $request_ref->{lc} // $lc;
 	# Add functions and values that are passed to all templates
 
-	# Features for each product type
-	$template_data_ref->{feature_enabled} = \&feature_enabled;
-
 	$template_data_ref->{server_options_private_products} = $server_options{private_products};
 	$template_data_ref->{server_options_producers_platform} = $server_options{producers_platform};
 	$template_data_ref->{producers_platform_url} = $request_ref->{producers_platform_url};
@@ -356,6 +449,7 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{static_subdomain} = $static_subdomain;
 	$template_data_ref->{images_subdomain} = $images_subdomain;
 	$template_data_ref->{formatted_subdomain} = $request_ref->{formatted_subdomain};
+	$template_data_ref->{donate_link} = donate_link($request_ref);
 	(not defined $template_data_ref->{user_id}) and $template_data_ref->{user_id} = $User_id;
 	#12279 TODO: Rather than use %User we should add specific fields so that templates don't assume they can access every single user field
 	(not defined $template_data_ref->{user}) and $template_data_ref->{user} = \%User;
@@ -396,20 +490,9 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{f_lang} = sub ($stringid, $variables_ref) {
 		return f_lang_in_lc($target_lc, $stringid, $variables_ref);
 	};
-	# escaping quotes for use in javascript or json
-	# using short names to favour readability
-	$template_data_ref->{esq} = sub {escape_char(@_, "\'")};    # esq as escape_single_quote_and_newlines
-	$template_data_ref->{edq} = sub {escape_char(@_, '"')};    # edq as escape_double_quote
 	$template_data_ref->{lc} = $lc;
 	$template_data_ref->{cc} //= $request_ref->{cc};
-	$template_data_ref->{display_icon} = \&display_icon;
 	$template_data_ref->{time_t} = time();
-	$template_data_ref->{display_date_without_time} = \&display_date_without_time;
-	$template_data_ref->{display_date_ymd} = \&display_date_ymd;
-	$template_data_ref->{display_date_tag} = \&display_date_tag;
-	$template_data_ref->{product_url} = \&product_url;
-	$template_data_ref->{product_action_url} = \&product_action_url;
-	$template_data_ref->{product_name_brand_quantity} = \&product_name_brand_quantity;
 	$template_data_ref->{has_permission} = sub ($permission) {
 		return has_permission($request_ref, $permission);
 	};
@@ -419,53 +502,6 @@ sub process_template ($template_filename, $template_data_ref, $result_content_re
 	$template_data_ref->{header} = $request_ref->{header};
 	$template_data_ref->{styles} = $request_ref->{styles};
 	$template_data_ref->{bodyabout} = $request_ref->{bodyabout};
-
-	# Return a link to one taxonomy entry in the target language
-	$template_data_ref->{canonicalize_taxonomy_tag_link} = sub ($tagtype, $tag) {
-		return canonicalize_taxonomy_tag_link($lc, $tagtype, $tag);
-	};
-
-	# Display one taxonomy entry in the target language
-	$template_data_ref->{display_taxonomy_tag} = sub ($tagtype, $tag) {
-		return display_taxonomy_tag($lc, $tagtype, $tag);
-	};
-
-	# Display one taxonomy entry in the target language, without language prefix
-	$template_data_ref->{display_taxonomy_tag_name} = sub ($tagtype, $tag) {
-		return display_taxonomy_tag_name($lc, $tagtype, $tag);
-	};
-
-	# Display a list of taxonomy entries in the target language
-	$template_data_ref->{display_taxonomy_tags_list} = sub ($tagtype, $tags_ref) {
-		if (defined $tags_ref) {
-			return join(", ", map {display_taxonomy_tag($lc, $tagtype, $_)} @$tags_ref);
-		}
-		else {
-			return "";
-		}
-	};
-
-	$template_data_ref->{round} = sub ($var) {
-		# Check if $var is defined and is numeric
-		if (defined $var && $var =~ /^-?\d+(\.\d+)?$/) {
-			return sprintf("%.0f", $var);
-		}
-		else {
-			return;
-		}
-	};
-
-	$template_data_ref->{sprintf} = sub ($var1, $var2) {
-		return sprintf($var1, $var2);
-	};
-
-	$template_data_ref->{encode_json} = sub ($var) {
-		return $json->encode($var);
-	};
-
-	$template_data_ref->{uri_escape} = sub ($var) {
-		return uri_escape($var);
-	};
 
 	return ($tt->process($template_filename, $template_data_ref, $result_content_ref));
 }
@@ -769,19 +805,14 @@ sub init_request ($request_ref = {}) {
 	$request_ref->{original_subdomain} = $original_subdomain;
 	$request_ref->{subdomain} = $subdomain;
 	$request_ref->{formatted_subdomain} = format_subdomain($subdomain);
-	my $producers_platform_url = $request_ref->{formatted_subdomain} . '/';
 	my $public_platform_url = $request_ref->{formatted_subdomain} . '/';
 
-	# If we are not already on the producers platform: add .pro
-	if ($producers_platform_url !~ /\.pro\.open/) {
-		$producers_platform_url =~ s/\.open/\.pro\.open/;
-	}
-	# and the contrary for public platform
+	# If we are on the producers platform: remove .pro
 	if ($public_platform_url =~ /\.pro\.open/) {
 		$public_platform_url =~ s/\.pro\.open/\.open/;
 	}
 
-	$request_ref->{producers_platform_url} = $producers_platform_url;
+	$request_ref->{producers_platform_url} = get_producers_platform_url($subdomain);
 	$request_ref->{public_platform_url} = $public_platform_url;
 
 	$log->debug(
@@ -1075,6 +1106,8 @@ sub display_error ($request_ref, $error_message, $status_code) {
 	delete $request_ref->{canon_rel_url};
 	delete $request_ref->{url};
 	delete $request_ref->{current_link};
+	# the language selector of error pages links to the home page of the other languages
+	delete $request_ref->{language_neutral_link};
 
 	my $html = "<p>$error_message</p>";
 	$request_ref->{status_code} = $status_code;
@@ -1531,6 +1564,9 @@ sub display_text_content ($request_ref, $textid, $text_lc, $file) {
 	$request_ref->{content_ref} = \$html;
 	if ($textid ne 'index') {
 		$request_ref->{canon_url} = "/$textid";
+		# text ids are recognized on all language subdomains, and redirected to the translated route
+		# (the home page of the pro platform needs to stay on / to have its product list)
+		$request_ref->{language_neutral_link} = "/$textid" unless $textid eq 'index-pro';
 	}
 
 	display_page($request_ref);
@@ -2352,7 +2388,7 @@ HTML
 			or ($request_ref->{groupby_tagtype} eq 'nova_groups'))
 		{
 
-			my $categories;
+			my @categories;
 			my $series_data;
 			my $colors;
 
@@ -2362,7 +2398,7 @@ HTML
 			if (   ($request_ref->{groupby_tagtype} eq 'nutrition_grades')
 				or ($request_ref->{groupby_tagtype} eq 'nutriscore'))
 			{
-				$categories = "'A','B','C','D','E','" . lang("not_applicable") . "','" . lang("unknown") . "'";
+				@categories = ('A', 'B', 'C', 'D', 'E', lang("not_applicable"), lang("unknown"));
 				$colors = "'#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
 				foreach my $nutrition_grade ('a', 'b', 'c', 'd', 'e', 'not-applicable', 'unknown') {
@@ -2372,7 +2408,7 @@ HTML
 			elsif (($request_ref->{groupby_tagtype} eq 'ecoscore')
 				or ($request_ref->{groupby_tagtype} eq 'environmental_score'))
 			{
-				$categories = "'A+','A','B','C','D','E','F','" . lang("not_applicable") . "','" . lang("unknown") . "'";
+				@categories = ('A+', 'A', 'B', 'C', 'D', 'E', 'F', lang("not_applicable"), lang("unknown"));
 				$colors = "'#1E8F4E','#1E8F4E','#60AC0E','#EEAE0E','#FF6F1E','#DF1F1F','#DF1F1F','#a0a0a0','#a0a0a0'";
 				$series_data = '';
 				foreach
@@ -2382,7 +2418,7 @@ HTML
 				}
 			}
 			elsif ($request_ref->{groupby_tagtype} eq 'nova_groups') {
-				$categories = "'NOVA 1','NOVA 2','NOVA 3','NOVA 4','" . lang("unknown") . "'";
+				@categories = ('NOVA 1', 'NOVA 2', 'NOVA 3', 'NOVA 4', lang("unknown"));
 				$colors = "'#00ff00','#ffff00','#ff6600','#ff0000','#a0a0a0'";
 				$series_data = '';
 				foreach my $nova_group (
@@ -2398,6 +2434,16 @@ HTML
 
 			my $sep = separator_before_colon($lc);
 
+			# Highcharts parses HTML markup in text options, and the chart is embedded in an
+			# inline <script>: encode every dynamic text value for both contexts.
+			my $title_js = _encode_for_highcharts_text($request_ref->{title});
+			my $subtitle_js
+				= _encode_for_highcharts_text(
+				($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+			my $x_title_js = _encode_for_highcharts_text($x_title);
+			my $y_title_js = _encode_for_highcharts_text($y_title);
+			my $categories_js = join(',', map {_encode_for_highcharts_text($_)} @categories);
+
 			my $js = <<JS
 			chart = new Highcharts.Chart({
 				chart: {
@@ -2408,18 +2454,18 @@ HTML
 					enabled: false
 				},
 				title: {
-					text: '$request_ref->{title}'
+					text: $title_js
 				},
 				subtitle: {
-					text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+					text: $subtitle_js
 				},
 				xAxis: {
 					title: {
 						enabled: true,
-						text: '${x_title}'
+						text: $x_title_js
 					},
 					categories: [
-						$categories
+						$categories_js
 					]
 				},
 				colors: [
@@ -2429,7 +2475,7 @@ HTML
 
 					min:0,
 					title: {
-						text: '${y_title}'
+						text: $y_title_js
 					}
 				},
 
@@ -2450,7 +2496,7 @@ HTML
 				},
 				series: [
 					{
-						name: "${y_title}",
+						name: $y_title_js,
 						data: [$series_data]
 					}
 				]
@@ -3104,6 +3150,64 @@ HEADER
 	return;
 }
 
+=head2 _language_neutral_tag_path ($tagtype, $tagid, $tag_prefix)
+
+Return a path for a tag (e.g. /states/en:to-be-completed) that is recognized on all language subdomains:
+the tag type is in English, and the tag id is the canonical tag id (prefixed with its language code for taxonomized tags).
+
+=cut
+
+sub _language_neutral_tag_path ($tagtype, $tagid, $tag_prefix = undef) {
+
+	my $tag_lc = '';
+	if ($tagid =~ /^(\w\w):/) {
+		$tag_lc = "$1:";
+		$tagid = $';
+	}
+	if ($tagid =~ /[^a-zA-Z0-9-]/) {
+		$tagid = URI::Escape::XS::encodeURIComponent($tagid);
+	}
+
+	return "/" . $tag_type_plural{$tagtype}{en} . "/" . ($tag_prefix // '') . $tag_lc . $tagid;
+}
+
+=head2 get_language_neutral_link ($request_ref, $target_lc)
+
+Return a link (path and query parameters, HTML escaped) to the current page that can be used on the subdomain of the $target_lc language,
+so that the language selector can send users to the same page in another language.
+
+The link is set by the functions that display the different types of pages (products, tags, texts..),
+in $request_ref->{language_neutral_link}. The subdomain of the other language then redirects
+to the canonical url of the page in its language.
+
+If the page does not have such a link, or is a text that exists neither in $target_lc nor in English, the home page "/" is returned.
+
+=cut
+
+sub get_language_neutral_link ($request_ref, $target_lc) {
+
+	if (not defined $request_ref->{language_neutral_link}) {
+		return "/";
+	}
+
+	my $textid = $request_ref->{text};
+	if (    (defined $textid)
+		and (not defined $texts{$textid}{$target_lc})
+		and (not defined $texts{$textid}{en}))
+	{
+		return "/";
+	}
+
+	# Do not copy credentials passed in the url to the links
+	local $request_ref->{query_parameters} = join('&',
+		grep {URI::Escape::XS::decodeURIComponent($_) !~ /^(?:user_id|user_session|password)=/}
+			split(/[&;]/, $request_ref->{query_parameters} // ''));
+
+	my $link = $request_ref->{language_neutral_link} . extension_and_query_parameters_to_redirect_url($request_ref);
+
+	return encode_entities($link, '<>&"\'');
+}
+
 =head2 canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref)
 
 This function goes through the tags filters from the request and canonicalizes them.
@@ -3115,6 +3219,8 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 
 	$request_ref->{current_link} = '/facets';
 	$request_ref->{world_current_link} = '/facets';
+	# link to the same page that can be used on another language subdomain (see get_language_neutral_link())
+	$request_ref->{language_neutral_link} = '/facets';
 
 	my $header_meta_noindex = 0;    # Will be set if one of the tags is related to a user
 	my $redirect_to_canonical_url = 0;    # Will be set if one of the tags is not canonical
@@ -3173,6 +3279,9 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 				if $log->is_debug();
 		}
 
+		$request_ref->{language_neutral_link}
+			.= _language_neutral_tag_path($tagtype, $canon_tagid // $new_tagid, $tag_prefix);
+
 		$tag_ref->{canon_tagid} = $canon_tagid;
 		$tag_ref->{new_tagid} = $new_tagid;
 		$tag_ref->{new_tagid_path} = '/facets' . $new_tagid_path;
@@ -3189,11 +3298,12 @@ sub canonicalize_request_tags_and_redirect_to_canonical_url ($request_ref) {
 	if (defined $request_ref->{groupby_tagtype}) {
 		$request_ref->{current_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{$lc};
 		$request_ref->{world_current_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{$lc};
+		$request_ref->{language_neutral_link} .= "/" . $tag_type_plural{$request_ref->{groupby_tagtype}}{en};
 	}
 
 	# If the query contained tags in non-canonical form, redirect to the form with the canonical tags
 	# The redirect is temporary (302), as the canonicalization could change if the corresponding taxonomies change
-	if ($redirect_to_canonical_url) {
+	if ($redirect_to_canonical_url && !defined $request_ref->{api}) {
 		$request_ref->{redirect} = $request_ref->{formatted_subdomain} . $request_ref->{current_link};
 		$request_ref->{redirect} .= extension_and_query_parameters_to_redirect_url($request_ref);
 
@@ -3245,6 +3355,12 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 
 	my $description = "";
 
+	# Fields shown in the additive facts knowledge panel are not repeated here
+	my %fields_in_panel = ();
+	if ($tagtype eq "additives") {
+		%fields_in_panel = (additives_classes => 1, efsa_evaluation => 1, wikipedia => 1);
+	}
+
 	foreach my $field_orig (@{$options{"display_tag_" . $tagtype}}) {
 
 		my $field = $field_orig;
@@ -3256,6 +3372,8 @@ sub generate_description_from_display_tag_options ($tagtype, $tagid, $display_ta
 			$field = $';
 			$array = 1;
 		}
+
+		next if $fields_in_panel{$field};
 
 		# Section title?
 
@@ -3884,7 +4002,6 @@ sub display_tag_page ($request_ref) {
 			}
 		}
 
-		my @markers = ();
 		if ($tagtype eq 'emb_codes') {
 
 			my $city_code = get_city_code($tagid);
@@ -3900,198 +4017,13 @@ sub display_tag_page ($request_ref) {
 					. separator_before_colon($lc) . ": "
 					. display_tag_link('cities', $emb_codes_cities{$city_code}) . "</p>";
 			}
-
-			$log->debug("checking if the canon_tagid is a packager code") if $log->is_debug();
-			if (exists $packager_codes{$canon_tagid}) {
-				$log->debug("packager code found for the canon_tagid", {cc => $packager_codes{$canon_tagid}{cc}})
-					if $log->is_debug();
-
-				# Generate a map if we have coordinates
-				my ($lat, $lng) = get_packager_code_coordinates($canon_tagid);
-				if ((defined $lat) and (defined $lng)) {
-					my @geo = ($lat + 0.0, $lng + 0.0);
-					push @markers, \@geo;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'at') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Österreich)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ch') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{full_address}</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cy') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Cyprus)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'cz') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Czech)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'dk') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Denmark)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'es') {
-					# Razón Social;Provincia/Localidad
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{razon_social}<br>
-$packager_codes{$canon_tagid}{provincia_localidad}
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fi') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{postalcode} $packager_codes{$canon_tagid}{city} (Finland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'fr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{raison_sociale_enseigne_commerciale}<br>
-$packager_codes{$canon_tagid}{adresse} $packager_codes{$canon_tagid}{code_postal} $packager_codes{$canon_tagid}{commune}<br>
-SIRET : $packager_codes{$canon_tagid}{siret} - <a href="$packager_codes{$canon_tagid}{section}">Source</a>
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hr') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{street} $packager_codes{$canon_tagid}{city} $packager_codes{$canon_tagid}{postalcode} (Croatia/Hrvatska)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'hu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Hungary)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'ie') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Ireland)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'it') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address}, $packager_codes{$canon_tagid}{region} (Italy)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'lu') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Luxembourg)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'si') {
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$packager_codes{$canon_tagid}{address} (Slovenija)
-</p>
-HTML
-						;
-				}
-
-				if ($packager_codes{$canon_tagid}{cc} eq 'uk') {
-
-					my $district = '';
-					my $local_authority = '';
-					if ($packager_codes{$canon_tagid}{district} =~ /\w/) {
-						$district = "District: $packager_codes{$canon_tagid}{district}<br>";
-					}
-					if ($packager_codes{$canon_tagid}{local_authority} =~ /\w/) {
-						$local_authority = "Local authority: $packager_codes{$canon_tagid}{local_authority}<br>";
-					}
-					$description .= <<HTML
-<p>$packager_codes{$canon_tagid}{name}<br>
-$district
-$local_authority
-</p>
-HTML
-						;
-					# FSA ratings
-					if (exists $packager_codes{$canon_tagid}{fsa_rating_business_name}) {
-						my $logo = '';
-						my $img = "images/countries/uk/ratings/large/72ppi/"
-							. lc($packager_codes{$canon_tagid}{fsa_rating_key}) . ".jpg";
-						if (-e "$www_root/$img") {
-							$logo = <<HTML
-<img src="/$img" alt="Rating">
-HTML
-								;
-						}
-						$description .= <<HTML
-<div>
-<a href="https://ratings.food.gov.uk/">Food Hygiene Rating</a> from the Food Standards Agency (FSA):
-<p>
-Business name: $packager_codes{$canon_tagid}{fsa_rating_business_name}<br>
-Business type: $packager_codes{$canon_tagid}{fsa_rating_business_type}<br>
-Address: $packager_codes{$canon_tagid}{fsa_rating_address}<br>
-Local authority: $packager_codes{$canon_tagid}{fsa_rating_local_authority}<br>
-Rating: $packager_codes{$canon_tagid}{fsa_rating_value}<br>
-Rating date: $packager_codes{$canon_tagid}{fsa_rating_date}<br>
-</p>
-$logo
-</div>
-HTML
-							;
-					}
-				}
-			}
 		}
 
 		my $map_html;
-		if (((scalar @wikidata_objects) > 0) or ((scalar @markers) > 0)) {
+		if ((scalar @wikidata_objects) > 0) {
 			my $map_template_data_ref = {
 				wikidata => \@wikidata_objects,
-				pointers => \@markers
+				pointers => []
 			};
 			process_template('web/pages/tags_map/map_of_tags.tt.html', $map_template_data_ref, \$map_html, $request_ref)
 				|| ($map_html .= 'template error: ' . $tt->error());
@@ -4268,10 +4200,14 @@ HTML
 				my $tag_ref = {};    # Object to store the knowledge panels
 				my $panels_created
 					= create_tag_knowledge_panels($tag_ref, $lc, $request_ref->{cc}, $knowledge_panels_options_ref,
-					$tagtype, $canon_tagid, $request_ref);
+					$tagtype, $canon_tagid // $new_tagid, $request_ref);
 				if ($panels_created) {
 					$tag_template_data_ref->{tag_panels}
 						= display_knowledge_panel($tag_ref, $tag_ref->{"knowledge_panels_" . $lc}, "root");
+					# panel before the legacy risk block
+					if ($tagtype eq "additives") {
+						$tag_template_data_ref->{tag_panels_first} = 1;
+					}
 				}
 			}
 		}
@@ -4303,12 +4239,13 @@ HTML
 
 	foreach my $tag_ref (@{$request_ref->{tags}}) {
 		if ($tag_ref->{tagtype} eq 'users') {
-			deep_set($request_ref, "body_json", "creator", $tag_ref->{tagid});
+			deep_set($request_ref, "body_json", "creator", $tag_ref->{new_tagid} // $tag_ref->{tagid});
 		}
 		else {
 			my $field_name = $tag_ref->{tagtype} . "_tags";
 			my $current_value = deep_get($request_ref, "body_json", $field_name);
-			my $new_value = ($tag_ref->{tag_prefix} // '') . ($tag_ref->{canon_tagid} // $tag_ref->{tagid});
+			my $new_value = ($tag_ref->{tag_prefix} // '')
+				. ($tag_ref->{canon_tagid} // $tag_ref->{new_tagid} // $tag_ref->{tagid});
 			if ($current_value) {
 				$new_value = $current_value . ',' . $new_value;
 			}
@@ -4405,7 +4342,7 @@ sub get_all_request_params ($request_ref) {
 	my %params = map {$_ => decode("utf8", single_param($_))} multi_param();
 
 	# Add params from the JSON body if any (JSON body overwrites CGI params if there is a conflict)
-	if (defined $request_ref->{body_json}) {
+	if (defined $request_ref->{body_json} && ref($request_ref->{body_json}) eq 'HASH') {
 		@params{keys %{$request_ref->{body_json}}} = values %{$request_ref->{body_json}};
 	}
 
@@ -4934,61 +4871,57 @@ sub add_params_to_query ($params_ref, $query_ref) {
 
 		# Conditions on nutrients
 
-		# e.g. saturated-fat_prepared_serving=<3 , sugars_100g=<=10
-		# 2025/12/1: with the new nutrition schema update, we will remove support for searching nutrients per serving
-		# and we will search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
+		# e.g. sugars_100g=<=10 , or with the operator and the value in the parameter name: sugars_100g<10
+		# 2025/12/1: with the new nutrition schema update, we removed support for searching nutrients per serving
+		# and we search only on the aggregated nutrients set (which may be as sold or prepared, depending on product category)
 
-		elsif ($field =~ /^(.*?)_(100g)$/) {
+		elsif ($field =~ /^(.*?)_100g([<>].*)?$/s) {
 
 			# We can have multiple conditions, separated with a comma
 			# e.g. sugars_100g=>10,<=20
 
 			my $nutrient = $1;
+			my $conditions = $2 // $params_ref->{$field} // '';
 			$nutrient =~ s/_prepared$//
 				;    # Matching against aggregated set, which will be prepared or as sold depending on category
 
-			my $conditions = $params_ref->{$field};
+			# sugars_100g>=10 is received as a parameter named "sugars_100g>" with the value 10
+			if ($conditions =~ /[<>]$/) {
+				$conditions .= '=' . ($params_ref->{$field} // '');
+			}
 
 			$log->debug("add_params_to_query - nutrient conditions", {field => $field, conditions => $conditions})
 				if $log->is_debug();
 
+			my %mongo_operators = (
+				'<' => '$lt',
+				'<=' => '$lte',
+				'>' => '$gt',
+				'>=' => '$gte',
+			);
+			my $mongo_field = "nutrition.aggregated_set.nutrients.$nutrient.value";
+
 			foreach my $condition (split(/,/, $conditions)) {
 
 				# the field value is a number, possibly preceded by <, >, <= or >=
-
-				my $operator;
-				my $value;
-
-				if ($condition =~ /^(<|>|<=|>=)(\d.*)$/) {
-					$operator = $1;
-					$value = $2;
-				}
-				else {
-					$operator = '=';
-					$value = $params_ref->{$field};
-				}
+				# conditions that are not on a number are ignored
+				next if $condition !~ /^(<=|>=|<|>)?\s*(-?\.?\d.*)$/;
+				my ($operator, $value) = ($1, $2 + 0.0);    # + 0.0 to force scalar to be treated as a number
 
 				$log->debug("add_params_to_query - nutrient condition",
 					{field => $field, condition => $condition, operator => $operator, value => $value})
 					if $log->is_debug();
 
-				my %mongo_operators = (
-					'<' => 'lt',
-					'<=' => 'lte',
-					'>' => 'gt',
-					'>=' => 'gte',
-				);
+				my $mongo_condition = defined $operator ? {$mongo_operators{$operator} => $value} : $value;
 
-				if ($operator eq '=') {
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						= $value + 0.0;    # + 0.0 to force scalar to be treated as a number
+				# If there is more than one condition on the same nutrient, we need to use a $and query:
+				# off-query applies only one operator per field
+				if (defined $query_ref->{$mongo_field}) {
+					push @$and, {$mongo_field => $mongo_condition};
+					$query_ref->{"\$and"} = $and;
 				}
 				else {
-					if (not defined $query_ref->{$field}) {
-						$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"} = {};
-					}
-					$query_ref->{"nutrition.aggregated_set.nutrients.$nutrient.value"}
-						{'$' . $mongo_operators{$operator}} = $value + 0.0;
+					$query_ref->{$mongo_field} = $mongo_condition;
 				}
 			}
 		}
@@ -5162,7 +5095,7 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 	{
 
 		if (feature_enabled("popularity")) {
-			$sort_by = 'popularity_key';
+			$sort_by = 'popularity';
 		}
 		else {
 			$sort_by = 'last_modified_t';
@@ -5173,11 +5106,9 @@ sub search_and_display_products ($request_ref, $query_ref, $sort_by, $limit, $pa
 		my $order = 1;
 		my $sort_by_key = $sort_by;
 
-		if ($sort_by eq "popularity") {
+		if ($sort_by eq "popularity" || $sort_by eq "popularity_key") {
 			$sort_by_key = "popularity_key";
-			$order = -1;
-		}
-		elsif ($sort_by eq "popularity_key") {
+			$sort_by = "popularity";
 			$order = -1;
 		}
 		elsif ($sort_by eq "environmental_score_score") {
@@ -6024,7 +5955,106 @@ my %nutrition_grades_colors = (
 # - a direct field like ingredients_n
 # - an indirect field like packagings_materials.all.weight_100g
 
+sub is_valid_search_graph_field ($field) {
+
+	$field //= '';
+
+	# Empty / missing axis is never valid
+	if ($field eq '') {
+		return builtin::false();
+	}
+
+	# Bare "folksonomy" without a property is not valid (form sends
+	# axis_x=folksonomy + axis_x_folksonomy_property=...)
+	if ($field eq 'folksonomy') {
+		return builtin::false();
+	}
+
+	# Folksonomy Engine property, e.g. folksonomy.manufacturer_suggested_retail_price:eu:eur
+	if ($field =~ /^folksonomy\.(.+)$/) {
+		my $property = $1;
+		# Require a non-empty property without whitespace or angle brackets (XSS / injection safety)
+		if (($property ne '') and ($property !~ /[\s<>"']/) and (length($property) <= 300)) {
+			return builtin::true();
+		}
+		return builtin::false();
+	}
+
+	# Allow-listed direct fields
+	if (   ($field =~ /_n$/)
+		or ($field eq "product_quantity")
+		or ($field eq "nova_group")
+		or ($field eq "environmental_score_score")
+		or ($field eq "forest_footprint"))
+	{
+		# Restrict characters to avoid MongoDB dot-notation / operator injection
+		if ($field =~ /^[A-Za-z0-9_-]+$/) {
+			return builtin::true();
+		}
+		return builtin::false();
+	}
+
+	# Packaging fields: packagings_materials.<material>.<subfield>
+	if ($field =~ /^packagings_materials\.([^.]+)\.([^.]+)$/) {
+		my ($material, $subfield) = ($1, $2);
+		if (    ($material =~ /^(all|[A-Za-z0-9_:+-]+)$/)
+			and ($subfield =~ /^(weight|weight_100g|weight_percent)$/))
+		{
+			return builtin::true();
+		}
+		return builtin::false();
+	}
+
+	# Other fields are assumed to be nutrient ids (e.g. "sugars", "saturated-fat").
+	# Nutrient ids only contain lowercase letters, digits and dashes.
+	if ($field =~ /^[a-z0-9-]+$/) {
+		return builtin::true();
+	}
+
+	return builtin::false();
+}
+
+=head2 validate_graph_axes ($graph_ref)
+
+Validate the graph axis parameters before running any MongoDB query or rendering a graph.
+
+Returns a plain-text error message (empty string if valid) so callers can display a
+user-friendly message instead of dying on an empty / invalid field
+(see https://github.com/openfoodfacts/openfoodfacts-server/issues/5607).
+
+Note: the returned string is plain text and may contain translated content.
+Callers must HTML-escape it (e.g. with encode_entities() / escapeHTML())
+before interpolating it into HTML, and use the appropriate escaper for any
+other output context.
+
+=cut
+
+sub validate_graph_axes ($graph_ref) {
+
+	my $axis_x = $graph_ref->{"axis_x"} // '';
+	my $axis_y = $graph_ref->{"axis_y"} // '';
+
+	if (not is_valid_search_graph_field($axis_x)) {
+		my $message = lang("search_graph_missing_axis_x");
+		return $message;
+	}
+
+	# axis_y is optional (histogram when empty or 'products_n'), but must be valid if set
+	if (($axis_y ne '') and ($axis_y ne 'products_n') and (not is_valid_search_graph_field($axis_y))) {
+		my $message = lang("search_graph_invalid_axis_y");
+		return $message;
+	}
+
+	return '';
+}
+
 sub get_search_field_path_components ($field) {
+	$field //= '';
+	# Missing / invalid axis: return an empty path so deep_get() safely returns undef
+	# instead of building a bogus ("nutrition", ..., "", "value") path.
+	if (not is_valid_search_graph_field($field)) {
+		return ();
+	}
 	my @fields;
 	# direct fields
 	if (   ($field =~ /_n$/)
@@ -6079,33 +6109,41 @@ Does not include "per 100g" information (already displayed in the tooltip above 
 
 sub get_search_field_title_and_details ($field) {
 
+	$field //= '';
+
 	my ($title, $unit, $unit2, $allow_decimals) = ('', '', '', '');
+
+	# Missing / invalid axis: return empty details instead of querying taxonomies
+	# with an empty id (see issue #5607).
+	if (not is_valid_search_graph_field($field)) {
+		return ($title, $unit, $unit2, $allow_decimals);
+	}
 
 	if ($field eq 'additives_n') {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("number_of_additives"));
+		$title = lang("number_of_additives");
 	}
 	elsif ($field eq "forest_footprint") {
 		$allow_decimals = "allowDecimals:true,\n";
-		$title = escape_single_quote_and_newlines(lang($field));
+		$title = lang($field);
 	}
 	elsif ($field =~ /_n$/) {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang($field . "_s"));
+		$title = lang($field . "_s");
 	}
 	elsif ($field eq "product_quantity") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("quantity"));
+		$title = lang("quantity");
 		$unit = ' (g)';
 		$unit2 = 'g';
 	}
 	elsif ($field eq "nova_group") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("nova_groups_s"));
+		$title = lang("nova_groups_s");
 	}
 	elsif ($field eq "environmental_score_score") {
 		$allow_decimals = "allowDecimals:false,\n";
-		$title = escape_single_quote_and_newlines(lang("environmental_score_score"));
+		$title = lang("environmental_score_score");
 	}
 	elsif ($field =~ /^packagings_materials\.([^.]+)\.([^.]+)$/) {
 		my $material = $1;
@@ -6133,7 +6171,7 @@ sub get_search_field_title_and_details ($field) {
 	}
 	elsif ($field =~ /^folksonomy\.(.+)$/) {
 		$allow_decimals = "allowDecimals:true,\n";
-		$title = escape_single_quote_and_newlines($1);
+		$title = $1;
 	}
 	else {
 		$title = display_taxonomy_tag($lc, "nutrients", "zz:" . $field);
@@ -6143,6 +6181,30 @@ sub get_search_field_title_and_details ($field) {
 	}
 
 	return ($title, $unit, $unit2, $allow_decimals);
+}
+
+# Escape already encoded JSON/JS that will be embedded in an inline <script> element:
+# "<" is escaped so that "</script>" cannot close the element early.
+sub _escape_inline_js ($encoded) {
+	$encoded =~ s/</\\u003c/g;
+	return $encoded;
+}
+
+# Encode a value as a JavaScript string literal that is also safe to embed in an inline
+# <script> element: JSON encoding escapes quotes, backslashes and control characters, and
+# escaping "<" prevents "</script>" from closing the element early.
+sub _encode_for_inline_js ($value) {
+	return _escape_inline_js($json->encode($value // ''));
+}
+
+# Encode a plain-text label (graph title, axis title, category, series name) for a
+# Highcharts text option that is embedded in an inline <script> element.
+# Highcharts parses HTML markup in text options, so markup characters must be encoded as
+# HTML entities first (otherwise e.g. "fat<salt" is rendered as "fat"). "&" is encoded as
+# well so that a literal input like "&lt;b&gt;" is not turned into markup. JSON encoding
+# then makes the value safe to embed in the inline <script> element.
+sub _encode_for_highcharts_text ($value) {
+	return _encode_for_inline_js(encode_entities($value // '', '<>&"'));
 }
 
 =head2 display_scatter_plot ($graph_ref, $products_ref)
@@ -6174,7 +6236,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 	foreach my $axis ("x", "y") {
 		# Set the titles and details of each axis
-		my $field = $graph_ref->{"axis_" . $axis};
+		my $field = $graph_ref->{"axis_" . $axis} // '';
 		my ($title, $unit, $unit2, $allow_decimals) = get_search_field_title_and_details($field);
 		$axis_details{$axis} = {
 			title => $title,
@@ -6186,7 +6248,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 		# Set the minimum value for the axis (0 in most cases, except for Nutri-Score)
 		$min{$axis} = 0;
 
-		if ($field =~ /^nutrition-score/) {
+		if (($field // '') =~ /^nutrition-score/) {
 			$min{$axis} = -15;
 		}
 
@@ -6203,7 +6265,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 	foreach my $axis ('x', 'y') {
 		# Store the field path components so that we can use them with deep_get() when going through the products
-		my $field = $graph_ref->{"axis_" . $axis};
+		my $field = $graph_ref->{"axis_" . $axis} // '';
 		$fields{$field} = [get_search_field_path_components($field)];
 	}
 
@@ -6217,11 +6279,12 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		foreach my $axis ('x', 'y') {
 
-			my $field = $graph_ref->{"axis_" . $axis};
+			my $field = $graph_ref->{"axis_" . $axis} // '';
 			my $value = deep_get($product_ref, @{$fields{$field}});
 
 			# For nutrients except energy-kcal, convert to the default nutrient unit
-			if ((defined $value) and ($fields{$field}[0] eq "nutrition") and ($field !~ /energy-kcal/)) {
+			if ((defined $value) and (($fields{$field}[0] // '') eq "nutrition") and (($field // '') !~ /energy-kcal/))
+			{
 				$value = g_to_unit($value, (get_property("nutrients", "zz:$field", "unit:en") // 'g'));
 			}
 
@@ -6242,7 +6305,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		# Add values to stats, and set min axis
 		foreach my $axis ('x', 'y') {
-			my $field = $graph_ref->{"axis_" . $axis};
+			my $field = $graph_ref->{"axis_" . $axis} // '';
 			add_product_value_to_stats(\%nutrients, $field, $data{$axis});
 		}
 
@@ -6292,13 +6355,20 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 		$series{$seriesid} = $series{$seriesid} // '';
 
-		$data{product_name} = $product_ref->{product_name};
+		# product_name is inserted into the HTML tooltip (useHTML: true), so markup
+		# characters must be escaped. img is intentional HTML and must stay untouched.
+		$data{product_name}
+			= defined $product_ref->{product_name}
+			? encode_entities($product_ref->{product_name}, '<>&"')
+			: undef;
 		$data{url} = $request_ref->{formatted_subdomain} . product_url($product_ref->{code});
 		$data{img} = display_image($product_ref, "front", $request_ref->{lc}, $thumb_size);
 
 		# create data entry for series
 		defined $series{$seriesid} or $series{$seriesid} = '';
-		$series{$seriesid} .= $json_utf8->encode(\%data) . ',';
+		# the product data (including the product name) is embedded in an inline script:
+		# escape "<" so that a name containing "</script>" cannot close the script element
+		$series{$seriesid} .= _escape_inline_js($json_utf8->encode(\%data)) . ',';
 		# count entries / series
 		defined $series_n{$seriesid} or $series_n{$seriesid} = 0;
 		$series_n{$seriesid}++;
@@ -6308,7 +6378,7 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 
 	foreach my $axis ("x", "y") {
 		# Set the titles and details of each axis
-		my $field = $graph_ref->{"axis_" . $axis};
+		my $field = $graph_ref->{"axis_" . $axis} // '';
 		my ($title, $unit, $unit2, $allow_decimals) = get_search_field_title_and_details($field);
 		$axis_details{$axis} = {
 			title => $title,
@@ -6320,10 +6390,10 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 		# Set the minimum value for the axis (0 in most cases, except for Nutri-Score)
 		$min{$axis} = 0;
 
-		if ($field =~ /^nutrition-score/) {
+		if (($field // '') =~ /^nutrition-score/) {
 			$min{$axis} = -15;
 		}
-		elsif ($field =~ /^folksonomy\./) {
+		elsif (($field // '') =~ /^folksonomy\./) {
 			$min{$axis} = $nutrients{$field}{min} // 0;
 		}
 	}
@@ -6335,10 +6405,11 @@ sub display_scatter_plot ($graph_ref, $products_ref, $request_ref) {
 	if ($graph_ref->{"series_nutrition_grades"}) {
 
 		my $title_text = lang("nutrition_grades_p");
+		my $title_text_js = _encode_for_highcharts_text($title_text);
 		$legend_title = <<JS
 title: {
 style: {"text-align" : "center"},
-text: "$title_text"
+text: $title_text_js
 },
 JS
 			;
@@ -6353,9 +6424,11 @@ JS
 			my $b = $nutrition_grades_colors{$nutrition_grade}{b};
 			my $seriesid = $nutrition_grade;
 			$series_n{$seriesid} //= 0;
+			my $series_name_js = _encode_for_highcharts_text(
+				$title . ' : ' . $series_n{$seriesid} . ' ' . ($Lang{products}{$lc} // ''));
 			$series_data .= <<JS
 {
-	name: '$title : $series_n{$seriesid} $Lang{products}{$lc}',
+	name: $series_name_js,
 	color: 'rgba($r, $g, $b, .9)',
 	turboThreshold : 0,
 	data: [ $series{$seriesid} ]
@@ -6407,9 +6480,11 @@ JS
 			$g = int($g / $matching_series);
 			$b = int($b / $matching_series);    ## no critic (RequireLocalizedPunctuationVars)
 
+			my $series_name_js = _encode_for_highcharts_text(
+				$title . ' : ' . $series_n{$seriesid} . ' ' . ($Lang{products}{$lc} // ''));
 			$series_data .= <<JS
 {
-	name: '$title : $series_n{$seriesid} $Lang{products}{$lc}',
+	name: $series_name_js,
 	color: 'rgba($r, $g, $b, .9)',
 	turboThreshold : 0,
 	data: [ $series{$seriesid} ]
@@ -6427,6 +6502,21 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
+	# User supplied graph title and all other dynamic Highcharts text: Highcharts parses
+	# HTML markup in text options and the chart is embedded in an inline <script>.
+	my $graph_title_js = _encode_for_highcharts_text($graph_ref->{graph_title});
+	my $subtitle_js
+		= _encode_for_highcharts_text(
+		($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+	my $nutrition_data_per_100g_js = _encode_for_highcharts_text($Lang{nutrition_data_per_100g}{$lc});
+	foreach my $axis ("x", "y") {
+		$axis_details{$axis}{axis_title_js}
+			= _encode_for_highcharts_text($axis_details{$axis}{title} . $axis_details{$axis}{unit});
+		$axis_details{$axis}{tooltip_title_js}
+			= _encode_for_highcharts_text($axis_details{$axis}{title} . $sep . ': ');
+		$axis_details{$axis}{unit2_js} = _encode_for_highcharts_text(' ' . $axis_details{$axis}{unit2});
+	}
+
 	my $js = <<JS
         chart = new Highcharts.Chart({
             chart: {
@@ -6439,17 +6529,17 @@ JS
 				enabled: $legend_enabled
 			},
             title: {
-                text: '$graph_ref->{graph_title}'
+                text: $graph_title_js
             },
             subtitle: {
-                text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+                text: $subtitle_js
             },
             xAxis: {
 				$axis_details{x}{allow_decimals}
 				min:$min{x},
                 title: {
                     enabled: true,
-                    text: '$axis_details{x}{title}$axis_details{x}{unit}'
+                    text: $axis_details{x}{axis_title_js}
                 },
                 startOnTick: true,
                 endOnTick: true,
@@ -6459,7 +6549,7 @@ JS
 				$axis_details{y}{allow_decimals}
 				min:$min{y},
                 title: {
-                    text: '$axis_details{y}{title}$axis_details{y}{unit}'
+                    text: $axis_details{y}{axis_title_js}
                 }
             },
             tooltip: {
@@ -6469,9 +6559,9 @@ JS
 				formatter: function() {
                     return '<a href="' + this.point.url + '">' + this.point.product_name + '<br>'
 						+ this.point.img + '</a><br>'
-						+ '$Lang{nutrition_data_per_100g}{$lc} :'
-						+ '<br>$axis_details{x}{title}$sep: '+ this.x + ' $axis_details{x}{unit2}'
-						+ '<br>$axis_details{y}{title}$sep: ' + this.y + ' $axis_details{y}{unit2}';
+						+ $nutrition_data_per_100g_js + ' :'
+						+ '<br>' + $axis_details{x}{tooltip_title_js} + this.x + $axis_details{x}{unit2_js}
+						+ '<br>' + $axis_details{y}{tooltip_title_js} + this.y + $axis_details{y}{unit2_js};
                 }
 			},
 
@@ -6578,7 +6668,7 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 
 	foreach my $axis ("x") {
 		# Set the titles and details of each axis
-		my $field = $graph_ref->{"axis_" . $axis};
+		my $field = $graph_ref->{"axis_" . $axis} // '';
 		my ($title, $unit, $unit2, $allow_decimals) = get_search_field_title_and_details($field);
 		$axis_details{$axis} = {
 			title => $title,
@@ -6590,13 +6680,13 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 		# Set the minimum value for the axis (0 in most cases, except for Nutri-Score)
 		$min{$axis} = 0;
 
-		if ($field =~ /^nutrition-score/) {
+		if (($field // '') =~ /^nutrition-score/) {
 			$min{$axis} = -15;
 		}
 	}
 
 	$axis_details{"y"} = {
-		title => escape_single_quote_and_newlines(lang("number_of_products")),
+		title => lang("number_of_products"),
 		allow_decimals => "allowDecimals:false,\n",
 		unit => '',
 		unit2 => '',
@@ -6611,15 +6701,21 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 	my $min = 10000000000000;
 	my $max = -10000000000000;
 
-	my $field = $graph_ref->{"axis_x"};
+	my $field = $graph_ref->{"axis_x"} // '';
 	my @fields = get_search_field_path_components($field);
+
+	# Invalid / missing axis can happen with crafted URLs even if the form requires axis_x.
+	# Bail out early with an empty string (caller shows the validation message).
+	if (scalar @fields == 0) {
+		return '';
+	}
 
 	foreach my $product_ref (@products) {
 
 		my $value = deep_get($product_ref, @fields);
 
 		# For nutrients except energy-kcal, convert to the default nutrient unit
-		if ((defined $value) and ($fields[0] eq "nutrition") and ($field !~ /energy-kcal/)) {
+		if ((defined $value) and (($fields[0] // '') eq "nutrition") and (($field // '') !~ /energy-kcal/)) {
 			$value = g_to_unit($value, (get_property("nutrients", "zz:$field", "unit:en") // 'g'));
 		}
 
@@ -6722,7 +6818,7 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 	my $categories = '';
 
 	for (my $k = 0; $k < $intervals; $k++) {
-		$categories .= '"' . $intervals[$k][2] . '", ';
+		$categories .= _encode_for_highcharts_text($intervals[$k][2]) . ', ';
 	}
 	$categories =~ s/,\s*$//;
 
@@ -6786,11 +6882,12 @@ sub display_histogram ($graph_ref, $products_ref, $request_ref) {
 		$g = int($g / $matching_series);
 		$b = int($b / $matching_series);    ## no critic (RequireLocalizedPunctuationVars)
 
+		my $series_name_js = _encode_for_highcharts_text($title);
 		$series_data .= <<JS
 			{
-                name: '$title',
+                name: $series_name_js,
 				total: $series_n{$seriesid},
-				shortname: '$title',
+				shortname: $series_name_js,
                 color: 'rgba($r, $g, $b, .9)',
 				turboThreshold : 0,
                 data: [
@@ -6813,6 +6910,17 @@ JS
 
 	my $sep = separator_before_colon($lc);
 
+	# User supplied graph title and all other dynamic Highcharts text: Highcharts parses
+	# HTML markup in text options and the chart is embedded in an inline <script>.
+	my $graph_title_js = _encode_for_highcharts_text($graph_ref->{graph_title});
+	my $subtitle_js
+		= _encode_for_highcharts_text(
+		($Lang{data_source}{$lc} // '') . $sep . ': ' . $request_ref->{formatted_subdomain});
+	my $x_title_js = _encode_for_highcharts_text($axis_details{x}{title});
+	my $x_unit_js = _encode_for_highcharts_text($axis_details{x}{unit});
+	my $x_axis_title_js = _encode_for_highcharts_text($axis_details{x}{title} . $axis_details{x}{unit});
+	my $y_title_js = _encode_for_highcharts_text($axis_details{y}{title});
+
 	my $js = <<JS
         chart = new Highcharts.Chart({
             chart: {
@@ -6826,15 +6934,15 @@ JS
 			}
 			},
             title: {
-                text: '$graph_ref->{graph_title}'
+                text: $graph_title_js
             },
             subtitle: {
-                text: '$Lang{data_source}{$lc}$sep: $request_ref->{formatted_subdomain}'
+                text: $subtitle_js
             },
             xAxis: {
                 title: {
                     enabled: true,
-                    text: '$axis_details{x}{title}$axis_details{x}{unit}'
+                    text: $x_axis_title_js
                 },
 				categories: [
 					$categories
@@ -6845,7 +6953,7 @@ JS
 				$axis_details{y}{allow_decimals}
 				min:0,
                 title: {
-                    text: '$axis_details{y}{title}'
+                    text: $y_title_js
                 },
 				stackLabels: {
                 enabled: true,
@@ -6856,14 +6964,14 @@ JS
             }
             },
         tooltip: {
-            headerFormat: '<b>$axis_details{x}{title} {point.key}</b><br>$axis_details{x}{unit}<table>',
+            headerFormat: '<b>' + $x_title_js + ' {point.key}</b><br>' + $x_unit_js + '<table>',
             pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
                 '<td style="padding:0"><b>{point.y}</b></td></tr>',
             footerFormat: '</table>Total: <b>{point.total}</b>',
             shared: true,
             useHTML: true,
 			formatter: function() {
-            var points='<table class="tip"><caption>$axis_details{x}{title} ' + this.x + '</b><br>$axis_details{x}{unit}</caption><tbody>';
+            var points='<table class="tip"><caption>' + $x_title_js + ' ' + this.x + '</b><br>' + $x_unit_js + '</caption><tbody>';
             //loop each point in this.points
             \$.each(this.points,function(i,point){
                 points+='<tr><th style="color: '+point.series.color+'">'+point.series.name+': </th>'
@@ -7068,6 +7176,18 @@ Options for the graph, set by /cgi/search.pl
 
 sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 
+	# Defense in depth for https://github.com/openfoodfacts/openfoodfacts-server/issues/5607 :
+	# never run a graph query with a missing / invalid axis, return a user-friendly message instead.
+	my $axes_error = validate_graph_axes($graph_ref);
+	if ($axes_error ne '') {
+		my $html = search_permalink($request_ref);
+		# HTML context: escape the message (plain text, may contain translations).
+		# See https://github.com/openfoodfacts/openfoodfacts-server/pull/14731
+		$html .= '<div class="alert-box alert">' . encode_entities($axes_error) . '</div>';
+		$log->warn("invalid graph axis", {graph => $graph_ref}) if $log->is_warn();
+		return $html;
+	}
+
 	add_params_and_filters_to_query($request_ref, $query_ref);
 
 	my $cursor;
@@ -7079,9 +7199,9 @@ sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 	}
 
 	# Limit the fields we retrieve from MongoDB
-	my $fields_ref;
+	my $fields_ref = {};
 
-	if ($graph_ref->{axis_y} ne 'products_n') {
+	if (($graph_ref->{axis_y} // '') ne 'products_n') {
 
 		$fields_ref = {
 			lc => 1,
@@ -7100,17 +7220,20 @@ sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 
 	# Add fields for the axis
 	foreach my $axis ('x', 'y') {
-		my $field = $graph_ref->{"axis_$axis"};
+		my $field = $graph_ref->{"axis_$axis"} // '';
 		# If the field starts with folksonomy. , we will get the values from Folksonomy Engine as they are not in MongoDB
-		next if ($field =~ /^folksonomy\.(.+)$/);
+		next if (($field // '') =~ /^folksonomy\.(.+)$/);
 		# histogram has no axis_y value, or it is 'products_n'
 		next
 			if ($axis eq 'y')
 			and ((not defined $graph_ref->{axis_y})
-			or ($graph_ref->{axis_y} eq '')
-			or ($graph_ref->{axis_y} eq 'products_n'));
+			or (($graph_ref->{axis_y} // '') eq '')
+			or (($graph_ref->{axis_y} // '') eq 'products_n'));
+		# Skip invalid fields (validated above, but be defensive against direct sub calls)
+		next if (not is_valid_search_graph_field($field));
 		# Get the field path components
 		my @fields = get_search_field_path_components($field);
+		next if (scalar @fields == 0);
 		# Convert to dot notation to get the MongoDB field
 		$fields_ref->{join(".", @fields)} = 1;
 	}
@@ -7146,8 +7269,8 @@ sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 	# If one of the axis is a Folksonomy Engine property, get the property values for the products
 	my @folksonomy_properties = ();
 	foreach my $axis ('x', 'y') {
-		my $field = $graph_ref->{"axis_$axis"};
-		if ($field =~ /^folksonomy\.(.+)$/) {
+		my $field = $graph_ref->{"axis_$axis"} // '';
+		if (($field // '') =~ /^folksonomy\.(.+)$/) {
 			my $property = $1;
 			push @folksonomy_properties, $property;
 		}
@@ -7186,14 +7309,12 @@ sub search_and_graph_products ($request_ref, $query_ref, $graph_ref) {
 
 	if ($count > 0) {
 
-		$graph_ref->{graph_title} = escape_single_quote_and_newlines($graph_ref->{graph_title});
-
 		# 1 axis: histogram / bar chart -> axis_y == "product_n" or is empty
 		# 2 axis: scatter plot
 
 		if (   (not defined $graph_ref->{axis_y})
-			or ($graph_ref->{axis_y} eq "")
-			or ($graph_ref->{axis_y} eq 'products_n'))
+			or (($graph_ref->{axis_y} // '') eq "")
+			or (($graph_ref->{axis_y} // '') eq 'products_n'))
 		{
 			$html .= display_histogram($graph_ref, \@products, $request_ref);
 		}
@@ -7234,6 +7355,12 @@ The traceability code
 
 =cut
 
+sub _is_valid_coordinate ($coord, $min, $max) {
+	return 0 unless defined $coord && looks_like_number($coord);
+	return 0 if $coord =~ /^(?:[-+]?inf|nan)$/i;
+	return $coord >= $min && $coord <= $max;
+}
+
 sub get_packager_code_coordinates ($emb_code) {
 
 	my $lat;
@@ -7245,8 +7372,8 @@ sub get_packager_code_coordinates ($emb_code) {
 			# some lat/lng have , for floating point numbers
 			$lat = $emb_code_data{lat};
 			$lng = $emb_code_data{lng};
-			$lat =~ s/,/\./g;
-			$lng =~ s/,/\./g;
+			$lat =~ s/,/\./g if defined $lat;
+			$lng =~ s/,/\./g if defined $lng;
 		}
 		elsif (exists $emb_code_data{fsa_rating_business_geo_lat}) {
 			$lat = $emb_code_data{fsa_rating_business_geo_lat};
@@ -7262,6 +7389,12 @@ sub get_packager_code_coordinates ($emb_code) {
 		}
 	}
 
+	# treat empty or invalid coordinates as missing so fallback to city coordinates can be used
+	if (!_is_valid_coordinate($lat, -90, 90) || !_is_valid_coordinate($lng, -180, 180)) {
+		$lat = undef;
+		$lng = undef;
+	}
+
 	my $city_code = get_city_code($emb_code);
 
 	init_emb_codes() unless %emb_codes_geo;
@@ -7270,17 +7403,16 @@ sub get_packager_code_coordinates ($emb_code) {
 		# some lat/lng have , for floating point numbers
 		$lat = $emb_codes_geo{$city_code}[0];
 		$lng = $emb_codes_geo{$city_code}[1];
-		$lat =~ s/,/\./g;
-		$lng =~ s/,/\./g;
+		$lat =~ s/,/\./g if defined $lat;
+		$lng =~ s/,/\./g if defined $lng;
 	}
 
-	# filter out empty coordinates
-	if ((not defined $lat) or (not defined $lng)) {
+	# filter out empty or invalid coordinates
+	if (!_is_valid_coordinate($lat, -90, 90) || !_is_valid_coordinate($lng, -180, 180)) {
 		return (undef, undef);
 	}
 
 	return ($lat, $lng);
-
 }
 
 # an iterator over a cursor to unify cases between mongodb and external data (like filtered jsonl)
@@ -7318,8 +7450,6 @@ sub map_of_products ($products_iter, $request_ref, $graph_ref) {
 	init_packager_codes();
 	init_geocode_addresses();
 
-	$graph_ref->{graph_title} = escape_single_quote_and_newlines($graph_ref->{graph_title});
-
 	my $matching_products = 0;
 	my $places = 0;
 	my $emb_codes = 0;
@@ -7331,28 +7461,29 @@ sub map_of_products ($products_iter, $request_ref, $graph_ref) {
 	while (my $product_ref = $products_iter->()) {
 		my $url = $request_ref->{formatted_subdomain} . product_url($product_ref->{code});
 
-		my $manufacturing_places = escape_single_quote_and_newlines($product_ref->{"manufacturing_places"});
+		# Plain-text lines for the map popup. Values are JSON-encoded by the
+		# template and rendered with textContent in display-map.js, so no
+		# HTML building or escaping is needed here.
+		my @origins_lines = ();
+
+		my $manufacturing_places = $product_ref->{"manufacturing_places"} // '';
 		$manufacturing_places =~ s/,( )?/, /g;
 		if ($manufacturing_places ne '') {
-			$manufacturing_places
-				= ucfirst(lang("manufacturing_places_p"))
-				. separator_before_colon($lc) . ": "
-				. $manufacturing_places . "<br>";
+			push @origins_lines,
+				ucfirst(lang("manufacturing_places_p")) . separator_before_colon($lc) . ": " . $manufacturing_places;
 		}
 
-		my $origins = escape_single_quote_and_newlines($product_ref->{origins});
+		my $origins = $product_ref->{origins} // '';
 		$origins =~ s/,( )?/, /g;
 		if ($origins ne '') {
-			$origins = ucfirst(lang("origins_p")) . separator_before_colon($lc) . ": " . $origins . "<br>";
+			push @origins_lines, ucfirst(lang("origins_p")) . separator_before_colon($lc) . ": " . $origins;
 		}
-
-		$origins = $manufacturing_places . $origins;
 
 		my $pointer = {
 			product_name => $product_ref->{product_name},
 			brands => $product_ref->{brands},
 			url => $url,
-			origins => $origins,
+			origins => \@origins_lines,
 			img => display_image($product_ref, "front", $request_ref->{lc}, $thumb_size)
 		};
 
@@ -7727,16 +7858,25 @@ sub display_page ($request_ref) {
 		}
 		if (exists $Langs{$olc}) {
 			my $osubdomain = "$request_ref->{cc}-$olc";
+			my $language_neutral_link = get_language_neutral_link($request_ref, $olc);
 			if ($olc eq $country_languages{$request_ref->{cc}}[0]) {
 				$osubdomain = $request_ref->{cc};
 			}
 			if (($olc eq $lc)) {
 				$selected_lang
-					= "<a href=\"" . format_subdomain($osubdomain) . "/\">" . ($Langs{$olc} // $olc) . "</a>\n";
+					= "<a href=\""
+					. format_subdomain($osubdomain)
+					. $language_neutral_link . "\">"
+					. ($Langs{$olc} // $olc)
+					. "</a>\n";
 			}
 			else {
 				$langs
-					.= "<li><a href=\"" . format_subdomain($osubdomain) . "/\">" . ($Langs{$olc} // $olc) . "</a></li>";
+					.= "<li><a href=\""
+					. format_subdomain($osubdomain)
+					. $language_neutral_link . "\">"
+					. ($Langs{$olc} // $olc)
+					. "</a></li>";
 			}
 		}
 	}
@@ -7766,7 +7906,7 @@ sub display_page ($request_ref) {
 	}
 
 	my $image_banner = "";
-	my $link = lang("donate_link");
+	my $link = donate_link($request_ref);
 	my $image;
 	my @banners = qw(independent personal research);
 	my $banner = $banners[time() % @banners];
@@ -8141,7 +8281,7 @@ JS
 	}
 
 	$title = product_name_brand_quantity($product_ref);
-	my $titleid = get_string_id_for_lang($lc, product_name_brand($product_ref));
+	my $titleid = product_titleid($product_ref);
 
 	if (not $title) {
 		$title = $code;
@@ -8154,6 +8294,9 @@ JS
 	$description = sprintf(lang("product_description_$flavor"), $title);
 
 	$request_ref->{canon_url} = product_url($product_ref);
+
+	# A product url without the product name is redirected to the canonical url in the language of the subdomain
+	$request_ref->{language_neutral_link} = "/" . $tag_type_singular{products}{en} . "/" . $code;
 
 	if ($lc eq 'en') {
 		$request_ref->{canon_url} = get_world_subdomain() . product_url($product_ref);
@@ -8178,7 +8321,8 @@ JS
 			or (($titleid eq '') and ((defined $request_ref->{titleid}) and ($request_ref->{titleid} ne ''))))
 		)
 	{
-		$request_ref->{redirect} = $request_ref->{canon_url};
+		# Stay on the current subdomain: in English, canon_url is on the world subdomain
+		$request_ref->{redirect} = product_url($product_ref);
 		$log->debug(
 			"302 redirecting user because titleid is incorrect",
 			{
@@ -8291,7 +8435,8 @@ JS
 
 	$template_data_ref->{title} = $title;
 	$template_data_ref->{code} = $code;
-	$template_data_ref->{user_moderator} = $User{moderator};
+	$template_data_ref->{can_delete} = can_delete_product($product_ref);
+	$template_data_ref->{can_delete_image} = can_delete_image($product_ref);
 
 	# my @fields = qw(generic_name quantity packaging br brands br categories br labels origins br manufacturing_places br emb_codes link purchase_places stores countries);
 	my @fields = @ProductOpener::Config::display_fields;
@@ -8878,7 +9023,7 @@ sub data_to_display_nutrient_levels ($product_ref) {
 	return $result_data_ref;
 }
 
-=head2 data_to_display_nutriscore ($nutriscore_data_ref, $version = "2021" )
+=head2 data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef)
 
 Generates a data structure to display the Nutri-Score.
 
@@ -8888,14 +9033,19 @@ The resulting data structure can be passed to a template to generate HTML or the
 
 =head4 Product reference $product_ref
 
+=head4 Nutri-Score version $version (optional, defaults to "2021")
+
+=head4 Target language code $target_lc (optional, defaults to $lc)
+
 =head3 Return values
 
 Reference to a data structure with needed data to display.
 
 =cut
 
-sub data_to_display_nutriscore ($product_ref, $version = "2021") {
+sub data_to_display_nutriscore ($product_ref, $version = "2021", $target_lc = undef) {
 
+	my $use_lc = $target_lc // $lc // "en";
 	my $result_data_ref = {};
 
 	# Nutri-Score data
@@ -8978,18 +9128,48 @@ sub data_to_display_nutriscore ($product_ref, $version = "2021") {
 
 		# Category without Nutri-Score: baby food, alcoholic beverages etc.
 		if (has_tag($product_ref, "misc", "en:nutriscore-not-applicable")) {
-			push @nutriscore_warnings, lang("nutriscore_not_applicable");
+			my $not_applicable_category = deep_get($product_ref, "nutriscore", $version, "not_applicable_category")
+				// deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
+				// deep_get($product_ref, "nutriscore", ($version eq "2023" ? "2021" : "2023"),
+				"not_applicable_category");
+
+			my $category_name
+				= (defined $not_applicable_category && $not_applicable_category ne "")
+				? display_taxonomy_tag_name($use_lc, "categories", $not_applicable_category)
+				: "";
+
+			if (defined $category_name && $category_name =~ /\S/) {
+				my $warning
+					= f_lang_in_lc($use_lc, "f_nutriscore_not_applicable_for_category", {category => $category_name});
+				$warning = f_lang_in_lc("en", "f_nutriscore_not_applicable_for_category", {category => $category_name})
+					if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = f_lang_in_lc(
+					$use_lc,
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				);
+				$short_desc = f_lang_in_lc(
+					"en",
+					"f_attribute_nutriscore_not_applicable_description",
+					{category => $category_name}
+				) if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+			else {
+				my $warning = lang_in_other_lc($use_lc, "nutriscore_not_applicable");
+				$warning = lang_in_other_lc("en", "nutriscore_not_applicable") if $warning eq "";
+				push @nutriscore_warnings, $warning;
+
+				my $short_desc = lang_in_other_lc($use_lc, "attribute_nutriscore_not_applicable_description_short");
+				$short_desc = lang_in_other_lc("en", "attribute_nutriscore_not_applicable_description_short")
+					if $short_desc eq "";
+				$result_data_ref->{nutriscore_unknown_reason_short} = $short_desc;
+			}
+
 			$result_data_ref->{nutriscore_grade} = "not-applicable";
 			$result_data_ref->{nutriscore_unknown_reason} = "not_applicable";
-			$result_data_ref->{nutriscore_unknown_reason_short} = f_lang(
-				"f_attribute_nutriscore_not_applicable_description",
-				{
-					category => display_taxonomy_tag_name(
-						$lc, "categories",
-						deep_get($product_ref, qw/nutriscore_data nutriscore_not_applicable_for_category/)
-					)
-				}
-			);
 		}
 		else {
 
@@ -9099,6 +9279,8 @@ sub compare_product_nutrition_facts_to_categories ($product_ref, $target_lc, $ta
 		if (defined $categories_stats_ref) {
 
 			foreach my $cid (@{$product_ref->{categories_tags}}) {
+
+				next unless exists_taxonomy_tag('categories', $cid);
 
 				if (    (defined $categories_stats_ref->{$cid})
 					and (defined $categories_stats_ref->{$cid}{stats}))
@@ -9367,20 +9549,24 @@ CSS
 	# Nutrition values are stored in a language independent format (e.g. 1.1 and 1300.366),
 	# so they have to be formatted to use the decimal and thousand separators of the current language.
 	# Values that are not numbers (e.g. "?") are returned unchanged.
-
-	# The formatter rounds to 3 decimals, so values that are close to 0 need more decimals
-	# (very small values can also be stored using the e notation: 7.18e-05)
-	my $decf_small = get_decimal_formatter($lc, 6);
-
+	# Long decimal values (3+ decimal places or scientific notation) are rounded to 1 decimal
+	# when >= 1 (Issue #14035), or to 2 significant fractional digits when < 1.
 	my $format_value = sub ($value) {
 		# accept numbers in the e notation, e.g. 7.18e-05, and reject other values like "?"
 		if (defined($value) and ($value =~ /^[+-]?($number_regexp)(?:[eE][+-]?\d+)?$/)) {
-			my $formatted_value = $decf->format($value);
-			# do not display a value that is not 0 as a 0
-			if (($value != 0) and (($formatted_value =~ /^0\D?$/) or (($value . ' ') =~ /e/))) {
-				return $decf_small->format($value);
+			my $num_str = "$value";
+			my $abs_val = abs($value);
+			if (($abs_val > 0) and (($num_str =~ /\.\d{3,}/) or ($num_str =~ /e/i))) {
+				my $max_decimals = 1;
+				if ($abs_val < 1) {
+					if (sprintf('%e', $abs_val) =~ /e-0*(\d+)$/) {
+						$max_decimals = $1 + 1;
+						$max_decimals = 15 if $max_decimals > 15;
+					}
+				}
+				return get_decimal_formatter($lc, $max_decimals)->format($value);
 			}
-			return $formatted_value;
+			return $decf->format($value);
 		}
 		return $value;
 	};
@@ -9437,6 +9623,8 @@ CSS
 			if (exists_taxonomy_tag("nutrients", "zz:$nid")) {
 				$name = display_taxonomy_tag($lc, "nutrients", "zz:$nid");
 				$unit = get_property("nutrients", "zz:$nid", "unit:en") // 'g';
+				# The taxonomy stores kj in lowercase (used by the API), the SI symbol for kilojoule is kJ
+				$unit eq 'kj' and $unit = 'kJ';
 			}
 
 			my @columns;
@@ -9465,7 +9653,7 @@ CSS
 							$stat_value = $format_value->(g_to_unit($stat_value, $unit));
 						}
 
-						$values = "$stat_value $unit";
+						$values = "$stat_value " . get_unit_label_for_nutrient($nid, $unit);
 					}
 					else {
 						$values = '?';
@@ -9492,7 +9680,7 @@ CSS
 					}
 
 					if (defined $value) {
-						$values = "$value $unit";
+						$values = "$value " . get_unit_label_for_nutrient($nid, $unit);
 					}
 
 					if (   (not defined $value)
@@ -9579,7 +9767,7 @@ CSS
 						$formatted_value = $format_value->($value);
 
 						if (defined $nutrient_set_unit) {
-							$value_unit = "$formatted_value $nutrient_set_unit";
+							$value_unit = "$formatted_value " . get_unit_label_for_nutrient($nid, $nutrient_set_unit);
 						}
 						else {
 							$value_unit = $formatted_value;
