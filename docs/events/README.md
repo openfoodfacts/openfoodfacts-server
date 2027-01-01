@@ -6,4 +6,4 @@ You can preview the schema in VSCode using the [asyncapi-preview](https://market
 
 A pre-build HTML version of the document can be found [here](./openfoodfacts-server.html)
 
-Use `make rebuild_asyncapi` to regenerate the HTML if the schema yaml is changed.
+Use `make build_asyncapi` to regenerate the HTML if the schema yaml is changed.

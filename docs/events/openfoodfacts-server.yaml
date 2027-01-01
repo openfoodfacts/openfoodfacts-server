@@ -16,6 +16,15 @@ operations:
     channel:
       messages:
         $ref: "./messages/product_updated.yaml"
+    description: |
+      Emitted when a product is updated by a contributor
+  "product_updated:bulk":
+    action: send
+    channel:
+      messages:
+        $ref: "./messages/product_updated.yaml"
+    description: |
+      Emitted when a product is updated by a bulk process. Consumers will typically process these messages on a lower priority queue.
   user-registered:
     action: receive
     channel:
