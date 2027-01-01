@@ -239,6 +239,16 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       mod_perl2 2.000014
+  Apophis-1.02
+    pathname: L/LN/LNATION/Apophis-1.02.tar.gz
+    provides:
+      Apophis 1.02
+    requirements:
+      Devel::PPPort 0
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Horus 0.04
+      perl 5.010
   App-CPAN-SBOM-1.04
     pathname: G/GD/GDT/App-CPAN-SBOM-1.04.tar.gz
     provides:
@@ -374,24 +384,25 @@ DISTRIBUTIONS
       strict 0
       utf8 0
       warnings 0
-  CHI-0.63
-    pathname: A/AS/ASB/CHI-0.63.tar.gz
+  CHI-0.7
+    pathname: A/AS/ASB/CHI-0.7.tar.gz
     provides:
-      CHI 0.63
-      CHI::CacheObject 0.63
-      CHI::Driver 0.63
-      CHI::Driver::Base::CacheContainer 0.63
-      CHI::Driver::CacheCache 0.63
-      CHI::Driver::FastMmap 0.63
-      CHI::Driver::File 0.63
-      CHI::Driver::Memory 0.63
-      CHI::Driver::Metacache 0.63
-      CHI::Driver::Null 0.63
-      CHI::Driver::RawMemory 0.63
-      CHI::Driver::Role::HasSubcaches 0.63
-      CHI::Driver::Role::IsSizeAware 0.63
-      CHI::Driver::Role::IsSubcache 0.63
-      CHI::Stats 0.63
+      CHI 0.7
+      CHI::CacheObject 0.7
+      CHI::Driver 0.7
+      CHI::Driver::Base::CacheContainer 0.7
+      CHI::Driver::CacheCache 0.7
+      CHI::Driver::DB_File 0.7
+      CHI::Driver::FastMmap 0.7
+      CHI::Driver::File 0.7
+      CHI::Driver::Memory 0.7
+      CHI::Driver::Metacache 0.7
+      CHI::Driver::Null 0.7
+      CHI::Driver::RawMemory 0.7
+      CHI::Driver::Role::HasSubcaches 0.7
+      CHI::Driver::Role::IsSizeAware 0.7
+      CHI::Driver::Role::IsSubcache 0.7
+      CHI::Stats 0.7
     requirements:
       Carp::Assert 0.20
       Class::Load 0
@@ -439,11 +450,10 @@ DISTRIBUTIONS
       Module::Extract::VERSION 1.123
       PerlIO::gzip 0
       perl 5.020
-  CPANSA-DB-20261214.001
-    pathname: B/BR/BRIANDFOY/CPANSA-DB-20261214.001.tar.gz
+  CPANSA-DB-20261227.001
+    pathname: B/BR/BRIANDFOY/CPANSA-DB-20261227.001.tar.gz
     provides:
-      CPAN::Audit::DB 20261214.001
-      CPANSA::DB 20261214.001
+      CPANSA::DB 20261227.001
     requirements:
       Carp 0
       ExtUtils::MakeMaker 6.64
@@ -516,14 +526,6 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Clone-Choose-0.010
-    pathname: H/HE/HERMES/Clone-Choose-0.010.tar.gz
-    provides:
-      Clone::Choose 0.010
-    requirements:
-      ExtUtils::MakeMaker 0
-      Storable 0
-      perl 5.008001
   Config-Tiny-2.30
     pathname: R/RS/RSAVAGE/Config-Tiny-2.30.tgz
     provides:
@@ -735,6 +737,20 @@ DISTRIBUTIONS
       Test::More 0.88
       Tie::Hash 0
       perl 5.006
+  DBIx-Loop-0.09
+    pathname: L/LN/LNATION/DBIx-Loop-0.09.tar.gz
+    provides:
+      DBIx::Loop 0.09
+      DBIx::Loop::Future 0.09
+      DBIx::Loop::Loop::AnyEvent 0.09
+      DBIx::Loop::Loop::Hyperman 0.09
+      DBIx::Loop::Loop::IOAsync 0.09
+      DBIx::Loop::Loop::Mojo 0.09
+    requirements:
+      DBI 1.600
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.008003
   Data-Compare-1.29
     pathname: D/DC/DCANTRELL/Data-Compare-1.29.tar.gz
     provides:
@@ -1071,6 +1087,15 @@ DISTRIBUTIONS
       base 0
       strict 0
       warnings 0
+  Eshu-0.14
+    pathname: L/LN/LNATION/Eshu-0.14.tar.gz
+    provides:
+      Eshu 0.14
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Getopt::Long 0
+      perl 5.008003
   Excel-Writer-XLSX-1.16
     pathname: J/JM/JMCNAMARA/Excel-Writer-XLSX-1.16.tar.gz
     provides:
@@ -1145,59 +1170,59 @@ DISTRIBUTIONS
       File::Which 0
       List::Util 1.33
       perl 5.006
-  FFI-Platypus-2.17
-    pathname: P/PL/PLICEASE/FFI-Platypus-2.17.tar.gz
+  FFI-Platypus-2.20
+    pathname: P/PL/PLICEASE/FFI-Platypus-2.20.tar.gz
     provides:
-      FFI::Build 2.17
-      FFI::Build::File::Base 2.17
-      FFI::Build::File::C 2.17
-      FFI::Build::File::CXX 2.17
-      FFI::Build::File::Library 2.17
-      FFI::Build::File::Object 2.17
-      FFI::Build::MM 2.17
-      FFI::Build::MM::FBX 2.17
-      FFI::Build::Platform 2.17
-      FFI::Build::Plugin 2.17
+      FFI::Build 2.20
+      FFI::Build::File::Base 2.20
+      FFI::Build::File::C 2.20
+      FFI::Build::File::CXX 2.20
+      FFI::Build::File::Library 2.20
+      FFI::Build::File::Object 2.20
+      FFI::Build::MM 2.20
+      FFI::Build::MM::FBX 2.20
+      FFI::Build::Platform 2.20
+      FFI::Build::Plugin 2.20
       FFI::Build::Plugin::Foo1 undef
       FFI::Build::Plugin::Foo2 undef
-      FFI::Build::PluginData 2.17
-      FFI::Platypus 2.17
-      FFI::Platypus::API 2.17
-      FFI::Platypus::Buffer 2.17
-      FFI::Platypus::Bundle 2.17
-      FFI::Platypus::Closure 2.17
-      FFI::Platypus::ClosureData 2.17
-      FFI::Platypus::Constant 2.17
-      FFI::Platypus::DL 2.17
-      FFI::Platypus::Function 2.17
-      FFI::Platypus::Function::Function 2.17
-      FFI::Platypus::Function::Wrapper 2.17
-      FFI::Platypus::Internal 2.17
-      FFI::Platypus::Lang 2.17
-      FFI::Platypus::Lang::ASM 2.17
-      FFI::Platypus::Lang::C 2.17
-      FFI::Platypus::Lang::Win32 2.17
-      FFI::Platypus::Legacy 2.17
-      FFI::Platypus::Memory 2.17
-      FFI::Platypus::Record 2.17
-      FFI::Platypus::Record::Meta 2.17
-      FFI::Platypus::Record::TieArray 2.17
-      FFI::Platypus::ShareConfig 2.17
-      FFI::Platypus::Type 2.17
-      FFI::Platypus::Type::PointerSizeBuffer 2.17
-      FFI::Platypus::Type::StringArray 2.17
-      FFI::Platypus::Type::StringPointer 2.17
-      FFI::Platypus::Type::WideString 2.17
-      FFI::Platypus::TypeParser 2.17
-      FFI::Platypus::TypeParser::Version0 2.17
-      FFI::Platypus::TypeParser::Version1 2.17
-      FFI::Platypus::TypeParser::Version2 2.17
-      FFI::Platypus::_Interp 2.17
-      FFI::Probe 2.17
-      FFI::Probe::Runner 2.17
-      FFI::Probe::Runner::Builder 2.17
-      FFI::Probe::Runner::Result 2.17
-      FFI::Temp 2.17
+      FFI::Build::PluginData 2.20
+      FFI::Platypus 2.20
+      FFI::Platypus::API 2.20
+      FFI::Platypus::Buffer 2.20
+      FFI::Platypus::Bundle 2.20
+      FFI::Platypus::Closure 2.20
+      FFI::Platypus::ClosureData 2.20
+      FFI::Platypus::Constant 2.20
+      FFI::Platypus::DL 2.20
+      FFI::Platypus::Function 2.20
+      FFI::Platypus::Function::Function 2.20
+      FFI::Platypus::Function::Wrapper 2.20
+      FFI::Platypus::Internal 2.20
+      FFI::Platypus::Lang 2.20
+      FFI::Platypus::Lang::ASM 2.20
+      FFI::Platypus::Lang::C 2.20
+      FFI::Platypus::Lang::Win32 2.20
+      FFI::Platypus::Legacy 2.20
+      FFI::Platypus::Memory 2.20
+      FFI::Platypus::Record 2.20
+      FFI::Platypus::Record::Meta 2.20
+      FFI::Platypus::Record::TieArray 2.20
+      FFI::Platypus::ShareConfig 2.20
+      FFI::Platypus::Type 2.20
+      FFI::Platypus::Type::PointerSizeBuffer 2.20
+      FFI::Platypus::Type::StringArray 2.20
+      FFI::Platypus::Type::StringPointer 2.20
+      FFI::Platypus::Type::WideString 2.20
+      FFI::Platypus::TypeParser 2.20
+      FFI::Platypus::TypeParser::Version0 2.20
+      FFI::Platypus::TypeParser::Version1 2.20
+      FFI::Platypus::TypeParser::Version2 2.20
+      FFI::Platypus::_Interp 2.20
+      FFI::Probe 2.20
+      FFI::Probe::Runner 2.20
+      FFI::Probe::Runner::Builder 2.20
+      FFI::Probe::Runner::Result 2.20
+      FFI::Temp 2.20
     requirements:
       Capture::Tiny 0
       ExtUtils::CBuilder 0
@@ -1212,6 +1237,25 @@ DISTRIBUTIONS
       constant 1.32
       parent 0
       perl 5.008004
+  Fetch-0.31
+    pathname: L/LN/LNATION/Fetch-0.31.tar.gz
+    provides:
+      Fetch 0.31
+      Fetch::CookieJar 0.31
+      Fetch::Future 0.31
+      Fetch::Headers 0.31
+      Fetch::Loop 0.31
+      Fetch::Loop::AnyEvent 0.31
+      Fetch::Loop::Hyperman 0.31
+      Fetch::Loop::IOAsync 0.31
+      Fetch::Loop::Standalone 0.31
+      Fetch::Response 0.31
+      Fetch::WebSocket 0.31
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      File::Raw::JSON 0.05
+      perl 5.008003
   File-Next-1.18
     pathname: P/PE/PETDANCE/File-Next-1.18.tar.gz
     provides:
@@ -1222,6 +1266,40 @@ DISTRIBUTIONS
       File::Spec 0
       File::Temp 0.22
       Test::More 0.88
+  File-Raw-0.19
+    pathname: L/LN/LNATION/File-Raw-0.19.tar.gz
+    provides:
+      File::Raw 0.19
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.008003
+  File-Raw-JSON-0.09
+    pathname: L/LN/LNATION/File-Raw-JSON-0.09.tar.gz
+    provides:
+      File::Raw::JSON 0.09
+      File::Raw::JSON::Boolean 0.01
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      File::Raw 0.15
+      Tie::OrderedHash 0.05
+      perl 5.010000
+  File-Raw-XML-0.04
+    pathname: L/LN/LNATION/File-Raw-XML-0.04.tar.gz
+    provides:
+      File::Raw::XML 0.04
+      File::Raw::XML::Attr undef
+      File::Raw::XML::Document undef
+      File::Raw::XML::Namespace undef
+      File::Raw::XML::Node undef
+      File::Raw::XML::Reader undef
+      File::Raw::XML::XPath undef
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      File::Raw 0.18
+      perl 5.010000
   File-Tail-1.3
     pathname: M/MG/MGRABNAR/File-Tail-1.3.tar.gz
     provides:
@@ -1265,6 +1343,14 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.008001
+  Frozen-0.09
+    pathname: L/LN/LNATION/Frozen-0.09.tar.gz
+    provides:
+      Frozen 0.09
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.010
   Furl-3.17
     pathname: T/TO/TOKUHIROM/Furl-3.17.tar.gz
     provides:
@@ -1443,15 +1529,6 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 6.36
       Test::More 0.96
-  Hash-Merge-0.302
-    pathname: H/HE/HERMES/Hash-Merge-0.302.tar.gz
-    provides:
-      Hash::Merge 0.302
-    requirements:
-      Clone::Choose 0.008
-      ExtUtils::MakeMaker 6.64
-      Scalar::Util 0
-      perl 5.008001
   Hash-MoreUtils-0.06
     pathname: R/RE/REHSACK/Hash-MoreUtils-0.06.tar.gz
     provides:
@@ -1483,6 +1560,31 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       Test::Simple 0.45
+  Horus-1.00
+    pathname: L/LN/LNATION/Horus-1.00.tar.gz
+    provides:
+      Horus 1.00
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008003
+  Hyperman-0.74
+    pathname: L/LN/LNATION/Hyperman-0.74.tar.gz
+    provides:
+      Hyperman 0.74
+      Hyperman::Event::Epoll 0.74
+      Hyperman::Event::IOUring 0.74
+      Hyperman::Event::Kqueue 0.74
+      Hyperman::Event::Poll 0.74
+      Hyperman::Future 0.74
+      Hyperman::Loop 0.74
+      Hyperman::Writer 0.74
+      Plack::Handler::Hyperman 0.74
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Frozen 0.07
+      Shared::Arena 0.16
+      perl 5.010000
   IO-Capture-0.05
     pathname: R/RE/REYNOLDS/IO-Capture-0.05.tar.gz
     provides:
@@ -1678,6 +1780,18 @@ DISTRIBUTIONS
       Carp 0
       ExtUtils::MakeMaker 0
       perl 5.008009
+  JSON-Schema-Fast-0.10
+    pathname: L/LN/LNATION/JSON-Schema-Fast-0.10.tar.gz
+    provides:
+      JSON::Schema::Fast 0.10
+      JSON::Schema::Fast::Compiled 0.10
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Fetch 0.08
+      File::Raw::JSON 0.07
+      Object::Proto 0
+      perl 5.008003
   JSON-Validator-5.19
     pathname: J/JH/JHTHORSEN/JSON-Validator-5.19.tar.gz
     provides:
@@ -2004,6 +2118,16 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 6.42
       Test::More 0
       perl 5.005
+  Markdown-Simple-0.23
+    pathname: L/LN/LNATION/Markdown-Simple-0.23.tar.gz
+    provides:
+      Markdown::Simple 0.23
+    requirements:
+      Devel::CheckLib 0
+      Eshu 0.10
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.006
   Meta-Builder-0.004
     pathname: E/EX/EXODIST/Meta-Builder-0.004.tar.gz
     provides:
@@ -2123,33 +2247,24 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Mojo-Pg-5.01
-    pathname: S/SR/SRI/Mojo-Pg-5.01.tar.gz
+  Mojo-Pg-5.02
+    pathname: S/SR/SRI/Mojo-Pg-5.02.tar.gz
     provides:
-      Mojo::Pg 5.01
+      Mojo::Pg 5.02
       Mojo::Pg::Database undef
       Mojo::Pg::Migrations undef
       Mojo::Pg::PubSub undef
       Mojo::Pg::Results undef
+      Mojo::Pg::Subscription undef
       Mojo::Pg::Transaction undef
     requirements:
       DBD::Pg 3.007004
       ExtUtils::MakeMaker 0
-      Mojo::SQL 0.01
       Mojolicious 8.50
-      SQL::Abstract::Pg 1.01
+      SQL::Abstract::XS 1.00
       perl 5.020
-  Mojo-SQL-0.02
-    pathname: S/SR/SRI/Mojo-SQL-0.02.tar.gz
-    provides:
-      Mojo::SQL 0.02
-      Mojo::SQL::Statement undef
-    requirements:
-      ExtUtils::MakeMaker 0
-      Mojolicious 9.41
-      perl 5.020
-  Mojolicious-9.55
-    pathname: S/SR/SRI/Mojolicious-9.55.tar.gz
+  Mojolicious-9.57
+    pathname: S/SR/SRI/Mojolicious-9.57.tar.gz
     provides:
       Mojo undef
       Mojo::Asset undef
@@ -2219,7 +2334,7 @@ DISTRIBUTIONS
       Mojo::UserAgent::Transactor undef
       Mojo::Util undef
       Mojo::WebSocket undef
-      Mojolicious 9.55
+      Mojolicious 9.57
       Mojolicious::Command undef
       Mojolicious::Command::Author::cpanify undef
       Mojolicious::Command::Author::generate undef
@@ -3048,6 +3163,28 @@ DISTRIBUTIONS
       Test::MockObject 0
       Test::More 0
       perl 5.008001
+  Object-Proto-1.07
+    pathname: L/LN/LNATION/Object-Proto-1.07.tar.gz
+    provides:
+      Object::Proto 1.07
+    requirements:
+      ExtUtils::Depends 0
+      ExtUtils::MakeMaker 0
+      perl 5.010000
+  Open-API-0.15
+    pathname: L/LN/LNATION/Open-API-0.15.tar.gz
+    provides:
+      Open::API 0.15
+      Open::API::Client 0.13
+      Open::API::Plack 0.13
+      Open::API::UI 0.13
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Fetch 0.23
+      File::Raw::JSON 0.07
+      JSON::Schema::Fast 0.09
+      perl 5.008003
   POSIX-strftime-Compiler-0.46
     pathname: K/KA/KAZEBURO/POSIX-strftime-Compiler-0.46.tar.gz
     provides:
@@ -3059,101 +3196,101 @@ DISTRIBUTIONS
       POSIX 0
       Time::Local 0
       perl 5.008001
-  PPI-1.297
-    pathname: M/MI/MITHALDU/PPI-1.297.tar.gz
+  PPI-1.298
+    pathname: M/MI/MITHALDU/PPI-1.298.tar.gz
     provides:
-      PPI 1.297
-      PPI::Cache 1.297
-      PPI::Document 1.297
-      PPI::Document::File 1.297
-      PPI::Document::Fragment 1.297
-      PPI::Document::Normalized 1.297
-      PPI::Dumper 1.297
-      PPI::Element 1.297
-      PPI::Exception 1.297
-      PPI::Exception::ParserRejection 1.297
-      PPI::Find 1.297
-      PPI::Lexer 1.297
-      PPI::Node 1.297
-      PPI::Normal 1.297
-      PPI::Normal::Standard 1.297
-      PPI::Singletons 1.297
-      PPI::Statement 1.297
-      PPI::Statement::Break 1.297
-      PPI::Statement::Compound 1.297
-      PPI::Statement::Data 1.297
-      PPI::Statement::End 1.297
-      PPI::Statement::Expression 1.297
-      PPI::Statement::Given 1.297
-      PPI::Statement::Include 1.297
-      PPI::Statement::Include::Perl6 1.297
-      PPI::Statement::Null 1.297
-      PPI::Statement::Package 1.297
-      PPI::Statement::Scheduled 1.297
-      PPI::Statement::Sub 1.297
-      PPI::Statement::Unknown 1.297
-      PPI::Statement::UnmatchedBrace 1.297
-      PPI::Statement::Variable 1.297
-      PPI::Statement::When 1.297
-      PPI::Structure 1.297
-      PPI::Structure::Block 1.297
-      PPI::Structure::Condition 1.297
-      PPI::Structure::Constructor 1.297
-      PPI::Structure::For 1.297
-      PPI::Structure::Given 1.297
-      PPI::Structure::List 1.297
-      PPI::Structure::Signature 1.297
-      PPI::Structure::Subscript 1.297
-      PPI::Structure::Unknown 1.297
-      PPI::Structure::When 1.297
-      PPI::Token 1.297
-      PPI::Token::ArrayIndex 1.297
-      PPI::Token::Attribute 1.297
-      PPI::Token::BOM 1.297
-      PPI::Token::Cast 1.297
-      PPI::Token::Comment 1.297
-      PPI::Token::DashedWord 1.297
-      PPI::Token::Data 1.297
-      PPI::Token::End 1.297
-      PPI::Token::HereDoc 1.297
-      PPI::Token::Label 1.297
-      PPI::Token::Magic 1.297
-      PPI::Token::Number 1.297
-      PPI::Token::Number::Binary 1.297
-      PPI::Token::Number::Exp 1.297
-      PPI::Token::Number::Float 1.297
-      PPI::Token::Number::Hex 1.297
-      PPI::Token::Number::Octal 1.297
-      PPI::Token::Number::Version 1.297
-      PPI::Token::Operator 1.297
-      PPI::Token::Pod 1.297
-      PPI::Token::Prototype 1.297
-      PPI::Token::Quote 1.297
-      PPI::Token::Quote::Double 1.297
-      PPI::Token::Quote::Interpolate 1.297
-      PPI::Token::Quote::Literal 1.297
-      PPI::Token::Quote::Single 1.297
-      PPI::Token::QuoteLike 1.297
-      PPI::Token::QuoteLike::Backtick 1.297
-      PPI::Token::QuoteLike::Command 1.297
-      PPI::Token::QuoteLike::Readline 1.297
-      PPI::Token::QuoteLike::Regexp 1.297
-      PPI::Token::QuoteLike::Words 1.297
-      PPI::Token::Regexp 1.297
-      PPI::Token::Regexp::Match 1.297
-      PPI::Token::Regexp::Substitute 1.297
-      PPI::Token::Regexp::Transliterate 1.297
-      PPI::Token::Separator 1.297
-      PPI::Token::Structure 1.297
-      PPI::Token::Symbol 1.297
-      PPI::Token::Unknown 1.297
-      PPI::Token::Whitespace 1.297
-      PPI::Token::Word 1.297
-      PPI::Tokenizer 1.297
-      PPI::Transform 1.297
-      PPI::Transform::UpdateCopyright 1.297
-      PPI::Util 1.297
-      PPI::XSAccessor 1.297
+      PPI 1.298
+      PPI::Cache 1.298
+      PPI::Document 1.298
+      PPI::Document::File 1.298
+      PPI::Document::Fragment 1.298
+      PPI::Document::Normalized 1.298
+      PPI::Dumper 1.298
+      PPI::Element 1.298
+      PPI::Exception 1.298
+      PPI::Exception::ParserRejection 1.298
+      PPI::Find 1.298
+      PPI::Lexer 1.298
+      PPI::Node 1.298
+      PPI::Normal 1.298
+      PPI::Normal::Standard 1.298
+      PPI::Singletons 1.298
+      PPI::Statement 1.298
+      PPI::Statement::Break 1.298
+      PPI::Statement::Compound 1.298
+      PPI::Statement::Data 1.298
+      PPI::Statement::End 1.298
+      PPI::Statement::Expression 1.298
+      PPI::Statement::Given 1.298
+      PPI::Statement::Include 1.298
+      PPI::Statement::Include::Perl6 1.298
+      PPI::Statement::Null 1.298
+      PPI::Statement::Package 1.298
+      PPI::Statement::Scheduled 1.298
+      PPI::Statement::Sub 1.298
+      PPI::Statement::Unknown 1.298
+      PPI::Statement::UnmatchedBrace 1.298
+      PPI::Statement::Variable 1.298
+      PPI::Statement::When 1.298
+      PPI::Structure 1.298
+      PPI::Structure::Block 1.298
+      PPI::Structure::Condition 1.298
+      PPI::Structure::Constructor 1.298
+      PPI::Structure::For 1.298
+      PPI::Structure::Given 1.298
+      PPI::Structure::List 1.298
+      PPI::Structure::Signature 1.298
+      PPI::Structure::Subscript 1.298
+      PPI::Structure::Unknown 1.298
+      PPI::Structure::When 1.298
+      PPI::Token 1.298
+      PPI::Token::ArrayIndex 1.298
+      PPI::Token::Attribute 1.298
+      PPI::Token::BOM 1.298
+      PPI::Token::Cast 1.298
+      PPI::Token::Comment 1.298
+      PPI::Token::DashedWord 1.298
+      PPI::Token::Data 1.298
+      PPI::Token::End 1.298
+      PPI::Token::HereDoc 1.298
+      PPI::Token::Label 1.298
+      PPI::Token::Magic 1.298
+      PPI::Token::Number 1.298
+      PPI::Token::Number::Binary 1.298
+      PPI::Token::Number::Exp 1.298
+      PPI::Token::Number::Float 1.298
+      PPI::Token::Number::Hex 1.298
+      PPI::Token::Number::Octal 1.298
+      PPI::Token::Number::Version 1.298
+      PPI::Token::Operator 1.298
+      PPI::Token::Pod 1.298
+      PPI::Token::Prototype 1.298
+      PPI::Token::Quote 1.298
+      PPI::Token::Quote::Double 1.298
+      PPI::Token::Quote::Interpolate 1.298
+      PPI::Token::Quote::Literal 1.298
+      PPI::Token::Quote::Single 1.298
+      PPI::Token::QuoteLike 1.298
+      PPI::Token::QuoteLike::Backtick 1.298
+      PPI::Token::QuoteLike::Command 1.298
+      PPI::Token::QuoteLike::Readline 1.298
+      PPI::Token::QuoteLike::Regexp 1.298
+      PPI::Token::QuoteLike::Words 1.298
+      PPI::Token::Regexp 1.298
+      PPI::Token::Regexp::Match 1.298
+      PPI::Token::Regexp::Substitute 1.298
+      PPI::Token::Regexp::Transliterate 1.298
+      PPI::Token::Separator 1.298
+      PPI::Token::Structure 1.298
+      PPI::Token::Symbol 1.298
+      PPI::Token::Unknown 1.298
+      PPI::Token::Whitespace 1.298
+      PPI::Token::Word 1.298
+      PPI::Tokenizer 1.298
+      PPI::Transform 1.298
+      PPI::Transform::UpdateCopyright 1.298
+      PPI::Util 1.298
+      PPI::XSAccessor 1.298
     requirements:
       Carp 0
       Clone 0.30
@@ -3648,12 +3785,12 @@ DISTRIBUTIONS
       PerlIO::gzip 0.20
     requirements:
       ExtUtils::MakeMaker 0
-  Plack-1.0057
-    pathname: M/MI/MIYAGAWA/Plack-1.0057.tar.gz
+  Plack-1.0058
+    pathname: M/MI/MIYAGAWA/Plack-1.0058.tar.gz
     provides:
       HTTP::Message::PSGI undef
       HTTP::Server::PSGI undef
-      Plack 1.0057
+      Plack 1.0058
       Plack::App::CGIBin undef
       Plack::App::Cascade undef
       Plack::App::Directory undef
@@ -3712,9 +3849,9 @@ DISTRIBUTIONS
       Plack::Middleware::XFramework undef
       Plack::Middleware::XSendfile undef
       Plack::Recursive::ForwardRequest undef
-      Plack::Request 1.0057
+      Plack::Request 1.0058
       Plack::Request::Upload undef
-      Plack::Response 1.0057
+      Plack::Response 1.0058
       Plack::Runner undef
       Plack::TempBuffer undef
       Plack::Test undef
@@ -3789,6 +3926,116 @@ DISTRIBUTIONS
       locale 0
       parent 0
       perl 5.008001
+  Punk-0.71
+    pathname: L/LN/LNATION/Punk-0.71.tar.gz
+    provides:
+      Punk 0.71
+      Punk::App 0.71
+      Punk::AsyncAwait 0.71
+      Punk::Auth 0.71
+      Punk::Auth::Password 0.71
+      Punk::CORS 0.71
+      Punk::CSRF 0.71
+      Punk::Cache 0.71
+      Punk::Cache::File 0.71
+      Punk::Cache::Memory 0.71
+      Punk::Command 0.71
+      Punk::Config 0.71
+      Punk::Context 0.71
+      Punk::Controller 0.71
+      Punk::DBI 0.71
+      Punk::DBI::db 0.71
+      Punk::DBI::st 0.71
+      Punk::DevError 0.71
+      Punk::Future 0.71
+      Punk::Generate 0.71
+      Punk::Headers 0.71
+      Punk::Logger 0.71
+      Punk::Model 0.71
+      Punk::Model::Computed 0.71
+      Punk::Model::Computed::Error 0.71
+      Punk::Model::DBI 0.71
+      Punk::Model::DBIx::Loop 0.71
+      Punk::Model::JSONFile 0.71
+      Punk::Model::Markdown 0.71
+      Punk::Mount::Markdown 0.71
+      Punk::Mount::OpenAPI 0.71
+      Punk::Plugin 0.71
+      Punk::Plugin::Blob 0.71
+      Punk::Plugin::CSP 0.71
+      Punk::Plugin::ConditionalGet 0.71
+      Punk::Plugin::Health 0.71
+      Punk::Plugin::I18n 0.71
+      Punk::Plugin::Idempotency 0.71
+      Punk::Plugin::Metrics 0.71
+      Punk::Plugin::RequestId 0.71
+      Punk::Plugin::Sitemap 0.71
+      Punk::RateLimit 0.71
+      Punk::Request 0.71
+      Punk::Response 0.71
+      Punk::Router 0.71
+      Punk::Router::Scope 0.71
+      Punk::SSE 0.71
+      Punk::SendFile::Reader 0.71
+      Punk::Session 0.71
+      Punk::Session::Store 0.71
+      Punk::Static 0.71
+      Punk::Stream 0.71
+      Punk::Test 0.71
+      Punk::Test::WS 0.71
+      Punk::Test::WS::Conn 0.71
+      Punk::Txn 0.71
+      Punk::UA 0.71
+      Punk::Upload 0.71
+      Punk::Validate 0.71
+      Punk::View::Stencil 0.71
+      Punk::Views 0.71
+      Punk::WebSocket 0.71
+      Punk::WebSocket::Room 0.71
+    requirements:
+      Apophis 0.05
+      DBIx::Loop 0.07
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Fetch 0.31
+      File::Raw 0.18
+      File::Raw::JSON 0.06
+      File::Raw::XML 0.03
+      Frozen 0.08
+      Hyperman 0.64
+      JSON::Schema::Fast 0.05
+      Markdown::Simple 0.21
+      Open::API 0.14
+      Search::Trigram 0.03
+      Template::Stencil 0.10
+      YAML::XS 0
+      perl 5.010000
+  Punk-OpenTelemetry-0.11
+    pathname: L/LN/LNATION/Punk-OpenTelemetry-0.11.tar.gz
+    provides:
+      Punk::OpenTelemetry 0.11
+      Punk::OpenTelemetry::Config 0.11
+      Punk::OpenTelemetry::Encode 0.11
+      Punk::OpenTelemetry::Exporter 0.11
+      Punk::OpenTelemetry::GRPC 0.11
+      Punk::OpenTelemetry::Instrument 0.11
+      Punk::OpenTelemetry::Logs 0.11
+      Punk::OpenTelemetry::Meter 0.11
+      Punk::OpenTelemetry::OTLP 0.11
+      Punk::OpenTelemetry::Propagate 0.11
+      Punk::OpenTelemetry::Resource 0.11
+      Punk::OpenTelemetry::Schema 0.11
+      Punk::OpenTelemetry::Tracer 0.11
+      Punk::Plugin::OpenTelemetry 0.11
+    requirements:
+      DBIx::Loop 0.07
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Fetch 0.30
+      File::Raw::JSON 0.06
+      Hyperman 0.26
+      Punk 0.50
+      perl 5.010000
   Readonly-2.06
     pathname: S/SA/SANKO/Readonly-2.06.tar.gz
     provides:
@@ -3958,38 +4205,13 @@ DISTRIBUTIONS
       UUID::Tiny 0
       namespace::autoclean 0
       perl 5.016
-  SQL-Abstract-2.000004
-    pathname: G/GE/GETTY/SQL-Abstract-2.000004.tar.gz
+  SQL-Abstract-XS-1.02
+    pathname: S/SR/SRI/SQL-Abstract-XS-1.02.tar.gz
     provides:
-      SQL::Abstract 2.000004
-      SQL::Abstract::Formatter 2.000004
-      SQL::Abstract::Parts 2.000004
-      SQL::Abstract::Plugin::BangOverrides 2.000004
-      SQL::Abstract::Plugin::ExtraClauses 2.000004
-      SQL::Abstract::Reference 2.000004
-      SQL::Abstract::Role::Plugin 2.000004
-      SQL::Abstract::Test 2.000004
-      SQL::Abstract::Tree 2.000004
+      SQL::Abstract::XS 1.02
     requirements:
-      Exporter 5.57
-      ExtUtils::MakeMaker 0
-      Hash::Merge 0.12
-      List::Util 0
-      MRO::Compat 0.12
-      Moo 2.000001
-      Scalar::Util 0
-      Sub::Quote 2.000001
-      Test::Builder::Module 0.84
-      Test::Deep 0.101
-      Text::Balanced 2.00
-      perl 5.006
-  SQL-Abstract-Pg-1.01
-    pathname: S/SR/SRI/SQL-Abstract-Pg-1.01.tar.gz
-    provides:
-      SQL::Abstract::Pg 1.01
-    requirements:
-      ExtUtils::MakeMaker 0
-      SQL::Abstract 2.0
+      ExtUtils::MakeMaker 6.52
+      XSLoader 0
       perl 5.016
   Scope-Cleanup-0.003
     pathname: Z/ZE/ZEFRAM/Scope-Cleanup-0.003.tar.gz
@@ -4014,6 +4236,14 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       Test::More 0
       perl 5.006001
+  Search-Trigram-0.03
+    pathname: L/LN/LNATION/Search-Trigram-0.03.tar.gz
+    provides:
+      Search::Trigram 0.03
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.010
   Sentinel-0.07
     pathname: P/PE/PEVANS/Sentinel-0.07.tar.gz
     provides:
@@ -4022,17 +4252,43 @@ DISTRIBUTIONS
       ExtUtils::CBuilder 0
       Module::Build 0.4004
       perl 5.014
-  Set-Object-1.43
-    pathname: R/RU/RURBAN/Set-Object-1.43.tar.gz
+  Set-Object-2.0
+    pathname: R/RU/RURBAN/Set-Object-2.0.tar.gz
     provides:
-      Set::Object 1.43
-      Set::Object::TieArray 1.43
-      Set::Object::TieHash 1.43
+      Set::Object 2.0
+      Set::Object::TieArray 2.0
+      Set::Object::TieHash 2.0
       Set::Object::Weak undef
     requirements:
       ExtUtils::MakeMaker 0
       Scalar::Util 0
       Test::More 0
+  Shared-Arena-0.17
+    pathname: L/LN/LNATION/Shared-Arena-0.17.tar.gz
+    provides:
+      Shared::Arena 0.17
+      Shared::Arena::Bloom 0.17
+      Shared::Arena::Cache 0.17
+      Shared::Arena::CountMin 0.17
+      Shared::Arena::Cuckoo 0.17
+      Shared::Arena::Frozen 0.17
+      Shared::Arena::Frozen::View 0.17
+      Shared::Arena::Histogram 0.17
+      Shared::Arena::HyperLogLog 0.17
+      Shared::Arena::Lease 0.17
+      Shared::Arena::Map 0.17
+      Shared::Arena::Rate 0.17
+      Shared::Arena::Ring 0.17
+      Shared::Arena::Ring::Cursor 0.17
+      Shared::Arena::Ring::Group 0.17
+      Shared::Arena::Scoreboard 0.17
+    requirements:
+      ExtUtils::CBuilder 0
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      Frozen 0.07
+      Struct::Codec 0.05
+      perl 5.010
   Spreadsheet-CSV-0.20
     pathname: D/DD/DDICK/Spreadsheet-CSV-0.20.tar.gz
     provides:
@@ -4095,6 +4351,14 @@ DISTRIBUTIONS
       perl 5.012
       strict 0
       warnings 0
+  Struct-Codec-0.11
+    pathname: L/LN/LNATION/Struct-Codec-0.11.tar.gz
+    provides:
+      Struct::Codec 0.11
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.010
   Sub-Exporter-ForMethods-0.100055
     pathname: R/RJ/RJBS/Sub-Exporter-ForMethods-0.100055.tar.gz
     provides:
@@ -4121,10 +4385,10 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Sub-Retry-0.08
-    pathname: T/TO/TOKUHIROM/Sub-Retry-0.08.tar.gz
+  Sub-Retry-0.09
+    pathname: T/TO/TOKUHIROM/Sub-Retry-0.09.tar.gz
     provides:
-      Sub::Retry 0.08
+      Sub::Retry 0.09
     requirements:
       ExtUtils::MakeMaker 6.59
       Module::Build::Tiny 0.035
@@ -4142,6 +4406,15 @@ DISTRIBUTIONS
       Scalar::Util 1.14
       perl 5.006
       strict 0
+  Template-Stencil-0.15
+    pathname: L/LN/LNATION/Template-Stencil-0.15.tar.gz
+    provides:
+      Template::Stencil 0.15
+      Template::Stencil::PSGI 0.15
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.010001
   Template-Toolkit-3.107
     pathname: A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz
     provides:
@@ -4550,6 +4823,14 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
+  Tie-OrderedHash-1.00
+    pathname: L/LN/LNATION/Tie-OrderedHash-1.00.tar.gz
+    provides:
+      Tie::OrderedHash 1.00
+    requirements:
+      ExtUtils::Depends 0.404
+      ExtUtils::MakeMaker 0
+      perl 5.010000
   Time-Duration-1.21
     pathname: N/NE/NEILB/Time-Duration-1.21.tar.gz
     provides:

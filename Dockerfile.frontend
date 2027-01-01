@@ -34,7 +34,7 @@ COPY --chown=node:node .snyk /opt/product-opener/
 RUN find . -xtype l | xargs -I {} sh -c "origin=\$(readlink {} | tr '\\\\\\\\' '/') && ln -sf \$origin {}"
 RUN npm run build
 
-FROM nginx:stable@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652
+FROM nginx:stable-otel@sha256:2eb291c7c24b85edbd9728a4a90f94b60a104cf4592276a4a891466a774377e9
 ARG CACHE_BUST
 WORKDIR /opt/product-opener
 ARG USER_UID
