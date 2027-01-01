@@ -1,0 +1,37 @@
+name: 🧹 Prune old Docker cache images
+
+# The buildx registry caches and the backend-deps / frontend images are tagged with a
+# hash of the build inputs (e.g. a Dockerfile whose base image pin was bumped by
+# Dependabot). Every change produces a new tag, and old tags are never garbage
+# collected, so they accumulate in the GitHub Container Registry.
+# This scheduled workflow deletes all but the newest 5 tagged versions of those packages,
+# including their child manifest and attestation versions.
+
+on:
+  schedule:
+    - cron: "0 3 * * 0" # every Sunday at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # needed to delete package versions in the GitHub Container Registry
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: 🧹 Prune old backend/frontend Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old backend-deps, backend-buildx-cache and frontend-buildx-cache versions
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
+        with:
+          packages: >-
+            ${{ github.event.repository.name }}/backend-deps,
+            ${{ github.event.repository.name }}/backend-buildx-cache,
+            ${{ github.event.repository.name }}/frontend-buildx-cache
+          keep-n-tagged: 5
+          delete-untagged: true
