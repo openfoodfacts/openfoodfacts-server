@@ -1451,15 +1451,44 @@ Checks related to the ingredients list and ingredients analysis.
 =cut
 
 # note: we need common ingredients words that exist only in 1 language
-my %ingredients_in_languages_regexps = (
-	"en" => qr/\b(sugar|salt|flour)\b/i,
-	"es" => qr/\b(azucar|agua|harina)\b/i,
-	"de" => qr/\b(zutaten|Zucker|Salz|Wasser|Mehl)\b/i,
-	"fr" => qr/\b(ingrédients|sucre|eau|sel|farine)\b/i,
-	"it" => qr/\b(ingredienti|zucchero|farina|acqua)\b/i,
-	"nl" => qr/\b(ingrediënten|suiker|zout|bloem)\b/i,
-	"pt" => qr/\b(açúcar|farinha|água)\b/i,
+my %ingredients_in_languages_words = (
+	"en" => [qw(sugar salt flour)],
+	"es" => [qw(azucar agua harina)],
+	"de" => [qw(zutaten Zucker Salz Wasser Mehl)],
+	"fr" => [qw(ingrédients sucre eau sel farine)],
+	"it" => [qw(ingredienti zucchero farina acqua)],
+	"nl" => [qw(ingrediënten suiker zout bloem)],
+	"pt" => [qw(açúcar farinha água)],
 );
+
+# Words to ignore from another language's marker list when ingredients_lc matches:
+# "sucre" (fr) and "farina" (it) are also the Catalan words for sugar and flour
+my %ingredients_in_languages_ignored_words = (
+	"ca" => {
+		"fr" => [qw(sucre)],
+		"it" => [qw(farina)],
+	},
+);
+
+sub _build_ingredients_words_regexp ($words_ref) {
+	return if not @{$words_ref};
+	my $pattern = join('|', map {quotemeta} @{$words_ref});
+	return qr/\b(?:$pattern)\b/i;
+}
+
+my %ingredients_in_languages_regexps = map {$_ => _build_ingredients_words_regexp($ingredients_in_languages_words{$_})}
+	keys %ingredients_in_languages_words;
+
+my %ingredients_in_languages_exception_regexps;
+foreach my $ingredients_lc (keys %ingredients_in_languages_ignored_words) {
+	foreach my $lc (keys %{$ingredients_in_languages_ignored_words{$ingredients_lc}}) {
+		next if not exists $ingredients_in_languages_words{$lc};
+		my %ignored = map {lc($_) => 1} @{$ingredients_in_languages_ignored_words{$ingredients_lc}{$lc}};
+		my @remaining = grep {not $ignored{lc($_)}} @{$ingredients_in_languages_words{$lc}};
+		$ingredients_in_languages_exception_regexps{$ingredients_lc}{$lc}
+			= _build_ingredients_words_regexp(\@remaining);
+	}
+}
 
 sub check_ingredients ($product_ref) {
 
@@ -1476,9 +1505,19 @@ sub check_ingredients ($product_ref) {
 
 	if (defined $product_ref->{ingredients_text}) {
 
+		my $ingredients_lc = $product_ref->{ingredients_lc} // "";
+		my $exceptions_ref = $ingredients_in_languages_exception_regexps{$ingredients_lc};
+
 		foreach my $lc (keys %ingredients_in_languages_regexps) {
 
-			if ($product_ref->{ingredients_text} =~ $ingredients_in_languages_regexps{$lc}) {
+			my $regexp
+				= (defined $exceptions_ref and exists $exceptions_ref->{$lc})
+				? $exceptions_ref->{$lc}
+				: $ingredients_in_languages_regexps{$lc};
+
+			next if not defined $regexp;
+
+			if ($product_ref->{ingredients_text} =~ $regexp) {
 				$ingredients_in_languages{$lc} = 1;
 			}
 		}
