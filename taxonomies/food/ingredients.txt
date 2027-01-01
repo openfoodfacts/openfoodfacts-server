@@ -32633,6 +32633,14 @@ fr: riz rond de qualité supérieure
 en: organic superior quality round rice
 fr: riz rond biologique de qualité supérieure
 
+< en: round rice
+en: porridge rice
+da: grødris
+ja: ポリッジ・ライス
+nb: grødris
+sv: grötris
+wikidata:en: Q78439308
+
 < en: rice
 en: risotto rice
 bg: ориз за ризото
@@ -46953,14 +46961,31 @@ nl: bloedsinaasappelsap
 # de:pascalisierter Orangensaft aus Orangensaftkonzentrat
 # treatment:en:en:pascalization
 
+< en: fruit
 en: pulp
+ar: لب الثمار
 bg: пулп
+cs: dužina
+da: frugtkød
 de: Fruchtfleisch
+eo: pulpo
+es: pulpa
 fr: pulpe
+hi: गूदा
 hr: pulpa
 it: polpa
+ja: 果肉
+ko: 과육
+nb: fruktkjøtt
 nl: vruchtvlees, pulp
+nn: fruktkjøt
 pl: miąższ, miąższu
+ru: фруктовая мякоть
+sk: dužnina
+sl: meso
+sv: fruktkött
+zh: 果肉
+wikidata:en: Q1470757
 
 < en: orange
 < en: pulp
@@ -48644,13 +48669,15 @@ sk: kokos
 sl: kokos, kokosov oreh
 sq: Arra e kokosit
 sr: kokos
-sv: Kokosnöt, Kokos
+sv: kokosnöt, kokos
 tr: hindistan cevizi, hindistancevizi
 za: Makyehswj
 zh: 椰子
 # ast:Cocu
 # jbo:rutrkoko
 # pt-br:coco
+agribalyse_proxy_food_code:en: 15006
+agribalyse_proxy_food_name:fr: Noix de coco, amande mûre, fraîche
 ciqual_proxy_food_code:en: 15006
 ciqual_proxy_food_name:en: Coconut, pulp, fresh
 ciqual_proxy_food_name:fr: Noix de coco, chair, fraîche
@@ -48713,8 +48740,11 @@ usda_fdc_code:en: 170580
 usda_ndb_code:en: 12115
 usda_ndb_name:en: Nuts, coconut cream, raw (liquid expressed from grated meat)
 
-# Is this a compound product? coconut cream + water?
+< en: coconut cream
+en: plain coconut cream
+sv: naturell kokosgrädde
 
+# Is this a compound product? coconut cream + water?
 < en: coconut
 en: coconut milk
 bg: кокосово мляко
@@ -48862,16 +48892,23 @@ sv: kokosnötvatten tillverkat av koncentrat från kokosnötvatten
 
 #processing:en: en:pulp
 < en: coconut
-#en:coconut pulp
-#ca:polpa do coco
-#de:Kokosfruchtfleisch
-#es:Pulpa de coco
-#fi:kookospähkinän hedelmäliha
-#fr:pulpe de noix de coco
-#hu:kókuszpép
-#it:polpa di cocco
-nl: Kokospulp
-pt: Polpa de coco
+< en: pulp
+en: coconut pulp
+ca: polpa do coco
+de: Kokosfruchtfleisch
+es: pulpa de coco
+fi: kookospähkinän hedelmäliha
+fr: pulpe de noix de coco
+hu: kókuszpép
+it: polpa di cocco
+nl: kokospulp
+pt: polpa de coco
+sv: kokosnötkött
+agribalyse_food_code:en: 15006
+agribalyse_food_name:fr: Noix de coco, amande mûre, fraîche
+ciqual_food_code:en: 15006
+ciqual_food_name:en: Coconut, pulp, fresh
+ciqual_food_name:fr: Noix de coco, chair, fraîche
 
 #<en:coconut
 #en:coconut powder
