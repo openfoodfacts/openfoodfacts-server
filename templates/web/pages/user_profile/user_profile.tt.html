@@ -13,6 +13,16 @@
 	<p>Email: [% email %]</p>
 [% END %]
 
+[% IF pro %]
+	<div class="producer-badge">
+		<a href="/producers/about" class="badge-link">
+			<img src="/images/badges/producer.svg" alt="[% lang('producer_badge_alt') %]" class="badge-icon" />
+		</a>
+		<span class="badge-label">[% lang('producer_account') %]</span>
+		<a href="/producers/about" class="badge-link">[% lang('whats_this') %]</a>
+	</div>
+[% END %]
+
 <p>[% lang("contributor_since") %][% sep %]: [% display_date_tag(registered_t) %]</p>
 
 [% FOREACH link IN links %]
