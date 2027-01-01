@@ -1638,6 +1638,38 @@ is($small_serving_product->{nutriments}{"sugars_serving"},
 	1, "small serving value is retained in the legacy serving field");
 ok(!exists $small_serving_product->{nutriments}{"sugars_100g"}, "small serving value is not extrapolated to 100g");
 
+subtest "legacy 100g nutrition keeps its basis when product quantity uses kJ" => sub {
+	my $product = {
+		schema_version => 1002,
+		product_type => "food",
+		product_quantity => 100,
+		product_quantity_unit => "kJ",
+		nutrition_data => "on",
+		nutrition_data_per => "100g",
+		nutriments => {calcium_100g => 0.118},
+	};
+	convert_product_schema($product, 1003);
+	is($product->{nutrition}{input_sets}[0]{per}, "100g", "legacy nutrition reference remains per 100g");
+	is($product->{nutrition}{input_sets}[0]{per_unit}, "g", "product quantity unit does not replace nutrition basis");
+	is($product->{nutrition}{input_sets}[0]{nutrients}{calcium}{value},
+		0.118, "the migrated nutrient value is preserved");
+
+	my $with_ml_serving = {
+		schema_version => 1002,
+		product_type => "food",
+		product_quantity => 100,
+		product_quantity_unit => "kJ",
+		serving_quantity => 250,
+		serving_quantity_unit => "ml",
+		nutrition_data => "on",
+		nutrition_data_per => "100g",
+		nutriments => {calcium_100g => 0.118},
+	};
+	convert_product_schema($with_ml_serving, 1003);
+	is($with_ml_serving->{nutrition}{input_sets}[0]{per_unit},
+		"ml", "falls back to valid serving quantity unit when product quantity unit is kJ");
+};
+
 # Also pretend to be the pro platform to test that we set the correct source
 
 $server_options{producers_platform} = 1;
