@@ -14,6 +14,7 @@ Some documentation to get you started:
 * [Run several worktrees on one machine](how-to-run-several-worktrees.md)
 * [Escaping text in HTML and JavaScript](explain-escaping.md)
 * [Reprocess products after a tags rules change](how-to-reprocess-products-for-tags-rules.md)
+* [Reprocess products after a taxonomy change](how-to-reprocess-products-after-a-taxonomy-change.md)
 
 
 Note: documentation follows the [Diátaxis Framework](https://diataxis.fr/)
