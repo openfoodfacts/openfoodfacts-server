@@ -715,6 +715,7 @@ Nutrition facts:
       - any-glob-to-any-file: "packager-codes/**"
       - any-glob-to-any-file: "tests/integration/expected_test_results/facets/packager-code_fr-85-222-003-ec.json"
       - any-glob-to-any-file: "tests/integration/expected_test_results/facets/packager-code_fr-85-222-003-ce.json"
+      - any-glob-to-any-file: "tests/integration/expected_test_results/facets/api-v3-tag-packager-code-empty-coordinates.json"
       - any-glob-to-any-file: "packager-codes/FR-merge-UTF-8.csv"
       - any-glob-to-any-file: "packager-codes/geocode_addresses.sto"
       - any-glob-to-any-file: "packager-codes/packager_codes.sto"

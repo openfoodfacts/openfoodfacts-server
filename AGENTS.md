@@ -306,6 +306,9 @@ For language-specific values used to analyze product content (e.g. ingredients s
 - Every sub gets a short POD or comment: what it takes, what it returns, and why it exists if that is not obvious. A new subsystem gets a `docs/dev/explain-*.md` doc.
 - Names say what a sub returns (`_get_input_tag_set`, not `_tag_set`). Error messages name the file / field / path that caused them.
 
+### If you are adding new files (or modifying existing ones)
+- Update labeler.yml with any label specific file you are adding or modifying which is not listed there. Match it to the proper existing label or labels in that file
+
 ### Escape in the presentation layer, for the exact output context
 
 Keep values raw in request parameters, business logic, helpers and the product data model. Escape for XSS and other injection issues when writing to an output, using the encoder for that exact output format and context (HTML text, HTML attribute, inline JavaScript, Highcharts text, JSON, XML, URL). Do not pre-escape at input, and do not use one format's escaper for another.
