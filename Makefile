@@ -607,6 +607,10 @@ check_taxonomies:
 	test -z "${TAXONOMIES_TO_CHECK}" || \
 	${DOCKER_COMPOSE_BUILD} run --rm --no-deps backend scripts/taxonomies/lint_taxonomy.pl --verbose --check ${TAXONOMIES_TO_CHECK}
 
+check_wikidata:
+	@echo "🥫 Checking new Wikidata mappings"
+	python3 scripts/taxonomies/check_wikidata_mappings.py --base origin/main
+
 lint_taxonomies:
 	@echo "🥫 Linting taxonomies"
 	test -z "${TAXONOMIES_TO_CHECK}" || \
@@ -642,6 +646,12 @@ check_openapi: check_openapi_v2 check_openapi_v3 check_openapi_spectral
 build_packager_codes: create_folders
 	@echo "🥫 build packager codes"
 	${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend /opt/product-opener/scripts/update_packager_codes.pl
+
+# Generate cpanfile.snapshot using Carton::Snapshot inside a temporary Docker build container.
+# See docs/dev/how-to-generate-cpanfile-snapshot.md
+generate_cpanfile_snapshot:
+	@echo "🥫 Generating cpanfile.snapshot …"
+	scripts/generate_cpanfile_snapshot.sh
 
 build_taxonomies: name ?= *
 build_taxonomies: jobs ?= $(CPU_COUNT)
