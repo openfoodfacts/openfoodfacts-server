@@ -45,7 +45,7 @@ jobs:
         buildkitd-flags: --debug
 
     - name: Login to DockerHub
-      uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
       with:
         registry: ghcr.io
         username: ${{ github.actor }}
@@ -82,7 +82,7 @@ jobs:
           CACHE_BUST=${{ steps.cache-buster.outputs.CALENDAR_WEEK }}
 
     - name: Generate SBOM for ${{ matrix.image_name }} image
-      uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+      uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         image: ghcr.io/${{ github.repository }}/${{ matrix.image_name }}:sha-${{ github.sha }}
         format: cyclonedx-json
@@ -105,7 +105,7 @@ jobs:
         skip-dirs: opt/product-opener/build-cache/,opt/product-opener/taxonomies
         trivy-config: trivy.yaml
     - name: Upload Trivy results to GitHub Security
-      uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       if: always()
       with:
         sarif_file: ${{ matrix.image_name }}-trivy.sarif
