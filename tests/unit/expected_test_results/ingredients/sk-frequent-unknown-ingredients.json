@@ -145,7 +145,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20900",
+         "ciqual_food_code" : "20915",
          "ecobalyse_id" : "944cef1a-ccb7-4776-a5f8-a38a78071b7a",
          "ecobalyse_name" : "Farine de soja Origine Inconnue",
          "id" : "en:soya-flour",
@@ -430,6 +430,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "20023",
          "ecobalyse_id" : "30ceca68-7047-5ac6-8abe-786e5bc98005",
          "ecobalyse_name" : "Céleri Origine Inconnue",
          "id" : "en:celery-seed",
@@ -1064,7 +1065,6 @@
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
       "en:caramel-syrup",
-      "en:celery-seed",
       "en:coating",
       "en:e150d",
       "en:e1520",
@@ -1096,7 +1096,7 @@
       "en:vegetable-fat",
       "en:yogurt-culture"
    ],
-   "ingredients_without_ciqual_codes_n" : 32,
+   "ingredients_without_ciqual_codes_n" : 31,
    "ingredients_without_ecobalyse_ids" : [
       "en:caramel-syrup",
       "en:coating",

@@ -266,6 +266,7 @@
          "vegetarian" : "yes"
       },
       {
+         "ciqual_proxy_food_code" : "6102",
          "ecobalyse_id" : "91f8ec52-d3bb-44db-84be-08bb1996caf8",
          "ecobalyse_name" : "Viande de boeuf sans os par défaut",
          "id" : "en:beef",
@@ -430,7 +431,7 @@
          "vegetarian" : "yes"
       },
       {
-         "ciqual_food_code" : "20047",
+         "ciqual_food_code" : "20385",
          "ecobalyse_id" : "a96c560e-7959-4698-b533-23f922bb62b9",
          "ecobalyse_name" : "Tomate sous serre chauffée par défaut",
          "id" : "en:crushed-tomato",
@@ -496,7 +497,7 @@
          "vegetarian" : "maybe"
       },
       {
-         "ciqual_food_code" : "16129",
+         "ciqual_food_code" : "16150",
          "ecobalyse_proxy_id" : "45658c32-66d9-4305-a34b-21d6a4cef89c",
          "ecobalyse_proxy_name" : "Huile de palme -raffinée- par défaut -2025-",
          "from_palm_oil" : "yes",
@@ -896,7 +897,6 @@
    "ingredients_with_unspecified_percent_n" : 57,
    "ingredients_with_unspecified_percent_sum" : 100,
    "ingredients_without_ciqual_codes" : [
-      "en:beef",
       "en:e160ai",
       "en:e160c",
       "en:e306",
@@ -916,7 +916,7 @@
       "en:whey-product",
       "en:xylanase"
    ],
-   "ingredients_without_ciqual_codes_n" : 19,
+   "ingredients_without_ciqual_codes_n" : 18,
    "ingredients_without_ecobalyse_ids" : [
       "en:allspice",
       "en:basil-pesto",

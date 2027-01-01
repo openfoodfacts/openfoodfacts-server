@@ -63,7 +63,7 @@ msgstr "a skupina na Facebooku <a href=\"https://www.facebook.com/groups/OpenBea
 
 msgctxt "search_description_opensearch_obf"
 msgid "Open Beauty Facts product search"
-msgstr "Otvorte vyhľadávanie produktov Open Beauty Facts"
+msgstr "Vyhľadávanie produktov Open Beauty Facts"
 
 msgctxt "warning_not_complete_obf"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal mobile app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -154,7 +154,7 @@ msgstr "Spoločná, bezplatná a otvorená databáza ingrediencií, výživovýc
 
 msgctxt "tagline_opff"
 msgid "Open Pet Food Facts gathers information and data on pet food products from around the world."
-msgstr "Open Open Pet Food Facts zhromažďuje informácie a údaje o produktoch krmiva pre zvieratá z celého sveta."
+msgstr "Open Pet Food Facts zhromažďuje informácie a údaje o produktoch krmiva pre zvieratá z celého sveta."
 
 msgctxt "footer_tagline_opff"
 msgid "A collaborative, free and open database of pet food products from around the world."
@@ -166,7 +166,7 @@ msgstr "Zloženie, alergény, aditíva, nutričné údaje, etikety, pôvod zlož
 
 msgctxt "search_description_opensearch_opff"
 msgid "Open Pet Food Facts product search"
-msgstr "Otvorte vyhľadávanie produktov Open Pet Food Facts"
+msgstr "Vyhľadávanie produktov Open Pet Food Facts"
 
 msgctxt "warning_not_complete_opff"
 msgid "This product page is not complete. You can help to complete it by editing it and adding more data from the photos we have, or by taking more photos using the universal Open Food Facts app for <a href=\"https://play.google.com/store/apps/details?id=org.openfoodfacts.scanner&hl=en\">Android</a> or <a href=\"https://apps.apple.com/us/app/open-food-facts-product-scan/id588797948\">iPhone/iPad</a>. Thank you!"
@@ -977,7 +977,7 @@ msgstr "Často kladené otázky"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr "/faq"
+msgstr ""
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1551,6 +1551,14 @@ msgstr "Objavte"
 msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
+
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Späť"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
 
 msgctxt "mission_"
 msgid "Mission: "
@@ -3122,6 +3130,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr ""
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr ""
@@ -3181,6 +3193,10 @@ msgstr "50% ľudí alebo viac"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipédia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -3440,7 +3456,7 @@ msgstr "Príliš veľa produktov (%d produktov, limit je %d) na export, stiahnit
 
 msgctxt "translate_taxonomy_to"
 msgid "Help translate the %s to %s"
-msgstr "Pomôžte preložiť %s ako %s"
+msgstr "Pomôžte preložiť %s do %s"
 
 msgctxt "translate_taxonomy_description"
 msgid "You can suggest translations for the entries below that have not yet been translated to your language. The blue link and the black text (both in English) show respectively the non-localized product and the original entry incl. optional synonyms separated by commas. Enter the translation in the text field, incl. optional synonyms, and then click the Save button. Thank you!"
@@ -4317,11 +4333,6 @@ msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Podporte nás"
 
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr ""
-
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
 msgstr ""
@@ -4985,7 +4996,7 @@ msgstr "Životné prostredie"
 
 msgctxt "attribute_environmental_score_name"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "attribute_environmental_score_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -4998,7 +5009,7 @@ msgstr "Green-Score je environmentálne skóre od A+ do F, ktoré umožňuje jed
 # Note: the Eco-Score is renamed to Green-Score, but we keep the ecoscore identifier as it is stored in clients
 msgctxt "attribute_ecoscore_name"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "attribute_ecoscore_setting_name"
 msgid "Low environmental impact (Green-Score)"
@@ -5249,15 +5260,15 @@ msgstr "Chýbajúce nutričné hodnoty pre pripravený výrobok"
 
 msgctxt "ecoscore_p"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "ecoscore_s"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "environmental_score_p"
 msgid "Green-Score"
-msgstr "Green-Score"
+msgstr ""
 
 msgctxt "environmental_score_s"
 msgid "Green-Score"
@@ -6315,6 +6326,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr ""
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr ""
@@ -6641,6 +6657,102 @@ msgstr ""
 
 msgctxt "environmental_cost_total"
 msgid "Total"
+msgstr ""
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Zdielať"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
 msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
@@ -8284,6 +8396,10 @@ msgstr ""
 
 msgctxt "related_categories"
 msgid "Related categories"
+msgstr ""
+
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
 msgstr ""
 
 msgctxt "product_history_revision"

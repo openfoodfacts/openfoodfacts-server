@@ -8,9 +8,22 @@ on:
     - ".github/workflows/generate-doc.yml"
     - "mkdocs.yml"
     - ".spectral.yaml"
+    - "cgi/**"
+    - "lib/**"
+    - "scripts/**"
   push:
     # on merge to main, build and publish
     branches: [ "main" ]
+    paths:
+    - "docs/**"
+    - "overrides/**"
+    - ".github/workflows/generate-doc.yml"
+    - "mkdocs.yml"
+    - ".spectral.yaml"
+    - "docker/README.md"
+    - "cgi/**"
+    - "lib/**"
+    - "scripts/**"
 
 permissions:
   contents: read
@@ -35,7 +48,7 @@ jobs:
 
       # generating perl documentation
       - name: 🐪 Set up Perl
-        uses: shogo82148/actions-setup-perl@ac3202722f5744e62a8fa3af3e1aaaebb08861f3 # v1.44.0
+        uses: shogo82148/actions-setup-perl@5ea674d4659deeadfc66a192e90a239404c012f2 # v1.44.6
         with:
           perl-version: '5.40'
 

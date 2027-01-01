@@ -28,6 +28,9 @@ UID ?= $(shell id -u)
 export USER_UID:=${UID}
 ifeq ($(OS), Darwin)
   export CPU_COUNT=$(shell sysctl -n hw.logicalcpu || echo 1)
+else ifdef NUMBER_OF_PROCESSORS
+  # Windows (nproc is not available there)
+  export CPU_COUNT=$(NUMBER_OF_PROCESSORS)
 else
   export CPU_COUNT=$(shell nproc || echo 1)
 endif
@@ -35,6 +38,8 @@ endif
 ifeq ($(shell test $(CPU_COUNT) -gt 8; echo $$?),0)
   export CPU_COUNT=8
 endif
+
+export PERLCHECK_IGNORE ?= .perlcheckignore
 
 # tell gitbash not to complete path
 export MSYS_NO_PATHCONV=1
@@ -446,7 +451,7 @@ unit_test: create_folders
 	mkdir -p tests/unit/outputs/
 	${DOCKER_COMPOSE_TEST} up --quiet-pull -d memcached postgres mongodb
 	@echo "🥫 Running tests with yath (parallel jobs: ${CPU_COUNT})"
-	${DOCKER_COMPOSE_TEST} run --quiet-pull ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/unit/outputs/junit.xml" -T --rm backend yath test --renderer=Formatter --renderer=JUnit --job-count=${CPU_COUNT} tests/unit
+	${DOCKER_COMPOSE_TEST} run --quiet-pull ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/unit/outputs/junit.xml" -T --rm backend yath test --color --renderer=Formatter --renderer=JUnit --job-count=${CPU_COUNT} tests/unit
 	${DOCKER_COMPOSE_TEST} stop
 	@echo "🥫 unit tests success"
 
@@ -463,7 +468,7 @@ integration_test: create_folders
 	${DOCKER_COMPOSE_INT_TEST} up --quiet-pull --wait postgres
 	${DOCKER_COMPOSE_INT_TEST} up --quiet-pull -d backend
 # note: we need the -T option for ci (non tty environment)
-	${DOCKER_COMPOSE_INT_TEST} exec ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/integration/outputs/junit.xml" -T backend yath --renderer=Formatter --renderer=JUnit tests/integration
+	${DOCKER_COMPOSE_INT_TEST} exec ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/integration/outputs/junit.xml" -T backend yath test --color --renderer=Formatter --renderer=JUnit tests/integration
 	${DOCKER_COMPOSE_INT_TEST} stop
 	@echo "🥫 integration tests success"
 
@@ -549,24 +554,27 @@ bash_test:
 # We have to finally filter out "." as this will the output if we have no file
 TO_CHECK := $(shell [ -x "`which git 2>/dev/null`" ] && git diff origin/main --name-only | grep  '.*\.\(pl\|pm\|t\)$$' | grep -v "scripts/obsolete" | xargs ls -d 2>/dev/null | grep -v "^.$$" )
 
-check_perl_fast:
-	@echo "🥫 Checking ${TO_CHECK}"
-	test -z "${TO_CHECK}" || \
-	  ${DOCKER_COMPOSE_BUILD} run --rm backend make -j ${CPU_COUNT} ${TO_CHECK} || \
-	  ( echo "Perl syntax errors! Look at 'failed--compilation' in above logs" && false )
-
 check_translations:
 	@echo "🥫 Checking translations"
 	${DOCKER_COMPOSE_BUILD} run --rm backend scripts/check-translations.sh
 
+CHECK_PERL := "scripts/perlcheck.pl"
+
 # check all perl files compile (takes time, but needed to check a function rename did not break another module !)
-# IMPORTANT: We exclude some files that are in .check_perl_excludes
+# IMPORTANT: We exclude some files that are in .perlcheckignore
 check_perl:
-	@echo "🥫 Checking all perl files"
-	ALL_PERL_FILES=$$(find . -regex ".*\.\(p[lm]\|t\)"|grep -v "/\."|grep -v "/obsolete/"| grep -vFf .check_perl_excludes) ; \
-	${DOCKER_COMPOSE_BUILD} run --rm --no-deps backend make -j ${CPU_COUNT} $$ALL_PERL_FILES  || \
-	  ( echo "Perl syntax errors! Look at 'failed--compilation' in above logs" && false )
-	@if grep -E '^\s*$$' .check_perl_excludes; then echo "No blank line accepted in .check_perl_excludes, fix it"; false; fi
+	$(MAKE) check_perl_args args="--no-fast-fail"
+
+check_perl_fast:
+	@echo "🥫 Checking ${TO_CHECK}"
+	test -z "${TO_CHECK}" || \
+	  ${DOCKER_COMPOSE_BUILD} run --rm -e CPU_COUNT backend \
+		${CHECK_PERL} ${TO_CHECK}
+
+# check only specified files/directories or with custom flags (e.g. make check_perl_args args="--no-fast-fail lib/")
+check_perl_args:
+	${DOCKER_COMPOSE_BUILD} run --rm --no-deps -e CPU_COUNT backend \
+		${CHECK_PERL} $(args)
 
 # check with perltidy
 # we exclude files that are in .perltidy_excludes
@@ -599,6 +607,10 @@ check_taxonomies:
 	@echo "🥫 Checking taxonomies"
 	test -z "${TAXONOMIES_TO_CHECK}" || \
 	${DOCKER_COMPOSE_BUILD} run --rm --no-deps backend scripts/taxonomies/lint_taxonomy.pl --verbose --check ${TAXONOMIES_TO_CHECK}
+
+check_wikidata:
+	@echo "🥫 Checking new Wikidata mappings"
+	python3 scripts/taxonomies/check_wikidata_mappings.py --base origin/main
 
 lint_taxonomies:
 	@echo "🥫 Linting taxonomies"
@@ -636,6 +648,12 @@ build_packager_codes: create_folders
 	@echo "🥫 build packager codes"
 	${DOCKER_COMPOSE_BUILD} run --no-deps --rm backend /opt/product-opener/scripts/update_packager_codes.pl
 
+# Generate cpanfile.snapshot using Carton::Snapshot inside a temporary Docker build container.
+# See docs/dev/how-to-generate-cpanfile-snapshot.md
+generate_cpanfile_snapshot:
+	@echo "🥫 Generating cpanfile.snapshot …"
+	scripts/generate_cpanfile_snapshot.sh
+
 build_taxonomies: name ?= *
 build_taxonomies: jobs ?= $(CPU_COUNT)
 build_taxonomies: create_folders
@@ -663,15 +681,6 @@ build_taxonomies_test: create_folders
 # GITHUB_TOKEN might be empty, but if it's a valid token it enables pushing taxonomies to build cache repository
 	${DOCKER_COMPOSE_TEST} run --quiet-pull --no-deps --rm -e GITHUB_TOKEN=${GITHUB_TOKEN} backend /opt/product-opener/scripts/taxonomies/build_tags_taxonomy.pl "${name}" -j "${jobs}"
 
-_clean_old_external_volumes:
-# THIS IS A MIGRATION STEP, TO BE REMOVED IN THE FUTURE
-# we need to stop dockers to remove old volumes
-	( docker volume inspect ${COMPOSE_PROJECT_NAME}_{users,orgs,products,product_images} | grep /rpool/off/clones && docker compose down ) || true
-	( docker volume inspect ${COMPOSE_PROJECT_NAME}_users|grep /rpool/off/clones && docker volume rm ${COMPOSE_PROJECT_NAME}_users ) || true
-	( docker volume inspect ${COMPOSE_PROJECT_NAME}_orgs|grep /rpool/off/clones && docker volume rm ${COMPOSE_PROJECT_NAME}_orgs ) || true
-	( docker volume inspect ${COMPOSE_PROJECT_NAME}_products|grep /rpool/off/clones && docker volume rm ${COMPOSE_PROJECT_NAME}_products ) || true
-	( docker volume inspect ${COMPOSE_PROJECT_NAME}_product_images|grep /rpool/off/clones && docker volume rm ${COMPOSE_PROJECT_NAME}_product_images ) || true
-
 save_orgs_to_mongodb:
 	@echo "🥫 Saving existing orgs into MongoDB …"
 	${DOCKER_COMPOSE_BUILD} run --rm backend perl -I/opt/product-opener/lib /opt/product-opener/scripts/migrations/2024_06_save_existing_orgs_to_mongodb.pl "/mnt/podata/orgs"
@@ -698,7 +707,7 @@ build_asyncapi:
 #------------#
 # Production #
 #------------#
-create_external_volumes: _clean_old_external_volumes
+create_external_volumes:
 	@echo "🥫 Creating external volumes (production only) …"
 # zfs clones hosted on Ovh3 as NFS
 	[[ -n "${PRODUCT_OPENER_FLAVOR_SHORT}" ]] || (echo "🥫 PRODUCT_OPENER_FLAVOR_SHORT is not set, can't create external volumes" && exit 1)
@@ -923,13 +932,14 @@ endif
 	mkdir -p tests/unit/outputs/
 	${DOCKER_COMPOSE_TEST} up --quiet-pull -d memcached postgres mongodb
 	@echo "🥫 Running all tests in group $(TEST_GROUP) with parallel execution and JUnit XML generation..."
-	${DOCKER_COMPOSE_TEST} run --quiet-pull ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/unit/outputs/junit_group_$(TEST_GROUP).xml" -T --rm backend yath test --renderer=Formatter --renderer=JUnit --job-count=${CPU_COUNT} $(addprefix tests/unit/,$(call get_unit_group_tests,$(TEST_GROUP)))
+	${DOCKER_COMPOSE_TEST} run --quiet-pull ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/unit/outputs/junit_group_$(TEST_GROUP).xml" -T --rm backend yath test --color --renderer=Formatter --renderer=JUnit --job-count=${CPU_COUNT} $(addprefix tests/unit/,$(call get_unit_group_tests,$(TEST_GROUP)))
 	${DOCKER_COMPOSE_TEST} stop
 	@echo "🥫 Unit test group $(TEST_GROUP) completed successfully"
 
 # Force regeneration of unit test groups (ignores cache)
 regenerate_unit_groups:
 	@echo "🥫 Forcing regeneration of unit test groups (auto-calculated count)..."
+	@mkdir -p .test_groups_cache
 	@python3 scripts/dynamic_test_grouper.py --type=unit --force > .test_groups_cache/unit_groups.mk
 	@echo "🥫 Unit test groups regenerated"
 
@@ -967,13 +977,14 @@ endif
 	${DOCKER_COMPOSE_INT_TEST} up --quiet-pull -d frontend
 	${DOCKER_COMPOSE_INT_TEST} up --quiet-pull -d backend
 	@echo "🥫 Running all tests in group $(TEST_GROUP) with both console output and JUnit XML generation..."
-	${DOCKER_COMPOSE_INT_TEST} exec ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/integration/outputs/junit_group_$(TEST_GROUP).xml" -T backend yath test --renderer=Formatter --renderer=JUnit $(addprefix tests/integration/,$(call get_group_tests,$(TEST_GROUP)))
+	${DOCKER_COMPOSE_INT_TEST} exec ${COVER_OPTS} -e JUNIT_TEST_FILE="tests/integration/outputs/junit_group_$(TEST_GROUP).xml" -T backend yath test --color --renderer=Formatter --renderer=JUnit $(addprefix tests/integration/,$(call get_group_tests,$(TEST_GROUP)))
 	${DOCKER_COMPOSE_INT_TEST} stop
 	@echo "🥫 Integration test group $(TEST_GROUP) completed successfully"
 
 # Force regeneration of integration test groups (ignores cache)
 regenerate_integration_groups:
 	@echo "🥫 Forcing regeneration of integration test groups (auto-calculated count)..."
+	@mkdir -p .test_groups_cache
 	@python3 scripts/dynamic_test_grouper.py --type=integration --force > .test_groups_cache/integration_groups.mk
 	@echo "🥫 Integration test groups regenerated"
 

@@ -1415,7 +1415,7 @@ MAIL
 	{
 
 		my %request = (
-			'titleid' => get_string_id_for_lang($lc, product_name_brand($product_ref)),
+			'titleid' => product_titleid($product_ref),
 			'query_string' => $ENV{QUERY_STRING},
 			'referer' => referer(),
 			'code' => $code,

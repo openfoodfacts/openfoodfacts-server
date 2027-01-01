@@ -1,0 +1,82 @@
+{
+   "estimate_ingredients_percent_service" : "product_opener",
+   "ingredients" : [
+      {
+         "ciqual_proxy_food_code" : "19051",
+         "ecobalyse_proxy_id" : "413dbd30-f224-580c-bf02-51664910430e",
+         "ecobalyse_proxy_name" : "Lait de vache HORS UE",
+         "fat_percent" : 3.5,
+         "id" : "en:milk",
+         "is_in_taxonomy" : 1,
+         "percent_estimate" : 80,
+         "percent_max" : 80,
+         "percent_min" : 80,
+         "text" : "lapte",
+         "vegan" : "no",
+         "vegetarian" : "yes"
+      },
+      {
+         "from_palm_oil" : "maybe",
+         "id" : "en:vegetable-fat",
+         "is_in_taxonomy" : 1,
+         "percent" : 20,
+         "percent_estimate" : 20,
+         "percent_max" : 20,
+         "percent_min" : 20,
+         "text" : "grăsime vegetală",
+         "vegan" : "yes",
+         "vegetarian" : "yes"
+      }
+   ],
+   "ingredients_analysis" : {
+      "en:may-contain-palm-oil" : [
+         "en:vegetable-fat"
+      ],
+      "en:non-vegan" : [
+         "en:milk"
+      ]
+   },
+   "ingredients_analysis_tags" : [
+      "en:may-contain-palm-oil",
+      "en:non-vegan",
+      "en:vegetarian"
+   ],
+   "ingredients_lc" : "ro",
+   "ingredients_n" : 2,
+   "ingredients_n_tags" : [
+      "2",
+      "1-10"
+   ],
+   "ingredients_original_tags" : [
+      "en:milk",
+      "en:vegetable-fat"
+   ],
+   "ingredients_percent_analysis" : 1,
+   "ingredients_tags" : [
+      "en:milk",
+      "en:dairy",
+      "en:vegetable-fat",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat"
+   ],
+   "ingredients_text" : "lapte 3,5% grăsime, grăsime vegetală 20%",
+   "ingredients_with_specified_percent_n" : 1,
+   "ingredients_with_specified_percent_sum" : 20,
+   "ingredients_with_unspecified_percent_n" : 1,
+   "ingredients_with_unspecified_percent_sum" : 80,
+   "ingredients_without_ciqual_codes" : [
+      "en:vegetable-fat"
+   ],
+   "ingredients_without_ciqual_codes_n" : 1,
+   "ingredients_without_ecobalyse_ids" : [
+      "en:vegetable-fat"
+   ],
+   "ingredients_without_ecobalyse_ids_n" : 1,
+   "known_ingredients_n" : 2,
+   "lc" : "ro",
+   "misc_tags" : [
+      "en:some-ingredients-with-specified-percent",
+      "en:estimated-ingredients-with-product-opener"
+   ],
+   "unknown_ingredients_n" : 0
+}

@@ -1579,7 +1579,7 @@ The return value is a reference to the resulting attribute data structure.
 For "low" levels:
 
 - 100% if the property matches
-- 20% if the property may match
+- 50% if the property may match
 - 0% if the property does not match
 
 =cut
@@ -1630,11 +1630,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 	else {
 		# vegan / vegetarian
 
-		if (   has_tag($product_ref, "labels", "en:$analysis")
-			or has_tag($product_ref, "ingredients_analysis", "en:$analysis"))
+		if (   has_tag($product_ref, "labels", "en:non-$analysis")
+			or has_tag($product_ref, "ingredients_analysis", "en:non-$analysis"))
 		{
-			$match = 100;
-			$analysis_tag = $analysis;
+			$match = 0;
+			$analysis_tag = "non-$analysis";
 			$status = "known";
 		}
 		elsif (has_tag($product_ref, "labels", "en:maybe-$analysis")
@@ -1644,11 +1644,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 			$analysis_tag = "maybe-$analysis";
 			$status = "known";
 		}
-		elsif (has_tag($product_ref, "labels", "en:non-$analysis")
-			or has_tag($product_ref, "ingredients_analysis", "en:non-$analysis"))
+		elsif (has_tag($product_ref, "labels", "en:$analysis")
+			or has_tag($product_ref, "ingredients_analysis", "en:$analysis"))
 		{
-			$match = 0;
-			$analysis_tag = "non-$analysis";
+			$match = 100;
+			$analysis_tag = $analysis;
 			$status = "known";
 		}
 		else {
@@ -1680,7 +1680,11 @@ sub compute_attribute_ingredients_analysis ($product_ref, $target_lc, $analysis)
 	}
 
 	if ($target_lc ne "data") {
-		$attribute_ref->{title} = display_taxonomy_tag($target_lc, "ingredients_analysis", "en:$analysis_tag");
+		# the ingredients_analysis taxonomy name is only "Palm oil"
+		$attribute_ref->{title}
+			= ($analysis_tag eq "palm-oil")
+			? lang_in_other_lc($target_lc, "contains_palm_oil")
+			: display_taxonomy_tag($target_lc, "ingredients_analysis", "en:$analysis_tag");
 	}
 
 	return $attribute_ref;

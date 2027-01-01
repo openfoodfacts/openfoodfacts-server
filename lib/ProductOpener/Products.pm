@@ -83,6 +83,7 @@ BEGIN {
 		&store_product
 		&product_name_brand
 		&product_name_brand_quantity
+		&product_titleid
 		&product_url
 		&product_action_url
 		&normalize_search_terms
@@ -2989,10 +2990,13 @@ sub product_name_brand ($ref) {
 		my $brand = $ref->{brands};
 		$brand =~ s/,.*//;    # take the first brand
 							  # note: now that brands are taxonomized, the first brand may not be the most specific one
-		my $brandid = '-' . get_string_id_for_lang($lc, $brand) . '-';
-		my $full_name_id = '-' . get_string_id_for_lang($lc, $full_name) . '-';
-		if (($brandid ne '') and ($full_name_id !~ /$brandid/i)) {
-			$full_name .= ' – ' . $brand;
+		my $brandid = get_string_id_for_lang($lc, $brand);
+		if ($brandid ne '') {
+			$brandid = '-' . $brandid . '-';
+			my $full_name_id = '-' . get_string_id_for_lang($lc, $full_name) . '-';
+			if ($full_name_id !~ /$brandid/i) {
+				$full_name .= ' – ' . $brand;
+			}
 		}
 	}
 
@@ -3031,6 +3035,32 @@ sub product_name_brand_quantity ($ref) {
 	return $full_name;
 }
 
+=head2 product_titleid ( $ref )
+
+Returns a URL-safe slug for a product, derived from its name and first brand,
+truncated to at most 200 characters so generated product URLs stay within
+HTTP server and proxy URI limits.
+
+=head3 Parameters
+
+=head4 Reference to product object $ref
+
+=cut
+
+my $MAX_PRODUCT_TITLEID_LENGTH = 200;
+
+sub product_titleid ($ref) {
+	my $full_name = product_name_brand($ref);
+	my $titleid = get_string_id_for_lang($lc, $full_name);
+
+	if (length($titleid) > $MAX_PRODUCT_TITLEID_LENGTH) {
+		$titleid = substr($titleid, 0, $MAX_PRODUCT_TITLEID_LENGTH);
+		$titleid =~ s/-+$//;
+	}
+
+	return $titleid;
+}
+
 =head2 product_url ( $code_or_ref )
 
 Returns a relative URL for a product on the website.
@@ -3066,8 +3096,7 @@ sub product_url ($code_or_ref) {
 
 	my $titleid = '';
 	if (defined $ref) {
-		my $full_name = product_name_brand($ref);
-		$titleid = get_string_id_for_lang($lc, $full_name);
+		$titleid = product_titleid($ref);
 		if ($titleid ne '') {
 			$titleid = '/' . $titleid;
 		}

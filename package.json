@@ -38,8 +38,8 @@
   ],
   "dependencies": {
     "@openfoodfacts/openfoodfacts-nodejs": "2.0.0-alpha.36",
-    "@openfoodfacts/openfoodfacts-webcomponents": "1.20.0",
-    "@snyk/protect": "^1.1309.0",
+    "@openfoodfacts/openfoodfacts-webcomponents": "1.22.1",
+    "@snyk/protect": "^1.1310.0",
     "@webcomponents/webcomponentsjs": "2.8.1",
     "@yaireo/tagify": ">=4.12.0 <4.40.0",
     "blueimp-file-upload": "^10.31.0",
@@ -49,14 +49,14 @@
     "jquery": "2.2.4",
     "jquery-ui": "1.14.2",
     "jsbarcode": "^3.12.3",
-    "jsvectormap": "^1.7.0",
+    "jsvectormap": "^1.7.1",
     "leaflet": "^2.0.0-beta.1",
     "leaflet.markercluster": "^2.0.0",
-    "papaparse": "^5.7.1",
+    "papaparse": "^5.7.2",
     "select2": "^4.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.0.1",
     "@eslint/js": "^10.0.1",
     "dotenv": "^18.0.10",

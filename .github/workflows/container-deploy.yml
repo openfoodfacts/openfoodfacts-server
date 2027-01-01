@@ -6,6 +6,13 @@ on:
     branches:
       - main
       - deploy-*
+    # Must mirror container-build.yml: deploy waits on its checks,
+    # so both must skip docs-only changes together
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'mkdocs.yml'
+      - '.spectral.yaml'
 
 permissions:
   contents: read
@@ -175,6 +182,7 @@ jobs:
           echo "CROWDIN_PROJECT_IDENTIFIER=${{ env.CROWDIN_PROJECT_IDENTIFIER }}" >> .env
           echo "CROWDIN_PROJECT_KEY=${{ secrets.CROWDIN_PROJECT_KEY }}" >> .env
           echo "ECOBALYSE_API_TOKEN=${{ secrets.ECOBALYSE_API_TOKEN }}" >> .env
+          echo "ECOBALYSE_CALL_API_ON_PRODUCT_UPDATE=1" >> .env
           echo "GEOLITE2_PATH=${{ env.GEOLITE2_PATH }}" >> .env
           echo "GEOLITE2_LICENSE_KEY=${{ secrets.GEOLITE2_LICENSE_KEY }}" >> .env
           echo "GEOLITE2_ACCOUNT_ID=${{ secrets.GEOLITE2_ACCOUNT_ID }}" >> .env
@@ -303,7 +311,7 @@ jobs:
           cd ${{ matrix.env }} && \
           make prune
 
-    - uses: basos9/grafana-annotation-action@0b97c65550aa3d1ac30082aae76095e153e951b4 # v1.1.0
+    - uses: basos9/grafana-annotation-action@916856df43f4445dea4db1c32e0eb62f964645a0 # v1.2
       if: ${{ always() }}
       with:
         apiHost: https://grafana.openfoodfacts.org

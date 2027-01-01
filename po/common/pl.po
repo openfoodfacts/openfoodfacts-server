@@ -692,7 +692,7 @@ msgstr "Przekaż darowiznę na Open Food Facts"
 
 msgctxt "donate_link"
 msgid "https://world.openfoodfacts.org/donate-to-open-food-facts"
-msgstr "https://world-pl.openfoodfacts.org/przekaz-darowizne-na-open-food-facts"
+msgstr "https://world-pl.openfoodfacts.org/donate-to-open-food-facts"
 
 msgctxt "ecological_data_table"
 msgid "Ecological footprint"
@@ -977,7 +977,7 @@ msgstr "Często Zadawane Pytania"
 # Do not translate without having the same exact string in the Tags template. Do not use spaces, special characters, only alphanumeric characters separated by hyphens
 msgctxt "footer_faq_link"
 msgid "/faq"
-msgstr "/faq"
+msgstr ""
 
 msgctxt "footer_translators"
 msgid "Translators"
@@ -1092,11 +1092,11 @@ msgstr "https://world-pl.openpetfoodfacts.org"
 # Do not translate Open Prices
 msgctxt "footer_op"
 msgid "Open Prices"
-msgstr "Open Prices"
+msgstr ""
 
 msgctxt "footer_op_link"
 msgid "https://prices.openfoodfacts.org/"
-msgstr "https://prices.openfoodfacts.org/"
+msgstr ""
 
 msgctxt "footer_pro"
 msgid "Open Food Facts for Producers"
@@ -1554,6 +1554,14 @@ msgctxt "menu_discover_link"
 msgid "/discover"
 msgstr "/discover"
 
+msgctxt "menu_back"
+msgid "Back"
+msgstr "Wstecz"
+
+msgctxt "search_country"
+msgid "Search for a country…"
+msgstr ""
+
 msgctxt "mission_"
 msgid "Mission: "
 msgstr "Misja: "
@@ -1705,7 +1713,7 @@ msgstr "Wartości odżywcze"
 
 msgctxt "nutrition_data_average"
 msgid "Average nutrition facts for the %d products of the %s category for which nutrition facts are known (out of %d products)."
-msgstr "Średnie wartości odżywcze dla %d produktów z kategorii %s, dla których wartość odżywcza jest znana (z %d produktów)."
+msgstr "Średnie wartości odżywcze dla %d produktów z kategorii %s dla których wartość odżywcza jest znana (z %d produktów)."
 
 msgctxt "nutrition_data_compare_percent"
 msgid "% of difference"
@@ -3122,6 +3130,10 @@ msgctxt "additives_efsa_evaluation_overexposure_risk_products_link"
 msgid "%d products with %s"
 msgstr "%d produkty zawierające %s"
 
+msgctxt "additives_anses_additive_of_interest"
+msgid "The French food safety agency (ANSES) lists this additive among the additives that should be monitored. Additives on this list meet at least one of these criteria: some people may consume more than the acceptable daily intake; there is no legal maximum amount in foods; the acceptable daily intake was lowered after a recent re-evaluation; or the additive can be present as nanoparticles. Being on this list does not mean the additive is unsafe at usual levels of consumption."
+msgstr ""
+
 msgctxt "additives_efsa_evaluation_overexposure_risk_no"
 msgid "The European Food Safety Authority (EFSA) has determined that no population groups has more than 5% of members at risk of consuming more than the acceptable daily intake of <tag>."
 msgstr "Europejski Urząd ds. Bezpieczeństwa Żywności (EFSA) stwierdził, że żadna grupa ludności nie ma więcej niż 5% członków narażonych na spożywanie więcej niż dopuszczalne dzienne spożycie wynoszące <tag>."
@@ -3181,6 +3193,10 @@ msgstr "50% osób lub więcej"
 msgctxt "wikipedia"
 msgid "Wikipedia"
 msgstr "Wikipedia"
+
+msgctxt "wikipedia_learn_more"
+msgid "Learn more on Wikipedia"
+msgstr ""
 
 msgctxt "additives_classes"
 msgid "Functions"
@@ -4317,11 +4333,6 @@ msgstr "Potrzebujemy Twojego wsparcia!"
 msgctxt "donation_banner_cta_button"
 msgid "Please Donate"
 msgstr "Proszę przekaż darowiznę"
-
-# HTML tags and variable names between { } must not be translated
-msgctxt "f_provenance_line"
-msgid "From <b>Open Food Facts</b>, the free food database · built by volunteers since 2012 · data reused by {apps_count}+ apps"
-msgstr "Z <b>Open Food Facts</b>, otwartej bazy danych o żywności · tworzonej przez wolontariuszy od 2012 r. · dane wykorzystywane przez ponad {apps_count} aplikacji"
 
 msgctxt "producers_platform_moderation_title"
 msgid "Producers platform moderation"
@@ -6316,6 +6327,11 @@ msgctxt "nutriscore_not_applicable"
 msgid "Nutri-Score not applicable for this product category."
 msgstr "Nutri-Score nie dotyczy tej kategorii produktów."
 
+# variable names between { } must not be translated
+msgctxt "f_nutriscore_not_applicable_for_category"
+msgid "Nutri-Score cannot currently be calculated for this product category: {category}."
+msgstr ""
+
 msgctxt "nutriscore_missing_category"
 msgid "The category of the product must be specified in order to compute the Nutri-Score."
 msgstr "W celu obliczenia Nutri-Score należy określić kategorię produktu."
@@ -6626,7 +6642,7 @@ msgstr "Opakowanie"
 
 msgctxt "environmental_cost_transport"
 msgid "Transport"
-msgstr "Transport"
+msgstr ""
 
 msgctxt "environmental_cost_processing"
 msgid "Processing"
@@ -6643,6 +6659,102 @@ msgstr "Przygotowanie"
 msgctxt "environmental_cost_total"
 msgid "Total"
 msgstr "Razem"
+
+msgctxt "environmental_cost_use"
+msgid "Use"
+msgstr ""
+
+msgctxt "environmental_cost_other_stages"
+msgid "Other stages"
+msgstr ""
+
+msgctxt "environmental_cost_calculation_title"
+msgid "How the environmental cost is calculated"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_calculation"
+msgid "Impacts: {impacts} points - Positive impact: {positive_impact} points = Environmental cost: {total} points"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_stage"
+msgid "Where the impacts come from"
+msgstr ""
+
+msgctxt "environmental_cost_share"
+msgid "Share"
+msgstr "Udostępnij"
+
+msgctxt "environmental_cost_total_impacts"
+msgid "Total impacts"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient"
+msgid "Impact of each ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_impacts_by_ingredient_note"
+msgid "Production, processing and transport of each ingredient. Packaging, distribution and use are counted for the whole product."
+msgstr ""
+
+msgctxt "environmental_cost_ingredient"
+msgid "Ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_ecobalyse_ingredient"
+msgid "Ecobalyse ingredient"
+msgstr ""
+
+msgctxt "environmental_cost_quantity_g"
+msgid "Quantity (g)"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_other_ingredients"
+msgid "Other ingredients ({number})"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_ingredients_mass"
+msgid "{ingredients_mass} g of ingredients before cooking, including {water_loss} g of water that evaporates during cooking (estimate), for {product_mass} g of product."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_title"
+msgid "Positive impact: ecosystem services"
+msgstr ""
+
+# variable names between { } must not be translated
+msgctxt "f_environmental_cost_positive_impact_points"
+msgid "-{points} points"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_description"
+msgid "Some agricultural practices are beneficial for the environment: hedges, permanent pastures, small plots, crop diversity. These benefits are deducted from the environmental cost."
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_service"
+msgid "Ecosystem service"
+msgstr ""
+
+msgctxt "environmental_cost_complement_permanent_pasture"
+msgid "Permanent pastures"
+msgstr ""
+
+msgctxt "environmental_cost_complement_hedges"
+msgid "Hedges"
+msgstr ""
+
+msgctxt "environmental_cost_complement_plot_size"
+msgid "Plot size"
+msgstr ""
+
+msgctxt "environmental_cost_complement_crop_diversity"
+msgid "Crop diversity"
+msgstr ""
+
+msgctxt "environmental_cost_ecosystem_services_ingredients"
+msgid "Ingredients concerned:"
+msgstr ""
 
 # The translation needs to be short as it is displayed at the top of small product cards
 msgctxt "products_match_very_good_match"
@@ -8287,6 +8399,10 @@ msgctxt "related_categories"
 msgid "Related categories"
 msgstr "Powiązane kategorie"
 
+msgctxt "nova_unknown_why"
+msgid "Why the NOVA group of some products is unknown"
+msgstr ""
+
 msgctxt "product_history_revision"
 msgid "Revision"
 msgstr "Wersja"
@@ -8390,3 +8506,4 @@ msgstr "Nieznana akcja."
 msgctxt "google_drive_import_already_running"
 msgid "An import of photos from Google Drive is already in progress. You can start a new import when it is finished."
 msgstr "Import zdjęć z Google Drive jest już w toku. Możesz rozpocząć nowy po jego zakończeniu."
+
