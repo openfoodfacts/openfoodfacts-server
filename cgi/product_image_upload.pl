@@ -25,7 +25,7 @@ use ProductOpener::PerlStandards;
 use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
-use ProductOpener::Paths qw/%BASE_DIRS ensure_dir_created/;
+use ProductOpener::ImageStorage qw/ensure_image_storage_dirs_created/;
 use ProductOpener::Texts qw/:all/;
 use ProductOpener::Display qw/:all/;
 use ProductOpener::HTTP qw/single_param/;
@@ -78,7 +78,7 @@ $log->debug(
 ) if $log->is_debug();
 
 # Check that the image directory exists
-ensure_dir_created($BASE_DIRS{PRODUCTS_IMAGES}) or display_error_and_exit($request_ref, "Missing path", 503);
+ensure_image_storage_dirs_created() or display_error_and_exit($request_ref, "Missing path", 503);
 
 # Producers platform: the input file name is files[]
 # If no code and imagefield is passed, import_product_image_file() tries to guess it from the filename,

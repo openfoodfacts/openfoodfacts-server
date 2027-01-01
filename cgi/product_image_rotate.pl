@@ -25,9 +25,9 @@ use ProductOpener::PerlStandards;
 use CGI::Carp qw(fatalsToBrowser);
 
 use ProductOpener::Config qw/:all/;
-use ProductOpener::Paths qw/%BASE_DIRS/;
+use ProductOpener::ImageStorage qw/get_product_thumbnail_path/;
 use ProductOpener::Store qw/:all/;
-use ProductOpener::Products qw/normalize_code product_id_for_owner product_path_from_id/;
+use ProductOpener::Products qw/normalize_code product_id_for_owner/;
 use ProductOpener::Display qw/init_request/;
 use ProductOpener::HTTP qw/single_param/;
 use ProductOpener::Users qw/$Owner_id/;
@@ -40,7 +40,6 @@ my $request_ref = ProductOpener::Display::init_request();
 
 my $code = normalize_code(single_param('code'));
 my $product_id = product_id_for_owner($Owner_id, $code);
-my $path = product_path_from_id($product_id);
 my $imgid = single_param('imgid');
 my $angle = single_param('angle');
 my $normalize = single_param('normalize');
@@ -62,11 +61,11 @@ if (
 	return OK;
 }
 
+my $image_path = get_product_thumbnail_path($product_id, $imgid, $crop_size);
 my $image = Image::Magick->new;
-my $x = $image->Read("$BASE_DIRS{PRODUCTS_IMAGES}/$path/$imgid.${crop_size}.jpg");
+my $x = $image->Read($image_path);
 if ("$x") {
-	$log->error('could not read image',
-		{path => "$BASE_DIRS{PRODUCTS_IMAGES}/$path/$imgid.${crop_size}.jpg", status => $x})
+	$log->error('could not read image', {path => $image_path, status => $x})
 		if $log->is_error();    ## no critic (ProhibitPostfixControls)
 	$r->status(HTTP_NOT_FOUND);
 	return OK;
