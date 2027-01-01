@@ -1,5 +1,41 @@
 # Changelog
 
+## [2.134.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.133.0...v2.134.0) (2027-01-01)
+
+
+### Features
+
+* **labels:** add UTZ Certified Coffee logo ([#16016](https://github.com/openfoodfacts/openfoodfacts-server/issues/16016)) ([638a2d7](https://github.com/openfoodfacts/openfoodfacts-server/commit/638a2d714b66a50944ca34ea9f9976476af9577d))
+* **Nutrition:** ensure default unit is available ([#14843](https://github.com/openfoodfacts/openfoodfacts-server/issues/14843)) ([a31bd9d](https://github.com/openfoodfacts/openfoodfacts-server/commit/a31bd9ded09bc09bcd543ec0cb5551637454a7f1))
+
+
+### Bug Fixes
+
+* Add graph validation ([#15208](https://github.com/openfoodfacts/openfoodfacts-server/issues/15208)) ([2322aad](https://github.com/openfoodfacts/openfoodfacts-server/commit/2322aad1a180cc87fc1d01ba95eb43ba58973d60))
+* allow uploading an image again after it was deleted ([#16028](https://github.com/openfoodfacts/openfoodfacts-server/issues/16028)) ([2261209](https://github.com/openfoodfacts/openfoodfacts-server/commit/2261209cd27dc8a614fb96cc69753b7e51c32488))
+* hide donation banner when JavaScript is disabled ([#16017](https://github.com/openfoodfacts/openfoodfacts-server/issues/16017)) ([c0f6560](https://github.com/openfoodfacts/openfoodfacts-server/commit/c0f6560124c4a4cd40945cbd6d6668fb85a0c79d))
+* improve Nutri-Score Matomo event detection on product pages ([#15709](https://github.com/openfoodfacts/openfoodfacts-server/issues/15709)) ([d6039f7](https://github.com/openfoodfacts/openfoodfacts-server/commit/d6039f7705e09b32badcbcc9ff6e499bf0482ff2))
+* round ugly nutritional data on web ([#14035](https://github.com/openfoodfacts/openfoodfacts-server/issues/14035)) ([#15940](https://github.com/openfoodfacts/openfoodfacts-server/issues/15940)) ([fb78632](https://github.com/openfoodfacts/openfoodfacts-server/commit/fb78632736f0f5029549917562362b381664472d))
+* say that the product contains palm oil in the attribute title ([#16010](https://github.com/openfoodfacts/openfoodfacts-server/issues/16010)) ([97c0fc7](https://github.com/openfoodfacts/openfoodfacts-server/commit/97c0fc7318319eadc8d052d671a30e844bd2c600))
+* skip energy computation when macronutrients are empty strings ([#14070](https://github.com/openfoodfacts/openfoodfacts-server/issues/14070)) ([6a7c6a8](https://github.com/openfoodfacts/openfoodfacts-server/commit/6a7c6a8f7deaf8e885dab9d05c2843e032cf1c16))
+* Wait for Redis when checking for rate limit + return Retry-After ([#15461](https://github.com/openfoodfacts/openfoodfacts-server/issues/15461)) ([c78a93c](https://github.com/openfoodfacts/openfoodfacts-server/commit/c78a93c571fa99202e7121ff8c8b32b931afa7f5))
+
+
+### Taxonomy
+
+* **food:** translations Danish ([#15960](https://github.com/openfoodfacts/openfoodfacts-server/issues/15960)) ([18fe6de](https://github.com/openfoodfacts/openfoodfacts-server/commit/18fe6de100c6400a91137f5a6a9a7f441d7cabdd))
+* **ingredients:** recognize mechanically separated chicken, turkey and pork ([#16041](https://github.com/openfoodfacts/openfoodfacts-server/issues/16041)) ([a46b5b9](https://github.com/openfoodfacts/openfoodfacts-server/commit/a46b5b9b83956db3e5187217e07a617f8e8e2c52))
+* Protein dairy desserts ([#14877](https://github.com/openfoodfacts/openfoodfacts-server/issues/14877)) ([733374f](https://github.com/openfoodfacts/openfoodfacts-server/commit/733374ffe260e00872b79b8e601fdc3eaa8f8115))
+
+
+### Technical
+
+* document the /cgi/auth.pl endpoint in the OpenAPI spec ([#15946](https://github.com/openfoodfacts/openfoodfacts-server/issues/15946)) ([86c1c02](https://github.com/openfoodfacts/openfoodfacts-server/commit/86c1c02a002d427c99637d8ed260bfc9042dd7fb))
+* fix broken links and anchors ([#16011](https://github.com/openfoodfacts/openfoodfacts-server/issues/16011)) ([73ac2c7](https://github.com/openfoodfacts/openfoodfacts-server/commit/73ac2c70d009b446c1e8d1934379f0282b321c46))
+* Fix direnv documentation link ([#16039](https://github.com/openfoodfacts/openfoodfacts-server/issues/16039)) ([5fd1071](https://github.com/openfoodfacts/openfoodfacts-server/commit/5fd10711e9a4f8842dbac7773f3d7ff74f143a6d))
+* fix invalid docker compose commands in Docker dev guide ([#16007](https://github.com/openfoodfacts/openfoodfacts-server/issues/16007)) ([f921452](https://github.com/openfoodfacts/openfoodfacts-server/commit/f921452e22a2a3aa2729601bf00d0d658d747a02))
+* Revise README with design links and contributor updates ([#15173](https://github.com/openfoodfacts/openfoodfacts-server/issues/15173)) ([aecbf59](https://github.com/openfoodfacts/openfoodfacts-server/commit/aecbf59aa924622f351ccee043957008900b54b6))
+
 ## [2.133.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.132.0...v2.133.0) (2026-12-26)
 
 
