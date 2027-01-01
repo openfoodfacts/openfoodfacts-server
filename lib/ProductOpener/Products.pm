@@ -2656,6 +2656,38 @@ sub compute_product_history_and_completeness ($current_product_ref, $changes_ref
 				}
 			}
 
+			# Tag fields from %writable_tags_fields:
+			# If a tag field was updated via its input tags (stored in tags_sources),
+			# the scalar field is not set after schema 1004 (except for brands).
+			# We compare tags_sources (excluding "ingredients" and "rules") to track what the user
+			# wrote without false positives from taxonomy parents, ingredients-derived allergens, or tag rules.
+			foreach my $tag_field (@writable_tags_fields_list) {
+				# Brands keeps its scalar after schema 1004 upgrade, keep it for ?blame=1
+				next if defined $current{fields}{$tag_field} and $current{fields}{$tag_field} ne '';
+
+				my @user_tags;
+				if (exists $product_ref->{tags_sources}) {
+					@user_tags = get_field_input_tags_from_all_sources($product_ref, $tag_field, ['ingredients', 'rules']);
+				}
+				else {
+					# Fallback for old schema revisions or test mocks without tags_sources
+					my $tags_key = $tag_field . '_tags';
+					if (    defined $product_ref->{$tags_key}
+						and ref($product_ref->{$tags_key}) eq 'ARRAY'
+						and @{$product_ref->{$tags_key}})
+					{
+						# Avoid ingredients-derived allergens when tags_sources is absent
+						if ($tag_field ne 'allergens' and $tag_field ne 'traces') {
+							push @user_tags, @{$product_ref->{$tags_key}};
+						}
+					}
+				}
+
+				if (@user_tags) {
+					$current{fields}{$tag_field} = join(',', sort @user_tags);
+				}
+			}
+
 			# Language specific fields: only the languages present in this revision are recorded.
 			# Variants are compared separately from the base field (e.g. product_name vs product_name_fr).
 			# Image fields are skipped because they are already covered by selected_images.
@@ -3800,6 +3832,12 @@ sub compute_changes_diff_text ($change_ref) {
 	my $diffs = '';
 	if (defined $change_ref->{diffs}) {
 		my %diffs = %{$change_ref->{diffs}};
+
+		# Support both 'packagings' and legacy 'packaging' group key
+		if (defined $diffs{packagings} and not defined $diffs{packaging}) {
+			$diffs{packaging} = $diffs{packagings};
+		}
+
 		foreach my $group ('uploaded_images', 'selected_images', 'fields', 'nutrition', 'packaging') {
 			if (defined $diffs{$group}) {
 				$diffs .= lang("change_$group") . " ";
