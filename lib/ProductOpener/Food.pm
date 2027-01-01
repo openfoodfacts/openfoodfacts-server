@@ -2242,6 +2242,14 @@ sub get_nova_marker_key ($tagtype, $tagid) {
 	return $tagtype . ':' . $tagid;
 }
 
+sub is_unflavoured_water ($product_ref) {
+	return (
+		has_tag($product_ref, 'categories', 'en:waters')
+			and not(has_tag($product_ref, 'categories', 'en:flavored-waters')
+			or has_tag($product_ref, 'categories', 'en:flavoured-waters'))
+	);
+}
+
 sub compute_nova_group ($product_ref) {
 
 	# compute Nova group
@@ -2338,6 +2346,18 @@ sub compute_nova_group ($product_ref) {
 			if (defined $ingredient_ref->{ingredients}) {
 				push @{$ingredients_ref}, @{$ingredient_ref->{ingredients}};
 			}
+		}
+	}
+
+	# Carbonation alone does not make plain water ultra-processed:
+	# for unflavoured waters, ignore carbon dioxide (E290) if it is the only group 3 or 4 marker.
+	# If other markers are present (e.g. sugar, sweeteners, flavourings), E290 is still taken into account.
+	# https://github.com/openfoodfacts/openfoodfacts-server/issues/15816
+	if (is_unflavoured_water($product_ref)) {
+		my @other_markers = grep {get_nova_marker_key(@$_) ne "additives:en:e290"}
+			(@{$matching_tags_for_groups{3}}, @{$matching_tags_for_groups{4}});
+		if (not @other_markers) {
+			$matching_tags_for_groups{4} = [];
 		}
 	}
 
@@ -2494,14 +2514,7 @@ sub compute_nova_group ($product_ref) {
 			= get_inherited_property_from_categories_tags($product_ref, "nova_requires_ingredients:en");
 
 		# Exclude flavored waters
-		if (
-			has_tag($product_ref, 'categories', 'en:waters')
-			and (
-				not(   has_tag($product_ref, 'categories', 'en:flavored-waters')
-					or has_tag($product_ref, 'categories', 'en:flavoured-waters'))
-			)
-			)
-		{
+		if (is_unflavoured_water($product_ref)) {
 			$product_ref->{nova_group} = 1;
 		}
 		elsif (($product_ref->{nova_group} != 2)
