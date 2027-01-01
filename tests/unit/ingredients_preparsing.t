@@ -1892,4 +1892,24 @@ foreach my $test (
 	is(preparse_ingredients_text($test->[0], $test->[1]), $test->[2], "organic legend: $test->[0] / $test->[1]");
 }
 
+# additive numbers without E or INS, in brackets right after an additive class, get an E
+foreach my $test (
+	["en", "acidity regulators (330 & 331)", "acidity regulators (e330, e331)"],
+	["en", "acidity regulators (330, 331(iii))", "acidity regulators (e330, e331iii)"],
+	# a number that is not an additive stays as it is
+	["en", "colours (150d, 9999)", "colours (e150d, 9999)"],
+	# unchanged: a percentage or a quantity, not additive numbers
+	["en", "colour (12%)", "colour (12%)"],
+	["en", "acid (330 g)", "acid (330 g)"],
+	["en", "emulsifier (322 mg)", "emulsifier (322 mg)"],
+	# unchanged: something else than numbers in the brackets
+	["en", "acidity regulator (330, citric acid)", "acidity regulator (330, citric acid)"],
+	# unchanged: not after an additive class
+	["en", "milk solids (330)", "milk solids (330)"],
+	)
+{
+	is(preparse_ingredients_text($test->[0], $test->[1]),
+		$test->[2], "additive numbers without E or INS: $test->[0] / $test->[1]");
+}
+
 done_testing();
