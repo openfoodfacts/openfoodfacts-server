@@ -1,5 +1,5 @@
 [% IF user.preferred_language == 'fr' %]
-Subject: Votre compte sur la plateforme producteurs Open Food Facts - [% user.org or user.requested_org or user.org_id or user.requested_org_id %]
+Subject: Votre compte sur la plateforme producteurs Open Food Facts - [% user.requested_org or user.org or user.requested_org_id or user.org_id %]
 
 Bonjour [% user.name or user.userid %],
 
@@ -17,7 +17,7 @@ Si vous êtes bien un producteur agroalimentaire ou si vous souhaitiez accomplir
 Bien cordialement,
 L'équipe Open Food Facts
 [% ELSE %]
-Subject: Your account on the Open Food Facts producer platform - [% user.org or user.requested_org or user.org_id or user.requested_org_id %]
+Subject: Your account on the Open Food Facts producer platform - [% user.requested_org or user.org or user.requested_org_id or user.org_id %]
 
 Hello [% user.name or user.userid %],
 
