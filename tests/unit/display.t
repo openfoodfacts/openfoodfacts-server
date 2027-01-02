@@ -838,6 +838,18 @@ is(
 	'Highcharts text encoding escapes "&" and double quotes, JSON handles the rest'
 );
 
+is(
+	ProductOpener::Display::_encode_tooltip_product_name(q{A &quot;B&quot; & "C" <b> &copy;}),
+	q{A &quot;B&quot; &amp; &quot;C&quot; &lt;b&gt; &amp;copy;},
+	'Tooltip escapes stored and raw quotes once and preserves literal markup and entity text'
+);
+is(
+	ProductOpener::Display::_encode_tooltip_product_name(q{&amp;quot; </script><img src=x onerror="alert(1)">}),
+	q{&amp;amp;quot; &lt;/script&gt;&lt;img src=x onerror=&quot;alert(1)&quot;&gt;},
+	'Tooltip leaves nested entities literal and escapes script terminators and HTML tags'
+);
+is(ProductOpener::Display::_encode_tooltip_product_name(undef), undef, 'Missing tooltip name stays undefined');
+
 # add_params_to_query: conditions on nutrients
 {
 	my $sugars = 'nutrition.aggregated_set.nutrients.sugars.value';
