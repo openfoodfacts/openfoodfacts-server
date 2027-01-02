@@ -782,45 +782,31 @@ sub notify_user_requested_org ($user_ref, $org_created, $request_ref) {
 		cc => country_to_cc($user_ref->{country}) // $request_ref->{cc},
 	};
 
-	# construct first part of the mail about new pro account
-	my $mail = '';
-	process_template("emails/user_new_pro_account.tt.txt", $template_data_ref, \$mail, $request_ref);
-	if ($mail =~ /^\s*Subject:\s*(.*)\n/im) {
-		my $subject = $1;
-		my $body = $';
-		$body =~ s/^\n+//;
-		$template_data_ref->{mail_subject_new_pro_account} = URI::Escape::XS::encodeURIComponent($subject);
-		$template_data_ref->{mail_body_new_pro_account} = URI::Escape::XS::encodeURIComponent($body);
-	}
-	else {
-		send_email_to_producers_admin("Error - broken template: emails/user_new_pro_account.tt.txt",
-			"Missing Subject line:\n\n" . $mail);
-	}
+	# canned mails that moderators can send to the user from mailto: links in the admin notification:
+	# the welcome mail about the new pro account, and the rejection / redirection mail for non-producer signups
+	my @canned_mails = ("new_pro_account", "new_pro_account_rejection");
+	# the requested org already exists: also prepare the mail about joining it
+	push @canned_mails, "new_pro_account_org_request_validated" if not $org_created;
 
-	if (not $org_created) {
-		# The requested org already exists
-		# build second part of the mail about it and alter the subject
-		$mail = '';
-		process_template("emails/user_new_pro_account_org_request_validated.tt.txt",
-			$template_data_ref, \$mail, $request_ref);
+	# render each canned mail, and store its subject and body encoded for the mailto: links
+	foreach my $name (@canned_mails) {
+		my $mail = '';
+		process_template("emails/user_$name.tt.txt", $template_data_ref, \$mail, $request_ref);
 		if ($mail =~ /^\s*Subject:\s*(.*)\n/im) {
 			my $subject = $1;
 			my $body = $';
 			$body =~ s/^\n+//;
-			$template_data_ref->{mail_subject_new_pro_account_org_request_validated}
-				= URI::Escape::XS::encodeURIComponent($subject);
-			$template_data_ref->{mail_body_new_pro_account_org_request_validated}
-				= URI::Escape::XS::encodeURIComponent($body);
+			$template_data_ref->{"mail_subject_$name"} = URI::Escape::XS::encodeURIComponent($subject);
+			$template_data_ref->{"mail_body_$name"} = URI::Escape::XS::encodeURIComponent($body);
 		}
 		else {
-			send_email_to_producers_admin(
-				"Error - broken template: emails/user_new_pro_account_org_request_validated.tt.txt",
+			send_email_to_producers_admin("Error - broken template: emails/user_$name.tt.txt",
 				"Missing Subject line:\n\n" . $mail);
 		}
 	}
 
 	# Send an e-mail notification to admins, with links to the organization
-	$mail = '';
+	my $mail = '';
 	process_template("emails/user_new_pro_account_admin_notification.tt.html", $template_data_ref, \$mail,
 		$request_ref);
 	if ($mail =~ /^\s*Subject:\s*(.*)\n/im) {
