@@ -437,6 +437,15 @@
 [% ELSE %]
 [% donation_variants = 1 %]
 <!-- Donation banner TOP start -->
+ <noscript>
+  <style>
+    #donation-banner-top,
+    #donation-banner-footer {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
 <section id="donation-banner-top" style="position: relative;">
   <donation-banner donate-url="[% link %]" news-url="/data/tagline/web/main.json" current-year="[% donation_campaign_year %]" goal-year="[% donation_goal_year %]"></donation-banner>
   <div class="donation-banner__close" style="position: absolute; top: 0.3rem; right: 0.3rem; z-index: 2;">

@@ -81,21 +81,48 @@ jobs:
         cache: 'npm'
         cache-dependency-path: 'package-lock.json'
     - name: gulp build
-      run: make front_build
+      run: |
+        echo "::group::📦 Building frontend assets (npm run build)"
+        echo "🚀 Starting frontend asset build via make front_build..."
+        if make front_build; then
+          echo -e "\033[1;32m✅ Frontend build completed successfully.\033[0m"
+          echo "::endgroup::"
+        else
+          echo "::endgroup::"
+          echo "::error title=Frontend Build Failed::'npm run build' failed during frontend compilation"
+          echo -e "\033[1;31m❌ Frontend build failed! Check the build logs above for details.\033[0m"
+          exit 1
+        fi
     - name: lint
-      run: make front_lint
+      run: |
+        echo "::group::🕵️ Linting frontend code (npm run lint)"
+        echo "🔍 Running JavaScript, CSS, and SCSS linters via make front_lint..."
+        if make front_lint; then
+          echo -e "\033[1;32m✅ Frontend linting passed cleanly with no errors.\033[0m"
+          echo "::endgroup::"
+        else
+          echo "::endgroup::"
+          echo "::error title=Frontend Lint Failed::ESLint or Stylelint found issues in frontend files"
+          echo -e "\033[1;31m❌ Frontend linting failed! Check the lint errors above.\033[0m"
+          exit 1
+        fi
     - name: Javascript unit tests
       run: npm run test:js
     - name: Verify package-lock is the right one
       run: |
+        echo "::group::🔒 Verifying package-lock.json consistency"
         cp package-lock.json package-lock.json.orig
         make update_package_lock
         if ! diff -q package-lock.json.orig package-lock.json
         then
-          echo "Package lock is not up to date, please run make update_package_lock"
+          echo "::endgroup::"
+          echo "::error title=Package Lock Outdated::package-lock.json is not up to date, please run make update_package_lock"
+          echo -e "\033[1;31m❌ Package lock is not up to date! Run 'make update_package_lock' to synchronize it.\033[0m"
           diff -u package-lock.json.orig package-lock.json
           exit 1
         fi
+        echo -e "\033[1;32m✅ package-lock.json is up-to-date.\033[0m"
+        echo "::endgroup::"
 
   # This builds the backend-deps image (the backend image without Product Opener code,
   # which is bind-mounted by docker/dev.yml anyway) and pushes it to ghcr.io,
@@ -109,7 +136,8 @@ jobs:
       # needed to push the backend-deps image and buildx cache
       packages: write
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'pull_request'
+    needs: [filter]
+    if: ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'pull_request') && needs.filter.outputs.code_modified == 'true'
     outputs:
       deps_image: ${{ steps.registry_ref.outputs.deps_image }}
       from_artifact: ${{ steps.deps_image.outputs.exists != 'true' && steps.registry_ref.outputs.can_push != 'true' }}
@@ -135,7 +163,7 @@ jobs:
           echo "gid=$(id -g)" >> $GITHUB_OUTPUT
 
       - name: Login to ghcr.io
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -230,22 +258,31 @@ jobs:
           echo "export USER_GID=$(id -g)" >> .envrc
 
       - name: Rebuild taxonomies for Open Food Facts (off)
-        run: make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        run: |
+          echo "::group::🥫 Rebuilding taxonomies for Open Food Facts (off)"
+          make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+          echo "::endgroup::"
 
       - name: Rebuild taxonomies for Open Beauty Facts (obf)
         run: |
+          echo "::group::🥫 Rebuilding taxonomies for Open Beauty Facts (obf)"
           source env/setenv.sh obf
           make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+          echo "::endgroup::"
 
       - name: Rebuild taxonomies for Open Products Facts (opf)
         run: |
+          echo "::group::🥫 Rebuilding taxonomies for Open Products Facts (opf)"
           source env/setenv.sh opf
           make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+          echo "::endgroup::"
 
       - name: Rebuild taxonomies for Open Pet Food Facts (opff)
         run: |
+          echo "::group::🥫 Rebuilding taxonomies for Open Pet Food Facts (opff)"
           source env/setenv.sh opff
           make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+          echo "::endgroup::"
 
   build_frontend:
     name: 🏗 Build frontend image for tests
@@ -253,7 +290,8 @@ jobs:
       contents: read
       packages: write
     runs-on: ubuntu-latest
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'pull_request'
+    needs: [filter]
+    if: ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'pull_request') && needs.filter.outputs.code_modified == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -272,7 +310,7 @@ jobs:
           echo "gid=$(id -g)" >> $GITHUB_OUTPUT
 
       - name: Login to DockerHub to enable pushing buildx cache
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -332,18 +370,33 @@ jobs:
         from_artifact: ${{ needs.build_backend.outputs.from_artifact }}
         token: ${{ secrets.GITHUB_TOKEN }}
     - name: build taxonomies (should use cache)
-      run: make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+      run: |
+        echo "::group::🥫 Building taxonomies (using cache)"
+        make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
     - name: check taxonomies
-      run: make check_taxonomies
+      run: |
+        echo "::group::🥫 Checking taxonomies consistency"
+        make check_taxonomies
+        echo "::endgroup::"
     - name: check perltidy
-      run: make check_perltidy
       if: needs.filter.outputs.taxonomy_only == 'false'
+      run: |
+        echo "::group::🐪 Checking Perl formatting with perltidy"
+        make check_perltidy
+        echo "::endgroup::"
     - name: check perlcritic
-      run: make check_critic
       if: needs.filter.outputs.taxonomy_only == 'false'
+      run: |
+        echo "::group::🐪 Checking Perl best practices with perlcritic"
+        make check_critic
+        echo "::endgroup::"
     - name: check perl
-      run: make check_perl
       if: needs.filter.outputs.taxonomy_only == 'false'
+      run: |
+        echo "::group::🐪 Checking Perl syntax compilation"
+        make check_perl
+        echo "::endgroup::"
 
   generate_perl_sbom:
     name: 📦 Generate Perl SBOM
@@ -376,7 +429,7 @@ jobs:
           --validate \
           --output /opt/product-opener/perl-sbom.json
     - name: Upload Perl SBOM as artifact
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: perl-sbom
         path: perl-sbom.json
@@ -409,7 +462,7 @@ jobs:
         from_artifact: ${{ needs.build_backend.outputs.from_artifact }}
         token: ${{ secrets.GITHUB_TOKEN }}
     - name: Generate SBOM for backend image
-      uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+      uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         image: openfoodfacts-server/backend:dev
         format: cyclonedx-json
@@ -432,7 +485,7 @@ jobs:
         cache: true
         skip-dirs: opt/product-opener/taxonomies
     - name: Upload Trivy results to GitHub Security
-      uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       if: always()
       with:
         sarif_file: backend-trivy.sarif
@@ -460,7 +513,7 @@ jobs:
         FILE: "${{ steps.downloadfrontendimage.outputs.download_path }}"
       run: rm $FILE
     - name: Generate SBOM for frontend image
-      uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+      uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       with:
         image: openfoodfacts-server/frontend:dev
         format: cyclonedx-json
@@ -482,7 +535,7 @@ jobs:
         ignore-unfixed: true
         cache: true
     - name: Upload Trivy results to GitHub Security
-      uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       if: always()
       with:
         sarif_file: frontend-trivy.sarif
@@ -537,7 +590,7 @@ jobs:
         cat matrix_config.json
 
     - name: Share the exact test plan with every shard
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: test-plan
         overwrite: true
@@ -596,26 +649,39 @@ jobs:
     # Build test-specific taxonomies and language files
     # These use the cached taxonomies from build_backend when possible
     - name: Build taxonomies for tests
-      run: make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+      run: |
+        echo "::group::🥫 Building taxonomies for unit tests"
+        make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
     - name: Build language files for tests
-      run: make DOCKER_LOCAL_DATA="$(pwd)" build_lang_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+      run: |
+        echo "::group::🌐 Building language files for unit tests"
+        make DOCKER_LOCAL_DATA="$(pwd)" build_lang_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
 
     # Run unit tests for this specific test group (parallel execution)
     # Matrix strategy splits tests across 6 parallel jobs for faster execution
     # Now uses dynamically generated groups for optimal load balancing
     - name: Run unit test group ${{ matrix.test-group }}
       run: |
+        echo "::group::🧪 Executing unit test group ${{ matrix.test-group }}"
         echo "🥫 Running dynamically balanced unit test group ${{ matrix.test-group }}..."
         if [ -n "$COVER_OPTS" ]; then
           make codecov_prepare
         fi
         make COVER_OPTS="$COVER_OPTS" DOCKER_LOCAL_DATA="$(pwd)" unit_test_group TEST_GROUP=${{ matrix.test-group }} GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
+
+    - name: 📊 Summarize unit test results
+      if: always()
+      run: |
+        python3 scripts/summarize_test_results.py --junit-dir=tests/unit/outputs --type=unit --group=${{ matrix.test-group }}
 
     # Immutable, per-shard artifacts avoid cache races and are visible to the
     # weekly trusted workflow even when this PR comes from a fork.
     # Timings are only telemetry: a missing report warns instead of failing the shard.
     - name: Upload successful shard timings
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: test-timings-v2-${{ env.TEST_TIMING_PROFILE }}-unit-${{ matrix.test-group }}-attempt-${{ github.run_attempt }}
         path: tests/unit/outputs/junit_group_${{ matrix.test-group }}.xml
@@ -631,7 +697,7 @@ jobs:
         make codecov
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.0.0v7
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.0.0v7
       if: env.COVER_OPTS != ''
       with:
         files: cover_db/codecov.json
@@ -642,7 +708,7 @@ jobs:
 
     - name: Upload test results to Codecov
       if: ${{ env.COVER_OPTS != '' && !cancelled() }}
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.0.0v7
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.0.0v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: ./tests/unit/outputs/junit_group_${{ matrix.test-group }}.xml
@@ -701,10 +767,17 @@ jobs:
         FILE: "${{ steps.downloadfrontendimage.outputs.download_path }}"
       run: rm $FILE
 
+    # Build test-specific taxonomies and language files
     - name: Build taxonomies for tests
-      run: make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+      run: |
+        echo "::group::🥫 Building taxonomies for integration tests"
+        make DOCKER_LOCAL_DATA="$(pwd)" build_taxonomies_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
     - name: Build language files for tests
-      run: make DOCKER_LOCAL_DATA="$(pwd)" build_lang_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+      run: |
+        echo "::group::🌐 Building language files for integration tests"
+        make DOCKER_LOCAL_DATA="$(pwd)" build_lang_test GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
 
     # Run integration tests for this specific test group (parallel execution)
     # Matrix strategy splits tests across 9 parallel jobs (more than unit tests)
@@ -712,17 +785,24 @@ jobs:
     # Now uses dynamically generated groups for optimal load balancing
     - name: Run integration test group ${{ matrix.test-group }}
       run: |
+        echo "::group::🧪 Executing integration test group ${{ matrix.test-group }}"
         echo "🥫 Running dynamically balanced integration test group ${{ matrix.test-group }}..."
         if [ -n "$COVER_OPTS" ]; then
           make codecov_prepare
         fi
         make COVER_OPTS="$COVER_OPTS" DOCKER_LOCAL_DATA="$(pwd)" integration_test_group TEST_GROUP=${{ matrix.test-group }} GITHUB_TOKEN="${{ secrets.TAXONOMY_CACHE_GITHUB_TOKEN }}"
+        echo "::endgroup::"
+
+    - name: 📊 Summarize integration test results
+      if: always()
+      run: |
+        python3 scripts/summarize_test_results.py --junit-dir=tests/integration/outputs --type=integration --group=${{ matrix.test-group }}
 
     # Immutable, per-shard artifacts avoid cache races and are visible to the
     # weekly trusted workflow even when this PR comes from a fork.
     # Timings are only telemetry: a missing report warns instead of failing the shard.
     - name: Upload successful shard timings
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: test-timings-v2-${{ env.TEST_TIMING_PROFILE }}-integration-${{ matrix.test-group }}-attempt-${{ github.run_attempt }}
         path: tests/integration/outputs/junit_group_${{ matrix.test-group }}.xml
@@ -738,7 +818,7 @@ jobs:
         make codecov
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.0.0v7
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.0.0v7
       if: env.COVER_OPTS != ''
       with:
         files: cover_db/codecov.json
@@ -749,7 +829,7 @@ jobs:
 
     - name: Upload test results to Codecov
       if: ${{ env.COVER_OPTS != '' && !cancelled() }}
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.0.0v7
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.0.0v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: ./tests/integration/outputs/junit_group_${{ matrix.test-group }}.xml

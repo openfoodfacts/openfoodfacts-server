@@ -1511,7 +1511,7 @@ sk: Nápoje
 sl: Pijače
 sv: Dryckor, Dricka, Dryck, Drycker
 th: เครื่องดื่ม
-tr: İçecekler
+tr: İçecekler, İçecek
 uk: Напої
 zh: 饮料, 飲品
 default_nutrition_as_sold_per:en: 100ml
@@ -9351,6 +9351,7 @@ nl: Dranken op basis van ongezoete vruchtensappen
 en: Fruit nectars, Nectars
 bg: Плодови нектари, Нектари, нектар
 ca: Nèctars de fruita, Nèctars
+da: Frugtnektar
 de: Fruchtnektare, Frucht-Nektare
 es: Néctares de frutas, Néctares
 fi: Hedelmänektarit
@@ -9620,6 +9621,7 @@ ciqual_food_name:fr: Nectar multifruit, multivitaminé
 < en: Fruit nectars
 en: Orange nectars
 bg: Нектар от портокал, портокалов нектар
+da: Appelsinnektar
 de: Orangennektare
 es: Néctares de naranja
 fi: appelsiininektarit
@@ -9646,6 +9648,7 @@ opposite:en: en:orange juices
 
 < en: Fruit nectars
 en: Passion fruit nectars, Passionfruit nectars
+da: Passionsfrugtnektar
 de: Maracujanektare, Passionsfruchtnektare
 es: Néctares de maracuyá, Néctares de fruta de la pasión
 fi: Passiohedelmänektarit, Passionhedelmänektarit
@@ -9670,6 +9673,7 @@ ciqual_food_name:fr: Jus de fruit de la passion ou maracudja, frais
 < en: Fruit nectars
 en: Peach nectars
 bg: Нектар от праскова
+da: Ferskennektar
 de: Pfirsichnektare
 es: Néctares de melocotón, Néctares de durazno
 fi: persikkanektarit
@@ -9696,6 +9700,7 @@ wikidata:en: Q3337674
 < en: Fruit nectars
 en: Pear nectars
 bg: Нектар от круши
+da: Pærenektar
 de: Birnennektare
 es: Néctares de pera
 fi: päärynänektarit
@@ -9716,6 +9721,7 @@ ciqual_food_name:fr: Nectar de poire
 < en: Fruit nectars
 en: Strawberry nectars
 bg: Нектар от ягоди
+da: Jordbærnektar
 fi: Mansikkanektarit
 fr: Nectars de fraise
 hr: Nektari od jagoda
@@ -9729,6 +9735,7 @@ pt: Néctares de morango
 < en: Fruit nectars
 en: Raspberry nectars
 bg: Нектар от малини
+da: Hindbærnektar
 fr: Nectars de framboise
 hr: Nektari maline
 hu: Málnanektárok
@@ -9740,6 +9747,7 @@ pt: Néctares de framboesa
 < en: Fruit nectars
 en: Cherry nectars
 bg: Нектар от череши
+da: Kirsebærnektar
 de: Kirschnektare
 fr: Nectars de cerise
 hr: Nektari trešnje
@@ -9752,6 +9760,7 @@ pt: Néctares de cereja
 < en: Fruit nectars
 en: Pineapple nectars
 bg: Нектар от ананас
+da: Ananasnektar
 de: Annanasnektare
 es: Néctares de piña, néctar de piña
 fr: Nectars d'ananas
@@ -9767,6 +9776,7 @@ pt: Néctares de ananás, néctares de abacaxi
 < en: Fruit nectars
 en: Kiwifruit nectars, Kiwi nectars
 bg: Нектар от киви
+da: Kiwinektar
 de: Kiwinektar
 fr: Nectars de kiwi
 hr: Nektari kivija
@@ -9776,6 +9786,7 @@ pl: Nektary z kiwi
 
 < en: Fruit nectars
 en: Pomegranate nectars
+da: Granatæblenektar
 de: Granatapfelnektare
 es: Néctares de granada
 fr: Nectars de grenade
@@ -9789,6 +9800,7 @@ pt: Néctares de romã
 
 < en: Fruit nectars
 en: Tangerine nectars
+da: Mandarinnektar
 de: Mandarinennektare
 es: Néctares de mandarina, Néctares de clementina
 fr: Nectars de mandarine, nectars de clémentine
@@ -12858,6 +12870,7 @@ pl: Woda mineralna
 pt: Água Mineral
 ru: Минеральная вода, Минеральные воды, Минералка
 sv: Mineralvatten
+tr: Maden suları, Maden suyu
 zh: 矿泉水, 矿物质水
 # In case we want to re-add granularity: https://github.com/openfoodfacts/openfoodfacts-server/pull/4336/files
 ciqual_food_code:en: 18044
@@ -36364,6 +36377,7 @@ sv: Frysta skivade glutenfria havrelimpor
 < en: Breads
 en: Rye breads
 bg: Ръжен хляб
+da: Brød på rug
 de: Roggenbrote
 es: Panes de centeno, Pan de centeno
 fi: ruisleivät
@@ -36374,6 +36388,7 @@ lt: Ruginė duona, Kvietinė ruginė duona, Ruginės duonos
 nl: Roggebroden, Roggebrood
 ro: Pâine de secară, Pâine cu faină de secară
 ru: Ржаной хлеб, хлеб ржаной, чёрный хлеб
+sv: Rågbröd
 agribalyse_food_code:en: 7125
 ciqual_food_code:en: 7125
 ciqual_food_name:en: Rye and wheat bread
@@ -36387,9 +36402,11 @@ wikidata:en: Q3893120
 
 < en: Rye breads
 en: Wholemeal rye breads, Whole grain rye breads
+da: Brød på fuldkornsrug
 de: Roggenvollkornbrote
 fi: Täysjyväruisleivät
 fr: Pains de seigle complets
+sv: Fullkornsrågbröd
 foodex2_code:en: A005H
 foodex2_extended_name:en: Rye bread and rolls, wholemeal
 foodex2_implicit_facets:en: F04.A001K$F10.A06HR$F33.A0C3T
@@ -36421,7 +36438,7 @@ en: Danish style rye breads
 xx: Rugbrød
 da: Rugbrød
 de: Dänisches Roggenbrot
-sv: Rågbröd
+sv: Dansk rågbröd
 wikidata:en: Q3302944
 
 < en: Multigrain breads
@@ -36571,16 +36588,16 @@ fr: Pain ukrainien nouveau
 nl: Nieuwe Oekraïense broden
 
 < en: Breads
-en: Sliced breads, sandwich breads, Sandwich loaf, sandwich loaves, soft breads
+en: Club sandwich breads, Sliced breads, sandwich breads, Sandwich loaf, sandwich loaves, soft breads
 bg: Нарязан хляб
 ca: Pa de motlle
-da: Skiveskårne brød, Brød i skiver
-de: geschnittenes Brot
+da: Toastbrød
+de: Toastbrote, Toastbrot
 es: Panes de molde
-fi: viipaloidut leivät
+fi: Paahtoleivät, paahtoleipä
 fr: Pains de mie, pain de mie
-hr: Narezani kruhovi
-hu: Szeletelt kenyerek
+hr: Tost-kruhovi, tost-kruh
+hu: Toastkenyerek, toastkenyér
 it: Pancarré
 lt: Pjaustytos duonos, sumuštinių duonos, sumuštinių kepalas, sumuštinių kepalai, minkšta duona
 nl: Gesneden broden
@@ -36595,8 +36612,8 @@ ciqual_food_name:en: Sandwich loaf, prepacked
 ciqual_food_name:fr: Pain de mie blanc, préemballé
 wikidata:en: Q134152
 
-< en: Sliced breads
-en: Sliced breads without crust, English bread without crust, Sandwich loaf without crust
+< en: Club sandwich breads
+en: Club sandwich bread without crust, Sliced breads without crust, English bread without crust, Sandwich loaf without crust
 da: Skiveskårne brød uden skorpe
 de: Brot ohne Kruste
 es: Pan inglés sin corteza, Pan de molde sin corteza
@@ -36610,9 +36627,9 @@ ciqual_food_code:en: 7201
 ciqual_food_name:en: Sandwich loaf, crustless, prepacked
 ciqual_food_name:fr: Pain de mie blanc, sans croûte, préemballé
 
+< en: Club sandwich breads
 < en: Multigrain breads
-< en: Sliced breads
-en: Multigrain sliced breads, Sliced breads with cereals, Multigrain sandwich loaf
+en: Multigrain club sandwich breads, Multigrain sliced breads, Sliced breads with cereals, Multigrain sandwich loaf
 de: Geschnittenes Mehrkornbrot
 es: Panes de molde con cereales
 fi: viipaloidut siemenleivät
@@ -36628,9 +36645,9 @@ ciqual_food_code:en: 7113
 ciqual_food_name:en: Sandwich loaf, multigrain and/or with seeds, prepacked
 ciqual_food_name:fr: Pain de mie aux céréales et/ou graines, préemballé
 
-< en: Sliced breads
+< en: Club sandwich breads
 < en: Wholemeal breads
-en: Wholemeal sliced breads, Wholemeal English bread, Wholemeal sandwich loaf
+en: Wholemeal club sandwich breads, Wholemeal sliced breads, Wholemeal English bread, Wholemeal sandwich loaf
 bg: Пълнозърнест нарязан хляб
 da: Skiveskårne fuldkornsbrød
 de: Vollkorntoast
@@ -36646,36 +36663,33 @@ ciqual_food_code:en: 7111
 ciqual_food_name:en: Sandwich loaf, wholemeal, prepacked
 ciqual_food_name:fr: Pain de mie complet, préemballé
 
-< en: Sliced breads
+< en: Club sandwich breads
 < en: Sourdough breads
 en: Sourdough sliced breads
 da: Skiveskårne surdejsbrød
 sv: Skivade surdegsbröd
 
-< en: Sliced breads
-en: Brioche sandwich bread
+< en: Club sandwich breads
+en: Club sandwich breads with egg, Brioche sandwich bread
 fr: Pains de mie briochés
 agribalyse_food_code:en: 7210
 ciqual_food_code:en: 7210
 ciqual_food_name:en: Brioche sandwich bread, prepacked
 ciqual_food_name:fr: Pain de mie brioché, préemballé
 
-< en: Sliced breads
-en: Bran sliced breads, Bran grain sandwich loaf
-fr: Pain de mie au son
+< en: Club sandwich breads
+en: Club sandwich breads with bran, Bran sliced breads, Bran grain sandwich loaf
+fr: Pains de mie au son, Pain de mie au son
 agribalyse_food_code:en: 7112
-ciqual_food_code:en: 7115
-ciqual_food_name:en: Bread, bran grain
-ciqual_food_name:fr: Pain au son
 
+< en: Club sandwich breads
 < en: Danish style rye breads
-< en: Sliced breads
 en: Sliced Danish style rye breads
 da: Skiveskårne rugbrød, Rugbrød i skiver
 sv: Skivade rågbröd
 
+< en: Club sandwich breads
 < en: Gluten-free breads
-< en: Sliced breads
 en: Gluten-free sliced breads
 da: Skiveskårne glutenfrie brød
 de: Glutenfreies geschnittenes Brot
@@ -36689,19 +36703,19 @@ pl: Chleb krojony bezglutenowy
 sv: Skivade glutenfria bröd
 
 < en: Breads
-en: Toasts
+en: Toasts, toasted breads
 bg: Тостове
-da: Toastbrød
-de: Toastbrote, Toastbrot
+da: Ristet brød
+de: Getoastetes Brot
 es: Pan tostado, Tostadas
-fi: paahtoleivät
+fi: Paahdetut leivät, paahdettu leipä
 fr: Pains grillés, Pain grillé
 hr: Zdravice
-it: Toast
+it: Pane tostato
 ja: トースト
 lt: Skrudintos duonos
 nl: Toasts, Toast
-pt: Tostas
+pt: Tostas, tostadas
 zh: 吐司面包
 agribalyse_proxy_food_code:en: 7407
 ciqual_proxy_food_code:en: 7407
@@ -36806,16 +36820,16 @@ foodex2_scope_note:en: The group includes any type of Traditional unleavened or 
 wikidata:en: Q13365777
 
 < en: Unleavened breads
-fr: Pains azymes à la farine complète, Pain azyme à la farine complète
+en: Whole wheat unleavened breads
+fr: Pains azymes de froment complet, Pains azymes à la farine complète, Pain azyme à la farine complète
 
 < en: Unleavened breads
-fr: Pains azymes à la farine d'épeautre, Pain azyme à la farine d'épeautre
+en: Spelt unleavened breads
+fr: Pains azymes d'épeautre, Pains azymes à la farine d'épeautre, Pain azyme à la farine d'épeautre
 
 < en: Unleavened breads
-fr: Pains azymes à la farine de blé, Pain azyme à la farine de blé
-
-< en: Unleavened breads
-fr: Pains azymes à la farine de froment, Pain azyme à la farine de froment, Pains azymes au froment
+en: Refined wheat unleavened breads
+fr: Pains azymes de froment blanc, Pains azymes à la farine de froment, Pain azyme à la farine de froment, Pains azymes au froment, Pains azymes à la farine de blé, Pain azyme à la farine de blé
 
 < en: Wheat breads
 en: White breads
@@ -36876,6 +36890,7 @@ af: Crouton
 be: грэнкі
 bg: Крутони
 ca: crostó
+da: Croutoner
 de: Croûtons, Crouton
 el: κρουτόν
 es: croûton
@@ -39079,7 +39094,7 @@ ro: Gustări
 ru: Закуски
 sv: Snacks, Tilltugg
 th: ขนม-ของว่าง
-tr: Atıştırmalıklar
+tr: Atıştırmalıklar, Atıştırmalık
 zh: 零食
 google_product_taxonomy_id:en: 423
 wikidata:en: Q749316
@@ -39411,7 +39426,7 @@ ru: Шоколад, шоколадные продукты
 sl: čokolada
 sv: Choklader
 th: ช็อกโกแลต
-tr: Çikolatalar, Çikolatalı ürünler
+tr: Çikolatalar, Çikolatalı ürünler, Çikolata
 zh: 巧克力
 agribalyse_proxy_food_code:en: 31085
 agribalyse_proxy_food_name:fr: Chocolat noir à 40% de cacao minimum, à pâtisser, tablette
@@ -40723,10 +40738,16 @@ gpc_category_code:en: 10000045
 gpc_category_description:en: Includes any products that can be described/observed as a portion of chocolate or chocolate substitute confectionery or a confectionery item that is a combination of chocolate and sugar candy that may contain additional ingredients such as fondant, nougat, marzipan, caramel, candy cream, nuts, coconut, dried fruits, and other soft fillings. These products may be sold individually, or packaged to provide a quantity of similar items. Definition Excludes: Excludes products such as pure Sugar Candy Products with no chocolate coating. Excludes products such as Cooking Chocolate.
 gpc_category_name:en: Chocolate and Chocolate/Sugar Candy Combinations - Confectionery
 
+< en: Confectioneries
+en: Coated marshmallow treats
+da: Flødeboller, Flødebolle, Negerbolle, Negerkys
+de: Schaumküsse, Schaumkuss
+fi: Suukot, suukko
+
 < en: Chocolate candies
+< en: Coated marshmallow treats
 en: Chocolate-coated marshmallow treats, Walnut whips
-da: Flødebolle, Negerbolle, Negerkys
-de: Schokokuss
+de: Schokoküsse, Schokokuss
 es: Beso de moza, Beso de Negro
 fr: Têtes choco
 he: קרמבו
@@ -40735,6 +40756,9 @@ hu: Négercsók
 lt: Šokoladu dengti zefyrų skanėstai
 nl: Negerzoenen, Negerinnentetten
 wikidata:en: Q1578239
+
+< en: Coated marshmallow treats
+en: Cocoa glaze coated marshmallow treats
 
 < en: Chocolate candies
 en: Sugar coated chocolate confectioneries
@@ -41210,6 +41234,7 @@ lt: Guminukai, Želė saldainiai
 nl: Gelatine-snoep
 pl: Żelki
 pt: Gomas, balas de goma
+tr: Jelibonlar, Jelibon
 agribalyse_food_code:en: 31060
 ciqual_food_code:en: 31060
 ciqual_food_name:en: Jelly candy
@@ -45096,6 +45121,7 @@ pl: Chipsy, Czipsy
 ru: Чипсы
 sl: čips
 th: มันฝรั่งทอด
+tr: Cips
 zh: 薯片
 foodex2_code:en: A0EQX
 foodex2_extended_name:en: Chips/crisps
@@ -49347,6 +49373,24 @@ fr: Spécialités laitières aromatisées, Spécialité laitière aromatisée su
 ciqual_food_code:en: 19677
 ciqual_food_name:en: Yogurt or fermented milk, with fruits or flavoured, no reduced fat, with sugar(s) (average)
 ciqual_food_name:fr: Yaourt ou lait fermenté, aromatisé ou aux fruits, non allégé en matière grasse, sucré (aliment moyen)
+
+# According to the EU regulation a product can be said rich in protein if at least 20% of its energy value is provided by proteins
+< en: Fermented dairy desserts
+en: Protein-rich fermented dairy dessert, Fermented dairy desserts rich in proteins
+fr: Desserts lactés fermentés riches en protéines
+
+< en: Protein-rich fermented dairy desserts
+en: Fermented dairy desserts enriched with proteins
+fr: Desserts lactés fermentés enrichis en protéines
+nova:en: 4
+
+< en: Fermented dairy desserts enriched with proteins
+en: Fermented dairy desserts enriched with proteins with fruits, Yogurts high in protein on a fruit layer, Yoghurts high in protein on a fruit layer
+fr: Desserts lactés fermentés enrichis en protéines aux fruits, Spécialités laitières sucrées riches en protéines sur lit de fruits
+#hr: Jogurti s visokim udjelom proteina na voćnom sloju
+ciqual_food_code:en: 19669
+ciqual_food_name:en: Yoghurt, rich in protein, on a fruit layer, with sugar(s)
+ciqual_food_name:fr: Spécialité laitière riche en protéines, sur lit de fruits, sucrée
 
 < en: Fermented dairy desserts
 en: Kefir yogurts
@@ -55485,13 +55529,13 @@ da: Frugtyoghurt
 de: Fruchtjoghurt, Fruchtjogurt, Fruchtjoghurts, Fruchtjogurts
 es: Yogures de frutas
 fi: Hedelmäjogurtit
-fr: Yaourts aux fruits, yaourt aux fruits
+fr: Yaourts aux fruits, yaourt aux fruits, Yaourts sur lit de fruits, yaourts sur lits de fruits, Yaourts sut lit de fruits
 he: יוגורט פירות
 hr: voćni jogurti, voćni jogurt
 hu: Gyümölcsjoghurtok, Joghurt gyümölccsel
 it: Yogurt alla frutta
 lt: Jogurtai su vaisiais, Vaisiniai jogurtai
-nl: Vruchtenyoghurts, Fruityoghurts
+nl: Vruchtenyoghurts, Fruityoghurts, Yoghurts op een laag fruit
 pl: Jogurty owocowe, Jogurty z owocami
 pt: Iogurtes de fruta, iogurtes com fruta
 ro: Iaurturi cu fructe, Iaurt cu fructe
@@ -55968,15 +56012,6 @@ agribalyse_food_code:en: 19550
 ciqual_food_code:en: 19550
 ciqual_food_name:en: Yogurt, Greek-style, ewe's milk
 ciqual_food_name:fr: Yaourt à la grecque nature, au lait de brebis
-
-< en: Fruit yogurts
-en: Yogurts high in protein on a fruit layer, Yoghurts high in protein on a fruit layer
-fr: Yaourts sur lit de fruits, yaourts sur lits de fruits, Yaourts sut lit de fruits, Spécialités laitières sucrées riches en protéines sur lit de fruits
-hr: Jogurti s visokim udjelom proteina na voćnom sloju
-nl: Yoghurts op een laag fruit
-ciqual_food_code:en: 19669
-ciqual_food_name:en: Yoghurt, rich in protein, on a fruit layer, with sugar(s)
-ciqual_food_name:fr: Spécialité laitière riche en protéines, sur lit de fruits, sucrée
 
 < en: Greek-style yogurts
 en: Greek-style yogurts on a bed of fruits, Greek yogurt on a bed of fruits, Greek-style yogurt on a bed of fruits
@@ -57202,6 +57237,11 @@ foodex2_implicit_facets:en: F33.A0C18
 foodex2_old_code:en: A.01.001891
 foodex2_scope_note:en: The group includes any type of Starchy pudding. A starch pudding usually consists of milk (or similar), sugar (or similar) and other ingredients, and is thickened with starch or other thickening agent. For example Cornstarch pudding or blanc mange are included in this group.
 intake24_category_code:en: CSTD
+
+< en: Creamy puddings
+en: Creamy puddings enriched with proteins
+fr: Crèmes dessert enrichies en protéines
+nova:en: 4
 
 #Those puddings seem to be sold only in Spain and Portugal, no need to translate it
 < en: Creamy puddings
@@ -76802,6 +76842,10 @@ description:en: Pastes primarily used as a condiment.
 incompatible_with:en: en:Spice blends
 
 < en: Condiment pastes
+en: chilli pastes, chili pastes
+fr: pâtes de piment
+
+< en: Condiment pastes
 en: Nasi goreng pastes
 
 < en: Condiment pastes
@@ -91339,6 +91383,10 @@ storage_conditions:en: en:refrigerated
 
 < en: Prepared salads
 < en: Seaweeds and their products
+en: Prepared seaweed salads
+fr: Salades préparées d'algues
+
+< en: Prepared seaweed salads
 en: Prepared wakame salads
 fr: Salades préparées de wakame
 
@@ -97899,6 +97947,11 @@ wikidata:en: Q22675107
 en: Cooked pork roast slices
 fr: Rôtis de porc cuits en tranches, rôtis de porc cuits traités en salaison
 
+< en: Cooked pork charcuterie
+< en: Prepared pork meats
+en: Cooked pork loin slices
+fr: Longes de porc cuites en tranches
+
 < en: Prepared meats
 < en: Products with reduced salt
 en: Prepared meats with less salt
@@ -98394,9 +98447,10 @@ ciqual_food_name:en: Poultry sausage, delicatessen-style
 ciqual_food_name:fr: Saucisse de volaille façon charcutière
 
 < en: Sausages
-fr: Saucisses cocktail
-en: Cocktail sausage
+en: Cocktail sausages, Cocktail sausage
+da: Cocktailpølser
 es: Salchichas cocktail
+fr: Saucisses cocktail
 hr: Koktel kobasica
 nl: Cocktailworstjes
 agribalyse_food_code:en: 30746
@@ -98750,13 +98804,15 @@ zh: 法国香肠
 < fr: Charcuteries à teneur réduite en sel
 fr: Knacks industrielles à teneur réduite en sel, Knackis à teneur réduite en sel
 
-< en: French sausages
-# Are catalan sausages also from France?
+< en: Cured sausages
 < en: Sausages from Spain
+en: Fuets, fuet
+xx: Fuet
 bg: Фует
 es: Fuet
 fr: Fouets catalans, fuet
 nl: Fuet
+wikidata:en: Q1134556
 
 < fr: Fouets catalans
 fr: Fouets au roquefort
@@ -99552,6 +99608,7 @@ ciqual_food_name:fr: Pâté au poivre vert
 < en: Pâté
 en: Pork Pâtés
 bg: Свински пастет
+da: Svinepostejer
 de: Schweinepasteten
 es: Patés de cerdo
 fr: Pâtés de porc
@@ -99565,6 +99622,7 @@ ro: Pate de porc
 < en: Pork Pâtés
 en: Pork liver Pâtés
 bg: Пастет от свински черен дроб
+da: Svineleverpostejer
 es: Patés de hígado de cerdo
 fr: Pâtés de foie de porc
 hr: Paštete od svinjske jetre
@@ -99635,6 +99693,7 @@ ciqual_food_name:fr: Pâté de gibier
 
 < en: Liver Pâtés
 en: Poultry liver pâtés
+da: Fjerkræleverpostejer
 fr: Pâtés de foie de volaille
 agribalyse_food_code:en: 8316
 ciqual_food_code:en: 8316
@@ -99643,6 +99702,7 @@ ciqual_food_name:fr: Pâté de foie de volaille
 
 < en: Liver Pâtés
 en: Goose liver pâtés
+da: Gåseleverpostejer
 fr: Pâtés de foie d'oie
 agribalyse_food_code:en: 8326
 ciqual_food_code:en: 8326
@@ -99651,6 +99711,7 @@ ciqual_food_name:fr: Pâté de foie d'oie
 
 < en: Pâté
 en: Rabbit Pâtés
+da: Kaninpostejer
 de: Kaninchenpasteten
 fr: Pâtés de lapin
 hr: Paštete od kunića
@@ -99664,12 +99725,14 @@ ciqual_food_name:fr: Pâté de lapin
 
 < en: Liver Pâtés
 en: Chicken Liver Pâté
+da: Kyllingeleverpostejer
 fr: Pâtés de foie de poulet
 hr: Pašteta od pileće jetrice
 ro: Pate de ficat de pui
 
 < en: Pâté
 en: Duck Pâtés
+da: Andepostejer
 de: Entenpasteten
 es: Paté de pato
 fr: Pâtés de canard
@@ -105767,6 +105830,7 @@ ciqual_food_name:fr: Profiteroles (crème pâtissière et sauce chocolat), rayon
 < en: Coconuts and their products
 < en: Pastries
 en: Coconut macaroons, Coconut macaroon, Rock-shaped coconut cake
+da: Kokostoppe, kokostop
 de: Kokosmakronen
 es: Macarons de coco
 fi: Kookosmakronit, Kookosmacaronit
@@ -124533,6 +124597,7 @@ nl: Wafeltjes
 pl: Wafle, Wafelki
 pt: Bolachas
 ro: Napilitane, Napolitană, napolitane
+tr: Gofretler, Gofret
 agribalyse_food_code:en: 23853
 ciqual_food_code:en: 23853
 ciqual_food_name:en: Wafer biscuit, crunchy (thin or dried), plain or with sugar(s), prepacked
@@ -131875,6 +131940,7 @@ gpc_category_name:en: Pate (Shelf Stable)
 
 < en: Pâté
 en: Liver Pâtés, Liver Pates
+da: Leverpostejer
 fr: Pâtés de foie
 hr: Jetrene paštete
 ro: Pate de ficat

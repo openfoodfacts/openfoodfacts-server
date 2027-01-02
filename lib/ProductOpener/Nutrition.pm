@@ -50,6 +50,7 @@ BEGIN {
 		&get_preparations_for_product_type
 		&get_pers_for_product_type
 		&get_default_per_for_product
+		&get_unit_label_for_nutrient
 		&get_unit_options_for_nutrient
 		&normalize_nutrient_value_string_and_modifier
 		&assign_nutrient_modifier_value_string_and_unit
@@ -87,6 +88,7 @@ use ProductOpener::Tags qw/:all/;
 use ProductOpener::ProductsTags qw/:all/;
 use ProductOpener::Units qw/unit_to_kcal unit_to_kj unit_to_g g_to_unit get_standard_unit/;
 use ProductOpener::Config qw/:all/;
+use ProductOpener::Lang qw/f_lang/;
 use ProductOpener::Food qw/:all/;
 use ProductOpener::API qw/add_error add_warning/;
 use ProductOpener::ProductsFeatures qw/feature_enabled/;
@@ -97,11 +99,12 @@ use ProductOpener::HTTP qw/single_param request_param/;
 
 use ProductOpener::Text qw/remove_tags_and_quote/;
 use ProductOpener::Numbers qw/convert_string_to_number remove_insignificant_digits/;
-use ProductOpener::Units qw/normalize_product_quantity_and_serving_size/;
+use ProductOpener::Units qw/normalize_product_quantity_and_serving_size get_unit_symbol/;
 use ProductOpener::Ingredients
 	qw/estimate_added_sugars_percent_from_ingredients estimate_nutriscore_2021_fruits_vegetables_nuts_percent_from_ingredients estimate_nutriscore_2023_fruits_vegetables_legumes_percent_from_ingredients/;
 
 use Log::Any qw($log);
+use List::MoreUtils qw(none);
 
 use Encode;
 use Data::DeepAccess qw(deep_exists deep_get deep_set);
@@ -945,6 +948,27 @@ sub get_default_per_for_product ($product_ref, $preparation = "as_sold") {
 	return $default_per;
 }
 
+=head2 get_unit_label_for_nutrient ( $nid, $unit )
+
+Returns the unit of a nutrient to display, e.g. "kg CO₂e" for the carbon footprint, as it is a mass of CO₂ equivalent.
+
+=head3 Arguments
+
+=head4 $nid
+
+Nutrient id
+
+=head4 $unit
+
+Unit of the nutrient value: g, kg, mg, µg...
+
+=cut
+
+sub get_unit_label_for_nutrient ($nid, $unit) {
+
+	return ($nid eq 'carbon-footprint') ? f_lang('f_carbon_footprint_unit', {unit => $unit}) : $unit;
+}
+
 =head2 get_unit_options_for_nutrient ($nid)
 
 Returns the list of valid unit options for a given nutrient.
@@ -1000,11 +1024,13 @@ sub get_unit_options_for_nutrient ($nid) {
 		@units = ('g', 'mg', 'µg');
 	}
 
+	# ensure default unit is always one of the options
+	if (none {$_ eq $default_unit} @units) {
+		push @units, $default_unit;
+	}
+
 	my @units_options;
 
-	if ($nid eq 'cocoa') {
-		push @units, '%';
-	}
 	if (defined get_property("nutrients", "zz:$nid", "dv_value:en")) {
 		push @units, '% DV';
 	}
@@ -1013,7 +1039,7 @@ sub get_unit_options_for_nutrient ($nid) {
 	}
 
 	foreach my $unit (@units) {
-		my $label = $unit;
+		my $label = get_unit_label_for_nutrient($nid, $unit);
 		# Display both mcg and µg as different food labels show the unit differently
 		if ($unit eq 'µg') {
 			$label = "mcg/µg";
@@ -2656,8 +2682,11 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 	# We need at a minimum carbohydrates, fat and proteins to be defined to compute
 	# energy.
 	if (    (defined $carbohydrates_value)
+		and ($carbohydrates_value ne "")
 		and (defined $fat_value)
-		and (defined $proteins_value))
+		and ($fat_value ne "")
+		and (defined $proteins_value)
+		and ($proteins_value ne ""))
 	{
 
 		# If we do not have a value for the aggregate "polyols" nutrient, but we have values for
@@ -2703,6 +2732,13 @@ sub compute_energy_from_nutrients_for_nutrients_set ($nutrients_ref, $unit) {
 		# store computed energy value and the unit (in case it's not there yet if we don't have a not computed value)
 		deep_set($nutrients_ref, "energy-${lc_unit}", "value_computed", $computed_energy);
 		deep_set($nutrients_ref, "energy-${lc_unit}", "unit", $unit);
+	}
+	else {
+		if (    (exists $nutrients_ref->{"energy-${lc_unit}"})
+			and (ref($nutrients_ref->{"energy-${lc_unit}"}) eq "HASH"))
+		{
+			delete $nutrients_ref->{"energy-${lc_unit}"}{value_computed};
+		}
 	}
 
 	return $computed_energy;
@@ -2920,6 +2956,9 @@ sub default_unit_for_nid ($nid) {
 
 	$nid =~ s/_prepared//;
 
+	# Units convertible to grams
+	my @gram_units = ("kg", "g", "mg", "µg",);
+
 	if (exists($default_unit_for_nid_map{$nid})) {
 		return $default_unit_for_nid_map{$nid};
 	}
@@ -2932,7 +2971,12 @@ sub default_unit_for_nid ($nid) {
 	# If it is in % or '', we use it
 	if (exists_taxonomy_tag("nutrients", "zz:$nid")) {
 		my $unit = get_property("nutrients", "zz:$nid", "unit:en") // 'g';
-		if ((defined $unit) and (($unit eq '%') or ($unit eq ''))) {
+		if ((defined $unit) and (none {$unit eq $_} @gram_units)) {
+			# Normalise the unit (e.g., 'kj'→'kJ')
+			my $unit_symbol = get_unit_symbol($unit);
+			if (defined $unit_symbol) {
+				$unit = $unit_symbol;
+			}
 			# Set the default unit for this nutrient for future use
 			$default_unit_for_nid_map{$nid} = $unit;
 			return $unit;

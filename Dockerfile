@@ -10,11 +10,14 @@ ARG CACHE_BUST=""
 ######################
 # Base modperl image stage
 ######################
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS modperl
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS modperl
 
 ARG CACHE_BUST
 
 # Install cpm to install cpanfile dependencies
+# carton provides Carton::Snapshot, which cpm uses to read cpanfile.snapshot
+# (--snapshot / --resolver snapshot) and scripts/generate_cpanfile_snapshot.sh
+# uses to write it (cpm cannot create snapshots itself)
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=lib-apt-cache,target=/var/lib/apt set -x && \
     apt-get update && \
@@ -22,6 +25,7 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
         apache2 \
         apt-utils \
         cpanminus \
+        carton \
         # being able to build things
         g++ \
         gcc \
@@ -190,8 +194,8 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
 #
 # To update cpm, bump both arguments at once, and keep the hash that the pinned commit serves:
 #   curl -fsSL https://raw.githubusercontent.com/skaji/cpm/<commit>/cpm | sha256sum
-ARG CPM_COMMIT=1e93312a5e801b1f3a27182309a8e62c16e9d7c5
-ARG CPM_SHA256=2e7cdae8f84a673384d40e2486aa236955b7f69547d66f9920564c05b330f9e0
+ARG CPM_COMMIT=v1.1.8
+ARG CPM_SHA256=19e394ded96db84778818488a989a05a764611d3aa00a5575e198dc194a044c9
 RUN curl -fsSL "https://raw.githubusercontent.com/skaji/cpm/${CPM_COMMIT}/cpm" -o /tmp/cpm && \
     echo "${CPM_SHA256}  /tmp/cpm" >/tmp/cpm.sha256 && \
     sha256sum -c /tmp/cpm.sha256 && \
@@ -241,6 +245,12 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     cpm install --show-build-log-on-failure -w $(nproc) -g "Test2::Harness::Renderer::JUnit"
 
 # Add ProductOpener runtime dependencies from cpan
+# cpm consumes cpanfile.snapshot when present (auto-detected, no ARGV):
+# the snapshot is consulted first and any gap falls back to MetaCPAN.
+# Snapshot-only "--resolver snapshot --no-default-resolvers" is not used
+# because carton omits distributions satisfied by the system at snapshot
+# generation time, so it can never resolve a full cpanfile graph.
+# See docs/dev/how-to-generate-cpanfile-snapshot.md
 COPY ./cpanfile* /tmp/
 RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=lib-apt-cache,target=/var/lib/apt \
@@ -248,7 +258,7 @@ RUN --mount=type=cache,id=apt-cache,target=/var/cache/apt \
     --mount=type=cache,id=cpm-cache,target=/root/.perl-cpm \
     set -x && \
     # Install package dependencies in $PO_LIB_DIR
-    export PERL_MM_OPT="INSTALL_BASE=/tmp/local/" && \ 
+    export PERL_MM_OPT="INSTALL_BASE=/tmp/local/" && \
     export PERL_MB_OPT="--install_base /tmp/local/" && \
     export PERL5LIB="/tmp/local/lib/perl5/" && \
     cpm install $CPANMOPTS --show-build-log-on-failure -w $(nproc) -g
@@ -325,7 +335,7 @@ COPY ./docker/docker-entrypoint.sh /
 WORKDIR /opt/product-opener/
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost/api/v3/health || exit 1
+    CMD curl -f 'http://localhost/cgi/display.pl?/api/v3/health' || exit 1
 
 USER www-data
 ENTRYPOINT [ "/docker-entrypoint.sh" ]
