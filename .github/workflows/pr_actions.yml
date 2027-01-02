@@ -79,7 +79,7 @@ jobs:
         RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         REPOSITORY: "${{ steps.get-branch.outputs.repository }}"
     - name: Push changes if needed
-      uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
       with:
         commit_message: "chore: Linting changes"
         branch: "${{ steps.get-branch.outputs.branch }}"
@@ -116,7 +116,7 @@ jobs:
       run: make update_tests_results
     - *authenticate-for-push
     - name: Push changes if needed
-      uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
       with:
         commit_message: "test: Update tests results"
         branch: "${{ steps.get-branch.outputs.branch }}"
@@ -152,7 +152,7 @@ jobs:
     - *run-update-tests-results
     - *authenticate-for-push
     - name: Push changes if needed
-      uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+      uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
       with:
         commit_message: "chore: Linting and test results changes"
         branch: "${{ steps.get-branch.outputs.branch }}"

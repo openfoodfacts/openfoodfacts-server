@@ -219,6 +219,8 @@ git fetch --depth=1 origin gh-pages:gh-pages
 git checkout gh-pages
 ```
 
+### Review Product Opener's environment
+
 > _Note: you can skip this step for the first setup since the default `.env` in the repo contains all the default values required to get started._
 
 Before running the `docker compose` deployment, you can review and configure
@@ -419,7 +421,7 @@ account stays inactive and cannot log in.
 
 This repository comes with a configuration for Visual Studio Code (VS Code) [development containers (devcontainer)](https://code.visualstudio.com/docs/remote/containers). This enables some Perl support in VS Code without the need to install the correct Perl version and modules on your local machine.
 
-To use the devcontainer, install [prerequisites](#1-prerequisites), [clone the repository from GitHub](#2-clone-the-repository-from-github), and [(optionally) review Product Opener's environment](#3-optional-review-product-openers-environment). Additionally, install [Visual Studio Code](https://code.visualstudio.com/). VS Code will automatically recommend some extensions, but if you don't want to install all of them, please do install [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) manually. You can then use the extension command **Remote-Containers: Reopen Folder in Container**, which will automatically build the container and start the services. No need to use `make`!
+To use the devcontainer, install [prerequisites](#1-prerequisites), [clone the repository from GitHub](#2-fork-and-clone-the-repository-from-github), and [(optionally) review Product Opener's environment](#review-product-openers-environment). Additionally, install [Visual Studio Code](https://code.visualstudio.com/). VS Code will automatically recommend some extensions, but if you don't want to install all of them, please do install [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) manually. You can then use the extension command **Remote-Containers: Reopen Folder in Container**, which will automatically build the container and start the services. No need to use `make`!
 
 ## Troubleshooting
 
