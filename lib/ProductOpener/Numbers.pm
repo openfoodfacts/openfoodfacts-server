@@ -35,7 +35,8 @@ use ProductOpener::PerlStandards;
 use Exporter qw< import >;
 
 use Log::Any qw($log);
-use Scalar::Util qw(looks_like_number);
+use ProductOpener::Text qw/get_number_symbol/;
+use Unicode::UCD qw(num);
 use POSIX qw(isfinite);
 
 BEGIN {
@@ -166,6 +167,49 @@ sub remove_insignificant_digits ($value) {
 	return $value;
 }
 
+# Parse a complete localized number or return undef. Check grouping before removing separators.
+sub _parse_strict_number ($value) {
+	$value =~ s/\A\s+|\s+\z//g;
+	$value =~ s/((?![0-9])\p{Nd})/num($1)/ge;
+	return unless $value =~ /\A([+-]?)([^eE]+)([eE][+-]?[0-9]+)?\z/;
+	my ($sign, $mantissa, $exponent) = ($1, $2, $3 // '');
+
+	# Without a locale, a single comma or dot always denotes a decimal.
+	if ($mantissa =~ /\A(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)\z/) {
+		$mantissa =~ tr/,/./;
+	}
+	elsif ($mantissa =~ /\A[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?\z/) {
+		$mantissa =~ s/,//g;
+	}
+	elsif ($mantissa =~ /\A[0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?\z/) {
+		$mantissa =~ s/\.//g;
+		$mantissa =~ tr/,/./;
+	}
+	# Preserve the producer format 3,697,00.
+	elsif ($mantissa =~ /\A[0-9]{1,3}(?:,[0-9]{3})+,[0-9]{2}\z/) {
+		$mantissa =~ s/,([0-9]{2})\z/.$1/;
+		$mantissa =~ s/,//g;
+	}
+	elsif ($mantissa =~ /\A[0-9]{1,3}([ \x{a0}\x{202f}])[0-9]{3}(?:\1[0-9]{3})*(?:[.,][0-9]+)?\z/) {
+		$mantissa =~ s/[ \x{a0}\x{202f}]//g;
+		$mantissa =~ tr/,/./;
+	}
+	elsif ($mantissa =~ /[^\x00-\x7f]/) {
+		state $decimal = get_number_symbol('arab', 'decimal', 'ar', 'und') || "\x{066b}";
+		state $group = get_number_symbol('arab', 'group', 'ar', 'und') || "\x{066c}";
+		my $integer = qr/(?:[0-9]+|[0-9]{1,3}(?:\Q$group\E[0-9]{3})+)/;
+		return unless $mantissa =~ /\A(?:$integer(?:\Q$decimal\E[0-9]+)?|\Q$decimal\E[0-9]+)\z/;
+		$mantissa =~ s/\Q$group\E//g;
+		$mantissa =~ s/\Q$decimal\E/./;
+	}
+	else {
+		return;
+	}
+	my $number = 0 + "$sign$mantissa$exponent";
+	return unless isfinite($number);
+	return $number;
+}
+
 =head2 convert_string_to_number ($value, $strict = 0)
 
 Try to convert a number represented as a string to the actual number,
@@ -181,6 +225,7 @@ sub convert_string_to_number ($value, $strict = 0) {
 
 	return if (not defined $value);
 	return if ($strict and ref($value));
+	return _parse_strict_number($value) if $strict;
 
 	# Convert Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹)
 	# and other non-ASCII digit forms (e.g. Bengali ০-৯, Devanagari ०-९) to ASCII digits
@@ -202,9 +247,7 @@ sub convert_string_to_number ($value, $strict = 0) {
 	}
 	# Remove remaining commas that can be used as separators
 	$value =~ s/,//g;
-	return if ($strict and not looks_like_number($value));
 	$value += 0;
-	return if ($strict and not isfinite($value));
 
 	return $value;
 }

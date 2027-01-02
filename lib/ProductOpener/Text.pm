@@ -52,6 +52,7 @@ BEGIN {
 		&normalize_percentages
 
 		&get_decimal_formatter
+		&get_number_symbol
 		&get_percent_formatter
 		&escape_char
 		&escape_single_quote_and_newlines
@@ -138,6 +139,19 @@ sub _data () {
 	return $DATA;
 }
 
+# Return the first CLDR symbol defined for a numbering system in locale fallback order.
+sub get_number_symbol ($number_system, $property, @locales) {
+	foreach my $locale (@locales) {
+		my $row = _data()->number_symbol_l10n(
+			locale => $locale,
+			number_system => $number_system,
+			property => $property
+		);
+		return $row->{value} if $row && defined $row->{value};
+	}
+	return;
+}
+
 sub _get_bundle ($locale) {
 
 	if (defined $bundles{$locale}) {
@@ -149,14 +163,7 @@ sub _get_bundle ($locale) {
 
 	my %symbols = ();
 	for my $prop (qw(decimal group percent plus minus)) {
-		my $val;
-		for my $cand (@tree) {
-			my $row = $data->number_symbol_l10n(locale => $cand, number_system => 'latn', property => $prop);
-			if ($row && defined $row->{value}) {
-				$val = $row->{value};
-				last;
-			}
-		}
+		my $val = get_number_symbol('latn', $prop, @tree);
 		# Fallback: _fetch_one returns undef when not found, inheritance already handled.
 		# For group, Locale::Unicode::Data 1.9.0 stores empty string for many locales
 		# where CLDR defines NBSP / narrow NBSP. Treat empty group as no valid symbol

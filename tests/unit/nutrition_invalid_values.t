@@ -13,6 +13,7 @@ use Storable qw(dclone);
 my @invalid_values = (
 	'n/a', '?', 'unknown', 'abc', 'x', '12abc', '12 ml', '5%', 'abc g', '1.2.3 g', '12 g extra',
 	'1.2.3', '<abc', 'Infinity', 'banana', 'unknown traces',
+	'١٢٫٣٫٤', '١٬٢٣ g', '١٬٢٣٤.٥', '١٫٥abc', '1,2,3', '1 2', '1.2,34',
 	'1<b>2', [], {}
 );
 
@@ -39,6 +40,10 @@ foreach my $test_ref (
 	['0.0', 0, undef],
 	['2,5', 2.5, undef],
 	['1,000.22', 1000.22, undef],
+	['١٬٢٣٤٫٥', 1234.5, undef],
+	['۱۲٫۵', 12.5, undef],
+	['1.234,5', 1234.5, undef],
+	["1\x{202f}234,5", 1234.5, undef],
 	['1e-3', 0.001, undef],
 	['١٢,٥', 12.5, undef],
 	['<0.5', 0.5, '<'],
@@ -71,6 +76,7 @@ foreach my $test_ref (
 foreach my $test_ref (
 	['fat', '12 g', 'g', 12, undef],
 	['fat', '<250,5 mg', 'g', 0.2505, '<'],
+	['fat', '<٢٥٠٫٥ mg', 'g', 0.2505, '<'],
 	['fat', '1 g', 'mg', 1000, undef],
 	['fat', '0 mg', 'g', 0, undef],
 	['fruits-vegetables-nuts', '5%', '%', 5, undef]
