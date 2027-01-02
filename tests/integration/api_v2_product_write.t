@@ -21,6 +21,7 @@ remove_all_users();
 
 my %create_user_args = (%default_user_form, (email => 'bob@example.com'));
 create_user_in_keycloak(\%create_user_args);
+create_user_in_keycloak({%default_user_form, email => 'yuka@example.com', userid => 'kiliweb'});
 
 my $token = get_token_using_password_credentials('tests', 'testtest')->{access_token};
 $log->debug('test token', {token => $token}) if $log->is_debug();
@@ -371,6 +372,36 @@ my $tests_ref = [
 		test_case => 'get-product-nutrition-nutrition_data_per-serving-v3',
 		method => 'GET',
 		path => '/api/v3.5/product/1234567890008',
+	},
+	# A small salt value sent by Yuka replaces the existing value
+	{
+		test_case => 'post-product-yuka-salt',
+		method => 'POST',
+		path => '/cgi/product_jqm_multilingual.pl',
+		form => {
+			user_id => "kiliweb",
+			password => 'testtest',
+			code => "1234567890014",
+			nutrition_data_per => '100g',
+			nutriment_salt => '0.5',
+		}
+	},
+	{
+		test_case => 'post-product-yuka-small-salt',
+		method => 'POST',
+		path => '/cgi/product_jqm_multilingual.pl',
+		form => {
+			user_id => "kiliweb",
+			password => 'testtest',
+			code => "1234567890014",
+			nutrition_data_per => '100g',
+			nutriment_salt => '0.02',
+		}
+	},
+	{
+		test_case => 'get-product-yuka-small-salt',
+		method => 'GET',
+		path => '/api/v2/product/1234567890014?fields=nutriments',
 	},
 	# Test modifiers
 	{
