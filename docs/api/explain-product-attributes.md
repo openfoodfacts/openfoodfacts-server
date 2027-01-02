@@ -4,7 +4,7 @@
 
 Product Attributes is a way to query the Open Food Facts API to make it easier for clients (like apps but also the OFF website) to filter and rank search results according to user preferences, and to explain to users how well the products match their preferences.
 
-The Product Attributes were introduced to support [Project:Personalized Search](https://world.openfoodfacts.org/project/personalized-search), but they enable many more uses.
+The Product Attributes were introduced to support [Project:Personalized Search](https://wiki.openfoodfacts.org/Project:Personalized_Search), but they enable many more uses.
 
 ## What it is
 
