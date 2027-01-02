@@ -1,0 +1,15 @@
+{
+   "api_call" : {
+      "body" : {
+         "code" : "1234567890014",
+         "nutriment_salt" : "0.02",
+         "nutrition_data_per" : "100g",
+         "password" : "testtest",
+         "user_id" : "kiliweb"
+      },
+      "content-type" : "application/x-www-form-urlencoded",
+      "method" : "POST",
+      "parameters" : {},
+      "path" : "/cgi/product_jqm_multilingual.pl"
+   }
+}
